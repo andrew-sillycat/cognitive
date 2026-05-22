@@ -1,0 +1,125 @@
+package mysql
+
+import (
+	"context"
+	"database/sql"
+	"encoding/json"
+	"fmt"
+
+	"dintal.io/ontology/loader"
+	"dintal.io/ontology/schema"
+)
+
+// Bootstrap 一键初始化：建表 + 加载模型包到 L0 表
+func Bootstrap(ctx context.Context, db *sql.DB, modelPackPath string) (*schema.OntologyModel, error) {
+	if err := Migrate(ctx, db); err != nil {
+		return nil, fmt.Errorf("bootstrap migrate: %w", err)
+	}
+
+	model, err := loader.LoadYAML(modelPackPath)
+	if err != nil {
+		return nil, fmt.Errorf("bootstrap load yaml: %w", err)
+	}
+
+	if err := SyncModelToDB(ctx, db, model); err != nil {
+		return nil, fmt.Errorf("bootstrap sync: %w", err)
+	}
+
+	return model, nil
+}
+
+// SyncModelToDB 将 OntologyModel 同步到 L0 定义表（幂等）
+func SyncModelToDB(ctx context.Context, db *sql.DB, m *schema.OntologyModel) error {
+	// entity_type_def
+	for name, td := range m.EntityTypes {
+		_, err := db.ExecContext(ctx,
+			`INSERT INTO entity_type_def (name,description,domain,identity_fields,conflict_strategy,storage_primary,storage_attachments,schema_version)
+			 VALUES (?,?,?,?,?,?,?,?) ON DUPLICATE KEY UPDATE description=VALUES(description),conflict_strategy=VALUES(conflict_strategy),schema_version=VALUES(schema_version)`,
+			name, td.Description, m.Domain, mustJSON(td.IdentityFields), td.ConflictStrategy, td.Storage.Primary, td.Storage.Attachments, m.Version)
+		if err != nil {
+			return err
+		}
+
+		// property_def
+		for pname, pdef := range td.Properties {
+			_, err := db.ExecContext(ctx,
+				`INSERT INTO property_def (entity_type,name,type,semantic_kind,required,description,storage,validation,schema_version)
+				 VALUES (?,?,?,?,?,?,?,?,?) ON DUPLICATE KEY UPDATE type=VALUES(type),required=VALUES(required),description=VALUES(description),schema_version=VALUES(schema_version)`,
+				name, pname, pdef.Type, pdef.SemanticKind, pdef.Required, pdef.Description, "registry", mustJSON(pdef.Validation), m.Version)
+			if err != nil {
+				return err
+			}
+		}
+	}
+
+	// relation_type_def
+	for _, rel := range m.Relations {
+		_, err := db.ExecContext(ctx,
+			`INSERT INTO relation_type_def (type,alias,source_entity,target_entity,cardinality,discovery_mode,discovery_rule,confidence_threshold,properties,schema_version)
+			 VALUES (?,?,?,?,?,?,?,?,?,?) ON DUPLICATE KEY UPDATE alias=VALUES(alias),source_entity=VALUES(source_entity),target_entity=VALUES(target_entity),schema_version=VALUES(schema_version)`,
+			rel.Type, rel.Alias, rel.SourceEntity, rel.TargetEntity, rel.Cardinality, rel.Discovery.Mode, rel.Discovery.Rule, rel.Discovery.ConfidenceThreshold, mustJSON(rel.Properties), m.Version)
+		if err != nil {
+			return err
+		}
+	}
+
+	// rule_def
+	for _, rule := range m.Rules {
+		_, err := db.ExecContext(ctx,
+			`INSERT INTO rule_def (id,name,rule_type,execution_mode,applies_to,trigger_on,condition_expression,ai_assert_template,on_conflict,schema_version)
+			 VALUES (?,?,?,?,?,?,?,?,?,?) ON DUPLICATE KEY UPDATE name=VALUES(name),condition_expression=VALUES(condition_expression),schema_version=VALUES(schema_version)`,
+			rule.ID, rule.Name, rule.RuleType, rule.ExecutionMode, rule.AppliesTo, rule.TriggerOn, rule.ConditionExpr, rule.AIAssertTemplate, rule.OnConflict, m.Version)
+		if err != nil {
+			return err
+		}
+	}
+
+	// capability_def
+	for _, cap := range m.Capabilities {
+		_, err := db.ExecContext(ctx,
+			`INSERT INTO capability_def (id,name,alias,description,tool_name,target_entity,parameters,preconditions,effects,governance,schema_version)
+			 VALUES (?,?,?,?,?,?,?,?,?,?,?) ON DUPLICATE KEY UPDATE alias=VALUES(alias),description=VALUES(description),schema_version=VALUES(schema_version)`,
+			cap.ID, cap.Name, cap.Alias, cap.Description, cap.ToolName, cap.TargetEntity, mustJSON(cap.Parameters), mustJSON(cap.Preconditions), mustJSON(cap.Effects), mustJSON(cap.Governance), m.Version)
+		if err != nil {
+			return err
+		}
+	}
+
+	// event_type_def
+	for _, evt := range m.EventTypes {
+		_, err := db.ExecContext(ctx,
+			`INSERT INTO event_type_def (name,alias,category,related_entities,properties,triggers,schema_version)
+			 VALUES (?,?,?,?,?,?,?) ON DUPLICATE KEY UPDATE alias=VALUES(alias),related_entities=VALUES(related_entities),schema_version=VALUES(schema_version)`,
+			evt.Name, evt.Alias, evt.Category, mustJSON(evt.RelatedEntities), mustJSON(evt.Properties), mustJSON(evt.Triggers), m.Version)
+		if err != nil {
+			return err
+		}
+	}
+
+	// interface_def + properties + implementations
+	for _, iface := range m.Interfaces {
+		db.ExecContext(ctx,
+			`INSERT INTO interface_def (name,alias,description,schema_version) VALUES (?,?,?,?) ON DUPLICATE KEY UPDATE alias=VALUES(alias),description=VALUES(description)`,
+			iface.Name, iface.Alias, iface.Description, m.Version)
+		for _, sp := range iface.SharedProperties {
+			db.ExecContext(ctx,
+				`INSERT IGNORE INTO interface_property (interface_name,name,type,semantic_role,required) VALUES (?,?,?,?,?)`,
+				iface.Name, sp.Name, sp.Type, sp.SemanticRole, sp.Required)
+		}
+		for _, impl := range iface.Implementations {
+			db.ExecContext(ctx,
+				`INSERT INTO interface_implementation (interface_name,entity_type,property_bindings) VALUES (?,?,?) ON DUPLICATE KEY UPDATE property_bindings=VALUES(property_bindings)`,
+				iface.Name, impl.EntityType, mustJSON(impl.PropertyBindings))
+		}
+	}
+
+	return nil
+}
+
+func mustJSON(v any) []byte {
+	if v == nil {
+		return []byte("null")
+	}
+	b, _ := json.Marshal(v)
+	return b
+}
