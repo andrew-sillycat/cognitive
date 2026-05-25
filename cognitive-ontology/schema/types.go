@@ -10,12 +10,15 @@ type OntologyModel struct {
 	Rules        []RuleDef                `yaml:"rules,omitempty"`
 	Capabilities []CapabilityDef          `yaml:"capabilities,omitempty"`
 	EventTypes   []EventTypeDef           `yaml:"event_types,omitempty"`
-	Interfaces   []InterfaceDef           `yaml:"interfaces,omitempty"`
-	Hypotheses   []HypothesisDef          `yaml:"hypotheses,omitempty"`
+	Interfaces     []InterfaceDef           `yaml:"interfaces,omitempty"`
+	Hypotheses     []HypothesisDef          `yaml:"hypotheses,omitempty"`
+	ModelProviders []ModelProviderDef       `yaml:"model_providers,omitempty"`
 }
 
 // EntityTypeDef 实体类型定义
 type EntityTypeDef struct {
+	Alias            string                  `yaml:"alias"`
+	NLDefinition     string                  `yaml:"natural_language_definition"`
 	Description      string                  `yaml:"description"`
 	IdentityFields   []string                `yaml:"identity_fields"`
 	Properties       map[string]PropertyDef  `yaml:"properties"`
@@ -29,10 +32,11 @@ type EntityTypeDef struct {
 
 // PropertyDef 属性定义
 type PropertyDef struct {
-	Type         string        `yaml:"type"`
-	Required     bool          `yaml:"required"`
-	Description  string        `yaml:"description"`
-	SemanticKind string        `yaml:"semantic_kind"`
+	Type         string         `yaml:"type"`
+	Required     bool           `yaml:"required"`
+	Description  string         `yaml:"description"`
+	DisplayLabel string         `yaml:"display_label"`
+	SemanticKind string         `yaml:"semantic_kind"`
 	Validation   *ValidationDef `yaml:"validation,omitempty"`
 }
 

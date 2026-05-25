@@ -124,3 +124,48 @@ type HypothesisDef struct {
 	VerificationMethod string `yaml:"verification_method,omitempty"`
 	CapabilityID       string `yaml:"capability_id,omitempty"`
 }
+
+// ModelProviderDef §6.11 模型提供者元模型
+type ModelProviderDef struct {
+	ID        string              `yaml:"id"`
+	Name      string              `yaml:"name"`
+	Alias     string              `yaml:"alias,omitempty"`
+	Provider  string              `yaml:"provider"`
+	ModelType string              `yaml:"model_type"`
+	Version   string              `yaml:"version,omitempty"`
+	Caps      []ModelCapability   `yaml:"capabilities,omitempty"`
+	Specs     ModelSpecs          `yaml:"specs,omitempty"`
+	Pricing   ModelPricing        `yaml:"pricing,omitempty"`
+	Routing   ModelRouting        `yaml:"routing,omitempty"`
+	Status    string              `yaml:"status"`
+}
+
+type ModelCapability struct {
+	Domain      string `yaml:"domain"`
+	Proficiency string `yaml:"proficiency"`
+	Description string `yaml:"description,omitempty"`
+}
+
+type ModelSpecs struct {
+	ContextWindow      int      `yaml:"context_window,omitempty"`
+	MaxOutputTokens    int      `yaml:"max_output_tokens,omitempty"`
+	SupportsVision     bool     `yaml:"supports_vision,omitempty"`
+	SupportsTools      bool     `yaml:"supports_tools,omitempty"`
+	SupportsStreaming  bool     `yaml:"supports_streaming,omitempty"`
+	EmbeddingDimensions int    `yaml:"embedding_dimensions,omitempty"`
+	Languages          []string `yaml:"languages,omitempty"`
+}
+
+type ModelPricing struct {
+	InputPer1K   float64 `yaml:"input_per_1k,omitempty"`
+	OutputPer1K  float64 `yaml:"output_per_1k,omitempty"`
+	LatencyP50MS int     `yaml:"latency_p50_ms,omitempty"`
+	LatencyP95MS int     `yaml:"latency_p95_ms,omitempty"`
+	RateLimitRPM int     `yaml:"rate_limit_rpm,omitempty"`
+}
+
+type ModelRouting struct {
+	PreferredFor  []string `yaml:"preferred_for,omitempty"`
+	FallbackTo    string   `yaml:"fallback_to,omitempty"`
+	MinConfidence float64  `yaml:"min_confidence,omitempty"`
+}
