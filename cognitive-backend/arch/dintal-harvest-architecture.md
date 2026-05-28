@@ -64,7 +64,7 @@ graph LR
 | 采集与入库编排 | §06 调度已发布 DataSupplySkill、保存 Raw Evidence、交接候选；§07 通过 Candidate Ledger、TrustGate、Review Queue 和 Registry interface 裁决事实。 | [§06 数据供给 Skill 运行时](sections/06-data-ingestion-adapter.md)、[§07 业务事实入库](sections/07-fact-ingestion.md) |
 | 本体与事实基础 | 定义 EntityType、Property、Relation、Rule、QualityState；保存 Registry、RelationInstance、Provenance；通过 Trust Gate 裁决入库质量状态。 | [§02 本体模型设计](sections/02-ontology-model.md)、[§04 数据架构与模型](sections/04-data-architecture.md)、[§07 业务事实入库](sections/07-fact-ingestion.md) |
 | OAG 可信业务事实消费图层 | 把 §07 已入库事实组织成 OAG：`business_graph_query`、QueryView、RelationView、证据回钻、Review 查询、`ONTOLOGY_SCHEMA.md`、`KNOWLEDGE_REPORT.md`；Phase 2 再生成 RAG / Search / Graph / Warehouse 投影。 | [§08 OAG 可信业务事实消费图层](sections/08-oag-consumption.md) |
-| 推理与智能消费 | 面向 Agent 的意图理解、查询规划、Prompt 编排、多轮对话、规则推理、答案组织；通过 OAG 获取事实，不直接读底层存储。 | [§09 推理引擎](sections/09-reasoning-engine.md)、[§12 知识运行洞察工作台](sections/12-cognitive-workbench.md) |
+| 推理与智能消费 | 面向 Agent 的意图理解、查询规划、Prompt 编排、多轮对话、规则推理、答案组织；通过 OAG 获取事实，不直接读底层存储。 | [§09 推理引擎](sections/09-reasoning-engine.md)、[§12 知识飞轮工作台](sections/12-cognitive-workbench.md) |
 | 审核与变更闭环 | 数据审核、角色分配、本体微调、ReviewDecision 回写和运行学习飞轮。 | [§10 审核角色](sections/10-review-roles.md)、[§03 本体微调与变更闭环](sections/03-ontology-refinement.md) |
 | 追溯与观测 | 保留 provenance、raw evidence、运行 trace、Agent 调用观测和审计链路。 | [§11 全链路追溯](sections/11-tracing-provenance.md) |
 
@@ -106,7 +106,7 @@ graph LR
 | 10 | 审核角色 | de-identity 集成、Reviewer / DataArchitect 分配 | [sections/10-review-roles.md](sections/10-review-roles.md) |
 | 11 | 全链路追溯 | 本体演化追溯、查询溯源、周边系统接口 | [sections/11-tracing-provenance.md](sections/11-tracing-provenance.md) |
 | **运营层** | | | |
-| 12 | 知识运行洞察工作台 | Data / Logic / Action / Signal / Insight / Governance 贯通 | [sections/12-cognitive-workbench.md](sections/12-cognitive-workbench.md) |
+| 12 | 知识飞轮工作台 | L0-L6 分层导航、OAG 事实证据视图、飞轮数据资产目录、信号缺口、模型能力、业务洞察、治理改进闭环 | [sections/12-cognitive-workbench.md](sections/12-cognitive-workbench.md) |
 | **附录** | | | |
 | A1 | 业界术语对齐与借鉴清单 | Graphify / Palantir 术语对照、差异分析 | [sections/A1-industry-alignment.md](sections/A1-industry-alignment.md) |
 | A2 | 技术决策记录 | ADR：选型理由与替代方案 | [sections/A2-adr.md](sections/A2-adr.md) |
