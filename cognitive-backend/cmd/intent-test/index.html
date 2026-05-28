@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>Intent Recognition Test</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, sans-serif; background: #1a1a2e; color: #eee; min-height: 100vh; padding: 40px; }
+h1 { font-size: 1.4rem; margin-bottom: 24px; color: #7dd3fc; }
+.input-row { display: flex; gap: 8px; margin-bottom: 24px; }
+input { flex: 1; padding: 12px 16px; border-radius: 8px; border: 1px solid #334; background: #16213e; color: #eee; font-size: 1rem; outline: none; }
+input:focus { border-color: #7dd3fc; }
+button { padding: 12px 24px; border-radius: 8px; border: none; background: #7dd3fc; color: #1a1a2e; font-weight: 600; cursor: pointer; }
+button:hover { background: #38bdf8; }
+.result { background: #16213e; border-radius: 8px; padding: 20px; white-space: pre-wrap; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; line-height: 1.6; min-height: 200px; }
+.trace { margin-top: 16px; padding: 12px; background: #0f3460; border-radius: 6px; font-size: 0.8rem; }
+.trace span { display: inline-block; margin: 2px 4px; padding: 2px 8px; background: #1a1a2e; border-radius: 4px; }
+.meta { display: flex; gap: 16px; margin-top: 12px; font-size: 0.8rem; color: #94a3b8; }
+.badge { padding: 2px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 600; }
+.badge-rule { background: #065f46; color: #6ee7b7; }
+.badge-embedding { background: #1e3a5f; color: #7dd3fc; }
+.badge-llm { background: #4c1d95; color: #c4b5fd; }
+.examples { margin-top: 24px; }
+.examples h3 { font-size: 0.85rem; color: #94a3b8; margin-bottom: 8px; }
+.examples button { font-size: 0.8rem; padding: 6px 12px; margin: 4px; background: #334155; color: #e2e8f0; }
+.examples button:hover { background: #475569; }
+</style>
+</head>
+<body>
+<h1>Intent Recognition Test</h1>
+<div class="input-row">
+  <input id="q" placeholder="输入查询语句..." autofocus>
+  <button onclick="run()">识别</button>
+</div>
+<div class="result" id="result">等待输入...</div>
+<div class="examples">
+  <h3>示例查询</h3>
+  <button onclick="tryQ('比亚迪汉多少钱')">比亚迪汉多少钱</button>
+  <button onclick="tryQ('20万以内有哪些车型')">20万以内有哪些车型</button>
+  <button onclick="tryQ('车型配置对比')">车型配置对比</button>
+  <button onclick="tryQ('刷新价格')">刷新价格</button>
+  <button onclick="tryQ('今天天气怎么样')">今天天气怎么样</button>
+  <button onclick="tryQ('比亚迪和特斯拉哪个好')">比亚迪和特斯拉哪个好</button>
+</div>
+<script>
+const input = document.getElementById('q');
+const box = document.getElementById('result');
+input.addEventListener('keydown', e => { if (e.key === 'Enter') run(); });
+
+function tryQ(q) { input.value = q; run(); }
+
+async function run() {
+  const q = input.value.trim();
+  if (!q) return;
+  box.textContent = '识别中...';
+  try {
+    const res = await fetch('/api/intent?q=' + encodeURIComponent(q));
+    const data = await res.json();
+    let html = '';
+    if (data.Entities && data.Entities.length) {
+      html += '<b>Entities:</b>\n';
+      data.Entities.forEach(e => { html += `  ${e.Type} / "${e.Name}" (conf: ${e.Confidence})\n`; });
+    }
+    if (data.Operation) html += `\n<b>Operation:</b> ${data.Operation}\n`;
+    if (data.Properties && data.Properties.length) html += `<b>Properties:</b> ${data.Properties.join(', ')}\n`;
+    if (data.Constraints && Object.keys(data.Constraints).length) html += `<b>Constraints:</b> ${JSON.stringify(data.Constraints)}\n`;
+    if (data.CapabilityID) html += `<b>Capability:</b> ${data.CapabilityID}\n`;
+    html += `\n<b>Confidence:</b> ${data.Confidence}  `;
+    html += `<span class="badge badge-${data.ResolvedBy || 'rule'}">${data.ResolvedBy || 'none'}</span>\n`;
+    if (data.Trace && data.Trace.length) {
+      html += '\n<b>Trace:</b>\n';
+      data.Trace.forEach(t => { html += `  → ${t}\n`; });
+    }
+    if (data.UnresolvedSpans && data.UnresolvedSpans.length) {
+      html += `\n<b>Unresolved:</b> ${data.UnresolvedSpans.join(', ')}\n`;
+    }
+    if (!data.Entities && !data.Operation && !data.UnresolvedSpans) {
+      html = JSON.stringify(data, null, 2);
+    }
+    box.innerHTML = html;
+  } catch(e) { box.textContent = 'Error: ' + e.message; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+package intent
+
+import "math"
+
+// Encoder 向量编码接口 — 由 provider.EmbeddingClient 实现
+type Encoder interface {
+	Encode(text string) ([]float64, error)
+	EncodeBatch(texts []string) ([][]float64, error)
+}
+
+// SemanticIndex 预计算向量索引 — 启动时从本体加载，运行时纯内存匹配
+type SemanticIndex struct {
+	entityVecs   [][]float64
+	entityIDs    []string
+	entityTexts  []string // 用于调试/日志
+	propertyVecs map[string][][]float64
+	propertyIDs  map[string][]string
+	relationVecs [][]float64
+	relationIDs  []string
+
+	encoder      Encoder
+	ThresholdHigh float64
+	ThresholdLow  float64
+}
+
+// SemanticIndexConfig 构建配置
+type SemanticIndexConfig struct {
+	ThresholdHigh float64
+	ThresholdLow  float64
+}
+
+// PLACEHOLDER_SEMANTIC_INDEX_METHODS
+
+// NewSemanticIndex 创建空索引
+func NewSemanticIndex(encoder Encoder, cfg SemanticIndexConfig) *SemanticIndex {
+	high := cfg.ThresholdHigh
+	if high == 0 {
+		high = 0.85
+	}
+	low := cfg.ThresholdLow
+	if low == 0 {
+		low = 0.60
+	}
+	return &SemanticIndex{
+		propertyVecs:  make(map[string][][]float64),
+		propertyIDs:   make(map[string][]string),
+		encoder:       encoder,
+		ThresholdHigh: high,
+		ThresholdLow:  low,
+	}
+}
+
+// EntityEntry 实体向量加载条目
+type EntityEntry struct {
+	ID   string
+	Text string // name + alias + description 拼接
+	Vec  []float64
+}
+
+// PropertyEntry 属性向量加载条目
+type PropertyEntry struct {
+	EntityType string
+	Name       string
+	Text       string // display_label + name
+	Vec        []float64
+}
+
+// RelationEntry 关系向量加载条目
+type RelationEntry struct {
+	Type string
+	Text string // type + alias + description
+	Vec  []float64
+}
+
+// Load 从预计算数据加载索引（启动时调用）
+func (si *SemanticIndex) Load(entities []EntityEntry, properties []PropertyEntry, relations []RelationEntry) {
+	si.entityVecs = make([][]float64, len(entities))
+	si.entityIDs = make([]string, len(entities))
+	si.entityTexts = make([]string, len(entities))
+	for i, e := range entities {
+		si.entityVecs[i] = e.Vec
+		si.entityIDs[i] = e.ID
+		si.entityTexts[i] = e.Text
+	}
+
+	si.propertyVecs = make(map[string][][]float64)
+	si.propertyIDs = make(map[string][]string)
+	for _, p := range properties {
+		si.propertyVecs[p.EntityType] = append(si.propertyVecs[p.EntityType], p.Vec)
+		si.propertyIDs[p.EntityType] = append(si.propertyIDs[p.EntityType], p.Name)
+	}
+
+	si.relationVecs = make([][]float64, len(relations))
+	si.relationIDs = make([]string, len(relations))
+	for i, r := range relations {
+		si.relationVecs[i] = r.Vec
+		si.relationIDs[i] = r.Type
+	}
+}
+
+// MatchResult L2 匹配结果
+type MatchResult struct {
+	EntityType string
+	EntityScore float64
+	Properties []string
+	PropScores []float64
+	Relation   string
+	RelScore   float64
+}
+
+// Match 分层语义匹配：实体→属性→关系
+func (si *SemanticIndex) Match(queryText string, partial *Intent) (*Intent, []string) {
+	if partial == nil {
+		partial = &Intent{Constraints: make(map[string]any)}
+	}
+
+	queryVec, err := si.encoder.Encode(queryText)
+	if err != nil || len(queryVec) == 0 {
+		return partial, partial.UnresolvedSpans
+	}
+
+	traces := []string{}
+
+	// Step 1: 实体匹配
+	if len(partial.Entities) == 0 && len(si.entityVecs) > 0 {
+		bestIdx, bestScore := si.topMatch(queryVec, si.entityVecs)
+		if bestScore >= si.ThresholdHigh {
+			partial.Entities = append(partial.Entities, EntityRef{
+				Type:       si.entityIDs[bestIdx],
+				Name:       si.entityTexts[bestIdx],
+				Confidence: bestScore,
+			})
+			traces = append(traces, "L2:entity:"+si.entityIDs[bestIdx])
+		}
+	}
+
+	// Step 2: 属性匹配（在已确定的实体范围内）
+	if len(partial.Entities) > 0 && len(partial.Properties) == 0 {
+		entityID := partial.Entities[0].Type
+		if propVecs, ok := si.propertyVecs[entityID]; ok && len(propVecs) > 0 {
+			bestIdx, bestScore := si.topMatch(queryVec, propVecs)
+			if bestScore >= si.ThresholdLow {
+				partial.Properties = append(partial.Properties, si.propertyIDs[entityID][bestIdx])
+				traces = append(traces, "L2:prop:"+si.propertyIDs[entityID][bestIdx])
+			}
+		}
+	}
+
+	// Step 3: 关系匹配
+	if partial.Relation == "" && len(si.relationVecs) > 0 {
+		bestIdx, bestScore := si.topMatch(queryVec, si.relationVecs)
+		if bestScore >= si.ThresholdHigh {
+			partial.Relation = si.relationIDs[bestIdx]
+			traces = append(traces, "L2:rel:"+si.relationIDs[bestIdx])
+		}
+	}
+
+	// 重算置信度
+	if len(partial.Entities) > 0 && partial.Operation != "" {
+		partial.Confidence = 0.8
+	} else if len(partial.Entities) > 0 || len(partial.Properties) > 0 {
+		partial.Confidence = 0.6
+	}
+	if len(traces) > 0 {
+		partial.ResolvedBy = "embedding"
+	}
+
+	return partial, traces
+}
+
+// topMatch 找最近邻
+func (si *SemanticIndex) topMatch(queryVec []float64, matrix [][]float64) (int, float64) {
+	bestIdx := -1
+	bestScore := -1.0
+	for i, vec := range matrix {
+		score := cosineSim(queryVec, vec)
+		if score > bestScore {
+			bestScore = score
+			bestIdx = i
+		}
+	}
+	return bestIdx, bestScore
+}
+
+func cosineSim(a, b []float64) float64 {
+	if len(a) != len(b) || len(a) == 0 {
+		return 0
+	}
+	var dot, normA, normB float64
+	for i := range a {
+		dot += a[i] * b[i]
+		normA += a[i] * a[i]
+		normB += b[i] * b[i]
+	}
+	denom := math.Sqrt(normA) * math.Sqrt(normB)
+	if denom == 0 {
+		return 0
+	}
+	return dot / denom
+}
+
+// UpdateEntity 增量更新单个实体向量
+func (si *SemanticIndex) UpdateEntity(id, text string, vec []float64) {
+	for i, eid := range si.entityIDs {
+		if eid == id {
+			si.entityVecs[i] = vec
+			si.entityTexts[i] = text
+			return
+		}
+	}
+	si.entityIDs = append(si.entityIDs, id)
+	si.entityVecs = append(si.entityVecs, vec)
+	si.entityTexts = append(si.entityTexts, text)
+}
+
+// UpdateRelation 增量更新单个关系向量
+func (si *SemanticIndex) UpdateRelation(relType string, vec []float64) {
+	for i, rid := range si.relationIDs {
+		if rid == relType {
+			si.relationVecs[i] = vec
+			return
+		}
+	}
+	si.relationIDs = append(si.relationIDs, relType)
+	si.relationVecs = append(si.relationVecs, vec)
+}

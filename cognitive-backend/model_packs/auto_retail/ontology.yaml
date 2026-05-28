@@ -1,0 +1,92 @@
+version: "1.0"
+domain: auto_retail
+description: 汽车零售行业本体模型
+
+entity_types:
+  VehicleTrim:
+    description: 车型配置（品牌-车系-年款-配置级别）
+    identity_fields:
+      - brand
+      - model_series
+      - year
+      - trim_name
+    properties:
+      brand:
+        type: string
+        required: true
+        description: 品牌名称
+      model_series:
+        type: string
+        required: true
+        description: 车系名称
+      year:
+        type: integer
+        required: true
+        validation:
+          min: 2000
+          max: 2030
+      trim_name:
+        type: string
+        required: true
+        description: 配置名称
+      guide_price:
+        type: float
+        required: true
+        description: 厂商指导价（万元）
+        validation:
+          min: 1.0
+          max: 500.0
+      actual_price_low:
+        type: float
+        description: 实际成交价下限（万元）
+      actual_price_high:
+        type: float
+        description: 实际成交价上限（万元）
+      engine_type:
+        type: string
+        description: 动力类型（燃油/纯电/插混/增程）
+      body_type:
+        type: string
+        description: 车身类型（轿车/SUV/MPV/皮卡）
+      color_options:
+        type: list
+        description: 可选颜色列表
+      wheelbase_mm:
+        type: integer
+        description: 轴距（毫米）
+      status:
+        type: string
+        description: 在售状态（在售/停售/预售）
+
+    sources:
+      - type: api
+        pipeline: api_extract
+        config:
+          base_url: "https://api.example.com/vehicles"
+      - type: web
+        pipeline: playwright_extract
+        config:
+          start_url: "https://www.autohome.com.cn"
+          selectors:
+            brand: ".brand-name"
+            price: ".price-value"
+
+    freshness:
+      guide_price:
+        interval: 7d
+        priority: high
+      actual_price_low:
+        interval: 1d
+        priority: critical
+      actual_price_high:
+        interval: 1d
+        priority: critical
+      status:
+        interval: 30d
+        priority: low
+
+    storage:
+      primary: registry
+      attachments: obs
+
+    conflict_strategy: latest_wins
