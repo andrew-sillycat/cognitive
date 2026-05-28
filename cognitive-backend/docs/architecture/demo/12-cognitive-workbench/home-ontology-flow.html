@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>业务孪生总览图 — L1→L2 供给流</title>
+  <style>
+    :root {
+      --bg: #0f1729;
+      --panel: #1a2340;
+      --panel-border: #2a3a5c;
+      --text: #e8ecf4;
+      --muted: #8b9cc0;
+      --brand: #3b82f6;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --purple: #a78bfa;
+      --cyan: #06b6d4;
+    }
+    * { box-sizing: border-box; margin: 0; }
+    body {
+      font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .header {
+      padding: 16px 32px;
+      border-bottom: 1px solid var(--panel-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(15, 23, 41, 0.9);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header h1 { font-size: 18px; font-weight: 600; }
+    .header-right { display: flex; gap: 12px; align-items: center; }
+    .header-pill {
+      padding: 6px 14px;
+      border-radius: 20px;
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .header-pill strong { color: var(--text); }
+
+    .main { padding: 24px 32px; }
+
+    /* L3 Scene Strip */
+    .l3-strip {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 20px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .scene-card {
+      flex: 0 0 auto;
+      padding: 12px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--panel-border);
+      background: var(--panel);
+      cursor: pointer;
+      transition: all 0.3s;
+      min-width: 140px;
+    }
+    .scene-card:hover { border-color: var(--brand); }
+    .scene-card.active {
+      border-color: var(--brand);
+      background: rgba(59, 130, 246, 0.12);
+      box-shadow: 0 0 20px rgba(59, 130, 246, 0.15);
+    }
+    .scene-card .name { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+    .scene-card .stats { font-size: 12px; color: var(--muted); }
+    .scene-card .gap { color: var(--amber); font-size: 11px; margin-top: 4px; }
+
+    /* Canvas container */
+    .canvas-wrap {
+      position: relative;
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 20px;
+      height: 520px;
+      overflow: hidden;
+    }
+    #graphCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .canvas-label {
+      position: absolute;
+      font-size: 11px;
+      color: var(--muted);
+      pointer-events: none;
+    }
+    .canvas-label.l2-label { top: 12px; left: 20px; }
+    .canvas-label.flow-label { bottom: 108px; left: 20px; opacity: 0.6; }
+    .canvas-label.l1-label { bottom: 12px; left: 20px; }
+
+    /* L1 source strip overlay */
+    .l1-strip {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 90px;
+      background: linear-gradient(to top, rgba(26, 35, 64, 0.95), rgba(26, 35, 64, 0.7));
+      border-top: 1px solid var(--panel-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      padding: 0 32px;
+      border-radius: 0 0 20px 20px;
+    }
+    .source-icon {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: all 0.3s;
+      opacity: 0.7;
+    }
+    .source-icon:hover { opacity: 1; transform: translateY(-2px); }
+    .source-icon.highlight { opacity: 1; }
+    .source-dot {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      border: 1px solid var(--panel-border);
+    }
+    .source-icon .label { font-size: 11px; color: var(--muted); }
+
+    /* Legend */
+    .legend {
+      margin-top: 16px;
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .legend-item { display: flex; align-items: center; gap: 6px; }
+    .legend-dot {
+      width: 10px; height: 10px; border-radius: 3px;
+    }
+    .legend-line {
+      width: 24px; height: 3px; border-radius: 2px;
+    }
+
+    /* Tooltip */
+    .tooltip {
+      position: absolute;
+      background: rgba(26, 35, 64, 0.95);
+      border: 1px solid var(--panel-border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 12px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s;
+      z-index: 50;
+      max-width: 220px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    }
+    .tooltip.show { opacity: 1; }
+    .tooltip .tt-title { font-weight: 600; margin-bottom: 4px; }
+    .tooltip .tt-row { color: var(--muted); line-height: 1.6; }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <h1>知识飞轮工作台 — 首页</h1>
+  <div class="header-right">
+    <span class="header-pill">今日重点: <strong>供应关系证据缺口</strong></span>
+    <span class="header-pill">待确认: <strong>2</strong></span>
+  </div>
+</div>
+
+<div class="main">
+  <!-- L3 Scene Strip -->
+  <div class="l3-strip" id="sceneStrip">
+    <div class="scene-card active" data-scene="all">
+      <div class="name">全部</div>
+      <div class="stats">5 对象 · 8 关系</div>
+    </div>
+    <div class="scene-card" data-scene="supplier-risk">
+      <div class="name">供应商风险</div>
+      <div class="stats">3 对象 · 4 关系</div>
+      <div class="gap">⚠ 1 缺口</div>
+    </div>
+    <div class="scene-card" data-scene="vehicle-impact">
+      <div class="name">车型影响</div>
+      <div class="stats">3 对象 · 3 关系</div>
+    </div>
+    <div class="scene-card" data-scene="policy">
+      <div class="name">政策适配</div>
+      <div class="stats">2 对象 · 2 关系</div>
+    </div>
+  </div>
+
+  <!-- Main Canvas -->
+  <div class="canvas-wrap">
+    <span class="canvas-label l2-label">L2 本体实例图谱</span>
+    <span class="canvas-label flow-label">↑ L1→L2 供给流</span>
+    <span class="canvas-label l1-label">L1 数据来源</span>
+    <canvas id="graphCanvas"></canvas>
+    <div class="tooltip" id="tooltip">
+      <div class="tt-title"></div>
+      <div class="tt-row"></div>
+    </div>
+
+    <!-- L1 Source Strip -->
+    <div class="l1-strip" id="sourceStrip">
+      <div class="source-icon" data-source="gsxt">
+        <div class="source-dot" style="background:#1a3a2a;border-color:#22c55e">🏢</div>
+        <span class="label">工商</span>
+      </div>
+      <div class="source-icon" data-source="bidding">
+        <div class="source-dot" style="background:#1a2a3a;border-color:#3b82f6">📋</div>
+        <span class="label">招投标</span>
+      </div>
+      <div class="source-icon" data-source="annual">
+        <div class="source-dot" style="background:#2a1a3a;border-color:#a78bfa">📊</div>
+        <span class="label">年报</span>
+      </div>
+      <div class="source-icon" data-source="news">
+        <div class="source-dot" style="background:#3a2a1a;border-color:#f59e0b">📰</div>
+        <span class="label">新闻</span>
+      </div>
+      <div class="source-icon" data-source="gov">
+        <div class="source-dot" style="background:#1a3a3a;border-color:#06b6d4">🏛️</div>
+        <span class="label">政策库</span>
+      </div>
+      <div class="source-icon" data-source="manual">
+        <div class="source-dot" style="background:#2a2a2a;border-color:#8b9cc0">✍️</div>
+        <span class="label">人工录入</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Legend -->
+  <div class="legend">
+    <div class="legend-item"><div class="legend-line" style="background:var(--green)"></div> 来源健康</div>
+    <div class="legend-item"><div class="legend-line" style="background:var(--amber)"></div> 部分缺失</div>
+    <div class="legend-item"><div class="legend-line" style="background:var(--red)"></div> 来源异常</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--brand)"></div> 实体节点</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--purple)"></div> 场景色点</div>
+    <div class="legend-item"><span style="font-size:14px">⚙</span> Logic 徽章</div>
+    <div class="legend-item"><span style="opacity:0.5">● 粒子动画 = 数据流入</span></div>
+  </div>
+</div>
+
+<script>
+// ─── Data Model ───
+const entities = [
+  { id: 'company', name: '企业', count: 2847, x: 0.2, y: 0.22, rules: 3, action: 'partial', scenes: ['all','supplier-risk','vehicle-impact'], color: '#3b82f6' },
+  { id: 'part', name: '零部件', count: 12340, x: 0.5, y: 0.18, rules: 1, action: 'full', scenes: ['all','supplier-risk','vehicle-impact'], color: '#06b6d4' },
+  { id: 'vehicle', name: '车型', count: 3200, x: 0.78, y: 0.22, rules: 0, action: 'none', scenes: ['all','vehicle-impact','policy'], color: '#a78bfa' },
+  { id: 'risk', name: '风险事件', count: 891, x: 0.25, y: 0.52, rules: 2, action: 'partial', scenes: ['all','supplier-risk'], color: '#ef4444' },
+  { id: 'policy', name: '政策', count: 456, x: 0.62, y: 0.52, rules: 1, action: 'none', scenes: ['all','policy'], color: '#22c55e' },
+];
+
+const relations = [
+  { from: 'company', to: 'part', label: '供应', count: 8900, scenes: ['all','supplier-risk','vehicle-impact'] },
+  { from: 'part', to: 'vehicle', label: '适配', count: 15200, scenes: ['all','vehicle-impact'] },
+  { from: 'company', to: 'risk', label: '关联', count: 2100, scenes: ['all','supplier-risk'] },
+  { from: 'risk', to: 'vehicle', label: '影响', count: 670, scenes: ['all','supplier-risk','vehicle-impact'] },
+  { from: 'policy', to: 'vehicle', label: '适用', count: 1200, scenes: ['all','policy'] },
+];
+
+// source → entity supply flows
+const supplyFlows = [
+  { source: 'gsxt', entity: 'company', health: 'green', freshness: 0.8, contribution: 0.9 },
+  { source: 'bidding', entity: 'company', health: 'green', freshness: 0.5, contribution: 0.4 },
+  { source: 'annual', entity: 'company', health: 'amber', freshness: 0.2, contribution: 0.3 },
+  { source: 'bidding', entity: 'part', health: 'green', freshness: 0.6, contribution: 0.7 },
+  { source: 'news', entity: 'part', health: 'amber', freshness: 0.9, contribution: 0.2 },
+  { source: 'gsxt', entity: 'part', health: 'green', freshness: 0.4, contribution: 0.3 },
+  { source: 'annual', entity: 'vehicle', health: 'green', freshness: 0.3, contribution: 0.5 },
+  { source: 'gov', entity: 'vehicle', health: 'green', freshness: 0.4, contribution: 0.4 },
+  { source: 'news', entity: 'risk', health: 'amber', freshness: 0.95, contribution: 0.8 },
+  { source: 'gsxt', entity: 'risk', health: 'red', freshness: 0.1, contribution: 0.2 },
+  { source: 'gov', entity: 'policy', health: 'green', freshness: 0.3, contribution: 0.9 },
+  { source: 'manual', entity: 'policy', health: 'green', freshness: 0.1, contribution: 0.3 },
+];
+
+// ─── Canvas Setup ───
+const canvas = document.getElementById('graphCanvas');
+const ctx = canvas.getContext('2d');
+let W, H, graphH;
+let dpr = window.devicePixelRatio || 1;
+let activeScene = 'all';
+let hoverEntity = null;
+let hoverSource = null;
+let particles = [];
+let animFrame;
+
+function resize() {
+  const rect = canvas.parentElement.getBoundingClientRect();
+  W = rect.width;
+  H = rect.height;
+  graphH = H - 90; // subtract L1 strip height
+  canvas.width = W * dpr;
+  canvas.height = H * dpr;
+  canvas.style.width = W + 'px';
+  canvas.style.height = H + 'px';
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  initParticles();
+}
+
+// ─── Particles ───
+function initParticles() {
+  particles = [];
+  supplyFlows.forEach(flow => {
+    const count = Math.ceil(3 + flow.contribution * 4);
+    for (let i = 0; i < count; i++) {
+      particles.push({
+        flow,
+        t: Math.random(),
+        speed: 0.002 + flow.freshness * 0.006,
+      });
+    }
+  });
+}
+
+// ─── Source positions (mapped from DOM) ───
+function getSourcePos(sourceId) {
+  const el = document.querySelector(`[data-source="${sourceId}"]`);
+  if (!el) return { x: W/2, y: graphH };
+  const rect = el.getBoundingClientRect();
+  const parentRect = canvas.parentElement.getBoundingClientRect();
+  return {
+    x: rect.left - parentRect.left + rect.width / 2,
+    y: graphH + 10
+  };
+}
+
+function getEntityPos(entityId) {
+  const e = entities.find(n => n.id === entityId);
+  if (!e) return { x: W/2, y: graphH/2 };
+  return { x: e.x * W, y: e.y * graphH };
+}
+
+// ─── Drawing ───
+function isVisible(scenes) {
+  return activeScene === 'all' || scenes.includes(activeScene);
+}
+
+function getFlowColor(health) {
+  if (health === 'green') return '#22c55e';
+  if (health === 'amber') return '#f59e0b';
+  return '#ef4444';
+}
+
+function drawRelations() {
+  relations.forEach(rel => {
+    const from = getEntityPos(rel.from);
+    const to = getEntityPos(rel.to);
+    const visible = isVisible(rel.scenes);
+    const alpha = visible ? 0.6 : 0.1;
+    const width = Math.max(1, Math.min(4, rel.count / 5000));
+
+    ctx.beginPath();
+    ctx.strokeStyle = `rgba(139, 156, 192, ${alpha})`;
+    ctx.lineWidth = width;
+    ctx.moveTo(from.x, from.y);
+    ctx.lineTo(to.x, to.y);
+    ctx.stroke();
+
+    // Arrow
+    if (visible) {
+      const angle = Math.atan2(to.y - from.y, to.x - from.x);
+      const mx = (from.x + to.x) / 2;
+      const my = (from.y + to.y) / 2;
+      ctx.beginPath();
+      ctx.fillStyle = `rgba(139, 156, 192, ${alpha})`;
+      ctx.moveTo(mx + 8 * Math.cos(angle), my + 8 * Math.sin(angle));
+      ctx.lineTo(mx - 5 * Math.cos(angle) + 4 * Math.sin(angle), my - 5 * Math.sin(angle) - 4 * Math.cos(angle));
+      ctx.lineTo(mx - 5 * Math.cos(angle) - 4 * Math.sin(angle), my - 5 * Math.sin(angle) + 4 * Math.cos(angle));
+      ctx.fill();
+
+      // Label
+      ctx.fillStyle = `rgba(139, 156, 192, 0.8)`;
+      ctx.font = '11px -apple-system, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(rel.label, mx, my - 8);
+    }
+  });
+}
+
+function drawEntities() {
+  entities.forEach(e => {
+    const pos = getEntityPos(e.id);
+    const visible = isVisible(e.scenes);
+    const isHover = hoverEntity === e.id;
+    const alpha = visible ? 1 : 0.25;
+    const radius = 32 + Math.min(16, e.count / 1000);
+
+    // Glow on hover
+    if (isHover) {
+      ctx.beginPath();
+      const grad = ctx.createRadialGradient(pos.x, pos.y, radius, pos.x, pos.y, radius + 20);
+      grad.addColorStop(0, e.color + '40');
+      grad.addColorStop(1, 'transparent');
+      ctx.fillStyle = grad;
+      ctx.arc(pos.x, pos.y, radius + 20, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Node circle
+    ctx.beginPath();
+    ctx.arc(pos.x, pos.y, radius, 0, Math.PI * 2);
+    ctx.fillStyle = hexToRgba(e.color, 0.15 * alpha);
+    ctx.fill();
+    ctx.strokeStyle = hexToRgba(e.color, 0.7 * alpha);
+    ctx.lineWidth = isHover ? 2.5 : 1.5;
+    ctx.stroke();
+
+    // Name + count
+    ctx.fillStyle = hexToRgba('#e8ecf4', alpha);
+    ctx.font = 'bold 13px -apple-system, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(e.name, pos.x, pos.y - 4);
+    ctx.font = '11px -apple-system, sans-serif';
+    ctx.fillStyle = hexToRgba('#8b9cc0', alpha);
+    ctx.fillText(`${(e.count).toLocaleString()} 实例`, pos.x, pos.y + 12);
+
+    // Logic badge
+    if (e.rules > 0 && visible) {
+      ctx.font = '10px -apple-system, sans-serif';
+      ctx.fillStyle = '#f59e0b';
+      ctx.fillText(`⚙${e.rules}`, pos.x + radius - 4, pos.y - radius + 10);
+    }
+
+    // Action glow (bottom arc)
+    if (visible) {
+      ctx.beginPath();
+      ctx.arc(pos.x, pos.y, radius + 4, 0.3 * Math.PI, 0.7 * Math.PI);
+      ctx.strokeStyle = e.action === 'full' ? '#22c55e80' : e.action === 'partial' ? '#22c55e40' : '#8b9cc020';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+    }
+
+    // Scene color dots
+    if (visible) {
+      const sceneColors = { 'supplier-risk': '#ef4444', 'vehicle-impact': '#3b82f6', 'policy': '#22c55e' };
+      const dots = e.scenes.filter(s => s !== 'all');
+      dots.forEach((s, i) => {
+        ctx.beginPath();
+        ctx.arc(pos.x - (dots.length - 1) * 5 + i * 10, pos.y + radius + 12, 3, 0, Math.PI * 2);
+        ctx.fillStyle = sceneColors[s] || '#8b9cc0';
+        ctx.fill();
+      });
+    }
+  });
+}
+
+function drawSupplyFlows() {
+  supplyFlows.forEach(flow => {
+    const entityNode = entities.find(e => e.id === flow.entity);
+    if (!entityNode) return;
+
+    const visible = isVisible(entityNode.scenes);
+    const isHighlightedByEntity = hoverEntity === flow.entity;
+    const isHighlightedBySource = hoverSource === flow.source;
+    const highlighted = isHighlightedByEntity || isHighlightedBySource;
+
+    // In ALL mode, only show top 3 per entity
+    if (activeScene === 'all' && !highlighted) {
+      const entityFlows = supplyFlows
+        .filter(f => f.entity === flow.entity)
+        .sort((a, b) => b.contribution - a.contribution);
+      const top3 = entityFlows.slice(0, 3);
+      if (!top3.includes(flow)) return;
+    }
+
+    if (!visible && !highlighted) return;
+
+    const src = getSourcePos(flow.source);
+    const dst = getEntityPos(flow.entity);
+    const color = getFlowColor(flow.health);
+    const width = 1 + flow.contribution * 3;
+    const alpha = highlighted ? 0.8 : (visible ? 0.35 : 0.08);
+
+    // Bezier curve
+    const cp1x = src.x;
+    const cp1y = src.y - (src.y - dst.y) * 0.3;
+    const cp2x = dst.x;
+    const cp2y = dst.y + (src.y - dst.y) * 0.3;
+
+    ctx.beginPath();
+    ctx.moveTo(src.x, src.y);
+    ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, dst.x, dst.y + 36);
+    ctx.strokeStyle = hexToRgba(color, alpha);
+    ctx.lineWidth = highlighted ? width + 0.5 : width;
+    ctx.stroke();
+
+    // Arrow at top
+    if (alpha > 0.2) {
+      ctx.beginPath();
+      ctx.moveTo(dst.x, dst.y + 36);
+      ctx.lineTo(dst.x - 3, dst.y + 42);
+      ctx.lineTo(dst.x + 3, dst.y + 42);
+      ctx.closePath();
+      ctx.fillStyle = hexToRgba(color, alpha);
+      ctx.fill();
+    }
+  });
+}
+
+function drawParticles() {
+  particles.forEach(p => {
+    const flow = p.flow;
+    const entityNode = entities.find(e => e.id === flow.entity);
+    if (!entityNode) return;
+
+    const visible = isVisible(entityNode.scenes);
+    const isHighlightedByEntity = hoverEntity === flow.entity;
+    const isHighlightedBySource = hoverSource === flow.source;
+    const highlighted = isHighlightedByEntity || isHighlightedBySource;
+
+    if (activeScene === 'all' && !highlighted) {
+      const entityFlows = supplyFlows
+        .filter(f => f.entity === flow.entity)
+        .sort((a, b) => b.contribution - a.contribution);
+      const top3 = entityFlows.slice(0, 3);
+      if (!top3.includes(flow)) return;
+    }
+
+    if (!visible && !highlighted) return;
+
+    const src = getSourcePos(flow.source);
+    const dst = getEntityPos(flow.entity);
+    const color = getFlowColor(flow.health);
+    const alpha = highlighted ? 0.9 : (visible ? 0.6 : 0.1);
+
+    // Bezier interpolation (1-t because particles go from src UP to dst)
+    const t = 1 - p.t;
+    const cp1x = src.x;
+    const cp1y = src.y - (src.y - dst.y) * 0.3;
+    const cp2x = dst.x;
+    const cp2y = dst.y + (src.y - dst.y) * 0.3;
+
+    const x = bezierPoint(src.x, cp1x, cp2x, dst.x, t);
+    const y = bezierPoint(src.y, cp1y, cp2y, dst.y + 36, t);
+
+    const size = highlighted ? 3 : 2;
+    ctx.beginPath();
+    ctx.arc(x, y, size, 0, Math.PI * 2);
+    ctx.fillStyle = hexToRgba(color, alpha);
+    ctx.fill();
+
+    // Glow
+    if (highlighted) {
+      ctx.beginPath();
+      ctx.arc(x, y, size + 3, 0, Math.PI * 2);
+      ctx.fillStyle = hexToRgba(color, 0.2);
+      ctx.fill();
+    }
+
+    // Update position
+    const speedMult = highlighted ? 1.5 : (activeScene !== 'all' ? 1.3 : 1);
+    p.t += p.speed * speedMult;
+    if (p.t > 1) p.t = 0;
+  });
+}
+
+function bezierPoint(p0, p1, p2, p3, t) {
+  const mt = 1 - t;
+  return mt*mt*mt*p0 + 3*mt*mt*t*p1 + 3*mt*t*t*p2 + t*t*t*p3;
+}
+
+function hexToRgba(hex, alpha) {
+  const r = parseInt(hex.slice(1,3), 16);
+  const g = parseInt(hex.slice(3,5), 16);
+  const b = parseInt(hex.slice(5,7), 16);
+  return `rgba(${r},${g},${b},${alpha})`;
+}
+
+// ─── Main Loop ───
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+  drawSupplyFlows();
+  drawRelations();
+  drawEntities();
+  drawParticles();
+  animFrame = requestAnimationFrame(draw);
+}
+
+// ─── Interaction ───
+canvas.addEventListener('mousemove', (e) => {
+  const rect = canvas.getBoundingClientRect();
+  const mx = e.clientX - rect.left;
+  const my = e.clientY - rect.top;
+
+  let found = null;
+  entities.forEach(ent => {
+    const pos = getEntityPos(ent.id);
+    const r = 32 + Math.min(16, ent.count / 1000);
+    const dist = Math.hypot(mx - pos.x, my - pos.y);
+    if (dist < r + 5) found = ent;
+  });
+
+  hoverEntity = found ? found.id : null;
+
+  const tooltip = document.getElementById('tooltip');
+  if (found) {
+    tooltip.querySelector('.tt-title').textContent = `${found.name} · ${found.count.toLocaleString()} 实例`;
+    const sources = supplyFlows.filter(f => f.entity === found.id);
+    const sourceNames = { gsxt:'工商', bidding:'招投标', annual:'年报', news:'新闻', gov:'政策库', manual:'人工录入' };
+    tooltip.querySelector('.tt-row').textContent = `数据来源: ${sources.map(s => sourceNames[s.source]).join('、')}`;
+    tooltip.style.left = (mx + 16) + 'px';
+    tooltip.style.top = (my - 10) + 'px';
+    tooltip.classList.add('show');
+    canvas.style.cursor = 'pointer';
+  } else {
+    tooltip.classList.remove('show');
+    canvas.style.cursor = 'default';
+  }
+});
+
+canvas.addEventListener('mouseleave', () => {
+  hoverEntity = null;
+  document.getElementById('tooltip').classList.remove('show');
+});
+
+// Source hover
+document.querySelectorAll('.source-icon').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    hoverSource = el.dataset.source;
+    document.querySelectorAll('.source-icon').forEach(s => s.classList.remove('highlight'));
+    el.classList.add('highlight');
+  });
+  el.addEventListener('mouseleave', () => {
+    hoverSource = null;
+    el.classList.remove('highlight');
+  });
+});
+
+// Scene switching
+document.querySelectorAll('.scene-card').forEach(card => {
+  card.addEventListener('click', () => {
+    document.querySelectorAll('.scene-card').forEach(c => c.classList.remove('active'));
+    card.classList.add('active');
+    activeScene = card.dataset.scene;
+  });
+  card.addEventListener('mouseenter', () => {
+    if (!card.classList.contains('active')) {
+      activeScene = card.dataset.scene;
+    }
+  });
+  card.addEventListener('mouseleave', () => {
+    const active = document.querySelector('.scene-card.active');
+    activeScene = active ? active.dataset.scene : 'all';
+  });
+});
+
+// ─── Init ───
+window.addEventListener('resize', resize);
+resize();
+draw();
+</script>
+</body>
+</html>

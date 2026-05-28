@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>认知工作台 §12 | 业务孪生系统</title>
+  <style>
+    :root {
+      /* 高级沉浸式深色主题 (Palantir Foundry风格) */
+      --bg: #0a0a0c;
+      --surface: #141417;
+      --surface-raised: #1e1e24;
+      --border: #2a2a35;
+      --border-light: #3f3f4e;
+      --text: #e2e2e8;
+      --muted: #8b949e;
+      --dim: #4b5563;
+
+      --brand: #2563eb; /* 科技蓝 */
+      --brand-soft: rgba(37, 99, 235, 0.15);
+      --brand-glow: 0 0 20px rgba(37, 99, 235, 0.3);
+
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.1);
+
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.1);
+
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.1);
+
+      --purple: #8b5cf6;
+      --cyan: #06b6d4;
+
+      --radius: 8px;
+      --card-radius: 12px;
+      --shadow: 0 10px 40px rgba(0,0,0,0.5);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; font-size: 14px; overflow-x: hidden; }
+
+    /* === 顶部导航 === */
+    .topbar {
+      position: sticky; top: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 24px;
+      background: rgba(10, 10, 12, 0.85); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-brand { display: flex; align-items: center; gap: 12px; }
+    .logo-cube {
+      width: 32px; height: 32px; border-radius: 6px;
+      background: linear-gradient(135deg, var(--brand), var(--cyan));
+      display: grid; place-items: center; font-weight: 800; font-size: 16px; color: #fff;
+      box-shadow: var(--brand-glow);
+    }
+    .topbar-brand h1 { font-size: 16px; font-weight: 600; letter-spacing: 0.5px; }
+
+    .status-pills { display: flex; gap: 10px; }
+    .status-pill {
+      padding: 6px 12px; border-radius: 99px; font-size: 12px; font-weight: 500;
+      background: var(--surface-raised); border: 1px solid var(--border);
+      display: flex; align-items: center; gap: 6px;
+    }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); }
+
+    /* === 主体布局 === */
+    .layout {
+      display: grid; grid-template-columns: 260px 1fr 320px; gap: 20px;
+      padding: 24px; height: calc(100vh - 60px);
+    }
+
+    /* 面板通用样式 */
+    .panel {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--card-radius);
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .panel-header {
+      padding: 16px 20px; border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, var(--surface-raised), var(--surface));
+    }
+    .panel-header h3 { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); }
+    .panel-body { padding: 20px; overflow-y: auto; flex: 1; }
+
+    /* === 侧边栏：引擎状态 === */
+    .engine-list { display: flex; flex-direction: column; gap: 12px; }
+    .engine-job {
+      padding: 12px; border-radius: var(--radius); background: var(--surface-raised);
+      border: 1px solid transparent; transition: 0.2s;
+    }
+    .engine-job:hover { border-color: var(--border-light); }
+    .job-title { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px; }
+    .job-title strong { color: #fff; }
+    .job-meta { font-size: 11px; color: var(--muted); }
+    .job-progress { margin-top: 8px; height: 4px; background: var(--bg); border-radius: 2px; overflow: hidden; }
+    .job-bar { height: 100%; background: var(--brand); box-shadow: var(--brand-glow); }
+
+    /* === 中间：图形工作区 === */
+    .workspace {
+      display: flex; flex-direction: column; gap: 20px;
+    }
+
+    /* 场景选择栏 (L3) */
+    .scene-strip {
+      display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px;
+    }
+    .scene-btn {
+      padding: 10px 16px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); color: var(--muted); cursor: pointer;
+      font-size: 13px; font-weight: 500; transition: all 0.2s; white-space: nowrap;
+    }
+    .scene-btn:hover { border-color: var(--border-light); color: var(--text); }
+    .scene-btn.active {
+      background: var(--brand-soft); border-color: var(--brand); color: var(--brand);
+      box-shadow: inset 0 0 0 1px var(--brand);
+    }
+
+    /* 核心SVG图谱 (L2) */
+    .graph-stage {
+      flex: 1; background: var(--bg); border: 1px solid var(--border); border-radius: var(--card-radius);
+      position: relative; overflow: hidden; min-height: 450px;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 30px 30px;
+      box-shadow: inset 0 0 60px rgba(0,0,0,0.8);
+    }
+    svg { width: 100%; height: 100%; }
+
+    /* SVG 元素动画 */
+    .graph-node, .graph-edge { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+    .dimmed { opacity: 0.15; filter: grayscale(100%); }
+    .graph-node { cursor: pointer; }
+    .node-rect { transition: 0.2s; }
+    .graph-node:hover .node-rect { stroke-width: 2; filter: brightness(1.2); }
+
+    /* 图谱悬浮提示 */
+    .tooltip {
+      position: absolute; display: none; background: rgba(20, 20, 23, 0.95);
+      border: 1px solid var(--border-light); border-radius: var(--radius);
+      padding: 12px 16px; font-size: 13px; z-index: 10;
+      box-shadow: var(--shadow); backdrop-filter: blur(8px); pointer-events: none;
+    }
+    .tooltip.show { display: block; }
+    .tp-title { font-weight: 600; color: #fff; margin-bottom: 6px; font-size: 14px; }
+    .tp-stat { display: flex; justify-content: space-between; gap: 20px; margin-bottom: 4px; color: var(--muted); }
+    .tp-stat span:last-child { color: var(--text); }
+
+    /* 数据源底座 (L1) */
+    .source-strip {
+      display: flex; gap: 12px; background: var(--surface);
+      padding: 16px; border: 1px solid var(--border); border-radius: var(--card-radius);
+    }
+    .src-pill {
+      flex: 1; padding: 10px; background: var(--bg); border: 1px solid var(--border);
+      border-radius: var(--radius); text-align: center; transition: 0.3s;
+    }
+    .src-pill h4 { font-size: 12px; color: var(--muted); font-weight: 500; margin-bottom: 4px; }
+    .src-pill .bar { height: 4px; background: var(--border-light); border-radius: 2px; overflow: hidden; margin-top: 8px;}
+    .src-pill .fill { height: 100%; background: var(--cyan); }
+
+    /* === 右侧：事实详情与治理飞轮 === */
+    .drawer-content { display: flex; flex-direction: column; gap: 24px; height: 100%; }
+
+    .entity-hero { margin-bottom: 16px; }
+    .entity-hero h2 { font-size: 24px; color: #fff; margin-bottom: 4px; }
+    .entity-hero p { color: var(--muted); font-size: 13px; }
+
+    .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+    .meta-box { background: var(--bg); border: 1px solid var(--border); padding: 12px; border-radius: var(--radius); }
+    .meta-box .val { font-size: 18px; font-weight: 600; color: #fff; }
+    .meta-box .lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; margin-top: 4px;}
+
+    .gap-alert {
+      background: var(--red-soft); border: 1px solid rgba(239, 68, 68, 0.3);
+      padding: 16px; border-radius: var(--radius); margin-bottom: 20px;
+    }
+    .gap-alert h4 { color: var(--red); font-size: 13px; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;}
+    .gap-alert p { color: var(--text); font-size: 12px; line-height: 1.4; opacity: 0.9; }
+
+    /* 飞轮按钮 */
+    .action-btn {
+      width: 100%; padding: 12px; border-radius: var(--radius); border: 1px solid var(--border-light);
+      background: var(--surface-raised); color: var(--text); font-size: 13px; font-weight: 500;
+      cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+      transition: 0.2s; margin-bottom: 8px;
+    }
+    .action-btn:hover { background: var(--border); border-color: var(--muted); }
+    .action-btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+    .action-btn.primary:hover { background: #1d4ed8; }
+
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="topbar-brand">
+      <div class="logo-cube">H</div>
+      <div>
+        <h1>Dintal Harvest | Cognitive Workbench</h1>
+        <div style="font-size: 11px; color: var(--muted); margin-top: 2px;">Automotive Ontology V1.3</div>
+      </div>
+    </div>
+    <div class="status-pills">
+      <div class="status-pill"><div class="dot"></div>L0 Registry: Connected</div>
+      <div class="status-pill">Perspective: Platform Flywheel</div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- Left Sidebar: Async Engine Status -->
+    <aside class="panel">
+      <div class="panel-header"><h3>Flywheel Engines</h3></div>
+      <div class="panel-body engine-list">
+        <div class="engine-job">
+          <div class="job-title"><strong>Review Bottleneck Sweep</strong><span style="color:var(--brand)">Active</span></div>
+          <div class="job-meta">Extracting gaps from rejected facts...</div>
+          <div class="job-progress"><div class="job-bar" style="width: 65%;"></div></div>
+        </div>
+        <div class="engine-job">
+          <div class="job-title"><strong>Query Miss Analyzer</strong><span style="color:var(--green)">Done</span></div>
+          <div class="job-meta">Generated 430 new dataset rows</div>
+        </div>
+        <div class="engine-job">
+          <div class="job-title"><strong>Ontology Conflict Engine</strong><span style="color:var(--amber)">Pending</span></div>
+          <div class="job-meta">Awaiting compute slot</div>
+        </div>
+
+        <h3 style="font-size: 11px; color: var(--muted); text-transform: uppercase; margin: 24px 0 12px; letter-spacing: 1px;">Governance Datasets</h3>
+        <div style="background: var(--bg); border: 1px solid var(--border); padding: 12px; border-radius: var(--radius); font-size: 12px;">
+          <div style="color: #fff; margin-bottom: 4px; font-weight: 500;">Q2 Query Failure DB</div>
+          <div style="color: var(--muted); display: flex; justify-content: space-between;">
+            <span>Scope: Anonymized</span>
+            <span style="color: var(--cyan)">1,204 rows</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Center: Main Workspace -->
+    <main class="workspace">
+      <!-- L3: Business Scenes (Filters) -->
+      <div class="scene-strip">
+        <button class="scene-btn active" data-filter="all">World View (All)</button>
+        <button class="scene-btn" data-filter="supplier">供应链风险 (Supplier Risk)</button>
+        <button class="scene-btn" data-filter="policy">政策适配 (Policy Match)</button>
+        <button class="scene-btn" data-filter="recall">缺陷召回 (Recall Impact)</button>
+      </div>
+
+      <!-- L2: Ontology Graph Canvas -->
+      <div class="graph-stage" id="graphContainer">
+        <!-- SVG injected by JS -->
+        <div class="tooltip" id="tooltip"></div>
+      </div>
+
+      <!-- L1: Data Sources -->
+      <div class="source-strip">
+        <div class="src-pill" data-src="supplier,recall">
+          <h4>工商企查</h4><div style="color:#fff;font-weight:600">89% Cov</div>
+          <div class="bar"><div class="fill" style="width: 89%"></div></div>
+        </div>
+        <div class="src-pill" data-src="supplier">
+          <h4>招投标库</h4><div style="color:#fff;font-weight:600">62% Cov</div>
+          <div class="bar"><div class="fill" style="width: 62%"></div></div>
+        </div>
+        <div class="src-pill" data-src="policy">
+          <h4>发改委政令</h4><div style="color:var(--amber);font-weight:600">21% Cov</div>
+          <div class="bar"><div class="fill" style="background:var(--amber);width: 21%"></div></div>
+        </div>
+        <div class="src-pill" data-src="recall">
+          <h4>车质网宣告</h4><div style="color:#fff;font-weight:600">95% Cov</div>
+          <div class="bar"><div class="fill" style="background:var(--green);width: 95%"></div></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Right Drawer: Drilldown & Action -->
+    <aside class="panel">
+      <div class="panel-header"><h3>Entity / Gap Detail</h3></div>
+      <div class="panel-body" id="drawerContent">
+        <!-- Default State -->
+        <div style="text-align: center; color: var(--muted); margin-top: 100px; font-size: 13px;">
+          Select a node or dashed edge in the graph<br>to inspect capability gaps and trigger governance.
+        </div>
+      </div>
+    </aside>
+  </div>
+
+<script>
+// --- Graph Data (Simulating Ontology L2) ---
+const nodes = [
+  { id: 'Company', label: 'Company (企业)', x: 200, y: 150, scenes: ['supplier','recall'], instances: '12.4k', quality: 0.91, color: '#2563eb' },
+  { id: 'Part', label: 'Part (零部件)', x: 450, y: 150, scenes: ['supplier','recall'], instances: '42.1k', quality: 0.85, color: '#8b5cf6' },
+  { id: 'Vehicle', label: 'Model (车型)', x: 700, y: 150, scenes: ['recall','policy'], instances: '850', quality: 0.98, color: '#10b981' },
+  { id: 'Risk', label: 'RiskEvent (风险)', x: 325, y: 320, scenes: ['supplier'], instances: '3.2k', quality: 0.65, color: '#ef4444' },
+  { id: 'Policy', label: 'GovPolicy (政策)', x: 600, y: 320, scenes: ['policy'], instances: '124', quality: 0.21, color: '#f59e0b' }
+];
+
+const edges = [
+  { source: 'Company', target: 'Part', label: 'supplies', scenes: ['supplier'], gap: false },
+  { source: 'Part', target: 'Vehicle', label: 'equipped_on', scenes: ['recall'], gap: false },
+  { source: 'Company', target: 'Risk', label: 'involved_in', scenes: ['supplier'], gap: true, gapDesc: 'DataGap: "供应商等级"证据严重不足' },
+  { source: 'Vehicle', target: 'policy', label: 'eligible_for', scenes: ['policy'], gap: true, gapDesc: 'OntologyGap: 缺乏"区域补贴"属性定义' },
+  { source: 'Company', target: 'Vehicle', label: 'manufactures', scenes: ['recall'], gap: false }
+];
+
+// --- Render SVG ---
+function renderSVG() {
+  const container = document.getElementById('graphContainer');
+  const w = container.clientWidth;
+  const h = container.clientHeight;
+
+  let svgHtml = `<svg viewBox="0 0 ${w} ${h}">
+    <defs>
+      <!-- Standard Arrow -->
+      <marker id="arrow" viewBox="0 0 10 10" refX="28" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#8b949e"/>
+      </marker>
+      <!-- Gap Arrow -->
+      <marker id="arrow-gap" viewBox="0 0 10 10" refX="28" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#f59e0b"/>
+      </marker>
+      <filter id="glow"><feGaussianBlur stdDeviation="4" result="coloredBlur"/><feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>`;
+
+  // Render Edges
+  edges.forEach((e, idx) => {
+    const src = nodes.find(n => n.id === e.source);
+    const tgt = nodes.find(n => n.id === e.target);
+    // Find centers
+    const x1 = src.x; const y1 = src.y;
+    const x2 = tgt.x || tgt.x; const y2 = tgt.y; // handle case mismatch safely based on hardcoded data
+
+    if(!tgt) return; // safety
+
+    const stroke = e.gap ? '#f59e0b' : '#3f3f4e';
+    const dash = e.gap ? 'stroke-dasharray="6,4" stroke-width="2"' : 'stroke-width="1.5"';
+    const marker = e.gap ? 'url(#arrow-gap)' : 'url(#arrow)';
+
+    svgHtml += `<g class="graph-edge" data-scenes="${e.scenes.join(',')}" onclick="selectEdge(${idx})">
+      <path d="M ${x1} ${y1} L ${tgt.x} ${tgt.y}" stroke="${stroke}" ${dash} fill="none" marker-end="${marker}"/>
+      <rect x="${(x1+tgt.x)/2 - 40}" y="${(y1+tgt.y)/2 - 10}" width="80" height="20" fill="#141417" rx="4" stroke="${stroke}" stroke-width="1"></rect>
+      <text x="${(x1+tgt.x)/2}" y="${(y1+tgt.y)/2 + 4}" fill="${e.gap ? '#f59e0b' : '#8b949e'}" font-size="11" text-anchor="middle">${e.label}</text>
+    </g>`;
+  });
+
+  // Render Nodes
+  nodes.forEach((n, idx) => {
+    const rx = 100; const ry = 40; // width height half
+    svgHtml += `<g class="graph-node" data-scenes="${n.scenes.join(',')}" onclick="selectNode(${idx})"
+      onmousemove="showTip(event, ${idx})" onmouseout="hideTip()">
+      <rect class="node-rect" x="${n.x - rx}" y="${n.y - ry}" width="${rx*2}" height="${ry*2}" rx="8"
+        fill="#1e1e24" stroke="${n.color}" stroke-opacity="0.8" stroke-width="1"/>
+      <!-- Quality Indicator Strip -->
+      <rect x="${n.x - rx}" y="${n.y + ry - 4}" width="${rx*2}" height="4" fill="${n.color}" opacity="0.3"/>
+      <rect x="${n.x - rx}" y="${n.y + ry - 4}" width="${rx*2 * n.quality}" height="4" fill="${n.color}"/>
+
+      <text x="${n.x}" y="${n.y - 4}" fill="#e2e2e8" font-size="14" font-weight="600" text-anchor="middle">${n.id}</text>
+      <text x="${n.x}" y="${n.y + 16}" fill="#8b949e" font-size="11" text-anchor="middle">${n.label}</text>
+    </g>`;
+  });
+
+  svgHtml += `</svg>`;
+  container.innerHTML += svgHtml;
+}
+
+// --- Interaction Logic ---
+const tooltip = document.getElementById('tooltip');
+
+function showTip(e, nodeIdx) {
+  const n = nodes[nodeIdx];
+  tooltip.innerHTML = `
+    <div class="tp-title">${n.label}</div>
+    <div class="tp-stat"><span>Instances:</span><span>${n.instances}</span></div>
+    <div class="tp-stat"><span>Data Quality:</span><span style="color:${n.quality > 0.8 ? '#10b981' : '#f59e0b'}">${(n.quality*100).toFixed(0)}% Cov</span></div>
+  `;
+  tooltip.style.left = (e.offsetX + 15) + 'px';
+  tooltip.style.top = (e.offsetY + 15) + 'px';
+  tooltip.classList.add('show');
+}
+function hideTip() { tooltip.classList.remove('show'); }
+
+function selectNode(idx) {
+  const n = nodes[idx];
+  const qColor = n.quality > 0.8 ? 'var(--green)' : 'var(--amber)';
+  document.getElementById('drawerContent').innerHTML = `
+    <div class="entity-hero">
+      <h2>${n.id}</h2><p>${n.label}</p>
+    </div>
+    <div class="meta-grid">
+      <div class="meta-box"><div class="val">${n.instances}</div><div class="lbl">Materialized Facts</div></div>
+      <div class="meta-box"><div class="val" style="color:${qColor}">${(n.quality*100).toFixed(0)}%</div><div class="lbl">Evidence Coverage</div></div>
+    </div>
+    <div style="border-top: 1px solid var(--border); padding-top: 16px;">
+      <h3 style="font-size:12px; color:var(--muted); margin-bottom:12px; text-transform:uppercase;">Property Governance</h3>
+      <div class="action-btn"><span>Registration Number</span> <span style="color:var(--green)">99%</span></div>
+      <div class="action-btn"><span>Legal Rep.</span> <span style="color:var(--green)">95%</span></div>
+      <div class="action-btn" style="border-color:var(--amber)"><span>Shareholder Struct.</span> <span style="color:var(--amber)">45%</span></div>
+    </div>
+  `;
+}
+
+function selectEdge(idx) {
+  const e = edges[idx];
+  if(!e.gap) {
+    document.getElementById('drawerContent').innerHTML = `
+      <div class="entity-hero">
+        <h2>${e.label}</h2><p>Relationship: ${e.source} → ${e.target}</p>
+      </div>
+      <div class="meta-box" style="margin-top:20px; text-align:center"><div class="val" style="color:var(--green)">Healthy</div><div class="lbl">No significant gaps detected</div></div>
+    `;
+    return;
+  }
+
+  // Gap State
+  document.getElementById('drawerContent').innerHTML = `
+    <div class="entity-hero">
+      <h2>${e.label}</h2><p>Relationship: ${e.source} → ${e.target}</p>
+    </div>
+    <div class="gap-alert">
+      <h4>⚠ Capability Gap Detected</h4>
+      <p>${e.gapDesc}</p>
+      <div style="margin-top:8px; font-size:11px; opacity:0.7">Source: Review Bottleneck Sweep (2026-05-28)</div>
+    </div>
+    <h3 style="font-size:12px; color:var(--muted); margin-bottom:12px; text-transform:uppercase;">Governance Actions</h3>
+    <button class="action-btn primary" onclick="alert('Bridge to §03 Ontology Design Flow...')">Route to Ontology Refinement (§03) →</button>
+    <button class="action-btn" onclick="alert('Creating Data Supply Task...')">Request Data Supply Runner (§06) →</button>
+  `;
+}
+
+// --- Filtering ---
+document.querySelectorAll('.scene-btn').forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    // UI Update
+    document.querySelectorAll('.scene-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+
+    // Dim SVG Elements
+    document.querySelectorAll('.graph-node, .graph-edge').forEach(el => {
+      if(filter === 'all' || el.dataset.scenes.includes(filter)) {
+        el.classList.remove('dimmed');
+      } else {
+        el.classList.add('dimmed');
+      }
+    });
+
+    // Dim L1 Sources
+    document.querySelectorAll('.src-pill').forEach(el => {
+      if(filter === 'all' || el.dataset.src.includes(filter)) {
+        el.classList.remove('dimmed');
+      } else {
+        el.classList.add('dimmed');
+      }
+    });
+  });
+});
+
+// Init
+window.onload = renderSVG;
+window.onresize = () => { document.getElementById('graphContainer').innerHTML = '<div class="tooltip" id="tooltip"></div>'; renderSVG(); };
+
+</script>
+</body>
+</html>

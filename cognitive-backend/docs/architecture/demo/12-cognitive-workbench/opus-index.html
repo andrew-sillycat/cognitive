@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>§12 知识飞轮工作台 — 业务孪生总览</title>
+<style>
+:root {
+  --bg:#f4f6fa; --surface:#fff; --border:#e2e6ee;
+  --text:#1a2035; --muted:#6b7a94; --dim:#a0aec0;
+  --brand:#3b6df5; --brand-soft:#edf2ff; --brand-glow:rgba(59,109,245,.12);
+  --green:#22a861; --green-soft:#e8f8ef;
+  --amber:#e5850b; --amber-soft:#fff6e5;
+  --red:#e03e3e; --red-soft:#fdeaea;
+  --purple:#7c4dff; --purple-soft:#f3edff;
+  --scene-a:#e03e3e; --scene-b:#3b6df5; --scene-c:#22a861; --scene-d:#e5850b;
+  --radius:14px; --shadow:0 8px 32px rgba(20,30,60,.07);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);line-height:1.5}
+
+/* === TOP BAR === */
+.topbar{
+  position:sticky;top:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 28px;
+  background:rgba(255,255,255,.88);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+}
+.topbar-brand{display:flex;align-items:center;gap:10px}
+.topbar-brand .icon{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#3b6df5,#22a861);display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px}
+.topbar-brand h1{font-size:16px;font-weight:700}
+.topbar-meta{display:flex;gap:8px;font-size:12px;color:var(--muted)}
+.topbar-meta span{padding:5px 10px;border-radius:99px;border:1px solid var(--border);background:#fff}
+
+/* === TABS === */
+.tabs{display:flex;gap:6px;padding:0 28px 10px;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.tab-btn{padding:8px 14px;border:1px solid var(--border);border-radius:99px;background:#fff;color:var(--muted);font-size:13px;font-weight:600;cursor:pointer;transition:.2s}
+.tab-btn:hover{border-color:var(--brand);color:var(--brand)}
+.tab-btn.active{background:var(--brand);color:#fff;border-color:var(--brand);box-shadow:0 4px 14px rgba(59,109,245,.25)}
+
+/* === LAYOUT === */
+.layout{display:grid;grid-template-columns:240px 1fr 300px;gap:16px;padding:16px 28px 40px}
+@media(max-width:1200px){.layout{grid-template-columns:1fr}.sidebar,.drawer{display:none}}
+
+.sidebar,.drawer{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;position:sticky;top:110px;height:calc(100vh - 130px);overflow-y:auto}
+.sidebar h3,.drawer h3{font-size:14px;margin-bottom:12px}
+
+/* === PAGES === */
+.page{display:none}.page.active{display:block}
+
+/* === HOME TOP BAR === */
+.home-top-bar{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.htb-item{flex:1;min-width:200px;padding:10px 14px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);font-size:12px}
+.htb-item strong{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px}
+.htb-item span{color:var(--text);font-weight:500}
+.htb-alert{border-color:var(--amber);background:var(--amber-soft)}
+
+/* === TWIN GRAPH CONTAINER === */
+.twin-graph-container{background:var(--surface);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+
+/* === L3 SCENE BAR === */
+.scene-bar{display:flex;gap:8px;padding:14px 18px;border-bottom:1px solid var(--border);overflow-x:auto;background:linear-gradient(180deg,#fafbfe,#fff)}
+.scene-card{flex:0 0 auto;padding:10px 14px;border-radius:12px;border:2px solid var(--border);background:#fff;cursor:pointer;transition:all .25s ease;min-width:130px;position:relative}
+.scene-card:hover{border-color:var(--sc-color,var(--brand));box-shadow:0 4px 16px rgba(59,109,245,.1)}
+.scene-card.active{border-color:var(--brand);background:var(--brand-soft);box-shadow:0 4px 16px var(--brand-glow)}
+.scene-card.active .sc-name{color:var(--brand)}
+.scene-all{border-color:var(--brand)}
+.sc-name{font-size:13px;font-weight:700;margin-bottom:3px}
+.sc-stats{font-size:11px;color:var(--muted)}
+.sc-gap{font-size:11px;color:var(--amber);margin-top:2px}
+.sc-gap.sc-ok{color:var(--green)}
+
+/* === L2 GRAPH AREA === */
+.graph-area{position:relative;min-height:380px;padding:20px;background:radial-gradient(ellipse at 30% 40%,rgba(59,109,245,.03),transparent 50%),radial-gradient(ellipse at 70% 60%,rgba(34,168,97,.03),transparent 50%),#fcfdff}
+#graphSvg{width:100%;height:400px}
+.graph-area .node-tooltip{position:absolute;display:none;padding:10px 14px;background:#fff;border:1px solid var(--border);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.1);font-size:12px;pointer-events:none;z-index:10;max-width:220px}
+.graph-area .node-tooltip.show{display:block}
+
+/* === L1 SOURCE BAR === */
+.source-bar{display:flex;gap:12px;padding:12px 18px;border-top:1px solid var(--border);background:linear-gradient(0deg,#f8f9fc,#fff);overflow-x:auto}
+.src-item{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;border:1px solid var(--border);background:#fff;font-size:12px;transition:opacity .3s,transform .3s}
+.src-item.dimmed{opacity:.3;transform:scale(.95)}
+.src-icon{font-size:14px}
+.src-name{font-weight:600;color:var(--text)}
+.src-rate{color:var(--muted)}
+
+/* === HOME BOTTOM === */
+.home-bottom{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:900px){.home-bottom{grid-template-columns:1fr}}
+.risk-cards{display:flex;flex-direction:column;gap:8px}
+.risk-card{padding:12px 16px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface);font-size:13px}
+.risk-card strong{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.4px;margin-bottom:3px}
+.risk-warn{border-left:3px solid var(--amber)}
+.risk-warn strong{color:var(--amber)}
+.risk-bad{border-left:3px solid var(--red)}
+.risk-bad strong{color:var(--red)}
+.risk-info{border-left:3px solid var(--brand)}
+.risk-info strong{color:var(--brand)}
+.role-entry{display:flex;flex-direction:column;gap:8px}
+.role-btn{padding:12px 16px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface);font-size:13px;font-weight:600;cursor:pointer;transition:.2s}
+.role-btn:hover{border-color:var(--brand);background:var(--brand-soft);color:var(--brand)}
+
+/* === PLACEHOLDER PAGE === */
+.placeholder-page{padding:60px 40px;text-align:center;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius)}
+.placeholder-page h2{margin-bottom:8px}
+.placeholder-page p{color:var(--muted);font-size:14px}
+
+/* === FIRST-TIME ANIMATION === */
+@keyframes pulseScene{0%,100%{box-shadow:0 0 0 0 rgba(59,109,245,0)}50%{box-shadow:0 0 0 6px rgba(59,109,245,.15)}}
+.scene-card.pulse{animation:pulseScene 1s ease 2}
+
+/* === SVG GRAPH STYLES === */
+.graph-node{cursor:pointer;transition:opacity .4s,transform .3s}
+.graph-node.dimmed{opacity:.2}
+.graph-node text{font-family:inherit}
+.graph-edge{transition:opacity .4s}
+.graph-edge.dimmed{opacity:.1}
+.graph-edge line,.graph-edge path{stroke-linecap:round}
+.scene-dot{transition:opacity .3s}
+
+/* === L1↔L2 LINK LINES === */
+.link-layer path{fill:none;stroke:#3b6df5;stroke-opacity:.6;stroke-linecap:round;transition:opacity .3s}
+.link-layer .link-label{font-size:10px;fill:#3b6df5;font-weight:700;text-anchor:middle}
+.link-layer .link-bubble{fill:#edf2ff;stroke:#3b6df5;stroke-width:1}
+@keyframes drawLine{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
+.link-layer path.animate{animation:drawLine .3s ease forwards}
+.src-item{cursor:pointer}
+.src-item.active-link{border-color:var(--brand);background:var(--brand-soft);box-shadow:0 2px 8px rgba(59,109,245,.2)}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-brand"><div class="icon">智</div><h1>知识飞轮工作台</h1></div>
+  <div class="topbar-meta">
+    <span>汽车风险本体 v1.3</span>
+    <span>供应链风险</span>
+    <span>业务负责人</span>
+  </div>
+</header>
+<nav class="tabs">
+  <button class="tab-btn active" data-page="home">首页</button>
+  <button class="tab-btn" data-page="problem">业务问题</button>
+  <button class="tab-btn" data-page="capability">能力运营</button>
+  <button class="tab-btn" data-page="ontology">本体共创</button>
+  <button class="tab-btn" data-page="lineage">可信链路</button>
+  <button class="tab-btn" data-page="governance">飞轮治理</button>
+</nav>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main>
+    <!-- HOME PAGE -->
+    <section class="page active" id="home">
+      <!-- Top narrow bar -->
+      <div class="home-top-bar">
+        <div class="htb-item"><strong>平台价值</strong><span>从业务问题出发，看能力、事实、证据、缺口和治理动作</span></div>
+        <div class="htb-item htb-alert"><strong>今日重点</strong><span>供应商风险识别有 2 个高优缺口</span></div>
+        <div class="htb-item"><strong>待确认</strong><span>2 字段口径 · 1 关系定义 · 3 冲突事实</span></div>
+      </div>
+
+      <!-- Business Twin Graph -->
+      <div class="twin-graph-container">
+        <!-- L3 Scene Cards -->
+        <div class="scene-bar">
+          <div class="scene-card scene-all active" data-scene="all">
+            <div class="sc-name">全部</div>
+            <div class="sc-stats">5 对象 · 8 关系</div>
+          </div>
+          <div class="scene-card" data-scene="a" style="--sc-color:var(--scene-a)">
+            <div class="sc-name">供应商风险识别</div>
+            <div class="sc-stats">3 对象 · 4 关系</div>
+            <div class="sc-gap">⚠ 1 缺口</div>
+          </div>
+          <div class="scene-card" data-scene="b" style="--sc-color:var(--scene-b)">
+            <div class="sc-name">车型影响分析</div>
+            <div class="sc-stats">3 对象 · 3 关系</div>
+            <div class="sc-gap sc-ok">✓ 健康</div>
+          </div>
+          <div class="scene-card" data-scene="c" style="--sc-color:var(--scene-c)">
+            <div class="sc-name">政策适配判断</div>
+            <div class="sc-stats">2 对象 · 2 关系</div>
+            <div class="sc-gap">⚠ 2 缺口</div>
+          </div>
+          <div class="scene-card" data-scene="d" style="--sc-color:var(--scene-d)">
+            <div class="sc-name">企业画像分析</div>
+            <div class="sc-stats">3 对象 · 3 关系</div>
+            <div class="sc-gap sc-ok">✓ 健康</div>
+          </div>
+        </div>
+
+        <!-- L2 Ontology Graph (SVG) -->
+        <div class="graph-area" id="graphArea">
+          <svg id="graphSvg" viewBox="0 0 900 420" preserveAspectRatio="xMidYMid meet"></svg>
+        </div>
+
+        <!-- L1 Data Source Strip -->
+        <div class="source-bar">
+          <div class="src-item" data-scenes="a,b,d"><div class="src-icon">🏢</div><div class="src-name">工商</div><div class="src-rate">92%</div></div>
+          <div class="src-item" data-scenes="a,b"><div class="src-icon">📋</div><div class="src-name">招投标</div><div class="src-rate">78%</div></div>
+          <div class="src-item" data-scenes="d"><div class="src-icon">📊</div><div class="src-name">年报</div><div class="src-rate">85%</div></div>
+          <div class="src-item" data-scenes="a,b"><div class="src-icon">📰</div><div class="src-name">召回公告</div><div class="src-rate">71%</div></div>
+          <div class="src-item" data-scenes="c"><div class="src-icon">📜</div><div class="src-name">政策文件</div><div class="src-rate">45%</div></div>
+          <div class="src-item" data-scenes="a,b,c,d"><div class="src-icon">👤</div><div class="src-name">人工录入</div><div class="src-rate">100%</div></div>
+        </div>
+      </div>
+
+      <!-- Bottom: risks + role entry -->
+      <div class="home-bottom">
+        <div class="risk-cards">
+          <div class="risk-card risk-warn"><strong>能力缺口</strong><span>供应关系证据不足，影响供应商风险识别</span></div>
+          <div class="risk-card risk-bad"><strong>关键风险</strong><span>广东补贴政策事实缺失，政策适配被阻塞</span></div>
+          <div class="risk-card risk-info"><strong>治理进度</strong><span>5 个候选已进入治理流程</span></div>
+        </div>
+        <div class="role-entry">
+          <div class="role-btn">业务负责人 → 业务问题</div>
+          <div class="role-btn">实施负责人 → 本体共创</div>
+          <div class="role-btn">数据架构师 → 可信链路</div>
+          <div class="role-btn">治理负责人 → 飞轮治理</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Other pages (simplified) -->
+    <section class="page" id="problem"><div class="placeholder-page"><h2>业务问题中心</h2><p>以"业务想解决什么"为中心，展示问题状态、支撑能力、最大缺口和推荐动作。</p></div></section>
+    <section class="page" id="capability"><div class="placeholder-page"><h2>能力运营中心</h2><p>让业务负责人知道系统能做什么、靠不靠谱、如何变好。</p></div></section>
+    <section class="page" id="ontology"><div class="placeholder-page"><h2>本体共创中心</h2><p>让业务专家看懂系统如何理解业务世界，并参与确认。</p></div></section>
+    <section class="page" id="lineage"><div class="placeholder-page"><h2>可信链路中心</h2><p>回答"为什么可信"和"哪里断了"。</p></div></section>
+    <section class="page" id="governance"><div class="placeholder-page"><h2>飞轮治理中心</h2><p>把运行过程沉淀成可复用资产和可执行治理动作。</p></div></section>
+  </main>
+  <aside class="drawer" id="drawer"><h3>详情面板</h3><p style="color:var(--muted);font-size:13px">点击图谱节点或边查看详情</p></aside>
+</div>
+
+<script>
+// ===== GRAPH DATA =====
+const nodes = [
+  {id:'company',  label:'企业',    count:2847, x:150, y:120, scenes:['a','b','c','d'], rules:3, action:'partial', quality:.88},
+  {id:'part',     label:'零部件',  count:12340,x:420, y:80,  scenes:['a','b'],         rules:1, action:'full',    quality:.92},
+  {id:'vehicle',  label:'车型',    count:3200, x:680, y:120, scenes:['b'],             rules:0, action:'none',    quality:.85},
+  {id:'risk',     label:'风险事件',count:891,  x:150, y:300, scenes:['a','d'],         rules:2, action:'partial', quality:.79},
+  {id:'policy',   label:'政策',    count:456,  x:680, y:300, scenes:['c'],             rules:1, action:'none',    quality:.45},
+];
+
+const edges = [
+  {from:'company',to:'part',    label:'供应',   scenes:['a','b'],   gap:true},
+  {from:'part',   to:'vehicle', label:'适配',   scenes:['b'],       gap:false},
+  {from:'company',to:'risk',    label:'关联',   scenes:['a','d'],   gap:false},
+  {from:'risk',   to:'vehicle', label:'影响',   scenes:['a','b'],   gap:false},
+  {from:'company',to:'policy',  label:'适用',   scenes:['c'],       gap:true},
+  {from:'part',   to:'risk',    label:'涉及',   scenes:['a'],       gap:false},
+  {from:'policy', to:'vehicle', label:'约束',   scenes:['c'],       gap:false},
+  {from:'company',to:'vehicle', label:'生产',   scenes:['b','d'],   gap:false},
+];
+
+const sceneColors = {a:'#e03e3e', b:'#3b6df5', c:'#22a861', d:'#e5850b'};
+
+// ===== RENDER SVG GRAPH =====
+function renderGraph() {
+  const svg = document.getElementById('graphSvg');
+  svg.innerHTML = '';
+
+  // Defs for arrowheads
+  const defs = document.createElementNS('http://www.w3.org/2000/svg','defs');
+  defs.innerHTML = `
+    <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#e03e3e"/>
+    </marker>`;
+  svg.appendChild(defs);
+
+  // Draw edges
+  edges.forEach(e => {
+    const from = nodes.find(n=>n.id===e.from);
+    const to = nodes.find(n=>n.id===e.to);
+    const g = document.createElementNS('http://www.w3.org/2000/svg','g');
+    g.classList.add('graph-edge');
+    g.dataset.scenes = e.scenes.join(',');
+
+    const mx = (from.x+to.x)/2, my = (from.y+to.y)/2;
+    const line = document.createElementNS('http://www.w3.org/2000/svg','line');
+    line.setAttribute('x1',from.x); line.setAttribute('y1',from.y);
+    line.setAttribute('x2',to.x);   line.setAttribute('y2',to.y);
+    line.setAttribute('stroke', e.gap?'#e03e3e':'#94a3b8');
+    line.setAttribute('stroke-width', e.gap?'2':'1.5');
+    if(e.gap) line.setAttribute('stroke-dasharray','6 4');
+    line.setAttribute('marker-end', e.gap?'url(#arrow-red)':'url(#arrow)');
+    g.appendChild(line);
+
+    const txt = document.createElementNS('http://www.w3.org/2000/svg','text');
+    txt.setAttribute('x',mx); txt.setAttribute('y',my-8);
+    txt.setAttribute('text-anchor','middle');
+    txt.setAttribute('font-size','11'); txt.setAttribute('fill','#6b7a94');
+    txt.textContent = e.label;
+    g.appendChild(txt);
+
+    svg.appendChild(g);
+  });
+
+  // Draw nodes
+  nodes.forEach(n => {
+    const g = document.createElementNS('http://www.w3.org/2000/svg','g');
+    g.classList.add('graph-node');
+    g.dataset.id = n.id;
+    g.dataset.scenes = n.scenes.join(',');
+
+    const w = 110, h = 64;
+    const rx = n.x - w/2, ry = n.y - h/2;
+
+    // Node background
+    const rect = document.createElementNS('http://www.w3.org/2000/svg','rect');
+    rect.setAttribute('x',rx); rect.setAttribute('y',ry);
+    rect.setAttribute('width',w); rect.setAttribute('height',h);
+    rect.setAttribute('rx','12');
+    const sat = Math.round(n.quality*100);
+    rect.setAttribute('fill',`hsl(220,${sat}%,98%)`);
+    rect.setAttribute('stroke', n.quality<.6?'#e03e3e':'#d0d8e8');
+    rect.setAttribute('stroke-width','1.5');
+    g.appendChild(rect);
+
+    // Label
+    const label = document.createElementNS('http://www.w3.org/2000/svg','text');
+    label.setAttribute('x',n.x); label.setAttribute('y',n.y-6);
+    label.setAttribute('text-anchor','middle');
+    label.setAttribute('font-size','14'); label.setAttribute('font-weight','700');
+    label.setAttribute('fill','#1a2035');
+    label.textContent = n.label;
+    g.appendChild(label);
+
+    // Count
+    const count = document.createElementNS('http://www.w3.org/2000/svg','text');
+    count.setAttribute('x',n.x); count.setAttribute('y',n.y+12);
+    count.setAttribute('text-anchor','middle');
+    count.setAttribute('font-size','11'); count.setAttribute('fill','#6b7a94');
+    count.textContent = n.count.toLocaleString() + ' 实例';
+    g.appendChild(count);
+
+    // Logic badge (top-right)
+    if(n.rules > 0) {
+      const bx = rx+w-8, by = ry-4;
+      const badge = document.createElementNS('http://www.w3.org/2000/svg','circle');
+      badge.setAttribute('cx',bx); badge.setAttribute('cy',by);
+      badge.setAttribute('r','10'); badge.setAttribute('fill','#7c4dff');
+      g.appendChild(badge);
+      const bt = document.createElementNS('http://www.w3.org/2000/svg','text');
+      bt.setAttribute('x',bx); bt.setAttribute('y',by+4);
+      bt.setAttribute('text-anchor','middle');
+      bt.setAttribute('font-size','9'); bt.setAttribute('fill','#fff'); bt.setAttribute('font-weight','700');
+      bt.textContent = '⚙'+n.rules;
+      g.appendChild(bt);
+    }
+
+    // Action glow (bottom arc)
+    const arcColor = n.action==='full'?'#22a861':n.action==='partial'?'#e5850b':'#d0d8e8';
+    const arc = document.createElementNS('http://www.w3.org/2000/svg','rect');
+    arc.setAttribute('x',rx+10); arc.setAttribute('y',ry+h-6);
+    arc.setAttribute('width',w-20); arc.setAttribute('height','4');
+    arc.setAttribute('rx','2'); arc.setAttribute('fill',arcColor);
+    g.appendChild(arc);
+
+    // Scene color dots (bottom)
+    n.scenes.forEach((s,i) => {
+      const dot = document.createElementNS('http://www.w3.org/2000/svg','circle');
+      dot.classList.add('scene-dot');
+      dot.setAttribute('cx', rx + 20 + i*14);
+      dot.setAttribute('cy', ry + h + 10);
+      dot.setAttribute('r','4');
+      dot.setAttribute('fill', sceneColors[s]);
+      g.appendChild(dot);
+    });
+
+    // Click handler
+    g.addEventListener('click', () => showNodeDetail(n));
+    // Hover handler
+    g.addEventListener('mouseenter', () => showTooltip(n));
+    g.addEventListener('mouseleave', hideTooltip);
+
+    svg.appendChild(g);
+  });
+}
+
+// ===== SCENE FILTERING =====
+let currentScene = 'all';
+
+function setScene(scene) {
+  currentScene = scene;
+  document.querySelectorAll('.scene-card').forEach(c => {
+    c.classList.toggle('active', c.dataset.scene === scene);
+  });
+
+  // Filter graph
+  document.querySelectorAll('.graph-node').forEach(el => {
+    if(scene === 'all') { el.classList.remove('dimmed'); return; }
+    const s = el.dataset.scenes.split(',');
+    el.classList.toggle('dimmed', !s.includes(scene));
+  });
+  document.querySelectorAll('.graph-edge').forEach(el => {
+    if(scene === 'all') { el.classList.remove('dimmed'); return; }
+    const s = el.dataset.scenes.split(',');
+    el.classList.toggle('dimmed', !s.includes(scene));
+  });
+
+  // Filter sources
+  document.querySelectorAll('.src-item').forEach(el => {
+    if(scene === 'all') { el.classList.remove('dimmed'); return; }
+    const s = el.dataset.scenes.split(',');
+    el.classList.toggle('dimmed', !s.includes(scene));
+  });
+}
+
+// Scene card click
+document.querySelectorAll('.scene-card').forEach(card => {
+  card.addEventListener('click', () => {
+    const s = card.dataset.scene;
+    setScene(currentScene === s ? 'all' : s);
+  });
+  // Hover preview (Strategy 1)
+  card.addEventListener('mouseenter', () => {
+    if(currentScene !== 'all') return;
+    const s = card.dataset.scene;
+    if(s === 'all') return;
+    previewScene(s);
+  });
+  card.addEventListener('mouseleave', () => {
+    if(currentScene !== 'all') return;
+    clearPreview();
+  });
+});
+
+function previewScene(scene) {
+  document.querySelectorAll('.graph-node').forEach(el => {
+    const s = el.dataset.scenes.split(',');
+    el.style.opacity = s.includes(scene) ? '1' : '.2';
+  });
+  document.querySelectorAll('.graph-edge').forEach(el => {
+    const s = el.dataset.scenes.split(',');
+    el.style.opacity = s.includes(scene) ? '1' : '.08';
+  });
+  document.querySelectorAll('.src-item').forEach(el => {
+    const s = el.dataset.scenes.split(',');
+    el.style.opacity = s.includes(scene) ? '1' : '.3';
+  });
+}
+
+function clearPreview() {
+  document.querySelectorAll('.graph-node,.graph-edge,.src-item').forEach(el => {
+    el.style.opacity = '';
+  });
+}
+
+// ===== TOOLTIP =====
+function showTooltip(n) {
+  let tip = document.querySelector('.node-tooltip');
+  if(!tip) {
+    tip = document.createElement('div');
+    tip.className = 'node-tooltip';
+    document.querySelector('.graph-area').appendChild(tip);
+  }
+  const scenes = n.scenes.map(s => {
+    const names = {a:'供应商风险',b:'车型影响',c:'政策适配',d:'企业画像'};
+    return `<span style="color:${sceneColors[s]}">●</span> ${names[s]}`;
+  }).join(' ');
+  tip.innerHTML = `<strong>${n.label}</strong> · ${n.count.toLocaleString()} 实例<br>
+    证据覆盖率 ${Math.round(n.quality*100)}%<br>
+    规则 ${n.rules} 条 · Skill ${n.action==='full'?'全覆盖':n.action==='partial'?'部分覆盖':'无覆盖'}<br>
+    <span style="font-size:11px">${scenes}</span>`;
+  const rect = document.getElementById('graphArea').getBoundingClientRect();
+  tip.style.left = (n.x + 60) + 'px';
+  tip.style.top = (n.y - 20) + 'px';
+  tip.classList.add('show');
+}
+
+function hideTooltip() {
+  const tip = document.querySelector('.node-tooltip');
+  if(tip) tip.classList.remove('show');
+}
+
+// ===== NODE DETAIL (right drawer) =====
+function showNodeDetail(n) {
+  const drawer = document.getElementById('drawer');
+  const actionLabel = n.action==='full'?'全覆盖':n.action==='partial'?'部分覆盖':'无覆盖';
+  const actionColor = n.action==='full'?'var(--green)':n.action==='partial'?'var(--amber)':'var(--dim)';
+  drawer.innerHTML = `
+    <h3>${n.label}</h3>
+    <div style="margin:12px 0;font-size:13px;color:var(--muted)">
+      <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span>实例数</span><strong style="color:var(--text)">${n.count.toLocaleString()}</strong></div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span>证据覆盖率</span><strong style="color:var(--text)">${Math.round(n.quality*100)}%</strong></div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span>规则数</span><strong style="color:var(--purple)">${n.rules}</strong></div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span>Skill 覆盖</span><strong style="color:${actionColor}">${actionLabel}</strong></div>
+    </div>
+    <h4 style="font-size:13px;margin:16px 0 8px">关联场景</h4>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">
+      ${n.scenes.map(s => {
+        const names = {a:'供应商风险',b:'车型影响',c:'政策适配',d:'企业画像'};
+        return `<span style="padding:4px 8px;border-radius:99px;font-size:11px;font-weight:600;background:${sceneColors[s]}20;color:${sceneColors[s]}">${names[s]}</span>`;
+      }).join('')}
+    </div>
+    <button style="width:100%;margin-top:20px;padding:10px;border:none;border-radius:10px;background:var(--brand);color:#fff;font-weight:700;cursor:pointer">发起本体确认候选</button>
+    <button style="width:100%;margin-top:8px;padding:10px;border:1px solid var(--border);border-radius:10px;background:#fff;font-weight:600;cursor:pointer">查看字段口径</button>
+  `;
+}
+
+// ===== TAB SWITCHING =====
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(btn.dataset.page).classList.add('active');
+  });
+});
+
+// ===== FIRST-TIME ANIMATION (Strategy 4) =====
+function playIntroAnimation() {
+  if(sessionStorage.getItem('intro_played')) return;
+  sessionStorage.setItem('intro_played','1');
+  setTimeout(() => {
+    const card = document.querySelector('[data-scene="a"]');
+    card.classList.add('pulse');
+    previewScene('a');
+    setTimeout(() => {
+      clearPreview();
+      card.classList.remove('pulse');
+    }, 2000);
+  }, 800);
+}
+
+// ===== SIDEBAR =====
+function renderSidebar() {
+  document.getElementById('sidebar').innerHTML = `
+    <h3>范围筛选</h3>
+    <div style="margin-bottom:12px">
+      <label style="display:block;font-size:11px;color:var(--muted);margin-bottom:4px">业务域</label>
+      <select style="width:100%;padding:8px;border:1px solid var(--border);border-radius:8px;font-size:13px">
+        <option>供应链风险</option><option>企业画像</option><option>政策适配</option>
+      </select>
+    </div>
+    <div style="margin-bottom:12px">
+      <label style="display:block;font-size:11px;color:var(--muted);margin-bottom:4px">本体版本</label>
+      <select style="width:100%;padding:8px;border:1px solid var(--border);border-radius:8px;font-size:13px">
+        <option>汽车风险本体 v1.3</option><option>v1.2</option>
+      </select>
+    </div>
+    <div style="margin-bottom:12px">
+      <label style="display:block;font-size:11px;color:var(--muted);margin-bottom:4px">时间窗口</label>
+      <select style="width:100%;padding:8px;border:1px solid var(--border);border-radius:8px;font-size:13px">
+        <option>近 7 天</option><option>近 30 天</option><option>本季度</option>
+      </select>
+    </div>
+    <div style="padding:10px;border-radius:10px;background:var(--brand-soft);font-size:11px;color:var(--muted);line-height:1.5">
+      左侧只限定观察范围，不直接修改本体、事实或证据链。
+    </div>
+  `;
+}
+
+// ===== INIT =====
+renderGraph();
+renderSidebar();
+playIntroAnimation();
+
+// ===== L1↔L2 SOURCE LINKS =====
+const sourceLinks = [
+  {source:'工商',     targets:[{node:'company',count:2100},{node:'risk',count:340}]},
+  {source:'招投标',   targets:[{node:'company',count:580},{node:'part',count:3200}]},
+  {source:'年报',     targets:[{node:'company',count:167}]},
+  {source:'召回公告', targets:[{node:'risk',count:551},{node:'part',count:4800},{node:'vehicle',count:1200}]},
+  {source:'政策文件', targets:[{node:'policy',count:456}]},
+  {source:'人工录入', targets:[{node:'company',count:50},{node:'part',count:20},{node:'vehicle',count:15},{node:'risk',count:10},{node:'policy',count:30}]},
+];
+
+let activeLinkSource = null;
+let activeLinkNode = null;
+
+function clearLinks() {
+  const layer = document.querySelector('.link-layer');
+  if(layer) layer.remove();
+  document.querySelectorAll('.src-item').forEach(el => el.classList.remove('active-link','dimmed'));
+  document.querySelectorAll('.graph-node').forEach(el => el.classList.remove('dimmed'));
+  document.querySelectorAll('.graph-edge').forEach(el => el.classList.remove('dimmed'));
+  activeLinkSource = null;
+  activeLinkNode = null;
+}
+
+function getSourceItemRect(sourceName) {
+  const items = document.querySelectorAll('.src-item');
+  for(const item of items) {
+    if(item.querySelector('.src-name').textContent === sourceName) return item;
+  }
+  return null;
+}
+
+function drawSourceLinks(sourceName) {
+  clearLinks();
+  const link = sourceLinks.find(l => l.source === sourceName);
+  if(!link) return;
+  activeLinkSource = sourceName;
+
+  const srcEl = getSourceItemRect(sourceName);
+  if(srcEl) srcEl.classList.add('active-link');
+
+  // Dim unrelated
+  const targetIds = link.targets.map(t => t.node);
+  document.querySelectorAll('.graph-node').forEach(el => {
+    el.classList.toggle('dimmed', !targetIds.includes(el.dataset.id));
+  });
+  document.querySelectorAll('.graph-edge').forEach(el => el.classList.add('dimmed'));
+  document.querySelectorAll('.src-item').forEach(el => {
+    if(el !== srcEl) el.classList.add('dimmed');
+  });
+
+  // Draw curves
+  const svg = document.getElementById('graphSvg');
+  const g = document.createElementNS('http://www.w3.org/2000/svg','g');
+  g.classList.add('link-layer');
+
+  const svgRect = svg.getBoundingClientRect();
+  const graphArea = document.getElementById('graphArea');
+  const graphRect = graphArea.getBoundingClientRect();
+  const srcRect = srcEl.getBoundingClientRect();
+  const sx = (srcRect.left + srcRect.width/2 - graphRect.left) / graphRect.width * 900;
+  const sy = 395;
+
+  const maxCount = Math.max(...link.targets.map(t=>t.count));
+
+  link.targets.forEach(t => {
+    const node = nodes.find(n => n.id === t.node);
+    if(!node) return;
+    const ex = node.x, ey = node.y + 32;
+    const cp1y = sy - 60, cp2y = ey + 60;
+    const d = `M${sx},${sy} C${sx},${cp1y} ${ex},${cp2y} ${ex},${ey}`;
+    const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+    path.setAttribute('d', d);
+    const w = 1.5 + (t.count/maxCount) * 2.5;
+    path.setAttribute('stroke-width', w);
+    const len = path.getTotalLength ? path.getTotalLength() : 300;
+    path.style.setProperty('--len', len);
+    path.setAttribute('stroke-dasharray', len);
+    path.setAttribute('stroke-dashoffset', len);
+    path.classList.add('animate');
+    g.appendChild(path);
+
+    // Label bubble
+    const mx = (sx+ex)/2, my = (sy+ey)/2 - 10;
+    const rect = document.createElementNS('http://www.w3.org/2000/svg','rect');
+    rect.classList.add('link-bubble');
+    const label = t.count.toLocaleString();
+    const bw = label.length * 7 + 12;
+    rect.setAttribute('x', mx-bw/2); rect.setAttribute('y', my-9);
+    rect.setAttribute('width', bw); rect.setAttribute('height', 18);
+    rect.setAttribute('rx', 9);
+    g.appendChild(rect);
+    const txt = document.createElementNS('http://www.w3.org/2000/svg','text');
+    txt.classList.add('link-label');
+    txt.setAttribute('x', mx); txt.setAttribute('y', my+4);
+    txt.textContent = label;
+    g.appendChild(txt);
+  });
+
+  svg.appendChild(g);
+}
+
+function drawNodeLinks(nodeId) {
+  clearLinks();
+  activeLinkNode = nodeId;
+
+  const relatedSources = sourceLinks.filter(l => l.targets.some(t => t.node === nodeId));
+  if(!relatedSources.length) return;
+
+  // Dim unrelated sources
+  const relatedNames = relatedSources.map(l => l.source);
+  document.querySelectorAll('.src-item').forEach(el => {
+    const name = el.querySelector('.src-name').textContent;
+    if(relatedNames.includes(name)) el.classList.add('active-link');
+    else el.classList.add('dimmed');
+  });
+  document.querySelectorAll('.graph-node').forEach(el => {
+    el.classList.toggle('dimmed', el.dataset.id !== nodeId);
+  });
+  document.querySelectorAll('.graph-edge').forEach(el => el.classList.add('dimmed'));
+
+  // Draw curves from each source to this node
+  const svg = document.getElementById('graphSvg');
+  const g = document.createElementNS('http://www.w3.org/2000/svg','g');
+  g.classList.add('link-layer');
+
+  const graphArea = document.getElementById('graphArea');
+  const graphRect = graphArea.getBoundingClientRect();
+  const node = nodes.find(n => n.id === nodeId);
+  const ex = node.x, ey = node.y + 32;
+  const maxCount = Math.max(...relatedSources.map(l => {
+    const t = l.targets.find(t=>t.node===nodeId);
+    return t ? t.count : 0;
+  }));
+
+  relatedSources.forEach(link => {
+    const srcEl = getSourceItemRect(link.source);
+    if(!srcEl) return;
+    const srcRect = srcEl.getBoundingClientRect();
+    const sx = (srcRect.left + srcRect.width/2 - graphRect.left) / graphRect.width * 900;
+    const sy = 395;
+    const cp1y = sy - 60, cp2y = ey + 60;
+    const d = `M${sx},${sy} C${sx},${cp1y} ${ex},${cp2y} ${ex},${ey}`;
+    const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+    path.setAttribute('d', d);
+    const t = link.targets.find(t=>t.node===nodeId);
+    const w = 1.5 + ((t?t.count:0)/maxCount) * 2.5;
+    path.setAttribute('stroke-width', w);
+    const len = path.getTotalLength ? path.getTotalLength() : 300;
+    path.style.setProperty('--len', len);
+    path.setAttribute('stroke-dasharray', len);
+    path.setAttribute('stroke-dashoffset', len);
+    path.classList.add('animate');
+    g.appendChild(path);
+
+    const mx = (sx+ex)/2, my = (sy+ey)/2 - 10;
+    const label = t ? t.count.toLocaleString() : '0';
+    const rect = document.createElementNS('http://www.w3.org/2000/svg','rect');
+    rect.classList.add('link-bubble');
+    const bw = label.length * 7 + 12;
+    rect.setAttribute('x', mx-bw/2); rect.setAttribute('y', my-9);
+    rect.setAttribute('width', bw); rect.setAttribute('height', 18);
+    rect.setAttribute('rx', 9);
+    g.appendChild(rect);
+    const txt = document.createElementNS('http://www.w3.org/2000/svg','text');
+    txt.classList.add('link-label');
+    txt.setAttribute('x', mx); txt.setAttribute('y', my+4);
+    txt.textContent = label;
+    g.appendChild(txt);
+  });
+
+  svg.appendChild(g);
+}
+
+// Source item click
+document.querySelectorAll('.src-item').forEach(item => {
+  item.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const name = item.querySelector('.src-name').textContent;
+    if(activeLinkSource === name) { clearLinks(); return; }
+    drawSourceLinks(name);
+  });
+});
+
+// Modify node click to also draw reverse links
+document.getElementById('graphArea').addEventListener('click', (e) => {
+  const nodeG = e.target.closest('.graph-node');
+  if(nodeG) {
+    const id = nodeG.dataset.id;
+    if(activeLinkNode === id) { clearLinks(); showNodeDetail(nodes.find(n=>n.id===id)); return; }
+    drawNodeLinks(id);
+    showNodeDetail(nodes.find(n=>n.id===id));
+    return;
+  }
+  // Click on blank area clears links
+  if(!e.target.closest('.src-item') && !e.target.closest('.link-layer')) {
+    clearLinks();
+  }
+});
+</script>
+</body>
+</html>
