@@ -79,9 +79,17 @@ body{background:var(--bg);color:var(--text);line-height:1.5}
 .graph-area .node-tooltip.show{display:block}
 
 /* === L1 SOURCE BAR === */
-.source-bar{display:flex;gap:12px;padding:12px 18px;border-top:1px solid var(--border);background:linear-gradient(0deg,#f8f9fc,#fff);overflow-x:auto}
+.source-bar{display:flex;gap:12px;padding:12px 18px;border-top:1px solid var(--border);background:linear-gradient(0deg,#f8f9fc,#fff);overflow-x:auto;align-items:center}
 .src-item{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:99px;border:1px solid var(--border);background:#fff;font-size:12px;transition:opacity .3s,transform .3s}
 .src-item.dimmed{opacity:.3;transform:scale(.95)}
+
+/* === FLOW TOGGLE === */
+.flow-toggle{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);white-space:nowrap;flex-shrink:0}
+.flow-toggle input[type=checkbox]{display:none}
+.flow-toggle .toggle-track{width:32px;height:18px;border-radius:9px;background:var(--border);position:relative;cursor:pointer;transition:background .2s}
+.flow-toggle .toggle-track::after{content:'';position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .2s}
+.flow-toggle input:checked+.toggle-track{background:var(--brand)}
+.flow-toggle input:checked+.toggle-track::after{transform:translateX(14px)}
 .src-icon{font-size:14px}
 .src-name{font-weight:600;color:var(--text)}
 .src-rate{color:var(--muted)}
@@ -128,6 +136,63 @@ body{background:var(--bg);color:var(--text);line-height:1.5}
 .link-layer path.animate{animation:drawLine .3s ease forwards}
 .src-item{cursor:pointer}
 .src-item.active-link{border-color:var(--brand);background:var(--brand-soft);box-shadow:0 2px 8px rgba(59,109,245,.2)}
+
+/* === SCENARIO WORKSPACE === */
+.scenario-workspace{max-width:100%}
+.scenario-topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.scenario-title{font-size:20px;font-weight:800}
+.scenario-actions{display:flex;gap:8px;align-items:center}
+.scenario-sort{padding:7px 12px;border:1px solid var(--border);border-radius:8px;font-size:12px;background:#fff}
+.scenario-add-btn{padding:7px 14px;border:1px solid var(--brand);border-radius:8px;font-size:12px;font-weight:600;color:var(--brand);background:var(--brand-soft);cursor:pointer}
+
+.scenario-recommend{margin-bottom:16px;padding:14px 18px;border-radius:var(--radius);border:1px solid #e8d4f0;background:linear-gradient(135deg,#faf5ff,#f3edff);overflow:hidden}
+.recommend-header{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.recommend-icon{font-size:16px}
+.recommend-title{font-size:13px;font-weight:700;color:#7c4dff}
+.recommend-badge{background:#7c4dff;color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:99px}
+.recommend-list{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+.recommend-card{flex:0 0 280px;padding:12px 14px;border-radius:10px;border:1px solid #e2d8f0;background:#fff;cursor:pointer;transition:.2s}
+.recommend-card:hover{border-color:#7c4dff;box-shadow:0 4px 12px rgba(124,77,255,.1)}
+.recommend-card .rc-type{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
+.recommend-card .rc-type.new-scenario{color:#7c4dff}
+.recommend-card .rc-type.add-query{color:var(--brand)}
+.recommend-card .rc-name{font-size:13px;font-weight:600;margin-bottom:4px}
+.recommend-card .rc-desc{font-size:11px;color:var(--muted);line-height:1.4}
+.recommend-card .rc-actions{display:flex;gap:6px;margin-top:8px}
+.recommend-card .rc-btn{padding:4px 10px;border-radius:6px;font-size:11px;font-weight:600;border:none;cursor:pointer}
+.rc-btn-confirm{background:#7c4dff;color:#fff}
+.rc-btn-dismiss{background:var(--border);color:var(--muted)}
+
+.scenario-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.scenario-card{padding:16px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface);cursor:pointer;transition:.2s;position:relative}
+.scenario-card:hover{border-color:var(--brand);box-shadow:0 4px 16px rgba(59,109,245,.08)}
+.scenario-card .sc-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.scenario-card .sc-title{font-size:14px;font-weight:700}
+.scenario-card .sc-health{width:10px;height:10px;border-radius:50%}
+.sc-health-green{background:#22a861}
+.sc-health-yellow{background:#e5850b}
+.sc-health-red{background:#e03e3e}
+.scenario-card .sc-metrics{display:flex;gap:12px;font-size:11px;color:var(--muted);margin-bottom:8px}
+.scenario-card .sc-metric{display:flex;flex-direction:column;gap:2px}
+.scenario-card .sc-metric strong{color:var(--text);font-size:14px}
+.scenario-card .sc-gap{font-size:11px;color:var(--amber);padding:6px 0;border-top:1px solid var(--border);margin-top:8px}
+.scenario-card .sc-trend{display:flex;gap:2px;align-items:flex-end;height:20px;margin-top:6px}
+.scenario-card .sc-trend-bar{width:4px;border-radius:2px;background:var(--green)}
+.scenario-card .sc-trend-bar.fail{background:var(--red)}
+.scenario-card .sc-entities{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}
+.scenario-card .sc-entity-tag{padding:2px 8px;border-radius:99px;font-size:10px;font-weight:600;background:var(--brand-soft);color:var(--brand)}
+
+.scenario-detail{margin-top:16px;padding:20px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface)}
+.sd-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.sd-header h3{font-size:16px;font-weight:700}
+.sd-back{font-size:12px;color:var(--brand);cursor:pointer;font-weight:600}
+.sd-tabs{display:flex;gap:6px;margin-bottom:16px;border-bottom:1px solid var(--border);padding-bottom:8px}
+.sd-tab{padding:6px 12px;border-radius:8px;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer;border:1px solid transparent}
+.sd-tab.active{color:var(--brand);border-color:var(--brand);background:var(--brand-soft)}
+.sd-content{font-size:13px;line-height:1.6}
+.sd-content table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}
+.sd-content th,.sd-content td{padding:8px 10px;border:1px solid var(--border);text-align:left}
+.sd-content th{background:#f8f9fc;font-weight:600}
 </style>
 </head>
 <body>
@@ -141,7 +206,7 @@ body{background:var(--bg);color:var(--text);line-height:1.5}
 </header>
 <nav class="tabs">
   <button class="tab-btn active" data-page="home">首页</button>
-  <button class="tab-btn" data-page="problem">业务问题</button>
+  <button class="tab-btn" data-page="problem">业务场景</button>
   <button class="tab-btn" data-page="capability">能力运营</button>
   <button class="tab-btn" data-page="ontology">本体共创</button>
   <button class="tab-btn" data-page="lineage">可信链路</button>
@@ -203,6 +268,7 @@ body{background:var(--bg);color:var(--text);line-height:1.5}
           <div class="src-item" data-scenes="a,b"><div class="src-icon">📰</div><div class="src-name">召回公告</div><div class="src-rate">71%</div></div>
           <div class="src-item" data-scenes="c"><div class="src-icon">📜</div><div class="src-name">政策文件</div><div class="src-rate">45%</div></div>
           <div class="src-item" data-scenes="a,b,c,d"><div class="src-icon">👤</div><div class="src-name">人工录入</div><div class="src-rate">100%</div></div>
+          <label class="flow-toggle"><input type="checkbox" id="flowToggle"/><span class="toggle-track"></span>数据流向</label>
         </div>
       </div>
 
@@ -223,7 +289,40 @@ body{background:var(--bg);color:var(--text);line-height:1.5}
     </section>
 
     <!-- Other pages (simplified) -->
-    <section class="page" id="problem"><div class="placeholder-page"><h2>业务问题中心</h2><p>以"业务想解决什么"为中心，展示问题状态、支撑能力、最大缺口和推荐动作。</p></div></section>
+    <section class="page" id="problem">
+      <!-- 业务场景工作区 -->
+      <div class="scenario-workspace">
+        <!-- 顶部操作栏 -->
+        <div class="scenario-topbar">
+          <h2 class="scenario-title">业务场景</h2>
+          <div class="scenario-actions">
+            <select class="scenario-sort" id="scenarioSort">
+              <option value="health">按健康度排序</option>
+              <option value="queries">按提问量排序</option>
+              <option value="recent">按最近活动排序</option>
+            </select>
+            <button class="scenario-add-btn" id="addScenarioBtn" style="display:none">+ 新建场景</button>
+          </div>
+        </div>
+
+        <!-- AI 推荐区 -->
+        <div class="scenario-recommend" id="scenarioRecommend">
+          <div class="recommend-header">
+            <span class="recommend-icon">✨</span>
+            <span class="recommend-title">AI 推荐</span>
+            <span class="recommend-badge" id="recommendBadge">3</span>
+            <span style="margin-left:auto;font-size:11px;color:var(--muted)">反馈数据集 <strong id="feedbackCount">128</strong> 条</span>
+          </div>
+          <div class="recommend-list" id="recommendList"></div>
+        </div>
+
+        <!-- 场景卡片墙 -->
+        <div class="scenario-grid" id="scenarioGrid"></div>
+
+        <!-- 场景详情面板（点击卡片展开） -->
+        <div class="scenario-detail" id="scenarioDetail" style="display:none"></div>
+      </div>
+    </section>
     <section class="page" id="capability"><div class="placeholder-page"><h2>能力运营中心</h2><p>让业务负责人知道系统能做什么、靠不靠谱、如何变好。</p></div></section>
     <section class="page" id="ontology"><div class="placeholder-page"><h2>本体共创中心</h2><p>让业务专家看懂系统如何理解业务世界，并参与确认。</p></div></section>
     <section class="page" id="lineage"><div class="placeholder-page"><h2>可信链路中心</h2><p>回答"为什么可信"和"哪里断了"。</p></div></section>
@@ -509,6 +608,7 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.classList.add('active');
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
     document.getElementById(btn.dataset.page).classList.add('active');
+    renderSidebar(btn.dataset.page);
   });
 });
 
@@ -528,36 +628,84 @@ function playIntroAnimation() {
 }
 
 // ===== SIDEBAR =====
-function renderSidebar() {
-  document.getElementById('sidebar').innerHTML = `
-    <h3>范围筛选</h3>
-    <div style="margin-bottom:12px">
-      <label style="display:block;font-size:11px;color:var(--muted);margin-bottom:4px">业务域</label>
-      <select style="width:100%;padding:8px;border:1px solid var(--border);border-radius:8px;font-size:13px">
-        <option>供应链风险</option><option>企业画像</option><option>政策适配</option>
-      </select>
-    </div>
-    <div style="margin-bottom:12px">
-      <label style="display:block;font-size:11px;color:var(--muted);margin-bottom:4px">本体版本</label>
-      <select style="width:100%;padding:8px;border:1px solid var(--border);border-radius:8px;font-size:13px">
-        <option>汽车风险本体 v1.3</option><option>v1.2</option>
-      </select>
-    </div>
-    <div style="margin-bottom:12px">
-      <label style="display:block;font-size:11px;color:var(--muted);margin-bottom:4px">时间窗口</label>
-      <select style="width:100%;padding:8px;border:1px solid var(--border);border-radius:8px;font-size:13px">
-        <option>近 7 天</option><option>近 30 天</option><option>本季度</option>
-      </select>
-    </div>
-    <div style="padding:10px;border-radius:10px;background:var(--brand-soft);font-size:11px;color:var(--muted);line-height:1.5">
-      左侧只限定观察范围，不直接修改本体、事实或证据链。
-    </div>
-  `;
+function renderSidebar(page) {
+  const sidebar = document.getElementById('sidebar');
+  if (page === 'problem') {
+    sidebar.innerHTML = `
+      <h3>业务场景</h3>
+      <div style="margin-bottom:14px">
+        <label style="display:block;font-size:11px;color:var(--muted);margin-bottom:4px">搜索场景</label>
+        <input type="text" placeholder="输入场景名称或关键词…" style="width:100%;padding:8px 10px;border:1px solid var(--border);border-radius:8px;font-size:13px" id="scenarioSearch"/>
+      </div>
+      <div style="margin-bottom:14px">
+        <label style="display:block;font-size:11px;color:var(--muted);margin-bottom:4px">时间窗口</label>
+        <select style="width:100%;padding:8px;border:1px solid var(--border);border-radius:8px;font-size:13px" id="scenarioTimeWindow">
+          <option value="7">近 7 天</option><option value="30" selected>近 30 天</option><option value="90">近 90 天</option><option value="all">全部</option>
+        </select>
+      </div>
+      <div style="margin-bottom:14px">
+        <label style="display:block;font-size:11px;color:var(--muted);margin-bottom:4px">健康状态</label>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <label style="font-size:12px;display:flex;align-items:center;gap:4px"><input type="checkbox" checked/><span style="width:8px;height:8px;border-radius:50%;background:var(--red);display:inline-block"></span>红</label>
+          <label style="font-size:12px;display:flex;align-items:center;gap:4px"><input type="checkbox" checked/><span style="width:8px;height:8px;border-radius:50%;background:var(--amber);display:inline-block"></span>黄</label>
+          <label style="font-size:12px;display:flex;align-items:center;gap:4px"><input type="checkbox" checked/><span style="width:8px;height:8px;border-radius:50%;background:var(--green);display:inline-block"></span>绿</label>
+        </div>
+      </div>
+      <hr style="border:none;border-top:1px solid var(--border);margin:14px 0"/>
+      <h3 style="margin-bottom:8px">场景列表</h3>
+      <div id="scenarioNav" style="display:flex;flex-direction:column;gap:4px"></div>
+      <div style="margin-top:14px;padding:10px;border-radius:10px;background:var(--brand-soft);font-size:11px;color:var(--muted);line-height:1.5">
+        时间窗口影响提问历史、成功率和缺口统计的计算范围。
+      </div>
+    `;
+    renderScenarioNav();
+    document.getElementById('scenarioSearch').addEventListener('input', renderScenarioNav);
+  } else {
+    sidebar.innerHTML = `
+      <h3>范围筛选</h3>
+      <div style="margin-bottom:12px">
+        <label style="display:block;font-size:11px;color:var(--muted);margin-bottom:4px">业务域</label>
+        <select style="width:100%;padding:8px;border:1px solid var(--border);border-radius:8px;font-size:13px">
+          <option>供应链风险</option><option>企业画像</option><option>政策适配</option>
+        </select>
+      </div>
+      <div style="margin-bottom:12px">
+        <label style="display:block;font-size:11px;color:var(--muted);margin-bottom:4px">本体版本</label>
+        <select style="width:100%;padding:8px;border:1px solid var(--border);border-radius:8px;font-size:13px">
+          <option>汽车风险本体 v1.3</option><option>v1.2</option>
+        </select>
+      </div>
+      <div style="margin-bottom:12px">
+        <label style="display:block;font-size:11px;color:var(--muted);margin-bottom:4px">时间窗口</label>
+        <select style="width:100%;padding:8px;border:1px solid var(--border);border-radius:8px;font-size:13px">
+          <option>近 7 天</option><option>近 30 天</option><option>本季度</option>
+        </select>
+      </div>
+      <div style="padding:10px;border-radius:10px;background:var(--brand-soft);font-size:11px;color:var(--muted);line-height:1.5">
+        左侧只限定观察范围，不直接修改本体、事实或证据链。
+      </div>
+    `;
+  }
+}
+
+function renderScenarioNav() {
+  const nav = document.getElementById('scenarioNav');
+  if (!nav) return;
+  const keyword = (document.getElementById('scenarioSearch')?.value || '').toLowerCase();
+  const filtered = scenarios.filter(s => !keyword || s.name.toLowerCase().includes(keyword));
+  nav.innerHTML = filtered.map(s => {
+    const healthColor = s.health >= .9 ? 'var(--green)' : s.health >= .6 ? 'var(--amber)' : 'var(--red)';
+    return `<div style="padding:6px 10px;border-radius:8px;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:6px;transition:.15s;border:1px solid transparent" onmouseover="this.style.background='var(--brand-soft)';this.style.borderColor='var(--border)'" onmouseout="this.style.background='';this.style.borderColor='transparent'" onclick="showScenarioDetail('${s.id}')">
+      <span style="width:7px;height:7px;border-radius:50%;background:${healthColor};flex-shrink:0"></span>
+      <span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${s.name}</span>
+      <span style="font-size:10px;color:var(--muted)">${Math.round(s.success/s.queries*100)}%</span>
+    </div>`;
+  }).join('');
 }
 
 // ===== INIT =====
 renderGraph();
-renderSidebar();
+renderSidebar('home');
 playIntroAnimation();
 
 // ===== L1↔L2 SOURCE LINKS =====
@@ -756,8 +904,196 @@ document.getElementById('graphArea').addEventListener('click', (e) => {
   // Click on blank area clears links
   if(!e.target.closest('.src-item') && !e.target.closest('.link-layer')) {
     clearLinks();
+    document.getElementById('flowToggle').checked = false;
   }
 });
+
+// ===== FLOW TOGGLE: show all L1→L2 links =====
+function drawAllLinks() {
+  clearLinks();
+  const svg = document.getElementById('graphSvg');
+  const g = document.createElementNS('http://www.w3.org/2000/svg','g');
+  g.classList.add('link-layer');
+
+  const graphArea = document.getElementById('graphArea');
+  const graphRect = graphArea.getBoundingClientRect();
+  const globalMax = Math.max(...sourceLinks.flatMap(l => l.targets.map(t => t.count)));
+
+  sourceLinks.forEach(link => {
+    const srcEl = getSourceItemRect(link.source);
+    if(!srcEl) return;
+    const srcRect = srcEl.getBoundingClientRect();
+    const sx = (srcRect.left + srcRect.width/2 - graphRect.left) / graphRect.width * 900;
+    const sy = 395;
+
+    link.targets.forEach(t => {
+      const node = nodes.find(n => n.id === t.node);
+      if(!node) return;
+      // Skip dimmed nodes in scene filter mode
+      const nodeEl = document.querySelector(`.graph-node[data-id="${t.node}"]`);
+      if(nodeEl && nodeEl.classList.contains('dimmed')) return;
+
+      const ex = node.x, ey = node.y + 32;
+      const cp1y = sy - 50, cp2y = ey + 50;
+      const d = `M${sx},${sy} C${sx},${cp1y} ${ex},${cp2y} ${ex},${ey}`;
+      const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+      path.setAttribute('d', d);
+      const w = 1 + (t.count/globalMax) * 3;
+      path.setAttribute('stroke-width', w);
+      path.style.strokeOpacity = '0.35';
+      const len = path.getTotalLength ? path.getTotalLength() : 300;
+      path.style.setProperty('--len', len);
+      path.setAttribute('stroke-dasharray', len);
+      path.setAttribute('stroke-dashoffset', len);
+      path.classList.add('animate');
+      g.appendChild(path);
+    });
+  });
+
+  svg.appendChild(g);
+}
+
+document.getElementById('flowToggle').addEventListener('change', function() {
+  if(this.checked) {
+    drawAllLinks();
+  } else {
+    clearLinks();
+  }
+});
+
+// ===== SCENARIO WORKSPACE =====
+const scenarios = [
+  {id:'s1', name:'供应商风险识别', desc:'识别供应链中的风险企业及其对车型的影响', entities:['企业','零部件','风险事件'], relations:['供应','关联','涉及'], health:.72, queries:234, success:168, gaps:['供应关系证据不足','企业风险等级字段缺失'], trend:[1,1,0,1,1,0,1,0,1,1,1,0], status:'active'},
+  {id:'s2', name:'车型影响分析', desc:'分析召回、政策、供应商变动对车型的影响范围', entities:['车型','零部件','风险事件'], relations:['适配','影响'], health:.91, queries:156, success:142, gaps:[], trend:[1,1,1,1,1,1,0,1,1,1,1,1], status:'active'},
+  {id:'s3', name:'政策适配判断', desc:'判断车型是否满足补贴、准入等政策条件', entities:['政策','车型'], relations:['适用','约束'], health:.45, queries:89, success:40, gaps:['广东补贴政策事实缺失','政策有效期字段未采集'], trend:[0,1,0,0,1,0,0,0,1,0,0,1], status:'active'},
+  {id:'s4', name:'企业画像分析', desc:'构建企业全景画像：规模、资质、供应关系、风险', entities:['企业','车型','零部件'], relations:['生产','关联'], health:.88, queries:312, success:274, gaps:['年报财务数据更新延迟'], trend:[1,1,1,0,1,1,1,1,1,1,0,1], status:'active'},
+];
+
+const recommendations = [
+  {type:'new-scenario', name:'售后服务能力评估', desc:'AI 发现近 30 天有 47 次提问围绕"售后网点覆盖"和"维修响应时间"，建议创建新场景', source:'QueryTrace 聚类', queryCount:47},
+  {type:'add-query', name:'供应商风险识别', desc:'发现"供应商产能变化"类提问（12次）可归入此场景，当前未覆盖', source:'模式匹配', queryCount:12},
+  {type:'new-scenario', name:'竞品对比分析', desc:'AI 发现"XX 和 YY 哪个好"类提问频次上升（28次/周），建议独立为场景', source:'QueryTrace 聚类', queryCount:28},
+];
+
+function renderRecommendations() {
+  const list = document.getElementById('recommendList');
+  document.getElementById('recommendBadge').textContent = recommendations.length;
+  list.innerHTML = recommendations.map((r, i) => `
+    <div class="recommend-card" data-idx="${i}">
+      <div class="rc-type ${r.type === 'new-scenario' ? 'new-scenario' : 'add-query'}">${r.type === 'new-scenario' ? '新场景推荐' : '问题归入推荐'}</div>
+      <div class="rc-name">${r.name}</div>
+      <div class="rc-desc">${r.desc}</div>
+      <div style="font-size:10px;color:var(--muted);margin-top:4px">来源：${r.source} · ${r.queryCount} 次提问</div>
+      <div class="rc-actions">
+        <button class="rc-btn rc-btn-confirm" onclick="handleFeedback(${i},'confirmed',event)">确认</button>
+        <button class="rc-btn rc-btn-dismiss" onclick="handleFeedback(${i},'dismissed',event)">忽略</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+let feedbackDataset = 128;
+function handleFeedback(idx, action, event) {
+  event.stopPropagation();
+  const card = event.target.closest('.recommend-card');
+  const r = recommendations[idx];
+  feedbackDataset++;
+  document.getElementById('feedbackCount').textContent = feedbackDataset;
+  card.style.transition = '.3s';
+  card.style.opacity = '0.4';
+  card.style.transform = 'scale(0.95)';
+  const label = action === 'confirmed' ? '✓ 已确认 → 数据集' : '✗ 已忽略 → 数据集';
+  const color = action === 'confirmed' ? 'var(--green)' : 'var(--muted)';
+  card.innerHTML = `<div style="text-align:center;padding:20px 0;color:${color};font-weight:600;font-size:13px">${label}</div>`;
+  card.style.opacity = '1';
+}
+
+function renderScenarioGrid() {
+  const grid = document.getElementById('scenarioGrid');
+  const sorted = [...scenarios].sort((a,b) => a.health - b.health);
+  grid.innerHTML = sorted.map(s => {
+    const healthClass = s.health >= .9 ? 'green' : s.health >= .6 ? 'yellow' : 'red';
+    const rate = Math.round(s.success / s.queries * 100);
+    return `
+    <div class="scenario-card" data-id="${s.id}">
+      <div class="sc-header">
+        <span class="sc-title">${s.name}</span>
+        <span class="sc-health sc-health-${healthClass}"></span>
+      </div>
+      <div class="sc-metrics">
+        <div class="sc-metric"><strong>${rate}%</strong>可回答率</div>
+        <div class="sc-metric"><strong>${s.queries}</strong>总提问</div>
+        <div class="sc-metric"><strong>${s.entities.length}</strong>实体</div>
+      </div>
+      <div class="sc-entities">${s.entities.map(e => `<span class="sc-entity-tag">${e}</span>`).join('')}</div>
+      <div class="sc-trend">${s.trend.map(t => `<span class="sc-trend-bar${t?'':' fail'}" style="height:${6+Math.random()*14}px"></span>`).join('')}</div>
+      ${s.gaps.length ? `<div class="sc-gap">⚠ ${s.gaps[0]}</div>` : '<div class="sc-gap" style="color:var(--green)">✓ 健康</div>'}
+    </div>`;
+  }).join('');
+
+  grid.querySelectorAll('.scenario-card').forEach(card => {
+    card.addEventListener('click', () => showScenarioDetail(card.dataset.id));
+  });
+}
+
+function showScenarioDetail(id) {
+  const s = scenarios.find(x => x.id === id);
+  if(!s) return;
+  const detail = document.getElementById('scenarioDetail');
+  const grid = document.getElementById('scenarioGrid');
+  grid.style.display = 'none';
+  document.getElementById('scenarioRecommend').style.display = 'none';
+  detail.style.display = 'block';
+
+  const rate = Math.round(s.success / s.queries * 100);
+  detail.innerHTML = `
+    <div class="sd-header">
+      <h3>${s.name}</h3>
+      <span class="sd-back" id="sdBack">← 返回场景列表</span>
+    </div>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:12px">${s.desc}</p>
+    <div class="sd-tabs">
+      <span class="sd-tab active" data-tab="overview">概览</span>
+      <span class="sd-tab" data-tab="history">提问历史</span>
+      <span class="sd-tab" data-tab="gaps">缺口清单</span>
+      <span class="sd-tab" data-tab="coverage">数据覆盖</span>
+    </div>
+    <div class="sd-content" id="sdContent">
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px;margin-bottom:16px">
+        <div style="padding:12px;border-radius:10px;background:var(--green-soft);text-align:center"><strong style="font-size:20px;color:var(--green)">${rate}%</strong><div style="font-size:11px;color:var(--muted)">可回答率</div></div>
+        <div style="padding:12px;border-radius:10px;background:var(--brand-soft);text-align:center"><strong style="font-size:20px;color:var(--brand)">${s.queries}</strong><div style="font-size:11px;color:var(--muted)">总提问</div></div>
+        <div style="padding:12px;border-radius:10px;background:var(--amber-soft);text-align:center"><strong style="font-size:20px;color:var(--amber)">${s.gaps.length}</strong><div style="font-size:11px;color:var(--muted)">缺口</div></div>
+        <div style="padding:12px;border-radius:10px;background:var(--purple-soft);text-align:center"><strong style="font-size:20px;color:var(--purple)">${s.entities.length}</strong><div style="font-size:11px;color:var(--muted)">涉及实体</div></div>
+      </div>
+      <h4 style="font-size:13px;margin-bottom:8px">涉及实体与关系</h4>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">
+        ${s.entities.map(e => `<span style="padding:4px 10px;border-radius:99px;font-size:11px;font-weight:600;background:var(--brand-soft);color:var(--brand)">${e}</span>`).join('')}
+        ${s.relations.map(r => `<span style="padding:4px 10px;border-radius:99px;font-size:11px;font-weight:600;background:#f0f0f0;color:var(--muted)">${r}</span>`).join('')}
+      </div>
+      <h4 style="font-size:13px;margin-bottom:8px">最近提问</h4>
+      <table>
+        <tr><th>时间</th><th>问题</th><th>结果</th><th>证据数</th></tr>
+        <tr><td>10分钟前</td><td>比亚迪的零部件供应商有风险吗？</td><td style="color:var(--green)">✓ 成功</td><td>3</td></tr>
+        <tr><td>1小时前</td><td>宁德时代供应链有什么风险事件？</td><td style="color:var(--green)">✓ 成功</td><td>5</td></tr>
+        <tr><td>3小时前</td><td>哪些供应商的产能在下降？</td><td style="color:var(--red)">✗ 缺口</td><td>0</td></tr>
+        <tr><td>昨天</td><td>博世的召回事件影响了哪些车型？</td><td style="color:var(--green)">✓ 成功</td><td>4</td></tr>
+      </table>
+      ${s.gaps.length ? `<h4 style="font-size:13px;margin:12px 0 8px">缺口清单</h4><ul style="font-size:12px;color:var(--amber);padding-left:16px">${s.gaps.map(g => `<li>${g}</li>`).join('')}</ul>` : ''}
+    </div>
+  `;
+
+  document.getElementById('sdBack').addEventListener('click', hideScenarioDetail);
+}
+
+function hideScenarioDetail() {
+  document.getElementById('scenarioDetail').style.display = 'none';
+  document.getElementById('scenarioGrid').style.display = '';
+  document.getElementById('scenarioRecommend').style.display = '';
+}
+
+// Init scenario page
+renderRecommendations();
+renderScenarioGrid();
 </script>
 </body>
 </html>
