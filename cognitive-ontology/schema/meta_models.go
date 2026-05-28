@@ -2,15 +2,23 @@ package schema
 
 // RelationDef §6.3 关系元模型
 type RelationDef struct {
-	Type         string              `yaml:"type"`
-	Alias        string              `yaml:"alias"`
-	Description  string              `yaml:"description,omitempty"`
-	SourceEntity string              `yaml:"source_entity"`
-	TargetEntity string              `yaml:"target_entity"`
-	Cardinality  string              `yaml:"cardinality"`
-	Direction    string              `yaml:"direction,omitempty"`
-	Discovery    RelationDiscovery   `yaml:"discovery,omitempty"`
-	Properties   []RelationPropDef   `yaml:"properties,omitempty"`
+	Type         string                `yaml:"type"`
+	Alias        string                `yaml:"alias"`
+	Description  string                `yaml:"description,omitempty"`
+	SourceEntity string                `yaml:"source_entity"`
+	TargetEntity string                `yaml:"target_entity"`
+	Cardinality  string                `yaml:"cardinality"`
+	Direction    string                `yaml:"direction,omitempty"`
+	Discovery    RelationDiscovery     `yaml:"discovery,omitempty"`
+	Derivation   RelationDerivationDef `yaml:"derivation,omitempty"`
+	Properties   []RelationPropDef     `yaml:"properties,omitempty"`
+}
+
+type RelationDerivationDef struct {
+	Mode           string `yaml:"mode"`
+	SourceProperty string `yaml:"source_property,omitempty"`
+	TargetProperty string `yaml:"target_property,omitempty"`
+	Rule           string `yaml:"rule,omitempty"`
 }
 
 type RelationDiscovery struct {
@@ -27,59 +35,68 @@ type RelationPropDef struct {
 
 // RuleDef §6.4 规则元模型
 type RuleDef struct {
-	ID              string `yaml:"id"`
-	Name            string `yaml:"name"`
-	Description     string `yaml:"description,omitempty"`
-	RuleType        string `yaml:"rule_type"`
-	ExecutionMode   string `yaml:"execution_mode"`
-	AppliesTo       string `yaml:"applies_to"`
-	TriggerOn       string `yaml:"trigger_on,omitempty"`
-	ConditionExpr   string `yaml:"condition_expression,omitempty"`
+	ID               string `yaml:"id"`
+	Name             string `yaml:"name"`
+	Description      string `yaml:"description,omitempty"`
+	RuleType         string `yaml:"rule_type"`
+	ExecutionMode    string `yaml:"execution_mode"`
+	AppliesTo        string `yaml:"applies_to"`
+	TriggerOn        string `yaml:"trigger_on,omitempty"`
+	ConditionExpr    string `yaml:"condition_expression,omitempty"`
 	AIAssertTemplate string `yaml:"ai_assert_template,omitempty"`
-	OnConflict      string `yaml:"on_conflict,omitempty"`
+	OnConflict       string `yaml:"on_conflict,omitempty"`
 }
 
-// CapabilityDef §6.7 能力元模型
-type CapabilityDef struct {
-	ID           string          `yaml:"id"`
-	Name         string          `yaml:"name"`
-	Alias        string          `yaml:"alias"`
-	Description  string          `yaml:"description,omitempty"`
-	ToolName     string          `yaml:"tool_name"`
-	TargetEntity string          `yaml:"target_entity"`
-	Parameters   []CapParamDef   `yaml:"parameters,omitempty"`
-	Preconditions []string       `yaml:"preconditions,omitempty"`
-	Effects      []CapEffectDef  `yaml:"effects,omitempty"`
-	Governance   CapGovernance   `yaml:"governance,omitempty"`
+// ActionDef §6.7 修复意图元模型
+// Action 只表达本体语义下的改进意图；Skill 运行时、prompt、tool chain、model routing 归外部 runtime 管理。
+type ActionDef struct {
+	ID            string            `yaml:"id"`
+	Name          string            `yaml:"name"`
+	Alias         string            `yaml:"alias"`
+	Description   string            `yaml:"description,omitempty"`
+	SkillRef      SkillRefDef       `yaml:"skill_ref"`
+	TargetEntity  string            `yaml:"target_entity"`
+	Parameters    []ActionParamDef  `yaml:"parameters,omitempty"`
+	Preconditions []string          `yaml:"preconditions,omitempty"`
+	Effects       []ActionEffectDef `yaml:"effects,omitempty"`
+	Governance    ActionGovernance  `yaml:"governance,omitempty"`
 }
 
-type CapParamDef struct {
+type SkillRefDef struct {
+	SkillID      string   `yaml:"skill_id"`
+	RuntimeOwner string   `yaml:"runtime_owner"`
+	Reads        []string `yaml:"reads,omitempty"`
+	Writes       []string `yaml:"writes,omitempty"`
+	ClosesGaps   []string `yaml:"closes_gaps,omitempty"`
+}
+
+type ActionParamDef struct {
 	Name     string `yaml:"name"`
 	Type     string `yaml:"type"`
 	Required bool   `yaml:"required"`
 	Source   string `yaml:"source,omitempty"`
 }
 
-type CapEffectDef struct {
+type ActionEffectDef struct {
 	EffectType string `yaml:"effect_type"`
 	Target     string `yaml:"target"`
 	Expression string `yaml:"expression,omitempty"`
 }
 
-type CapGovernance struct {
+type ActionGovernance struct {
 	RequiresApproval bool   `yaml:"requires_approval"`
 	AuditLevel       string `yaml:"audit_level,omitempty"`
 }
 
 // EventTypeDef §6.8 事件元模型
 type EventTypeDef struct {
-	Name            string             `yaml:"name"`
-	Alias           string             `yaml:"alias"`
-	Description     string             `yaml:"description,omitempty"`
-	Category        string             `yaml:"category"`
-	RelatedEntities []EventEntityRef   `yaml:"related_entities,omitempty"`
-	Properties      []EventPropDef     `yaml:"properties,omitempty"`
-	Triggers        []string           `yaml:"triggers,omitempty"`
+	Name            string           `yaml:"name"`
+	Alias           string           `yaml:"alias"`
+	Description     string           `yaml:"description,omitempty"`
+	Category        string           `yaml:"category"`
+	RelatedEntities []EventEntityRef `yaml:"related_entities,omitempty"`
+	Properties      []EventPropDef   `yaml:"properties,omitempty"`
+	Triggers        []string         `yaml:"triggers,omitempty"`
 }
 
 type EventEntityRef struct {
@@ -97,11 +114,11 @@ type EventPropDef struct {
 
 // InterfaceDef §6.9 接口元模型
 type InterfaceDef struct {
-	Name             string               `yaml:"name"`
-	Alias            string               `yaml:"alias"`
-	Description      string               `yaml:"description,omitempty"`
-	SharedProperties []InterfacePropDef   `yaml:"shared_properties,omitempty"`
-	Implementations  []InterfaceImplDef   `yaml:"implementations,omitempty"`
+	Name             string             `yaml:"name"`
+	Alias            string             `yaml:"alias"`
+	Description      string             `yaml:"description,omitempty"`
+	SharedProperties []InterfacePropDef `yaml:"shared_properties,omitempty"`
+	Implementations  []InterfaceImplDef `yaml:"implementations,omitempty"`
 }
 
 type InterfacePropDef struct {
@@ -112,7 +129,7 @@ type InterfacePropDef struct {
 }
 
 type InterfaceImplDef struct {
-	EntityType      string            `yaml:"entity_type"`
+	EntityType       string            `yaml:"entity_type"`
 	PropertyBindings map[string]string `yaml:"property_bindings"`
 }
 
@@ -122,50 +139,42 @@ type HypothesisDef struct {
 	Statement          string `yaml:"statement"`
 	Status             string `yaml:"status"`
 	VerificationMethod string `yaml:"verification_method,omitempty"`
-	CapabilityID       string `yaml:"capability_id,omitempty"`
+	ActionID           string `yaml:"action_id,omitempty"`
 }
 
-// ModelProviderDef §6.11 模型提供者元模型
-type ModelProviderDef struct {
-	ID        string              `yaml:"id"`
-	Name      string              `yaml:"name"`
-	Alias     string              `yaml:"alias,omitempty"`
-	Provider  string              `yaml:"provider"`
-	ModelType string              `yaml:"model_type"`
-	Version   string              `yaml:"version,omitempty"`
-	Caps      []ModelCapability   `yaml:"capabilities,omitempty"`
-	Specs     ModelSpecs          `yaml:"specs,omitempty"`
-	Pricing   ModelPricing        `yaml:"pricing,omitempty"`
-	Routing   ModelRouting        `yaml:"routing,omitempty"`
-	Status    string              `yaml:"status"`
+// ModelVersionDef §6.11 模型版本登记
+// 只登记外部训练/评测平台产出的 artifact 与证据引用，不管理 API key、endpoint、retry、routing 或价格策略。
+type ModelVersionDef struct {
+	ID                 string                      `yaml:"id"`
+	Name               string                      `yaml:"name"`
+	Alias              string                      `yaml:"alias,omitempty"`
+	Provider           string                      `yaml:"provider"`
+	ModelType          string                      `yaml:"model_type"`
+	Version            string                      `yaml:"version,omitempty"`
+	ArtifactURI        string                      `yaml:"artifact_uri,omitempty"`
+	ExternalPlatform   string                      `yaml:"external_platform,omitempty"`
+	CapabilityProfiles []ModelCapabilityProfileDef `yaml:"capability_profiles,omitempty"`
+	EvaluationEvidence []EvaluationEvidenceDef     `yaml:"evaluation_evidence,omitempty"`
+	Status             string                      `yaml:"status"`
 }
 
-type ModelCapability struct {
-	Domain      string `yaml:"domain"`
-	Proficiency string `yaml:"proficiency"`
-	Description string `yaml:"description,omitempty"`
+type ModelCapabilityProfileDef struct {
+	ID           string   `yaml:"id"`
+	Status       string   `yaml:"status"`
+	TaskType     string   `yaml:"task_type"`
+	EntityTypes  []string `yaml:"entity_types,omitempty"`
+	Properties   []string `yaml:"properties,omitempty"`
+	Scenarios    []string `yaml:"scenarios,omitempty"`
+	EvidenceRefs []string `yaml:"evidence_refs,omitempty"`
+	Confidence   float64  `yaml:"confidence,omitempty"`
+	Boundary     string   `yaml:"boundary,omitempty"`
 }
 
-type ModelSpecs struct {
-	ContextWindow      int      `yaml:"context_window,omitempty"`
-	MaxOutputTokens    int      `yaml:"max_output_tokens,omitempty"`
-	SupportsVision     bool     `yaml:"supports_vision,omitempty"`
-	SupportsTools      bool     `yaml:"supports_tools,omitempty"`
-	SupportsStreaming  bool     `yaml:"supports_streaming,omitempty"`
-	EmbeddingDimensions int    `yaml:"embedding_dimensions,omitempty"`
-	Languages          []string `yaml:"languages,omitempty"`
-}
-
-type ModelPricing struct {
-	InputPer1K   float64 `yaml:"input_per_1k,omitempty"`
-	OutputPer1K  float64 `yaml:"output_per_1k,omitempty"`
-	LatencyP50MS int     `yaml:"latency_p50_ms,omitempty"`
-	LatencyP95MS int     `yaml:"latency_p95_ms,omitempty"`
-	RateLimitRPM int     `yaml:"rate_limit_rpm,omitempty"`
-}
-
-type ModelRouting struct {
-	PreferredFor  []string `yaml:"preferred_for,omitempty"`
-	FallbackTo    string   `yaml:"fallback_to,omitempty"`
-	MinConfidence float64  `yaml:"min_confidence,omitempty"`
+type EvaluationEvidenceDef struct {
+	ID           string             `yaml:"id"`
+	EvidenceType string             `yaml:"evidence_type"`
+	Source       string             `yaml:"source"`
+	Metrics      map[string]float64 `yaml:"metrics,omitempty"`
+	Verdict      string             `yaml:"verdict"`
+	ReportURI    string             `yaml:"report_uri,omitempty"`
 }

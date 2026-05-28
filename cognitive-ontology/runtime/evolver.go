@@ -95,6 +95,19 @@ func deepCopyModel(src *schema.OntologyModel) *schema.OntologyModel {
 
 func applyChange(model *schema.OntologyModel, req *EvolutionRequest) error {
 	switch req.Proposed.Type {
+	case ChangeAddProperty:
+		et := model.EntityTypes[req.EntityType]
+		if et.Properties == nil {
+			et.Properties = make(map[string]schema.PropertyDef)
+		}
+		switch v := req.Proposed.NewValue.(type) {
+		case schema.PropertyDef:
+			et.Properties[req.Field] = v
+		default:
+			et.Properties[req.Field] = schema.PropertyDef{Type: "string"}
+		}
+		model.EntityTypes[req.EntityType] = et
+		return nil
 	case ChangeValidationRange:
 		et := model.EntityTypes[req.EntityType]
 		prop := et.Properties[req.Field]

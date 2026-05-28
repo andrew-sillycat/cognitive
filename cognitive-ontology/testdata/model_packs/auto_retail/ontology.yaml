@@ -127,6 +127,7 @@ entity_types:
 
   Campaign:
     description: 营销活动
+    intent_visibility: operator
     identity_fields:
       - campaign_id
     properties:
@@ -165,6 +166,7 @@ entity_types:
 
   CompeteRelation:
     description: 竞品关系
+    intent_visibility: supporting
     identity_fields:
       - source_model
       - target_model
@@ -264,13 +266,66 @@ rules:
     ai_assert_template: "判断 {source} 和 {target} 是否构成竞品关系"
     on_conflict: engine_wins_and_flag
 
-# ===== §6.7 能力元模型 =====
-capabilities:
-  - id: cap_refresh_price
+
+intent_hints:
+  min_confidence: 0.6
+  operation_keys:
+    compare: 对比
+    refresh: 刷新
+    search: 查询
+  constraint_patterns:
+    - "价格"
+    - "品牌"
+    - "车型"
+  intents:
+    - name: compare_vehicle
+      description: 对比车型参数或价格
+      entity_types: [VehicleTrim]
+      keywords: [对比, 比较, 差异, 竞品]
+      operations: [compare]
+      signal_on_failure: low_confidence_intent
+      gap_on_failure: ReasoningGap
+    - name: refresh_vehicle_price
+      description: 刷新车型指导价
+      entity_types: [VehicleTrim]
+      keywords: [刷新, 更新, 指导价, 价格]
+      operations: [refresh]
+      signal_on_failure: low_confidence_intent
+      gap_on_failure: DataGap
+    - name: search_vehicle
+      description: 查询车型或品牌信息
+      entity_types: [VehicleTrim, Brand, Dealer]
+      keywords: [查询, 查找, 品牌, 车型, 门店]
+      operations: [search]
+      signal_on_failure: unknown_intent
+      gap_on_failure: ReasoningGap
+    - name: manage_campaign
+      description: 查询或管理营销活动
+      entity_types: [Campaign]
+      keywords: [活动, 营销]
+      operations: [search]
+      signal_on_failure: low_confidence_intent
+      gap_on_failure: ProcessGap
+    - name: inspect_compete_relation
+      description: 诊断竞品关系
+      entity_types: [CompeteRelation]
+      keywords: [竞品关系, 重叠度]
+      operations: [search]
+      signal_on_failure: low_confidence_intent
+      gap_on_failure: ReasoningGap
+
+# ===== §6.7 Action / SkillRef 元模型 =====
+actions:
+  - id: action_refresh_price
     name: refresh_price
     alias: 刷新指导价
     description: 从官方数据源重新采集车型指导价
-    tool_name: price_crawler
+    skill_ref:
+      skill_id: price_crawler
+      runtime_owner: DinTalClaw
+      reads: [VehicleTrim.guide_price]
+      writes: [VehicleTrim.guide_price]
+      closes_gaps: [DataGap]
     target_entity: VehicleTrim
     parameters:
       - name: entity_id
@@ -291,11 +346,15 @@ capabilities:
     governance:
       requires_approval: false
       audit_level: basic
-  - id: cap_compare_vehicles
+  - id: action_compare_vehicles
     name: compare_vehicles
     alias: 车型对比
     description: 对比两款车型的核心参数差异
-    tool_name: vehicle_comparator
+    skill_ref:
+      skill_id: vehicle_comparator
+      runtime_owner: DinTalClaw
+      reads: [VehicleTrim]
+      closes_gaps: [ReasoningGap]
     target_entity: VehicleTrim
     parameters:
       - name: vehicle_a
@@ -401,3 +460,91 @@ interfaces:
 
 # §6.10 假设与验证 — 运行时产生，不在 L0 模型包中预定义
 # hypotheses 由 Agent 在推理过程中动态创建，存储在 runtime 层
+
+# §6.11 模型版本登记 — 外部训练/评测平台产物，只登记 artifact 与证据
+model_versions:
+  - id: claude-opus-4
+    name: Claude Opus 4
+    alias: Opus（架构/推理）
+    provider: anthropic
+    model_type: llm
+    version: "4.0"
+    external_platform: external_eval_platform
+    capability_profiles:
+      - id: profile_opus_architecture
+        status: verified
+        task_type: architecture_review
+        scenarios: [architecture, complex_reasoning, planning]
+        evidence_refs: [eval_opus_architecture]
+        confidence: 0.92
+        boundary: 适合复杂架构评审和推理，不直接代表业务能力结论
+    evaluation_evidence:
+      - id: eval_opus_architecture
+        evidence_type: evaluation_report
+        source: external_eval_platform
+        metrics:
+          pass_rate: 0.92
+        verdict: pass
+    status: verified
+
+  - id: claude-sonnet-4
+    name: Claude Sonnet 4
+    alias: Sonnet（代码/Review）
+    provider: anthropic
+    model_type: llm
+    version: "4.0"
+    external_platform: external_eval_platform
+    capability_profiles:
+      - id: profile_sonnet_code_review
+        status: verified
+        task_type: code_review
+        scenarios: [code_gen, review, extraction]
+        evidence_refs: [eval_sonnet_code_review]
+        confidence: 0.9
+    evaluation_evidence:
+      - id: eval_sonnet_code_review
+        evidence_type: review_sample
+        source: external_eval_platform
+        metrics:
+          pass_rate: 0.9
+        verdict: pass
+    status: verified
+
+  - id: gpt-4o
+    name: GPT-4o
+    alias: GPT-4o（通用）
+    provider: openai
+    model_type: llm
+    version: "2024-08"
+    external_platform: external_eval_platform
+    capability_profiles:
+      - id: profile_gpt4o_summarization
+        status: candidate
+        task_type: summarization
+        scenarios: [summarization, translation]
+        evidence_refs: []
+        confidence: 0.7
+    status: candidate
+
+  - id: text-embedding-3-large
+    name: text-embedding-3-large
+    alias: OpenAI Embedding
+    provider: openai
+    model_type: embedding
+    version: "3"
+    external_platform: external_eval_platform
+    capability_profiles:
+      - id: profile_embedding_semantic_search
+        status: verified
+        task_type: semantic_search
+        scenarios: [semantic_search, intent_matching]
+        evidence_refs: [eval_embedding_semantic_search]
+        confidence: 0.94
+    evaluation_evidence:
+      - id: eval_embedding_semantic_search
+        evidence_type: evaluation_report
+        source: external_eval_platform
+        metrics:
+          retrieval_recall: 0.94
+        verdict: pass
+    status: verified

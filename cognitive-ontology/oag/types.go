@@ -1,0 +1,124 @@
+package oag
+
+import (
+	"fmt"
+
+	"dintal.io/ontology/registry"
+)
+
+type QueryType string
+
+const (
+	QueryObjectLookup   QueryType = "object_lookup"
+	QueryObjectSearch   QueryType = "object_search"
+	QueryRelationLookup QueryType = "relation_lookup"
+	QueryNeighborhood   QueryType = "neighborhood"
+	QueryEvidenceLookup QueryType = "evidence_lookup"
+	QueryReviewQuery    QueryType = "review_query"
+	QueryExplain        QueryType = "explain"
+)
+
+const (
+	ScopeAgentDefault = "agent_default"
+	ScopeReviewer     = "reviewer"
+	ScopeAdmin        = "admin"
+)
+
+type ErrorCode string
+
+const (
+	ErrInvalidQueryType    ErrorCode = "invalid_query_type"
+	ErrPermissionDenied    ErrorCode = "permission_denied"
+	ErrRegistryUnavailable ErrorCode = "registry_unavailable"
+	ErrUnsupportedQuery    ErrorCode = "unsupported_query"
+	ErrLimitExceeded       ErrorCode = "limit_exceeded"
+)
+
+type QueryError struct {
+	Code    ErrorCode
+	Message string
+}
+
+func (e *QueryError) Error() string {
+	return fmt.Sprintf("%s: %s", e.Code, e.Message)
+}
+
+type QueryRequest struct {
+	QueryType   QueryType   `json:"query_type"`
+	Target      Target      `json:"target"`
+	Query       Query       `json:"query"`
+	Constraints Constraints `json:"constraints"`
+	Output      Output      `json:"output"`
+}
+
+type Target struct {
+	ObjectIDs     []string `json:"object_ids,omitempty"`
+	RelationIDs   []string `json:"relation_ids,omitempty"`
+	EntityTypes   []string `json:"entity_types,omitempty"`
+	RelationTypes []string `json:"relation_types,omitempty"`
+	PropertyPaths []string `json:"property_paths,omitempty"`
+}
+
+type Query struct {
+	Text          string         `json:"text,omitempty"`
+	RetrievalMode string         `json:"retrieval_mode,omitempty"`
+	VectorFields  []string       `json:"vector_fields,omitempty"`
+	Filters       map[string]any `json:"filters,omitempty"`
+}
+
+type Constraints struct {
+	TenantID             string                  `json:"tenant_id,omitempty"`
+	QualityStates        []registry.QualityState `json:"quality_states,omitempty"`
+	PermissionScope      string                  `json:"permission_scope,omitempty"`
+	MaxDepth             int                     `json:"max_depth,omitempty"`
+	Limit                int                     `json:"limit,omitempty"`
+	RelationLimitPerNode int                     `json:"relation_limit_per_node,omitempty"`
+}
+
+type Output struct {
+	Evidence             string `json:"evidence,omitempty"`
+	IncludeSourceSummary bool   `json:"include_source_summary,omitempty"`
+	IncludeExplanation   bool   `json:"include_explanation,omitempty"`
+}
+
+type OAGQueryResult struct {
+	Objects      []BusinessObjectView   `json:"objects,omitempty"`
+	Relations    []BusinessRelationView `json:"relations,omitempty"`
+	Evidence     []EvidenceSummary      `json:"evidence,omitempty"`
+	Explanations []Explanation          `json:"explanations,omitempty"`
+	Warnings     []Warning              `json:"warnings,omitempty"`
+}
+
+type BusinessObjectView struct {
+	ObjectID     string                `json:"object_id"`
+	ObjectType   string                `json:"object_type"`
+	PrimaryProps map[string]any        `json:"primary_props,omitempty"`
+	QualityState registry.QualityState `json:"quality_state"`
+}
+
+type BusinessRelationView struct {
+	RelationID     string                `json:"relation_id"`
+	RelationType   string                `json:"relation_type"`
+	FromObjectID   string                `json:"from_object_id"`
+	ToObjectID     string                `json:"to_object_id"`
+	DerivationMode string                `json:"derivation_mode"`
+	QualityState   registry.QualityState `json:"quality_state"`
+	Confidence     float64               `json:"confidence,omitempty"`
+	ProvenanceRefs []int64               `json:"provenance_refs,omitempty"`
+}
+
+type EvidenceSummary struct {
+	ProvenanceRefs []int64 `json:"provenance_refs,omitempty"`
+}
+
+type Explanation struct {
+	MatchType           string  `json:"match_type,omitempty"`
+	MatchedField        string  `json:"matched_field,omitempty"`
+	Score               float64 `json:"score,omitempty"`
+	ProjectionStaleness string  `json:"projection_staleness,omitempty"`
+}
+
+type Warning struct {
+	Code    string `json:"code"`
+	Message string `json:"message"`
+}

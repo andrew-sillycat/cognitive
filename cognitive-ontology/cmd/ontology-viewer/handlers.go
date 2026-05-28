@@ -106,9 +106,9 @@ func handleGraph(w http.ResponseWriter, r *http.Request) {
 	}
 	// Schema 层关系：通过属性引用推断（brand 字段指向 Brand 类型）
 	schemaRefs := map[string]string{
-		"VehicleTrim:brand":  "Brand",
-		"Dealer:brand":       "Brand",
-		"Campaign:brand":     "Brand",
+		"VehicleTrim:brand":            "Brand",
+		"Dealer:brand":                 "Brand",
+		"Campaign:brand":               "Brand",
 		"CompeteRelation:source_model": "VehicleTrim",
 		"CompeteRelation:target_model": "VehicleTrim",
 	}
@@ -253,15 +253,15 @@ func handleSchemaGraph(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 
-	// §6.7 Capability from DB
-	capRows, _ := db.Query("SELECT id, COALESCE(alias,name), COALESCE(description,''), target_entity FROM capability_def")
-	if capRows != nil {
-		defer capRows.Close()
-		for capRows.Next() {
+	// §6.7 Action from DB
+	actionRows, _ := db.Query("SELECT id, COALESCE(alias,name), COALESCE(description,''), target_entity FROM action_def")
+	if actionRows != nil {
+		defer actionRows.Close()
+		for actionRows.Next() {
 			var id, alias, desc, target string
-			capRows.Scan(&id, &alias, &desc, &target)
-			nodes = append(nodes, schemaNode{ID: "cap:" + id, Label: alias, Title: desc, Kind: "Capability"})
-			edges = append(edges, schemaEdge{From: "cap:" + id, To: "et:" + target, Label: "acts_on", Color: "#8b5cf6"})
+			actionRows.Scan(&id, &alias, &desc, &target)
+			nodes = append(nodes, schemaNode{ID: "action:" + id, Label: alias, Title: desc, Kind: "Action"})
+			edges = append(edges, schemaEdge{From: "action:" + id, To: "et:" + target, Label: "targets", Color: "#8b5cf6"})
 		}
 	}
 

@@ -8,7 +8,7 @@
 <span class="px-2 py-1 rounded" style="background:#d1fae5;border:1px solid #10b981">◆ Relation</span>
 <span class="px-2 py-1 rounded" style="background:#fed7aa;border:1px solid #f97316">▲ Rule</span>
 <span class="px-2 py-1 rounded" style="background:#fef3c7;border:1px solid #d97706">◈ Provenance</span>
-<span class="px-2 py-1 rounded" style="background:#ede9fe;border:1px solid #8b5cf6">★ Capability</span>
+<span class="px-2 py-1 rounded" style="background:#ede9fe;border:1px solid #8b5cf6">★ Action</span>
 <span class="px-2 py-1 rounded" style="background:#fecaca;border:1px solid #ef4444">● EventType</span>
 <span class="px-2 py-1 rounded" style="background:#ccfbf1;border:1px solid #14b8a6">⬡ Interface</span>
 <span class="px-2 py-1 rounded" style="background:#f3f4f6;border:1px solid #a3a3a3">◇ Hypothesis</span>
@@ -52,7 +52,7 @@
 </details>
 
 <details class="mb-2 border rounded">
-<summary class="px-3 py-2 bg-violet-50 cursor-pointer text-sm font-semibold">Capability (§6.7)</summary>
+<summary class="px-3 py-2 bg-violet-50 cursor-pointer text-sm font-semibold">Action (§6.7)</summary>
 <div class="px-3 py-2 text-xs text-gray-600">id · name · alias · tool_name · target_entity · parameters · preconditions · effects · verification · governance</div>
 </details>
 
@@ -68,7 +68,7 @@
 
 <details class="mb-2 border rounded">
 <summary class="px-3 py-2 bg-gray-50 cursor-pointer text-sm font-semibold">Hypothesis (§6.10)</summary>
-<div class="px-3 py-2 text-xs text-gray-600">id · statement · based_on · status(draft/testing/verified/rejected) · verification(method/capability_id/expected/actual/result)</div>
+<div class="px-3 py-2 text-xs text-gray-600">id · statement · based_on · status(draft/testing/verified/rejected) · verification(method/action_id/expected/actual/result)</div>
 </details>
 </div>
 
@@ -95,7 +95,7 @@ var kindStyle = {
   "Relation":    {shape:"diamond",  color:{background:"#d1fae5",border:"#10b981"}},
   "Rule":        {shape:"triangle", color:{background:"#fed7aa",border:"#f97316"}},
   "Provenance":  {shape:"ellipse",  color:{background:"#fef3c7",border:"#d97706"}},
-  "Capability":  {shape:"star",     color:{background:"#ede9fe",border:"#8b5cf6"}},
+  "Action":  {shape:"star",     color:{background:"#ede9fe",border:"#8b5cf6"}},
   "Event":       {shape:"circle",   color:{background:"#fecaca",border:"#ef4444"}},
   "Interface":   {shape:"hexagon",  color:{background:"#ccfbf1",border:"#14b8a6"}},
   "Hypothesis":  {shape:"diamond",  color:{background:"#f3f4f6",border:"#a3a3a3"}}

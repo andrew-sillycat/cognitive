@@ -19,3 +19,9 @@ type RegistryStore interface {
 	Query(ctx context.Context, filter EntityFilter) ([]*Entity, error)
 	Delete(ctx context.Context, id string) error
 }
+
+type RelationStore interface {
+	GetRelation(ctx context.Context, id string) (*RelationInstance, error)
+	PutRelation(ctx context.Context, relation *RelationInstance) error
+	QueryRelations(ctx context.Context, filter RelationFilter) ([]*RelationInstance, error)
+}

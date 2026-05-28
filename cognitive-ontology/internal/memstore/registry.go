@@ -10,12 +10,16 @@ import (
 
 // RegistryStore 内存实现 — 用于测试和 Phase 1 闭环验证
 type RegistryStore struct {
-	mu       sync.RWMutex
-	entities map[string]*registry.Entity
+	mu        sync.RWMutex
+	entities  map[string]*registry.Entity
+	relations map[string]*registry.RelationInstance
 }
 
 func NewRegistryStore() *RegistryStore {
-	return &RegistryStore{entities: make(map[string]*registry.Entity)}
+	return &RegistryStore{
+		entities:  make(map[string]*registry.Entity),
+		relations: make(map[string]*registry.RelationInstance),
+	}
 }
 
 func (s *RegistryStore) Get(_ context.Context, id string) (*registry.Entity, error) {
@@ -70,4 +74,49 @@ func (s *RegistryStore) Delete(_ context.Context, id string) error {
 	defer s.mu.Unlock()
 	delete(s.entities, id)
 	return nil
+}
+
+func (s *RegistryStore) GetRelation(_ context.Context, id string) (*registry.RelationInstance, error) {
+	s.mu.RLock()
+	defer s.mu.RUnlock()
+	relation, ok := s.relations[id]
+	if !ok {
+		return nil, fmt.Errorf("relation not found: %s", id)
+	}
+	return relation, nil
+}
+
+func (s *RegistryStore) PutRelation(_ context.Context, relation *registry.RelationInstance) error {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if relation.ID == "" {
+		relation.ID = registry.ComputeRelationID(relation.RelationType, relation.FromEntityID, relation.ToEntityID)
+	}
+	s.relations[relation.ID] = relation
+	return nil
+}
+
+func (s *RegistryStore) QueryRelations(_ context.Context, filter registry.RelationFilter) ([]*registry.RelationInstance, error) {
+	s.mu.RLock()
+	defer s.mu.RUnlock()
+	var result []*registry.RelationInstance
+	for _, relation := range s.relations {
+		if filter.TenantID != "" && relation.TenantID != filter.TenantID {
+			continue
+		}
+		if filter.RelationType != "" && relation.RelationType != filter.RelationType {
+			continue
+		}
+		if filter.FromEntityID != "" && relation.FromEntityID != filter.FromEntityID {
+			continue
+		}
+		if filter.ToEntityID != "" && relation.ToEntityID != filter.ToEntityID {
+			continue
+		}
+		if filter.QualityState != nil && relation.QualityState != *filter.QualityState {
+			continue
+		}
+		result = append(result, relation)
+	}
+	return result, nil
 }

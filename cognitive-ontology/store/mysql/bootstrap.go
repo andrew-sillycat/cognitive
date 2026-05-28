@@ -74,12 +74,12 @@ func SyncModelToDB(ctx context.Context, db *sql.DB, m *schema.OntologyModel) err
 		}
 	}
 
-	// capability_def
-	for _, cap := range m.Capabilities {
+	// action_def
+	for _, action := range m.Actions {
 		_, err := db.ExecContext(ctx,
-			`INSERT INTO capability_def (id,name,alias,description,tool_name,target_entity,parameters,preconditions,effects,governance,schema_version)
-			 VALUES (?,?,?,?,?,?,?,?,?,?,?) ON DUPLICATE KEY UPDATE alias=VALUES(alias),description=VALUES(description),schema_version=VALUES(schema_version)`,
-			cap.ID, cap.Name, cap.Alias, cap.Description, cap.ToolName, cap.TargetEntity, mustJSON(cap.Parameters), mustJSON(cap.Preconditions), mustJSON(cap.Effects), mustJSON(cap.Governance), m.Version)
+			`INSERT INTO action_def (id,name,alias,description,skill_ref,target_entity,parameters,preconditions,effects,governance,schema_version)
+			 VALUES (?,?,?,?,?,?,?,?,?,?,?) ON DUPLICATE KEY UPDATE alias=VALUES(alias),description=VALUES(description),skill_ref=VALUES(skill_ref),schema_version=VALUES(schema_version)`,
+			action.ID, action.Name, action.Alias, action.Description, mustJSON(action.SkillRef), action.TargetEntity, mustJSON(action.Parameters), mustJSON(action.Preconditions), mustJSON(action.Effects), mustJSON(action.Governance), m.Version)
 		if err != nil {
 			return err
 		}
@@ -110,6 +110,17 @@ func SyncModelToDB(ctx context.Context, db *sql.DB, m *schema.OntologyModel) err
 			db.ExecContext(ctx,
 				`INSERT INTO interface_implementation (interface_name,entity_type,property_bindings) VALUES (?,?,?) ON DUPLICATE KEY UPDATE property_bindings=VALUES(property_bindings)`,
 				iface.Name, impl.EntityType, mustJSON(impl.PropertyBindings))
+		}
+	}
+
+	// model_version
+	for _, mv := range m.ModelVersions {
+		_, err := db.ExecContext(ctx,
+			`INSERT INTO model_version (id,name,alias,provider,model_type,version,artifact_uri,external_platform,capability_profiles,evaluation_evidence,status,schema_version)
+			 VALUES (?,?,?,?,?,?,?,?,?,?,?,?) ON DUPLICATE KEY UPDATE name=VALUES(name),capability_profiles=VALUES(capability_profiles),evaluation_evidence=VALUES(evaluation_evidence),status=VALUES(status),schema_version=VALUES(schema_version)`,
+			mv.ID, mv.Name, mv.Alias, mv.Provider, mv.ModelType, mv.Version, mv.ArtifactURI, mv.ExternalPlatform, mustJSON(mv.CapabilityProfiles), mustJSON(mv.EvaluationEvidence), mv.Status, m.Version)
+		if err != nil {
+			return err
 		}
 	}
 

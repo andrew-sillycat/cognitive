@@ -81,6 +81,67 @@ func (s *RegistryStore) Delete(ctx context.Context, id string) error {
 	return err
 }
 
+func (s *RegistryStore) GetRelation(ctx context.Context, id string) (*registry.RelationInstance, error) {
+	row := s.db.QueryRowContext(ctx, "SELECT relation_id,tenant_id,from_entity_id,relation_type,to_entity_id,properties,discovery_mode,quality_state,confidence,schema_version,provenance_refs FROM entity_relation WHERE relation_id=?", id)
+	return scanRelation(row)
+}
+
+func (s *RegistryStore) PutRelation(ctx context.Context, r *registry.RelationInstance) error {
+	if r.ID == "" {
+		r.ID = registry.ComputeRelationID(r.RelationType, r.FromEntityID, r.ToEntityID)
+	}
+	props, _ := json.Marshal(r.Props)
+	refs, _ := json.Marshal(r.ProvenanceRefs)
+	_, err := s.db.ExecContext(ctx,
+		`INSERT INTO entity_relation (relation_id,tenant_id,from_entity_id,relation_type,to_entity_id,properties,discovery_mode,quality_state,confidence,schema_version,provenance_refs)
+		 VALUES (?,?,?,?,?,?,?,?,?,?,?)
+		 ON DUPLICATE KEY UPDATE properties=VALUES(properties),discovery_mode=VALUES(discovery_mode),quality_state=VALUES(quality_state),confidence=VALUES(confidence),schema_version=VALUES(schema_version),provenance_refs=VALUES(provenance_refs)`,
+		r.ID, r.TenantID, r.FromEntityID, r.RelationType, r.ToEntityID, props, r.DerivationMode, r.QualityState, r.Confidence, r.SchemaVersion, refs)
+	return err
+}
+
+func (s *RegistryStore) QueryRelations(ctx context.Context, filter registry.RelationFilter) ([]*registry.RelationInstance, error) {
+	q := "SELECT relation_id,tenant_id,from_entity_id,relation_type,to_entity_id,properties,discovery_mode,quality_state,confidence,schema_version,provenance_refs FROM entity_relation WHERE 1=1"
+	var args []any
+	if filter.TenantID != "" {
+		q += " AND tenant_id=?"
+		args = append(args, filter.TenantID)
+	}
+	if filter.RelationType != "" {
+		q += " AND relation_type=?"
+		args = append(args, filter.RelationType)
+	}
+	if filter.FromEntityID != "" {
+		q += " AND from_entity_id=?"
+		args = append(args, filter.FromEntityID)
+	}
+	if filter.ToEntityID != "" {
+		q += " AND to_entity_id=?"
+		args = append(args, filter.ToEntityID)
+	}
+	if filter.QualityState != nil {
+		q += " AND quality_state=?"
+		args = append(args, string(*filter.QualityState))
+	}
+	if filter.Limit > 0 {
+		q += fmt.Sprintf(" LIMIT %d", filter.Limit)
+	}
+	rows, err := s.db.QueryContext(ctx, q, args...)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var result []*registry.RelationInstance
+	for rows.Next() {
+		relation, err := scanRelationRows(rows)
+		if err != nil {
+			return nil, err
+		}
+		result = append(result, relation)
+	}
+	return result, nil
+}
+
 func scanEntity(row *sql.Row) (*registry.Entity, error) {
 	var e registry.Entity
 	var identityJSON, propsJSON []byte
@@ -107,4 +168,28 @@ func scanEntityRows(rows *sql.Rows) (*registry.Entity, error) {
 	json.Unmarshal(propsJSON, &e.Props)
 	e.BusinessState = bizState.String
 	return &e, nil
+}
+
+func scanRelation(row *sql.Row) (*registry.RelationInstance, error) {
+	var relation registry.RelationInstance
+	var propsJSON, refsJSON []byte
+	err := row.Scan(&relation.ID, &relation.TenantID, &relation.FromEntityID, &relation.RelationType, &relation.ToEntityID, &propsJSON, &relation.DerivationMode, &relation.QualityState, &relation.Confidence, &relation.SchemaVersion, &refsJSON)
+	if err != nil {
+		return nil, err
+	}
+	json.Unmarshal(propsJSON, &relation.Props)
+	json.Unmarshal(refsJSON, &relation.ProvenanceRefs)
+	return &relation, nil
+}
+
+func scanRelationRows(rows *sql.Rows) (*registry.RelationInstance, error) {
+	var relation registry.RelationInstance
+	var propsJSON, refsJSON []byte
+	err := rows.Scan(&relation.ID, &relation.TenantID, &relation.FromEntityID, &relation.RelationType, &relation.ToEntityID, &propsJSON, &relation.DerivationMode, &relation.QualityState, &relation.Confidence, &relation.SchemaVersion, &refsJSON)
+	if err != nil {
+		return nil, err
+	}
+	json.Unmarshal(propsJSON, &relation.Props)
+	json.Unmarshal(refsJSON, &relation.ProvenanceRefs)
+	return &relation, nil
 }

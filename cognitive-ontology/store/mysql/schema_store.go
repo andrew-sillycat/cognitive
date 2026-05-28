@@ -19,16 +19,16 @@ func NewSchemaStore(db *sql.DB) *SchemaStore {
 // === EntityTypeDef ===
 
 type EntityTypeDefRow struct {
-	Name            string
-	Alias           string
-	Description     string
-	NLDefinition    string
-	Domain          string
-	IdentityFields  []string
+	Name             string
+	Alias            string
+	Description      string
+	NLDefinition     string
+	Domain           string
+	IdentityFields   []string
 	ConflictStrategy string
-	StoragePrimary  string
-	SchemaVersion   string
-	EmbeddingVec    []byte
+	StoragePrimary   string
+	SchemaVersion    string
+	EmbeddingVec     []byte
 }
 
 func (s *SchemaStore) ListEntityTypes(ctx context.Context) ([]*EntityTypeDefRow, error) {
@@ -53,21 +53,21 @@ func (s *SchemaStore) ListEntityTypes(ctx context.Context) ([]*EntityTypeDefRow,
 // === PropertyDef ===
 
 type PropertyDefRow struct {
-	EntityType     string
-	Name           string
-	Type           string
-	SemanticKind   string
-	Required       bool
-	Description    string
-	DisplayLabel   string
-	RelatesTo      string
-	SourceID       string
-	Pipeline       string
-	Freshness      string
-	Storage        string
-	Validation     json.RawMessage
+	EntityType      string
+	Name            string
+	Type            string
+	SemanticKind    string
+	Required        bool
+	Description     string
+	DisplayLabel    string
+	RelatesTo       string
+	SourceID        string
+	Pipeline        string
+	Freshness       string
+	Storage         string
+	Validation      json.RawMessage
 	ProvenanceLevel string
-	EmbeddingVec   []byte
+	EmbeddingVec    []byte
 }
 
 func (s *SchemaStore) ListProperties(ctx context.Context, entityType string) ([]*PropertyDefRow, error) {
@@ -145,26 +145,26 @@ func (s *SchemaStore) ListRules(ctx context.Context) ([]*RuleDefRow, error) {
 	return result, nil
 }
 
-// === CapabilityDef ===
+// === ActionDef ===
 
-type CapabilityDefRow struct {
+type ActionDefRow struct {
 	ID           string
 	Name         string
 	Alias        string
-	ToolName     string
+	SkillRef     json.RawMessage
 	TargetEntity string
 }
 
-func (s *SchemaStore) ListCapabilities(ctx context.Context) ([]*CapabilityDefRow, error) {
-	rows, err := s.db.QueryContext(ctx, "SELECT id,name,COALESCE(alias,''),tool_name,target_entity FROM capability_def")
+func (s *SchemaStore) ListActions(ctx context.Context) ([]*ActionDefRow, error) {
+	rows, err := s.db.QueryContext(ctx, "SELECT id,name,COALESCE(alias,''),skill_ref,target_entity FROM action_def")
 	if err != nil {
 		return nil, err
 	}
 	defer rows.Close()
-	var result []*CapabilityDefRow
+	var result []*ActionDefRow
 	for rows.Next() {
-		var r CapabilityDefRow
-		rows.Scan(&r.ID, &r.Name, &r.Alias, &r.ToolName, &r.TargetEntity)
+		var r ActionDefRow
+		rows.Scan(&r.ID, &r.Name, &r.Alias, &r.SkillRef, &r.TargetEntity)
 		result = append(result, &r)
 	}
 	return result, nil
@@ -209,7 +209,7 @@ type InterfacePropRow struct {
 	Required     bool
 }
 type InterfaceImplRow struct {
-	EntityType      string
+	EntityType       string
 	PropertyBindings map[string]string
 }
 

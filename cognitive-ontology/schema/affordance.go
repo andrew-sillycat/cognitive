@@ -1,12 +1,12 @@
 package schema
 
-// AffordanceDef 可行动性声明 — 某个能力在什么条件下对某实体可用
+// AffordanceDef 可行动性声明 — 某个 Action 在什么条件下对某实体可用
 type AffordanceDef struct {
-	Capability      string          `yaml:"capability"`
-	AvailableWhen   []ConditionDef  `yaml:"available_when"`
+	Action          string           `yaml:"action"`
+	AvailableWhen   []ConditionDef   `yaml:"available_when"`
 	UnavailableWhen []BlockReasonDef `yaml:"unavailable_when,omitempty"`
-	RiskLevel       string          `yaml:"risk_level"`
-	HumanApproval   bool            `yaml:"human_approval"`
+	RiskLevel       string           `yaml:"risk_level"`
+	HumanApproval   bool             `yaml:"human_approval"`
 }
 
 // ConditionDef 条件表达式
