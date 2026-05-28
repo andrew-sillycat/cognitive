@@ -90,3 +90,48 @@ entity_types:
       attachments: obs
 
     conflict_strategy: latest_wins
+
+  VehicleRecall:
+    description: 汽车召回公告
+    identity_fields:
+      - recall_id
+    properties:
+      recall_id:
+        type: string
+        required: true
+        description: 召回公告编号
+      brand:
+        type: string
+        required: true
+        description: 品牌名称
+      model:
+        type: string
+        required: true
+        description: 车型名称
+      affected_count:
+        type: integer
+        required: true
+        description: 涉及车辆数量
+        validation:
+          min: 1
+      reason:
+        type: string
+        required: true
+        description: 召回原因
+      recall_date:
+        type: string
+        required: true
+        description: 召回日期 (YYYY-MM-DD)
+    sources:
+      - type: web-static
+        pipeline: css_extract
+        config:
+          base_url: "https://www.samr.gov.cn"
+    freshness:
+      recall_date:
+        interval: 6h
+        priority: high
+    storage:
+      primary: registry
+      attachments: obs
+    conflict_strategy: latest_wins

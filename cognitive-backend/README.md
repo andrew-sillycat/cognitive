@@ -1,69 +1,94 @@
 # Dintal Harvest
 
-本体驱动的数据采集引擎 — Dintal 平台的行业知识供给侧基础设施。
+本体驱动的采集、推理、Gap、Review、Refinement 编排引擎。
+
+## 当前工程状态
+
+当前主实现是 **Go**：
+
+- module: `dintal.io/harvest`
+- 依赖：`dintal.io/ontology`
+- 本地替换：`replace dintal.io/ontology => ../dintal-ontology`
+
+历史 Python / FastAPI / Celery 入口仍可能残留在部分文件中，但不作为当前主运行入口。当前工程约束以 `CLAUDE.md` 为准：Harvest 使用 Go，调度以内置 goroutine / cron 为主，不引入 Redis/Celery 作为正式调度层。
 
 ## 设计哲学
 
-- **本体先行**: 行业知识外化为 YAML 模型包，引擎与行业解耦
-- **采集是供给**: 产品核心是行业 AI 大师，采集只是数据来源
-- **溯源贯穿始终**: 每条数据都有完整的来源和推导链路
-- **坐一看二望三**: Phase 1 聚焦 MVP 闭环，接口预留扩展能力
+- **本体先行**：行业知识外化为模型包，采集和推理围绕本体运行。
+- **采集是供给**：产品核心是行业 AI 能力，采集是可信知识供给链路。
+- **溯源贯穿始终**：查询、事实、审核、本体演化都必须可解释、可追溯。
+- **工程先闭环**：优先保证最小端到端主链路可运行，再扩展页面和复杂资产。
 
-## 快速启动
+## 快速验证
 
 ```bash
-# 环境准备
-uv venv --python 3.11 .venv
-source .venv/bin/activate
-uv pip install -e ".[dev]"
+cd /Users/tianxufeng/Workspace/dintal2/dintal-harvest
 
-# 启动基础设施 (MySQL, Redis, MinIO)
-docker-compose up -d
+# 单元与集成测试
+go test ./...
 
-# 数据库迁移
-alembic upgrade head
+# 验证：本体演化 → 查询行为变化 → 溯源可见
+go run ./cmd/engine-verify
 
-# 启动 API 服务
-uvicorn src.api.main:app --reload --port 8000
+# 本地端到端页面 demo，默认 http://localhost:9900
+go run ./cmd/harvest-e2e
 
-# 启动 Celery Worker
-celery -A src.workers.celery_app worker -l info
+# 查询溯源 / 认知工作台 / §09 Reasoning demo，默认 http://localhost:9902
+# 可用 HARVEST_QUERY_TRACE_ADDR=127.0.0.1:19902 覆盖监听地址
+go run ./cmd/harvest-query-trace
 
-# 运行测试
-pytest tests/ -v
+# §09 Reasoning Engine Phase 1A demo API
+curl -fsS -X POST "http://127.0.0.1:9902/api/reasoning/ask" \
+  -H 'Content-Type: application/json' \
+  -d '{"query":"比亚迪汉在广东能拿补贴吗？"}'
+
+# §11 Lineage Governance Phase 1A demo API
+curl -fsS "http://127.0.0.1:9902/api/lineage/health"
+curl -fsS --get "http://127.0.0.1:9902/api/lineage/fact" \
+  --data-urlencode 'id=VehicleTrim:brand=比亚迪:model_series=汉:trim_name=EV 旗舰版'
 ```
 
-## API 端点
+## 主要可运行入口
 
-| 方法 | 路径 | 说明 |
-|------|------|------|
-| GET | /health | 健康检查 |
-| GET | /entities | 实体列表 (支持 quality_state 过滤) |
-| GET | /entities/{id} | 实体详情 |
-| POST | /query | 自然语言查询 (意图识别 + 溯源) |
-| GET | /review/queue | 待审核队列 |
-| POST | /review/{id}/verdict | 提交审核结论 |
-| GET | /sources | 数据源列表 |
-| POST | /sources | 创建数据源 |
+| 命令 | 端口 | 说明 | 状态 |
+|---|---:|---|---|
+| `go run ./cmd/engine-verify` | - | 命令行验证本体演化、查询变化、溯源对比 | 当前推荐验收入口 |
+| `go run ./cmd/harvest-cli` | - | 交互式导师 CLI | demo / memory store |
+| `go run ./cmd/harvest-e2e` | `9900` | 采集、查询、溯源、审核的 Web demo | demo / memory store |
+| `go run ./cmd/harvest-query-trace` | `9902` | 查询溯源、认知图谱、Workbench、§09 Reasoning 和 §11 Lineage Governance Phase 1A demo | 当前推荐页面入口 |
+| `go run ./cmd/demo-review-server` | - | Review 相关 demo | demo |
+| `go run ./cmd/refinement-demo` | - | 本体 refinement demo | demo |
+| `go run ./cmd/schema-plan-web` | - | Schema plan Web demo | demo |
 
-## 模型包
+## 与 Ontology 的关系
 
-模型包定义行业本体，位于 `model_packs/` 目录：
+Harvest 依赖 `dintal-ontology`，不反向依赖调用方：
 
-```yaml
-# model_packs/auto_retail/ontology.yaml
-entity_types:
-  VehicleTrim:
-    identity_fields: [brand, model_series, year, trim_name]
-    properties: { ... }
-    sources: [ ... ]
-    freshness: { ... }
-    storage: { primary: registry, attachments: obs }
+```text
+harvest → ontology → 标准库 + DB driver
 ```
 
-## 架构
+当前 demo 中大量使用 memory store / mock client。正式端到端收口需要逐步补齐 MySQL Registry、Provenance、Review、WorkbenchSnapshot 的持久化路径。
 
+## 与 DinTalClaw 的关系
+
+Harvest 不直接持有 LLM provider。LLM 调用、工具执行、Skill、UI Runtime 归 DinTalClaw 承担。Harvest 负责本体驱动的编排、采集、Gap detection、Review、Refinement 和 Tool 包装。
+
+## 本地脚本
+
+```bash
+# 启动当前推荐页面 demo：http://localhost:9902
+./scripts/dev.sh
+
+# 兼容外部 loader 的启动 wrapper
+./scripts/start_backend.sh
 ```
-采集链路: Source → Crawler → Extractor → Validator → Indexer → Registry
-查询链路: Question → IntentRouter → QueryRouter → Registry → Response + Provenance
-```
+
+## 当前端到端缺口
+
+1. demo 使用 memory store / mock client，尚未全面切到 MySQL 模式。
+2. 汽车召回样例尚未整理成标准 model pack + seed 数据包。
+3. 第 11 章 Lineage Governance 当前是 memory-store deterministic MVP，尚未包含 MySQL lineage tables、完整图查询、完整 UI、OpenTelemetry 和自动修复。
+4. 第 12 章 Workbench 的正式 API/DTO 尚需收口。
+5. Harvest trace、平台 trace、AgentOps 的边界需要在工程运行层面进一步明确。
+6. 顶层 E2E 验收脚本位于 `../scripts/verify-e2e.sh`，用于固定当前可运行主链路。

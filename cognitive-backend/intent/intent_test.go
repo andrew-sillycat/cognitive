@@ -9,6 +9,13 @@ import (
 
 func buildTestIndex() *intent.MatchIndex {
 	model := &schema.OntologyModel{
+		IntentHints: &schema.IntentHintsDef{
+			OperationKeys: map[string]string{
+				"多少钱": "lookup", "价格": "lookup", "售价": "lookup",
+				"刷新": "invoke",
+				"增加": "evolve", "新增": "evolve",
+			},
+		},
 		EntityTypes: map[string]schema.EntityTypeDef{
 			"VehicleTrim": {
 				Description: "车型配置",

@@ -1,16 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-echo "Starting infrastructure services..."
-docker-compose up -d
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
 
-echo "Waiting for MySQL..."
-until docker-compose exec mysql mysqladmin ping -h localhost --silent 2>/dev/null; do
-    sleep 1
-done
+cd "$PROJECT_DIR"
 
-echo "Running migrations..."
-alembic upgrade head
-
-echo "Starting API server..."
-uvicorn src.api.main:app --reload --port 8000
+echo "[harvest] Starting query trace workbench demo..."
+echo "[harvest] URL: http://localhost:9902"
+exec go run ./cmd/harvest-query-trace

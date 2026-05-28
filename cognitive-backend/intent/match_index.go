@@ -19,12 +19,10 @@ type MatchIndex struct {
 }
 
 var defaultOperationKeys = map[string]string{
-	"多少钱": "lookup", "价格": "lookup", "售价": "lookup", "报价": "lookup",
-	"对比": "compare", "比较": "compare", "哪个好": "compare", "vs": "compare",
-	"有哪些": "list", "列出": "list", "列表": "list",
+	"对比": "compare", "比较": "compare", "vs": "compare",
+	"有哪些": "list", "列出": "list",
 	"推荐": "filter", "筛选": "filter",
 	"竞品": "traverse", "关系": "traverse",
-	"刷新": "invoke", "采集": "invoke", "更新": "invoke",
 }
 
 var defaultConstraintPats = []*regexp.Regexp{
@@ -43,6 +41,21 @@ func BuildMatchIndex(model *schema.OntologyModel) *MatchIndex {
 		CapabilityKeys:   make(map[string]string),
 		OperationKeys:    copyMap(defaultOperationKeys),
 		ConstraintPats:   defaultConstraintPats,
+	}
+
+	// 从 model IntentHints 加载操作词（覆盖默认）
+	if model.IntentHints != nil {
+		for kw, op := range model.IntentHints.OperationKeys {
+			idx.OperationKeys[kw] = op
+		}
+		if len(model.IntentHints.ConstraintPats) > 0 {
+			idx.ConstraintPats = nil
+			for _, pat := range model.IntentHints.ConstraintPats {
+				if re, err := regexp.Compile(pat); err == nil {
+					idx.ConstraintPats = append(idx.ConstraintPats, re)
+				}
+			}
+		}
 	}
 
 	for name, td := range model.EntityTypes {

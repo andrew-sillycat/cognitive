@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据溯源查看器 - Dintal Harvest</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, 'PingFang SC', sans-serif; background: #1a1a2e; color: #e0e0e0; min-height: 100vh; padding: 32px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+        h1 { font-size: 1.5em; color: #fff; margin-bottom: 8px; }
+        .subtitle { color: #888; font-size: 13px; margin-bottom: 24px; }
+        .input-row { display: flex; gap: 8px; margin-bottom: 16px; }
+        input { flex: 1; padding: 14px 18px; background: #16213e; border: 1px solid #333; border-radius: 8px; font-size: 15px; color: #fff; }
+        input:focus { outline: none; border-color: #4a90d9; }
+        select { padding: 14px 12px; background: #16213e; border: 1px solid #333; border-radius: 8px; font-size: 14px; color: #fff; min-width: 160px; }
+        button { padding: 14px 28px; background: #4a90d9; color: #fff; border: none; border-radius: 8px; font-size: 15px; cursor: pointer; }
+        button:hover { background: #5ba0e9; }
+        .examples { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+        .example-btn { background: #1a2744; border: 1px solid #333; border-radius: 6px; padding: 6px 12px; font-size: 12px; color: #aaa; cursor: pointer; }
+        .example-btn:hover { border-color: #4a90d9; color: #fff; }
+        .section { background: #16213e; border-radius: 12px; padding: 20px; border: 1px solid #2a2a4a; margin-bottom: 16px; }
+        .section h3 { font-size: 14px; color: #4a90d9; margin-bottom: 12px; }
+        .entity-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+        .entity-type { background: #2196f3; color: #fff; padding: 4px 10px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+        .entity-id { font-size: 16px; font-weight: 600; color: #fff; }
+        .quality-badge { padding: 4px 10px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+        .quality-badge.verified { background: #1b5e20; color: #4caf50; }
+        .quality-badge.unverified { background: #4a3800; color: #ff9800; }
+        .quality-badge.conflict { background: #4a1010; color: #f44336; }
+</style>
+</head>
+<body>
+    <div class="container">
+        <h1>数据溯源查看器</h1>
+        <p class="subtitle">追踪实体数据来源、提取方法、变更历史</p>
+
+        <div class="input-row">
+            <select id="entity-type">
+                <option value="VehicleTrim">VehicleTrim</option>
+                <option value="VehicleRecall">VehicleRecall</option>
+                <option value="SubsidyPolicy">SubsidyPolicy</option>
+                <option value="Brand">Brand</option>
+            </select>
+            <input id="entity-id" placeholder="输入实体 ID（如 byd-han）" autofocus />
+            <button onclick="lookup()">查询溯源</button>
+        </div>
+        <div class="examples">
+            <span class="example-btn" onclick="tryEx('VehicleTrim','byd-han')">比亚迪汉</span>
+            <span class="example-btn" onclick="tryEx('VehicleTrim','tesla-m3')">Model 3</span>
+            <span class="example-btn" onclick="tryEx('VehicleRecall','recall-2025-001')">召回-2025-001</span>
+            <span class="example-btn" onclick="tryEx('SubsidyPolicy','gd-nev-2025')">广东新能源补贴</span>
+        </div>
+
+        <div class="section" id="entity-section" style="display:none">
+            <div class="entity-header" id="entity-header"></div>
+            <div id="properties-table"></div>
+        </div>
+
+        <div class="section" id="provenance-section" style="display:none">
+            <h3>溯源链 (Provenance Chain)</h3>
+            <div id="provenance-chain"></div>
+        </div>
+
+        <div class="section" id="mutation-section" style="display:none">
+            <h3>变更历史 (Mutation Log)</h3>
+            <div id="mutation-log"></div>
+        </div>
+    </div>
+
+    <script>
+        const typeInput = document.getElementById('entity-type');
+        const idInput = document.getElementById('entity-id');
+        idInput.addEventListener('keydown', e => { if (e.key === 'Enter') lookup(); });
+
+        function tryEx(type, id) { typeInput.value = type; idInput.value = id; lookup(); }
+
+        async function lookup() {
+            const etype = typeInput.value, eid = idInput.value.trim();
+            if (!eid) return;
+            try {
+                const resp = await fetch('/provenance/lookup', {
+                    method: 'POST', headers: {'Content-Type':'application/json'},
+                    body: JSON.stringify({entity_type: etype, entity_id: eid})
+                });
+                render(await resp.json());
+            } catch { render(simulate(etype, eid)); }
+        }
+
+        function render(data) {
+            document.getElementById('entity-section').style.display = '';
+            document.getElementById('provenance-section').style.display = '';
+            document.getElementById('mutation-section').style.display = '';
+            renderHeader(data.entity);
+            renderProperties(data.properties);
+            renderChain(data.provenance);
+            renderMutations(data.mutations);
+        }
+
+        function renderHeader(e) {
+            document.getElementById('entity-header').innerHTML =
+                `<span class="entity-type">${e.type}</span>` +
+                `<span class="entity-id">${e.id}</span>` +
+                `<span class="quality-badge ${e.quality}">${({verified:'已验证',unverified:'待审核',conflict:'冲突'})[e.quality]}</span>`;
+        }
+
+        function renderProperties(props) {
+            let html = '<table style="width:100%;border-collapse:collapse;font-size:13px">';
+            html += '<tr style="color:#888;border-bottom:1px solid #2a2a4a"><th style="text-align:left;padding:8px">属性</th><th style="text-align:left;padding:8px">值</th><th style="text-align:left;padding:8px">来源</th><th style="text-align:left;padding:8px">置信度</th><th style="text-align:left;padding:8px">更新时间</th></tr>';
+            props.forEach(p => {
+                const conf = p.confidence >= 0.9 ? '#4caf50' : p.confidence >= 0.7 ? '#ff9800' : '#f44336';
+                html += `<tr style="border-bottom:1px solid #1a1a2e"><td style="padding:8px;color:#ccc">${p.name}</td><td style="padding:8px;color:#fff;font-weight:500">${p.value}</td><td style="padding:8px"><span style="background:#1a2744;padding:2px 8px;border-radius:3px;font-size:11px">${p.source}</span></td><td style="padding:8px;color:${conf}">${(p.confidence*100).toFixed(0)}%</td><td style="padding:8px;color:#666;font-size:11px">${p.updated_at}</td></tr>`;
+            });
+            html += '</table>';
+            document.getElementById('properties-table').innerHTML = html;
+        }
+
+        function renderChain(chain) {
+            let html = '<div style="position:relative;padding-left:24px">';
+            chain.forEach((node, i) => {
+                const colors = {crawler:'#2196f3', api:'#9c27b0', manual:'#ff9800', llm_extract:'#4caf50'};
+                const color = colors[node.method] || '#666';
+                const isLast = i === chain.length - 1;
+                html += `<div style="position:relative;padding-bottom:${isLast?0:20}px">`;
+                html += `<div style="position:absolute;left:-18px;top:6px;width:12px;height:12px;border-radius:50%;background:${color};border:2px solid #16213e"></div>`;
+                if (!isLast) html += `<div style="position:absolute;left:-13px;top:20px;width:2px;height:calc(100% - 14px);background:#333"></div>`;
+                html += `<div style="background:#1a2744;border-radius:8px;padding:12px 16px;border-left:3px solid ${color}">`;
+                html += `<div style="font-size:13px;font-weight:600;margin-bottom:4px">${node.label}</div>`;
+                html += `<div style="font-size:11px;color:#888;line-height:1.8">`;
+                html += `方法: <code style="background:#0d1b2a;padding:2px 6px;border-radius:3px;color:#aaa">${node.method}</code> `;
+                html += `来源: <code style="background:#0d1b2a;padding:2px 6px;border-radius:3px;color:#aaa">${node.source_url || node.source}</code> `;
+                if (node.connector) html += `连接器: <code style="background:#0d1b2a;padding:2px 6px;border-radius:3px;color:#aaa">${node.connector}</code> `;
+                html += `<br>时间: ${node.timestamp}`;
+                if (node.raw_snapshot) html += ` <a href="${node.raw_snapshot}" style="color:#4a90d9;text-decoration:none;margin-left:8px">📄 原始快照</a>`;
+                html += '</div></div></div>';
+            });
+            html += '</div>';
+            document.getElementById('provenance-chain').innerHTML = html;
+        }
+
+        function renderMutations(mutations) {
+            if (!mutations.length) { document.getElementById('mutation-log').innerHTML = '<span style="color:#666">暂无变更记录</span>'; return; }
+            let html = '';
+            mutations.forEach(m => {
+                const actionColors = {create:'#4caf50', update:'#ff9800', verify:'#2196f3', reject:'#f44336'};
+                html += `<div style="display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #1a1a2e">`;
+                html += `<div style="min-width:70px;font-size:11px;color:#666">${m.timestamp}</div>`;
+                html += `<div style="min-width:60px"><span style="background:${actionColors[m.action]||'#666'}22;color:${actionColors[m.action]||'#888'};padding:2px 8px;border-radius:3px;font-size:11px;font-weight:600">${m.action}</span></div>`;
+                html += `<div style="flex:1;font-size:12px">`;
+                html += `<span style="color:#ccc">${m.field || '实体'}</span>`;
+                if (m.old_value !== undefined) html += ` <span style="color:#f44336;text-decoration:line-through">${m.old_value}</span>`;
+                if (m.new_value !== undefined) html += ` → <span style="color:#4caf50">${m.new_value}</span>`;
+                if (m.reason) html += `<div style="color:#666;font-size:11px;margin-top:2px">原因: ${m.reason}</div>`;
+                html += `</div>`;
+                html += `<div style="font-size:11px;color:#555">${m.actor}</div>`;
+                html += `</div>`;
+            });
+            document.getElementById('mutation-log').innerHTML = html;
+        }
+
+        function simulate(etype, eid) {
+            const db = {
+                'byd-han': {
+                    entity: {type:'VehicleTrim', id:'byd-han', quality:'verified'},
+                    properties: [
+                        {name:'guide_price', value:'25.98万', source:'autohome', confidence:0.95, updated_at:'2025-03-15'},
+                        {name:'range_km', value:'605km', source:'miit.gov.cn', confidence:0.99, updated_at:'2025-02-20'},
+                        {name:'wheelbase', value:'2920mm', source:'autohome', confidence:0.95, updated_at:'2025-03-15'},
+                        {name:'energy_type', value:'纯电动', source:'miit.gov.cn', confidence:0.99, updated_at:'2025-01-10'},
+                    ],
+                    provenance: [
+                        {label:'工信部公告数据', method:'crawler', source_url:'https://miit.gov.cn/...', connector:'miit-crawler', timestamp:'2025-01-10 08:30', raw_snapshot:'obs://harvest/raw/miit/2025-01-10/byd-han.html'},
+                        {label:'LLM 结构化提取', method:'llm_extract', source:'GPT-4o extraction', timestamp:'2025-01-10 08:32'},
+                        {label:'汽车之家参数页', method:'crawler', source_url:'https://www.autohome.com.cn/spec/65201/', connector:'autohome-spec', timestamp:'2025-03-15 14:20', raw_snapshot:'obs://harvest/raw/autohome/2025-03-15/byd-han-spec.html'},
+                        {label:'规则引擎校验', method:'api', source:'rule-engine/cross-validate', timestamp:'2025-03-15 14:22'},
+                    ],
+                    mutations: [
+                        {timestamp:'2025-01-10', action:'create', field:'entity', new_value:'byd-han', actor:'miit-crawler', reason:'首次采集'},
+                        {timestamp:'2025-03-01', action:'update', field:'guide_price', old_value:'24.98万', new_value:'25.98万', actor:'autohome-crawler', reason:'2025款价格更新'},
+                        {timestamp:'2025-03-15', action:'verify', field:'guide_price', actor:'rule-engine', reason:'多源交叉验证通过(autohome+dongchedi)'},
+                    ]
+                },
+                'tesla-m3': {
+                    entity: {type:'VehicleTrim', id:'tesla-m3', quality:'unverified'},
+                    properties: [
+                        {name:'guide_price', value:'23.19万', source:'tesla.cn', confidence:0.99, updated_at:'2025-04-01'},
+                        {name:'range_km', value:'606km', source:'miit.gov.cn', confidence:0.99, updated_at:'2025-03-20'},
+                        {name:'wheelbase', value:'2875mm', source:'dongchedi', confidence:0.88, updated_at:'2025-02-10'},
+                    ],
+                    provenance: [
+                        {label:'特斯拉官网', method:'crawler', source_url:'https://tesla.cn/model3', connector:'tesla-cn', timestamp:'2025-04-01 10:00', raw_snapshot:'obs://harvest/raw/tesla/2025-04-01/m3.html'},
+                        {label:'LLM 结构化提取', method:'llm_extract', source:'GPT-4o extraction', timestamp:'2025-04-01 10:02'},
+                    ],
+                    mutations: [
+                        {timestamp:'2025-02-10', action:'create', field:'entity', new_value:'tesla-m3', actor:'dongchedi-crawler', reason:'首次采集'},
+                        {timestamp:'2025-04-01', action:'update', field:'guide_price', old_value:'24.59万', new_value:'23.19万', actor:'tesla-cn-crawler', reason:'官方降价'},
+                    ]
+                },
+                'recall-2025-001': {
+                    entity: {type:'VehicleRecall', id:'recall-2025-001', quality:'verified'},
+                    properties: [
+                        {name:'brand', value:'比亚迪', source:'samr.gov.cn', confidence:0.99, updated_at:'2025-02-28'},
+                        {name:'affected_count', value:'12,580辆', source:'samr.gov.cn', confidence:0.99, updated_at:'2025-02-28'},
+                        {name:'reason', value:'动力电池管理系统软件', source:'samr.gov.cn', confidence:0.99, updated_at:'2025-02-28'},
+                    ],
+                    provenance: [
+                        {label:'市场监管总局公告', method:'crawler', source_url:'https://samr.gov.cn/recall/...', connector:'samr-recall', timestamp:'2025-02-28 09:00', raw_snapshot:'obs://harvest/raw/samr/2025-02-28/recall-001.html'},
+                        {label:'结构化提取', method:'llm_extract', source:'GPT-4o extraction', timestamp:'2025-02-28 09:03'},
+                        {label:'人工审核确认', method:'manual', source:'reviewer:zhangsan', timestamp:'2025-03-01 10:15'},
+                    ],
+                    mutations: [
+                        {timestamp:'2025-02-28', action:'create', field:'entity', new_value:'recall-2025-001', actor:'samr-crawler', reason:'新召回公告'},
+                        {timestamp:'2025-03-01', action:'verify', actor:'zhangsan', reason:'人工审核确认，数据准确'},
+                    ]
+                },
+                'gd-nev-2025': {
+                    entity: {type:'SubsidyPolicy', id:'gd-nev-2025', quality:'verified'},
+                    properties: [
+                        {name:'region', value:'广东省', source:'gd.gov.cn', confidence:0.99, updated_at:'2025-01-15'},
+                        {name:'max_amount', value:'1万元', source:'gd.gov.cn', confidence:0.95, updated_at:'2025-01-15'},
+                        {name:'valid_until', value:'2025-12-31', source:'gd.gov.cn', confidence:0.95, updated_at:'2025-01-15'},
+                    ],
+                    provenance: [
+                        {label:'广东省政府公告', method:'crawler', source_url:'https://gd.gov.cn/policy/...', connector:'gov-policy', timestamp:'2025-01-15 11:00', raw_snapshot:'obs://harvest/raw/gdgov/2025-01-15/nev-subsidy.pdf'},
+                        {label:'PDF解析(MinerU)', method:'api', source:'dintal-mineru', timestamp:'2025-01-15 11:05'},
+                        {label:'LLM 结构化提取', method:'llm_extract', source:'GPT-4o extraction', timestamp:'2025-01-15 11:07'},
+                    ],
+                    mutations: [
+                        {timestamp:'2025-01-15', action:'create', field:'entity', new_value:'gd-nev-2025', actor:'gov-policy-crawler', reason:'新政策发布'},
+                        {timestamp:'2025-01-16', action:'verify', actor:'rule-engine', reason:'与历史政策对比一致'},
+                    ]
+                }
+            };
+            return db[eid] || {entity:{type:etype,id:eid,quality:'unverified'},properties:[],provenance:[],mutations:[]};
+        }
+    </script>
+</body>
+</html>

@@ -1,14 +1,20 @@
 package refinement
 
 import (
+	"context"
 	"fmt"
 	"time"
 )
 
 type Service struct {
-	store Store
-	now   func() time.Time
-	seq   int
+	store      Store
+	now        func() time.Time
+	seq        int
+	dispatcher CollectionDispatcher
+}
+
+type CollectionDispatcher interface {
+	DispatchCollection(ctx context.Context, task CollectionTask) error
 }
 
 type CreateDraftRequest struct {
@@ -26,6 +32,10 @@ func NewService(store Store, now func() time.Time) *Service {
 		now = time.Now
 	}
 	return &Service{store: store, now: now}
+}
+
+func (s *Service) SetCollectionDispatcher(dispatcher CollectionDispatcher) {
+	s.dispatcher = dispatcher
 }
 
 func (s *Service) CreateDraft(req CreateDraftRequest) (Flow, error) {
@@ -173,6 +183,43 @@ func (s *Service) GenerateCollectionTasks(flowID, actor string) (Flow, error) {
 	s.touch(&flow)
 	s.appendTransition(&flow, "generate_collection_tasks", from, flow.Stage, actor, "生成采集任务")
 	return flow, s.store.Save(flow)
+}
+
+func (s *Service) DispatchCollectionTask(ctx context.Context, flowID, taskID, actor string) (Flow, error) {
+	if s.dispatcher == nil {
+		return Flow{}, fmt.Errorf("collection dispatcher is not configured")
+	}
+	flow, err := s.store.Get(flowID)
+	if err != nil {
+		return Flow{}, err
+	}
+	idx := -1
+	for i := range flow.CollectionTasks {
+		if flow.CollectionTasks[i].ID == taskID {
+			idx = i
+			break
+		}
+	}
+	if idx < 0 {
+		return Flow{}, fmt.Errorf("collection task not found: %s", taskID)
+	}
+	if flow.CollectionTasks[idx].Status != CollectionReady && flow.CollectionTasks[idx].Status != CollectionFailed {
+		return Flow{}, fmt.Errorf("collection dispatch requires ready/failed task, got %s", flow.CollectionTasks[idx].Status)
+	}
+	from := flow.Stage
+	flow.Stage = StageDataResolving
+	flow.CollectionTasks[idx].Status = CollectionRunning
+	flow.CollectionTasks[idx].UpdatedAt = s.now()
+	flow.DataResolution = DataPending
+	s.touch(&flow)
+	s.appendTransition(&flow, "dispatch_collection_task", from, flow.Stage, actor, "派发采集任务")
+	if err := s.store.Save(flow); err != nil {
+		return Flow{}, err
+	}
+	if err := s.dispatcher.DispatchCollection(ctx, flow.CollectionTasks[idx]); err != nil {
+		return s.RecordCollectionResult(flowID, taskID, actor, false, err.Error())
+	}
+	return s.RecordCollectionResult(flowID, taskID, actor, true, "")
 }
 
 func (s *Service) RecordCollectionResult(flowID, taskID, actor string, succeeded bool, lastError string) (Flow, error) {

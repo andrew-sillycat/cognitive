@@ -2,7 +2,7 @@ from pathlib import Path
 
 import yaml
 
-from src.core.ontology.schema import OntologyModel
+from src.core.ontology.schema import ConnectorProfileDef, ConnectorProfilesModel, OntologyModel
 
 
 class OntologyLoader:
@@ -18,6 +18,19 @@ class OntologyLoader:
             raw = yaml.safe_load(f)
 
         return OntologyModel.model_validate(raw)
+
+    def load_connector_profiles(self, domain: str) -> list[ConnectorProfileDef]:
+        connectors_dir = self.base_dir / domain / "connectors"
+        if not connectors_dir.exists():
+            return []
+
+        profiles: list[ConnectorProfileDef] = []
+        for yaml_file in sorted(connectors_dir.glob("*.yaml")):
+            with open(yaml_file) as f:
+                raw = yaml.safe_load(f)
+            model = ConnectorProfilesModel.model_validate(raw)
+            profiles.extend(model.connector_profiles)
+        return profiles
 
     def load_all(self) -> dict[str, OntologyModel]:
         result = {}

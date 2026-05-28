@@ -40,10 +40,18 @@ def validate_entity(extraction: dict[str, Any], domain: str = "auto_retail") -> 
         value = extraction["props"].get(field) or extraction["identity_fields"].get(field)
         if value is None:
             continue
-        if "min" in rules and value < rules["min"]:
-            errors.append(f"{field}: value {value} below min {rules['min']}")
-        if "max" in rules and value > rules["max"]:
-            errors.append(f"{field}: value {value} above max {rules['max']}")
+        if "min" in rules:
+            try:
+                if float(value) < rules["min"]:
+                    errors.append(f"{field}: value {value} below min {rules['min']}")
+            except (TypeError, ValueError):
+                errors.append(f"{field}: cannot compare value '{value}' with min {rules['min']}")
+        if "max" in rules:
+            try:
+                if float(value) > rules["max"]:
+                    errors.append(f"{field}: value {value} above max {rules['max']}")
+            except (TypeError, ValueError):
+                errors.append(f"{field}: cannot compare value '{value}' with max {rules['max']}")
 
     return ValidatedEntityDelta(
         entity_type=extraction["entity_type"],

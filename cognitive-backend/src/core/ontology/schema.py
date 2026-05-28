@@ -48,3 +48,54 @@ class OntologyModel(BaseModel):
     domain: str
     description: str = ""
     entity_types: dict[str, EntityTypeDef]
+
+
+# ─── ConnectorProfile 三层模型 ───
+
+
+class OutputSchemaDef(BaseModel):
+    entity_type: str
+    fields: list[str]
+    relations: list[dict[str, str]] = Field(default_factory=list)
+
+
+class ExtractionDef(BaseModel):
+    method: str = "css_extract"
+    fallback: str | None = None
+
+
+class QualityDef(BaseModel):
+    trust_level: str = "industry"
+    min_confidence: float = 0.7
+    cross_validate_with: list[str] = Field(default_factory=list)
+
+
+class PaginationDef(BaseModel):
+    type: str = "page_number"
+    param: str = "page"
+    max: int = 20
+
+
+class SiteDef(BaseModel):
+    id: str
+    base_url: str
+    list_path: str = ""
+    detail_path: str = ""
+    selectors: dict[str, str] = Field(default_factory=dict)
+    pagination: PaginationDef | None = None
+    schedule: dict[str, str] = Field(default_factory=dict)
+    rate_limit: dict[str, Any] = Field(default_factory=dict)
+
+
+class ConnectorProfileDef(BaseModel):
+    id: str
+    connector_type: str
+    name: str = ""
+    output_schema: OutputSchemaDef
+    extraction: ExtractionDef = Field(default_factory=ExtractionDef)
+    quality: QualityDef = Field(default_factory=QualityDef)
+    sites: list[SiteDef] = Field(default_factory=list)
+
+
+class ConnectorProfilesModel(BaseModel):
+    connector_profiles: list[ConnectorProfileDef]

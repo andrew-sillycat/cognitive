@@ -144,6 +144,9 @@ dintalclaw-masters/                # 运行时，几行注册代码
 2. **Indexer is the sole writer**: Crawler 不直接写 Registry，通过 ontology 接口
 3. **Quality state filtering**: 查询过滤 `quality_state`（rejected 不可见）
 4. **Provenance always**: 每条入库实体必须有 origin + derivation 溯源
+5. **RAG via dintal-km**: harvest 通过 dintal-km API 入 RAG，禁止直连 RAGFlow
+6. **审核不阻塞入库**: 数据先入 Registry(unverified)，审核异步改状态
+7. **两类审核分离**: 数据审核(Reviewer) vs 本体审核(DataArchitect)，禁止混用
 
 ## Conventions
 

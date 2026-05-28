@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>查询溯源</title>
+<style>
+:root{--bg:#0d1117;--card:#161b22;--border:#30363d;--text:#c9d1d9;--dim:#8b949e;--blue:#58a6ff;--green:#3fb950;--orange:#d29922;--purple:#bc8cff;--red:#f85149;--cyan:#39d353}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;height:100vh;display:flex;flex-direction:column;overflow:hidden}
+.header{padding:10px 20px;background:var(--card);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:16px}
+.header h1{font-size:15px;color:var(--blue)}
+.header .info{font-size:11px;color:var(--dim)}
+.header .nav{margin-left:auto;font-size:12px;color:var(--dim)}
+.header .nav a{color:var(--dim);text-decoration:none;padding:4px 8px;border-radius:4px}
+.header .nav a:hover{color:var(--text)}
+.header .nav a.active{color:var(--blue);background:#58a6ff18}
+.main{flex:1;display:flex;overflow:hidden}
+.list{width:280px;border-right:1px solid var(--border);overflow-y:auto;background:var(--card)}
+.list-title{padding:10px 12px;font-size:12px;color:var(--dim);border-bottom:1px solid var(--border);font-weight:600}
+.list-item{padding:10px 12px;border-bottom:1px solid var(--border);cursor:pointer}
+.list-item:hover{background:#1f6feb22}
+.list-item.active{background:#1f6feb33;border-left:3px solid var(--blue)}
+.list-item .q{color:var(--text);font-size:13px;margin-bottom:3px}
+.list-item .meta{color:var(--dim);font-size:10px;display:flex;gap:8px}
+.list-item .meta .tag{background:var(--bg);border:1px solid var(--border);border-radius:3px;padding:0 4px}
+.detail{flex:1;overflow-y:auto;padding:24px 40px}
+.empty{display:flex;align-items:center;justify-content:center;height:100%;color:var(--dim)}
+
+.flow{max-width:720px;margin:0 auto}
+.flow-node{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px 18px;position:relative}
+.flow-conn{width:2px;height:20px;background:var(--border);margin:0 auto}
+.node-hd{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.node-hd .icon{font-size:15px}
+.node-hd .title{font-size:13px;font-weight:600;color:var(--blue)}
+.node-hd .dur{font-size:11px;color:var(--dim);margin-left:auto}
+.node-body{font-size:12px;line-height:1.7}
+.tag{display:inline-block;background:var(--bg);border:1px solid var(--border);border-radius:3px;padding:1px 6px;margin:2px 3px 2px 0;font-size:11px}
+.t-entity{color:var(--green);border-color:var(--green)}
+.t-prop{color:var(--purple);border-color:var(--purple)}
+.t-op{color:var(--orange);border-color:var(--orange)}
+.t-storage{color:var(--cyan);border-color:var(--cyan)}
+.oag{font-family:monospace;background:var(--bg);padding:6px 10px;border-radius:4px;margin:6px 0;font-size:11px;color:var(--green);border:1px solid var(--border)}
+.trace-log{font-family:monospace;font-size:10px;color:var(--dim);margin-top:6px;word-break:break-all}
+.result-item{padding:6px 0;border-bottom:1px solid var(--border)}
+.result-item:last-child{border-bottom:none}
+.r-id{color:var(--blue);font-family:monospace;font-size:11px}
+.r-q{font-size:10px;padding:1px 5px;border-radius:3px}
+.r-q.verified{background:#3fb95022;color:var(--green)}
+.r-q.unverified{background:#d2992222;color:var(--orange)}
+.prov-line{font-size:11px;color:var(--dim);margin-left:12px}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.stat-box{background:var(--bg);border:1px solid var(--border);border-radius:4px;padding:8px 10px}
+.stat-box .label{font-size:10px;color:var(--dim)}
+.stat-box .val{font-size:14px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>数据溯源</h1>
+  <span class="info" id="info"></span>
+  <nav class="nav"><a href="/">Dashboard</a> · <a href="/ontology">本体变更</a> · <a href="/query" class="active">数据溯源</a> · <a href="/schema">Schema</a> · <a href="/entities">数据</a></nav>
+</div>
+<div class="main">
+  <div class="list" id="list"></div>
+  <div class="detail" id="detail"><div class="empty">选择左侧查询记录查看调用链</div></div>
+</div>
+<script>
+let traces=[], activeId=null;
+
+async function load(){
+  const res=await fetch('/api/traces');
+  traces=await res.json();
+  document.getElementById('info').textContent=`共 ${traces.length} 条历史查询`;
+  renderList();
+  if(traces.length>0){activeId=traces[0].id;renderList();renderDetail(traces[0]);}
+}
+
+function renderList(){
+  const el=document.getElementById('list');
+  let h='<div class="list-title">历史查询记录</div>';
+  traces.forEach(t=>{
+    const active=t.id===activeId?' active':'';
+    const dur=fmtDur(t.duration);
+    const method=t.intent.method||'?';
+    const cnt=t.stats.returnedEntities;
+    h+=`<div class="list-item${active}" onclick="select('${t.id}')"><div class="q">${t.question}</div><div class="meta"><span>${fmtTime(t.timestamp)}</span><span class="tag">${method}</span><span>${cnt}条</span><span>${dur}</span></div></div>`;
+  });
+  el.innerHTML=h;
+}
+
+function select(id){activeId=id;renderList();const t=traces.find(x=>x.id===id);if(t)renderDetail(t);}
+
+function renderDetail(t){
+  const el=document.getElementById('detail');
+  let h='<div class="flow">';
+
+  // 问题
+  h+=node('📝','用户问题',fmtDur(t.duration),`<div style="font-size:14px;margin-bottom:4px">"${t.question}"</div><div style="color:var(--dim);font-size:11px">${t.id} · ${new Date(t.timestamp).toLocaleString()}</div>`);
+  h+=conn();
+
+  // 意图识别
+  const i=t.intent;
+  let ib=`<div>方法: <span class="tag t-op">${i.method||'unknown'}</span> 置信度: ${(i.confidence*100).toFixed(0)}%</div>`;
+  if(i.entities&&i.entities.length>0){ib+='<div style="margin-top:4px">命中实体: ';i.entities.forEach(e=>{ib+=`<span class="tag t-entity">${e.type}</span><span style="color:var(--dim);font-size:10px">(${e.name}, ${(e.confidence*100).toFixed(0)}%)</span> `;});ib+='</div>';}
+  if(i.properties&&i.properties.length>0){ib+='<div style="margin-top:4px">命中属性: ';i.properties.forEach(p=>{ib+=`<span class="tag t-prop">${p}</span>`;});ib+='</div>';}
+  if(i.operation)ib+=`<div style="margin-top:4px">操作: <span class="tag t-op">${i.operation}</span></div>`;
+  if(i.constraints&&Object.keys(i.constraints).length>0)ib+=`<div style="margin-top:4px">约束: <code>${JSON.stringify(i.constraints)}</code></div>`;
+  if(i.relations&&i.relations.length>0){ib+='<div style="margin-top:4px">关系: ';i.relations.forEach(r=>{ib+=`<span class="tag">${r}</span>`;});ib+='</div>';}
+  if(i.trace&&i.trace.length>0)ib+=`<div class="trace-log">${i.trace.join(' → ')}</div>`;
+  h+=node('🎯','意图识别',fmtDur(i.duration),ib);
+  h+=conn();
+
+  // 查询规划
+  const p=t.plan;
+  let pb=`<div><span class="tag t-storage">${(p.storages||[]).join(', ')}</span> ${p.batches} 批次, ${(p.steps||[]).length} 步骤</div>`;
+  if(p.steps)p.steps.forEach(s=>{pb+=`<div class="oag">${s.oagExpr}</div>`;});
+  h+=node('📋','查询规划 (OAG)','',pb);
+  h+=conn();
+
+  // 执行链
+  let eb='';
+  if(t.execution)t.execution.forEach(s=>{
+    eb+=`<div style="margin-bottom:6px"><span class="tag t-storage">${s.storage}</span><span class="tag t-op">${s.operation}</span> <span style="color:var(--dim)">${fmtDur(s.duration)}</span>`;
+    eb+=`<div style="margin-left:12px;font-size:11px;color:var(--dim)">命中 ${s.resultCount+s.filteredCount} 条, 过滤 ${s.filteredCount} 条(quality) → 返回 ${s.resultCount} 条</div>`;
+    if(s.error)eb+=`<div style="color:var(--red);margin-left:12px">${s.error}</div>`;
+    eb+='</div>';
+  });
+  h+=node('⚡','执行链',fmtDur(t.stats.execDuration),eb);
+  h+=conn();
+
+  // 结果
+  let rb='';
+  if(t.results&&t.results.length>0){
+    t.results.forEach(r=>{
+      rb+='<div class="result-item">';
+      rb+=`<span class="r-id">${r.entityId.substring(0,12)}</span> <span class="r-q ${r.quality}">${r.quality}</span> `;
+      const brand=r.properties?.brand||'';const model=r.properties?.model||'';
+      rb+=`<span>${brand} ${model}</span>`;
+      if(r.provenance){
+        const o=r.provenance.Origin||r.provenance.origin||{};
+        const d=r.provenance.Derivation||r.provenance.derivation||{};
+        rb+=`<div class="prov-line">来源: ${o.SourceID||o.sourceId||''} | Pipeline: ${d.Pipeline||d.pipeline||''} ${d.ExtractorVersion||d.extractorVersion||''} | 置信度: ${d.Confidence||d.confidence||''}</div>`;
+        rb+=`<div class="prov-line">原始URL: ${o.EvidenceLocator||o.evidenceLocator||''}</div>`;
+      }
+      if(r.mutations&&r.mutations.length>0)r.mutations.forEach(m=>{rb+=`<div class="prov-line" style="color:var(--orange)">[${m.MutationType||m.mutationType}] ${m.Actor||m.actor} — ${m.Reason||m.reason}</div>`;});
+      rb+='</div>';
+    });
+  }else rb='<div style="color:var(--dim)">无匹配结果</div>';
+  h+=node('📊',`结果 (${(t.results||[]).length} 条)`,'',rb);
+  h+=conn();
+
+  // 回答组装
+  const ans=t.answer||{};
+  let ab=`<div style="white-space:pre-wrap;font-size:13px;color:var(--text);line-height:1.6;background:var(--bg);padding:10px 12px;border-radius:4px;border:1px solid var(--border)">${ans.text||'(无回答)'}</div>`;
+  if(ans.template)ab+=`<div style="margin-top:6px;font-size:11px;color:var(--dim)">模板: ${ans.template} · 置信度: ${((ans.confidence||0)*100).toFixed(0)}%</div>`;
+  if(ans.sourceRefs&&ans.sourceRefs.length>0){ab+='<div style="margin-top:4px;font-size:11px;color:var(--dim)">引用来源: ';ans.sourceRefs.forEach(r=>{ab+=`<div style="margin-left:8px;color:var(--blue)">${r}</div>`;});ab+='</div>';}
+  h+=node('💬','回答组装','',ab);
+  h+=conn();
+
+  // 统计 + 分析
+  const s=t.stats;
+  let sb='<div class="stats-grid">';
+  sb+=stat('总耗时',fmtDur(s.totalDuration));
+  sb+=stat('意图识别',fmtDur(s.intentDuration));
+  sb+=stat('执行耗时',fmtDur(s.execDuration));
+  sb+=stat('命中率',`${s.returnedEntities}/${s.totalEntities} (${s.totalEntities>0?Math.round(s.returnedEntities/s.totalEntities*100):0}%)`);
+  sb+=stat('属性覆盖',`${(s.propertyCoverage*100).toFixed(0)}%`);
+  sb+=stat('质量分布',fmtQuality(s.qualityDist));
+  sb+='</div>';
+  h+=node('📈','统计','',sb);
+
+  // 改进分析
+  if(t.insights&&t.insights.length>0){
+    h+=conn();
+    let ib='';
+    t.insights.forEach(ins=>{
+      const colors={info:'var(--blue)',warning:'var(--orange)',error:'var(--red)'};
+      const icons={info:'ℹ️',warning:'⚠️',error:'❌'};
+      ib+=`<div style="margin-bottom:8px;padding:8px 10px;background:var(--bg);border:1px solid var(--border);border-radius:4px;border-left:3px solid ${colors[ins.level]||'var(--dim)'}">`;
+      ib+=`<div style="font-size:12px"><span>${icons[ins.level]||''}</span> <span style="color:${colors[ins.level]}">[${ins.category}]</span> ${ins.message}</div>`;
+      if(ins.suggestion)ib+=`<div style="font-size:11px;color:var(--dim);margin-top:3px">→ ${ins.suggestion}</div>`;
+      ib+='</div>';
+    });
+    h+=node('🔍','调用链分析','',ib);
+  }
+
+  // LLM 深度分析（外部回填）
+  if(t.llm){
+    h+=conn();
+    let lb=`<div style="margin-bottom:6px"><span style="color:var(--dim);font-size:11px">${t.llm.model} · ${new Date(t.llm.analyzedAt).toLocaleString()}</span> <span class="tag" style="color:var(--orange)">评分: ${t.llm.score}/100</span></div>`;
+    lb+=`<div style="font-size:12px;margin-bottom:8px">${t.llm.summary}</div>`;
+    if(t.llm.issues&&t.llm.issues.length>0){lb+='<div style="font-size:11px;color:var(--red);margin-bottom:4px">问题:</div>';t.llm.issues.forEach(x=>{lb+=`<div style="font-size:11px;margin-left:8px;color:var(--dim)">• ${x}</div>`;});}
+    if(t.llm.suggestions&&t.llm.suggestions.length>0){lb+='<div style="font-size:11px;color:var(--green);margin-top:4px">建议:</div>';t.llm.suggestions.forEach(x=>{lb+=`<div style="font-size:11px;margin-left:8px;color:var(--dim)">• ${x}</div>`;});}
+    h+=node('🤖','LLM 深度分析','',lb);
+  }
+
+  h+='</div>';
+  el.innerHTML=h;
+}
+
+function node(icon,title,dur,body){return `<div class="flow-node"><div class="node-hd"><span class="icon">${icon}</span><span class="title">${title}</span>${dur?`<span class="dur">${dur}</span>`:''}</div><div class="node-body">${body}</div></div>`;}
+function conn(){return '<div class="flow-conn"></div>';}
+function stat(l,v){return `<div class="stat-box"><div class="label">${l}</div><div class="val">${v}</div></div>`;}
+function fmtDur(ns){if(!ns)return'';if(ns<1000)return ns+'ns';if(ns<1e6)return(ns/1000).toFixed(1)+'µs';if(ns<1e9)return(ns/1e6).toFixed(1)+'ms';return(ns/1e9).toFixed(2)+'s';}
+function fmtTime(ts){const d=new Date(ts);const now=Date.now();const s=Math.floor((now-d.getTime())/1000);if(s<60)return s+'秒前';if(s<3600)return Math.floor(s/60)+'分钟前';if(s<86400)return Math.floor(s/3600)+'小时前';return Math.floor(s/86400)+'天前';}
+function fmtQuality(d){if(!d)return'-';return Object.entries(d).map(([k,v])=>`${k}:${v}`).join(' ');}
+
+load();
+</script>
+</body>
+</html>

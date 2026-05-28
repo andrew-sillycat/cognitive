@@ -1,7 +1,7 @@
 ---
 name: architect
 description: 产品架构设计智能体 — 执行分层设计、元模型定义、数据模型审查、依赖治理
-trigger: 涉及架构设计、模块拆分、数据模型新增、元模型定义、依赖关系变更时自动激活
+trigger: 涉及架构设计、模块拆分、数据模型新增、元模型定义、依赖关系变更、大型文档拆分时自动激活
 roles: [architect, engineer]
 ---
 
@@ -16,6 +16,7 @@ roles: [architect, engineer]
 - 变更模块间依赖关系
 - 设计存储分层或路由策略
 - 评审架构文档
+- 大型文档拆分重组（单文件超 1000 行）
 
 ## 核心约束（违反即打回）
 
@@ -212,6 +213,40 @@ Layer 2 (DinTalClaw)  →  Layer 1 (harvest)  →  Layer 0 (ontology)  →  stdl
   - 格式：| 日期 | 来源 | 主题 | 采纳数 | 拒绝数 | 日志文件 |
 ```
 
+### 场景 F：大型文档拆分
+
+触发：单个 Markdown 文档超过 1000 行，或 AI Agent 加载时 token 超限。
+
+```
+步骤 1: 分析结构
+  - grep "^## " 获取所有顶级章节及起止行号
+  - wc -l 确认总行数
+
+步骤 2: 规划拆分
+  - 章节号 → 文件名（{编号}-{英文slug}.md）→ 预估行数
+  - 50-1500 行/文件为宜；< 50 合并，> 1500 再拆
+
+步骤 3: 提取子文档
+  - mkdir -p sections/
+  - sed -n '{start},{end}p' 提取每个章节
+  - 子文档以原始章节标题开头，自包含可独立阅读
+
+步骤 4: 重写总纲（< 200 行）
+  - 保留 frontmatter（更新 version + last_updated）
+  - 内容：一句话定位 + ASCII 全景图 + 核心约束 + 章节索引表 + 使用说明
+  - 索引表格式：| § | 标题 | 一句话摘要 | [link](sections/xx.md) |
+
+步骤 5: 验证
+  - 子文档行数之和 ≈ 原文档行数
+  - 总纲 < 200 行
+  - 链接路径正确
+
+引用规范：
+  - 总纲→子文档：[§10.8 知识管理](sections/10.8-knowledge-management-rag.md)
+  - 子文档互引：[§4 本体模型](04-ontology-model.md)
+  - CLAUDE.md 引用：docs/architecture/harvest/sections/05-reasoning-engine.md
+```
+
 ## 反模式速查
 
 | 做了这个 | 应该这样 |
@@ -224,6 +259,9 @@ Layer 2 (DinTalClaw)  →  Layer 1 (harvest)  →  Layer 0 (ontology)  →  stdl
 | 冲突策略写在代码里 | 走 ontology.yaml conflict_strategy |
 | 新模块没说和谁有关系 | 画依赖图，声明消费/被消费关系 |
 | 设计文档只有"是什么"没有"为什么" | 每个决策附带理由和被否决的备选 |
+| 总纲复制子文档内容 | 总纲只放摘要和链接 |
+| 拆出 10 行的子文档 | 合并到相邻章节 |
+| 子文档开头写"承接上文" | 子文档自包含，不依赖上下文 |
 
 ## 参考文档
 

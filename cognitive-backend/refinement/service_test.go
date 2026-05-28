@@ -1,6 +1,8 @@
 package refinement
 
 import (
+	"context"
+	"fmt"
 	"testing"
 	"time"
 )
@@ -179,8 +181,65 @@ func TestKnownGapCanCloseFlow(t *testing.T) {
 	}
 }
 
+func TestMockDispatcherMarksCollectionSucceeded(t *testing.T) {
+	svc := NewService(NewMemoryStore(), fixedNow)
+	svc.SetCollectionDispatcher(mockCollectionDispatcher{})
+	flow := mustAppliedWithCollectionTask(t, svc)
+	flow, err := svc.DispatchCollectionTask(context.Background(), flow.ID, flow.CollectionTasks[0].ID, "scheduler")
+	if err != nil {
+		t.Fatalf("dispatch collection: %v", err)
+	}
+	if flow.CollectionTasks[0].Status != CollectionSucceeded {
+		t.Fatalf("collection status = %s", flow.CollectionTasks[0].Status)
+	}
+	if flow.DataResolution != DataPending {
+		t.Fatalf("data resolution = %s", flow.DataResolution)
+	}
+	if len(flow.Transitions) == 0 || flow.Transitions[len(flow.Transitions)-1].Action != "record_collection_result" {
+		t.Fatalf("expected result transition, got %#v", flow.Transitions)
+	}
+}
+
+func TestMockDispatcherFailureBlocksWithoutRollback(t *testing.T) {
+	svc := NewService(NewMemoryStore(), fixedNow)
+	svc.SetCollectionDispatcher(mockCollectionDispatcher{err: fmt.Errorf("source timeout")})
+	flow := mustAppliedWithCollectionTask(t, svc)
+	flow, err := svc.DispatchCollectionTask(context.Background(), flow.ID, flow.CollectionTasks[0].ID, "scheduler")
+	if err != nil {
+		t.Fatalf("dispatch collection failure: %v", err)
+	}
+	if flow.Stage != StageBlocked {
+		t.Fatalf("stage = %s", flow.Stage)
+	}
+	if flow.CollectionTasks[0].Status != CollectionFailed {
+		t.Fatalf("collection status = %s", flow.CollectionTasks[0].Status)
+	}
+	if flow.AppliedChangeID == "" {
+		t.Fatal("applied change id was rolled back")
+	}
+	if flow.CollectionTasks[0].LastError != "source timeout" {
+		t.Fatalf("last error = %s", flow.CollectionTasks[0].LastError)
+	}
+}
+
+func TestDispatchCollectionTaskRequiresDispatcher(t *testing.T) {
+	svc := NewService(NewMemoryStore(), fixedNow)
+	flow := mustAppliedWithCollectionTask(t, svc)
+	if _, err := svc.DispatchCollectionTask(context.Background(), flow.ID, flow.CollectionTasks[0].ID, "scheduler"); err == nil {
+		t.Fatal("expected missing dispatcher to fail")
+	}
+}
+
 func fixedNow() time.Time {
 	return time.Date(2026, 5, 26, 10, 0, 0, 0, time.UTC)
+}
+
+type mockCollectionDispatcher struct {
+	err error
+}
+
+func (d mockCollectionDispatcher) DispatchCollection(_ context.Context, _ CollectionTask) error {
+	return d.err
 }
 
 func mustDraftPlanAndSubmit(t *testing.T, svc *Service) Flow {

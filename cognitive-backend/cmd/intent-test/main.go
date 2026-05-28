@@ -11,7 +11,7 @@ import (
 	"time"
 
 	"dintal.io/harvest/intent"
-	"dintal.io/harvest/intent/provider"
+	"dintal.io/harvest/internal/demo/provider"
 	"dintal.io/ontology/loader"
 	"dintal.io/ontology/schema"
 	"gopkg.in/yaml.v3"
