@@ -135,6 +135,190 @@ func (s *TwinService) GetTwinGraph(ctx context.Context, tenantID string) (*TwinG
 	return graph, nil
 }
 
+func (s *TwinService) GetHomeTwinView(ctx context.Context, req GetHomeTwinViewRequest) (*HomeTwinView, error) {
+	graph, err := s.GetTwinGraph(ctx, req.TenantID)
+	if err != nil {
+		return nil, err
+	}
+
+	view := &HomeTwinView{
+		TenantID: req.TenantID,
+		ModelPack: ModelPackView{
+			ID:      graph.Domain,
+			Version: firstNonEmpty(req.ModelVersion, graph.Version),
+		},
+		SnapshotVersion: req.SnapshotVersion,
+		Stats: HomeTwinStats{
+			EntityTypes:   len(graph.Nodes),
+			RelationTypes: len(graph.Edges),
+			Instances:     graph.TotalInstances,
+			Relations:     graph.TotalRelations,
+		},
+		Domains:   make([]HomeTwinDomainStat, 0, len(graph.DomainStats)),
+		Nodes:     make([]HomeTwinNode, 0, len(graph.Nodes)),
+		Edges:     make([]HomeTwinEdge, 0, len(graph.Edges)),
+		Scenarios: deriveHomeScenarios(graph),
+		Sources:   deriveSourceCoverage(graph),
+	}
+
+	for _, stat := range graph.DomainStats {
+		view.Domains = append(view.Domains, HomeTwinDomainStat{
+			Domain:      stat.Domain,
+			EntityTypes: stat.EntityTypes,
+			Instances:   stat.InstanceCount,
+		})
+	}
+
+	for _, node := range graph.Nodes {
+		view.Nodes = append(view.Nodes, HomeTwinNode{
+			ID:            node.EntityType,
+			Label:         firstNonEmpty(node.Alias, node.EntityType),
+			Domain:        node.CognitiveDomain,
+			SemanticRole:  semanticRoleFor(node.CognitiveDomain),
+			InstanceCount: node.InstanceCount,
+			SourceCount:   sourceCountFor(node),
+			PropertyCount: node.PropertyCount,
+			RelationCount: node.RelationCount,
+			Quality: HomeTwinQuality{
+				Verified:   node.InstanceCount,
+				Unverified: 0,
+				Rejected:   0,
+			},
+		})
+	}
+
+	for _, edge := range graph.Edges {
+		view.Edges = append(view.Edges, HomeTwinEdge{
+			ID:            edge.Source + "_" + edge.RelationType + "_" + edge.Target,
+			Source:        edge.Source,
+			Target:        edge.Target,
+			RelationType:  edge.RelationType,
+			Label:         firstNonEmpty(edge.Alias, edge.RelationType),
+			RelationCount: 0,
+		})
+	}
+
+	return view, nil
+}
+
+func firstNonEmpty(values ...string) string {
+	for _, value := range values {
+		if value != "" {
+			return value
+		}
+	}
+	return ""
+}
+
+func semanticRoleFor(domain string) string {
+	switch domain {
+	case schema.CognitiveDomainManagementArchitecture:
+		return "governance"
+	case schema.CognitiveDomainBusinessOperation:
+		return "core"
+	case schema.CognitiveDomainSharedFoundation:
+		return "foundation"
+	default:
+		return "support"
+	}
+}
+
+func sourceCountFor(node TwinNode) int {
+	if node.InstanceCount == 0 {
+		return 0
+	}
+	return 1
+}
+
+func deriveHomeScenarios(graph *TwinGraph) []HomeScenarioSummary {
+	if len(graph.DomainStats) == 0 {
+		return nil
+	}
+	result := make([]HomeScenarioSummary, 0, len(graph.DomainStats))
+	for _, stat := range graph.DomainStats {
+		entityTypes := entityTypesByDomain(graph.Nodes, stat.Domain)
+		if len(entityTypes) == 0 {
+			continue
+		}
+		relationTypes := relationTypesForEntities(graph.Edges, entityTypes)
+		result = append(result, HomeScenarioSummary{
+			ID:                 "scenario_" + stat.Domain,
+			Title:              stat.Domain,
+			Description:        "按认知域查看业务能力与数据覆盖",
+			RelatedEntityTypes: entityTypes,
+			RelatedRelationTypes: relationTypes,
+			Metrics: ScenarioMetricView{
+				EntityTypes:      stat.EntityTypes,
+				Instances:        stat.InstanceCount,
+				RelationCoverage: coverageRatio(len(relationTypes), len(graph.Edges)),
+				SourceCoverage:   1,
+			},
+		})
+	}
+	return result
+}
+
+func deriveSourceCoverage(graph *TwinGraph) []SourceCoverageView {
+	covered := make([]string, 0, len(graph.Nodes))
+	instances := 0
+	for _, node := range graph.Nodes {
+		if node.InstanceCount == 0 {
+			continue
+		}
+		covered = append(covered, node.EntityType)
+		instances += node.InstanceCount
+	}
+	if len(covered) == 0 {
+		return nil
+	}
+	return []SourceCoverageView{{
+		ID:                 "source_ontology_registry",
+		Name:               "本体实例库",
+		CoveredEntityTypes: covered,
+		EntityTypes:        len(covered),
+		Instances:          instances,
+	}}
+}
+
+func entityTypesByDomain(nodes []TwinNode, domain string) []string {
+	result := make([]string, 0)
+	for _, node := range nodes {
+		if node.CognitiveDomain == domain {
+			result = append(result, node.EntityType)
+		}
+	}
+	return result
+}
+
+func relationTypesForEntities(edges []TwinEdge, entityTypes []string) []string {
+	set := make(map[string]struct{}, len(entityTypes))
+	for _, entityType := range entityTypes {
+		set[entityType] = struct{}{}
+	}
+	seen := make(map[string]struct{})
+	result := make([]string, 0)
+	for _, edge := range edges {
+		_, sourceOK := set[edge.Source]
+		_, targetOK := set[edge.Target]
+		if !sourceOK && !targetOK {
+			continue
+		}
+		if _, ok := seen[edge.RelationType]; ok {
+			continue
+		}
+		seen[edge.RelationType] = struct{}{}
+		result = append(result, edge.RelationType)
+	}
+	return result
+}
+
+func coverageRatio(part, total int) float64 {
+	if total == 0 {
+		return 0
+	}
+	return float64(part) / float64(total)
+}
+
 func (s *TwinService) countInstances(ctx context.Context, tenantID, entityType string) (int, error) {
 	if s.oag == nil {
 		return 0, nil

@@ -100,6 +100,234 @@ type InstanceOverview struct {
 	QualityState   registry.QualityState `json:"quality_state"`
 }
 
+type GetHomeTwinViewRequest struct {
+	TenantID        string
+	ModelVersion    string
+	SnapshotVersion string
+}
+
+type ModelPackView struct {
+	ID      string `json:"id"`
+	Version string `json:"version"`
+}
+
+type HomeTwinStats struct {
+	EntityTypes   int `json:"entity_types"`
+	RelationTypes int `json:"relation_types"`
+	Instances     int `json:"instances"`
+	Relations     int `json:"relations"`
+}
+
+type HomeTwinDomainStat struct {
+	Domain      string `json:"domain"`
+	EntityTypes int    `json:"entity_types"`
+	Instances   int    `json:"instances"`
+}
+
+type HomeTwinQuality struct {
+	Verified   int `json:"verified"`
+	Unverified int `json:"unverified"`
+	Rejected   int `json:"rejected"`
+}
+
+type HomeTwinNode struct {
+	ID            string          `json:"id"`
+	Label         string          `json:"label"`
+	Domain        string          `json:"domain,omitempty"`
+	SemanticRole  string          `json:"semantic_role,omitempty"`
+	InstanceCount int             `json:"instance_count"`
+	SourceCount   int             `json:"source_count"`
+	PropertyCount int             `json:"property_count"`
+	RelationCount int             `json:"relation_count"`
+	Quality       HomeTwinQuality `json:"quality"`
+}
+
+type HomeTwinEdge struct {
+	ID            string `json:"id"`
+	Source        string `json:"source"`
+	Target        string `json:"target"`
+	RelationType  string `json:"relation_type"`
+	Label         string `json:"label,omitempty"`
+	RelationCount int    `json:"relation_count"`
+}
+
+type ScenarioMetricView struct {
+	EntityTypes      int     `json:"entity_types"`
+	Instances        int     `json:"instances"`
+	RelationCoverage float64 `json:"relation_coverage"`
+	SourceCoverage   float64 `json:"source_coverage"`
+}
+
+type ScenarioGapView struct {
+	EntityType string `json:"entity_type"`
+	Reason     string `json:"reason"`
+}
+
+type HomeScenarioSummary struct {
+	ID                   string             `json:"id"`
+	Title                string             `json:"title"`
+	Description          string             `json:"description"`
+	RelatedEntityTypes   []string           `json:"related_entity_types"`
+	RelatedRelationTypes []string           `json:"related_relation_types"`
+	Metrics              ScenarioMetricView `json:"metrics"`
+	Gaps                 []ScenarioGapView  `json:"gaps"`
+}
+
+type SourceCoverageView struct {
+	ID                 string   `json:"id"`
+	Name               string   `json:"name"`
+	CoveredEntityTypes []string `json:"covered_entity_types"`
+	EntityTypes        int      `json:"entity_types"`
+	Instances          int      `json:"instances"`
+}
+
+type HomeTwinView struct {
+	TenantID        string                `json:"tenant_id"`
+	ModelPack       ModelPackView         `json:"model_pack"`
+	SnapshotVersion string                `json:"snapshot_version"`
+	Stats           HomeTwinStats         `json:"stats"`
+	Domains         []HomeTwinDomainStat  `json:"domains"`
+	Nodes           []HomeTwinNode        `json:"nodes"`
+	Edges           []HomeTwinEdge        `json:"edges"`
+	Scenarios       []HomeScenarioSummary `json:"scenarios"`
+	Sources         []SourceCoverageView  `json:"sources"`
+}
+
+type EntityAttributeView struct {
+	Name         string `json:"name"`
+	Label        string `json:"label"`
+	Value        any    `json:"value"`
+	DisplayType  string `json:"display_type"`
+	QualityState string `json:"quality_state"`
+}
+
+type EntityProvenanceView struct {
+	SourceID   string  `json:"source_id"`
+	SourceName string  `json:"source_name"`
+	CapturedAt string  `json:"captured_at,omitempty"`
+	Confidence float64 `json:"confidence"`
+}
+
+type GetEntityDetailRequest struct {
+	TenantID   string
+	EntityType string
+	EntityID   string
+	ContextID  string
+}
+
+type EntityDetailView struct {
+	EntityType   string                 `json:"entity_type"`
+	EntityID     string                 `json:"entity_id"`
+	Title        string                 `json:"title"`
+	Subtitle     string                 `json:"subtitle"`
+	QualityState string                 `json:"quality_state"`
+	Attributes   []EntityAttributeView  `json:"attributes"`
+	Provenance   []EntityProvenanceView `json:"provenance"`
+	UpdatedAt    string                 `json:"updated_at,omitempty"`
+}
+
+type GetEntityNeighborhoodRequest struct {
+	TenantID     string
+	EntityType   string
+	EntityID     string
+	Depth        int
+	Limit        int
+	Cursor       string
+	QualityState string
+}
+
+type EntityNeighborhoodNodeView struct {
+	EntityType   string `json:"entity_type"`
+	EntityID     string `json:"entity_id"`
+	Title        string `json:"title"`
+	QualityState string `json:"quality_state"`
+}
+
+type EntityNeighborhoodEdgeView struct {
+	ID           string `json:"id"`
+	SourceID     string `json:"source_id"`
+	TargetID     string `json:"target_id"`
+	RelationType string `json:"relation_type"`
+	QualityState string `json:"quality_state"`
+}
+
+type EntityNeighborhoodView struct {
+	Center     EntityNeighborhoodNodeView   `json:"center"`
+	Nodes      []EntityNeighborhoodNodeView `json:"nodes"`
+	Edges      []EntityNeighborhoodEdgeView `json:"edges"`
+	NextCursor string                       `json:"next_cursor,omitempty"`
+}
+
+type GetEntityEvidenceRequest struct {
+	TenantID   string
+	EntityType string
+	EntityID   string
+	Limit      int
+	Cursor     string
+}
+
+type EntityEvidenceItemView struct {
+	ID         string  `json:"id"`
+	SourceID   string  `json:"source_id"`
+	SourceName string  `json:"source_name"`
+	Summary    string  `json:"summary"`
+	Confidence float64 `json:"confidence"`
+}
+
+type EntityEvidenceView struct {
+	EntityType string                   `json:"entity_type"`
+	EntityID   string                   `json:"entity_id"`
+	Items      []EntityEvidenceItemView `json:"items"`
+	NextCursor string                   `json:"next_cursor,omitempty"`
+}
+
+type ListScenariosRequest struct {
+	TenantID   string
+	Status     string
+	TimeWindow string
+	Limit      int
+	Cursor     string
+}
+
+type ScenarioListView struct {
+	Items      []ScenarioSummaryView `json:"items"`
+	NextCursor string                `json:"next_cursor,omitempty"`
+}
+
+type ScenarioSummaryView struct {
+	ID                   string             `json:"id"`
+	Title                string             `json:"title"`
+	Description          string             `json:"description"`
+	Status               string             `json:"status"`
+	RelatedEntityTypes   []string           `json:"related_entity_types"`
+	RelatedRelationTypes []string           `json:"related_relation_types"`
+	Metrics              ScenarioMetricView `json:"metrics"`
+	Gaps                 []ScenarioGapView  `json:"gaps"`
+}
+
+type GetScenarioDetailRequest struct {
+	TenantID   string
+	ScenarioID string
+	TimeWindow string
+}
+
+type ScenarioCapabilityView struct {
+	Name   string `json:"name"`
+	Status string `json:"status"`
+}
+
+type ScenarioDetailView struct {
+	ID                   string                   `json:"id"`
+	Title                string                   `json:"title"`
+	Description          string                   `json:"description"`
+	Status               string                   `json:"status"`
+	RelatedEntityTypes   []string                 `json:"related_entity_types"`
+	RelatedRelationTypes []string                 `json:"related_relation_types"`
+	Metrics              ScenarioMetricView       `json:"metrics"`
+	Gaps                 []ScenarioGapView        `json:"gaps"`
+	Capabilities         []ScenarioCapabilityView `json:"capabilities"`
+}
+
 // ListBusinessObjectsRequest 业务对象总览的请求参数。
 //
 // 业务版图本身没有租户拼接 — 由调用方把 tenant 从 Claw JWT 解出来传入；

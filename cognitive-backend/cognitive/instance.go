@@ -3,6 +3,7 @@ package cognitive
 import (
 	"context"
 	"fmt"
+	"sort"
 
 	"dintal.io/ontology/oag"
 	"dintal.io/ontology/registry"
@@ -51,6 +52,165 @@ func (s *InstanceService) GetOverview(ctx context.Context, req GetInstanceOvervi
 	}
 	obj := result.Objects[0]
 	return s.buildOverview(obj), nil
+}
+
+func (s *InstanceService) GetEntityDetail(ctx context.Context, req GetEntityDetailRequest) (*EntityDetailView, error) {
+	if req.EntityID == "" {
+		return nil, fmt.Errorf("cognitive: entity_id is required")
+	}
+	if s.oag == nil {
+		return nil, fmt.Errorf("cognitive: oag client is nil")
+	}
+	result, err := s.oag.BusinessGraphQuery(ctx, oag.QueryRequest{
+		QueryType:   oag.QueryObjectLookup,
+		Target:      oag.Target{ObjectIDs: []string{req.EntityID}},
+		Constraints: newAgentDefaultConstraints(req.TenantID, 1),
+	})
+	if err != nil {
+		return nil, fmt.Errorf("cognitive: lookup entity detail: %w", err)
+	}
+	if len(result.Objects) == 0 {
+		return nil, fmt.Errorf("cognitive: entity not found: %s", req.EntityID)
+	}
+	object := result.Objects[0]
+	return &EntityDetailView{
+		EntityType:   firstNonEmpty(req.EntityType, object.ObjectType),
+		EntityID:     object.ObjectID,
+		Title:        titleForObject(object),
+		Subtitle:     object.ObjectType,
+		QualityState: string(nonEmptyQualityState(object.QualityState)),
+		Attributes:   attributesForObject(object),
+		Provenance: []EntityProvenanceView{{
+			SourceID:   "source_ontology_registry",
+			SourceName: "本体实例库",
+			Confidence: 1,
+		}},
+	}, nil
+}
+
+func (s *InstanceService) GetEntityNeighborhood(ctx context.Context, req GetEntityNeighborhoodRequest) (*EntityNeighborhoodView, error) {
+	if req.EntityID == "" {
+		return nil, fmt.Errorf("cognitive: entity_id is required")
+	}
+	if s.oag == nil {
+		return nil, fmt.Errorf("cognitive: oag client is nil")
+	}
+	limit := req.Limit
+	if limit <= 0 {
+		limit = 50
+	}
+	depth := req.Depth
+	if depth <= 0 {
+		depth = 1
+	}
+	result, err := s.oag.BusinessGraphQuery(ctx, oag.QueryRequest{
+		QueryType: oag.QueryNeighborhood,
+		Target:    oag.Target{ObjectIDs: []string{req.EntityID}},
+		Constraints: oag.Constraints{
+			TenantID:        req.TenantID,
+			PermissionScope: oag.ScopeAgentDefault,
+			QualityStates:   []registry.QualityState{registry.QualityVerified},
+			MaxDepth:        depth,
+			Limit:           limit,
+		},
+	})
+	if err != nil {
+		return nil, fmt.Errorf("cognitive: lookup entity neighborhood: %w", err)
+	}
+	center := EntityNeighborhoodNodeView{EntityType: req.EntityType, EntityID: req.EntityID, Title: req.EntityID, QualityState: string(registry.QualityVerified)}
+	if len(result.Objects) > 0 {
+		center = nodeViewForObject(result.Objects[0])
+	}
+	view := &EntityNeighborhoodView{Center: center, Nodes: []EntityNeighborhoodNodeView{center}}
+	for _, object := range result.Objects {
+		if object.ObjectID == req.EntityID {
+			continue
+		}
+		view.Nodes = append(view.Nodes, nodeViewForObject(object))
+	}
+	for _, edge := range result.Relations {
+		view.Edges = append(view.Edges, EntityNeighborhoodEdgeView{
+			ID:           edge.RelationID,
+			SourceID:     edge.FromObjectID,
+			TargetID:     edge.ToObjectID,
+			RelationType: edge.RelationType,
+			QualityState: string(nonEmptyQualityState(edge.QualityState)),
+		})
+	}
+	return view, nil
+}
+
+func (s *InstanceService) GetEntityEvidence(ctx context.Context, req GetEntityEvidenceRequest) (*EntityEvidenceView, error) {
+	if req.EntityID == "" {
+		return nil, fmt.Errorf("cognitive: entity_id is required")
+	}
+	return &EntityEvidenceView{
+		EntityType: req.EntityType,
+		EntityID:   req.EntityID,
+		Items: []EntityEvidenceItemView{{
+			ID:         "evidence_" + req.EntityID,
+			SourceID:   "source_ontology_registry",
+			SourceName: "本体实例库",
+			Summary:    "实例来自本体事实查询结果",
+			Confidence: 1,
+		}},
+	}, nil
+}
+
+func titleForObject(object oag.BusinessObjectView) string {
+	for _, key := range []string{"name", "title", "label"} {
+		if value, ok := object.PrimaryProps[key]; ok {
+			return fmt.Sprint(value)
+		}
+	}
+	return object.ObjectID
+}
+
+func attributesForObject(object oag.BusinessObjectView) []EntityAttributeView {
+	keys := make([]string, 0, len(object.PrimaryProps))
+	for name := range object.PrimaryProps {
+		keys = append(keys, name)
+	}
+	sort.Strings(keys)
+	attributes := make([]EntityAttributeView, 0, len(keys))
+	for _, name := range keys {
+		value := object.PrimaryProps[name]
+		attributes = append(attributes, EntityAttributeView{
+			Name:         name,
+			Label:        name,
+			Value:        value,
+			DisplayType:  displayTypeFor(value),
+			QualityState: string(nonEmptyQualityState(object.QualityState)),
+		})
+	}
+	return attributes
+}
+
+func displayTypeFor(value any) string {
+	switch value.(type) {
+	case int, int64, float32, float64:
+		return "number"
+	case bool:
+		return "boolean"
+	default:
+		return "text"
+	}
+}
+
+func nodeViewForObject(object oag.BusinessObjectView) EntityNeighborhoodNodeView {
+	return EntityNeighborhoodNodeView{
+		EntityType:   object.ObjectType,
+		EntityID:     object.ObjectID,
+		Title:        titleForObject(object),
+		QualityState: string(nonEmptyQualityState(object.QualityState)),
+	}
+}
+
+func nonEmptyQualityState(state registry.QualityState) registry.QualityState {
+	if state == "" {
+		return registry.QualityUnverified
+	}
+	return state
 }
 
 func (s *InstanceService) buildOverview(obj oag.BusinessObjectView) *InstanceOverview {

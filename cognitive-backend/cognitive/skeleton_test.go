@@ -65,6 +65,7 @@ func (s staticSnapshot) CurrentModel() *schema.OntologyModel { return s.model }
 type fakeOAG struct {
 	objectsByType map[string][]oag.BusinessObjectView
 	objectsByID   map[string]oag.BusinessObjectView
+	relations     []oag.BusinessRelationView
 	err           error
 }
 
@@ -87,8 +88,61 @@ func (f *fakeOAG) BusinessGraphQuery(ctx context.Context, req oag.QueryRequest) 
 			out = append(out, f.objectsByType[t]...)
 		}
 		return &oag.OAGQueryResult{Objects: out}, nil
+	case oag.QueryNeighborhood:
+		var out []oag.BusinessObjectView
+		for _, id := range req.Target.ObjectIDs {
+			if obj, ok := f.objectsByID[id]; ok {
+				out = append(out, obj)
+			}
+		}
+		return &oag.OAGQueryResult{Objects: out, Relations: f.relations}, nil
 	}
 	return &oag.OAGQueryResult{}, nil
+}
+
+func TestTwinServiceGetHomeTwinView(t *testing.T) {
+	model := newTestModel()
+	oagClient := &fakeOAG{
+		objectsByType: map[string][]oag.BusinessObjectView{
+			"Brand":       {{ObjectID: "brand-1", ObjectType: "Brand", QualityState: registry.QualityVerified}},
+			"VehicleTrim": {{ObjectID: "trim-1", ObjectType: "VehicleTrim", QualityState: registry.QualityVerified}, {ObjectID: "trim-2", ObjectType: "VehicleTrim", QualityState: registry.QualityVerified}},
+		},
+	}
+	service := NewTwinService(staticSnapshot{model: model}, oagClient)
+
+	view, err := service.GetHomeTwinView(context.Background(), GetHomeTwinViewRequest{
+		TenantID:        "tenant-001",
+		ModelVersion:    "0.1.0",
+		SnapshotVersion: "snapshot-001",
+	})
+
+	if err != nil {
+		t.Fatalf("GetHomeTwinView() error = %v", err)
+	}
+	if view.TenantID != "tenant-001" {
+		t.Fatalf("TenantID = %q", view.TenantID)
+	}
+	if view.ModelPack.Version != "0.1.0" {
+		t.Fatalf("ModelPack.Version = %q", view.ModelPack.Version)
+	}
+	if view.SnapshotVersion != "snapshot-001" {
+		t.Fatalf("SnapshotVersion = %q", view.SnapshotVersion)
+	}
+	if len(view.Nodes) != 3 {
+		t.Fatalf("len(Nodes) = %d", len(view.Nodes))
+	}
+	if len(view.Edges) != 2 {
+		t.Fatalf("len(Edges) = %d", len(view.Edges))
+	}
+	if len(view.Domains) == 0 {
+		t.Fatal("expected domain stats")
+	}
+	if len(view.Scenarios) == 0 {
+		t.Fatal("expected derived scenario summaries")
+	}
+	if len(view.Sources) == 0 {
+		t.Fatal("expected derived source coverage")
+	}
 }
 
 func TestSkeletonListBusinessObjects(t *testing.T) {
@@ -241,6 +295,133 @@ func TestInstanceServiceGetOverviewMissingID(t *testing.T) {
 	_, err := svc.GetOverview(context.Background(), GetInstanceOverviewRequest{})
 	if err == nil {
 		t.Fatal("expected error for missing object_id")
+	}
+}
+
+func TestInstanceServiceGetEntityDetail(t *testing.T) {
+	service := NewInstanceService(staticSnapshot{model: newTestModel()}, &fakeOAG{
+		objectsByID: map[string]oag.BusinessObjectView{
+			"company-1": {
+				ObjectID:      "company-1",
+				ObjectType:    "Brand",
+				PrimaryProps:  map[string]any{"name": "Acme"},
+				QualityState:  registry.QualityVerified,
+			},
+		},
+	})
+
+	view, err := service.GetEntityDetail(context.Background(), GetEntityDetailRequest{
+		TenantID:   "tenant-001",
+		EntityType: "Brand",
+		EntityID:   "company-1",
+		ContextID:  "scenario-001",
+	})
+
+	if err != nil {
+		t.Fatalf("GetEntityDetail() error = %v", err)
+	}
+	if view.EntityType != "Brand" || view.EntityID != "company-1" {
+		t.Fatalf("unexpected entity identity: %#v", view)
+	}
+	if view.Title == "" {
+		t.Fatal("expected title")
+	}
+	if len(view.Attributes) == 0 {
+		t.Fatal("expected attributes")
+	}
+}
+
+func TestInstanceServiceGetEntityNeighborhood(t *testing.T) {
+	service := NewInstanceService(staticSnapshot{model: newTestModel()}, &fakeOAG{
+		objectsByID: map[string]oag.BusinessObjectView{
+			"company-1": {ObjectID: "company-1", ObjectType: "Brand", QualityState: registry.QualityVerified},
+		},
+		relations: []oag.BusinessRelationView{{RelationID: "rel-1", FromObjectID: "company-1", ToObjectID: "process-1", RelationType: "owns", QualityState: registry.QualityVerified}},
+	})
+
+	view, err := service.GetEntityNeighborhood(context.Background(), GetEntityNeighborhoodRequest{
+		TenantID:     "tenant-001",
+		EntityType:   "Brand",
+		EntityID:     "company-1",
+		Depth:        1,
+		Limit:        50,
+		QualityState: "verified",
+	})
+
+	if err != nil {
+		t.Fatalf("GetEntityNeighborhood() error = %v", err)
+	}
+	if view.Center.EntityID != "company-1" {
+		t.Fatalf("Center.EntityID = %q", view.Center.EntityID)
+	}
+	if len(view.Edges) != 1 {
+		t.Fatalf("len(Edges) = %d", len(view.Edges))
+	}
+}
+
+func TestInstanceServiceGetEntityEvidence(t *testing.T) {
+	service := NewInstanceService(staticSnapshot{model: newTestModel()}, &fakeOAG{
+		objectsByID: map[string]oag.BusinessObjectView{
+			"company-1": {ObjectID: "company-1", ObjectType: "Brand", QualityState: registry.QualityVerified},
+		},
+	})
+
+	view, err := service.GetEntityEvidence(context.Background(), GetEntityEvidenceRequest{
+		TenantID:   "tenant-001",
+		EntityType: "Brand",
+		EntityID:   "company-1",
+		Limit:      20,
+	})
+
+	if err != nil {
+		t.Fatalf("GetEntityEvidence() error = %v", err)
+	}
+	if view.EntityID != "company-1" {
+		t.Fatalf("EntityID = %q", view.EntityID)
+	}
+}
+
+func TestScenarioServiceListScenarios(t *testing.T) {
+	service := NewScenarioService(staticSnapshot{model: newTestModel()}, &fakeOAG{
+		objectsByType: map[string][]oag.BusinessObjectView{
+			"Brand": {{ObjectID: "brand-1", ObjectType: "Brand", QualityState: registry.QualityVerified}},
+		},
+	})
+
+	view, err := service.ListScenarios(context.Background(), ListScenariosRequest{
+		TenantID:   "tenant-001",
+		Status:     "active",
+		TimeWindow: "30d",
+		Limit:      50,
+	})
+
+	if err != nil {
+		t.Fatalf("ListScenarios() error = %v", err)
+	}
+	if len(view.Items) == 0 {
+		t.Fatal("expected scenarios")
+	}
+	if len(view.Items[0].RelatedEntityTypes) == 0 {
+		t.Fatal("expected related entity types")
+	}
+}
+
+func TestScenarioServiceGetScenarioDetail(t *testing.T) {
+	service := NewScenarioService(staticSnapshot{model: newTestModel()}, &fakeOAG{})
+
+	view, err := service.GetScenarioDetail(context.Background(), GetScenarioDetailRequest{
+		TenantID:   "tenant-001",
+		ScenarioID: "scenario_business_operation",
+	})
+
+	if err != nil {
+		t.Fatalf("GetScenarioDetail() error = %v", err)
+	}
+	if view.ID != "scenario_business_operation" {
+		t.Fatalf("ID = %q", view.ID)
+	}
+	if len(view.RelatedEntityTypes) == 0 {
+		t.Fatal("expected related entity types")
 	}
 }
 

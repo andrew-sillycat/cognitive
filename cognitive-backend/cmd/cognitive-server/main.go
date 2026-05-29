@@ -79,13 +79,18 @@ func main() {
 	skeleton := cognitive.NewSkeletonService(snap, oagClient)
 	instance := cognitive.NewInstanceService(snap, oagClient)
 	twin := cognitive.NewTwinService(snap, oagClient)
+	scenario := cognitive.NewScenarioService(snap, oagClient)
 
-	srv := &server{skeleton: skeleton, instance: instance, twin: twin, modelDomain: model.Domain, modelVersion: model.Version}
+	srv := &server{skeleton: skeleton, instance: instance, twin: twin, scenario: scenario, modelDomain: model.Domain, modelVersion: model.Version}
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("/api/home/twin", srv.handleTwin)
+	mux.HandleFunc("/api/cognitive/home-twin", srv.handleCognitiveHomeTwin)
+	mux.HandleFunc("/api/cognitive/scenarios", srv.handleCognitiveScenarios)
+	mux.HandleFunc("/api/cognitive/scenarios/", srv.handleCognitiveScenarioDetail)
 	mux.HandleFunc("/api/cognitive/objects", srv.handleObjects)
 	mux.HandleFunc("/api/cognitive/objects/", srv.handleObjectDetail)
+	mux.HandleFunc("/api/cognitive/entities/", srv.handleCognitiveEntity)
 	mux.HandleFunc("/api/cognitive/instance/", srv.handleInstance)
 	mux.HandleFunc("/healthz", func(w http.ResponseWriter, r *http.Request) {
 		if err := db.PingContext(r.Context()); err != nil {
