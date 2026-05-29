@@ -1,15 +1,56 @@
 package modelpack
 
-// Pack 模型包元信息
-type Pack struct {
-	ID      string
-	Name    string
-	Domain  string
-	Version string
-	Status  string // installed | disabled
+// PackTypeL0 / L1 / L2 — model_pack_type 合法值
+const (
+	PackTypeL0Metamodel = "l0_metamodel_pack"
+	PackTypeL1Solution  = "l1_solution_package"
+	PackTypeL2Tenant    = "l2_tenant_increment"
+)
+
+// Manifest 对应 manifest.yaml — 包的入口契约
+type Manifest struct {
+	Name             string         `yaml:"name"`
+	Version          string         `yaml:"version"`
+	Industry         string         `yaml:"industry"`
+	Description      string         `yaml:"description,omitempty"`
+	Author           string         `yaml:"author,omitempty"`
+	ModelPackType    string         `yaml:"model_pack_type"`
+	Status           string         `yaml:"status,omitempty"`
+	SourceDocument   string         `yaml:"source_document,omitempty"`
+	CreatedAt        string         `yaml:"created_at,omitempty"`
+	Requires         RequiresDef    `yaml:"requires,omitempty"`
+	CognitiveDomains []string       `yaml:"cognitive_domains,omitempty"`
+	Entities         []string       `yaml:"entities,omitempty"`
+	RelationsFile    string         `yaml:"relations_file,omitempty"`
+	RulesFile        string         `yaml:"rules_file,omitempty"`
+	ActionsFile      string         `yaml:"actions_file,omitempty"`
+	SeedData         []string       `yaml:"seed_data,omitempty"`
+	ValidationSamples []string      `yaml:"validation_samples,omitempty"`
+	Phase1Acceptance []string       `yaml:"phase1_acceptance,omitempty"`
+	Extra            map[string]any `yaml:",inline"`
 }
 
-// Discovery 模型包发现接口
+type RequiresDef struct {
+	OntologyEngineVersion string `yaml:"ontology_engine_version,omitempty"`
+	MetamodelEpoch        string `yaml:"metamodel_epoch,omitempty"`
+}
+
+// Pack 模型包元信息（已装包视图，给 list/diff 用）
+type Pack struct {
+	ID            string
+	Name          string
+	Version       string
+	Domain        string
+	ModelPackType string
+	ContentHash   string
+	Status        string // installed | disabled
+	EntityCount   int
+	RelationCount int
+	RuleCount     int
+	ActionCount   int
+}
+
+// Discovery 模型包发现接口（保留历史接口签名）
 type Discovery interface {
 	List() ([]*Pack, error)
 	Get(id string) (*Pack, error)

@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"fmt"
+	"strings"
 )
 
 // Migrate 创建所有物理表（幂等）
@@ -13,7 +14,46 @@ func Migrate(ctx context.Context, db *sql.DB) error {
 			return fmt.Errorf("migrate: %w", err)
 		}
 	}
+	for _, alter := range alterMigrations {
+		if _, err := db.ExecContext(ctx, alter); err != nil {
+			// MySQL Error 1060 (Duplicate column) means the column already exists; idempotent path.
+			if !isDuplicateColumnErr(err) {
+				return fmt.Errorf("migrate alter: %w", err)
+			}
+		}
+	}
 	return nil
+}
+
+func isDuplicateColumnErr(err error) bool {
+	if err == nil {
+		return false
+	}
+	msg := err.Error()
+	return strings.Contains(msg, "Error 1060") || strings.Contains(msg, "Duplicate column")
+}
+
+// alterMigrations 已建表的列演进（每条单独 ALTER，命中 Duplicate column 视为幂等）
+var alterMigrations = []string{
+	`ALTER TABLE model_pack ADD COLUMN content_hash VARCHAR(64) NOT NULL DEFAULT ''`,
+	`ALTER TABLE model_pack ADD COLUMN model_pack_type VARCHAR(32) NOT NULL DEFAULT 'l1_solution_package'`,
+	`ALTER TABLE model_pack ADD COLUMN cognitive_domains JSON`,
+	`ALTER TABLE model_pack ADD COLUMN entity_count INT NOT NULL DEFAULT 0`,
+	`ALTER TABLE model_pack ADD COLUMN relation_count INT NOT NULL DEFAULT 0`,
+	`ALTER TABLE model_pack ADD COLUMN rule_count INT NOT NULL DEFAULT 0`,
+	`ALTER TABLE model_pack ADD COLUMN action_count INT NOT NULL DEFAULT 0`,
+	`ALTER TABLE entity_type_def ADD COLUMN nl_definition TEXT`,
+	`ALTER TABLE entity_type_def ADD COLUMN alias VARCHAR(128)`,
+	`ALTER TABLE property_def ADD COLUMN display_label VARCHAR(128)`,
+	`ALTER TABLE relation_type_def ADD COLUMN description TEXT`,
+	`ALTER TABLE relation_type_def ADD COLUMN direction VARCHAR(16) DEFAULT 'outgoing'`,
+	`ALTER TABLE rule_def ADD COLUMN description TEXT`,
+	`ALTER TABLE entity_relation ADD COLUMN relation_id VARCHAR(128)`,
+	`ALTER TABLE entity_relation ADD COLUMN tenant_id VARCHAR(64) NOT NULL DEFAULT ''`,
+	`ALTER TABLE entity_relation ADD COLUMN quality_state ENUM('unverified','verified','rejected','conflict') DEFAULT 'unverified'`,
+	`ALTER TABLE entity_relation ADD COLUMN schema_version VARCHAR(20) NOT NULL DEFAULT '1.0'`,
+	`ALTER TABLE entity_relation ADD COLUMN provenance_refs JSON`,
+	`ALTER TABLE entity_relation ADD COLUMN updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP`,
 }
 
 var migrations = []string{
@@ -133,8 +173,7 @@ var migrations = []string{
 		governance      JSON,
 		schema_version  VARCHAR(20) NOT NULL,
 		created_at      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-		INDEX idx_target (target_entity),
-		INDEX idx_tool (tool_name)
+		INDEX idx_target (target_entity)
 	)`,
 	`CREATE TABLE IF NOT EXISTS event_type_def (
 		name            VARCHAR(64) PRIMARY KEY,

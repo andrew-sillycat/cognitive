@@ -56,6 +56,7 @@ type EntityTypeDef struct {
 	Affordances      []AffordanceDef         `yaml:"affordances,omitempty"`
 	CognitiveRules   []CognitiveRuleDef      `yaml:"cognitive_rules,omitempty"`
 	IntentVisibility string                  `yaml:"intent_visibility,omitempty"`
+	CognitiveDomain  string                  `yaml:"cognitive_domain,omitempty"`
 }
 
 // IntentVisibility 常量 — 控制 Entity 是否进入不同入口的意图候选。
@@ -64,6 +65,15 @@ const (
 	IntentVisibilityOperator   = "operator"
 	IntentVisibilitySupporting = "supporting"
 	IntentVisibilityInternal   = "internal"
+)
+
+// CognitiveDomain 常量 — EntityType 在认知中心业务版图骨架视图的分区归属。
+// 单值字段，是版图分区、角色视角和治理路由的唯一事实来源；
+// 顶层分区只是 UI 投影，不是本体节点、父子层级或关系边。
+const (
+	CognitiveDomainManagementArchitecture = "management_architecture" // 管理架构：组织/角色/制度/政策
+	CognitiveDomainBusinessOperation      = "business_operation"      // 业务运营：业务对象/事件/流程/产物
+	CognitiveDomainSharedFoundation       = "shared_foundation"       // 共用基础：跨域字典/标准/通用引用
 )
 
 // PropertyDef 属性定义

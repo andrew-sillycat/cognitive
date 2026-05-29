@@ -1,0 +1,495 @@
+package loader
+
+import (
+	"crypto/sha256"
+	"encoding/hex"
+	"fmt"
+	"io/fs"
+	"os"
+	"path/filepath"
+	"sort"
+	"strings"
+
+	"dintal.io/ontology/modelpack"
+	"dintal.io/ontology/schema"
+	"gopkg.in/yaml.v3"
+)
+
+// LoadedPack 加载完成的包视图
+type LoadedPack struct {
+	RootPath    string
+	Manifest    *modelpack.Manifest
+	Model       *schema.OntologyModel
+	ContentHash string
+	Files       []string // 参与 hash 的相对路径列表，按字典序
+}
+
+// LoadPack 从目录加载多文件 model_pack
+func LoadPack(rootPath string) (*LoadedPack, error) {
+	manifestPath := filepath.Join(rootPath, "manifest.yaml")
+	manifestBytes, err := os.ReadFile(manifestPath)
+	if err != nil {
+		return nil, fmt.Errorf("read manifest: %w", err)
+	}
+	var manifest modelpack.Manifest
+	if err := yaml.Unmarshal(manifestBytes, &manifest); err != nil {
+		return nil, fmt.Errorf("parse manifest: %w", err)
+	}
+	if err := validateManifest(&manifest); err != nil {
+		return nil, fmt.Errorf("manifest invalid: %w", err)
+	}
+
+	model := &schema.OntologyModel{
+		Version:     manifest.Version,
+		Domain:      slugify(manifest.Industry),
+		Description: manifest.Description,
+		EntityTypes: map[string]schema.EntityTypeDef{},
+	}
+
+	// 加载 ontology/entities-*.yaml
+	ontologyDir := filepath.Join(rootPath, "ontology")
+	entries, err := os.ReadDir(ontologyDir)
+	if err != nil {
+		return nil, fmt.Errorf("read ontology dir: %w", err)
+	}
+	declaredNames := map[string]struct{}{}
+	for _, name := range manifest.Entities {
+		declaredNames[name] = struct{}{}
+	}
+	loadedNames := map[string]struct{}{}
+	for _, ent := range entries {
+		if ent.IsDir() {
+			continue
+		}
+		name := ent.Name()
+		if !strings.HasPrefix(name, "entities-") || !strings.HasSuffix(name, ".yaml") {
+			continue
+		}
+		bytes, err := os.ReadFile(filepath.Join(ontologyDir, name))
+		if err != nil {
+			return nil, fmt.Errorf("read %s: %w", name, err)
+		}
+		if err := mergeEntitiesFile(bytes, model, manifest.Industry, loadedNames); err != nil {
+			return nil, fmt.Errorf("%s: %w", name, err)
+		}
+	}
+
+	// manifest.entities 与实际声明集合必须严格相等
+	if err := compareEntitySets(declaredNames, loadedNames); err != nil {
+		return nil, err
+	}
+
+	// 加载 relations
+	if manifest.RelationsFile != "" {
+		bytes, err := os.ReadFile(filepath.Join(rootPath, manifest.RelationsFile))
+		if err != nil {
+			return nil, fmt.Errorf("read relations: %w", err)
+		}
+		if err := mergeRelationsFile(bytes, model); err != nil {
+			return nil, fmt.Errorf("%s: %w", manifest.RelationsFile, err)
+		}
+	}
+
+	// 加载 rules
+	if manifest.RulesFile != "" {
+		bytes, err := os.ReadFile(filepath.Join(rootPath, manifest.RulesFile))
+		if err != nil {
+			return nil, fmt.Errorf("read rules: %w", err)
+		}
+		if err := mergeRulesFile(bytes, model); err != nil {
+			return nil, fmt.Errorf("%s: %w", manifest.RulesFile, err)
+		}
+	}
+
+	// 加载 actions
+	if manifest.ActionsFile != "" {
+		bytes, err := os.ReadFile(filepath.Join(rootPath, manifest.ActionsFile))
+		if err != nil {
+			return nil, fmt.Errorf("read actions: %w", err)
+		}
+		if err := mergeActionsFile(bytes, model); err != nil {
+			return nil, fmt.Errorf("%s: %w", manifest.ActionsFile, err)
+		}
+	}
+
+	// 跨引用闭合校验
+	if err := checkCrossRefs(model); err != nil {
+		return nil, err
+	}
+
+	// 内容寻址哈希
+	hash, files, err := computeContentHash(rootPath)
+	if err != nil {
+		return nil, fmt.Errorf("hash: %w", err)
+	}
+
+	return &LoadedPack{
+		RootPath:    rootPath,
+		Manifest:    &manifest,
+		Model:       model,
+		ContentHash: hash,
+		Files:       files,
+	}, nil
+}
+
+func validateManifest(m *modelpack.Manifest) error {
+	if m.Name == "" {
+		return fmt.Errorf("name is required")
+	}
+	if m.Version == "" {
+		return fmt.Errorf("version is required")
+	}
+	if m.ModelPackType == "" {
+		return fmt.Errorf("model_pack_type is required")
+	}
+	switch m.ModelPackType {
+	case modelpack.PackTypeL0Metamodel,
+		modelpack.PackTypeL1Solution,
+		modelpack.PackTypeL2Tenant:
+	default:
+		return fmt.Errorf("model_pack_type %q must be one of l0_metamodel_pack/l1_solution_package/l2_tenant_increment", m.ModelPackType)
+	}
+	for _, cd := range m.CognitiveDomains {
+		switch cd {
+		case schema.CognitiveDomainManagementArchitecture,
+			schema.CognitiveDomainBusinessOperation,
+			schema.CognitiveDomainSharedFoundation:
+		default:
+			return fmt.Errorf("cognitive_domains entry %q must be one of [management_architecture business_operation shared_foundation]", cd)
+		}
+	}
+	if len(m.Entities) == 0 {
+		return fmt.Errorf("entities list is required")
+	}
+	return nil
+}
+
+// === entities-*.yaml ===
+
+type entitiesFile struct {
+	Entities map[string]rawEntity `yaml:"entities"`
+}
+
+type rawEntity struct {
+	Alias            string              `yaml:"alias"`
+	CognitiveDomain  string              `yaml:"cognitive_domain"`
+	NLDefinition     string              `yaml:"natural_language_definition"`
+	Description      string              `yaml:"description"`
+	Identity         rawIdentity         `yaml:"identity"`
+	Lifecycle        any                 `yaml:"lifecycle,omitempty"`
+	Invariants       []any               `yaml:"invariants,omitempty"`
+	Properties       map[string]rawProp  `yaml:"properties"`
+	Relations        []any               `yaml:"relations,omitempty"`
+	Storage          map[string]string   `yaml:"storage,omitempty"`
+	ConflictStrategy string              `yaml:"conflict_strategy,omitempty"`
+}
+
+type rawIdentity struct {
+	Fields        []string `yaml:"fields"`
+	MatchStrategy string   `yaml:"match_strategy,omitempty"`
+}
+
+type rawProp struct {
+	Type         string         `yaml:"type"`
+	SemanticKind string         `yaml:"semantic_kind,omitempty"`
+	Storage      string         `yaml:"storage,omitempty"`
+	Validation   *rawValidation `yaml:"validation,omitempty"`
+	Display      *rawDisplay    `yaml:"display,omitempty"`
+	Values       []string       `yaml:"values,omitempty"`
+	Description  string         `yaml:"description,omitempty"`
+}
+
+type rawValidation struct {
+	Required bool     `yaml:"required,omitempty"`
+	Min      *float64 `yaml:"min,omitempty"`
+	Max      *float64 `yaml:"max,omitempty"`
+	Pattern  string   `yaml:"pattern,omitempty"`
+	Enum     []string `yaml:"enum,omitempty"`
+}
+
+type rawDisplay struct {
+	Label string `yaml:"label,omitempty"`
+	Unit  string `yaml:"unit,omitempty"`
+}
+
+func mergeEntitiesFile(b []byte, model *schema.OntologyModel, industry string, loaded map[string]struct{}) error {
+	var f entitiesFile
+	if err := yaml.Unmarshal(b, &f); err != nil {
+		return fmt.Errorf("parse: %w", err)
+	}
+	for name, raw := range f.Entities {
+		if _, dup := model.EntityTypes[name]; dup {
+			return fmt.Errorf("entity %q declared in multiple files", name)
+		}
+		props := map[string]schema.PropertyDef{}
+		for pname, rp := range raw.Properties {
+			props[pname] = schema.PropertyDef{
+				Type:         rp.Type,
+				Required:     rp.Validation != nil && rp.Validation.Required,
+				Description:  rp.Description,
+				DisplayLabel: displayLabel(rp.Display),
+				SemanticKind: rp.SemanticKind,
+				Validation:   convertValidation(rp.Validation),
+			}
+		}
+		et := schema.EntityTypeDef{
+			Alias:            raw.Alias,
+			NLDefinition:     raw.NLDefinition,
+			Description:      raw.Description,
+			IdentityFields:   raw.Identity.Fields,
+			Properties:       props,
+			Storage:          schema.StorageDef{Primary: raw.Storage["primary"], Attachments: raw.Storage["attachments"]},
+			ConflictStrategy: raw.ConflictStrategy,
+			CognitiveDomain:  raw.CognitiveDomain,
+		}
+		if et.Storage.Primary == "" {
+			et.Storage.Primary = "registry"
+		}
+		if len(et.IdentityFields) == 0 {
+			return fmt.Errorf("entity %q: identity.fields is required", name)
+		}
+		for _, f := range et.IdentityFields {
+			if _, ok := et.Properties[f]; !ok {
+				return fmt.Errorf("entity %q: identity field %q not declared in properties", name, f)
+			}
+		}
+		if et.CognitiveDomain != "" {
+			switch et.CognitiveDomain {
+			case schema.CognitiveDomainManagementArchitecture,
+				schema.CognitiveDomainBusinessOperation,
+				schema.CognitiveDomainSharedFoundation:
+			default:
+				return fmt.Errorf("entity %q: cognitive_domain %q invalid", name, et.CognitiveDomain)
+			}
+		}
+		model.EntityTypes[name] = et
+		loaded[name] = struct{}{}
+	}
+	return nil
+}
+
+func displayLabel(d *rawDisplay) string {
+	if d == nil {
+		return ""
+	}
+	return d.Label
+}
+
+func convertValidation(v *rawValidation) *schema.ValidationDef {
+	if v == nil {
+		return nil
+	}
+	if v.Min == nil && v.Max == nil && v.Pattern == "" && len(v.Enum) == 0 {
+		return nil
+	}
+	return &schema.ValidationDef{
+		Min:     v.Min,
+		Max:     v.Max,
+		Pattern: v.Pattern,
+		Enum:    v.Enum,
+	}
+}
+
+// === relations.yaml ===
+
+type relationsFile struct {
+	Relations map[string]rawRelation `yaml:"relations"`
+}
+
+type rawRelation struct {
+	Alias        string         `yaml:"alias"`
+	Description  string         `yaml:"description,omitempty"`
+	SourceEntity string         `yaml:"source_entity"`
+	TargetEntity string         `yaml:"target_entity"`
+	Cardinality  string         `yaml:"cardinality"`
+	Direction    string         `yaml:"direction,omitempty"`
+	Discovery    map[string]any `yaml:"discovery,omitempty"`
+	Sync         map[string]any `yaml:"sync,omitempty"`
+}
+
+func mergeRelationsFile(b []byte, model *schema.OntologyModel) error {
+	var f relationsFile
+	if err := yaml.Unmarshal(b, &f); err != nil {
+		return fmt.Errorf("parse: %w", err)
+	}
+	for typ, r := range f.Relations {
+		mode, _ := r.Discovery["mode"].(string)
+		if mode == "" {
+			mode = "explicit"
+		}
+		model.Relations = append(model.Relations, schema.RelationDef{
+			Type:         typ,
+			Alias:        r.Alias,
+			Description:  r.Description,
+			SourceEntity: r.SourceEntity,
+			TargetEntity: r.TargetEntity,
+			Cardinality:  r.Cardinality,
+			Direction:    r.Direction,
+			Discovery:    schema.RelationDiscovery{Mode: mode},
+		})
+	}
+	return nil
+}
+
+// === rules.yaml ===
+
+type rulesFile struct {
+	Rules []schema.RuleDef `yaml:"rules"`
+}
+
+func mergeRulesFile(b []byte, model *schema.OntologyModel) error {
+	var f rulesFile
+	if err := yaml.Unmarshal(b, &f); err != nil {
+		return fmt.Errorf("parse: %w", err)
+	}
+	for _, r := range f.Rules {
+		if r.ID == "" {
+			return fmt.Errorf("rule missing id")
+		}
+		if r.AppliesTo == "" {
+			return fmt.Errorf("rule %s: applies_to is required", r.ID)
+		}
+		model.Rules = append(model.Rules, r)
+	}
+	return nil
+}
+
+// === actions.yaml ===
+
+type actionsFile struct {
+	Actions []rawAction `yaml:"actions"`
+}
+
+type rawAction struct {
+	ID          string         `yaml:"id"`
+	Name        string         `yaml:"name"`
+	Alias       string         `yaml:"alias,omitempty"`
+	ActionType  string         `yaml:"action_type,omitempty"`
+	OwnerModule string         `yaml:"owner_module,omitempty"`
+	Description string         `yaml:"description,omitempty"`
+	InputSchema map[string]any `yaml:"input_schema,omitempty"`
+	OutputSchema map[string]any `yaml:"output_schema,omitempty"`
+	Routing     map[string]any `yaml:"routing,omitempty"`
+}
+
+func mergeActionsFile(b []byte, model *schema.OntologyModel) error {
+	var f actionsFile
+	if err := yaml.Unmarshal(b, &f); err != nil {
+		return fmt.Errorf("parse: %w", err)
+	}
+	for _, a := range f.Actions {
+		if a.ID == "" {
+			return fmt.Errorf("action missing id")
+		}
+		model.Actions = append(model.Actions, schema.ActionDef{
+			ID:          a.ID,
+			Name:        a.Name,
+			Alias:       a.Alias,
+			Description: a.Description,
+			SkillRef: schema.SkillRefDef{
+				SkillID:      a.ID,
+				RuntimeOwner: a.OwnerModule,
+			},
+		})
+	}
+	return nil
+}
+
+// === cross-ref check ===
+
+func checkCrossRefs(m *schema.OntologyModel) error {
+	for _, r := range m.Relations {
+		if _, ok := m.EntityTypes[r.SourceEntity]; !ok {
+			return fmt.Errorf("relation %q: source_entity %q not declared", r.Type, r.SourceEntity)
+		}
+		if _, ok := m.EntityTypes[r.TargetEntity]; !ok {
+			return fmt.Errorf("relation %q: target_entity %q not declared", r.Type, r.TargetEntity)
+		}
+	}
+	for _, ru := range m.Rules {
+		if _, ok := m.EntityTypes[ru.AppliesTo]; !ok {
+			return fmt.Errorf("rule %q: applies_to %q not declared as entity_type", ru.ID, ru.AppliesTo)
+		}
+	}
+	return nil
+}
+
+// === manifest.entities = loaded check ===
+
+func compareEntitySets(declared, loaded map[string]struct{}) error {
+	var missing, extra []string
+	for n := range declared {
+		if _, ok := loaded[n]; !ok {
+			missing = append(missing, n)
+		}
+	}
+	for n := range loaded {
+		if _, ok := declared[n]; !ok {
+			extra = append(extra, n)
+		}
+	}
+	if len(missing) == 0 && len(extra) == 0 {
+		return nil
+	}
+	sort.Strings(missing)
+	sort.Strings(extra)
+	return fmt.Errorf("manifest.entities mismatch: declared but not found in files: %v; found in files but not declared: %v", missing, extra)
+}
+
+// === content_hash ===
+
+func computeContentHash(root string) (string, []string, error) {
+	var files []string
+	err := filepath.WalkDir(root, func(path string, d fs.DirEntry, err error) error {
+		if err != nil {
+			return err
+		}
+		if d.IsDir() {
+			return nil
+		}
+		rel, err := filepath.Rel(root, path)
+		if err != nil {
+			return err
+		}
+		files = append(files, rel)
+		return nil
+	})
+	if err != nil {
+		return "", nil, err
+	}
+	sort.Strings(files)
+	h := sha256.New()
+	for _, rel := range files {
+		h.Write([]byte(rel))
+		h.Write([]byte{0})
+		b, err := os.ReadFile(filepath.Join(root, rel))
+		if err != nil {
+			return "", nil, err
+		}
+		h.Write(b)
+		h.Write([]byte{0})
+	}
+	return hex.EncodeToString(h.Sum(nil)), files, nil
+}
+
+func slugify(s string) string {
+	s = strings.TrimSpace(s)
+	if s == "" {
+		return "default"
+	}
+	out := make([]rune, 0, len(s))
+	for _, r := range s {
+		switch {
+		case r >= 'a' && r <= 'z', r >= '0' && r <= '9', r == '_':
+			out = append(out, r)
+		case r >= 'A' && r <= 'Z':
+			out = append(out, r+32)
+		case r == ' ' || r == '-' || r == '/':
+			out = append(out, '_')
+		}
+	}
+	if len(out) == 0 {
+		return "default"
+	}
+	return string(out)
+}

@@ -57,5 +57,14 @@ func validateEntityType(name string, et *schema.EntityTypeDef) error {
 			return fmt.Errorf("entity_type %s: identity_field %q not found in properties", name, field)
 		}
 	}
+	if et.CognitiveDomain != "" {
+		switch et.CognitiveDomain {
+		case schema.CognitiveDomainManagementArchitecture,
+			schema.CognitiveDomainBusinessOperation,
+			schema.CognitiveDomainSharedFoundation:
+		default:
+			return fmt.Errorf("entity_type %s: cognitive_domain %q must be one of [management_architecture business_operation shared_foundation]", name, et.CognitiveDomain)
+		}
+	}
 	return nil
 }

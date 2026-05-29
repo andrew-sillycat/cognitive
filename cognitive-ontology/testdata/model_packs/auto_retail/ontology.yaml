@@ -5,6 +5,7 @@ description: 汽车零售行业本体模型
 entity_types:
   Brand:
     description: 汽车品牌
+    cognitive_domain: shared_foundation
     identity_fields:
       - name
     properties:
@@ -29,6 +30,7 @@ entity_types:
 
   VehicleTrim:
     description: 车型配置（品牌-车系-年款-配置级别）
+    cognitive_domain: business_operation
     identity_fields:
       - brand
       - model_series
@@ -91,6 +93,7 @@ entity_types:
 
   Dealer:
     description: 经销商门店
+    cognitive_domain: management_architecture
     identity_fields:
       - dealer_code
     properties:
@@ -128,6 +131,7 @@ entity_types:
   Campaign:
     description: 营销活动
     intent_visibility: operator
+    cognitive_domain: business_operation
     identity_fields:
       - campaign_id
     properties:
@@ -167,6 +171,7 @@ entity_types:
   CompeteRelation:
     description: 竞品关系
     intent_visibility: supporting
+    cognitive_domain: business_operation
     identity_fields:
       - source_model
       - target_model
