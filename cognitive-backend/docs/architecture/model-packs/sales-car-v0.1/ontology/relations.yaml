@@ -139,7 +139,7 @@ relations:
     properties:
       - { name: evidence_type, type: string, description: transcript、keyword、silence、duration }
       - { name: confidence, type: number, description: 证据置信度 }
-    discovery: { mode: inferred }
+    discovery: { mode: rule_based }
 
   validates_rule:
     alias: 验证规则
@@ -150,4 +150,4 @@ relations:
     properties:
       - { name: match_result, type: string, description: satisfied、violated、unknown }
       - { name: reason, type: string, description: 判断原因 }
-    discovery: { mode: inferred }
+    discovery: { mode: rule_based }
