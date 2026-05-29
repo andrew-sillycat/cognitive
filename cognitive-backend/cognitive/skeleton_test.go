@@ -1,0 +1,304 @@
+package cognitive
+
+import (
+	"context"
+	"errors"
+	"testing"
+
+	"dintal.io/ontology/loader"
+	"dintal.io/ontology/oag"
+	"dintal.io/ontology/registry"
+	"dintal.io/ontology/schema"
+)
+
+// 测试用 ontology — 三个 EntityType 各占一个 cognitive_domain，
+// 一条关系，一条规则，足以覆盖 list / detail / overview 三条路径。
+func newTestModel() *schema.OntologyModel {
+	return &schema.OntologyModel{
+		Version: "1.0",
+		Domain:  "test_domain",
+		EntityTypes: map[string]schema.EntityTypeDef{
+			"Brand": {
+				Alias:           "品牌",
+				NLDefinition:    "汽车品牌",
+				CognitiveDomain: schema.CognitiveDomainSharedFoundation,
+				IdentityFields:  []string{"name"},
+				Properties: map[string]schema.PropertyDef{
+					"name":    {Type: "string", Required: true, Description: "品牌名"},
+					"country": {Type: "string"},
+				},
+			},
+			"VehicleTrim": {
+				Alias:           "车型",
+				CognitiveDomain: schema.CognitiveDomainBusinessOperation,
+				IdentityFields:  []string{"brand", "model"},
+				Properties: map[string]schema.PropertyDef{
+					"brand": {Type: "string", Required: true},
+					"model": {Type: "string", Required: true},
+					"price": {Type: "float"},
+				},
+			},
+			"Dealer": {
+				Alias:           "经销商",
+				CognitiveDomain: schema.CognitiveDomainManagementArchitecture,
+				IdentityFields:  []string{"code"},
+				Properties: map[string]schema.PropertyDef{
+					"code": {Type: "string", Required: true},
+					"city": {Type: "string"},
+				},
+			},
+		},
+		Relations: []schema.RelationDef{
+			{Type: "produces", SourceEntity: "Brand", TargetEntity: "VehicleTrim", Cardinality: "one_to_many"},
+			{Type: "authorizes", SourceEntity: "Brand", TargetEntity: "Dealer", Cardinality: "one_to_many"},
+		},
+		Rules: []schema.RuleDef{
+			{ID: "r1", Name: "价格区间", RuleType: "validation", ExecutionMode: "engine_only", AppliesTo: "VehicleTrim"},
+		},
+	}
+}
+
+type staticSnapshot struct{ model *schema.OntologyModel }
+
+func (s staticSnapshot) CurrentModel() *schema.OntologyModel { return s.model }
+
+type fakeOAG struct {
+	objectsByType map[string][]oag.BusinessObjectView
+	objectsByID   map[string]oag.BusinessObjectView
+	err           error
+}
+
+func (f *fakeOAG) BusinessGraphQuery(ctx context.Context, req oag.QueryRequest) (*oag.OAGQueryResult, error) {
+	if f.err != nil {
+		return nil, f.err
+	}
+	switch req.QueryType {
+	case oag.QueryObjectLookup:
+		var out []oag.BusinessObjectView
+		for _, id := range req.Target.ObjectIDs {
+			if obj, ok := f.objectsByID[id]; ok {
+				out = append(out, obj)
+			}
+		}
+		return &oag.OAGQueryResult{Objects: out}, nil
+	case oag.QueryObjectSearch:
+		var out []oag.BusinessObjectView
+		for _, t := range req.Target.EntityTypes {
+			out = append(out, f.objectsByType[t]...)
+		}
+		return &oag.OAGQueryResult{Objects: out}, nil
+	}
+	return &oag.OAGQueryResult{}, nil
+}
+
+func TestSkeletonListBusinessObjects(t *testing.T) {
+	model := newTestModel()
+	oagClient := &fakeOAG{
+		objectsByType: map[string][]oag.BusinessObjectView{
+			"Brand":       {{ObjectID: "brand-1", ObjectType: "Brand", QualityState: registry.QualityVerified}},
+			"VehicleTrim": {{ObjectID: "trim-1", ObjectType: "VehicleTrim", QualityState: registry.QualityVerified}, {ObjectID: "trim-2", ObjectType: "VehicleTrim", QualityState: registry.QualityVerified}},
+		},
+	}
+	svc := NewSkeletonService(staticSnapshot{model: model}, oagClient)
+
+	cards, err := svc.ListBusinessObjects(context.Background(), ListBusinessObjectsRequest{})
+	if err != nil {
+		t.Fatalf("list: %v", err)
+	}
+	if len(cards) != 3 {
+		t.Fatalf("got %d cards, want 3", len(cards))
+	}
+	// 排序检查 — 按 entity_type 字典序：Brand / Dealer / VehicleTrim
+	wantOrder := []string{"Brand", "Dealer", "VehicleTrim"}
+	for i, c := range cards {
+		if c.EntityType != wantOrder[i] {
+			t.Fatalf("cards[%d] = %s, want %s", i, c.EntityType, wantOrder[i])
+		}
+	}
+	// Brand 卡片：source 出现 2 次（→VehicleTrim, →Dealer），所以 RelationCount=2
+	if cards[0].RelationCount != 2 {
+		t.Fatalf("Brand RelationCount=%d, want 2", cards[0].RelationCount)
+	}
+	if cards[0].VerifiedInstanceCount != 1 {
+		t.Fatalf("Brand instance count=%d, want 1", cards[0].VerifiedInstanceCount)
+	}
+	if cards[0].CognitiveDomain != schema.CognitiveDomainSharedFoundation {
+		t.Fatalf("Brand cognitive_domain=%q", cards[0].CognitiveDomain)
+	}
+	// VehicleTrim 卡片：作为 target 在 produces 中出现 1 次，RuleCount=1
+	var vt BusinessObjectCard
+	for _, c := range cards {
+		if c.EntityType == "VehicleTrim" {
+			vt = c
+		}
+	}
+	if vt.RelationCount != 1 || vt.RuleCount != 1 || vt.VerifiedInstanceCount != 2 {
+		t.Fatalf("VehicleTrim card = %+v", vt)
+	}
+}
+
+func TestSkeletonListFiltersByCognitiveDomain(t *testing.T) {
+	svc := NewSkeletonService(staticSnapshot{model: newTestModel()}, &fakeOAG{})
+	cards, err := svc.ListBusinessObjects(context.Background(), ListBusinessObjectsRequest{
+		CognitiveDomain: schema.CognitiveDomainBusinessOperation,
+	})
+	if err != nil {
+		t.Fatalf("list: %v", err)
+	}
+	if len(cards) != 1 || cards[0].EntityType != "VehicleTrim" {
+		t.Fatalf("got %+v, want only VehicleTrim", cards)
+	}
+}
+
+func TestSkeletonGetEntityTypeDetail(t *testing.T) {
+	model := newTestModel()
+	oagClient := &fakeOAG{
+		objectsByType: map[string][]oag.BusinessObjectView{
+			"VehicleTrim": {
+				{ObjectID: "trim-1", ObjectType: "VehicleTrim", PrimaryProps: map[string]any{"brand": "比亚迪", "model": "汉EV", "price": 25.0}, QualityState: registry.QualityVerified},
+				{ObjectID: "trim-2", ObjectType: "VehicleTrim", PrimaryProps: map[string]any{"brand": "蔚来", "model": "ET5"}, QualityState: registry.QualityVerified},
+			},
+		},
+	}
+	svc := NewSkeletonService(staticSnapshot{model: model}, oagClient)
+
+	detail, err := svc.GetEntityTypeDetail(context.Background(), GetEntityTypeDetailRequest{
+		EntityType:       "VehicleTrim",
+		InstancePreviewN: 2,
+	})
+	if err != nil {
+		t.Fatalf("detail: %v", err)
+	}
+	if detail.PropertyCount != 3 || len(detail.Properties) != 3 {
+		t.Fatalf("properties = %d", detail.PropertyCount)
+	}
+	if len(detail.Relations) != 1 || detail.Relations[0].Type != "produces" {
+		t.Fatalf("relations = %+v", detail.Relations)
+	}
+	if len(detail.Rules) != 1 || detail.Rules[0].ID != "r1" {
+		t.Fatalf("rules = %+v", detail.Rules)
+	}
+	if len(detail.InstancePreview) != 2 {
+		t.Fatalf("instance preview = %d", len(detail.InstancePreview))
+	}
+	first := detail.InstancePreview[0]
+	if first.IdentityFields["brand"] != "比亚迪" || first.IdentityFields["model"] != "汉EV" {
+		t.Fatalf("identity fields = %+v", first.IdentityFields)
+	}
+	if _, ok := first.IdentityFields["price"]; ok {
+		t.Fatal("identity should not contain price")
+	}
+}
+
+func TestSkeletonGetEntityTypeDetailNotFound(t *testing.T) {
+	svc := NewSkeletonService(staticSnapshot{model: newTestModel()}, &fakeOAG{})
+	_, err := svc.GetEntityTypeDetail(context.Background(), GetEntityTypeDetailRequest{EntityType: "Unknown"})
+	if err == nil {
+		t.Fatal("expected error for unknown entity_type")
+	}
+}
+
+func TestInstanceServiceGetOverview(t *testing.T) {
+	model := newTestModel()
+	oagClient := &fakeOAG{
+		objectsByID: map[string]oag.BusinessObjectView{
+			"trim-1": {ObjectID: "trim-1", ObjectType: "VehicleTrim", PrimaryProps: map[string]any{"brand": "比亚迪", "model": "汉EV", "price": 25.0}, QualityState: registry.QualityVerified},
+		},
+	}
+	svc := NewInstanceService(staticSnapshot{model: model}, oagClient)
+
+	got, err := svc.GetOverview(context.Background(), GetInstanceOverviewRequest{ObjectID: "trim-1"})
+	if err != nil {
+		t.Fatalf("overview: %v", err)
+	}
+	if got == nil {
+		t.Fatal("expected overview, got nil")
+	}
+	if got.Alias != "车型" {
+		t.Fatalf("alias = %q", got.Alias)
+	}
+	if got.IdentityFields["brand"] != "比亚迪" {
+		t.Fatalf("identity = %+v", got.IdentityFields)
+	}
+	if got.QualityState != registry.QualityVerified {
+		t.Fatalf("quality_state = %q", got.QualityState)
+	}
+}
+
+func TestInstanceServiceGetOverviewNotFound(t *testing.T) {
+	svc := NewInstanceService(staticSnapshot{model: newTestModel()}, &fakeOAG{})
+	got, err := svc.GetOverview(context.Background(), GetInstanceOverviewRequest{ObjectID: "missing"})
+	if err != nil {
+		t.Fatalf("overview: %v", err)
+	}
+	if got != nil {
+		t.Fatalf("expected nil for missing instance, got %+v", got)
+	}
+}
+
+func TestInstanceServiceGetOverviewMissingID(t *testing.T) {
+	svc := NewInstanceService(staticSnapshot{model: newTestModel()}, &fakeOAG{})
+	_, err := svc.GetOverview(context.Background(), GetInstanceOverviewRequest{})
+	if err == nil {
+		t.Fatal("expected error for missing object_id")
+	}
+}
+
+func TestSkeletonOAGErrorPropagates(t *testing.T) {
+	svc := NewSkeletonService(staticSnapshot{model: newTestModel()}, &fakeOAG{err: errors.New("oag down")})
+	_, err := svc.ListBusinessObjects(context.Background(), ListBusinessObjectsRequest{})
+	if err == nil {
+		t.Fatal("expected error")
+	}
+}
+
+// TestEndToEndLoadFromYAML 验证完整通路：
+//   yaml bytes → loader.Parse → SnapshotProvider → SkeletonService → 卡片包含 cognitive_domain
+//
+// 这是 cognitive 模块对架构 §1.6 数据读取契约的"L0 通过本体契约接口"那条的端到端验证。
+func TestEndToEndLoadFromYAML(t *testing.T) {
+	yamlData := []byte(`
+version: "1.0"
+domain: e2e_test
+entity_types:
+  Org:
+    cognitive_domain: management_architecture
+    identity_fields: [code]
+    properties:
+      code:
+        type: string
+        required: true
+      name:
+        type: string
+  Product:
+    cognitive_domain: business_operation
+    identity_fields: [sku]
+    properties:
+      sku:
+        type: string
+        required: true
+relations:
+  - type: owns
+    source_entity: Org
+    target_entity: Product
+    cardinality: one_to_many
+`)
+	model, err := loader.Parse(yamlData)
+	if err != nil {
+		t.Fatalf("loader.Parse: %v", err)
+	}
+	svc := NewSkeletonService(staticSnapshot{model: model}, &fakeOAG{})
+
+	cards, err := svc.ListBusinessObjects(context.Background(), ListBusinessObjectsRequest{
+		CognitiveDomain: schema.CognitiveDomainManagementArchitecture,
+	})
+	if err != nil {
+		t.Fatalf("list: %v", err)
+	}
+	if len(cards) != 1 || cards[0].EntityType != "Org" {
+		t.Fatalf("expected only Org in management_architecture, got %+v", cards)
+	}
+	if cards[0].CognitiveDomain != schema.CognitiveDomainManagementArchitecture {
+		t.Fatalf("cognitive_domain = %q", cards[0].CognitiveDomain)
+	}
+}

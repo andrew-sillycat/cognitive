@@ -94,21 +94,11 @@ dintal-ontology/                   # github.com/dintal/ontology — 独立 modul
 
 dintal-harvest/                    # github.com/dintal/harvest — 独立 module
 ├── go.mod                         # require ontology + dintalclaw interfaces
-├── engine.go                      # Engine interface + impl
-├── crawler/                       # 采集器（rod + HTTP）
-├── scheduler/                     # 调度器（cron）
-├── gap/                           # Gap detection
-├── tools/                         # DinTalClaw tool 包装器
-├── master/                        # 声明层（master.json, roles, skills, UI, model_packs）
-└── cmd/                           # 可选：独立调试模式
-
-dintalclaw-masters/                # 运行时，几行注册代码
-├── go.mod                         # require github.com/dintal/harvest
-└── bootstrap 中: harvest.RegisterTools(registry, engine)
+├── cognitive/                     # 认知中心 业务版图 服务层（骨架视图 + 实例视图）
+└── cmd/cognitive-server/          # 唯一的常驻 Web 入口（MySQL 后端）
 ```
 
-**dintal-harvest 不放进 dintalclaw-masters。** 独立仓库、独立版本、独立测试。
-**引擎逻辑禁止放入 master/ 目录。**
+**保持 cmd 目录纯净。** 新增 demo / 调试入口前先确认是否真的需要独立进程，否则合到 cognitive-server 子路由。
 
 ## 反模式清单
 

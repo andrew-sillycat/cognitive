@@ -1,94 +1,70 @@
 # Dintal Harvest
 
-本体驱动的采集、推理、Gap、Review、Refinement 编排引擎。
+本体驱动的认知中心服务。**仅保留**业务版图（认知中心）的常驻 Web 服务，事实层从 MySQL 取数，不再保留任何内存版 demo。
 
-## 当前工程状态
-
-当前主实现是 **Go**：
+## 工程
 
 - module: `dintal.io/harvest`
 - 依赖：`dintal.io/ontology`
 - 本地替换：`replace dintal.io/ontology => ../dintal-ontology`
-
-历史 Python / FastAPI / Celery 入口仍可能残留在部分文件中，但不作为当前主运行入口。当前工程约束以 `CLAUDE.md` 为准：Harvest 使用 Go，调度以内置 goroutine / cron 为主，不引入 Redis/Celery 作为正式调度层。
+- 唯一可运行入口：`cmd/cognitive-server`
 
 ## 设计哲学
 
-- **本体先行**：行业知识外化为模型包，采集和推理围绕本体运行。
-- **采集是供给**：产品核心是行业 AI 能力，采集是可信知识供给链路。
-- **溯源贯穿始终**：查询、事实、审核、本体演化都必须可解释、可追溯。
-- **工程先闭环**：优先保证最小端到端主链路可运行，再扩展页面和复杂资产。
+- **本体先行**：行业知识外化为模型包，业务版图骨架视图直接消费 model_pack。
+- **不绕 Registry**：实例视图通过 [事实消费] OAG `business_graph_query` 取 L1 数据，OAG 背后是 MySQL `entity` / `entity_relation` 表。
+- **殊相不可枚举**：实例视图不暴露全局浏览，必须带 ObjectID 上下文。
 
-## 快速验证
+## 启动
 
 ```bash
 cd /Users/tianxufeng/Workspace/dintal2/dintal-harvest
 
-# 单元与集成测试
+# 单元测试
 go test ./...
 
-# 验证：本体演化 → 查询行为变化 → 溯源可见
-go run ./cmd/engine-verify
+# 启动业务版图工作台（默认 :9902）
+go run ./cmd/cognitive-server
 
-# 本地端到端页面 demo，默认 http://localhost:9900
-go run ./cmd/harvest-e2e
+# 自定义参数
+go run ./cmd/cognitive-server \
+  --dsn "ontology:ontology@tcp(127.0.0.1:3306)/dintal-ontology?parseTime=true" \
+  --addr ":9902" \
+  --model-pack model_packs/auto_retail/ontology.yaml
 
-# 查询溯源 / 认知工作台 / §09 Reasoning demo，默认 http://localhost:9902
-# 可用 HARVEST_QUERY_TRACE_ADDR=127.0.0.1:19902 覆盖监听地址
-go run ./cmd/harvest-query-trace
-
-# §09 Reasoning Engine Phase 1A demo API
-curl -fsS -X POST "http://127.0.0.1:9902/api/reasoning/ask" \
-  -H 'Content-Type: application/json' \
-  -d '{"query":"比亚迪汉在广东能拿补贴吗？"}'
-
-# §11 Lineage Governance Phase 1A demo API
-curl -fsS "http://127.0.0.1:9902/api/lineage/health"
-curl -fsS --get "http://127.0.0.1:9902/api/lineage/fact" \
-  --data-urlencode 'id=VehicleTrim:brand=比亚迪:model_series=汉:trim_name=EV 旗舰版'
+# 也可以用环境变量
+HARVEST_MYSQL_DSN=... HARVEST_LISTEN_ADDR=:9902 HARVEST_MODEL_PACK=... \
+  go run ./cmd/cognitive-server
 ```
 
-## 主要可运行入口
+打开 http://localhost:9902/ 进入业务版图。
 
-| 命令 | 端口 | 说明 | 状态 |
-|---|---:|---|---|
-| `go run ./cmd/engine-verify` | - | 命令行验证本体演化、查询变化、溯源对比 | 当前推荐验收入口 |
-| `go run ./cmd/harvest-cli` | - | 交互式导师 CLI | demo / memory store |
-| `go run ./cmd/harvest-e2e` | `9900` | 采集、查询、溯源、审核的 Web demo | demo / memory store |
-| `go run ./cmd/harvest-query-trace` | `9902` | 查询溯源、认知图谱、Workbench、§09 Reasoning 和 §11 Lineage Governance Phase 1A demo | 当前推荐页面入口 |
-| `go run ./cmd/demo-review-server` | - | Review 相关 demo | demo |
-| `go run ./cmd/refinement-demo` | - | 本体 refinement demo | demo |
-| `go run ./cmd/schema-plan-web` | - | Schema plan Web demo | demo |
+## API
+
+| 路径 | 用途 |
+|---|---|
+| `GET /api/cognitive/objects?domain=...` | 业务对象总览（§2.3.4） |
+| `GET /api/cognitive/objects/{entity_type}` | 实体详情（§2.3.5）+ Top 5 实例预览 |
+| `GET /api/cognitive/instance/{object_id}` | 单实例 360° 概览（§2.3.11） |
+| `GET /healthz` | MySQL ping |
+
+## 数据通路
+
+| 层 | 物理来源 | 服务通路 |
+|---|---|---|
+| L0 EntityType / Property / Relation / Rule | model_pack ontology.yaml | `loader.LoadYAML` → `cognitive.StaticSnapshot` |
+| L1 Entity / RelationInstance | MySQL `entity` / `entity_relation` | `mysqlstore.NewRegistryStore` → `oag.Service` → `cognitive.ServiceOAGClient` |
+
+启动时会自动 `mysqlstore.Migrate` 建表（幂等）。如不需要可加 `--migrate=false`。
 
 ## 与 Ontology 的关系
 
-Harvest 依赖 `dintal-ontology`，不反向依赖调用方：
+Harvest 依赖 ontology，不反向依赖：
 
 ```text
-harvest → ontology → 标准库 + DB driver
+cognitive-server → cognitive (服务) → ontology (loader / oag / store/mysql)
 ```
-
-当前 demo 中大量使用 memory store / mock client。正式端到端收口需要逐步补齐 MySQL Registry、Provenance、Review、WorkbenchSnapshot 的持久化路径。
 
 ## 与 DinTalClaw 的关系
 
-Harvest 不直接持有 LLM provider。LLM 调用、工具执行、Skill、UI Runtime 归 DinTalClaw 承担。Harvest 负责本体驱动的编排、采集、Gap detection、Review、Refinement 和 Tool 包装。
-
-## 本地脚本
-
-```bash
-# 启动当前推荐页面 demo：http://localhost:9902
-./scripts/dev.sh
-
-# 兼容外部 loader 的启动 wrapper
-./scripts/start_backend.sh
-```
-
-## 当前端到端缺口
-
-1. demo 使用 memory store / mock client，尚未全面切到 MySQL 模式。
-2. 汽车召回样例尚未整理成标准 model pack + seed 数据包。
-3. 第 11 章 Lineage Governance 当前是 memory-store deterministic MVP，尚未包含 MySQL lineage tables、完整图查询、完整 UI、OpenTelemetry 和自动修复。
-4. 第 12 章 Workbench 的正式 API/DTO 尚需收口。
-5. Harvest trace、平台 trace、AgentOps 的边界需要在工程运行层面进一步明确。
-6. 顶层 E2E 验收脚本位于 `../scripts/verify-e2e.sh`，用于固定当前可运行主链路。
+Harvest 不持有 LLM provider。LLM、Tool、Skill、UI Runtime 归 DinTalClaw。
