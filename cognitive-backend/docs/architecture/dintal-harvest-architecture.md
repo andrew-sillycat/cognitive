@@ -61,7 +61,7 @@ graph LR
 | 模块 | 关键职责 | 文档 |
 |------|----------|------|
 | 运行底座 | 提供 LLM、Tool、Skill、UI 和 Agent runtime；harvest / ontology 不直接持有 LLM provider。 | （已归档，见 arch/01-system-context.md） |
-| 采集与入库编排 | [采集适配]调度已发布 DataSupplySkill、保存 Raw Evidence、交接候选；[事实入库]通过 Candidate Ledger、TrustGate、Review Queue 和 Registry interface 裁决事实。 | [采集适配](sections/04-采集适配.md)、[事实入库](sections/05-事实入库.md) |
+| 采集与入库编排 | [采集适配]调度已发布 DataSupplySkill、保存 Raw Evidence、交接候选；[事实入库]通过 Candidate Ledger、TrustGate 和 Review Queue 裁决事实，并调用 [本体引擎] Registry interface 写入。 | [采集适配](sections/04-采集适配.md)、[事实入库](sections/05-事实入库.md) |
 | 本体与事实基础 | 定义 EntityType、Property、Relation、Rule、QualityState；保存 Registry、RelationInstance、Provenance；通过 Trust Gate 裁决入库质量状态。 | [本体契约](sections/01-本体契约.md)、[事实入库](sections/05-事实入库.md) |
 | OAG 可信业务事实消费图层 | 把已入库事实组织成 OAG：`business_graph_query`、QueryView、RelationView、证据回钻、Review 查询；Phase 2 再生成 RAG / Search / Graph / Warehouse 投影。 | [事实消费](sections/06-事实消费.md) |
 | 推理与智能消费 | 面向 Agent 的意图理解、查询规划、Prompt 编排、多轮对话、规则推理、答案组织；通过 OAG 获取事实，不直接读底层存储。 | [业务推理](sections/07-业务推理.md) |
@@ -82,7 +82,7 @@ graph LR
 - **不做爬虫，只做接入**: Harvest 不实现网页爬取、反爬对抗、代理池、浏览器渲染等能力。原因：(1) 网络爬虫存在法律合规风险，不应由知识平台承担；(2) 爬虫是通用基础设施能力，与 AI 知识建模无关，市面有成熟工具（Firecrawl/Apify 等）；(3) 产品核心价值是"把非结构化数据变成本体驱动的可信业务事实"，不是"怎么从网站抓 HTML"。Harvest 只接入已合法获取的数据源（API、文件、Webhook、人工上传、第三方爬虫工具产出），通过 Skill 注入做内容识别和本体映射
 - **知识运行学习飞轮**: 企业知识运行必须产生价值数据，持续服务业务本体调整与模型能力提升；新增能力必须能进入”运行事实 → OperationalSignal → CapabilityGap → Action / SkillRef / ActionLog → ValueDataCandidate → 本体调整/模型提升 → 业务验证”闭环
 - **运行底座可替换**: Harvest / ontology 通过接口（SkillRunner、ToolRegistry、LLMProvider）与运行底座交互，不硬绑定 DinTalClaw 具体实现。任何满足接口契约的 Agent Runtime（DinTalClaw、LangGraph、AutoGen、自研 runtime 等）均可作为 Skill 执行宿主和 Tool 注册入口。Harvest 代码禁止 import DinTalClaw 内部包路径；依赖的接口定义归 harvest 或独立 interface module 所有，DinTalClaw 作为实现方注入
-- **数据类型分层隔离**: 系统中的数据分为六层——L0 本体元模型（EntityTypeDef/PropertyDef/RelationDef/Rule）、L1 本体实例/主数据（Entity/RelationInstance/FactProvenance）、L2 候选数据（EntityCandidate/RelationCandidate, quality_state=pending）、L3 原始证据（RawItem/RawEvidenceRef/对象存储文件）、L4 运行数据（SupplyRun/SkillRunTrace/evaluation_trace/CursorState）、L5 策略配置（evaluation_policy/trust_thresholds/routing_rules）、L6 投影数据（RAG chunk/Graph node/Search index/BI table）。每个模块只能操作其声明的数据层级，跨层写操作一律禁止。具体约束：采集适配只写 L2/L3/L4，不写 L1；事实入库评估后通过 ontology 接口写 L1，不写 L6；事实消费只读 L1/L3 并写可重建 L6 投影，不写事实实例或 quality_state；认知中心只产出信号和建议，不直接改 L0/L1
+- **数据类型分层隔离**: 系统中的数据分为六层——L0 本体元模型（EntityTypeDef/PropertyDef/RelationDef/Rule）、L1 本体实例/主数据（Entity/RelationInstance/FactProvenance）、L2 候选数据（EntityCandidate/RelationCandidate, quality_state=pending）、L3 原始证据（RawItem/RawEvidenceRef/对象存储文件）、L4 运行数据（SupplyRun/SkillRunTrace/evaluation_trace/CursorState）、L5 策略配置（evaluation_policy/trust_thresholds/routing_rules）、L6 投影数据（RAG chunk/Graph node/Search index/BI table）。每个模块只能操作其声明的数据层级，跨层写操作一律禁止。具体约束：采集适配只写 L2/L3/L4，不写 L1；事实入库评估后调用本体引擎写入 L1，不直接操作底层存储，不写 L6；事实消费只读 L1/L3 并写可重建 L6 投影，不写事实实例或 quality_state；认知中心只产出信号和建议，不直接改 L0/L1
 
 ---
 
@@ -93,7 +93,7 @@ graph LR
 | — | 架构与代码生成准则 | [principles.md](principles.md) 等 |
 | **基础层** | | |
 | 本体契约 | EntityType、Property、Relation、Rule、QualityState、IntentHints | [sections/01-本体契约.md](sections/01-本体契约.md) |
-| 本体引擎 | 加载和解释本体契约，提供写入校验、规则执行、投影生成、影响分析和契约演进能力 | [sections/02-本体引擎.md](sections/02-本体引擎.md) |
+| 本体引擎 | 加载和解释本体契约，提供写入校验、Registry 写入接口、规则执行、投影生成、影响分析和契约演进能力 | [sections/02-本体引擎.md](sections/02-本体引擎.md) |
 | 模型封装 | model_packs YAML schema、目录结构、包职责 | [sections/03-模型封装.md](sections/03-模型封装.md) |
 | **入库层** | | |
 | 采集适配 | 执行已发布 DataSupplySkill、Raw Evidence 存证、增量状态、运行追溯、候选交接 | [sections/04-采集适配.md](sections/04-采集适配.md) |
