@@ -1,0 +1,442 @@
+seed_entities:
+  - id: i-CO-01
+    entity_type: Company
+    entity_type_contract_version: "01.001"
+    quality_state: approved
+    props:
+      name: 某科技公司
+      company_type: independent
+      registration_no: demo-company-001
+      jurisdiction: 中国大陆
+
+  - id: i-D-01
+    entity_type: Department
+    entity_type_contract_version: "01.001"
+    quality_state: approved
+    props:
+      dept_code: FIN
+      name: 财务部
+      company_code: demo-company-001
+      dept_type: finance
+      cost_center: CC-FIN
+
+  - id: i-D-02
+    entity_type: Department
+    entity_type_contract_version: "01.001"
+    quality_state: approved
+    props:
+      dept_code: BIZ
+      name: 业务部门
+      company_code: demo-company-001
+      dept_type: business
+      cost_center: CC-BIZ
+
+  - id: i-D-03
+    entity_type: Department
+    entity_type_contract_version: "01.001"
+    quality_state: approved
+    props:
+      dept_code: OPS
+      name: 行政运营部
+      company_code: demo-company-001
+      dept_type: operations
+      cost_center: CC-OPS
+
+  - id: i-PG-01
+    entity_type: ProcessGroup
+    entity_type_contract_version: "01.001"
+    quality_state: approved
+    props:
+      code: PG-EXPENSE
+      name: 费用报销流程组
+      domain: 财务费用域
+      sort_order: 1
+
+  - id: i-P-01
+    entity_type: Process
+    entity_type_contract_version: "01.001"
+    quality_state: approved
+    props:
+      code: P-TRAVEL-REIMBURSEMENT
+      name: 员工差旅费报销流程
+      version: v1.0
+      process_type: support
+      trigger: 出差任务下达或员工发起因公出差申请
+      sla_days: 10
+      status: active
+
+  - id: i-A-01
+    entity_type: Activity
+    entity_type_contract_version: "01.001"
+    quality_state: approved
+    props:
+      process_code: P-TRAVEL-REIMBURSEMENT
+      name: 提交出差申请
+      sequence: 1
+      activity_type: manual
+      entry_condition: 收到出差任务或因公出差需求
+      completion_criteria: 出差申请单提交成功
+      sla_hours: 24
+      is_exception: false
+
+  - id: i-A-02
+    entity_type: Activity
+    entity_type_contract_version: "01.001"
+    quality_state: approved
+    props:
+      process_code: P-TRAVEL-REIMBURSEMENT
+      name: 部门负责人审批出差申请
+      sequence: 2
+      activity_type: manual
+      entry_condition: 出差申请单已提交
+      completion_criteria: 审批通过或驳回
+      sla_hours: 24
+      is_exception: false
+
+  - id: i-A-03
+    entity_type: Activity
+    entity_type_contract_version: "01.001"
+    quality_state: approved
+    props:
+      process_code: P-TRAVEL-REIMBURSEMENT
+      name: 订购行程
+      sequence: 3
+      activity_type: hybrid
+      entry_condition: 出差申请审批通过
+      completion_criteria: 交通和住宿安排完成
+      sla_hours: 24
+      is_exception: false
+
+  - id: i-A-04
+    entity_type: Activity
+    entity_type_contract_version: "01.001"
+    quality_state: approved
+    props:
+      process_code: P-TRAVEL-REIMBURSEMENT
+      name: 收集差旅票据
+      sequence: 4
+      activity_type: manual
+      completion_criteria: 票据齐全并按类整理
+      is_exception: false
+
+  - id: i-A-05
+    entity_type: Activity
+    entity_type_contract_version: "01.001"
+    quality_state: approved
+    props:
+      process_code: P-TRAVEL-REIMBURSEMENT
+      name: 填写报销凭单并提交 OA 报销
+      sequence: 5
+      activity_type: manual
+      entry_condition: 差旅完成且票据齐全
+      completion_criteria: OA 报销单提交成功
+      sla_hours: 72
+      is_exception: false
+
+  - id: i-A-06
+    entity_type: Activity
+    entity_type_contract_version: "01.001"
+    quality_state: approved
+    props:
+      process_code: P-TRAVEL-REIMBURSEMENT
+      name: 部门负责人一级审核
+      sequence: 6
+      activity_type: manual
+      completion_criteria: 审核通过或驳回
+      sla_hours: 24
+      is_exception: false
+
+  - id: i-A-07
+    entity_type: Activity
+    entity_type_contract_version: "01.001"
+    quality_state: approved
+    props:
+      process_code: P-TRAVEL-REIMBURSEMENT
+      name: 财务部二级审核
+      sequence: 7
+      activity_type: manual
+      completion_criteria: 财务复核通过或退回补充
+      sla_hours: 48
+      is_exception: false
+
+  - id: i-A-08
+    entity_type: Activity
+    entity_type_contract_version: "01.001"
+    quality_state: approved
+    props:
+      process_code: P-TRAVEL-REIMBURSEMENT
+      name: 管理层终审付款
+      sequence: 8
+      activity_type: manual
+      completion_criteria: 终审通过或驳回
+      sla_hours: 48
+      is_exception: false
+
+  - id: i-A-09
+    entity_type: Activity
+    entity_type_contract_version: "01.001"
+    quality_state: approved
+    props:
+      process_code: P-TRAVEL-REIMBURSEMENT
+      name: 出纳经办付款转账
+      sequence: 9
+      activity_type: hybrid
+      completion_criteria: 款项转账完成
+      sla_hours: 48
+      is_exception: false
+
+  - id: i-E-01
+    entity_type: Event
+    entity_type_contract_version: "01.001"
+    quality_state: approved
+    props:
+      code: E-TRAVEL-ASSIGNED
+      name: 出差任务下达
+      event_type: start
+      trigger_condition: 上级派遣或员工申请出差
+
+  - id: i-E-02
+    entity_type: Event
+    entity_type_contract_version: "01.001"
+    quality_state: approved
+    props:
+      code: E-REIMBURSEMENT-REJECTED
+      name: 报销申请被驳回
+      event_type: exception
+      trigger_condition: 票据不合规、超限额或材料缺失
+
+  - id: i-E-03
+    entity_type: Event
+    entity_type_contract_version: "01.001"
+    quality_state: approved
+    props:
+      code: E-PAYMENT-ARRIVED
+      name: 款项到账
+      event_type: end
+      trigger_condition: 出纳完成转账
+
+  - id: i-R-01
+    entity_type: Role
+    entity_type_contract_version: "01.001"
+    quality_state: approved
+    props: { name: 报销申请人, role_type: executor, role_scope: internal, domain: 财务费用域 }
+  - id: i-R-02
+    entity_type: Role
+    entity_type_contract_version: "01.001"
+    quality_state: approved
+    props: { name: 部门负责人, role_type: approver, role_scope: internal, domain: 财务费用域 }
+  - id: i-R-03
+    entity_type: Role
+    entity_type_contract_version: "01.001"
+    quality_state: approved
+    props: { name: 财务审核专员, role_type: reviewer, role_scope: internal, domain: 财务费用域 }
+  - id: i-R-04
+    entity_type: Role
+    entity_type_contract_version: "01.001"
+    quality_state: approved
+    props: { name: 管理层审批人, role_type: approver, role_scope: internal, domain: 财务费用域 }
+  - id: i-R-05
+    entity_type: Role
+    entity_type_contract_version: "01.001"
+    quality_state: approved
+    props: { name: 出纳, role_type: executor, role_scope: internal, domain: 财务费用域 }
+
+  - id: i-APP-01
+    entity_type: Application
+    entity_type_contract_version: "01.001"
+    quality_state: approved
+    props:
+      name: 某 OA 审批系统
+      app_type: oa
+      owner: 行政运营部
+      vendor: 示例供应商
+      version: v1.0
+
+  - id: i-T-01
+    entity_type: Tool
+    entity_type_contract_version: "01.001"
+    quality_state: approved
+    props:
+      name: 报销凭单模板
+      tool_type: template
+
+  - id: i-BI-01
+    entity_type: BusinessItem
+    entity_type_contract_version: "01.001"
+    quality_state: approved
+    props:
+      code: BI-TRAVEL-APPLICATION
+      name: 出差申请单
+      bi_type: form
+      bi_category: 申请单
+      status_flow: [draft, submitted, approved, rejected]
+
+  - id: i-BI-02
+    entity_type: BusinessItem
+    entity_type_contract_version: "01.001"
+    quality_state: approved
+    props:
+      code: BI-REIMBURSEMENT-FORM
+      name: 报销凭单
+      bi_type: form
+      bi_category: 报销单
+      status_flow: [draft, submitted, approved, paid, archived]
+
+  - id: i-BI-03
+    entity_type: BusinessItem
+    entity_type_contract_version: "01.001"
+    quality_state: approved
+    props:
+      code: BI-TRAVEL-INVOICE-PACK
+      name: 差旅票据包
+      bi_type: attachment
+      bi_category: 票据附件
+
+  - id: i-DF-01
+    entity_type: DataField
+    entity_type_contract_version: "01.001"
+    quality_state: approved
+    props: { name: 报销金额, data_type: currency, belong_to: BI-REIMBURSEMENT-FORM, is_required: true, format: 两位小数 }
+  - id: i-DF-02
+    entity_type: DataField
+    entity_type_contract_version: "01.001"
+    quality_state: approved
+    props: { name: 费用发生日期, data_type: date, belong_to: BI-REIMBURSEMENT-FORM, is_required: true, format: YYYY-MM-DD }
+  - id: i-DF-03
+    entity_type: DataField
+    entity_type_contract_version: "01.001"
+    quality_state: approved
+    props: { name: 发票抬头, data_type: string, belong_to: BI-TRAVEL-INVOICE-PACK, is_required: true }
+
+  - id: i-DOC-01
+    entity_type: RegulationDoc
+    entity_type_contract_version: "01.001"
+    quality_state: approved
+    props:
+      doc_no: FIN-EXPENSE-001
+      name: 费用及支出管理制度
+      doc_type: 制度
+      version: v1.0
+      effective_date: 2026-01-01
+      issuing_dept: FIN
+      status: active
+
+  - id: i-SEC-01
+    entity_type: Section
+    entity_type_contract_version: "01.001"
+    quality_state: approved
+    props:
+      parent_doc_id: i-DOC-01
+      section_no: 第三章
+      name: 差旅费管理
+      sort_order: 1
+
+  - id: i-CL-01
+    entity_type: Clause
+    entity_type_contract_version: "01.001"
+    quality_state: approved
+    props:
+      parent_section_id: i-SEC-01
+      clause_no: 第3.1条
+      clause_id: FIN-EXPENSE-001-第3.1条
+      name: 出差申请提前提交条款
+      full_text: 员工因公出差应在出差前按制度规定提前提交出差申请，经部门负责人审批后方可订购行程。
+      keyword: [出差申请, 提前提交, 审批]
+      sequence: 1
+
+  - id: i-CL-02
+    entity_type: Clause
+    entity_type_contract_version: "01.001"
+    quality_state: approved
+    props:
+      parent_section_id: i-SEC-01
+      clause_no: 第3.2条
+      clause_id: FIN-EXPENSE-001-第3.2条
+      name: 报销时限条款
+      full_text: 员工应在费用发生后规定期限内提交报销申请，逾期未提交且无合理说明的，财务可不予受理。
+      keyword: [报销时限, 逾期, 财务审核]
+      sequence: 2
+
+  - id: i-RU-01
+    entity_type: Rule
+    entity_type_contract_version: "01.001"
+    quality_state: approved
+    props:
+      code: RULE-TRAVEL-ADVANCE-APPLICATION
+      name: 出差申请提前提交规则
+      rule_type: procedure
+      content: 至少在出差前按制度规定提前提交出差申请。
+      condition_fields: [trip_start_date, apply_date, required_advance_days]
+      condition_expr: trip_start_date - apply_date < required_advance_days
+      conclusion: 申请不符合提前申报要求，系统提示驳回或转人工审核。
+      priority: 10
+      conflict_strategy: first
+      status: active
+
+  - id: i-RU-02
+    entity_type: Rule
+    entity_type_contract_version: "01.001"
+    quality_state: approved
+    props:
+      code: RULE-EXPENSE-SUBMIT-DEADLINE
+      name: 报销提交时限规则
+      rule_type: compliance
+      content: 费用发生后超过制度规定期限未提交的，财务可不予受理。
+      condition_fields: [expense_date, submit_date, allowed_submit_days]
+      condition_expr: submit_date - expense_date > allowed_submit_days
+      conclusion: 报销申请超出时限，不予受理或转人工说明。
+      priority: 20
+      conflict_strategy: first
+      status: active
+
+seed_relations:
+  - { id: r-001, relation_type: dept_belongs_to, source: i-D-01, target: i-CO-01 }
+  - { id: r-002, relation_type: dept_belongs_to, source: i-D-02, target: i-CO-01 }
+  - { id: r-003, relation_type: dept_belongs_to, source: i-D-03, target: i-CO-01 }
+  - { id: r-004, relation_type: contains_process, source: i-PG-01, target: i-P-01 }
+  - { id: r-005, relation_type: process_owner, source: i-P-01, target: i-D-03, props: { ownership_type: 主责 } }
+  - { id: r-006, relation_type: governed_by, source: i-P-01, target: i-DOC-01 }
+  - { id: r-007, relation_type: has_section, source: i-DOC-01, target: i-SEC-01 }
+  - { id: r-008, relation_type: has_clause, source: i-SEC-01, target: i-CL-01 }
+  - { id: r-009, relation_type: has_clause, source: i-SEC-01, target: i-CL-02 }
+  - { id: r-010, relation_type: contains_activity, source: i-P-01, target: i-A-01 }
+  - { id: r-011, relation_type: contains_activity, source: i-P-01, target: i-A-02 }
+  - { id: r-012, relation_type: contains_activity, source: i-P-01, target: i-A-03 }
+  - { id: r-013, relation_type: contains_activity, source: i-P-01, target: i-A-04 }
+  - { id: r-014, relation_type: contains_activity, source: i-P-01, target: i-A-05 }
+  - { id: r-015, relation_type: contains_activity, source: i-P-01, target: i-A-06 }
+  - { id: r-016, relation_type: contains_activity, source: i-P-01, target: i-A-07 }
+  - { id: r-017, relation_type: contains_activity, source: i-P-01, target: i-A-08 }
+  - { id: r-018, relation_type: contains_activity, source: i-P-01, target: i-A-09 }
+  - { id: r-019, relation_type: next_activity, source: i-A-01, target: i-A-02, props: { condition: 已提交, flow_type: sequential } }
+  - { id: r-020, relation_type: next_activity, source: i-A-02, target: i-A-03, props: { condition: 审批通过, flow_type: sequential } }
+  - { id: r-021, relation_type: next_activity, source: i-A-03, target: i-A-04, props: { condition: 行程订购完成, flow_type: sequential } }
+  - { id: r-022, relation_type: next_activity, source: i-A-04, target: i-A-05, props: { condition: 票据齐全, flow_type: sequential } }
+  - { id: r-023, relation_type: next_activity, source: i-A-05, target: i-A-06, props: { condition: 报销提交, flow_type: sequential } }
+  - { id: r-024, relation_type: next_activity, source: i-A-06, target: i-A-07, props: { condition: 一级审核通过, flow_type: sequential } }
+  - { id: r-025, relation_type: next_activity, source: i-A-07, target: i-A-08, props: { condition: 财务复核通过, flow_type: sequential } }
+  - { id: r-026, relation_type: next_activity, source: i-A-08, target: i-A-09, props: { condition: 终审通过, flow_type: sequential } }
+  - { id: r-027, relation_type: triggers, source: i-E-01, target: i-P-01, props: { trigger_scope: flow_start } }
+  - { id: r-028, relation_type: triggers, source: i-E-02, target: i-A-05, props: { trigger_scope: activity_restart } }
+  - { id: r-029, relation_type: executed_by, source: i-A-01, target: i-R-01, props: { role_type: executor } }
+  - { id: r-030, relation_type: executed_by, source: i-A-02, target: i-R-02, props: { role_type: approver } }
+  - { id: r-031, relation_type: executed_by, source: i-A-07, target: i-R-03, props: { role_type: reviewer } }
+  - { id: r-032, relation_type: executed_by, source: i-A-08, target: i-R-04, props: { role_type: approver } }
+  - { id: r-033, relation_type: executed_by, source: i-A-09, target: i-R-05, props: { role_type: executor } }
+  - { id: r-034, relation_type: processes, source: i-A-01, target: i-BI-01, props: { io_type: output, data_state: submitted } }
+  - { id: r-035, relation_type: processes, source: i-A-05, target: i-BI-02, props: { io_type: output, data_state: submitted } }
+  - { id: r-036, relation_type: processes, source: i-A-05, target: i-BI-03, props: { io_type: input, data_state: collected } }
+  - { id: r-037, relation_type: composed_of, source: i-BI-02, target: i-DF-01 }
+  - { id: r-038, relation_type: composed_of, source: i-BI-02, target: i-DF-02 }
+  - { id: r-039, relation_type: composed_of, source: i-BI-03, target: i-DF-03 }
+  - { id: r-040, relation_type: hosted_in, source: i-BI-01, target: i-APP-01, props: { is_master: true } }
+  - { id: r-041, relation_type: hosted_in, source: i-BI-02, target: i-APP-01, props: { is_master: true } }
+  - { id: r-042, relation_type: uses, source: i-A-01, target: i-APP-01, props: { action_in_app: 提交出差申请 } }
+  - { id: r-043, relation_type: uses, source: i-A-05, target: i-APP-01, props: { action_in_app: 提交报销申请 } }
+  - { id: r-044, relation_type: uses, source: i-A-05, target: i-T-01 }
+  - { id: r-045, relation_type: requires_knowledge, source: i-A-01, target: i-RU-01 }
+  - { id: r-046, relation_type: requires_knowledge, source: i-A-05, target: i-RU-02 }
+  - { id: r-047, relation_type: derived_from, source: i-RU-01, target: i-CL-01 }
+  - { id: r-048, relation_type: derived_from, source: i-RU-02, target: i-CL-02 }
+  - { id: r-049, relation_type: defined_in, source: i-A-01, target: i-CL-01 }
+  - { id: r-050, relation_type: defined_in, source: i-A-05, target: i-CL-02 }

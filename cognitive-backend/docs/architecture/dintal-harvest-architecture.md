@@ -61,11 +61,11 @@ graph LR
 | 模块 | 关键职责 | 文档 |
 |------|----------|------|
 | 运行底座 | 提供 LLM、Tool、Skill、UI 和 Agent runtime；harvest / ontology 不直接持有 LLM provider。 | （已归档，见 arch/01-system-context.md） |
+| **OSDK Core** | 本体平台核心三件套：DSL 规范、包格式、运行时引擎。未来打包成 Ontology SDK Core 对外发布。 | [本体契约](sections/01-本体契约.md)、[本体封装](sections/02-本体封装.md)、[本体引擎](sections/03-本体引擎.md) |
 | 采集与入库编排 | [采集适配]调度已发布 DataSupplySkill、保存 Raw Evidence、交接候选；[事实入库]通过 Candidate Ledger、TrustGate 和 Review Queue 裁决事实，并调用 [本体引擎] Registry interface 写入。 | [采集适配](sections/04-采集适配.md)、[事实入库](sections/05-事实入库.md) |
-| 本体与事实基础 | 定义 EntityType、Property、Relation、Rule、QualityState；保存 Registry、RelationInstance、Provenance；通过 Trust Gate 裁决入库质量状态。 | [本体契约](sections/01-本体契约.md)、[事实入库](sections/05-事实入库.md) |
 | OAG 可信业务事实消费图层 | 把已入库事实组织成 OAG：`business_graph_query`、QueryView、RelationView、证据回钻、Review 查询；Phase 2 再生成 RAG / Search / Graph / Warehouse 投影。 | [事实消费](sections/06-事实消费.md) |
 | 推理与智能消费 | 面向 Agent 的意图理解、查询规划、Prompt 编排、多轮对话、规则推理、答案组织；通过 OAG 获取事实，不直接读底层存储。 | [业务推理](sections/07-业务推理.md) |
-| 审核与变更闭环 | 数据审核、角色分配、本体微调、ReviewDecision 回写和运行学习飞轮。 | [事实入库](sections/05-事实入库.md)、[本体引擎](sections/02-本体引擎.md)、[认知中心](sections/09-认知中心.md) |
+| 审核与变更闭环 | 数据审核、角色分配、本体微调、ReviewDecision 回写和运行学习飞轮。 | [事实入库](sections/05-事实入库.md)、[本体引擎](sections/03-本体引擎.md)、[认知中心](sections/09-认知中心.md) |
 | 追溯与血缘治理 | 保留 provenance、raw evidence、运行 trace、Agent 调用观测和审计链路，提供血缘健康检查和回放查询。 | [溯源治理](sections/08-溯源治理.md) |
 | 认知运营中心 | 以客户业务本体为中心，呈现业务本体、业务能力、血缘治理和飞轮资产，推动本体、数据、模型与 Skill 演进。 | [认知中心](sections/09-认知中心.md) |
 
@@ -91,10 +91,10 @@ graph LR
 | 模块 | 摘要 | 文档 |
 |------|------|------|
 | — | 架构与代码生成准则 | [principles.md](principles.md) 等 |
-| **基础层** | | |
-| 本体契约 | EntityType、Property、Relation、Rule、QualityState、IntentHints | [sections/01-本体契约.md](sections/01-本体契约.md) |
-| 本体引擎 | 加载和解释本体契约，提供写入校验、Registry 写入接口、规则执行、投影生成、影响分析和契约演进能力 | [sections/02-本体引擎.md](sections/02-本体引擎.md) |
-| 模型封装 | model_packs YAML schema、目录结构、包职责 | [sections/03-模型封装.md](sections/03-模型封装.md) |
+| **OSDK Core** | 本体平台核心三件套 | |
+| 本体契约 | EntityType、Property、Relation、Rule、QualityState、IntentHints — DSL 规范 | [sections/01-本体契约.md](sections/01-本体契约.md) |
+| 本体封装 | model_pack 目录结构、manifest 契约、三方协议、加载与升级行为 — 包格式 | [sections/02-本体封装.md](sections/02-本体封装.md) |
+| 本体引擎 | 加载和解释本体契约，提供写入校验、Registry 写入接口、规则执行、投影生成、影响分析和契约演进能力 — 运行时 | [sections/03-本体引擎.md](sections/03-本体引擎.md) |
 | **入库层** | | |
 | 采集适配 | 执行已发布 DataSupplySkill、Raw Evidence 存证、增量状态、运行追溯、候选交接 | [sections/04-采集适配.md](sections/04-采集适配.md) |
 | 事实入库 | Trust Gate、Identity Resolution、RelationInstance、Provenance、ReviewDecision | [sections/05-事实入库.md](sections/05-事实入库.md) |

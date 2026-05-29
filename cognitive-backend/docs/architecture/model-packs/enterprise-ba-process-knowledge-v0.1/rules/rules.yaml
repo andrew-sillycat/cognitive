@@ -1,0 +1,86 @@
+rules:
+  - id: RULE-TRAVEL-ADVANCE-APPLICATION
+    name: 出差申请提前提交校验
+    description: 校验出差申请是否满足制度要求的提前提交时间。
+    rule_type: validation
+    execution_mode: engine_only
+    applies_to: BusinessItem
+    trigger_on: on_write
+    condition_expression: "trip_start_date - apply_date >= required_advance_days"
+    action_ref: ACT-REJECT-OR-REVIEW
+
+  - id: RULE-EXPENSE-SUBMIT-DEADLINE
+    name: 报销提交时限校验
+    description: 校验费用发生后是否在制度规定期限内提交报销。
+    rule_type: validation
+    execution_mode: engine_only
+    applies_to: BusinessItem
+    trigger_on: on_write
+    condition_expression: "submit_date - expense_date <= allowed_submit_days"
+    action_ref: ACT-BLOCK-WITH-REASON
+
+  - id: RULE-LOAN-LIMIT-CHECK
+    name: 差旅借款上限校验
+    description: 校验临时备用金借款是否超出金额上限或存在前账未清。
+    rule_type: validation
+    execution_mode: engine_only
+    applies_to: BusinessItem
+    trigger_on: on_write
+    condition_expression: "loan_amount <= loan_limit AND outstanding_loan = 0"
+    action_ref: ACT-MANUAL-REVIEW
+
+  - id: RULE-INVOICE-COMPLIANCE-CHECK
+    name: 票据合规校验
+    description: 校验发票抬头、税号和涂改状态是否符合制度要求。
+    rule_type: validation
+    execution_mode: engine_only
+    applies_to: BusinessItem
+    trigger_on: on_write
+    condition_expression: "invoice_title = company_full_name AND invoice_tax_no = company_tax_no AND is_altered = false"
+    action_ref: ACT-REQUEST-SUPPLEMENT
+
+  - id: RULE-TRANSPORT-STANDARD-CHECK
+    name: 交通工具标准校验
+    description: 判断交通工具选择是否符合按距离、时长或职级配置的差旅标准。
+    rule_type: inference
+    execution_mode: llm_with_verify
+    applies_to: BusinessItem
+    trigger_on: on_write
+    condition_expression: "transport_type IN allowed_transport_types"
+    ai_assert_template: |
+      判断该差旅行程选择的交通工具是否符合企业差旅制度：
+      1. 对照行程距离、出行时长、员工职级和制度条款；
+      2. 如果交通工具超出标准，需要说明是否存在制度允许的例外；
+      3. 输出是否合规、依据条款和需要补充的材料。
+    on_conflict: engine_wins_and_flag
+    action_ref: ACT-MANUAL-REVIEW
+
+  - id: RULE-RETURN-LOAN-SETTLEMENT
+    name: 返回后借款核销提醒
+    description: 出差返回后仍存在未清借款且超过制度期限时触发催核提醒。
+    rule_type: trigger
+    execution_mode: engine_only
+    applies_to: BusinessItem
+    trigger_on: on_schedule
+    condition_expression: "outstanding_loan > 0 AND loan_settle_date - return_date > allowed_settle_days"
+    action_ref: ACT-SEND-REMINDER
+
+  - id: RULE-ACTIVITY-NEEDS-NORMATIVE-KNOWLEDGE
+    name: 关键活动必须挂载规范性知识
+    description: 审批、审核、付款类活动必须至少挂载一条规则、授权或决策表。
+    rule_type: validation
+    execution_mode: engine_only
+    applies_to: Activity
+    trigger_on: on_write
+    condition_expression: "activity_type != 'manual' OR COUNT(relations.requires_knowledge WHERE target_type IN ['Rule','Authority','DecisionTable']) > 0"
+    action_ref: ACT-REQUIRE-REVIEW
+
+  - id: RULE-CLAUSE-PROVENANCE-REQUIRED
+    name: 规则必须有条款溯源
+    description: 规范性规则写入时必须能回钻到一个或多个条款。
+    rule_type: validation
+    execution_mode: engine_only
+    applies_to: Rule
+    trigger_on: on_write
+    condition_expression: "COUNT(relations.derived_from) > 0"
+    action_ref: ACT-REQUIRE-REVIEW

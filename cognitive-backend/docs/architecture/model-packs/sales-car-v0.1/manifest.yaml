@@ -1,0 +1,53 @@
+name: sales-car-sop
+version: "0.1.0"
+industry: 汽车销售
+business_domain: 门店销售试驾转化
+description: |
+  基于 SOP_Car.csv 转换的 Harvest L1 测试模型包。
+  覆盖汽车门店客户接待、需求分析、邀约试驾、留资、试驾前准备、试驾中体验和试驾后回店转化流程，
+  用于验证销售 SOP 知识结构化、语音纠偏规则、认知中心业务版图展示和事实入库种子数据导入。
+author: DinTal 架构组
+model_pack_type: l1_solution_package
+source_document: /Users/tianxufeng/Project/销售大师/SOP_Car.csv
+status: draft
+created_at: 2026-05-29
+
+requires:
+  ontology_engine_version: ">=1.0.0"
+  metamodel_epoch: "01"
+
+cognitive_domains:
+  - management_architecture
+  - business_operation
+  - shared_foundation
+
+entities:
+  - SalesProcessGroup
+  - SalesProcess
+  - SalesStage
+  - SalesSOPMetric
+  - SalesActivity
+  - SalesEvent
+  - SalesRole
+  - SalesBusinessItem
+  - SalesDataField
+  - SalesApplication
+  - SalesTool
+  - SpeechCorrectionRule
+  - SpeechEvidence
+
+relations_file: ontology/relations.yaml
+rules_file: rules/rules.yaml
+actions_file: actions/actions.yaml
+
+seed_data:
+  - ontology/seed/sales_car_sop.yaml
+
+validation_samples:
+  - validation/write_admission_samples.yaml
+
+phase1_acceptance:
+  - 能加载销售汽车模型包并识别流程、阶段、SOP 指标、规范动作、话术和纠偏规则。
+  - 能在认知中心按 business_operation 展示销售 SOP 活动和业务对象。
+  - 能导入 SOP_Car.csv 转换出的种子事实，并按 tenant 查询销售 SOP 实例。
+  - 能用 validation 样例验证必做动作、纠偏触发条件和语音播报内容的写入准入规则。
