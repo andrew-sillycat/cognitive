@@ -42,7 +42,7 @@ graph LR
     Pipeline --> Harvest
 
     Ontology --> FactBase[业务事实基础<br/>Entity / RelationInstance / QualityState / Provenance<br/>本体契约 / 事实入库]
-    Source --> Raw[原始证据<br/>OBS / S3 / MinIO<br/>血缘追溯 / 事实入库]
+    Source --> Raw[原始证据<br/>OBS / S3 / MinIO<br/>溯源治理 / 事实入库]
 
     FactBase --> OAG[OAG 可信业务事实消费图层<br/>business_graph_query / Review / Report<br/>事实消费]
     Raw --> OAG
@@ -51,11 +51,11 @@ graph LR
     Projection --> Consumption[智能消费与运营<br/>Reasoning / BI / Workbench<br/>业务推理 / 认知中心]
     OAG --> Consumption
 
-    Consumption --> Review[审核与变更闭环<br/>ReviewDecision / Ontology Refinement<br/>事实入库 / 本体演进]
+    Consumption --> Review[审核与变更闭环<br/>ReviewDecision / Ontology Engine<br/>事实入库 / 本体引擎]
     Review --> Ontology
     Review --> FactBase
 
-    Consumption -. 观测 .-> Trace[追溯与观测<br/>Provenance / agentops / traces<br/>血缘追溯]
+    Consumption -. 观测 .-> Trace[追溯与观测<br/>Provenance / agentops / traces<br/>溯源治理]
 ```
 
 | 模块 | 关键职责 | 文档 |
@@ -65,8 +65,8 @@ graph LR
 | 本体与事实基础 | 定义 EntityType、Property、Relation、Rule、QualityState；保存 Registry、RelationInstance、Provenance；通过 Trust Gate 裁决入库质量状态。 | [本体契约](sections/01-本体契约.md)、[事实入库](sections/05-事实入库.md) |
 | OAG 可信业务事实消费图层 | 把已入库事实组织成 OAG：`business_graph_query`、QueryView、RelationView、证据回钻、Review 查询；Phase 2 再生成 RAG / Search / Graph / Warehouse 投影。 | [事实消费](sections/06-事实消费.md) |
 | 推理与智能消费 | 面向 Agent 的意图理解、查询规划、Prompt 编排、多轮对话、规则推理、答案组织；通过 OAG 获取事实，不直接读底层存储。 | [业务推理](sections/07-业务推理.md) |
-| 审核与变更闭环 | 数据审核、角色分配、本体微调、ReviewDecision 回写和运行学习飞轮。 | [事实入库](sections/05-事实入库.md)、[本体演进](sections/02-本体演进.md)、[认知中心](sections/09-认知中心.md) |
-| 追溯与血缘治理 | 保留 provenance、raw evidence、运行 trace、Agent 调用观测和审计链路，提供血缘健康检查和回放查询。 | [血缘追溯](sections/08-血缘追溯.md) |
+| 审核与变更闭环 | 数据审核、角色分配、本体微调、ReviewDecision 回写和运行学习飞轮。 | [事实入库](sections/05-事实入库.md)、[本体引擎](sections/02-本体引擎.md)、[认知中心](sections/09-认知中心.md) |
+| 追溯与血缘治理 | 保留 provenance、raw evidence、运行 trace、Agent 调用观测和审计链路，提供血缘健康检查和回放查询。 | [溯源治理](sections/08-溯源治理.md) |
 | 认知运营中心 | 以客户业务本体为中心，呈现业务本体、业务能力、血缘治理和飞轮资产，推动本体、数据、模型与 Skill 演进。 | [认知中心](sections/09-认知中心.md) |
 
 ---
@@ -93,7 +93,7 @@ graph LR
 | — | 架构与代码生成准则 | [principles.md](principles.md) 等 |
 | **基础层** | | |
 | 本体契约 | EntityType、Property、Relation、Rule、QualityState、IntentHints | [sections/01-本体契约.md](sections/01-本体契约.md) |
-| 本体演进 | 导师微调→任务规划→本体审核→采集任务→数据审核 | [sections/02-本体演进.md](sections/02-本体演进.md) |
+| 本体引擎 | 加载和解释本体契约，提供写入校验、规则执行、投影生成、影响分析和契约演进能力 | [sections/02-本体引擎.md](sections/02-本体引擎.md) |
 | 模型封装 | model_packs YAML schema、目录结构、包职责 | [sections/03-模型封装.md](sections/03-模型封装.md) |
 | **入库层** | | |
 | 采集适配 | 执行已发布 DataSupplySkill、Raw Evidence 存证、增量状态、运行追溯、候选交接 | [sections/04-采集适配.md](sections/04-采集适配.md) |
@@ -102,10 +102,10 @@ graph LR
 | 事实消费 | OAG、QueryView、RelationView、business_graph_query 七类查询、证据回钻、Review 查询、投影策略 | [sections/06-事实消费.md](sections/06-事实消费.md) |
 | 业务推理 | 意图路由、查询规划、Prompt 编排、多轮对话 | [sections/07-业务推理.md](sections/07-业务推理.md) |
 | **治理层** | | |
-| 血缘追溯 | Trace / Provenance / Audit / Lineage Health，支撑证据回钻、事实血缘图、审计回放和断层发现 | [sections/08-血缘追溯.md](sections/08-血缘追溯.md) |
+| 溯源治理 | Trace / Provenance / Audit / Lineage Health，支撑证据回钻、事实血缘图、审计回放和断层发现 | [sections/08-溯源治理.md](sections/08-溯源治理.md) |
 | **运营层** | | |
 | 认知中心 | 业务本体视图、业务能力运营总览、知识飞轮总览、血缘治理呈现、飞轮数据资产、能力缺口和治理动作 | [sections/09-认知中心.md](sections/09-认知中心.md) |
-| 方案市场 | 行业解决方案模型包的发布、浏览、安装和版本管理，独立于租户 | [sections/方案市场.md](sections/方案市场.md) |
+| 方案市场 | 行业解决方案模型包的发布、浏览、安装和版本管理，独立于租户 | [sections/10-方案市场.md](sections/10-方案市场.md) |
 | **附录** | | |
 | A1-行业对齐 | 业界术语对齐与借鉴清单 | [sections/A1-行业对齐.md](sections/A1-行业对齐.md) |
 | A2-架构决策 | ADR：选型理由与替代方案 | [sections/A2-架构决策.md](sections/A2-架构决策.md) |
