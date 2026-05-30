@@ -362,4 +362,16 @@ var migrations = []string{
 		INDEX idx_provider (provider),
 		INDEX idx_type_status (model_type, status)
 	)`,
+	`CREATE TABLE IF NOT EXISTS qa_entity_index (
+		trace_id        VARCHAR(64)  NOT NULL,
+		tenant_id       VARCHAR(64)  NOT NULL,
+		entity_type     VARCHAR(128) NOT NULL,
+		entity_id       VARCHAR(128) NOT NULL,
+		intent          VARCHAR(64),
+		user_id         VARCHAR(64),
+		occurred_at     DATETIME(3)  NOT NULL,
+		PRIMARY KEY (entity_type, entity_id, trace_id),
+		INDEX idx_trace (trace_id),
+		INDEX idx_tenant_time (tenant_id, occurred_at)
+	)`,
 }
