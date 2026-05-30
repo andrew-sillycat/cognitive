@@ -23,6 +23,7 @@ import (
 	_ "github.com/go-sql-driver/mysql"
 
 	"dintal.io/harvest/cognitive"
+	"dintal.io/harvest/intent"
 	"dintal.io/harvest/observability/agentops"
 	"dintal.io/harvest/reasoning"
 	"dintal.io/ontology/loader"
@@ -90,8 +91,9 @@ func main() {
 	scenario := cognitive.NewScenarioService(snap, oagClient)
 
 	reasoningOAG := reasoning.ServiceOAGClient{Service: oagService}
+	intentRouter := intent.NewRouter(intent.BuildMatchIndex(model), nil, nil)
 	engine := reasoning.NewEngine(reasoning.EngineConfig{
-		Extractor: reasoning.RouterIntentExtractor{},
+		Extractor: reasoning.RouterIntentExtractor{Router: intentRouter},
 		OAG:       reasoningOAG,
 		Answers:   reasoning.AnswerBuilder{},
 	})
