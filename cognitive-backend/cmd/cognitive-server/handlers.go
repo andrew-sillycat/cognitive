@@ -14,6 +14,7 @@ type server struct {
 	instance     *cognitive.InstanceService
 	twin         *cognitive.TwinService
 	scenario     *cognitive.ScenarioService
+	ask          *cognitive.AskService
 	modelDomain  string
 	modelVersion string
 }
@@ -237,4 +238,29 @@ func atoiDefault(value string, fallback int) int {
 func writeJSON(w http.ResponseWriter, payload any) {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	json.NewEncoder(w).Encode(payload)
+}
+
+// POST /api/ask
+// Body: {"tenant_id": "...", "user_id": "...", "query": "..."}
+// 返回 reasoning trace + answer。trace 异步上报到 agentops，反向索引同步落库。
+func (s *server) handleAsk(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+	if s.ask == nil {
+		http.Error(w, "ask service not configured", http.StatusServiceUnavailable)
+		return
+	}
+	var req cognitive.AskRequest
+	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+		http.Error(w, "invalid json: "+err.Error(), http.StatusBadRequest)
+		return
+	}
+	resp, err := s.ask.Ask(r.Context(), req)
+	if err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	writeJSON(w, resp)
 }

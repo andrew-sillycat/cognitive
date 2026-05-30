@@ -23,6 +23,8 @@ import (
 	_ "github.com/go-sql-driver/mysql"
 
 	"dintal.io/harvest/cognitive"
+	"dintal.io/harvest/observability/agentops"
+	"dintal.io/harvest/reasoning"
 	"dintal.io/ontology/loader"
 	"dintal.io/ontology/oag"
 	"dintal.io/ontology/schema"
@@ -39,6 +41,9 @@ const (
 	envDSN              = "HARVEST_MYSQL_DSN"
 	envListenAddr       = "HARVEST_LISTEN_ADDR"
 	envModelPack        = "HARVEST_MODEL_PACK"
+	envAgentopsBaseURL  = "HARVEST_AGENTOPS_BASE_URL"
+	envAgentopsPubKey   = "HARVEST_AGENTOPS_PUBLIC_KEY"
+	envAgentopsSecKey   = "HARVEST_AGENTOPS_SECRET_KEY"
 )
 
 func main() {
@@ -46,6 +51,9 @@ func main() {
 	addr := flag.String("addr", envOr(envListenAddr, defaultListenAddr), "Listen address, env "+envListenAddr)
 	modelPack := flag.String("model-pack", envOr(envModelPack, defaultModelPack), "Path to model_pack ontology.yaml, env "+envModelPack)
 	migrate := flag.Bool("migrate", true, "Run MySQL DDL migrations on startup")
+	agentopsBaseURL := flag.String("agentops-base-url", envOr(envAgentopsBaseURL, ""), "agentops/Langfuse base URL, empty disables upload, env "+envAgentopsBaseURL)
+	agentopsPubKey := flag.String("agentops-public-key", envOr(envAgentopsPubKey, ""), "agentops public key, env "+envAgentopsPubKey)
+	agentopsSecKey := flag.String("agentops-secret-key", envOr(envAgentopsSecKey, ""), "agentops secret key, env "+envAgentopsSecKey)
 	flag.Parse()
 
 	ctx := context.Background()
@@ -81,7 +89,20 @@ func main() {
 	twin := cognitive.NewTwinService(snap, oagClient)
 	scenario := cognitive.NewScenarioService(snap, oagClient)
 
-	srv := &server{skeleton: skeleton, instance: instance, twin: twin, scenario: scenario, modelDomain: model.Domain, modelVersion: model.Version}
+	reasoningOAG := reasoning.ServiceOAGClient{Service: oagService}
+	engine := reasoning.NewEngine(reasoning.EngineConfig{
+		Extractor: reasoning.RouterIntentExtractor{},
+		OAG:       reasoningOAG,
+		Answers:   reasoning.AnswerBuilder{},
+	})
+	agentopsClient := agentops.NewClient(*agentopsBaseURL, *agentopsPubKey, *agentopsSecKey)
+	if agentopsClient != nil {
+		log.Printf("agentops upload enabled: %s", *agentopsBaseURL)
+	}
+	qaIndex := mysqlstore.NewQAIndexStore(db)
+	ask := cognitive.NewAskService(engine, agentopsClient, qaIndex)
+
+	srv := &server{skeleton: skeleton, instance: instance, twin: twin, scenario: scenario, ask: ask, modelDomain: model.Domain, modelVersion: model.Version}
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("/api/home/twin", srv.handleTwin)
@@ -92,6 +113,7 @@ func main() {
 	mux.HandleFunc("/api/cognitive/objects/", srv.handleObjectDetail)
 	mux.HandleFunc("/api/cognitive/entities/", srv.handleCognitiveEntity)
 	mux.HandleFunc("/api/cognitive/instance/", srv.handleInstance)
+	mux.HandleFunc("/api/ask", srv.handleAsk)
 	mux.HandleFunc("/healthz", func(w http.ResponseWriter, r *http.Request) {
 		if err := db.PingContext(r.Context()); err != nil {
 			http.Error(w, err.Error(), http.StatusServiceUnavailable)
