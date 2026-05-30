@@ -91,7 +91,11 @@ func main() {
 	scenario := cognitive.NewScenarioService(snap, oagClient)
 
 	reasoningOAG := reasoning.ServiceOAGClient{Service: oagService}
-	intentRouter := intent.NewRouter(intent.BuildMatchIndex(model), nil, nil)
+	matchIndex := intent.BuildMatchIndex(model)
+	if err := intent.LoadEntityInstances(ctx, matchIndex, model, regStore, "", 500); err != nil {
+		log.Printf("warning: load entity instances: %v", err)
+	}
+	intentRouter := intent.NewRouter(matchIndex, nil, nil)
 	engine := reasoning.NewEngine(reasoning.EngineConfig{
 		Extractor: reasoning.RouterIntentExtractor{Router: intentRouter},
 		OAG:       reasoningOAG,

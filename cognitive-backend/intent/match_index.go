@@ -1,9 +1,13 @@
 package intent
 
 import (
+	"context"
+	"fmt"
+	"log"
 	"regexp"
 	"strings"
 
+	"dintal.io/ontology/registry"
 	"dintal.io/ontology/schema"
 )
 
@@ -109,4 +113,73 @@ func copyMap(src map[string]string) map[string]string {
 		m[k] = v
 	}
 	return m
+}
+
+// LoadEntityInstances 把 Registry 中已有实体的 display name → (entity_type, id) 映射写入 idx.EntityNames，
+// 让 RuleMatch 能在用户提到具体实例名时识别出 (Type, ID)，进而被 AskService 反向索引到 qa_entity_index。
+//
+// 拉所有 quality_state（包括 unverified / conflict）：用户可能问到任意状态的实例。
+// 同名实例最后一条赢：当前 demo 阶段够用，未来如有需要再升级为 name → []record。
+// pageSize 控制每个 EntityType 单页大小，<= 0 取默认 500；总条数无硬上限。
+//
+// 单个 EntityType 拉失败只记 warning，不中断；返回最后一个错误供 caller 决定是否提级。
+func LoadEntityInstances(ctx context.Context, idx *MatchIndex, model *schema.OntologyModel, store registry.RegistryStore, tenantID string, pageSize int) error {
+	if idx == nil || model == nil || store == nil {
+		return fmt.Errorf("LoadEntityInstances: idx/model/store cannot be nil")
+	}
+	if pageSize <= 0 {
+		pageSize = 500
+	}
+	var lastErr error
+	for typeName := range model.EntityTypes {
+		offset := 0
+		for {
+			entities, err := store.Query(ctx, registry.EntityFilter{
+				EntityType: typeName,
+				TenantID:   tenantID,
+				Limit:      pageSize,
+				Offset:     offset,
+			})
+			if err != nil {
+				log.Printf("LoadEntityInstances: query %s offset=%d: %v", typeName, offset, err)
+				lastErr = err
+				break
+			}
+			for _, e := range entities {
+				name := pickEntityDisplayName(e)
+				if name == "" {
+					continue
+				}
+				idx.EntityNames[name] = map[string]any{
+					"entity_type": e.EntityType,
+					"id":          e.ID,
+				}
+			}
+			if len(entities) < pageSize {
+				break
+			}
+			offset += pageSize
+		}
+	}
+	return lastErr
+}
+
+// pickEntityDisplayName 选择最适合作为关键词匹配的可读名：
+//   1. props.name —— 业务可读名，最优
+//   2. identity_fields.code / identity_fields.name —— 业务编码或别名，次之
+//   3. Entity.ID —— 兜底，确保至少能写入索引
+func pickEntityDisplayName(e *registry.Entity) string {
+	if e == nil {
+		return ""
+	}
+	if v, ok := e.Props["name"].(string); ok && v != "" {
+		return v
+	}
+	if v, ok := e.IdentityFields["name"].(string); ok && v != "" {
+		return v
+	}
+	if v, ok := e.IdentityFields["code"].(string); ok && v != "" {
+		return v
+	}
+	return e.ID
 }

@@ -35,8 +35,10 @@ func RuleMatch(query string, idx *MatchIndex) *Intent {
 	for name, data := range idx.EntityNames {
 		if strings.Contains(query, name) {
 			eType, _ := data["entity_type"].(string)
+			eID, _ := data["id"].(string)
 			intent.Entities = append(intent.Entities, EntityRef{
 				Type:       eType,
+				ID:         eID,
 				Name:       name,
 				Confidence: 1.0,
 			})
