@@ -1,0 +1,161 @@
+logic:
+  - id: RULE-SALES-MUST-ACTION-HAS-CORRECTION
+    name: 必做销售动作必须配置纠偏条件
+    description: 校验 must 动作是否具备 AI 纠偏触发条件。
+    supply: { kind: declared }
+    intent: 每个必做销售动作都必须配置纠偏触发条件
+    logic_type: validation
+    resolution: { kind: deterministic }
+    applies_to: SalesActivity
+    trigger_on: on_write
+    expression: "is_must = false OR correction_condition IS NOT NULL"
+    action_ref: ACT-SALES-REQUIRE-REVIEW
+
+  - id: RULE-SALES-MUST-ACTION-HAS-VOICE-PROMPT
+    name: 必做销售动作必须配置语音播报
+    description: 校验 must 动作是否具备现场语音提醒内容。
+    supply: { kind: declared }
+    intent: 每个必做销售动作都必须配置现场语音提醒内容
+    logic_type: validation
+    resolution: { kind: deterministic }
+    applies_to: SalesActivity
+    trigger_on: on_write
+    expression: "is_must = false OR voice_prompt IS NOT NULL"
+    action_ref: ACT-SALES-REQUIRE-REVIEW
+
+  - id: RULE-SALES-VOICE-PROMPT-LENGTH
+    name: 销售语音播报长度校验
+    description: 语音播报应保持简短，便于现场低打扰提醒。
+    supply: { kind: declared }
+    intent: 语音播报内容应保持简短（不超过 20 字），便于现场低打扰提醒
+    logic_type: validation
+    resolution: { kind: deterministic }
+    applies_to: SalesActivity
+    trigger_on: on_write
+    expression: "LENGTH(voice_prompt) <= 20"
+    action_ref: ACT-SALES-BLOCK-WITH-REASON
+
+  - id: RULE-SALES-APPOINTMENT-CHECK
+    name: 进店预约确认纠偏
+    description: 识别开场后未确认预约、专属销售或意向车型时触发提醒。
+    supply:
+      kind: expert
+      descriptor:
+        expert_identity: 区域金牌销售教练-王敏
+        confidence: experiential
+        captured_by_fde: fde-zhang
+        captured_at: 2026-05-20
+    intent: |
+      判断销售开场接待是否已经确认客户预约、专属销售或意向车型：
+      1. 只依据录音转写文本和对话轮次；
+      2. 若已经出现预约、专属销售、联系销售、看哪款车等探寻意图，则不触发；
+      3. 若超过四轮或一分钟仍未探寻，则输出纠偏原因。
+    logic_type: trigger
+    resolution: { kind: hybrid }
+    applies_to: SpeechEvidence
+    trigger_on: on_write
+    expression: "greeting_detected = true AND dialog_turns > 4 AND NOT keyword_hit(['预约','专属销售','联系','看哪款车'])"
+    on_conflict: reasoning_wins
+    action_ref: ACT-SALES-VOICE-REMINDER
+
+  - id: RULE-SALES-SELF-INTRODUCTION-CHECK
+    name: 自我介绍纠偏
+    description: 导购开始讲车但未进行身份介绍时触发提醒。
+    supply:
+      kind: expert
+      descriptor:
+        expert_identity: 区域金牌销售教练-王敏
+        confidence: experiential
+        captured_by_fde: fde-zhang
+        captured_at: 2026-05-20
+    intent: |
+      判断销售顾问在产品介绍前是否完成自我介绍。
+      若出现“我是”“叫我”“销售顾问”等身份说明则视为达成，否则触发提醒。
+    logic_type: trigger
+    resolution: { kind: hybrid }
+    applies_to: SpeechEvidence
+    trigger_on: on_write
+    expression: "product_intro_started = true AND NOT keyword_hit(['我是','叫我','销售顾问'])"
+    on_conflict: reasoning_wins
+    action_ref: ACT-SALES-VOICE-REMINDER
+
+  - id: RULE-SALES-TEST-DRIVE-INVITE-CHECK
+    name: 试驾邀约纠偏
+    description: 销售结束看车或客户高意向提问后，未顺势邀约试驾时触发提醒。
+    supply:
+      kind: expert
+      descriptor:
+        expert_identity: 区域金牌销售教练-王敏
+        confidence: experiential
+        captured_by_fde: fde-zhang
+        captured_at: 2026-05-20
+    intent: |
+      判断销售是否在客户高意向问题后顺势铺垫或邀约试驾。
+      若已明确邀约试驾或客户已拒绝后再次邀约，则视为达成。
+    logic_type: trigger
+    resolution: { kind: hybrid }
+    applies_to: SpeechEvidence
+    trigger_on: on_write
+    expression: "high_intent_question = true AND next_turn_without_keyword(['试驾','开起来试试','体验一下'])"
+    on_conflict: reasoning_wins
+    action_ref: ACT-SALES-VOICE-REMINDER
+
+  - id: RULE-SALES-CONTACT-REQUEST-CHECK
+    name: 主动留资纠偏
+    description: 客户表达离店意图时，销售未争取电话或微信留资则触发提醒。
+    supply:
+      kind: expert
+      descriptor:
+        expert_identity: 区域金牌销售教练-王敏
+        confidence: experiential
+        captured_by_fde: fde-zhang
+        captured_at: 2026-05-20
+    intent: |
+      判断客户准备离店时销售是否提出电话、手机号、微信或联系方式留资请求。
+    logic_type: trigger
+    resolution: { kind: hybrid }
+    applies_to: SpeechEvidence
+    trigger_on: on_write
+    expression: "customer_leave_intent = true AND NOT keyword_hit(['电话','手机号','微信','联系方式'])"
+    on_conflict: reasoning_wins
+    action_ref: ACT-SALES-VOICE-REMINDER
+
+  - id: RULE-SALES-TEST-DRIVE-SAFETY-CHECK
+    name: 试驾前安全动作纠偏
+    description: 试驾起步前未提及协议、路线、座椅后视镜或安全带时触发提醒。
+    supply:
+      kind: expert
+      descriptor:
+        expert_identity: 区域金牌销售教练-王敏
+        confidence: experiential
+        captured_by_fde: fde-zhang
+        captured_at: 2026-05-20
+    intent: |
+      判断试驾开始前销售是否完成路线说明、协议签署、安全带和座椅后视镜提醒。
+    logic_type: trigger
+    resolution: { kind: hybrid }
+    applies_to: SpeechEvidence
+    trigger_on: on_write
+    expression: "test_drive_starting = true AND NOT keyword_hit(['协议','路线','安全带','座椅','后视镜'])"
+    on_conflict: reasoning_wins
+    action_ref: ACT-SALES-VOICE-REMINDER
+
+  - id: RULE-SALES-DRIVE-FEEDBACK-CHECK
+    name: 试驾反馈收集纠偏
+    description: 试驾阶段长期静默或未询问客户驾驶感受时触发提醒。
+    supply:
+      kind: expert
+      descriptor:
+        expert_identity: 区域金牌销售教练-王敏
+        confidence: experiential
+        captured_by_fde: fde-zhang
+        captured_at: 2026-05-20
+    intent: |
+      判断试驾阶段销售是否主动询问客户驾驶感受；
+      长期静默（连续 2 分钟以上）或全程未询问感受时触发提醒。
+    logic_type: trigger
+    resolution: { kind: deterministic }
+    applies_to: SpeechEvidence
+    trigger_on: on_write
+    expression: "test_drive_phase = true AND (silence_seconds >= 120 OR NOT keyword_hit(['感觉怎么样','好开吗','满意吗','还有什么想了解']))"
+    action_ref: ACT-SALES-VOICE-REMINDER
