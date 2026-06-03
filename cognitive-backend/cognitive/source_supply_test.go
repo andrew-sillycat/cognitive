@@ -131,3 +131,26 @@ func TestSourceCoverage_UnknownEntity(t *testing.T) {
 		t.Fatal("expected error for unknown entity_type")
 	}
 }
+
+// 锁定 contract shape：health.affected_scenarios 必须是非 nil 数组（前端读 .length 安全）、
+// sources[].last_success_at 字段存在（Phase 1 为 nil）。回应 GPT review I-001 / I-002。
+func TestSourceCoverage_ContractShapeStable(t *testing.T) {
+	svc, store := newCoverageSvc()
+	store.data["SalesOpportunity"] = map[string]*schema.SourceBindingDef{
+		"crm": {Key: "crm", ProviderType: schema.ProviderSystem, BindsEntity: "SalesOpportunity",
+			FieldMap: map[string]string{"lead_id": "external_opportunity_id"}},
+	}
+	view, err := svc.GetSourceCoverage(context.Background(), "SalesOpportunity")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if view.Health.AffectedScenarios == nil {
+		t.Fatal("health.affected_scenarios must be non-nil array, got nil")
+	}
+	if len(view.Sources) == 0 {
+		t.Fatal("expected at least one source")
+	}
+	if view.Sources[0].LastSuccessAt != nil {
+		t.Fatalf("Phase 1 last_success_at must be nil, got %v", *view.Sources[0].LastSuccessAt)
+	}
+}

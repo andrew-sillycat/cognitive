@@ -106,14 +106,16 @@ func main() {
 
 	// 装配 cognitive 服务层，投影成 /api/cognitive/... 路由（transport 层）。
 	// cmd 只做装配 + 宿主关切（健康检查、页面 serving），不持有业务 handler。
+	// 单个 BindingStore 实例供 Mapping 与 SourceSupply 复用，避免两 service 的 store 行为分叉。
+	bindingStore := mysqlstore.NewBindingStore(db)
 	cognitiveHandler := transport.NewHandler(transport.Deps{
 		Skeleton:     cognitive.NewSkeletonService(snap, oagClient),
 		Instance:     cognitive.NewInstanceService(snap, oagClient),
 		Twin:         cognitive.NewTwinService(snap, oagClient),
 		Analysis:     cognitive.NewAnalysisEngine(snap, oagClient),
 		Ask:          cognitive.NewAskService(engine, agentopsClient, qaIndex),
-		Mapping:      cognitive.NewMappingService(snap, mysqlstore.NewBindingStore(db), model.Version),
-		SourceSupply: cognitive.NewSourceSupplyService(snap, mysqlstore.NewBindingStore(db)),
+		Mapping:      cognitive.NewMappingService(snap, bindingStore, model.Version),
+		SourceSupply: cognitive.NewSourceSupplyService(snap, bindingStore),
 		ModelDomain:  model.Domain,
 		ModelVersion: model.Version,
 	})

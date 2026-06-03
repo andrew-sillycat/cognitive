@@ -55,11 +55,13 @@ type RelationCoverageView struct {
 }
 
 // SourceBindingBriefView source-coverage 里的 binding 概要。health Phase 1 恒 unmeasured。
+// LastSuccessAt 来自 SupplyRun 读数，Phase 1 未接，恒 null（指针）。
 type SourceBindingBriefView struct {
-	Key          string `json:"key"`
-	Name         string `json:"name"`
-	ProviderType string `json:"provider_type"`
-	HealthStatus string `json:"health_status"`
+	Key           string  `json:"key"`
+	Name          string  `json:"name"`
+	ProviderType  string  `json:"provider_type"`
+	HealthStatus  string  `json:"health_status"`
+	LastSuccessAt *string `json:"last_success_at"`
 }
 
 // CoverageGapView 覆盖缺口。Phase 1 只产 source_gap（sourced 属性无 binding 覆盖）。
@@ -72,10 +74,19 @@ type CoverageGapView struct {
 	AffectedProperty string `json:"affected_property,omitempty"`
 }
 
+// AffectedScenarioView 受来源覆盖缺口影响的业务场景。Phase 1 不做场景影响计算，恒空数组。
+type AffectedScenarioView struct {
+	ID     string `json:"id"`
+	Name   string `json:"name"`
+	Impact string `json:"impact"`
+}
+
 // CoverageHealthView 实体级健康摘要。Phase 1 由覆盖缺口推导，不读 SupplyRun。
+// AffectedScenarios Phase 1 恒空数组（非 nil），前端可安全读 .length。
 type CoverageHealthView struct {
-	Status  string `json:"status"`
-	Summary string `json:"summary"`
+	Status            string                 `json:"status"`
+	Summary           string                 `json:"summary"`
+	AffectedScenarios []AffectedScenarioView `json:"affected_scenarios"`
 }
 
 // EntitySourceCoverageView 一个 EntityType 的来源供给覆盖聚合。
@@ -188,10 +199,11 @@ func buildSourceBriefs(bindings []*schema.SourceBindingDef) []SourceBindingBrief
 	out := make([]SourceBindingBriefView, 0, len(bindings))
 	for _, b := range bindings {
 		out = append(out, SourceBindingBriefView{
-			Key:          b.Key,
-			Name:         b.Key,
-			ProviderType: providerOrSystem(b.ProviderType),
-			HealthStatus: healthUnmeasured,
+			Key:           b.Key,
+			Name:          b.Key,
+			ProviderType:  providerOrSystem(b.ProviderType),
+			HealthStatus:  healthUnmeasured,
+			LastSuccessAt: nil,
 		})
 	}
 	sort.Slice(out, func(i, j int) bool { return out[i].Key < out[j].Key })
@@ -228,12 +240,14 @@ func deriveSourceGaps(props []PropertyCoverageView, et schema.EntityTypeDef) []C
 }
 
 // deriveHealth Phase 1：无缺口 healthy，有缺口 degraded（不读 SupplyRun，不会 blocked）。
+// AffectedScenarios Phase 1 恒空数组（不做场景影响计算），保证前端可安全读 .length。
 func deriveHealth(gaps []CoverageGapView) CoverageHealthView {
 	if len(gaps) == 0 {
-		return CoverageHealthView{Status: "healthy", Summary: "所有 sourced 属性均有来源供给"}
+		return CoverageHealthView{Status: "healthy", Summary: "所有 sourced 属性均有来源供给", AffectedScenarios: []AffectedScenarioView{}}
 	}
 	return CoverageHealthView{
-		Status:  "degraded",
-		Summary: fmt.Sprintf("%d 个 sourced 属性缺少来源供给", len(gaps)),
+		Status:            "degraded",
+		Summary:           fmt.Sprintf("%d 个 sourced 属性缺少来源供给", len(gaps)),
+		AffectedScenarios: []AffectedScenarioView{},
 	}
 }
