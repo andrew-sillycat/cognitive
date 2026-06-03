@@ -22,6 +22,7 @@ type Deps struct {
 	Analysis     cognitive.AnalysisEngine
 	Ask          *cognitive.AskService
 	Mapping      *cognitive.MappingService
+	SourceSupply *cognitive.SourceSupplyService
 	ModelDomain  string
 	ModelVersion string
 }
@@ -46,6 +47,7 @@ func NewHandler(deps Deps) http.Handler {
 	mux.HandleFunc("/api/cognitive/instance/", s.handleInstance)
 	mux.HandleFunc("/api/cognitive/model/validate", s.handleModelValidate)
 	mux.HandleFunc("/api/cognitive/model/", s.handleModelBindings)
+	mux.HandleFunc("/api/cognitive/entity-types/", s.handleEntityTypeSourceCoverage)
 	mux.HandleFunc("/api/ask", s.handleAsk)
 	return mux
 }

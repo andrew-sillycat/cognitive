@@ -113,6 +113,7 @@ func main() {
 		Analysis:     cognitive.NewAnalysisEngine(snap, oagClient),
 		Ask:          cognitive.NewAskService(engine, agentopsClient, qaIndex),
 		Mapping:      cognitive.NewMappingService(snap, mysqlstore.NewBindingStore(db), model.Version),
+		SourceSupply: cognitive.NewSourceSupplyService(snap, mysqlstore.NewBindingStore(db)),
 		ModelDomain:  model.Domain,
 		ModelVersion: model.Version,
 	})
