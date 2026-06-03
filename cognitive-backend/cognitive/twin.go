@@ -40,14 +40,14 @@ type TwinDomainStat struct {
 
 // TwinGraph 首页业务孪生总览图的完整载荷。
 type TwinGraph struct {
-	Domain        string           `json:"domain"`
-	Version       string           `json:"version"`
-	Nodes         []TwinNode       `json:"nodes"`
-	Edges         []TwinEdge       `json:"edges"`
-	DomainStats   []TwinDomainStat `json:"domain_stats"`
-	TotalEntities int              `json:"total_entities"`
-	TotalRelations int             `json:"total_relations"`
-	TotalInstances int             `json:"total_instances"`
+	Domain         string           `json:"domain"`
+	Version        string           `json:"version"`
+	Nodes          []TwinNode       `json:"nodes"`
+	Edges          []TwinEdge       `json:"edges"`
+	DomainStats    []TwinDomainStat `json:"domain_stats"`
+	TotalEntities  int              `json:"total_entities"`
+	TotalRelations int              `json:"total_relations"`
+	TotalInstances int              `json:"total_instances"`
 }
 
 // TwinService 首页业务孪生服务。
@@ -242,10 +242,10 @@ func deriveHomeScenarios(graph *TwinGraph) []HomeScenarioSummary {
 		}
 		relationTypes := relationTypesForEntities(graph.Edges, entityTypes)
 		result = append(result, HomeScenarioSummary{
-			ID:                 "scenario_" + stat.Domain,
-			Title:              stat.Domain,
-			Description:        "按认知域查看业务能力与数据覆盖",
-			RelatedEntityTypes: entityTypes,
+			ID:                   "scenario_" + stat.Domain,
+			Title:                stat.Domain,
+			Description:          "按认知域查看业务能力与数据覆盖",
+			RelatedEntityTypes:   entityTypes,
 			RelatedRelationTypes: relationTypes,
 			Metrics: ScenarioMetricView{
 				EntityTypes:      stat.EntityTypes,
@@ -320,16 +320,22 @@ func coverageRatio(part, total int) float64 {
 }
 
 func (s *TwinService) countInstances(ctx context.Context, tenantID, entityType string) (int, error) {
-	if s.oag == nil {
+	return countInstancesVia(ctx, s.oag, tenantID, entityType)
+}
+
+// countInstancesVia 走 OAG object_search 取一份样本计数（limit=100，与卡片墙一致）。
+// oag 为 nil 时返回 0（调用方据此判 unmeasured，不得把 0 当"全空"）。供 twin / capability 共用。
+func countInstancesVia(ctx context.Context, client OAGClient, tenantID, entityType string) (int, error) {
+	if client == nil {
 		return 0, nil
 	}
-	result, err := s.oag.BusinessGraphQuery(ctx, oag.QueryRequest{
+	result, err := client.BusinessGraphQuery(ctx, oag.QueryRequest{
 		QueryType:   oag.QueryObjectSearch,
 		Target:      oag.Target{EntityTypes: []string{entityType}},
 		Constraints: newAgentDefaultConstraints(tenantID, 100),
 	})
 	if err != nil {
-		return 0, fmt.Errorf("twin: count %s: %w", entityType, err)
+		return 0, fmt.Errorf("oag count %s: %w", entityType, err)
 	}
 	return len(result.Objects), nil
 }

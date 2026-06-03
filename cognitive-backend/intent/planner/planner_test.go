@@ -22,13 +22,13 @@ func (m *mockOntology) GetEntityType(name string) *schema.EntityTypeDef {
 func (m *mockOntology) GetProperty(entityType, propName string) *schema.PropertyDef {
 	switch propName {
 	case "guide_price":
-		return &schema.PropertyDef{SemanticKind: "stateful"}
+		return &schema.PropertyDef{Supply: schema.SupplyDef{Kind: schema.SupplyStateful}, Shape: "point"}
 	case "wheelbase":
-		return &schema.PropertyDef{SemanticKind: "structural"}
+		return &schema.PropertyDef{Supply: schema.SupplyDef{Kind: schema.SupplyDeclared}, Shape: "point"}
 	case "user_reviews":
-		return &schema.PropertyDef{SemanticKind: "temporal"}
+		return &schema.PropertyDef{Supply: schema.SupplyDef{Kind: schema.SupplySourced}, Shape: "point"}
 	case "brand_ref":
-		return &schema.PropertyDef{SemanticKind: "relational"}
+		return &schema.PropertyDef{Supply: schema.SupplyDef{Kind: schema.SupplyRelational}}
 	}
 	return &schema.PropertyDef{}
 }
@@ -60,8 +60,8 @@ func TestPlan_Lookup_SingleStorage(t *testing.T) {
 	if plan.Steps[0].Storage != "registry" {
 		t.Fatalf("expected registry, got %s", plan.Steps[0].Storage)
 	}
-	if plan.Steps[0].CacheTTL != 3600 {
-		t.Fatalf("expected 3600 cache TTL for stateful, got %d", plan.Steps[0].CacheTTL)
+	if plan.Steps[0].CacheTTL != 300 {
+		t.Fatalf("expected 300 cache TTL for stateful, got %d", plan.Steps[0].CacheTTL)
 	}
 }
 
@@ -127,8 +127,8 @@ func TestPlan_Compare(t *testing.T) {
 func TestPlan_Search(t *testing.T) {
 	p := newPlanner()
 	plan := p.Plan(&intent.Intent{
-		Entities:  []intent.EntityRef{{Type: "VehicleTrim"}},
-		Operation: "search",
+		Entities:        []intent.EntityRef{{Type: "VehicleTrim"}},
+		Operation:       "search",
 		UnresolvedSpans: []string{"广东补贴申请流程"},
 	})
 	if len(plan.Steps) != 1 {

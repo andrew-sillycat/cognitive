@@ -52,8 +52,8 @@ func newTestModel() *schema.OntologyModel {
 			{Type: "produces", SourceEntity: "Brand", TargetEntity: "VehicleTrim", Cardinality: "one_to_many"},
 			{Type: "authorizes", SourceEntity: "Brand", TargetEntity: "Dealer", Cardinality: "one_to_many"},
 		},
-		Rules: []schema.RuleDef{
-			{ID: "r1", Name: "价格区间", RuleType: "validation", ExecutionMode: "engine_only", AppliesTo: "VehicleTrim"},
+		Logic: []schema.LogicDef{
+			{ID: "r1", Name: "价格区间", LogicType: "validation", Intent: "校验价格区间合法", Resolution: schema.ResolutionDef{Kind: "reasoning"}, AppliesTo: "VehicleTrim"},
 		},
 	}
 }
@@ -229,8 +229,8 @@ func TestSkeletonGetEntityTypeDetail(t *testing.T) {
 	if len(detail.Relations) != 1 || detail.Relations[0].Type != "produces" {
 		t.Fatalf("relations = %+v", detail.Relations)
 	}
-	if len(detail.Rules) != 1 || detail.Rules[0].ID != "r1" {
-		t.Fatalf("rules = %+v", detail.Rules)
+	if len(detail.Logic) != 1 || detail.Logic[0].ID != "r1" {
+		t.Fatalf("logic = %+v", detail.Logic)
 	}
 	if len(detail.InstancePreview) != 2 {
 		t.Fatalf("instance preview = %d", len(detail.InstancePreview))
@@ -302,10 +302,10 @@ func TestInstanceServiceGetEntityDetail(t *testing.T) {
 	service := NewInstanceService(staticSnapshot{model: newTestModel()}, &fakeOAG{
 		objectsByID: map[string]oag.BusinessObjectView{
 			"company-1": {
-				ObjectID:      "company-1",
-				ObjectType:    "Brand",
-				PrimaryProps:  map[string]any{"name": "Acme"},
-				QualityState:  registry.QualityVerified,
+				ObjectID:     "company-1",
+				ObjectType:   "Brand",
+				PrimaryProps: map[string]any{"name": "Acme"},
+				QualityState: registry.QualityVerified,
 			},
 		},
 	})
@@ -434,7 +434,8 @@ func TestSkeletonOAGErrorPropagates(t *testing.T) {
 }
 
 // TestEndToEndLoadFromYAML 验证完整通路：
-//   yaml bytes → loader.Parse → SnapshotProvider → SkeletonService → 卡片包含 cognitive_domain
+//
+//	yaml bytes → loader.Parse → SnapshotProvider → SkeletonService → 卡片包含 cognitive_domain
 //
 // 这是 cognitive 模块对架构 §1.6 数据读取契约的"L0 通过本体契约接口"那条的端到端验证。
 func TestEndToEndLoadFromYAML(t *testing.T) {

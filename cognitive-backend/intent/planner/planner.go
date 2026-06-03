@@ -87,7 +87,7 @@ func (p *Planner) planLookup(i *intent.Intent) *ExecutionPlan {
 			Filters:    i.Constraints,
 		}
 		if pd := p.ontology.GetProperty(entityType, firstOr(fields, "")); pd != nil {
-			step.CacheTTL = p.cacheTTLForKind(pd.SemanticKind)
+			step.CacheTTL = p.cacheTTLForProp(pd)
 		}
 		steps = append(steps, step)
 	}
@@ -234,24 +234,32 @@ func (p *Planner) planTrace(i *intent.Intent) *ExecutionPlan {
 	return &ExecutionPlan{Steps: []QueryStep{s1, s2}}
 }
 
-// resolveStorage 根据 semantic_kind 决定实际存储
+// resolveStorage 根据 supply.kind × shape 决定实际存储底座。
+// 对齐 [本体契约]：semantic_kind 已退役，存储路由由来历轴与值形态派生。
 func (p *Planner) resolveStorage(pd *schema.PropertyDef) string {
-	switch pd.SemanticKind {
-	case "relational":
+	if pd.Supply.Kind == schema.SupplyRelational {
 		return "graphstore"
+	}
+	switch pd.Shape {
+	case "object_ref":
+		return "obs"
+	case "series_ref":
+		return "tsdb"
 	default:
 		return "registry"
 	}
 }
 
-func (p *Planner) cacheTTLForKind(kind string) int {
-	switch kind {
-	case "structural":
+// cacheTTLForProp 由 supply.kind 派生缓存时长（秒）。
+// declared/derived 结构稳定可长缓存；sourced/stateful 易变需短缓存或不缓存。
+func (p *Planner) cacheTTLForProp(pd *schema.PropertyDef) int {
+	switch pd.Supply.Kind {
+	case schema.SupplyDeclared:
 		return 86400
-	case "temporal":
-		return 300
-	case "stateful":
+	case schema.SupplyDerived, schema.SupplyRelational:
 		return 3600
+	case schema.SupplyStateful, schema.SupplySourced:
+		return 300
 	default:
 		return 0
 	}

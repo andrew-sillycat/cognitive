@@ -67,7 +67,10 @@ harvest → DinTalClaw interfaces
 ### 存储
 
 - **harvest 禁止直接操作数据库**，必须通过 ontology Registry 接口
-- MySQL/MinIO 连接和 migration 归 ontology 管
+- **存储是逻辑种类 + adapter 切分**：registry/graphstore/tsdb/ragflow/obs 是稳定的逻辑种类（由本体四轴派生），物理实现由 ontology 的 StorageRegistry adapter 绑定，按规格可换。小规格按"该用什么底座做什么"切分：**SQLite**（结构化本体实例数据——点值/时序/关系，JSON-first，纯 Go `modernc.org/sqlite`）+ **RAGFlow**（RAG，经 dintal-km）+ **OBS/数据湖**（文件）；中大规格升级为 MySQL/分布式向量库/S3 等。**换规格只换 adapter 注册，本体契约与派生规则零改动**。RAG 不降级成全文、文件不塞本地 FS——不假装单库通吃
+- Registry 接口用**语义操作**定义（写事实 / 按身份取 / 邻居查询 / 范围查询 / 全文检索），**禁止泄漏 SQL / JSON path / FTS5 等存储方言**到引擎层
+- 各 adapter 的连接与 migration 归 ontology 管（小规格 SQLite 文件、中大规格 MySQL/MinIO）
+- **强校验不依赖存储**：type/required/validation/invariants 一律在本体引擎 Validator 执行，与底层是 JSON 还是列无关；JSON-first 不等于少校验
 - **禁止读写 DinTalClaw statsdb**
 
 ### 调度

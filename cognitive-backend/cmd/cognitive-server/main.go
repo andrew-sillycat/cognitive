@@ -23,6 +23,7 @@ import (
 	_ "github.com/go-sql-driver/mysql"
 
 	"dintal.io/harvest/cognitive"
+	"dintal.io/harvest/cognitive/transport"
 	"dintal.io/harvest/intent"
 	"dintal.io/harvest/observability/agentops"
 	"dintal.io/harvest/reasoning"
@@ -36,15 +37,15 @@ import (
 var static embed.FS
 
 const (
-	defaultDSN          = "ontology:ontology@tcp(127.0.0.1:3306)/dintal-ontology?parseTime=true"
-	defaultModelPack    = "model_packs/auto_retail/ontology.yaml"
-	defaultListenAddr   = ":9902"
-	envDSN              = "HARVEST_MYSQL_DSN"
-	envListenAddr       = "HARVEST_LISTEN_ADDR"
-	envModelPack        = "HARVEST_MODEL_PACK"
-	envAgentopsBaseURL  = "HARVEST_AGENTOPS_BASE_URL"
-	envAgentopsPubKey   = "HARVEST_AGENTOPS_PUBLIC_KEY"
-	envAgentopsSecKey   = "HARVEST_AGENTOPS_SECRET_KEY"
+	defaultDSN         = "ontology:ontology@tcp(127.0.0.1:3306)/dintal-ontology?parseTime=true"
+	defaultModelPack   = "model_packs/auto_retail/ontology.yaml"
+	defaultListenAddr  = ":9902"
+	envDSN             = "HARVEST_MYSQL_DSN"
+	envListenAddr      = "HARVEST_LISTEN_ADDR"
+	envModelPack       = "HARVEST_MODEL_PACK"
+	envAgentopsBaseURL = "HARVEST_AGENTOPS_BASE_URL"
+	envAgentopsPubKey  = "HARVEST_AGENTOPS_PUBLIC_KEY"
+	envAgentopsSecKey  = "HARVEST_AGENTOPS_SECRET_KEY"
 )
 
 func main() {
@@ -85,10 +86,6 @@ func main() {
 
 	snap := cognitive.StaticSnapshot{Model: model}
 	oagClient := cognitive.ServiceOAGClient{Service: oagService}
-	skeleton := cognitive.NewSkeletonService(snap, oagClient)
-	instance := cognitive.NewInstanceService(snap, oagClient)
-	twin := cognitive.NewTwinService(snap, oagClient)
-	scenario := cognitive.NewScenarioService(snap, oagClient)
 
 	reasoningOAG := reasoning.ServiceOAGClient{Service: oagService}
 	matchIndex := intent.BuildMatchIndex(model)
@@ -106,20 +103,22 @@ func main() {
 		log.Printf("agentops upload enabled: %s", *agentopsBaseURL)
 	}
 	qaIndex := mysqlstore.NewQAIndexStore(db)
-	ask := cognitive.NewAskService(engine, agentopsClient, qaIndex)
 
-	srv := &server{skeleton: skeleton, instance: instance, twin: twin, scenario: scenario, ask: ask, modelDomain: model.Domain, modelVersion: model.Version}
+	// 装配 cognitive 服务层，投影成 /api/cognitive/... 路由（transport 层）。
+	// cmd 只做装配 + 宿主关切（健康检查、页面 serving），不持有业务 handler。
+	cognitiveHandler := transport.NewHandler(transport.Deps{
+		Skeleton:     cognitive.NewSkeletonService(snap, oagClient),
+		Instance:     cognitive.NewInstanceService(snap, oagClient),
+		Twin:         cognitive.NewTwinService(snap, oagClient),
+		Analysis:     cognitive.NewAnalysisEngine(snap, oagClient),
+		Ask:          cognitive.NewAskService(engine, agentopsClient, qaIndex),
+		Mapping:      cognitive.NewMappingService(snap, mysqlstore.NewBindingStore(db), model.Version),
+		ModelDomain:  model.Domain,
+		ModelVersion: model.Version,
+	})
 
 	mux := http.NewServeMux()
-	mux.HandleFunc("/api/home/twin", srv.handleTwin)
-	mux.HandleFunc("/api/cognitive/home-twin", srv.handleCognitiveHomeTwin)
-	mux.HandleFunc("/api/cognitive/scenarios", srv.handleCognitiveScenarios)
-	mux.HandleFunc("/api/cognitive/scenarios/", srv.handleCognitiveScenarioDetail)
-	mux.HandleFunc("/api/cognitive/objects", srv.handleObjects)
-	mux.HandleFunc("/api/cognitive/objects/", srv.handleObjectDetail)
-	mux.HandleFunc("/api/cognitive/entities/", srv.handleCognitiveEntity)
-	mux.HandleFunc("/api/cognitive/instance/", srv.handleInstance)
-	mux.HandleFunc("/api/ask", srv.handleAsk)
+	mux.Handle("/api/", cognitiveHandler)
 	mux.HandleFunc("/healthz", func(w http.ResponseWriter, r *http.Request) {
 		if err := db.PingContext(r.Context()); err != nil {
 			http.Error(w, err.Error(), http.StatusServiceUnavailable)

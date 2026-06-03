@@ -1,0 +1,136 @@
+package transport
+
+import (
+	"net/http"
+	"strings"
+
+	"dintal.io/harvest/cognitive"
+)
+
+// GET /api/cognitive/scenarios?tenant_id=...
+func (s *server) handleCognitiveScenarios(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+	view, err := s.deps.Analysis.ListScenarios(r.Context(), cognitive.ListScenariosRequest{
+		TenantID:   firstQuery(r, "tenant_id", "default"),
+		Status:     firstQuery(r, "status", "active"),
+		TimeWindow: r.URL.Query().Get("time_window"),
+		Limit:      atoiDefault(r.URL.Query().Get("limit"), 50),
+		Cursor:     r.URL.Query().Get("cursor"),
+	})
+	writeCognitiveResponse(w, view, err)
+}
+
+// GET /api/cognitive/scenarios/{scenario_id}
+func (s *server) handleCognitiveScenarioDetail(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+	path := strings.TrimPrefix(r.URL.Path, "/api/cognitive/scenarios/")
+	parts := strings.Split(strings.Trim(path, "/"), "/")
+	if len(parts) == 0 || parts[0] == "" {
+		http.Error(w, "scenario_id is required", http.StatusBadRequest)
+		return
+	}
+	if len(parts) > 1 {
+		http.NotFound(w, r)
+		return
+	}
+	view, err := s.deps.Analysis.GetScenarioDetail(r.Context(), cognitive.GetScenarioDetailRequest{
+		TenantID:   firstQuery(r, "tenant_id", "default"),
+		ScenarioID: parts[0],
+		TimeWindow: r.URL.Query().Get("time_window"),
+	})
+	writeCognitiveResponse(w, view, err)
+}
+
+// GET /api/cognitive/platform-capabilities?tenant_id=...
+// 业务能力清单：把 OAG 查询面投影成"平台能干什么"，并对运行时实测可用性。
+func (s *server) handleCognitivePlatformCapabilities(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+	view, err := s.deps.Analysis.GetPlatformCapabilities(r.Context(), cognitive.GetPlatformCapabilitiesRequest{
+		TenantID: firstQuery(r, "tenant_id", "default"),
+	})
+	writeCognitiveResponse(w, view, err)
+}
+
+// GET /api/cognitive/capabilities/{capability_id}
+// Phase 1 仅支持 capability_id = ontology-health
+func (s *server) handleCognitiveCapability(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+	path := strings.TrimPrefix(r.URL.Path, "/api/cognitive/capabilities/")
+	parts := strings.Split(strings.Trim(path, "/"), "/")
+	if len(parts) == 0 || parts[0] == "" {
+		http.Error(w, "capability_id is required", http.StatusBadRequest)
+		return
+	}
+	if len(parts) > 1 {
+		http.NotFound(w, r)
+		return
+	}
+	view, err := s.deps.Analysis.GetCapabilityHealth(r.Context(), cognitive.GetCapabilityHealthRequest{
+		TenantID:     firstQuery(r, "tenant_id", "default"),
+		CapabilityID: parts[0],
+	})
+	writeCognitiveResponse(w, view, err)
+}
+
+// GET /api/cognitive/entities/{entity_type}/{entity_id}
+// GET /api/cognitive/entities/{entity_type}/{entity_id}/neighborhood
+// GET /api/cognitive/entities/{entity_type}/{entity_id}/evidence
+func (s *server) handleCognitiveEntity(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+	path := strings.TrimPrefix(r.URL.Path, "/api/cognitive/entities/")
+	parts := strings.Split(strings.Trim(path, "/"), "/")
+	if len(parts) < 2 {
+		http.Error(w, "entity_type and entity_id are required", http.StatusBadRequest)
+		return
+	}
+	entityType, entityID := parts[0], parts[1]
+	if len(parts) == 2 {
+		view, err := s.deps.Analysis.GetEntityDetail(r.Context(), cognitive.GetEntityDetailRequest{
+			TenantID:   firstQuery(r, "tenant_id", "default"),
+			EntityType: entityType,
+			EntityID:   entityID,
+			ContextID:  r.URL.Query().Get("context_id"),
+		})
+		writeCognitiveResponse(w, view, err)
+		return
+	}
+	switch parts[2] {
+	case "neighborhood":
+		view, err := s.deps.Analysis.GetEntityNeighborhood(r.Context(), cognitive.GetEntityNeighborhoodRequest{
+			TenantID:     firstQuery(r, "tenant_id", "default"),
+			EntityType:   entityType,
+			EntityID:     entityID,
+			Depth:        atoiDefault(r.URL.Query().Get("depth"), 1),
+			Limit:        atoiDefault(r.URL.Query().Get("limit"), 50),
+			Cursor:       r.URL.Query().Get("cursor"),
+			QualityState: r.URL.Query().Get("quality_state"),
+		})
+		writeCognitiveResponse(w, view, err)
+	case "evidence":
+		view, err := s.deps.Analysis.GetEntityEvidence(r.Context(), cognitive.GetEntityEvidenceRequest{
+			TenantID:   firstQuery(r, "tenant_id", "default"),
+			EntityType: entityType,
+			EntityID:   entityID,
+			Limit:      atoiDefault(r.URL.Query().Get("limit"), 20),
+			Cursor:     r.URL.Query().Get("cursor"),
+		})
+		writeCognitiveResponse(w, view, err)
+	default:
+		http.NotFound(w, r)
+	}
+}

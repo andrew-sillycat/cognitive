@@ -46,7 +46,7 @@ func (s *SkeletonService) ListBusinessObjects(ctx context.Context, req ListBusin
 	}
 
 	relationCounts := countRelationsByEntity(model.Relations)
-	ruleCounts := countRulesByEntity(model.Rules)
+	ruleCounts := countLogicByEntity(model.Logic)
 
 	cards := make([]BusinessObjectCard, 0, len(model.EntityTypes))
 	for name, def := range model.EntityTypes {
@@ -97,7 +97,7 @@ func (s *SkeletonService) GetEntityTypeDetail(ctx context.Context, req GetEntity
 	}
 
 	relations := selectRelationsForEntity(model.Relations, req.EntityType)
-	rules := selectRulesForEntity(model.Rules, req.EntityType)
+	logic := selectLogicForEntity(model.Logic, req.EntityType)
 
 	detail := &EntityTypeDetail{
 		BusinessObjectCard: BusinessObjectCard{
@@ -108,12 +108,12 @@ func (s *SkeletonService) GetEntityTypeDetail(ctx context.Context, req GetEntity
 			CognitiveDomain: def.CognitiveDomain,
 			PropertyCount:   len(def.Properties),
 			RelationCount:   len(relations),
-			RuleCount:       len(rules),
+			RuleCount:       len(logic),
 		},
 		IdentityFields: append([]string(nil), def.IdentityFields...),
 		Properties:     toPropertyViews(def.Properties),
 		Relations:      toRelationViews(relations),
-		Rules:          toRuleViews(rules),
+		Logic:          toLogicViews(logic),
 	}
 
 	previews, count, err := s.fetchInstancePreview(ctx, req.TenantID, req.EntityType, previewN)
@@ -182,11 +182,11 @@ func countRelationsByEntity(relations []schema.RelationDef) map[string]int {
 	return out
 }
 
-func countRulesByEntity(rules []schema.RuleDef) map[string]int {
+func countLogicByEntity(logic []schema.LogicDef) map[string]int {
 	out := make(map[string]int)
-	for _, r := range rules {
-		if r.AppliesTo != "" {
-			out[r.AppliesTo]++
+	for _, l := range logic {
+		if l.AppliesTo != "" {
+			out[l.AppliesTo]++
 		}
 	}
 	return out
@@ -202,11 +202,11 @@ func selectRelationsForEntity(relations []schema.RelationDef, entityType string)
 	return out
 }
 
-func selectRulesForEntity(rules []schema.RuleDef, entityType string) []schema.RuleDef {
-	out := make([]schema.RuleDef, 0)
-	for _, r := range rules {
-		if r.AppliesTo == entityType {
-			out = append(out, r)
+func selectLogicForEntity(logic []schema.LogicDef, entityType string) []schema.LogicDef {
+	out := make([]schema.LogicDef, 0)
+	for _, l := range logic {
+		if l.AppliesTo == entityType {
+			out = append(out, l)
 		}
 	}
 	return out
@@ -216,11 +216,13 @@ func toPropertyViews(props map[string]schema.PropertyDef) []PropertyView {
 	views := make([]PropertyView, 0, len(props))
 	for name, def := range props {
 		views = append(views, PropertyView{
-			Name:         name,
-			Type:         def.Type,
-			Required:     def.Required,
-			Description:  def.Description,
-			SemanticKind: def.SemanticKind,
+			Name:        name,
+			Type:        def.Type,
+			Required:    def.Required,
+			Description: def.Description,
+			Supply:      def.Supply.Kind,
+			Carrier:     def.Carrier,
+			Shape:       def.Shape,
 		})
 	}
 	sort.Slice(views, func(i, j int) bool { return views[i].Name < views[j].Name })
@@ -242,15 +244,16 @@ func toRelationViews(rels []schema.RelationDef) []RelationView {
 	return views
 }
 
-func toRuleViews(rules []schema.RuleDef) []RuleView {
-	views := make([]RuleView, 0, len(rules))
-	for _, r := range rules {
-		views = append(views, RuleView{
-			ID:            r.ID,
-			Name:          r.Name,
-			RuleType:      r.RuleType,
-			ExecutionMode: r.ExecutionMode,
-			TriggerOn:     r.TriggerOn,
+func toLogicViews(logic []schema.LogicDef) []LogicView {
+	views := make([]LogicView, 0, len(logic))
+	for _, l := range logic {
+		views = append(views, LogicView{
+			ID:         l.ID,
+			Name:       l.Name,
+			Intent:     l.Intent,
+			LogicType:  l.LogicType,
+			Resolution: l.Resolution.Kind,
+			TriggerOn:  l.TriggerOn,
 		})
 	}
 	return views

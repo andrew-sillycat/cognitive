@@ -43,21 +43,24 @@ type BusinessObjectCard struct {
 type EntityTypeDetail struct {
 	BusinessObjectCard
 
-	IdentityFields []string         `json:"identity_fields"`
-	Properties     []PropertyView   `json:"properties"`
-	Relations      []RelationView   `json:"relations"`
-	Rules          []RuleView       `json:"rules"`
+	IdentityFields  []string          `json:"identity_fields"`
+	Properties      []PropertyView    `json:"properties"`
+	Relations       []RelationView    `json:"relations"`
+	Logic           []LogicView       `json:"logic"`
 	InstancePreview []InstancePreview `json:"instance_preview"`
 }
 
-// PropertyView 属性骨架视图 — 不含覆盖率。覆盖率由飞轮统计另算，
-// 避免业务版图变成实时统计页面。
+// PropertyView 属性骨架视图 — 投影属性四正交轴里 UI 关心的子集：
+// type（标量类型）、supply（来历）、carrier（成事实/回钻）、shape（值形态）。
+// 不含覆盖率（飞轮另算）；不含 storage/物化谱系（平台内部路由，不外泄给业务视图）。
 type PropertyView struct {
-	Name         string `json:"name"`
-	Type         string `json:"type"`
-	Required     bool   `json:"required"`
-	Description  string `json:"description,omitempty"`
-	SemanticKind string `json:"semantic_kind,omitempty"`
+	Name        string `json:"name"`
+	Type        string `json:"type"`
+	Required    bool   `json:"required"`
+	Description string `json:"description,omitempty"`
+	Supply      string `json:"supply,omitempty"`
+	Carrier     string `json:"carrier,omitempty"`
+	Shape       string `json:"shape,omitempty"`
 }
 
 // RelationView 关系骨架视图 — 一跳邻居 schema。
@@ -70,21 +73,24 @@ type RelationView struct {
 	Direction    string `json:"direction,omitempty"`
 }
 
-// RuleView 规则骨架视图。
-type RuleView struct {
-	ID            string `json:"id"`
-	Name          string `json:"name"`
-	RuleType      string `json:"rule_type"`
-	ExecutionMode string `json:"execution_mode"`
-	TriggerOn     string `json:"trigger_on,omitempty"`
+// LogicView 事理骨架视图 — 投影 LogicDef 里 UI 关心的子集。
+// AI-native 命名：本体里"做判断"的知识单元是事理（Logic），不是 rule；
+// resolution 表达裁决方式（reasoning 基线 / deterministic 结晶）。
+type LogicView struct {
+	ID         string `json:"id"`
+	Name       string `json:"name"`
+	Intent     string `json:"intent,omitempty"`
+	LogicType  string `json:"logic_type"`
+	Resolution string `json:"resolution"`
+	TriggerOn  string `json:"trigger_on,omitempty"`
 }
 
 // InstancePreview 单条实例预览（Top N），仅给视觉核对用。
 // 不暴露完整实例陈列 — 殊相不可枚举原则（§2.3.10）。
 type InstancePreview struct {
-	ObjectID     string                `json:"object_id"`
-	IdentityFields map[string]any      `json:"identity_fields,omitempty"`
-	QualityState registry.QualityState `json:"quality_state"`
+	ObjectID       string                `json:"object_id"`
+	IdentityFields map[string]any        `json:"identity_fields,omitempty"`
+	QualityState   registry.QualityState `json:"quality_state"`
 }
 
 // InstanceOverview 单实例 360° 概览 tab — 对应 §2.3.11 概览栏。
@@ -326,6 +332,7 @@ type ScenarioDetailView struct {
 	Metrics              ScenarioMetricView       `json:"metrics"`
 	Gaps                 []ScenarioGapView        `json:"gaps"`
 	Capabilities         []ScenarioCapabilityView `json:"capabilities"`
+	Analysis             AnalysisSummaryView      `json:"analysis"`
 }
 
 // ListBusinessObjectsRequest 业务对象总览的请求参数。

@@ -43,6 +43,8 @@ func (s *ScenarioService) GetScenarioDetail(ctx context.Context, req GetScenario
 	}
 	for _, item := range list.Items {
 		if item.ID == req.ScenarioID {
+			quality := CalculateQualitySummary(HomeTwinQuality{Verified: item.Metrics.Instances})
+			gaps := DeriveScenarioGaps(item.Metrics)
 			return &ScenarioDetailView{
 				ID:                   item.ID,
 				Title:                item.Title,
@@ -57,6 +59,7 @@ func (s *ScenarioService) GetScenarioDetail(ctx context.Context, req GetScenario
 					{Name: "实例预览", Status: "ready"},
 					{Name: "缺口提示", Status: "ready"},
 				},
+				Analysis: BuildAnalysisSummary(item, quality, gaps),
 			}, nil
 		}
 	}

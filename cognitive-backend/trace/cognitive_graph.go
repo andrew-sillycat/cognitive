@@ -197,7 +197,7 @@ func (b *cognitiveGraphBuilder) addOntology() {
 		for _, propName := range propNames {
 			prop := def.Properties[propName]
 			propID := propertyNodeID(name, propName)
-			b.addNode(GraphNode{ID: propID, Kind: "property", Label: name + "." + propName, Layer: LayerOntology, RefType: "property", RefID: name + "." + propName, Summary: prop.Description, Metrics: map[string]any{"type": prop.Type, "required": prop.Required, "semanticKind": prop.SemanticKind}})
+			b.addNode(GraphNode{ID: propID, Kind: "property", Label: name + "." + propName, Layer: LayerOntology, RefType: "property", RefID: name + "." + propName, Summary: prop.Description, Metrics: map[string]any{"type": prop.Type, "required": prop.Required, "supply": prop.Supply.Kind, "carrier": prop.Carrier, "shape": prop.Shape}})
 			b.addEdge(typeID, propID, "has_property", "has property", 1)
 			b.addEdge(propID, "meta:PropertyMetaSchema", "implements", "implements", 1)
 			b.addEdge(propID, "meta:ProvenanceMetaSchema", "tracked_by", "tracked by", 1)
