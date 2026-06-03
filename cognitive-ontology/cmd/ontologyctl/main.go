@@ -241,7 +241,7 @@ func cmdValidate(args []string) {
 		"file_count":        len(pack.Files),
 		"entity_count":      len(pack.Model.EntityTypes),
 		"relation_count":    len(pack.Model.Relations),
-		"rule_count":        len(pack.Model.Rules),
+		"rule_count":        len(pack.Model.Logic),
 		"action_count":      len(pack.Model.Actions),
 	}
 	if *jsonOut {
@@ -257,7 +257,7 @@ func cmdValidate(args []string) {
 	fmt.Printf("  files:          %d\n", len(pack.Files))
 	fmt.Printf("  entities:       %d\n", len(pack.Model.EntityTypes))
 	fmt.Printf("  relations:      %d\n", len(pack.Model.Relations))
-	fmt.Printf("  rules:          %d\n", len(pack.Model.Rules))
+	fmt.Printf("  rules:          %d\n", len(pack.Model.Logic))
 	fmt.Printf("  actions:        %d\n", len(pack.Model.Actions))
 }
 

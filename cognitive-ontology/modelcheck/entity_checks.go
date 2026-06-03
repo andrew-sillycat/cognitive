@@ -1,0 +1,148 @@
+package modelcheck
+
+import (
+	"fmt"
+
+	"dintal.io/ontology/schema"
+)
+
+// ValidateMapping 单独体检一条 SourceBinding（建模平台 Mapping API 写回前调用）。
+// et 是该 binding 所属的实体定义（取自当前模型快照），binding 是待写入的草案。
+// 永远返回非 nil report；error 级 issue 表示该写回会破坏单对象约束或闭合，应拒绝落库。
+func ValidateMapping(ename string, et *schema.EntityTypeDef, binding *schema.SourceBindingDef) *ModelValidationReport {
+	r := &ModelValidationReport{}
+	if et == nil {
+		r.add(SeverityError, "binding.entity_unknown", "entity."+ename, "entity_type %q not found in current model", ename)
+		r.OK = false
+		return r
+	}
+	if binding == nil {
+		r.add(SeverityError, "binding.nil", "entity."+ename, "binding is nil")
+		r.OK = false
+		return r
+	}
+	// 复用 checkBoundSources 的单条逻辑：临时把待写 binding 当作该实体的唯一 bound_source。
+	probe := *et
+	probe.BoundSources = []schema.SourceBindingDef{*binding}
+	checkBoundSources(ename, &probe, r)
+	r.OK = r.Errors == 0
+	return r
+}
+
+func checkEntities(m *schema.OntologyModel, logicIDs map[string]struct{}, r *ModelValidationReport) {
+	for ename, et := range m.EntityTypes {
+		checkIdentity(ename, &et, r)
+		checkCognitiveDomain(ename, &et, r)
+
+		bindingKeys := make(map[string]schema.SourceBindingDef, len(et.BoundSources))
+		for _, bs := range et.BoundSources {
+			bindingKeys[bs.Key] = bs
+		}
+
+		checkPropertySupply(ename, &et, logicIDs, bindingKeys, r)
+		checkBoundSources(ename, &et, r)
+	}
+}
+
+func checkIdentity(ename string, et *schema.EntityTypeDef, r *ModelValidationReport) {
+	loc := "entity." + ename
+	if len(et.IdentityFields) == 0 {
+		r.add(SeverityError, "entity.identity_missing", loc, "identity_fields is required")
+		return
+	}
+	for _, f := range et.IdentityFields {
+		if _, ok := et.Properties[f]; !ok {
+			r.add(SeverityError, "entity.identity_dangling", loc, "identity field %q not declared in properties", f)
+		}
+	}
+}
+
+func checkCognitiveDomain(ename string, et *schema.EntityTypeDef, r *ModelValidationReport) {
+	if et.CognitiveDomain == "" {
+		return
+	}
+	switch et.CognitiveDomain {
+	case schema.CognitiveDomainManagementArchitecture,
+		schema.CognitiveDomainBusinessOperation,
+		schema.CognitiveDomainSharedFoundation:
+	default:
+		r.add(SeverityError, "entity.cognitive_domain_invalid", "entity."+ename,
+			"cognitive_domain %q must be one of [management_architecture business_operation shared_foundation]", et.CognitiveDomain)
+	}
+}
+
+// checkPropertySupply 校验属性来历轴闭合：
+//   - derived → descriptor.logic_ref 必须命中已声明 logic
+//   - sourced → descriptor.source_ref 必须命中本实体某 bound_source
+//   - relational → descriptor.relates_to 应非空
+//   - stateful → descriptor.state_machine_ref 应非空
+func checkPropertySupply(ename string, et *schema.EntityTypeDef, logicIDs map[string]struct{}, bindingKeys map[string]schema.SourceBindingDef, r *ModelValidationReport) {
+	for pname, pd := range et.Properties {
+		loc := fmt.Sprintf("entity.%s.property.%s", ename, pname)
+		switch pd.Supply.Kind {
+		case "", schema.SupplyDeclared, schema.SupplyNone:
+			// declared 无需上游；none 是已知缺口，不报。
+		case schema.SupplyDerived:
+			ref := pd.Supply.Descriptor["logic_ref"]
+			if ref == "" {
+				r.add(SeverityWarning, "property.derived_no_logic_ref", loc, "supply=derived but descriptor.logic_ref is empty")
+			} else if _, ok := logicIDs[ref]; !ok {
+				r.add(SeverityError, "property.derived_logic_dangling", loc, "supply=derived logic_ref %q is not a declared logic", ref)
+			}
+		case schema.SupplySourced:
+			ref := pd.Supply.Descriptor["source_ref"]
+			if ref == "" {
+				r.add(SeverityWarning, "property.sourced_no_source_ref", loc, "supply=sourced but descriptor.source_ref is empty")
+			} else if _, ok := bindingKeys[ref]; !ok {
+				r.add(SeverityError, "property.sourced_source_dangling", loc, "supply=sourced source_ref %q not in this entity's bound_sources", ref)
+			}
+		case schema.SupplyRelational:
+			if pd.Supply.Descriptor["relates_to"] == "" {
+				r.add(SeverityWarning, "property.relational_no_relates_to", loc, "supply=relational but descriptor.relates_to is empty")
+			}
+		case schema.SupplyStateful:
+			if pd.Supply.Descriptor["state_machine_ref"] == "" {
+				r.add(SeverityWarning, "property.stateful_no_state_machine", loc, "supply=stateful but descriptor.state_machine_ref is empty")
+			}
+		default:
+			r.add(SeverityError, "property.supply_invalid", loc, "supply.kind %q invalid", pd.Supply.Kind)
+		}
+	}
+}
+
+// checkBoundSources 校验单对象约束 I1/I2 与 field_map/identity_map 闭合。
+func checkBoundSources(ename string, et *schema.EntityTypeDef, r *ModelValidationReport) {
+	for _, bs := range et.BoundSources {
+		loc := fmt.Sprintf("entity.%s.bound_source.%s", ename, bs.Key)
+		if bs.Key == "" {
+			r.add(SeverityError, "binding.key_missing", "entity."+ename, "bound_source key is required")
+		}
+		switch bs.ProviderType {
+		case "", schema.ProviderSystem, schema.ProviderExpert:
+		default:
+			r.add(SeverityError, "binding.provider_invalid", loc, "provider_type %q must be system or expert", bs.ProviderType)
+		}
+		// 单对象约束：binds_entity 必须等于属主实体（空视为默认绑定到属主，合法）。
+		if bs.BindsEntity != "" && bs.BindsEntity != ename {
+			r.add(SeverityError, "binding.cross_entity", loc, "binds_entity %q != owning entity %q (single-object constraint I1/I2)", bs.BindsEntity, ename)
+		}
+		// field_map 目标必须是属主实体的属性。
+		for src, dst := range bs.FieldMap {
+			if _, ok := et.Properties[dst]; !ok {
+				r.add(SeverityError, "binding.field_map_dangling", loc, "field_map %q→%q target is not a property of %s", src, dst, ename)
+			}
+		}
+		// identity_map 目标应覆盖 identity_fields。
+		mapped := make(map[string]struct{}, len(bs.IdentityMap))
+		for _, dst := range bs.IdentityMap {
+			mapped[dst] = struct{}{}
+		}
+		if len(bs.IdentityMap) > 0 {
+			for _, idf := range et.IdentityFields {
+				if _, ok := mapped[idf]; !ok {
+					r.add(SeverityWarning, "binding.identity_map_gap", loc, "identity_map does not cover identity field %q", idf)
+				}
+			}
+		}
+	}
+}

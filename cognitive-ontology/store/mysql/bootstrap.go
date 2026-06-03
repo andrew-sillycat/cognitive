@@ -43,9 +43,24 @@ func SyncModelToDB(ctx context.Context, db *sql.DB, m *schema.OntologyModel) err
 		// property_def
 		for pname, pdef := range td.Properties {
 			_, err := db.ExecContext(ctx,
-				`INSERT INTO property_def (entity_type,name,type,semantic_kind,required,description,storage,validation,schema_version)
-				 VALUES (?,?,?,?,?,?,?,?,?) ON DUPLICATE KEY UPDATE type=VALUES(type),required=VALUES(required),description=VALUES(description),schema_version=VALUES(schema_version)`,
-				name, pname, pdef.Type, pdef.SemanticKind, pdef.Required, pdef.Description, "registry", mustJSON(pdef.Validation), m.Version)
+				`INSERT INTO property_def (entity_type,name,type,supply_kind,supply_descriptor,carrier,shape,required,description,storage,validation,schema_version)
+				 VALUES (?,?,?,?,?,?,?,?,?,?,?,?) ON DUPLICATE KEY UPDATE type=VALUES(type),supply_kind=VALUES(supply_kind),supply_descriptor=VALUES(supply_descriptor),carrier=VALUES(carrier),shape=VALUES(shape),required=VALUES(required),description=VALUES(description),validation=VALUES(validation),schema_version=VALUES(schema_version)`,
+				name, pname, pdef.Type, defaultSupplyKind(pdef.Supply.Kind), mustJSON(pdef.Supply.Descriptor), pdef.Carrier, pdef.Shape, pdef.Required, pdef.Description, "registry", mustJSON(pdef.Validation), m.Version)
+			if err != nil {
+				return err
+			}
+		}
+
+		// source_binding_def
+		for _, bs := range td.BoundSources {
+			binds := bs.BindsEntity
+			if binds == "" {
+				binds = name
+			}
+			_, err := db.ExecContext(ctx,
+				`INSERT INTO source_binding_def (entity_type,binding_key,provider_type,binds_entity,descriptor,field_map,identity_map,schema_version)
+				 VALUES (?,?,?,?,?,?,?,?) ON DUPLICATE KEY UPDATE provider_type=VALUES(provider_type),binds_entity=VALUES(binds_entity),descriptor=VALUES(descriptor),field_map=VALUES(field_map),identity_map=VALUES(identity_map),schema_version=VALUES(schema_version)`,
+				name, bs.Key, bs.ProviderType, binds, mustJSON(bs.Descriptor), mustJSON(bs.FieldMap), mustJSON(bs.IdentityMap), m.Version)
 			if err != nil {
 				return err
 			}
@@ -63,12 +78,12 @@ func SyncModelToDB(ctx context.Context, db *sql.DB, m *schema.OntologyModel) err
 		}
 	}
 
-	// rule_def
-	for _, rule := range m.Rules {
+	// logic_def
+	for _, l := range m.Logic {
 		_, err := db.ExecContext(ctx,
-			`INSERT INTO rule_def (id,name,rule_type,execution_mode,applies_to,trigger_on,condition_expression,ai_assert_template,on_conflict,schema_version)
-			 VALUES (?,?,?,?,?,?,?,?,?,?) ON DUPLICATE KEY UPDATE name=VALUES(name),condition_expression=VALUES(condition_expression),schema_version=VALUES(schema_version)`,
-			rule.ID, rule.Name, rule.RuleType, rule.ExecutionMode, rule.AppliesTo, rule.TriggerOn, rule.ConditionExpr, rule.AIAssertTemplate, rule.OnConflict, m.Version)
+			`INSERT INTO logic_def (id,name,description,intent,logic_type,resolution_kind,supply_kind,supply_descriptor,expression,model_ref,workflow_ref,applies_to,trigger_on,on_conflict,schema_version)
+			 VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) ON DUPLICATE KEY UPDATE name=VALUES(name),intent=VALUES(intent),resolution_kind=VALUES(resolution_kind),expression=VALUES(expression),schema_version=VALUES(schema_version)`,
+			l.ID, l.Name, l.Description, l.Intent, l.LogicType, defaultStr(l.Resolution.Kind, schema.ResolutionReasoning), defaultSupplyKind(l.Supply.Kind), mustJSON(l.Supply.Descriptor), l.Expression, l.ModelRef, l.WorkflowRef, l.AppliesTo, defaultStr(l.TriggerOn, "on_write"), l.OnConflict, m.Version)
 		if err != nil {
 			return err
 		}
@@ -133,4 +148,19 @@ func mustJSON(v any) []byte {
 	}
 	b, _ := json.Marshal(v)
 	return b
+}
+
+func defaultStr(s, def string) string {
+	if s == "" {
+		return def
+	}
+	return s
+}
+
+// defaultSupplyKind 兜底 supply.kind，缺省按 declared（值写死 pack，无上游供给者）。
+func defaultSupplyKind(k string) string {
+	if k == "" {
+		return schema.SupplyDeclared
+	}
+	return k
 }

@@ -33,19 +33,49 @@ type RelationPropDef struct {
 	Description string `yaml:"description,omitempty"`
 }
 
-// RuleDef §6.4 规则元模型
-type RuleDef struct {
-	ID               string `yaml:"id"`
-	Name             string `yaml:"name"`
-	Description      string `yaml:"description,omitempty"`
-	RuleType         string `yaml:"rule_type"`
-	ExecutionMode    string `yaml:"execution_mode"`
-	AppliesTo        string `yaml:"applies_to"`
-	TriggerOn        string `yaml:"trigger_on,omitempty"`
-	ConditionExpr    string `yaml:"condition_expression,omitempty"`
-	AIAssertTemplate string `yaml:"ai_assert_template,omitempty"`
-	OnConflict       string `yaml:"on_conflict,omitempty"`
+// LogicDef 事理元模型 — 本体里"做判断"的知识单元。
+// AI-native 命名(见 principle-ai-native-design):不叫 rule;reasoning 是裁决基线,
+// deterministic 是事理稳定后可结晶出的廉价子集。每条事理先声明 Intent(判断意图,一等真相),
+// Expression 仅是 Intent 稳定后的确定性结晶。
+type LogicDef struct {
+	ID          string        `yaml:"id"`
+	Name        string        `yaml:"name"`
+	Description string        `yaml:"description,omitempty"`
+	Intent      string        `yaml:"intent"`                 // [必填] 自然语言判断意图
+	LogicType   string        `yaml:"logic_type"`             // validation/calculation/inference/risk/trigger
+	Supply      SupplyDef     `yaml:"supply"`                 // 来历轴: declared/expert/learned/sourced
+	Resolution  ResolutionDef `yaml:"resolution"`             // 裁决方式: reasoning(基线)/deterministic/hybrid/model/orchestrated
+	Expression  string        `yaml:"expression,omitempty"`   // Intent 结晶后的确定性表达式
+	ModelRef    string        `yaml:"model_ref,omitempty"`    // resolution.kind=model → ModelVersionDef
+	WorkflowRef string        `yaml:"workflow_ref,omitempty"` // resolution.kind=orchestrated → 运行时 Workflow(A5 接缝)
+	AppliesTo   string        `yaml:"applies_to"`
+	TriggerOn   string        `yaml:"trigger_on,omitempty"`
+	OnConflict  string        `yaml:"on_conflict,omitempty"`
+	Anomaly     *AnomalyDef   `yaml:"anomaly,omitempty"` // logic_type=risk 时可选
+	ActionRef   string        `yaml:"action_ref,omitempty"`
 }
+
+// ResolutionDef 裁决方式 — 智能是基线,确定性是结晶。
+type ResolutionDef struct {
+	Kind string `yaml:"kind"` // reasoning/deterministic/hybrid/model/orchestrated, 默认 reasoning
+}
+
+// AnomalyDef 异常检测专用(logic_type=risk)
+type AnomalyDef struct {
+	Threshold    float64 `yaml:"threshold,omitempty"`
+	ThresholdAbs float64 `yaml:"threshold_abs,omitempty"`
+	MinBase      float64 `yaml:"min_base,omitempty"`
+	Action       string  `yaml:"action,omitempty"`
+}
+
+// Resolution.kind 常量
+const (
+	ResolutionReasoning     = "reasoning"     // 智能裁决: AI-native 基线
+	ResolutionDeterministic = "deterministic" // 确定性裁决: 已稳定到可固化为 expression
+	ResolutionHybrid        = "hybrid"        // 智能为主 + expression 兜底
+	ResolutionModel         = "model"         // foundation model 裁决
+	ResolutionOrchestrated  = "orchestrated"  // 多步编排裁决
+)
 
 // ActionDef §6.7 修复意图元模型
 // Action 只表达本体语义下的改进意图；Skill 运行时、prompt、tool chain、model routing 归外部 runtime 管理。

@@ -9,6 +9,11 @@ import (
 
 // Migrate 创建所有物理表（幂等）
 func Migrate(ctx context.Context, db *sql.DB) error {
+	for _, ddl := range dropMigrations {
+		if _, err := db.ExecContext(ctx, ddl); err != nil {
+			return fmt.Errorf("migrate drop: %w", err)
+		}
+	}
 	for _, ddl := range migrations {
 		if _, err := db.ExecContext(ctx, ddl); err != nil {
 			return fmt.Errorf("migrate: %w", err)
@@ -23,6 +28,13 @@ func Migrate(ctx context.Context, db *sql.DB) error {
 		}
 	}
 	return nil
+}
+
+// dropMigrations 元模型不兼容变更的删重建（P15：不做在线迁移矩阵）。
+// supply 轴取代 semantic_kind、rule_def 改名 logic_def，旧表结构不兼容，建表前先删。
+var dropMigrations = []string{
+	`DROP TABLE IF EXISTS property_def`,
+	`DROP TABLE IF EXISTS rule_def`,
 }
 
 func isDuplicateColumnErr(err error) bool {
@@ -47,7 +59,6 @@ var alterMigrations = []string{
 	`ALTER TABLE property_def ADD COLUMN display_label VARCHAR(128)`,
 	`ALTER TABLE relation_type_def ADD COLUMN description TEXT`,
 	`ALTER TABLE relation_type_def ADD COLUMN direction VARCHAR(16) DEFAULT 'outgoing'`,
-	`ALTER TABLE rule_def ADD COLUMN description TEXT`,
 	`ALTER TABLE entity_relation ADD COLUMN relation_id VARCHAR(128)`,
 	`ALTER TABLE entity_relation ADD COLUMN tenant_id VARCHAR(64) NOT NULL DEFAULT ''`,
 	`ALTER TABLE entity_relation ADD COLUMN quality_state ENUM('unverified','verified','rejected','conflict') DEFAULT 'unverified'`,
@@ -98,28 +109,23 @@ var migrations = []string{
 		entity_type     VARCHAR(64) NOT NULL,
 		name            VARCHAR(128) NOT NULL,
 		type            VARCHAR(32) NOT NULL,
-		semantic_kind   ENUM('structural','stateful','relational','derived','temporal'),
+		supply_kind     ENUM('declared','sourced','derived','relational','stateful','none') NOT NULL DEFAULT 'declared',
+		supply_descriptor JSON,
+		carrier         VARCHAR(16),
+		shape           VARCHAR(16),
 		required        BOOLEAN DEFAULT FALSE,
 		description     TEXT,
 		display_label   VARCHAR(128),
-		relates_to      VARCHAR(64),
-		derived_by      VARCHAR(64),
-		source_id       VARCHAR(64),
-		pipeline        VARCHAR(32),
-		freshness       VARCHAR(16),
 		storage         VARCHAR(32),
 		validation      JSON,
-		trust           JSON,
 		display         JSON,
-		inference       JSON,
 		index_hint      ENUM('none','virtual_column','range','fulltext') DEFAULT 'none',
-		provenance_level ENUM('full','origin_only','none') DEFAULT 'origin_only',
 		embedding_vec   BLOB,
 		schema_version  VARCHAR(20) NOT NULL,
 		created_at      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
 		UNIQUE idx_entity_prop (entity_type, name),
 		INDEX idx_entity_type (entity_type),
-		INDEX idx_semantic (semantic_kind)
+		INDEX idx_supply (supply_kind)
 	)`,
 	`CREATE TABLE IF NOT EXISTS relation_type_def (
 		type            VARCHAR(64) PRIMARY KEY,
@@ -140,23 +146,60 @@ var migrations = []string{
 		INDEX idx_source (source_entity),
 		INDEX idx_target (target_entity)
 	)`,
-	`CREATE TABLE IF NOT EXISTS rule_def (
+	`CREATE TABLE IF NOT EXISTS logic_def (
 		id              VARCHAR(64) PRIMARY KEY,
 		name            VARCHAR(128) NOT NULL,
 		description     TEXT,
-		rule_type       ENUM('validation','calculation','inference','risk','trigger') NOT NULL,
-		execution_mode  ENUM('engine_only','llm_only','llm_with_verify') NOT NULL,
+		intent          TEXT,
+		logic_type      ENUM('validation','calculation','inference','risk','trigger') NOT NULL,
+		resolution_kind ENUM('reasoning','deterministic','hybrid','model','orchestrated') NOT NULL DEFAULT 'reasoning',
+		supply_kind     ENUM('declared','expert','learned','sourced') NOT NULL DEFAULT 'declared',
+		supply_descriptor JSON,
+		expression      TEXT,
+		model_ref       VARCHAR(64),
+		workflow_ref    VARCHAR(64),
 		applies_to      VARCHAR(64) NOT NULL,
 		trigger_on      ENUM('on_write','on_query','on_schedule','manual') DEFAULT 'on_write',
-		condition_expression TEXT,
-		ai_assert_template TEXT,
-		expression      TEXT,
 		on_conflict     VARCHAR(32),
 		anomaly_config  JSON,
 		schema_version  VARCHAR(20) NOT NULL,
 		created_at      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
 		INDEX idx_applies (applies_to),
-		INDEX idx_type (rule_type)
+		INDEX idx_type (logic_type),
+		INDEX idx_resolution (resolution_kind)
+	)`,
+	`CREATE TABLE IF NOT EXISTS source_binding_def (
+		id              BIGINT PRIMARY KEY AUTO_INCREMENT,
+		entity_type     VARCHAR(64) NOT NULL,
+		binding_key     VARCHAR(64) NOT NULL,
+		provider_type   ENUM('system','expert') NOT NULL,
+		binds_entity    VARCHAR(64) NOT NULL,
+		descriptor      JSON,
+		field_map       JSON,
+		identity_map    JSON,
+		schema_version  VARCHAR(20) NOT NULL,
+		created_at      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+		updated_at      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+		UNIQUE idx_entity_key (entity_type, binding_key),
+		INDEX idx_binds (binds_entity)
+	)`,
+	// declared 自审批坍缩流的审计账（建模平台写回）：approved_by=applied_by=FDE，
+	// 不走审批 gate 但留完整审计与版本痕迹。change_type 覆盖 mapping 写回的增改删。
+	`CREATE TABLE IF NOT EXISTS ontology_change (
+		id              BIGINT PRIMARY KEY AUTO_INCREMENT,
+		change_type     ENUM('binding_create','binding_update','binding_delete') NOT NULL,
+		entity_type     VARCHAR(64) NOT NULL,
+		target_key      VARCHAR(64) NOT NULL,
+		supply          VARCHAR(16) NOT NULL DEFAULT 'declared',
+		before_value    JSON,
+		after_value     JSON,
+		applied_by      VARCHAR(128) NOT NULL,
+		approved_by     VARCHAR(128) NOT NULL,
+		status          ENUM('applied') NOT NULL DEFAULT 'applied',
+		schema_version  VARCHAR(20) NOT NULL,
+		created_at      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+		INDEX idx_entity (entity_type),
+		INDEX idx_type_time (change_type, created_at)
 	)`,
 	`CREATE TABLE IF NOT EXISTS action_def (
 		id              VARCHAR(64) PRIMARY KEY,
@@ -272,6 +315,36 @@ var migrations = []string{
 		created_at      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
 		INDEX idx_entity (entity_id),
 		INDEX idx_entity_prop (entity_id, property_name)
+	)`,
+	// L1 — 属性 cell 主脊：一属性一行，自带独立刷新/首写时间。
+	// value JSON 承载点值/指针/vector_ref/状态当前值；carrier 冗余自 PropertyDef 便于读路由。
+	// 时序进 property_observation，关系进 entity_relation，大对象进 OBS/向量库，cell 只存指针。
+	`CREATE TABLE IF NOT EXISTS property_cell (
+		entity_id         VARCHAR(64) NOT NULL,
+		prop              VARCHAR(128) NOT NULL,
+		value             JSON,
+		carrier           VARCHAR(16) NOT NULL DEFAULT 'inline',
+		first_written_at  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+		last_refreshed_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+		revision          INT NOT NULL DEFAULT 1,
+		provenance_id     BIGINT,
+		quality_state     ENUM('unverified','verified','rejected','conflict') DEFAULT 'unverified',
+		PRIMARY KEY (entity_id, prop),
+		INDEX idx_refresh (last_refreshed_at),
+		INDEX idx_quality (quality_state)
+	)`,
+	// L1 — 时序观测：报价/库存等带历史的属性，按 (entity_id, prop, observed_at) 时间轴留 last-N。
+	`CREATE TABLE IF NOT EXISTS property_observation (
+		id          BIGINT PRIMARY KEY AUTO_INCREMENT,
+		entity_id   VARCHAR(64) NOT NULL,
+		prop        VARCHAR(128) NOT NULL,
+		value       JSON NOT NULL,
+		source_id   VARCHAR(64),
+		observed_at DATETIME NOT NULL,
+		trust_score FLOAT,
+		created_at  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+		INDEX idx_series (entity_id, prop, observed_at),
+		INDEX idx_source (source_id)
 	)`,
 	`CREATE TABLE IF NOT EXISTS provenance_mutation (
 		id              BIGINT PRIMARY KEY AUTO_INCREMENT,

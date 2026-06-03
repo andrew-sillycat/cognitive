@@ -13,22 +13,22 @@ import (
 
 // InstallInput 安装输入
 type InstallInput struct {
-	Manifest         *Manifest
-	Model            *schema.OntologyModel
-	ContentHash      string
+	Manifest    *Manifest
+	Model       *schema.OntologyModel
+	ContentHash string
 }
 
 // InstallReport 安装结果
 type InstallReport struct {
-	PackID        string
-	Name          string
-	Version       string
-	ContentHash   string
-	EntityCount   int
-	RelationCount int
-	RuleCount     int
-	ActionCount   int
-	DryRun        bool
+	PackID           string
+	Name             string
+	Version          string
+	ContentHash      string
+	EntityCount      int
+	RelationCount    int
+	RuleCount        int
+	ActionCount      int
+	DryRun           bool
 	AlreadyInstalled bool // 同 name+version+hash 已存在，未做任何写入
 }
 
@@ -49,7 +49,7 @@ func Install(ctx context.Context, db *sql.DB, in *InstallInput, dryRun bool) (*I
 		ContentHash:   in.ContentHash,
 		EntityCount:   len(in.Model.EntityTypes),
 		RelationCount: len(in.Model.Relations),
-		RuleCount:     len(in.Model.Rules),
+		RuleCount:     len(in.Model.Logic),
 		ActionCount:   len(in.Model.Actions),
 		DryRun:        dryRun,
 		PackID:        deriveID(m.Name, m.Version),
@@ -95,8 +95,11 @@ func Install(ctx context.Context, db *sql.DB, in *InstallInput, dryRun bool) (*I
 	if err := writeRelations(ctx, tx, in.Model, m.Version); err != nil {
 		return nil, fmt.Errorf("relation_type_def: %w", err)
 	}
-	if err := writeRules(ctx, tx, in.Model, m.Version); err != nil {
-		return nil, fmt.Errorf("rule_def: %w", err)
+	if err := writeLogic(ctx, tx, in.Model, m.Version); err != nil {
+		return nil, fmt.Errorf("logic_def: %w", err)
+	}
+	if err := writeSourceBindings(ctx, tx, in.Model, m.Version); err != nil {
+		return nil, fmt.Errorf("source_binding_def: %w", err)
 	}
 	if err := writeActions(ctx, tx, in.Model, m.Version); err != nil {
 		return nil, fmt.Errorf("action_def: %w", err)
@@ -117,7 +120,7 @@ func writeSchemaVersion(ctx context.Context, tx *sql.Tx, m *Manifest, model *sch
 		"cognitive_domains": m.CognitiveDomains,
 		"entity_count":      len(model.EntityTypes),
 		"relation_count":    len(model.Relations),
-		"rule_count":        len(model.Rules),
+		"rule_count":        len(model.Logic),
 		"action_count":      len(model.Actions),
 	}
 	_, err := tx.ExecContext(ctx,
@@ -166,13 +169,14 @@ func writeEntityTypes(ctx context.Context, tx *sql.Tx, m *schema.OntologyModel, 
 		}
 		for pname, pd := range td.Properties {
 			_, err := tx.ExecContext(ctx,
-				`INSERT INTO property_def (entity_type, name, type, semantic_kind, required, description, display_label, validation, schema_version)
-				 VALUES (?,?,?,?,?,?,?,?,?)
+				`INSERT INTO property_def (entity_type, name, type, supply_kind, supply_descriptor, carrier, shape, required, description, display_label, validation, schema_version)
+				 VALUES (?,?,?,?,?,?,?,?,?,?,?,?)
 				 ON DUPLICATE KEY UPDATE
-				   type=VALUES(type), semantic_kind=VALUES(semantic_kind), required=VALUES(required),
+				   type=VALUES(type), supply_kind=VALUES(supply_kind), supply_descriptor=VALUES(supply_descriptor),
+				   carrier=VALUES(carrier), shape=VALUES(shape), required=VALUES(required),
 				   description=VALUES(description), display_label=VALUES(display_label),
 				   validation=VALUES(validation), schema_version=VALUES(schema_version)`,
-				name, pname, pd.Type, pd.SemanticKind, pd.Required,
+				name, pname, pd.Type, pd.Supply.Kind, mustJSON(pd.Supply.Descriptor), pd.Carrier, pd.Shape, pd.Required,
 				pd.Description, pd.DisplayLabel, mustJSON(pd.Validation), version,
 			)
 			if err != nil {
@@ -207,23 +211,48 @@ func writeRelations(ctx context.Context, tx *sql.Tx, m *schema.OntologyModel, ve
 	return nil
 }
 
-func writeRules(ctx context.Context, tx *sql.Tx, m *schema.OntologyModel, version string) error {
-	for _, r := range m.Rules {
+func writeLogic(ctx context.Context, tx *sql.Tx, m *schema.OntologyModel, version string) error {
+	for _, l := range m.Logic {
 		_, err := tx.ExecContext(ctx,
-			`INSERT INTO rule_def (id, name, description, rule_type, execution_mode, applies_to, trigger_on, condition_expression, on_conflict, schema_version)
-			 VALUES (?,?,?,?,?,?,?,?,?,?)
+			`INSERT INTO logic_def (id, name, description, intent, logic_type, resolution_kind, supply_kind, supply_descriptor, expression, model_ref, workflow_ref, applies_to, trigger_on, on_conflict, schema_version)
+			 VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
 			 ON DUPLICATE KEY UPDATE
 			   name=VALUES(name), description=VALUES(description),
-			   rule_type=VALUES(rule_type), execution_mode=VALUES(execution_mode),
-			   applies_to=VALUES(applies_to), trigger_on=VALUES(trigger_on),
-			   condition_expression=VALUES(condition_expression), on_conflict=VALUES(on_conflict),
+			   intent=VALUES(intent), logic_type=VALUES(logic_type), resolution_kind=VALUES(resolution_kind),
+			   supply_kind=VALUES(supply_kind), supply_descriptor=VALUES(supply_descriptor),
+			   expression=VALUES(expression), model_ref=VALUES(model_ref), workflow_ref=VALUES(workflow_ref),
+			   applies_to=VALUES(applies_to), trigger_on=VALUES(trigger_on), on_conflict=VALUES(on_conflict),
 			   schema_version=VALUES(schema_version)`,
-			r.ID, r.Name, r.Description, r.RuleType, r.ExecutionMode,
-			r.AppliesTo, defaultStr(r.TriggerOn, "on_write"),
-			r.ConditionExpr, r.OnConflict, version,
+			l.ID, l.Name, l.Description, l.Intent, l.LogicType,
+			defaultStr(l.Resolution.Kind, schema.ResolutionReasoning),
+			l.Supply.Kind, mustJSON(l.Supply.Descriptor),
+			l.Expression, l.ModelRef, l.WorkflowRef,
+			l.AppliesTo, defaultStr(l.TriggerOn, "on_write"),
+			l.OnConflict, version,
 		)
 		if err != nil {
-			return fmt.Errorf("rule %s: %w", r.ID, err)
+			return fmt.Errorf("logic %s: %w", l.ID, err)
+		}
+	}
+	return nil
+}
+
+func writeSourceBindings(ctx context.Context, tx *sql.Tx, m *schema.OntologyModel, version string) error {
+	for ename, td := range m.EntityTypes {
+		for _, bs := range td.BoundSources {
+			_, err := tx.ExecContext(ctx,
+				`INSERT INTO source_binding_def (entity_type, binding_key, provider_type, binds_entity, descriptor, field_map, identity_map, schema_version)
+				 VALUES (?,?,?,?,?,?,?,?)
+				 ON DUPLICATE KEY UPDATE
+				   provider_type=VALUES(provider_type), binds_entity=VALUES(binds_entity),
+				   descriptor=VALUES(descriptor), field_map=VALUES(field_map), identity_map=VALUES(identity_map),
+				   schema_version=VALUES(schema_version)`,
+				ename, bs.Key, bs.ProviderType, defaultStr(bs.BindsEntity, ename),
+				mustJSON(bs.Descriptor), mustJSON(bs.FieldMap), mustJSON(bs.IdentityMap), version,
+			)
+			if err != nil {
+				return fmt.Errorf("source_binding %s.%s: %w", ename, bs.Key, err)
+			}
 		}
 	}
 	return nil

@@ -14,9 +14,8 @@ func NewProjector(ont *schema.OntologyModel) *Projector {
 
 // SchedulerView 调度器消费视图
 type SchedulerView struct {
-	EntityType     string
-	Sources        []schema.SourceDef
-	FreshnessRules map[string]schema.FreshnessDef
+	EntityType   string
+	BoundSources []schema.SourceBindingDef
 }
 
 // ValidatorView 校验引擎消费视图
@@ -41,9 +40,8 @@ func (p *Projector) SchedulerView(entityType string) *SchedulerView {
 		return nil
 	}
 	return &SchedulerView{
-		EntityType:     entityType,
-		Sources:        et.Sources,
-		FreshnessRules: et.Freshness,
+		EntityType:   entityType,
+		BoundSources: et.BoundSources,
 	}
 }
 

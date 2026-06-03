@@ -53,26 +53,24 @@ func (s *SchemaStore) ListEntityTypes(ctx context.Context) ([]*EntityTypeDefRow,
 // === PropertyDef ===
 
 type PropertyDefRow struct {
-	EntityType      string
-	Name            string
-	Type            string
-	SemanticKind    string
-	Required        bool
-	Description     string
-	DisplayLabel    string
-	RelatesTo       string
-	SourceID        string
-	Pipeline        string
-	Freshness       string
-	Storage         string
-	Validation      json.RawMessage
-	ProvenanceLevel string
-	EmbeddingVec    []byte
+	EntityType       string
+	Name             string
+	Type             string
+	SupplyKind       string
+	SupplyDescriptor map[string]string
+	Carrier          string
+	Shape            string
+	Required         bool
+	Description      string
+	DisplayLabel     string
+	Storage          string
+	Validation       json.RawMessage
+	EmbeddingVec     []byte
 }
 
 func (s *SchemaStore) ListProperties(ctx context.Context, entityType string) ([]*PropertyDefRow, error) {
 	rows, err := s.db.QueryContext(ctx,
-		"SELECT entity_type,name,type,COALESCE(semantic_kind,''),required,COALESCE(description,''),COALESCE(display_label,''),COALESCE(relates_to,''),COALESCE(source_id,''),COALESCE(pipeline,''),COALESCE(freshness,''),COALESCE(storage,''),validation,COALESCE(provenance_level,''),embedding_vec FROM property_def WHERE entity_type=?", entityType)
+		"SELECT entity_type,name,type,COALESCE(supply_kind,'declared'),supply_descriptor,COALESCE(carrier,''),COALESCE(shape,''),required,COALESCE(description,''),COALESCE(display_label,''),COALESCE(storage,''),validation,embedding_vec FROM property_def WHERE entity_type=?", entityType)
 	if err != nil {
 		return nil, err
 	}
@@ -80,8 +78,12 @@ func (s *SchemaStore) ListProperties(ctx context.Context, entityType string) ([]
 	var result []*PropertyDefRow
 	for rows.Next() {
 		var r PropertyDefRow
+		var desc []byte
 		var embVec []byte
-		rows.Scan(&r.EntityType, &r.Name, &r.Type, &r.SemanticKind, &r.Required, &r.Description, &r.DisplayLabel, &r.RelatesTo, &r.SourceID, &r.Pipeline, &r.Freshness, &r.Storage, &r.Validation, &r.ProvenanceLevel, &embVec)
+		rows.Scan(&r.EntityType, &r.Name, &r.Type, &r.SupplyKind, &desc, &r.Carrier, &r.Shape, &r.Required, &r.Description, &r.DisplayLabel, &r.Storage, &r.Validation, &embVec)
+		if len(desc) > 0 {
+			json.Unmarshal(desc, &r.SupplyDescriptor)
+		}
 		r.EmbeddingVec = embVec
 		result = append(result, &r)
 	}
@@ -119,27 +121,68 @@ func (s *SchemaStore) ListRelationTypes(ctx context.Context) ([]*RelationTypeDef
 	return result, nil
 }
 
-// === RuleDef ===
+// === LogicDef ===
 
-type RuleDefRow struct {
-	ID            string
-	Name          string
-	RuleType      string
-	ExecutionMode string
-	AppliesTo     string
-	ConditionExpr string
+type LogicDefRow struct {
+	ID             string
+	Name           string
+	Intent         string
+	LogicType      string
+	ResolutionKind string
+	SupplyKind     string
+	Expression     string
+	AppliesTo      string
+	OnConflict     string
 }
 
-func (s *SchemaStore) ListRules(ctx context.Context) ([]*RuleDefRow, error) {
-	rows, err := s.db.QueryContext(ctx, "SELECT id,name,rule_type,execution_mode,applies_to,COALESCE(condition_expression,'') FROM rule_def")
+func (s *SchemaStore) ListLogic(ctx context.Context) ([]*LogicDefRow, error) {
+	rows, err := s.db.QueryContext(ctx, "SELECT id,name,COALESCE(intent,''),logic_type,COALESCE(resolution_kind,'reasoning'),COALESCE(supply_kind,'declared'),COALESCE(expression,''),applies_to,COALESCE(on_conflict,'') FROM logic_def")
 	if err != nil {
 		return nil, err
 	}
 	defer rows.Close()
-	var result []*RuleDefRow
+	var result []*LogicDefRow
 	for rows.Next() {
-		var r RuleDefRow
-		rows.Scan(&r.ID, &r.Name, &r.RuleType, &r.ExecutionMode, &r.AppliesTo, &r.ConditionExpr)
+		var r LogicDefRow
+		rows.Scan(&r.ID, &r.Name, &r.Intent, &r.LogicType, &r.ResolutionKind, &r.SupplyKind, &r.Expression, &r.AppliesTo, &r.OnConflict)
+		result = append(result, &r)
+	}
+	return result, nil
+}
+
+// === SourceBindingDef ===
+
+type SourceBindingDefRow struct {
+	EntityType    string
+	BindingKey    string
+	ProviderType  string
+	BindsEntity   string
+	Descriptor    map[string]string
+	FieldMap      map[string]string
+	IdentityMap   map[string]string
+	SchemaVersion string
+}
+
+func (s *SchemaStore) ListSourceBindings(ctx context.Context, entityType string) ([]*SourceBindingDefRow, error) {
+	rows, err := s.db.QueryContext(ctx, "SELECT entity_type,binding_key,provider_type,binds_entity,descriptor,field_map,identity_map,schema_version FROM source_binding_def WHERE entity_type=?", entityType)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var result []*SourceBindingDefRow
+	for rows.Next() {
+		var r SourceBindingDefRow
+		var desc, fm, im []byte
+		rows.Scan(&r.EntityType, &r.BindingKey, &r.ProviderType, &r.BindsEntity, &desc, &fm, &im, &r.SchemaVersion)
+		if len(desc) > 0 {
+			json.Unmarshal(desc, &r.Descriptor)
+		}
+		if len(fm) > 0 {
+			json.Unmarshal(fm, &r.FieldMap)
+		}
+		if len(im) > 0 {
+			json.Unmarshal(im, &r.IdentityMap)
+		}
 		result = append(result, &r)
 	}
 	return result, nil

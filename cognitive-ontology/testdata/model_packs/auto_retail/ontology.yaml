@@ -240,36 +240,51 @@ relations:
       mode: rule_based
       rule: "campaign.brand == vehicle.brand"
 
-# ===== §6.4 规则元模型 =====
-rules:
+# ===== §6.4 事理元模型 =====
+logic:
   - id: rule_price_range
     name: 指导价范围校验
-    rule_type: validation
-    execution_mode: engine_only
+    intent: 厂商指导价必须在 1 至 500 万元区间内
+    logic_type: validation
+    supply:
+      kind: declared
+    resolution:
+      kind: deterministic
     applies_to: VehicleTrim
     trigger_on: on_write
-    condition_expression: "guide_price >= 1.0 AND guide_price <= 500.0"
+    expression: "guide_price >= 1.0 AND guide_price <= 500.0"
   - id: rule_compete_overlap
     name: 竞品重叠度阈值
-    rule_type: validation
-    execution_mode: engine_only
+    intent: 竞品用户重叠度必须在 0 到 1 之间
+    logic_type: validation
+    supply:
+      kind: declared
+    resolution:
+      kind: deterministic
     applies_to: CompeteRelation
     trigger_on: on_write
-    condition_expression: "overlap_score >= 0.0 AND overlap_score <= 1.0"
+    expression: "overlap_score >= 0.0 AND overlap_score <= 1.0"
   - id: rule_freshness_alert
     name: 价格新鲜度告警
-    rule_type: risk
-    execution_mode: engine_only
+    intent: 指导价超过新鲜度窗口未更新时应告警
+    logic_type: risk
+    supply:
+      kind: declared
+    resolution:
+      kind: deterministic
     applies_to: VehicleTrim
     trigger_on: on_schedule
-    condition_expression: "NOW() - last_updated > freshness.guide_price.interval"
+    expression: "NOW() - last_updated > freshness.guide_price.interval"
   - id: rule_compete_inference
     name: 竞品关系推断
-    rule_type: inference
-    execution_mode: llm_with_verify
+    intent: "判断 {source} 和 {target} 是否构成竞品关系"
+    logic_type: inference
+    supply:
+      kind: declared
+    resolution:
+      kind: hybrid
     applies_to: VehicleTrim
-    ai_assert_template: "判断 {source} 和 {target} 是否构成竞品关系"
-    on_conflict: engine_wins_and_flag
+    on_conflict: reasoning_wins
 
 
 intent_hints:

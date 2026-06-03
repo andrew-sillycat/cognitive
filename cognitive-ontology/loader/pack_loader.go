@@ -90,13 +90,13 @@ func LoadPack(rootPath string) (*LoadedPack, error) {
 		}
 	}
 
-	// 加载 rules
+	// 加载 logic(事理,manifest 字段仍叫 RulesFile)
 	if manifest.RulesFile != "" {
 		bytes, err := os.ReadFile(filepath.Join(rootPath, manifest.RulesFile))
 		if err != nil {
-			return nil, fmt.Errorf("read rules: %w", err)
+			return nil, fmt.Errorf("read logic: %w", err)
 		}
-		if err := mergeRulesFile(bytes, model); err != nil {
+		if err := mergeLogicFile(bytes, model); err != nil {
 			return nil, fmt.Errorf("%s: %w", manifest.RulesFile, err)
 		}
 	}
@@ -171,17 +171,18 @@ type entitiesFile struct {
 }
 
 type rawEntity struct {
-	Alias            string              `yaml:"alias"`
-	CognitiveDomain  string              `yaml:"cognitive_domain"`
-	NLDefinition     string              `yaml:"natural_language_definition"`
-	Description      string              `yaml:"description"`
-	Identity         rawIdentity         `yaml:"identity"`
-	Lifecycle        any                 `yaml:"lifecycle,omitempty"`
-	Invariants       []any               `yaml:"invariants,omitempty"`
-	Properties       map[string]rawProp  `yaml:"properties"`
-	Relations        []any               `yaml:"relations,omitempty"`
-	Storage          map[string]string   `yaml:"storage,omitempty"`
-	ConflictStrategy string              `yaml:"conflict_strategy,omitempty"`
+	Alias            string             `yaml:"alias"`
+	CognitiveDomain  string             `yaml:"cognitive_domain"`
+	NLDefinition     string             `yaml:"natural_language_definition"`
+	Description      string             `yaml:"description"`
+	Identity         rawIdentity        `yaml:"identity"`
+	Lifecycle        any                `yaml:"lifecycle,omitempty"`
+	Invariants       []any              `yaml:"invariants,omitempty"`
+	Properties       map[string]rawProp `yaml:"properties"`
+	BoundSources     []rawBoundSource   `yaml:"bound_sources,omitempty"`
+	Relations        []any              `yaml:"relations,omitempty"`
+	Storage          map[string]string  `yaml:"storage,omitempty"`
+	ConflictStrategy string             `yaml:"conflict_strategy,omitempty"`
 }
 
 type rawIdentity struct {
@@ -190,13 +191,29 @@ type rawIdentity struct {
 }
 
 type rawProp struct {
-	Type         string         `yaml:"type"`
-	SemanticKind string         `yaml:"semantic_kind,omitempty"`
-	Storage      string         `yaml:"storage,omitempty"`
-	Validation   *rawValidation `yaml:"validation,omitempty"`
-	Display      *rawDisplay    `yaml:"display,omitempty"`
-	Values       []string       `yaml:"values,omitempty"`
-	Description  string         `yaml:"description,omitempty"`
+	Type        string         `yaml:"type"`
+	Supply      rawSupply      `yaml:"supply,omitempty"`
+	Carrier     string         `yaml:"carrier,omitempty"`
+	Shape       string         `yaml:"shape,omitempty"`
+	Storage     string         `yaml:"storage,omitempty"`
+	Validation  *rawValidation `yaml:"validation,omitempty"`
+	Display     *rawDisplay    `yaml:"display,omitempty"`
+	Values      []string       `yaml:"values,omitempty"`
+	Description string         `yaml:"description,omitempty"`
+}
+
+type rawSupply struct {
+	Kind       string            `yaml:"kind,omitempty"`
+	Descriptor map[string]string `yaml:"descriptor,omitempty"`
+}
+
+type rawBoundSource struct {
+	Key          string            `yaml:"key"`
+	ProviderType string            `yaml:"provider_type"`
+	BindsEntity  string            `yaml:"binds_entity"`
+	Descriptor   map[string]string `yaml:"descriptor,omitempty"`
+	FieldMap     map[string]string `yaml:"field_map,omitempty"`
+	IdentityMap  map[string]string `yaml:"identity_map,omitempty"`
 }
 
 type rawValidation struct {
@@ -228,9 +245,26 @@ func mergeEntitiesFile(b []byte, model *schema.OntologyModel, industry string, l
 				Required:     rp.Validation != nil && rp.Validation.Required,
 				Description:  rp.Description,
 				DisplayLabel: displayLabel(rp.Display),
-				SemanticKind: rp.SemanticKind,
+				Supply:       schema.SupplyDef{Kind: rp.Supply.Kind, Descriptor: rp.Supply.Descriptor},
+				Carrier:      rp.Carrier,
+				Shape:        rp.Shape,
 				Validation:   convertValidation(rp.Validation),
 			}
+		}
+		bound := make([]schema.SourceBindingDef, 0, len(raw.BoundSources))
+		for _, bs := range raw.BoundSources {
+			binds := bs.BindsEntity
+			if binds == "" {
+				binds = name // 默认绑定到声明它的实体
+			}
+			bound = append(bound, schema.SourceBindingDef{
+				Key:          bs.Key,
+				ProviderType: bs.ProviderType,
+				BindsEntity:  binds,
+				Descriptor:   bs.Descriptor,
+				FieldMap:     bs.FieldMap,
+				IdentityMap:  bs.IdentityMap,
+			})
 		}
 		et := schema.EntityTypeDef{
 			Alias:            raw.Alias,
@@ -238,6 +272,7 @@ func mergeEntitiesFile(b []byte, model *schema.OntologyModel, industry string, l
 			Description:      raw.Description,
 			IdentityFields:   raw.Identity.Fields,
 			Properties:       props,
+			BoundSources:     bound,
 			Storage:          schema.StorageDef{Primary: raw.Storage["primary"], Attachments: raw.Storage["attachments"]},
 			ConflictStrategy: raw.ConflictStrategy,
 			CognitiveDomain:  raw.CognitiveDomain,
@@ -331,25 +366,25 @@ func mergeRelationsFile(b []byte, model *schema.OntologyModel) error {
 	return nil
 }
 
-// === rules.yaml ===
+// === logic.yaml(事理,文件名仍可叫 rules.yaml) ===
 
-type rulesFile struct {
-	Rules []schema.RuleDef `yaml:"rules"`
+type logicFile struct {
+	Logic []schema.LogicDef `yaml:"logic"`
 }
 
-func mergeRulesFile(b []byte, model *schema.OntologyModel) error {
-	var f rulesFile
+func mergeLogicFile(b []byte, model *schema.OntologyModel) error {
+	var f logicFile
 	if err := yaml.Unmarshal(b, &f); err != nil {
 		return fmt.Errorf("parse: %w", err)
 	}
-	for _, r := range f.Rules {
-		if r.ID == "" {
-			return fmt.Errorf("rule missing id")
+	for _, l := range f.Logic {
+		if l.ID == "" {
+			return fmt.Errorf("logic missing id")
 		}
-		if r.AppliesTo == "" {
-			return fmt.Errorf("rule %s: applies_to is required", r.ID)
+		if l.AppliesTo == "" {
+			return fmt.Errorf("logic %s: applies_to is required", l.ID)
 		}
-		model.Rules = append(model.Rules, r)
+		model.Logic = append(model.Logic, l)
 	}
 	return nil
 }
@@ -361,15 +396,15 @@ type actionsFile struct {
 }
 
 type rawAction struct {
-	ID          string         `yaml:"id"`
-	Name        string         `yaml:"name"`
-	Alias       string         `yaml:"alias,omitempty"`
-	ActionType  string         `yaml:"action_type,omitempty"`
-	OwnerModule string         `yaml:"owner_module,omitempty"`
-	Description string         `yaml:"description,omitempty"`
-	InputSchema map[string]any `yaml:"input_schema,omitempty"`
+	ID           string         `yaml:"id"`
+	Name         string         `yaml:"name"`
+	Alias        string         `yaml:"alias,omitempty"`
+	ActionType   string         `yaml:"action_type,omitempty"`
+	OwnerModule  string         `yaml:"owner_module,omitempty"`
+	Description  string         `yaml:"description,omitempty"`
+	InputSchema  map[string]any `yaml:"input_schema,omitempty"`
 	OutputSchema map[string]any `yaml:"output_schema,omitempty"`
-	Routing     map[string]any `yaml:"routing,omitempty"`
+	Routing      map[string]any `yaml:"routing,omitempty"`
 }
 
 func mergeActionsFile(b []byte, model *schema.OntologyModel) error {
@@ -406,9 +441,45 @@ func checkCrossRefs(m *schema.OntologyModel) error {
 			return fmt.Errorf("relation %q: target_entity %q not declared", r.Type, r.TargetEntity)
 		}
 	}
-	for _, ru := range m.Rules {
-		if _, ok := m.EntityTypes[ru.AppliesTo]; !ok {
-			return fmt.Errorf("rule %q: applies_to %q not declared as entity_type", ru.ID, ru.AppliesTo)
+	logicIDs := map[string]struct{}{}
+	for _, l := range m.Logic {
+		logicIDs[l.ID] = struct{}{}
+		if _, ok := m.EntityTypes[l.AppliesTo]; !ok {
+			return fmt.Errorf("logic %q: applies_to %q not declared as entity_type", l.ID, l.AppliesTo)
+		}
+	}
+	// 属性来历闭合: derived→logic_ref / sourced→source_ref / field_map 落 binds_entity 属性
+	for ename, et := range m.EntityTypes {
+		bindingKeys := map[string]schema.SourceBindingDef{}
+		for _, bs := range et.BoundSources {
+			bindingKeys[bs.Key] = bs
+		}
+		for pname, pd := range et.Properties {
+			switch pd.Supply.Kind {
+			case schema.SupplyDerived:
+				if ref := pd.Supply.Descriptor["logic_ref"]; ref != "" {
+					if _, ok := logicIDs[ref]; !ok {
+						return fmt.Errorf("property %s.%s: derived logic_ref %q not declared", ename, pname, ref)
+					}
+				}
+			case schema.SupplySourced:
+				if ref := pd.Supply.Descriptor["source_ref"]; ref != "" {
+					if _, ok := bindingKeys[ref]; !ok {
+						return fmt.Errorf("property %s.%s: sourced source_ref %q not in bound_sources", ename, pname, ref)
+					}
+				}
+			}
+		}
+		// field_map 的目标属性必须是 binds_entity 的属性(单对象约束 I1/I2)
+		for _, bs := range et.BoundSources {
+			if bs.BindsEntity != ename {
+				return fmt.Errorf("entity %s: bound_source %q binds_entity %q != owning entity (single-object constraint)", ename, bs.Key, bs.BindsEntity)
+			}
+			for src, dst := range bs.FieldMap {
+				if _, ok := et.Properties[dst]; !ok {
+					return fmt.Errorf("entity %s: bound_source %q field_map %q→%q target not a property", ename, bs.Key, src, dst)
+				}
+			}
 		}
 	}
 	return nil
