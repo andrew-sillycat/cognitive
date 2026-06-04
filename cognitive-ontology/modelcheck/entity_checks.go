@@ -111,6 +111,15 @@ func checkPropertySupply(ename string, et *schema.EntityTypeDef, logicIDs map[st
 }
 
 // checkBoundSources 校验单对象约束 I1/I2 与 field_map/identity_map 闭合。
+//
+// location 约定：每条 issue 的 location 末段精确定位到 binding 表单字段，供前端
+// 声明式映射编辑器逐项红框高亮（I-007）。形态：
+//
+//	entity.{E}.bound_source.{key}                       binding 级（key 缺失时退化为 entity.{E}）
+//	entity.{E}.bound_source.{key}.provider_type         provider_type 字段
+//	entity.{E}.bound_source.{key}.binds_entity          binds_entity 字段
+//	entity.{E}.bound_source.{key}.field_map.{src}       field_map 某源字段行
+//	entity.{E}.bound_source.{key}.identity_map.{idf}    identity_map 某目标 identity 字段
 func checkBoundSources(ename string, et *schema.EntityTypeDef, r *ModelValidationReport) {
 	for _, bs := range et.BoundSources {
 		loc := fmt.Sprintf("entity.%s.bound_source.%s", ename, bs.Key)
@@ -120,19 +129,19 @@ func checkBoundSources(ename string, et *schema.EntityTypeDef, r *ModelValidatio
 		switch bs.ProviderType {
 		case "", schema.ProviderSystem, schema.ProviderExpert:
 		default:
-			r.add(SeverityError, "binding.provider_invalid", loc, "provider_type %q must be system or expert", bs.ProviderType)
+			r.add(SeverityError, "binding.provider_invalid", loc+".provider_type", "provider_type %q must be system or expert", bs.ProviderType)
 		}
 		// 单对象约束：binds_entity 必须等于属主实体（空视为默认绑定到属主，合法）。
 		if bs.BindsEntity != "" && bs.BindsEntity != ename {
-			r.add(SeverityError, "binding.cross_entity", loc, "binds_entity %q != owning entity %q (single-object constraint I1/I2)", bs.BindsEntity, ename)
+			r.add(SeverityError, "binding.cross_entity", loc+".binds_entity", "binds_entity %q != owning entity %q (single-object constraint I1/I2)", bs.BindsEntity, ename)
 		}
-		// field_map 目标必须是属主实体的属性。
+		// field_map 目标必须是属主实体的属性。location 定位到出错的源字段行。
 		for src, dst := range bs.FieldMap {
 			if _, ok := et.Properties[dst]; !ok {
-				r.add(SeverityError, "binding.field_map_dangling", loc, "field_map %q→%q target is not a property of %s", src, dst, ename)
+				r.add(SeverityError, "binding.field_map_dangling", loc+".field_map."+src, "field_map %q→%q target is not a property of %s", src, dst, ename)
 			}
 		}
-		// identity_map 目标应覆盖 identity_fields。
+		// identity_map 目标应覆盖 identity_fields。location 定位到未覆盖的 identity 字段。
 		mapped := make(map[string]struct{}, len(bs.IdentityMap))
 		for _, dst := range bs.IdentityMap {
 			mapped[dst] = struct{}{}
@@ -140,7 +149,7 @@ func checkBoundSources(ename string, et *schema.EntityTypeDef, r *ModelValidatio
 		if len(bs.IdentityMap) > 0 {
 			for _, idf := range et.IdentityFields {
 				if _, ok := mapped[idf]; !ok {
-					r.add(SeverityWarning, "binding.identity_map_gap", loc, "identity_map does not cover identity field %q", idf)
+					r.add(SeverityWarning, "binding.identity_map_gap", loc+".identity_map."+idf, "identity_map does not cover identity field %q", idf)
 				}
 			}
 		}

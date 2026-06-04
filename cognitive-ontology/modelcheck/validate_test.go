@@ -121,6 +121,57 @@ func TestValidateModel_FieldMapOutOfBounds(t *testing.T) {
 	}
 }
 
+// TestValidateMapping_LocationIsFieldPrecise 保证 binding 体检 issue 的 location 末段精确
+// 定位到表单字段，供前端声明式映射编辑器逐项红框高亮（I-007）。
+func TestValidateMapping_LocationIsFieldPrecise(t *testing.T) {
+	et := &schema.EntityTypeDef{
+		IdentityFields: []string{"code"},
+		Properties:     map[string]schema.PropertyDef{"code": {Type: "string"}},
+	}
+	binding := &schema.SourceBindingDef{
+		Key:          "crm",
+		ProviderType: schema.ProviderSystem,
+		BindsEntity:  "Dealer",
+		FieldMap:     map[string]string{"src_extra": "nonexistent_prop"},
+		IdentityMap:  map[string]string{"src_code": "name"}, // 不覆盖 identity field code
+	}
+	r := ValidateMapping("Dealer", et, binding)
+
+	locByCode := map[string]string{}
+	for _, i := range r.Issues {
+		locByCode[i.Code] = i.Location
+	}
+	if got, want := locByCode["binding.field_map_dangling"], "entity.Dealer.bound_source.crm.field_map.src_extra"; got != want {
+		t.Fatalf("field_map_dangling location: got %q want %q", got, want)
+	}
+	if got, want := locByCode["binding.identity_map_gap"], "entity.Dealer.bound_source.crm.identity_map.code"; got != want {
+		t.Fatalf("identity_map_gap location: got %q want %q", got, want)
+	}
+}
+
+func TestValidateMapping_ProviderAndCrossEntityLocations(t *testing.T) {
+	et := &schema.EntityTypeDef{
+		IdentityFields: []string{"code"},
+		Properties:     map[string]schema.PropertyDef{"code": {Type: "string"}},
+	}
+	binding := &schema.SourceBindingDef{
+		Key:          "crm",
+		ProviderType: "bogus",
+		BindsEntity:  "OtherEntity",
+	}
+	r := ValidateMapping("Dealer", et, binding)
+	locByCode := map[string]string{}
+	for _, i := range r.Issues {
+		locByCode[i.Code] = i.Location
+	}
+	if got, want := locByCode["binding.provider_invalid"], "entity.Dealer.bound_source.crm.provider_type"; got != want {
+		t.Fatalf("provider_invalid location: got %q want %q", got, want)
+	}
+	if got, want := locByCode["binding.cross_entity"], "entity.Dealer.bound_source.crm.binds_entity"; got != want {
+		t.Fatalf("cross_entity location: got %q want %q", got, want)
+	}
+}
+
 func TestValidateBytes_ParsesYAML(t *testing.T) {
 	yaml := []byte(`
 version: "1.0"
