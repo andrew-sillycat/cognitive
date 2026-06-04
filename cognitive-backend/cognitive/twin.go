@@ -223,10 +223,9 @@ func semanticRoleFor(domain string) string {
 	}
 }
 
+// sourceCountFor Phase 1：本体实例库覆盖全部已声明 EntityType，故每个节点恒有 1 个来源。
+// 不随 instance_count 归零，与 deriveSourceCoverage 全量覆盖保持一致（I-002）。
 func sourceCountFor(node TwinNode) int {
-	if node.InstanceCount == 0 {
-		return 0
-	}
 	return 1
 }
 
@@ -258,18 +257,17 @@ func deriveHomeScenarios(graph *TwinGraph) []HomeScenarioSummary {
 	return result
 }
 
+// deriveSourceCoverage Phase 1 把本体实例库作为唯一来源，覆盖全部已声明 EntityType。
+// 不按 instance_count 过滤：业务大盘要求哪怕零实例/低覆盖也返回完整骨架，不塌空态（I-002）。
 func deriveSourceCoverage(graph *TwinGraph) []SourceCoverageView {
+	if len(graph.Nodes) == 0 {
+		return []SourceCoverageView{}
+	}
 	covered := make([]string, 0, len(graph.Nodes))
 	instances := 0
 	for _, node := range graph.Nodes {
-		if node.InstanceCount == 0 {
-			continue
-		}
 		covered = append(covered, node.EntityType)
 		instances += node.InstanceCount
-	}
-	if len(covered) == 0 {
-		return nil
 	}
 	return []SourceCoverageView{{
 		ID:                 "source_ontology_registry",

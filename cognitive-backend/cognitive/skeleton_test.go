@@ -484,3 +484,38 @@ relations:
 		t.Fatalf("cognitive_domain = %q", cards[0].CognitiveDomain)
 	}
 }
+
+// I-002（Gemini → Opus）：业务大盘要求哪怕零实例/低覆盖，HomeTwinView 仍返回完整骨架，
+// 不塌空态。锁定零实例下 nodes/edges/sources 全非空、source_count 不归零。
+func TestHomeTwinViewNeverCollapsesOnEmptyRegistry(t *testing.T) {
+	model := newTestModel()
+	// 空 fakeOAG：所有 EntityType 实例数为 0。
+	service := NewTwinService(staticSnapshot{model: model}, &fakeOAG{})
+
+	view, err := service.GetHomeTwinView(context.Background(), GetHomeTwinViewRequest{TenantID: "t-empty"})
+	if err != nil {
+		t.Fatalf("GetHomeTwinView() error = %v", err)
+	}
+	if len(view.Nodes) != len(model.EntityTypes) {
+		t.Fatalf("nodes must cover all EntityTypes even at 0 instances: got %d want %d", len(view.Nodes), len(model.EntityTypes))
+	}
+	if len(view.Edges) != len(model.Relations) {
+		t.Fatalf("edges must cover all Relations even at 0 instances: got %d want %d", len(view.Edges), len(model.Relations))
+	}
+	if view.Stats.Instances != 0 {
+		t.Fatalf("expected 0 instances, got %d", view.Stats.Instances)
+	}
+	// 关键：零实例时 sources 不得塌成 nil/空，本体实例库恒覆盖全部 EntityType。
+	if len(view.Sources) == 0 {
+		t.Fatal("sources must be non-empty at 0 instances (I-002)")
+	}
+	if got := len(view.Sources[0].CoveredEntityTypes); got != len(model.EntityTypes) {
+		t.Fatalf("ontology-registry source must cover all EntityTypes: got %d want %d", got, len(model.EntityTypes))
+	}
+	// 每个节点 source_count 恒 >=1，不随零实例归零。
+	for _, n := range view.Nodes {
+		if n.SourceCount < 1 {
+			t.Fatalf("node %s source_count must be >=1 at 0 instances, got %d", n.ID, n.SourceCount)
+		}
+	}
+}
