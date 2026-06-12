@@ -32,6 +32,17 @@ func NewAnalysisEngine(snapshot SnapshotProvider, oagClient OAGClient) AnalysisE
 	}
 }
 
+// NewAnalysisEngineWithTwin 允许注入已配置的 TwinService（含 DataSupply/BindingStore）。
+func NewAnalysisEngineWithTwin(twin *TwinService, snapshot SnapshotProvider, oagClient OAGClient) AnalysisEngine {
+	return &analysisEngine{
+		twin:               twin,
+		scenario:           NewScenarioService(snapshot, oagClient),
+		instance:           NewInstanceService(snapshot, oagClient),
+		capability:         NewCapabilityService(snapshot, oagClient),
+		platformCapability: NewPlatformCapabilityService(snapshot, oagClient),
+	}
+}
+
 func (e *analysisEngine) GetHomeTwinView(ctx context.Context, req GetHomeTwinViewRequest) (*HomeTwinView, error) {
 	return e.twin.GetHomeTwinView(ctx, req)
 }

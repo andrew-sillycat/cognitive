@@ -10,28 +10,6 @@ import (
 	"dintal.io/ontology/modelcheck"
 )
 
-// GET /api/cognitive/entity-types/{entityType}/source-coverage
-// 来源供给覆盖只读聚合：按 EntityType 聚合属性来历轴 × binding 覆盖 + 缺口。
-func (s *server) handleEntityTypeSourceCoverage(w http.ResponseWriter, r *http.Request) {
-	if r.Method != http.MethodGet {
-		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
-		return
-	}
-	if s.deps.SourceSupply == nil {
-		http.Error(w, "source supply service not configured", http.StatusServiceUnavailable)
-		return
-	}
-	rest := strings.TrimPrefix(r.URL.Path, "/api/cognitive/entity-types/")
-	idx := strings.Index(rest, "/source-coverage")
-	if idx <= 0 {
-		http.Error(w, "entity_type is required", http.StatusBadRequest)
-		return
-	}
-	entityType := rest[:idx]
-	view, err := s.deps.SourceSupply.GetSourceCoverage(r.Context(), entityType)
-	writeMappingResponse(w, view, err)
-}
-
 // POST /api/cognitive/model/validate
 // Body: 模型草案（YAML 或 JSON，YAML 是 JSON 超集，统一走 modelcheck.ValidateBytes）。
 // 无状态草案体检：返回聚合的完善性 issue 清单（不在首错处中断）。

@@ -88,14 +88,21 @@ func (s *server) handleCognitiveCapability(w http.ResponseWriter, r *http.Reques
 // GET /api/cognitive/entities/{entity_type}/{entity_id}/neighborhood
 // GET /api/cognitive/entities/{entity_type}/{entity_id}/evidence
 func (s *server) handleCognitiveEntity(w http.ResponseWriter, r *http.Request) {
-	if r.Method != http.MethodGet {
-		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
-		return
-	}
 	path := strings.TrimPrefix(r.URL.Path, "/api/cognitive/entities/")
 	parts := strings.Split(strings.Trim(path, "/"), "/")
 	if len(parts) < 2 {
 		http.Error(w, "entity_type and entity_id are required", http.StatusBadRequest)
+		return
+	}
+
+	// 检查是否是 assets 子路由（支持 GET + POST）
+	if len(parts) >= 3 && parts[2] == "assets" {
+		s.handleAssets(w, r)
+		return
+	}
+
+	if r.Method != http.MethodGet {
+		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
 		return
 	}
 	entityType, entityID := parts[0], parts[1]

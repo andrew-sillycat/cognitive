@@ -1,0 +1,76 @@
+package cognitive
+
+import (
+	"context"
+	"fmt"
+)
+
+// CognitionOverlay 认知卡片轻量覆盖（PATCH 端点持久化）。
+// 不修改本体模型本身，只覆盖展示层属性（description、display_order）。
+type CognitionOverlay struct {
+	Key          string  `json:"key"`
+	Description  *string `json:"description,omitempty"`
+	DisplayOrder *int    `json:"display_order,omitempty"`
+}
+
+// CognitionOverlayStore 认知覆盖持久化接口。Phase 1 可用内存实现。
+type CognitionOverlayStore interface {
+	GetOverlays(ctx context.Context, entityType string) (map[string]*CognitionOverlay, error)
+	UpsertOverlay(ctx context.Context, entityType string, o *CognitionOverlay) error
+}
+
+// CognitionProposal 新增认知提案（待 DA 审批）。
+type CognitionProposal struct {
+	Key              string            `json:"key"`
+	Label            string            `json:"label"`
+	Type             string            `json:"type"`
+	Level            string            `json:"level"`
+	Description      string            `json:"description"`
+	IsIdentityField  bool              `json:"is_identity_field"`
+	SourceBindingKey string            `json:"source_binding_key,omitempty"`
+	IdentityMap      map[string]string `json:"identity_map,omitempty"`
+	FieldMap         map[string]string `json:"field_map,omitempty"`
+}
+
+// CognitionProposalStore 认知提案持久化接口。Phase 1 可用内存实现。
+type CognitionProposalStore interface {
+	Create(ctx context.Context, entityType string, p *CognitionProposal) (approvalID string, err error)
+}
+
+// MemOverlayStore 内存实现 — 开发/测试用。
+type MemOverlayStore struct {
+	data map[string]map[string]*CognitionOverlay // entityType → key → overlay
+}
+
+func NewMemOverlayStore() *MemOverlayStore {
+	return &MemOverlayStore{data: make(map[string]map[string]*CognitionOverlay)}
+}
+
+func (m *MemOverlayStore) GetOverlays(_ context.Context, entityType string) (map[string]*CognitionOverlay, error) {
+	if m.data[entityType] == nil {
+		return map[string]*CognitionOverlay{}, nil
+	}
+	return m.data[entityType], nil
+}
+
+func (m *MemOverlayStore) UpsertOverlay(_ context.Context, entityType string, o *CognitionOverlay) error {
+	if m.data[entityType] == nil {
+		m.data[entityType] = make(map[string]*CognitionOverlay)
+	}
+	m.data[entityType][o.Key] = o
+	return nil
+}
+
+// MemProposalStore 内存实现 — 开发/测试用。
+type MemProposalStore struct {
+	seq int
+}
+
+func NewMemProposalStore() *MemProposalStore {
+	return &MemProposalStore{}
+}
+
+func (m *MemProposalStore) Create(_ context.Context, _ string, _ *CognitionProposal) (string, error) {
+	m.seq++
+	return fmt.Sprintf("approval-mem-%03d", m.seq), nil
+}

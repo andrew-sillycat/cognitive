@@ -16,15 +16,25 @@ import (
 
 // Deps 装配 HTTP 处理所需的服务层依赖。由宿主构造后传入 NewHandler。
 type Deps struct {
-	Skeleton     *cognitive.SkeletonService
-	Instance     *cognitive.InstanceService
-	Twin         *cognitive.TwinService
-	Analysis     cognitive.AnalysisEngine
-	Ask          *cognitive.AskService
-	Mapping      *cognitive.MappingService
-	SourceSupply *cognitive.SourceSupplyService
-	ModelDomain  string
-	ModelVersion string
+	Skeleton        *cognitive.SkeletonService
+	Instance        *cognitive.InstanceService
+	Twin            *cognitive.TwinService
+	Analysis        cognitive.AnalysisEngine
+	Ask             *cognitive.AskService
+	Mapping         *cognitive.MappingService
+	SourceSupply    *cognitive.SourceSupplyService
+	MetaModel       *cognitive.MetaModelService
+	BusinessMap     *cognitive.BusinessMapService
+	EntityWorkbench *cognitive.EntityWorkbenchService
+	DataSource      *cognitive.DataSourceService
+	InstanceGraph   *cognitive.InstanceGraphService
+	DataSupply      *cognitive.DataSupplyService
+	Asset           *cognitive.AssetService
+	CapEngine       *cognitive.CapabilityEngine
+	AIFoundation    *cognitive.AIFoundationService
+	GraphTraverse   *cognitive.GraphTraverseService
+	ModelDomain     string
+	ModelVersion    string
 }
 
 type server struct {
@@ -47,7 +57,27 @@ func NewHandler(deps Deps) http.Handler {
 	mux.HandleFunc("/api/cognitive/instance/", s.handleInstance)
 	mux.HandleFunc("/api/cognitive/model/validate", s.handleModelValidate)
 	mux.HandleFunc("/api/cognitive/model/", s.handleModelBindings)
-	mux.HandleFunc("/api/cognitive/entity-types/", s.handleEntityTypeSourceCoverage)
+	mux.HandleFunc("/api/cognitive/data-sources", s.handleDataSources)
+	mux.HandleFunc("/api/cognitive/data-sources/", s.handleDataSourceSchema)
+	mux.HandleFunc("/api/cognitive/instance-graph", s.handleInstanceGraph)
+	mux.HandleFunc("/api/cognitive/datasources/summary", s.handleDatasourcesSummary)
+	mux.HandleFunc("/api/cognitive/datasources", s.handleDatasources)
+	mux.HandleFunc("/api/cognitive/datasources/", s.handleDatasourcesDetail)
+	mux.HandleFunc("/api/cognitive/capability/route", s.handleCapabilityRoute)
+	mux.HandleFunc("/api/cognitive/capability/action", s.handleCapabilityAction)
+	mux.HandleFunc("/api/cognitive/ai-foundation/", s.handleAIFoundation)
+	mux.HandleFunc("/api/cognitive/ai-foundation", s.handleAIFoundation)
+	mux.HandleFunc("/api/cognitive/entity-types", s.handleEntityTypesRoot)
+	mux.HandleFunc("/api/cognitive/entity-types/", s.handleEntityTypes)
+	mux.HandleFunc("/api/cognitive/meta-models", s.handleMetaModels)
+	mux.HandleFunc("/api/cognitive/meta-models/", s.handleMetaModelDetail)
+	mux.HandleFunc("/api/cognitive/meta-models-topology", s.handleMetaModelTopology)
+	mux.HandleFunc("/api/cognitive/business-map/summary", s.handleBusinessMapSummary)
+	mux.HandleFunc("/api/cognitive/business-map/entities", s.handleBusinessMapEntities)
+	mux.HandleFunc("/api/cognitive/business-map/relations", s.handleBusinessMapRelations)
+	mux.HandleFunc("/api/cognitive/business-map/logics", s.handleBusinessMapLogics)
+	mux.HandleFunc("/api/cognitive/business-map/actions", s.handleBusinessMapActions)
+	mux.HandleFunc("/api/cognitive/graph/traverse", s.handleGraphTraverse)
 	mux.HandleFunc("/api/ask", s.handleAsk)
 	return mux
 }

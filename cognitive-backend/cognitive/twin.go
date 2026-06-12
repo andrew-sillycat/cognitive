@@ -53,13 +53,22 @@ type TwinGraph struct {
 // TwinService 首页业务孪生服务。
 //
 // 数据来源严格按 §1.6：L0 走 SnapshotProvider，L1 计数走 OAG（不直读 MySQL）。
+// sources 数据走 DataSupplyStore + BindingStore（真实数据源注册 + 实体映射）。
 type TwinService struct {
-	snapshot SnapshotProvider
-	oag      OAGClient
+	snapshot   SnapshotProvider
+	oag        OAGClient
+	dataSupply DataSupplyStore
+	bindings   BindingStore
 }
 
 func NewTwinService(snapshot SnapshotProvider, oagClient OAGClient) *TwinService {
 	return &TwinService{snapshot: snapshot, oag: oagClient}
+}
+
+// SetDataSupply 注入数据供给 store，用于生成真实 sources 列表。可选：不设则退化为 Phase 1 硬编码。
+func (s *TwinService) SetDataSupply(ds DataSupplyStore, bs BindingStore) {
+	s.dataSupply = ds
+	s.bindings = bs
 }
 
 // GetTwinGraph 拼装首页孪生总览图。
@@ -158,7 +167,7 @@ func (s *TwinService) GetHomeTwinView(ctx context.Context, req GetHomeTwinViewRe
 		Nodes:     make([]HomeTwinNode, 0, len(graph.Nodes)),
 		Edges:     make([]HomeTwinEdge, 0, len(graph.Edges)),
 		Scenarios: deriveHomeScenarios(graph),
-		Sources:   deriveSourceCoverage(graph),
+		Sources:   s.deriveSourceCoverageFromStore(ctx, graph),
 	}
 
 	for _, stat := range graph.DomainStats {
@@ -170,20 +179,17 @@ func (s *TwinService) GetHomeTwinView(ctx context.Context, req GetHomeTwinViewRe
 	}
 
 	for _, node := range graph.Nodes {
+		quality := deriveNodeQuality(node)
 		view.Nodes = append(view.Nodes, HomeTwinNode{
 			ID:            node.EntityType,
 			Label:         firstNonEmpty(node.Alias, node.EntityType),
-			Domain:        node.CognitiveDomain,
+			Domain:        firstNonEmpty(node.CognitiveDomain, "_unspecified"),
 			SemanticRole:  semanticRoleFor(node.CognitiveDomain),
 			InstanceCount: node.InstanceCount,
-			SourceCount:   sourceCountFor(node),
+			SourceCount:   s.sourceCountForEntity(ctx, node.EntityType),
 			PropertyCount: node.PropertyCount,
 			RelationCount: node.RelationCount,
-			Quality: HomeTwinQuality{
-				Verified:   node.InstanceCount,
-				Unverified: 0,
-				Rejected:   0,
-			},
+			Quality:       quality,
 		})
 	}
 
@@ -194,6 +200,7 @@ func (s *TwinService) GetHomeTwinView(ctx context.Context, req GetHomeTwinViewRe
 			Target:        edge.Target,
 			RelationType:  edge.RelationType,
 			Label:         firstNonEmpty(edge.Alias, edge.RelationType),
+			Quality:       "healthy",
 			RelationCount: 0,
 		})
 	}
@@ -223,10 +230,22 @@ func semanticRoleFor(domain string) string {
 	}
 }
 
-// sourceCountFor Phase 1：本体实例库覆盖全部已声明 EntityType，故每个节点恒有 1 个来源。
-// 不随 instance_count 归零，与 deriveSourceCoverage 全量覆盖保持一致（I-002）。
-func sourceCountFor(node TwinNode) int {
-	return 1
+// sourceCountForEntity 根据 BindingStore 返回该 EntityType 绑定的实际数据源数量。
+// 无 BindingStore 时退化为 Phase 1 行为（恒 1）。
+func (s *TwinService) sourceCountForEntity(ctx context.Context, entityType string) int {
+	if s.bindings == nil {
+		return 1
+	}
+	bindings, _ := s.bindings.ListBindings(ctx, entityType)
+	if len(bindings) == 0 {
+		return 0
+	}
+	// 按 key 去重（同一数据源只算一次）
+	seen := map[string]struct{}{}
+	for _, b := range bindings {
+		seen[b.Key] = struct{}{}
+	}
+	return len(seen)
 }
 
 func deriveHomeScenarios(graph *TwinGraph) []HomeScenarioSummary {
@@ -257,9 +276,92 @@ func deriveHomeScenarios(graph *TwinGraph) []HomeScenarioSummary {
 	return result
 }
 
-// deriveSourceCoverage Phase 1 把本体实例库作为唯一来源，覆盖全部已声明 EntityType。
-// 不按 instance_count 过滤：业务大盘要求哪怕零实例/低覆盖也返回完整骨架，不塌空态（I-002）。
-func deriveSourceCoverage(graph *TwinGraph) []SourceCoverageView {
+// deriveSourceCoverageFromStore 从 DataSupplyStore 加载真实注册数据源，
+// 结合 BindingStore 计算每个数据源覆盖了哪些 EntityType。
+// 无 DataSupplyStore 时退化为 Phase 1 硬编码（本体实例库）。
+func (s *TwinService) deriveSourceCoverageFromStore(ctx context.Context, graph *TwinGraph) []SourceCoverageView {
+	if s.dataSupply == nil {
+		return deriveSourceCoverageFallback(graph)
+	}
+
+	sources, err := s.dataSupply.ListAll(ctx)
+	if err != nil || len(sources) == 0 {
+		return deriveSourceCoverageFallback(graph)
+	}
+
+	// 构建 sourceID → 覆盖的 entityTypes 映射（从 BindingStore 反查）
+	sourceEntityMap := map[string][]string{} // datasource_id → []entity_type
+	if s.bindings != nil {
+		// 建立 source name → source ID 索引
+		sourceNameIndex := map[string]string{}
+		for _, src := range sources {
+			sourceNameIndex[src.Name] = src.ID
+		}
+
+		for _, node := range graph.Nodes {
+			bindings, _ := s.bindings.ListBindings(ctx, node.EntityType)
+			for _, b := range bindings {
+				// 通过 descriptor["source"] 匹配到注册数据源的 name
+				if srcName, ok := b.Descriptor["source"]; ok {
+					if srcID, found := sourceNameIndex[srcName]; found {
+						sourceEntityMap[srcID] = append(sourceEntityMap[srcID], node.EntityType)
+					}
+				}
+			}
+		}
+	}
+
+	// 按注册数据源生成 sources 列表
+	result := make([]SourceCoverageView, 0, len(sources))
+	for _, src := range sources {
+		covered := sourceEntityMap[src.ID]
+		if covered == nil {
+			covered = []string{}
+		}
+		var primaryFeed *string
+		if len(covered) > 0 {
+			primaryFeed = &covered[0]
+		}
+
+		// 从 objects 算实例近似数（取 fields 总数作为 schema 面积指标）
+		instances := 0
+		for _, node := range graph.Nodes {
+			for _, et := range covered {
+				if node.EntityType == et {
+					instances += node.InstanceCount
+					break
+				}
+			}
+		}
+
+		health := "healthy"
+		if src.Status == "err" {
+			health = "error"
+		} else if src.Status == "pending" {
+			health = "pending"
+		}
+
+		providerType := src.Type
+		if src.Category != "" {
+			providerType = src.Category + " · " + src.Type
+		}
+
+		result = append(result, SourceCoverageView{
+			ID:                 src.ID,
+			Name:               src.Name,
+			ProviderType:       providerType,
+			Health:             health,
+			CoveredEntityTypes: covered,
+			PrimaryFeed:        primaryFeed,
+			EntityTypes:        len(covered),
+			Instances:          instances,
+		})
+	}
+	return result
+}
+
+// deriveSourceCoverageFallback Phase 1 退化：无 DataSupplyStore 时返回本体实例库。
+func deriveSourceCoverageFallback(graph *TwinGraph) []SourceCoverageView {
 	if len(graph.Nodes) == 0 {
 		return []SourceCoverageView{}
 	}
@@ -269,13 +371,31 @@ func deriveSourceCoverage(graph *TwinGraph) []SourceCoverageView {
 		covered = append(covered, node.EntityType)
 		instances += node.InstanceCount
 	}
+	var primaryFeed *string
+	if len(covered) > 0 {
+		primaryFeed = &covered[0]
+	}
 	return []SourceCoverageView{{
 		ID:                 "source_ontology_registry",
 		Name:               "本体实例库",
+		ProviderType:       "system · 内置",
+		Health:             "healthy",
 		CoveredEntityTypes: covered,
+		PrimaryFeed:        primaryFeed,
 		EntityTypes:        len(covered),
 		Instances:          instances,
 	}}
+}
+
+// deriveNodeQuality 从节点统计推导健康状态字符串。
+func deriveNodeQuality(node TwinNode) string {
+	if node.InstanceCount > 0 {
+		return "healthy"
+	}
+	if node.PropertyCount > 0 {
+		return "structure_defined"
+	}
+	return "missing"
 }
 
 func entityTypesByDomain(nodes []TwinNode, domain string) []string {

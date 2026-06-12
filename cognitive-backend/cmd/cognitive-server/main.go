@@ -108,16 +108,52 @@ func main() {
 	// cmd 只做装配 + 宿主关切（健康检查、页面 serving），不持有业务 handler。
 	// 单个 BindingStore 实例供 Mapping 与 SourceSupply 复用，避免两 service 的 store 行为分叉。
 	bindingStore := mysqlstore.NewBindingStore(db)
+	overlayStore := cognitive.NewMemOverlayStore()
+	proposalStore := cognitive.NewMemProposalStore()
+	schemaCache := cognitive.NewMemSchemaCache()
+	entityTypeProposalStore := cognitive.NewMemEntityTypeProposalStore()
+
+	entityWorkbench := cognitive.NewEntityWorkbenchService(snap, oagClient, bindingStore, overlayStore, proposalStore)
+	entityWorkbench.SetEntityTypeProposalStore(entityTypeProposalStore)
+
+	dataSupplyStore := cognitive.NewMySQLDataSupplyStore(db)
+	if err := dataSupplyStore.SeedDucha(ctx); err != nil {
+		log.Printf("warning: seed ducha datasources: %v", err)
+	}
+	dataSupplyService := cognitive.NewDataSupplyService(dataSupplyStore, snap, bindingStore)
+
+	assetStore := cognitive.NewMemAssetStore()
+	assetService := cognitive.NewAssetService(snap, assetStore)
+
+	capRunStore := cognitive.NewMemCapabilityRunStore()
+	capEngine := cognitive.NewCapabilityEngine(snap, oagClient, capRunStore)
+
+	aiFoundation := cognitive.NewAIFoundationService()
+
+	graphTraverse := cognitive.NewGraphTraverseService(oagClient)
+
+	twinService := newTwinService(snap, oagClient, dataSupplyStore, bindingStore)
+
 	cognitiveHandler := transport.NewHandler(transport.Deps{
-		Skeleton:     cognitive.NewSkeletonService(snap, oagClient),
-		Instance:     cognitive.NewInstanceService(snap, oagClient),
-		Twin:         cognitive.NewTwinService(snap, oagClient),
-		Analysis:     cognitive.NewAnalysisEngine(snap, oagClient),
-		Ask:          cognitive.NewAskService(engine, agentopsClient, qaIndex),
-		Mapping:      cognitive.NewMappingService(snap, bindingStore, model.Version),
-		SourceSupply: cognitive.NewSourceSupplyService(snap, bindingStore),
-		ModelDomain:  model.Domain,
-		ModelVersion: model.Version,
+		Skeleton:        cognitive.NewSkeletonService(snap, oagClient),
+		Instance:        cognitive.NewInstanceService(snap, oagClient),
+		Twin:            twinService,
+		Analysis:        cognitive.NewAnalysisEngineWithTwin(twinService, snap, oagClient),
+		Ask:             cognitive.NewAskService(engine, agentopsClient, qaIndex),
+		Mapping:         cognitive.NewMappingService(snap, bindingStore, model.Version),
+		SourceSupply:    cognitive.NewSourceSupplyService(snap, bindingStore),
+		MetaModel:       cognitive.NewMetaModelService(snap),
+		BusinessMap:     cognitive.NewBusinessMapService(snap, oagClient, bindingStore),
+		EntityWorkbench: entityWorkbench,
+		DataSource:      cognitive.NewDataSourceService(snap, bindingStore, schemaCache),
+		InstanceGraph:   cognitive.NewInstanceGraphService(snap, oagClient, bindingStore),
+		DataSupply:      dataSupplyService,
+		Asset:           assetService,
+		CapEngine:       capEngine,
+		AIFoundation:    aiFoundation,
+		GraphTraverse:   graphTraverse,
+		ModelDomain:     model.Domain,
+		ModelVersion:    model.Version,
 	})
 
 	mux := http.NewServeMux()
@@ -210,4 +246,10 @@ func servePage(w http.ResponseWriter, name string) {
 	}
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	w.Write(data)
+}
+
+func newTwinService(snap cognitive.SnapshotProvider, oagClient cognitive.OAGClient, ds cognitive.DataSupplyStore, bs cognitive.BindingStore) *cognitive.TwinService {
+	svc := cognitive.NewTwinService(snap, oagClient)
+	svc.SetDataSupply(ds, bs)
+	return svc
 }

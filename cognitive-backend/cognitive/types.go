@@ -137,15 +137,15 @@ type HomeTwinQuality struct {
 }
 
 type HomeTwinNode struct {
-	ID            string          `json:"id"`
-	Label         string          `json:"label"`
-	Domain        string          `json:"domain,omitempty"`
-	SemanticRole  string          `json:"semantic_role,omitempty"`
-	InstanceCount int             `json:"instance_count"`
-	SourceCount   int             `json:"source_count"`
-	PropertyCount int             `json:"property_count"`
-	RelationCount int             `json:"relation_count"`
-	Quality       HomeTwinQuality `json:"quality"`
+	ID            string `json:"id"`
+	Label         string `json:"label"`
+	Domain        string `json:"domain,omitempty"`
+	SemanticRole  string `json:"semantic_role,omitempty"`
+	InstanceCount int    `json:"instance_count"`
+	SourceCount   int    `json:"source_count"`
+	PropertyCount int    `json:"property_count"`
+	RelationCount int    `json:"relation_count"`
+	Quality       string `json:"quality"`
 }
 
 type HomeTwinEdge struct {
@@ -154,6 +154,7 @@ type HomeTwinEdge struct {
 	Target        string `json:"target"`
 	RelationType  string `json:"relation_type"`
 	Label         string `json:"label,omitempty"`
+	Quality       string `json:"quality,omitempty"`
 	RelationCount int    `json:"relation_count"`
 }
 
@@ -182,7 +183,10 @@ type HomeScenarioSummary struct {
 type SourceCoverageView struct {
 	ID                 string   `json:"id"`
 	Name               string   `json:"name"`
+	ProviderType       string   `json:"provider_type,omitempty"`
+	Health             string   `json:"health,omitempty"`
 	CoveredEntityTypes []string `json:"covered_entity_types"`
+	PrimaryFeed        *string  `json:"primary_feed"`
 	EntityTypes        int      `json:"entity_types"`
 	Instances          int      `json:"instances"`
 }
