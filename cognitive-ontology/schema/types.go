@@ -40,6 +40,14 @@ type CapabilityDef struct {
 	ID    string `yaml:"id"`
 	Name  string `yaml:"name"`
 	Alias string `yaml:"alias,omitempty"`
+	NLDefinition string `yaml:"natural_language_definition,omitempty"`
+
+	Activation   CapActivationDef     `yaml:"activation"`
+	Participants CapParticipantsDef   `yaml:"participants"`
+	ContextView  CapContextViewDef    `yaml:"context_view"`
+	Actions      []CapActionContract  `yaml:"action_contracts"`
+	Evidence     CapEvidenceSpec      `yaml:"evidence_spec"`
+	Learning     CapLearningConfig    `yaml:"learning"`
 }
 
 // EntityTypeDef 实体类型定义
@@ -79,11 +87,14 @@ const (
 type PropertyDef struct {
 	Type         string         `yaml:"type"`
 	Required     bool           `yaml:"required"`
-	Description  string         `yaml:"description"`
-	DisplayLabel string         `yaml:"display_label"`
-	Supply       SupplyDef      `yaml:"supply"`            // 来历轴: declared/sourced/derived/relational/stateful/none
-	Carrier      string         `yaml:"carrier,omitempty"` // inline=进语义层是事实; ref=只回钻
-	Shape        string         `yaml:"shape,omitempty"`   // point/windowed/series_ref/object_ref
+	Description  string         `yaml:"description"`          // Deprecated: 迁移到 Semantic.Description，保留兼容读取
+	DisplayLabel string         `yaml:"display_label"`        // Deprecated: 迁移到 Semantic.Alias，保留兼容读取
+	Scope        string         `yaml:"scope,omitempty"`      // instance(默认)/type — 实例级值 vs 类型级知识
+	Semantic     *SemanticDef   `yaml:"semantic,omitempty"`   // 语义身份（描述/AI用途/别名）
+	Supply       SupplyDef      `yaml:"supply"`               // 来历轴: declared/sourced/derived/relational/stateful/none
+	Carrier      string         `yaml:"carrier,omitempty"`    // inline=进语义层是事实; ref=只回钻
+	Shape        string         `yaml:"shape,omitempty"`      // point/windowed/series_ref/object_ref
+	AssetMeta    *AssetMetaDef  `yaml:"asset_meta,omitempty"` // type=asset_set 时必填
 	Searchable   bool           `yaml:"searchable,omitempty"`
 	Filterable   bool           `yaml:"filterable,omitempty"`
 	Sortable     bool           `yaml:"sortable,omitempty"`
@@ -92,11 +103,103 @@ type PropertyDef struct {
 	Validation   *ValidationDef `yaml:"validation,omitempty"`
 }
 
+// scope 常量
+const (
+	ScopeInstance = "instance" // 每个实例有独立值（默认）
+	ScopeType    = "type"     // 对该类型所有实例通用的知识
+)
+
+// SemanticDef 语义身份 — 供 OAG 查询路由和认知中心展示
+type SemanticDef struct {
+	Description     string `yaml:"description"`                // [必填] 业务描述 — 这条认知在业务中代表什么
+	AIUsage         string `yaml:"ai_usage,omitempty"`         // [可选] AI 用途 — Agent 拿这条认知做什么判断
+	Alias           string `yaml:"alias"`                      // [必填] 中文别名
+	EmbeddingCached bool   `yaml:"embedding_cached,omitempty"` // [系统字段] 是否已缓存 embedding
+}
+
+// AssetMetaDef 文件资产集合的结构定义 — type=asset_set 时必填
+type AssetMetaDef struct {
+	MediaType     string             `yaml:"media_type"`               // image/document/audio_video
+	SubProperties []AssetSubPropDef  `yaml:"sub_properties"`           // 子属性定义（至少1项）
+	Convention    *AssetConventionDef `yaml:"convention,omitempty"`     // 存储约定
+	Pipeline      *AssetPipelineDef  `yaml:"pipeline,omitempty"`       // 预处理管线配置
+}
+
+// AssetSubPropDef 资产集合的子属性（对应一个 tag/槽位）
+type AssetSubPropDef struct {
+	Key         string `yaml:"key"`                    // 子属性标识（如 front, contract），同时是文件名前缀
+	Label       string `yaml:"label"`                  // 中文标签
+	Description string `yaml:"description,omitempty"`  // 说明
+	Required    bool   `yaml:"required,omitempty"`     // 是否必填
+}
+
+// AssetConventionDef 存储路径约定
+type AssetConventionDef struct {
+	PathPattern    string   `yaml:"path_pattern,omitempty"`     // 如 /{source}/{entity_type}/{instance_id}/{key}/
+	FilePattern    string   `yaml:"file_pattern,omitempty"`     // 如 {key}.{ext}，伴随描述文件为 {key}.txt
+	MaxFilesPerKey int      `yaml:"max_files_per_key,omitempty"` // 每子属性上限，默认 1
+	MaxFileSize    string   `yaml:"max_file_size,omitempty"`    // 如 20MB
+	AcceptedFormats []string `yaml:"accepted_formats,omitempty"` // 如 [jpg, png, webp]
+}
+
+// AssetPipelineDef 预处理管线引用
+type AssetPipelineDef struct {
+	Template    string            `yaml:"template"`              // 管线模板标识（image_default/document_default/av_default）
+	Params      map[string]string `yaml:"params,omitempty"`      // 可覆盖参数
+	Schedule    *PipelineScheduleDef `yaml:"schedule,omitempty"` // 调度配置
+}
+
+// PipelineScheduleDef 管线调度
+type PipelineScheduleDef struct {
+	Trigger     string `yaml:"trigger"`               // event/cron/manual
+	CronExpr    string `yaml:"cron_expr,omitempty"`   // trigger=cron 时
+	Concurrency int    `yaml:"concurrency,omitempty"` // 并发上限，默认 5
+	Timeout     string `yaml:"timeout,omitempty"`     // 单文件超时，默认 30min
+}
+
+// AssetMediaType 常量
+const (
+	AssetMediaImage     = "image"
+	AssetMediaDocument  = "document"
+	AssetMediaAudioVideo = "audio_video"
+)
+
+// PipelineTrigger 常量
+const (
+	PipelineTriggerEvent  = "event"
+	PipelineTriggerCron   = "cron"
+	PipelineTriggerManual = "manual"
+)
+
 // SupplyDef 来历轴 — 值/事理由谁供给,本质是变更权威。
 type SupplyDef struct {
 	Kind       string            `yaml:"kind"`                 // property: declared/sourced/derived/relational/stateful/none; logic: declared/expert/learned/sourced
 	Descriptor map[string]string `yaml:"descriptor,omitempty"` // 按 kind 取一支,一律是指针/值: declared_value/source_ref/logic_ref/relates_to/state_machine_ref 或 expert 归属字段
+	Schedule   *SupplyScheduleDef `yaml:"schedule,omitempty"`  // [P2] 调度声明 — 仅 kind=sourced 时有效
 }
+
+// SupplyScheduleDef 供给调度声明 — "多久刷一次"的业务期望
+type SupplyScheduleDef struct {
+	Frequency string `yaml:"frequency"`            // realtime/5min/15min/hourly/6h/daily/weekly
+	SyncMode  string `yaml:"sync_mode,omitempty"`  // incremental/full — 仅 shape=point 时有效
+}
+
+// SupplyFrequency 常量
+const (
+	FreqRealtime = "realtime"
+	Freq5Min     = "5min"
+	Freq15Min    = "15min"
+	FreqHourly   = "hourly"
+	Freq6H       = "6h"
+	FreqDaily    = "daily"
+	FreqWeekly   = "weekly"
+)
+
+// SyncMode 常量
+const (
+	SyncIncremental = "incremental"
+	SyncFull        = "full"
+)
 
 // supply.kind 常量(property 侧)
 const (

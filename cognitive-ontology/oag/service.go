@@ -26,6 +26,8 @@ func (s *Service) Query(ctx context.Context, req QueryRequest) (*OAGQueryResult,
 		return s.queryObjects(ctx, req)
 	case QueryRelationLookup, QueryNeighborhood:
 		return s.queryRelations(ctx, req)
+	case QueryGraphTraverse:
+		return s.queryGraphTraverse(ctx, req)
 	case QueryEvidenceLookup, QueryExplain:
 		return nil, &QueryError{Code: ErrUnsupportedQuery, Message: string(req.QueryType)}
 	default:
@@ -169,4 +171,20 @@ func capRelations(relations []BusinessRelationView, limit int) []BusinessRelatio
 		return relations[:limit]
 	}
 	return relations
+}
+
+func (s *Service) queryGraphTraverse(ctx context.Context, req QueryRequest) (*OAGQueryResult, error) {
+	if req.Traversal == nil {
+		return nil, &QueryError{Code: ErrInvalidQueryType, Message: "graph_traverse requires traversal plan"}
+	}
+	executor := NewTraversalExecutor(s.registry, s.relations)
+	traversal, err := executor.Execute(ctx, *req.Traversal, req.Constraints)
+	if err != nil {
+		return nil, &QueryError{Code: ErrRegistryUnavailable, Message: err.Error()}
+	}
+	result := &OAGQueryResult{Traversal: traversal}
+	if traversal.Truncated {
+		result.Warnings = append(result.Warnings, Warning{Code: "traversal_truncated", Message: "result set exceeded fan-out limit"})
+	}
+	return result, nil
 }

@@ -447,4 +447,50 @@ var migrations = []string{
 		INDEX idx_trace (trace_id),
 		INDEX idx_tenant_time (tenant_id, occurred_at)
 	)`,
+	// --- 数据供给注册表 ---
+	`CREATE TABLE IF NOT EXISTS data_source (
+		id              VARCHAR(64) PRIMARY KEY,
+		name            VARCHAR(128) NOT NULL,
+		category        ENUM('db','api','mq','file') NOT NULL,
+		type            VARCHAR(32) NOT NULL,
+		level           VARCHAR(16) NOT NULL DEFAULT 'read',
+		status          ENUM('ok','err','pending') NOT NULL DEFAULT 'pending',
+		connection      JSON,
+		connector_ref   VARCHAR(128),
+		directory       JSON,
+		created_at      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+		updated_at      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+		INDEX idx_category (category),
+		INDEX idx_status (status)
+	)`,
+	`CREATE TABLE IF NOT EXISTS data_source_object (
+		id              BIGINT PRIMARY KEY AUTO_INCREMENT,
+		source_id       VARCHAR(64) NOT NULL,
+		name            VARCHAR(256) NOT NULL,
+		extract_path    VARCHAR(256),
+		schema_format   VARCHAR(32),
+		consumer_groups JSON,
+		INDEX idx_source (source_id)
+	)`,
+	`CREATE TABLE IF NOT EXISTS data_source_field (
+		id              BIGINT PRIMARY KEY AUTO_INCREMENT,
+		object_id       BIGINT NOT NULL,
+		source_id       VARCHAR(64) NOT NULL,
+		name            VARCHAR(128) NOT NULL,
+		type            VARCHAR(64) NOT NULL,
+		mapped_to       VARCHAR(256),
+		INDEX idx_object (object_id),
+		INDEX idx_source (source_id)
+	)`,
+	`CREATE TABLE IF NOT EXISTS data_source_permission (
+		id              BIGINT PRIMARY KEY AUTO_INCREMENT,
+		source_id       VARCHAR(64) NOT NULL,
+		role            VARCHAR(128) NOT NULL,
+		level           VARCHAR(64) NOT NULL,
+		granted_by      VARCHAR(128),
+		expires         VARCHAR(64),
+		INDEX idx_source (source_id)
+	)`,
+	// T-005-B: E-03 补充 label 字段
+	`ALTER TABLE data_source_object ADD COLUMN label VARCHAR(256) AFTER name`,
 }

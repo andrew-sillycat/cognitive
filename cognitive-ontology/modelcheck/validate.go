@@ -75,6 +75,7 @@ func ValidateModel(m *schema.OntologyModel) *ModelValidationReport {
 	logicIDs := checkLogic(m, report)
 	checkRelations(m, report)
 	checkEntities(m, logicIDs, report)
+	checkCapabilities(m, report)
 
 	report.OK = report.Errors == 0
 	return report

@@ -1,0 +1,375 @@
+package schema
+
+// entityTypeMetaDef EntityType 元模型的自描述
+func entityTypeMetaDef() MetaModelDef {
+	return MetaModelDef{
+		Name:        "entity_type",
+		Alias:       "实体类型",
+		Description: "业务聚合对象的类型定义 — N个技术字段聚合成1个业务对象",
+		Category:    MetaCategoryStructural,
+		Fields: []MetaFieldDef{
+			{Name: "alias", Alias: "别名", Type: "string", Required: true, Description: "实体类型的中文名称"},
+			{Name: "natural_language_definition", Alias: "自然语言定义", Type: "string", Required: true, Description: "用自然语言描述这个实体类型是什么"},
+			{Name: "description", Alias: "描述", Type: "string", Required: false, Description: "补充描述"},
+			{Name: "identity_fields", Alias: "身份字段", Type: "array", Required: true, Description: "唯一标识该实体的属性列表"},
+			{Name: "properties", Alias: "属性集合", Type: "map", Required: true, Description: "属性定义 map[key]PropertyDef", RefTarget: "property"},
+			{Name: "bound_sources", Alias: "绑定数据源", Type: "array", Required: false, Description: "技术数据源绑定列表", RefTarget: "source_binding"},
+			{Name: "storage", Alias: "存储路由", Type: "object", Required: true, Description: "主存储和附件存储路由"},
+			{Name: "conflict_strategy", Alias: "冲突策略", Type: "string", Required: false, Description: "多源冲突时的解决策略"},
+			{Name: "affordances", Alias: "可行动性", Type: "array", Required: false, Description: "该实体上可触发的行动声明", RefTarget: "affordance"},
+			{Name: "cognitive_rules", Alias: "认知规则", Type: "array", Required: false, Description: "Agent 行为治理的元规则"},
+			{Name: "intent_visibility", Alias: "意图可见性", Type: "enum", Required: false, Description: "控制 Entity 是否进入不同入口的意图候选", EnumValues: []string{"primary", "operator", "supporting", "internal"}, DefaultValue: "primary"},
+			{Name: "cognitive_domain", Alias: "认知域", Type: "enum", Required: false, Description: "业务版图分区归属", EnumValues: []string{"management_architecture", "business_operation", "shared_foundation"}},
+		},
+		References: []MetaRefDef{
+			{Field: "properties", Target: "property", Cardinality: "1:N", Description: "一个实体类型拥有多个属性"},
+			{Field: "bound_sources", Target: "source_binding", Cardinality: "1:N", Description: "一个实体可绑定多个数据源"},
+			{Field: "affordances", Target: "affordance", Cardinality: "1:N", Description: "一个实体可声明多个可行动性"},
+		},
+		Constraints: []string{
+			"identity_fields 中的字段必须在 properties 中存在",
+			"bound_sources[].binds_entity 必须等于本实体 key",
+			"cognitive_domain 决定在版图视图中的分区位置",
+		},
+	}
+}
+
+// propertyMetaDef Property 元模型的自描述
+func propertyMetaDef() MetaModelDef {
+	return MetaModelDef{
+		Name:        "property",
+		Alias:       "属性",
+		Description: "实体类型中单个属性的定义 — 四正交轴: type/supply/carrier/shape + scope/semantic/asset_meta",
+		Category:    MetaCategoryStructural,
+		Fields: []MetaFieldDef{
+			{Name: "type", Alias: "类型", Type: "string", Required: true, Description: "标量类型: string/integer/float/boolean/date/datetime/enum/object/array/asset_set/file"},
+			{Name: "required", Alias: "必填", Type: "bool", Required: false, Description: "该属性是否必须有值"},
+			{Name: "description", Alias: "描述(deprecated)", Type: "string", Required: false, Description: "属性语义描述 — deprecated，迁移到 semantic.description"},
+			{Name: "display_label", Alias: "显示标签(deprecated)", Type: "string", Required: false, Description: "UI 展示用的标签 — deprecated，迁移到 semantic.alias"},
+			{Name: "scope", Alias: "作用域", Type: "enum", Required: false, Description: "实例级(instance)还是类型级(type)知识", EnumValues: []string{"instance", "type"}, DefaultValue: "instance"},
+			{Name: "semantic", Alias: "语义身份", Type: "object", Required: false, Description: "业务描述/AI用途/别名 — 供 OAG 查询路由"},
+			{Name: "semantic.description", Alias: "业务描述", Type: "string", Required: true, Description: "这条认知在业务中代表什么"},
+			{Name: "semantic.ai_usage", Alias: "AI用途", Type: "string", Required: false, Description: "Agent 拿这条认知做什么判断"},
+			{Name: "semantic.alias", Alias: "别名", Type: "string", Required: true, Description: "中文别名"},
+			{Name: "supply", Alias: "来历轴", Type: "object", Required: true, Description: "值由谁供给 — declared/sourced/derived/relational/stateful/none"},
+			{Name: "supply.schedule", Alias: "调度声明", Type: "object", Required: false, Description: "调度频率和同步方式 — 仅 supply.kind=sourced 时有效"},
+			{Name: "supply.schedule.frequency", Alias: "调度频率", Type: "enum", Required: false, Description: "数据刷新频率", EnumValues: []string{"realtime", "5min", "15min", "hourly", "6h", "daily", "weekly"}},
+			{Name: "supply.schedule.sync_mode", Alias: "同步方式", Type: "enum", Required: false, Description: "增量/全量 — 仅 shape=point 时有效", EnumValues: []string{"incremental", "full"}},
+			{Name: "carrier", Alias: "承载方式", Type: "enum", Required: false, Description: "inline=进语义层是事实; ref=只回钻", EnumValues: []string{"inline", "ref"}},
+			{Name: "shape", Alias: "值形态", Type: "enum", Required: false, Description: "点值/窗口/时序引用/对象引用", EnumValues: []string{"point", "windowed", "series_ref", "object_ref"}},
+			{Name: "asset_meta", Alias: "资产元数据", Type: "object", Required: false, Description: "type=asset_set 时必填 — 子属性/存储约定/管线配置"},
+			{Name: "asset_meta.media_type", Alias: "媒体类型", Type: "enum", Required: false, Description: "决定走哪条预处理管线", EnumValues: []string{"image", "document", "audio_video"}},
+			{Name: "asset_meta.sub_properties", Alias: "子属性", Type: "array", Required: false, Description: "子属性定义列表（key/label/description/required）"},
+			{Name: "asset_meta.convention", Alias: "存储约定", Type: "object", Required: false, Description: "路径模式/文件模式/上限/格式白名单"},
+			{Name: "asset_meta.pipeline", Alias: "管线配置", Type: "object", Required: false, Description: "预处理管线模板引用 + 参数覆盖"},
+			{Name: "searchable", Alias: "可搜索", Type: "bool", Required: false, Description: "是否进入 OAG 搜索索引"},
+			{Name: "filterable", Alias: "可过滤", Type: "bool", Required: false, Description: "是否支持 OAG 过滤"},
+			{Name: "sortable", Alias: "可排序", Type: "bool", Required: false, Description: "是否支持 OAG 排序"},
+			{Name: "vectorized", Alias: "向量化", Type: "bool", Required: false, Description: "是否进入向量索引"},
+			{Name: "validation", Alias: "校验规则", Type: "object", Required: false, Description: "值的校验约束（min/max/pattern/enum/plasticity）"},
+		},
+		Constraints: []string{
+			"supply.kind 决定值的变更权威来源",
+			"carrier=inline 的属性会被 OAG 索引; carrier=ref 只在回钻时取",
+			"validation.plasticity 控制 Agent 对规则的可挑战程度(rigid/firm/elastic)",
+			"scope=type 时: type 必须为 string, carrier=inline, shape=point, supply.kind∈{sourced,declared}",
+			"type=asset_set 时: asset_meta 必填, carrier=ref, shape=object_ref, scope=instance",
+			"supply.schedule 仅 supply.kind=sourced 时有效; shape=series_ref 时 sync_mode 无意义",
+		},
+	}
+}
+
+// relationMetaDef Relation 元模型的自描述
+func relationMetaDef() MetaModelDef {
+	return MetaModelDef{
+		Name:        "relation",
+		Alias:       "关系",
+		Description: "两个实体类型之间的结构性关联 — 有方向、基数、推导方式",
+		Category:    MetaCategoryStructural,
+		Fields: []MetaFieldDef{
+			{Name: "type", Alias: "关系类型", Type: "string", Required: true, Description: "关系类型标识"},
+			{Name: "alias", Alias: "别名", Type: "string", Required: false, Description: "中文名称"},
+			{Name: "source_entity", Alias: "源实体", Type: "string", Required: true, Description: "关系起始端实体类型", RefTarget: "entity_type"},
+			{Name: "target_entity", Alias: "目标实体", Type: "string", Required: true, Description: "关系终止端实体类型", RefTarget: "entity_type"},
+			{Name: "cardinality", Alias: "基数", Type: "enum", Required: true, Description: "关系基数", EnumValues: []string{"1:1", "1:N", "N:1", "N:M"}},
+			{Name: "direction", Alias: "方向", Type: "enum", Required: false, Description: "关系方向", EnumValues: []string{"directed", "bidirectional"}},
+			{Name: "discovery", Alias: "发现方式", Type: "object", Required: false, Description: "关系如何被发现（显式声明/推导/AI发现）"},
+			{Name: "derivation", Alias: "推导规则", Type: "object", Required: false, Description: "从属性值推导关系的规则"},
+			{Name: "properties", Alias: "关系属性", Type: "array", Required: false, Description: "关系自身携带的属性"},
+		},
+		References: []MetaRefDef{
+			{Field: "source_entity", Target: "entity_type", Cardinality: "N:1", Description: "多个关系可从同一实体出发"},
+			{Field: "target_entity", Target: "entity_type", Cardinality: "N:1", Description: "多个关系可指向同一实体"},
+		},
+		Constraints: []string{
+			"source_entity 和 target_entity 必须是已定义的 EntityType",
+			"derivation.mode 为 property_match 时需要 source_property 和 target_property",
+		},
+	}
+}
+
+// logicMetaDef Logic(事理) 元模型的自描述
+func logicMetaDef() MetaModelDef {
+	return MetaModelDef{
+		Name:        "logic",
+		Alias:       "事理",
+		Description: "本体里做判断的知识单元 — AI-native: Intent是一等真相, Expression是结晶",
+		Category:    MetaCategoryBehavioral,
+		Fields: []MetaFieldDef{
+			{Name: "id", Alias: "标识", Type: "string", Required: true, Description: "事理唯一ID"},
+			{Name: "name", Alias: "名称", Type: "string", Required: true, Description: "事理名称"},
+			{Name: "intent", Alias: "判断意图", Type: "string", Required: true, Description: "自然语言判断意图 — 一等真相"},
+			{Name: "logic_type", Alias: "事理类型", Type: "enum", Required: true, Description: "事理的分类", EnumValues: []string{"validation", "calculation", "inference", "risk", "trigger"}},
+			{Name: "supply", Alias: "来历轴", Type: "object", Required: true, Description: "事理知识由谁供给: declared/expert/learned/sourced"},
+			{Name: "resolution", Alias: "裁决方式", Type: "object", Required: true, Description: "如何做出判断: reasoning(基线)/deterministic(结晶)/hybrid/model/orchestrated"},
+			{Name: "expression", Alias: "确定性表达式", Type: "string", Required: false, Description: "Intent 稳定后结晶出的确定性表达式"},
+			{Name: "model_ref", Alias: "模型引用", Type: "string", Required: false, Description: "resolution=model 时引用的 ModelVersionDef", RefTarget: "model_version"},
+			{Name: "workflow_ref", Alias: "工作流引用", Type: "string", Required: false, Description: "resolution=orchestrated 时引用的运行时 Workflow"},
+			{Name: "applies_to", Alias: "作用实体", Type: "string", Required: true, Description: "该事理作用于哪个实体类型", RefTarget: "entity_type"},
+			{Name: "trigger_on", Alias: "触发条件", Type: "string", Required: false, Description: "何时触发该事理评估"},
+			{Name: "action_ref", Alias: "行动引用", Type: "string", Required: false, Description: "裁决后触发的行动", RefTarget: "action"},
+		},
+		References: []MetaRefDef{
+			{Field: "applies_to", Target: "entity_type", Cardinality: "N:1", Description: "多条事理可作用于同一实体"},
+			{Field: "model_ref", Target: "model_version", Cardinality: "N:1", Description: "多条事理可引用同一模型"},
+			{Field: "action_ref", Target: "action", Cardinality: "1:1", Description: "裁决后可触发一个行动"},
+		},
+		Constraints: []string{
+			"intent 必填 — 是事理的一等真相，expression 只是结晶产物",
+			"resolution.kind=deterministic 时 expression 必须有值",
+			"resolution.kind=model 时 model_ref 必须有值",
+			"supply.kind=expert 时 descriptor 应包含专家归属信息",
+		},
+	}
+}
+
+// actionMetaDef Action 元模型的自描述
+func actionMetaDef() MetaModelDef {
+	return MetaModelDef{
+		Name:        "action",
+		Alias:       "行动",
+		Description: "修复意图元模型 — 声明本体语义下的改进意图，由 Workspace 工具层承载执行",
+		Category:    MetaCategoryBehavioral,
+		Fields: []MetaFieldDef{
+			{Name: "id", Alias: "标识", Type: "string", Required: true, Description: "行动唯一ID"},
+			{Name: "name", Alias: "名称", Type: "string", Required: true, Description: "行动名称"},
+			{Name: "alias", Alias: "别名", Type: "string", Required: false, Description: "中文别名"},
+			{Name: "skill_ref", Alias: "技能引用", Type: "object", Required: true, Description: "关联的运行时技能（Workspace 工具层提供执行）"},
+			{Name: "target_entity", Alias: "目标实体", Type: "string", Required: true, Description: "行动作用的实体类型", RefTarget: "entity_type"},
+			{Name: "parameters", Alias: "参数", Type: "array", Required: false, Description: "行动执行所需参数"},
+			{Name: "preconditions", Alias: "前置条件", Type: "array", Required: false, Description: "执行前必须满足的条件"},
+			{Name: "effects", Alias: "效果", Type: "array", Required: false, Description: "执行后产生的效果声明"},
+			{Name: "governance", Alias: "治理", Type: "object", Required: false, Description: "审批和审计控制"},
+		},
+		References: []MetaRefDef{
+			{Field: "target_entity", Target: "entity_type", Cardinality: "N:1", Description: "多个行动可针对同一实体"},
+			{Field: "skill_ref.skill_id", Target: "(workspace_tool)", Cardinality: "1:1", Description: "行动映射到 Workspace 工具层的一个 tool"},
+		},
+		Constraints: []string{
+			"skill_ref.runtime_owner 声明谁负责执行(harvest/claw/external)",
+			"preconditions 与 EntityType.Affordances 联动 — 两者取交集决定可用性",
+			"governance.requires_approval=true 时需人工审批才能执行",
+		},
+	}
+}
+
+// eventTypeMetaDef EventType 元模型的自描述
+func eventTypeMetaDef() MetaModelDef {
+	return MetaModelDef{
+		Name:        "event_type",
+		Alias:       "事件类型",
+		Description: "无状态声明 — 定义'什么事可以发生'，事件发生可触发 Task 创建",
+		Category:    MetaCategoryBehavioral,
+		Fields: []MetaFieldDef{
+			{Name: "name", Alias: "名称", Type: "string", Required: true, Description: "事件类型标识"},
+			{Name: "alias", Alias: "别名", Type: "string", Required: false, Description: "中文别名"},
+			{Name: "category", Alias: "分类", Type: "string", Required: true, Description: "事件分类"},
+			{Name: "related_entities", Alias: "关联实体", Type: "array", Required: false, Description: "事件涉及的实体类型及角色"},
+			{Name: "properties", Alias: "事件属性", Type: "array", Required: false, Description: "事件实例携带的属性"},
+			{Name: "triggers", Alias: "触发动作", Type: "array", Required: false, Description: "事件发生后触发的动作列表"},
+		},
+		References: []MetaRefDef{
+			{Field: "related_entities[].entity_type", Target: "entity_type", Cardinality: "N:M", Description: "事件可关联多个实体类型"},
+		},
+		Constraints: []string{
+			"EventType 是无状态声明，不是执行容器 — Task 才是有状态的",
+			"事件发生(Event Instance) → 可能创建 Workspace Task",
+			"triggers[] 中的条目指向 LogicDef 或 ActionDef",
+		},
+	}
+}
+
+// interfaceMetaDef Interface 元模型的自描述
+func interfaceMetaDef() MetaModelDef {
+	return MetaModelDef{
+		Name:        "interface",
+		Alias:       "接口",
+		Description: "跨实体类型的共享属性契约 — 多个实体可实现同一接口",
+		Category:    MetaCategoryStructural,
+		Fields: []MetaFieldDef{
+			{Name: "name", Alias: "名称", Type: "string", Required: true, Description: "接口标识"},
+			{Name: "alias", Alias: "别名", Type: "string", Required: false, Description: "中文别名"},
+			{Name: "shared_properties", Alias: "共享属性", Type: "array", Required: false, Description: "接口声明的属性"},
+			{Name: "implementations", Alias: "实现", Type: "array", Required: false, Description: "实现该接口的实体类型列表"},
+		},
+		References: []MetaRefDef{
+			{Field: "implementations[].entity_type", Target: "entity_type", Cardinality: "1:N", Description: "一个接口被多个实体实现"},
+		},
+		Constraints: []string{
+			"implementations[].property_bindings 映射接口属性到实体具体属性",
+		},
+	}
+}
+
+// hypothesisMetaDef Hypothesis 元模型的自描述
+func hypothesisMetaDef() MetaModelDef {
+	return MetaModelDef{
+		Name:        "hypothesis",
+		Alias:       "假设",
+		Description: "假设与验证元模型 — 记录待验证的业务假说及其验证路径",
+		Category:    MetaCategoryGovernance,
+		Fields: []MetaFieldDef{
+			{Name: "id", Alias: "标识", Type: "string", Required: true, Description: "假设唯一ID"},
+			{Name: "statement", Alias: "陈述", Type: "string", Required: true, Description: "假设的自然语言陈述"},
+			{Name: "status", Alias: "状态", Type: "enum", Required: true, Description: "验证状态", EnumValues: []string{"proposed", "testing", "confirmed", "refuted"}},
+			{Name: "verification_method", Alias: "验证方法", Type: "string", Required: false, Description: "如何验证该假设"},
+			{Name: "action_id", Alias: "关联行动", Type: "string", Required: false, Description: "验证后触发的行动", RefTarget: "action"},
+		},
+		References: []MetaRefDef{
+			{Field: "action_id", Target: "action", Cardinality: "1:1", Description: "验证通过后可触发行动"},
+		},
+		Lifecycle: &MetaLifecycle{
+			States:      []string{"proposed", "testing", "confirmed", "refuted"},
+			InitState:   "proposed",
+			Transitions: []string{"proposed→testing", "testing→confirmed", "testing→refuted"},
+		},
+		Constraints: []string{
+			"confirmed 的假设可通过 sandbox.Commit 固化为正式 LogicDef",
+		},
+	}
+}
+
+// modelVersionMetaDef ModelVersion 元模型的自描述
+func modelVersionMetaDef() MetaModelDef {
+	return MetaModelDef{
+		Name:        "model_version",
+		Alias:       "模型版本",
+		Description: "外部 AI 模型的版本登记 — 只登记 artifact 和评测证据，不管理 API/routing",
+		Category:    MetaCategoryGovernance,
+		Fields: []MetaFieldDef{
+			{Name: "id", Alias: "标识", Type: "string", Required: true, Description: "模型版本唯一ID"},
+			{Name: "name", Alias: "名称", Type: "string", Required: true, Description: "模型名称"},
+			{Name: "provider", Alias: "供应商", Type: "string", Required: true, Description: "模型提供方"},
+			{Name: "model_type", Alias: "模型类型", Type: "string", Required: true, Description: "模型用途分类"},
+			{Name: "version", Alias: "版本号", Type: "string", Required: false, Description: "语义版本"},
+			{Name: "artifact_uri", Alias: "产物URI", Type: "string", Required: false, Description: "模型文件地址"},
+			{Name: "capability_profiles", Alias: "能力画像", Type: "array", Required: false, Description: "模型在不同场景下的能力评估"},
+			{Name: "evaluation_evidence", Alias: "评测证据", Type: "array", Required: false, Description: "评测报告引用"},
+			{Name: "status", Alias: "状态", Type: "enum", Required: true, Description: "上线状态", EnumValues: []string{"draft", "evaluating", "active", "deprecated"}},
+		},
+		Lifecycle: &MetaLifecycle{
+			States:      []string{"draft", "evaluating", "active", "deprecated"},
+			InitState:   "draft",
+			Transitions: []string{"draft→evaluating", "evaluating→active", "active→deprecated"},
+		},
+		Constraints: []string{
+			"不管理 API key/endpoint/retry/routing — 那是运行时 infra 职责",
+			"capability_profiles 按 (task_type, entity_types) 维度评估",
+		},
+	}
+}
+
+// capabilityMetaDef Capability 元模型的自描述
+func capabilityMetaDef() MetaModelDef {
+	return MetaModelDef{
+		Name:        "capability",
+		Alias:       "业务能力",
+		Description: "场景级可执行语义声明 — 把已有本体构件按业务场景组合，声明运行时边界（Router/Projector/Gate/Collector/Trigger）",
+		Category:    MetaCategoryGovernance,
+		Fields: []MetaFieldDef{
+			{Name: "id", Alias: "标识", Type: "string", Required: true, Description: "能力唯一ID"},
+			{Name: "name", Alias: "名称", Type: "string", Required: true, Description: "能力名称"},
+			{Name: "alias", Alias: "别名", Type: "string", Required: false, Description: "中文别名"},
+			{Name: "natural_language_definition", Alias: "自然语言定义", Type: "string", Required: false, Description: "业务人员可读的能力描述"},
+			{Name: "activation", Alias: "激活条件", Type: "object", Required: true, Description: "trigger_event + conditions + priority + conflicts_with"},
+			{Name: "participants", Alias: "参与实体", Type: "object", Required: true, Description: "primary + related[](entity/role/created_by_capability)"},
+			{Name: "context_view", Alias: "上下文视图", Type: "object", Required: true, Description: "include/exclude/computed + pii_policy"},
+			{Name: "action_contracts", Alias: "动作契约", Type: "array", Required: true, Description: "场景级动作门禁：action + verdict(3档) + preconditions + evidence"},
+			{Name: "evidence_spec", Alias: "证据规格", Type: "object", Required: false, Description: "on_activation/on_ai_recommendation/on_completion/on_failure"},
+			{Name: "learning", Alias: "学习配置", Type: "object", Required: false, Description: "on_human_override/on_failure/on_repeated_pattern"},
+		},
+		References: []MetaRefDef{
+			{Field: "activation.trigger_event", Target: "event_type", Cardinality: "N:1", Description: "触发事件引用"},
+			{Field: "participants.primary", Target: "entity_type", Cardinality: "N:1", Description: "主体实体引用"},
+			{Field: "participants.related[].entity", Target: "entity_type", Cardinality: "N:M", Description: "关联实体引用"},
+			{Field: "action_contracts[].action", Target: "action", Cardinality: "N:M", Description: "动作引用"},
+		},
+		Lifecycle: &MetaLifecycle{
+			States:    []string{"draft", "active", "deprecated"},
+			InitState: "draft",
+			Transitions: []string{
+				"draft → active（审核通过）",
+				"active → deprecated（停用）",
+				"deprecated → active（重新启用）",
+			},
+		},
+		Constraints: []string{
+			"activation.conditions 至少包含一个条件",
+			"participants.primary 必须是已注册的 EntityType",
+			"action_contracts[].action 应对应已定义的 ActionDef 或运行时动作",
+			"verdict 只允许 hard_block/approval_required/allowed",
+			"learning.on_repeated_pattern.threshold >= 2",
+			"context_view.include 至少包含 primary entity 的属性",
+		},
+	}
+}
+
+// sourceBindingMetaDef SourceBinding 元模型的自描述
+func sourceBindingMetaDef() MetaModelDef {
+	return MetaModelDef{
+		Name:        "source_binding",
+		Alias:       "数据源绑定",
+		Description: "技术数据源到业务属性的映射桥梁 — N个技术字段聚合成业务对象的关键机制",
+		Category:    MetaCategoryAuxiliary,
+		Fields: []MetaFieldDef{
+			{Name: "key", Alias: "标识", Type: "string", Required: true, Description: "供给者标识(如 crm_api, erp_db)"},
+			{Name: "provider_type", Alias: "供给者类型", Type: "enum", Required: true, Description: "系统源还是专家源", EnumValues: []string{"system", "expert"}},
+			{Name: "binds_entity", Alias: "绑定实体", Type: "string", Required: true, Description: "绑定到哪个实体类型", RefTarget: "entity_type"},
+			{Name: "field_map", Alias: "字段映射", Type: "map", Required: false, Description: "源字段→本实体属性key的映射"},
+			{Name: "identity_map", Alias: "身份映射", Type: "map", Required: false, Description: "用哪些源字段认领本实体实例"},
+		},
+		References: []MetaRefDef{
+			{Field: "binds_entity", Target: "entity_type", Cardinality: "N:1", Description: "多个数据源可绑定同一实体"},
+		},
+		Constraints: []string{
+			"field_map 的 value 必须是 binds_entity 的 properties key — 不得跨实体",
+			"provider_type=system 时 descriptor 应包含 connector_ref 接运行时 Connector",
+			"一个 SourceBinding 只能绑定一个实体(单对象约束)",
+			"这是 Workspace 数据层(技术元数据) 与 Harvest 本体层(业务聚合) 的桥梁",
+		},
+	}
+}
+
+// affordanceMetaDef Affordance 元模型的自描述
+func affordanceMetaDef() MetaModelDef {
+	return MetaModelDef{
+		Name:        "affordance",
+		Alias:       "可行动性",
+		Description: "某个 Action 在什么条件下对某实体可用 — Agent 行为的准入控制",
+		Category:    MetaCategoryAuxiliary,
+		Fields: []MetaFieldDef{
+			{Name: "action", Alias: "关联行动", Type: "string", Required: true, Description: "对应的 Action ID", RefTarget: "action"},
+			{Name: "available_when", Alias: "可用条件", Type: "array", Required: true, Description: "满足时 Action 可被触发的条件列表"},
+			{Name: "unavailable_when", Alias: "不可用条件", Type: "array", Required: false, Description: "满足时 Action 被阻止，附带原因"},
+			{Name: "risk_level", Alias: "风险等级", Type: "string", Required: false, Description: "执行该行动的风险等级"},
+			{Name: "human_approval", Alias: "需人工审批", Type: "bool", Required: false, Description: "是否需要人工确认才能执行"},
+		},
+		References: []MetaRefDef{
+			{Field: "action", Target: "action", Cardinality: "N:1", Description: "多个 Affordance 可指向同一 Action(不同条件下)"},
+		},
+		Constraints: []string{
+			"Affordance 住在 EntityType.affordances[] 里，是实体粒度的准入控制",
+			"available_when 和 Action.preconditions 取交集决定最终可用性",
+		},
+	}
+}

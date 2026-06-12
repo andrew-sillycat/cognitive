@@ -13,6 +13,7 @@ const (
 	QueryObjectSearch   QueryType = "object_search"
 	QueryRelationLookup QueryType = "relation_lookup"
 	QueryNeighborhood   QueryType = "neighborhood"
+	QueryGraphTraverse  QueryType = "graph_traverse"
 	QueryEvidenceLookup QueryType = "evidence_lookup"
 	QueryReviewQuery    QueryType = "review_query"
 	QueryExplain        QueryType = "explain"
@@ -44,11 +45,12 @@ func (e *QueryError) Error() string {
 }
 
 type QueryRequest struct {
-	QueryType   QueryType   `json:"query_type"`
-	Target      Target      `json:"target"`
-	Query       Query       `json:"query"`
-	Constraints Constraints `json:"constraints"`
-	Output      Output      `json:"output"`
+	QueryType   QueryType      `json:"query_type"`
+	Target      Target         `json:"target"`
+	Query       Query          `json:"query"`
+	Constraints Constraints    `json:"constraints"`
+	Output      Output         `json:"output"`
+	Traversal   *TraversalPlan `json:"traversal,omitempty"`
 }
 
 type Target struct {
@@ -84,6 +86,7 @@ type Output struct {
 type OAGQueryResult struct {
 	Objects      []BusinessObjectView   `json:"objects,omitempty"`
 	Relations    []BusinessRelationView `json:"relations,omitempty"`
+	Traversal    *TraversalResult       `json:"traversal,omitempty"`
 	Evidence     []EvidenceSummary      `json:"evidence,omitempty"`
 	Explanations []Explanation          `json:"explanations,omitempty"`
 	Warnings     []Warning              `json:"warnings,omitempty"`
