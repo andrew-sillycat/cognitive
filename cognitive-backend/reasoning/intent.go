@@ -30,13 +30,15 @@ func FromIntent(query string, src *intent.Intent) ReasoningIntent {
 	for _, entity := range src.Entities {
 		targets = append(targets, TargetObject{EntityType: entity.Type, ObjectID: entity.ID, Constraints: map[string]any{"name": entity.Name}})
 	}
-	return ReasoningIntent{IntentID: "intent_001", UserQuery: query, Goal: mapGoal(src.Operation), TargetObjects: targets, RequestedOutput: RequestedOutput{Format: "answer_with_evidence", Fields: src.Properties}, Constraints: src.Constraints, Confidence: src.Confidence, UnresolvedSlots: src.UnresolvedSpans}
+	return ReasoningIntent{IntentID: "intent_001", UserQuery: query, Goal: mapGoal(src.Operation), TargetObjects: targets, RequestedOutput: RequestedOutput{Format: "answer_with_evidence", Fields: src.Properties}, Constraints: src.Constraints, Confidence: src.Confidence, UnresolvedSlots: src.UnresolvedSpans, MetaConcept: src.MetaConcept, MetaRoute: src.MetaRoute}
 }
 
 func mapGoal(operation string) Goal {
 	switch operation {
 	case "lookup":
 		return GoalLookup
+	case "list":
+		return GoalList
 	case "traverse":
 		return GoalRelationLookup
 	case "compare":

@@ -1,6 +1,11 @@
 package intent
 
-import "math"
+import (
+	"log"
+	"math"
+
+	"dintal.io/ontology/schema"
+)
 
 // Encoder 向量编码接口 — 由 provider.EmbeddingClient 实现
 type Encoder interface {
@@ -223,4 +228,48 @@ func (si *SemanticIndex) UpdateRelation(relType string, vec []float64) {
 	}
 	si.relationIDs = append(si.relationIDs, relType)
 	si.relationVecs = append(si.relationVecs, vec)
+}
+
+// LoadSemanticEntries 从本体模型构建向量并加载到索引（启动时一次性调用）
+func LoadSemanticEntries(si *SemanticIndex, model *schema.OntologyModel) {
+	if si == nil || si.encoder == nil || model == nil {
+		return
+	}
+
+	var entities []EntityEntry
+	var properties []PropertyEntry
+	var relations []RelationEntry
+
+	for name, td := range model.EntityTypes {
+		text := name + " " + td.Alias + " " + td.Description + " " + td.NLDefinition
+		vec, err := si.encoder.Encode(text)
+		if err != nil {
+			log.Printf("semantic: encode entity %s failed: %v", name, err)
+			continue
+		}
+		entities = append(entities, EntityEntry{ID: name, Text: text, Vec: vec})
+
+		for pname, prop := range td.Properties {
+			ptext := pname + " " + prop.DisplayLabel + " " + prop.Description
+			pvec, err := si.encoder.Encode(ptext)
+			if err != nil {
+				continue
+			}
+			properties = append(properties, PropertyEntry{EntityType: name, Name: pname, Vec: pvec})
+		}
+	}
+
+	for _, rel := range model.Relations {
+		text := rel.Type + " " + rel.Alias + " " + rel.Description
+		vec, err := si.encoder.Encode(text)
+		if err != nil {
+			log.Printf("semantic: encode relation %s failed: %v", rel.Type, err)
+			continue
+		}
+		relations = append(relations, RelationEntry{Type: rel.Type, Text: text, Vec: vec})
+	}
+
+	si.Load(entities, properties, relations)
+	log.Printf("semantic index loaded: %d entities, %d properties, %d relations",
+		len(entities), len(properties), len(relations))
 }

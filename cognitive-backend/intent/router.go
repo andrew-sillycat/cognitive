@@ -14,16 +14,16 @@ type LLMResolver interface {
 
 // Router 三层意图路由器
 type Router struct {
-	Index    *MatchIndex
+	Synonym  *SynonymIndex
 	Semantic *SemanticIndex
 	LLM      LLMResolver
 	Cache    *Cache
 }
 
 // NewRouter 创建路由器
-func NewRouter(index *MatchIndex, semantic *SemanticIndex, llm LLMResolver) *Router {
+func NewRouter(synonym *SynonymIndex, semantic *SemanticIndex, llm LLMResolver) *Router {
 	return &Router{
-		Index:    index,
+		Synonym:  synonym,
 		Semantic: semantic,
 		LLM:      llm,
 		Cache:    NewCache(1*time.Hour, 24*time.Hour, 10000),
@@ -40,11 +40,14 @@ func (r *Router) Route(query string) *Intent {
 		}
 	}
 
-	// L1: 精确匹配
-	result := RuleMatch(query, r.Index)
-	if result != nil && result.IsComplete() {
-		r.cacheResult(query, result)
-		return result
+	// L0: AC 同义词精确匹配（最长优先，微秒级）
+	var result *Intent
+	if r.Synonym != nil {
+		result = r.synonymMatch(query)
+		if result != nil && (result.IsComplete() || result.CapabilityID != "" || result.MetaConcept != "") {
+			r.cacheResult(query, result)
+			return result
+		}
 	}
 
 	// L2: 语义匹配 — 分层检索（实体→属性→关系）
@@ -56,7 +59,20 @@ func (r *Router) Route(query string) *Intent {
 		}
 	}
 
-	// L3: LLM 理解
+	// L0/L2 已识别实体但缺操作词 → 补 lookup 直接返回（避免昂贵的 L3 远程调用）
+	if result != nil && len(result.Entities) > 0 {
+		if result.Operation == "" {
+			result.Operation = "lookup"
+		}
+		if result.Confidence < 0.7 {
+			result.Confidence = 0.7
+		}
+		result.Trace = append(result.Trace, "L0/L2:entity_found:skip_L3")
+		r.cacheResult(query, result)
+		return result
+	}
+
+	// L3: LLM 理解 — 只用于完全无法识别的复杂意图
 	if r.LLM != nil {
 		if llmResult := r.llmResolve(query, result); llmResult != nil {
 			r.cacheResult(query, llmResult)
@@ -67,7 +83,7 @@ func (r *Router) Route(query string) *Intent {
 	if result == nil {
 		return &Intent{
 			UnresolvedSpans: []string{query},
-			Trace:           []string{"L1:miss", "L2:miss", "L3:miss"},
+			Trace:           []string{"L0:miss", "L2:miss", "L3:miss"},
 		}
 	}
 	result.UnresolvedSpans = []string{query}
@@ -78,6 +94,85 @@ func (r *Router) cacheResult(query string, intent *Intent) {
 	if r.Cache != nil {
 		r.Cache.SetResult(query, intent)
 	}
+}
+
+// synonymMatch L0：AC 自动机同义词精确匹配
+func (r *Router) synonymMatch(query string) *Intent {
+	hits := r.Synonym.Match(query)
+	if len(hits) == 0 {
+		return nil
+	}
+
+	intent := &Intent{
+		Constraints: make(map[string]any),
+		Trace:       []string{"L0:synonym_match"},
+	}
+
+	for _, h := range hits {
+		switch h.Entry.Kind {
+		case TermEntity:
+			intent.Entities = append(intent.Entities, EntityRef{
+				Type:       h.Entry.CanonicalID,
+				Name:       h.Surface,
+				Confidence: 0.95,
+			})
+			intent.Trace = append(intent.Trace, "L0:entity:"+h.Surface+"→"+h.Entry.CanonicalID)
+		case TermInstance:
+			intent.Entities = append(intent.Entities, EntityRef{
+				Type:       h.Entry.EntityType,
+				ID:         h.Entry.CanonicalID,
+				Name:       h.Surface,
+				Confidence: 1.0,
+			})
+			intent.Trace = append(intent.Trace, "L0:instance:"+h.Surface)
+		case TermProperty:
+			intent.Properties = append(intent.Properties, h.Entry.CanonicalID)
+			if len(intent.Entities) == 0 && h.Entry.EntityType != "" {
+				intent.Entities = append(intent.Entities, EntityRef{
+					Type:       h.Entry.EntityType,
+					Name:       h.Entry.EntityType,
+					Confidence: 0.85,
+				})
+			}
+			intent.Trace = append(intent.Trace, "L0:prop:"+h.Surface+"→"+h.Entry.CanonicalID)
+		case TermRelation:
+			intent.Relation = h.Entry.CanonicalID
+			intent.Trace = append(intent.Trace, "L0:rel:"+h.Surface+"→"+h.Entry.CanonicalID)
+		case TermOperation:
+			intent.Operation = h.Entry.CanonicalID
+			intent.Trace = append(intent.Trace, "L0:op:"+h.Surface+"→"+h.Entry.CanonicalID)
+		case TermCapability:
+			intent.CapabilityID = h.Entry.CanonicalID
+			intent.Trace = append(intent.Trace, "L0:cap:"+h.Surface+"→"+h.Entry.CanonicalID)
+		case TermMeta:
+			intent.MetaConcept = h.Entry.CanonicalID // e.g. "EntityTypes"
+			intent.MetaRoute = h.Entry.EntityType    // e.g. "meta.schema.entity.list"
+			intent.Trace = append(intent.Trace, "L0:meta:"+h.Surface+"→"+h.Entry.CanonicalID)
+		}
+	}
+
+	// 计算置信度
+	if intent.CapabilityID != "" {
+		intent.Confidence = 0.9
+		intent.ResolvedBy = "synonym"
+	} else if intent.MetaConcept != "" {
+		intent.Confidence = 0.9
+		intent.ResolvedBy = "synonym"
+	} else if len(intent.Entities) > 0 && intent.Operation != "" {
+		intent.Confidence = 0.9
+		intent.ResolvedBy = "synonym"
+	} else if len(intent.Entities) > 0 || len(intent.Properties) > 0 {
+		intent.Confidence = 0.6
+		intent.ResolvedBy = "synonym"
+	} else if intent.Operation != "" || intent.Relation != "" {
+		intent.Confidence = 0.3
+		intent.ResolvedBy = "synonym"
+	}
+
+	if intent.Confidence == 0 {
+		return nil
+	}
+	return intent
 }
 
 // semanticMatch L2：预计算向量索引做分层匹配
@@ -121,8 +216,10 @@ func (r *Router) llmResolve(query string, partial *Intent) *Intent {
 	}
 
 	// 合并：LLM 结果 + L1/L2 已有的高置信信息
+	// L1/L2 的实体识别已映射到本体 schema，优先保留
 	if partial != nil {
-		if len(result.Entities) == 0 && len(partial.Entities) > 0 {
+		if len(partial.Entities) > 0 {
+			// L1/L2 已精确匹配到本体实体类型，优先保留（LLM 可能用中文 alias）
 			result.Entities = partial.Entities
 		}
 		if result.Operation == "" && partial.Operation != "" {

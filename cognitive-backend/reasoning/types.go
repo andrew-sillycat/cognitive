@@ -12,6 +12,7 @@ type Goal string
 const (
 	GoalPropertyLookup   Goal = "property_lookup"
 	GoalLookup           Goal = "lookup"
+	GoalList             Goal = "list"
 	GoalRelationLookup   Goal = "relation_lookup"
 	GoalTraverse         Goal = "traverse"
 	GoalEligibilityCheck Goal = "eligibility_check"
@@ -46,6 +47,8 @@ type ReasoningIntent struct {
 	Constraints     map[string]any  `json:"constraints,omitempty"`
 	Confidence      float64         `json:"confidence"`
 	UnresolvedSlots []string        `json:"unresolved_slots,omitempty"`
+	MetaConcept     string          `json:"meta_concept,omitempty"`  // 系统元本体概念
+	MetaRoute       string          `json:"meta_route,omitempty"`    // meta 短路路由
 }
 
 type TargetObject struct {

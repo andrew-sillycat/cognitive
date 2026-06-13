@@ -8,7 +8,12 @@ import (
 // RegisterReloadHook 注册本体热加载回调 — 本体变更时重建索引
 func RegisterReloadHook(kernel *runtime.Kernel, router *Router) {
 	kernel.OnReload(func(old, new *runtime.Snapshot) {
-		router.Index = BuildMatchIndex(new.Model)
+		// L0: 重建同义词索引
+		newSynonym := BuildSynonymIndex(new.Model)
+		newSynonym.CompileIfDirty()
+		router.Synonym = newSynonym
+
+		// L2: 增量更新向量
 		rebuildSemanticVectors(router.Semantic, old.Model, new.Model)
 	})
 }
