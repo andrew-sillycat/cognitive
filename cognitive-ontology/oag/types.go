@@ -17,6 +17,8 @@ const (
 	QueryEvidenceLookup QueryType = "evidence_lookup"
 	QueryReviewQuery    QueryType = "review_query"
 	QueryExplain        QueryType = "explain"
+	QuerySchemaLookup   QueryType = "schema_lookup" // 查某实体类型的属性/定义
+	QuerySchemaMeta     QueryType = "schema_meta"   // 查系统元本体概念（实体类型列表/关系/数据源等）
 )
 
 const (
@@ -59,6 +61,7 @@ type Target struct {
 	EntityTypes   []string `json:"entity_types,omitempty"`
 	RelationTypes []string `json:"relation_types,omitempty"`
 	PropertyPaths []string `json:"property_paths,omitempty"`
+	MetaConcept   string   `json:"meta_concept,omitempty"` // schema_meta 用: EntityTypes / Relations / BoundSources / Properties / Capabilities
 }
 
 type Query struct {
@@ -75,6 +78,7 @@ type Constraints struct {
 	MaxDepth             int                     `json:"max_depth,omitempty"`
 	Limit                int                     `json:"limit,omitempty"`
 	RelationLimitPerNode int                     `json:"relation_limit_per_node,omitempty"`
+	RelationFilter       string                  `json:"relation_filter,omitempty"` // 限定关系目标实体类型
 }
 
 type Output struct {
@@ -87,9 +91,27 @@ type OAGQueryResult struct {
 	Objects      []BusinessObjectView   `json:"objects,omitempty"`
 	Relations    []BusinessRelationView `json:"relations,omitempty"`
 	Traversal    *TraversalResult       `json:"traversal,omitempty"`
+	Schema       *SchemaResult          `json:"schema,omitempty"`
 	Evidence     []EvidenceSummary      `json:"evidence,omitempty"`
 	Explanations []Explanation          `json:"explanations,omitempty"`
 	Warnings     []Warning              `json:"warnings,omitempty"`
+}
+
+// SchemaResult schema_lookup / schema_meta 查询结果。
+type SchemaResult struct {
+	Concept    string           `json:"concept,omitempty"`     // meta 概念：EntityTypes / Relations 等
+	Answer     string           `json:"answer"`                // 可读文本（与实例查询保持统一输出格式）
+	Items      []SchemaItem     `json:"items,omitempty"`       // 结构化列表
+	Source     string           `json:"source"`                // "ontology_model"
+}
+
+// SchemaItem schema 查询中的单条条目。
+type SchemaItem struct {
+	Name        string         `json:"name"`
+	Alias       string         `json:"alias,omitempty"`
+	Type        string         `json:"type,omitempty"`        // 属性类型 or 实体类型
+	Description string         `json:"description,omitempty"`
+	Extra       map[string]any `json:"extra,omitempty"`       // 自由扩展字段
 }
 
 type BusinessObjectView struct {

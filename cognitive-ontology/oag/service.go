@@ -28,6 +28,10 @@ func (s *Service) Query(ctx context.Context, req QueryRequest) (*OAGQueryResult,
 		return s.queryRelations(ctx, req)
 	case QueryGraphTraverse:
 		return s.queryGraphTraverse(ctx, req)
+	case QuerySchemaLookup:
+		return s.querySchemaLookup(req)
+	case QuerySchemaMeta:
+		return s.querySchemaMeta(req)
 	case QueryEvidenceLookup, QueryExplain:
 		return nil, &QueryError{Code: ErrUnsupportedQuery, Message: string(req.QueryType)}
 	default:

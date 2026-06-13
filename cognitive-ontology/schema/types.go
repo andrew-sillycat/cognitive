@@ -20,10 +20,19 @@ type OntologyModel struct {
 // IntentHintsDef 意图识别配置 — 从 model_pack 加载，替代硬编码
 // 只描述本体语义下的候选意图和归因边界，不管理模型 provider、endpoint 或 retry。
 type IntentHintsDef struct {
-	OperationKeys  map[string]string `yaml:"operation_keys,omitempty"`
-	ConstraintPats []string          `yaml:"constraint_patterns,omitempty"`
-	Intents        []IntentDef       `yaml:"intents,omitempty"`
-	MinConfidence  float64           `yaml:"min_confidence,omitempty"`
+	OperationKeys   map[string]string  `yaml:"operation_keys,omitempty"`
+	SysMetaGlossary []SysMetaTermDef   `yaml:"sys_meta_glossary,omitempty"`
+	ConstraintPats  []string           `yaml:"constraint_patterns,omitempty"`
+	Intents         []IntentDef        `yaml:"intents,omitempty"`
+	MinConfidence   float64            `yaml:"min_confidence,omitempty"`
+}
+
+// SysMetaTermDef 系统元本体术语定义 — 描述框架固有概念（实体类型、关系、数据源等）。
+// 命中时走 schema meta 短路，不查 OAG 实例。
+type SysMetaTermDef struct {
+	Concept string   `yaml:"concept"`           // 标识：EntityTypes / Relations / BoundSources / Properties / Capabilities
+	Route   string   `yaml:"route"`             // 短路路由标识：meta.schema.entity.list 等
+	Aliases []string `yaml:"aliases,omitempty"` // 用户可能使用的同义表达
 }
 
 type IntentDef struct {
@@ -111,10 +120,11 @@ const (
 
 // SemanticDef 语义身份 — 供 OAG 查询路由和认知中心展示
 type SemanticDef struct {
-	Description     string `yaml:"description"`                // [必填] 业务描述 — 这条认知在业务中代表什么
-	AIUsage         string `yaml:"ai_usage,omitempty"`         // [可选] AI 用途 — Agent 拿这条认知做什么判断
-	Alias           string `yaml:"alias"`                      // [必填] 中文别名
-	EmbeddingCached bool   `yaml:"embedding_cached,omitempty"` // [系统字段] 是否已缓存 embedding
+	Description     string   `yaml:"description"`                // [必填] 业务描述 — 这条认知在业务中代表什么
+	AIUsage         string   `yaml:"ai_usage,omitempty"`         // [可选] AI 用途 — Agent 拿这条认知做什么判断
+	Alias           string   `yaml:"alias"`                      // [必填] 中文别名
+	Aliases         []string `yaml:"aliases,omitempty"`           // [可选] 同义词/别名列表 — Intent Mapping 消费
+	EmbeddingCached bool     `yaml:"embedding_cached,omitempty"` // [系统字段] 是否已缓存 embedding
 }
 
 // AssetMetaDef 文件资产集合的结构定义 — type=asset_set 时必填
