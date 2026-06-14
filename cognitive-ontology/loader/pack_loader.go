@@ -40,10 +40,11 @@ func LoadPack(rootPath string) (*LoadedPack, error) {
 	}
 
 	model := &schema.OntologyModel{
-		Version:     manifest.Version,
-		Domain:      slugify(manifest.Industry),
-		Description: manifest.Description,
-		EntityTypes: map[string]schema.EntityTypeDef{},
+		Version:          manifest.Version,
+		Domain:           slugify(manifest.Industry),
+		Description:      manifest.Description,
+		CognitiveDomains: manifestToSchemaDomains(manifest.CognitiveDomains),
+		EntityTypes:      map[string]schema.EntityTypeDef{},
 	}
 
 	// 加载 ontology/entities-*.yaml
@@ -117,6 +118,16 @@ func LoadPack(rootPath string) (*LoadedPack, error) {
 		return nil, err
 	}
 
+	// 业务状态治理校验
+	if err := checkBusinessStates(model); err != nil {
+		return nil, err
+	}
+
+	// cognitive_domain 必须在 manifest 声明的列表内
+	if err := checkCognitiveDomains(model, manifest.CognitiveDomains); err != nil {
+		return nil, err
+	}
+
 	// 内容寻址哈希
 	hash, files, err := computeContentHash(rootPath)
 	if err != nil {
@@ -150,12 +161,11 @@ func validateManifest(m *modelpack.Manifest) error {
 		return fmt.Errorf("model_pack_type %q must be one of l0_metamodel_pack/l1_solution_package/l2_tenant_increment", m.ModelPackType)
 	}
 	for _, cd := range m.CognitiveDomains {
-		switch cd {
-		case schema.CognitiveDomainManagementArchitecture,
-			schema.CognitiveDomainBusinessOperation,
-			schema.CognitiveDomainSharedFoundation:
-		default:
-			return fmt.Errorf("cognitive_domains entry %q must be one of [management_architecture business_operation shared_foundation]", cd)
+		if cd.Key == "" {
+			return fmt.Errorf("cognitive_domains entry: key is required")
+		}
+		if cd.Label == "" {
+			return fmt.Errorf("cognitive_domains entry %q: label is required", cd.Key)
 		}
 	}
 	if len(m.Entities) == 0 {
@@ -286,15 +296,6 @@ func mergeEntitiesFile(b []byte, model *schema.OntologyModel, industry string, l
 		for _, f := range et.IdentityFields {
 			if _, ok := et.Properties[f]; !ok {
 				return fmt.Errorf("entity %q: identity field %q not declared in properties", name, f)
-			}
-		}
-		if et.CognitiveDomain != "" {
-			switch et.CognitiveDomain {
-			case schema.CognitiveDomainManagementArchitecture,
-				schema.CognitiveDomainBusinessOperation,
-				schema.CognitiveDomainSharedFoundation:
-			default:
-				return fmt.Errorf("entity %q: cognitive_domain %q invalid", name, et.CognitiveDomain)
 			}
 		}
 		model.EntityTypes[name] = et
@@ -563,4 +564,52 @@ func slugify(s string) string {
 		return "default"
 	}
 	return string(out)
+}
+
+// checkBusinessStates 校验所有实体的 business_state 声明是否符合行业包治理约束
+func checkBusinessStates(model *schema.OntologyModel) error {
+	for name, et := range model.EntityTypes {
+		if len(et.States.Values) == 0 {
+			continue
+		}
+		if err := schema.ValidateBusinessStates(name, et.States, model.Governance); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// manifestToSchemaDomains 将 manifest 的 CognitiveDomainDef 转为 schema 层的结构。
+func manifestToSchemaDomains(defs []modelpack.CognitiveDomainDef) []schema.CognitiveDomainDef {
+	if len(defs) == 0 {
+		return nil
+	}
+	out := make([]schema.CognitiveDomainDef, len(defs))
+	for i, d := range defs {
+		out[i] = schema.CognitiveDomainDef{Key: d.Key, Label: d.Label}
+	}
+	return out
+}
+
+// checkCognitiveDomains 校验实体的 cognitive_domain 是否在 manifest 声明的列表内。
+// 如果 manifest 未声明 cognitive_domains（空列表），则跳过校验。
+func checkCognitiveDomains(model *schema.OntologyModel, declared []modelpack.CognitiveDomainDef) error {
+	if len(declared) == 0 {
+		return nil // manifest 未声明则不约束
+	}
+	allowed := make(map[string]struct{}, len(declared))
+	keys := make([]string, 0, len(declared))
+	for _, d := range declared {
+		allowed[d.Key] = struct{}{}
+		keys = append(keys, d.Key)
+	}
+	for name, et := range model.EntityTypes {
+		if et.CognitiveDomain == "" {
+			continue
+		}
+		if _, ok := allowed[et.CognitiveDomain]; !ok {
+			return fmt.Errorf("entity %q: cognitive_domain %q not in manifest.cognitive_domains %v", name, et.CognitiveDomain, keys)
+		}
+	}
+	return nil
 }

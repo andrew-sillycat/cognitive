@@ -19,7 +19,7 @@ func entityTypeMetaDef() MetaModelDef {
 			{Name: "affordances", Alias: "可行动性", Type: "array", Required: false, Description: "该实体上可触发的行动声明", RefTarget: "affordance"},
 			{Name: "cognitive_rules", Alias: "认知规则", Type: "array", Required: false, Description: "Agent 行为治理的元规则"},
 			{Name: "intent_visibility", Alias: "意图可见性", Type: "enum", Required: false, Description: "控制 Entity 是否进入不同入口的意图候选", EnumValues: []string{"primary", "operator", "supporting", "internal"}, DefaultValue: "primary"},
-			{Name: "cognitive_domain", Alias: "认知域", Type: "enum", Required: false, Description: "业务版图分区归属", EnumValues: []string{"management_architecture", "business_operation", "shared_foundation"}},
+			{Name: "cognitive_domain", Alias: "认知域", Type: "string", Required: false, Description: "业务版图分区归属，合法值由行业包 manifest.cognitive_domains 声明"},
 		},
 		References: []MetaRefDef{
 			{Field: "properties", Target: "property", Cardinality: "1:N", Description: "一个实体类型拥有多个属性"},

@@ -61,16 +61,10 @@ func checkIdentity(ename string, et *schema.EntityTypeDef, r *ModelValidationRep
 }
 
 func checkCognitiveDomain(ename string, et *schema.EntityTypeDef, r *ModelValidationReport) {
+	// cognitive_domain 合法值由行业包 manifest.cognitive_domains 声明，
+	// loader 做闭合校验。modelcheck 只检查非空。
 	if et.CognitiveDomain == "" {
 		return
-	}
-	switch et.CognitiveDomain {
-	case schema.CognitiveDomainManagementArchitecture,
-		schema.CognitiveDomainBusinessOperation,
-		schema.CognitiveDomainSharedFoundation:
-	default:
-		r.add(SeverityError, "entity.cognitive_domain_invalid", "entity."+ename,
-			"cognitive_domain %q must be one of [management_architecture business_operation shared_foundation]", et.CognitiveDomain)
 	}
 }
 

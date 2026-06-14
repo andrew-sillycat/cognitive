@@ -252,7 +252,7 @@ func cmdValidate(args []string) {
 	fmt.Printf("  path:           %s\n", pack.RootPath)
 	fmt.Printf("  type:           %s\n", pack.Manifest.ModelPackType)
 	fmt.Printf("  industry:       %s\n", pack.Manifest.Industry)
-	fmt.Printf("  cog domains:    %s\n", strings.Join(pack.Manifest.CognitiveDomains, ", "))
+	fmt.Printf("  cog domains:    %s\n", cogDomainKeys(pack.Manifest.CognitiveDomains))
 	fmt.Printf("  content_hash:   %s\n", pack.ContentHash)
 	fmt.Printf("  files:          %d\n", len(pack.Files))
 	fmt.Printf("  entities:       %d\n", len(pack.Model.EntityTypes))
@@ -479,4 +479,15 @@ func shortType(t string) string {
 		return "L2 tenant"
 	}
 	return t
+}
+
+func cogDomainKeys(defs []modelpack.CognitiveDomainDef) string {
+	if len(defs) == 0 {
+		return "(none)"
+	}
+	keys := make([]string, len(defs))
+	for i, d := range defs {
+		keys[i] = d.Key
+	}
+	return strings.Join(keys, ", ")
 }

@@ -2,19 +2,61 @@ package schema
 
 // OntologyModel 本体顶层容器 — 一个行业领域的完整知识定义
 type OntologyModel struct {
-	Version       string                   `yaml:"version"`
-	Domain        string                   `yaml:"domain"`
-	Description   string                   `yaml:"description"`
-	EntityTypes   map[string]EntityTypeDef `yaml:"entity_types"`
-	Relations     []RelationDef            `yaml:"relations,omitempty"`
-	Logic         []LogicDef               `yaml:"logic,omitempty"`
-	Actions       []ActionDef              `yaml:"actions,omitempty"`
-	EventTypes    []EventTypeDef           `yaml:"event_types,omitempty"`
-	Interfaces    []InterfaceDef           `yaml:"interfaces,omitempty"`
-	Hypotheses    []HypothesisDef          `yaml:"hypotheses,omitempty"`
-	ModelVersions []ModelVersionDef        `yaml:"model_versions,omitempty"`
-	IntentHints   *IntentHintsDef          `yaml:"intent_hints,omitempty"`
-	Capabilities  []CapabilityDef          `yaml:"capabilities,omitempty"`
+	Version          string                   `yaml:"version"`
+	Domain           string                   `yaml:"domain"`
+	Description      string                   `yaml:"description"`
+	Governance       *GovernanceDef           `yaml:"governance,omitempty"`
+	CognitiveDomains []CognitiveDomainDef     `yaml:"cognitive_domains,omitempty"`
+	EntityTypes      map[string]EntityTypeDef `yaml:"entity_types"`
+	Relations        []RelationDef            `yaml:"relations,omitempty"`
+	Logic            []LogicDef               `yaml:"logic,omitempty"`
+	Actions          []ActionDef              `yaml:"actions,omitempty"`
+	EventTypes       []EventTypeDef           `yaml:"event_types,omitempty"`
+	Interfaces       []InterfaceDef           `yaml:"interfaces,omitempty"`
+	Hypotheses       []HypothesisDef          `yaml:"hypotheses,omitempty"`
+	ModelVersions    []ModelVersionDef        `yaml:"model_versions,omitempty"`
+	IntentHints      *IntentHintsDef          `yaml:"intent_hints,omitempty"`
+	Capabilities     []CapabilityDef          `yaml:"capabilities,omitempty"`
+}
+
+// CognitiveDomainDef 认知域定义 — key 是代码标识（英文），label 是展示名（中文）。
+type CognitiveDomainDef struct {
+	Key   string `yaml:"key" json:"key"`
+	Label string `yaml:"label" json:"label"`
+}
+
+// DomainLabel 根据 key 返回中文 label。找不到则返回 key 本身。
+func (m *OntologyModel) DomainLabel(key string) string {
+	for _, d := range m.CognitiveDomains {
+		if d.Key == key {
+			return d.Label
+		}
+	}
+	if key == "" || key == "_unspecified" {
+		return "未分类"
+	}
+	return key
+}
+
+// GovernanceDef 行业包治理配置 — 约束不写死代码，跟随行业包配置
+type GovernanceDef struct {
+	BusinessState BusinessStateGovernance `yaml:"business_state"`
+}
+
+// BusinessStateGovernance 业务状态治理约束
+type BusinessStateGovernance struct {
+	MaxValues      int `yaml:"max_values"`       // 硬上限，超过则加载报错
+	RecommendedMin int `yaml:"recommended_min,omitempty"` // 建议最少
+	RecommendedMax int `yaml:"recommended_max,omitempty"` // 建议最多（超过警告，不阻断）
+}
+
+// DefaultBusinessStateGovernance 无配置时的默认值
+func DefaultBusinessStateGovernance() BusinessStateGovernance {
+	return BusinessStateGovernance{
+		MaxValues:      7,
+		RecommendedMin: 3,
+		RecommendedMax: 5,
+	}
 }
 
 // IntentHintsDef 意图识别配置 — 从 model_pack 加载，替代硬编码
@@ -90,14 +132,9 @@ const (
 	IntentVisibilityInternal   = "internal"
 )
 
-// CognitiveDomain 常量 — EntityType 在认知中心业务版图骨架视图的分区归属。
-// 单值字段，是版图分区、角色视角和治理路由的唯一事实来源；
-// 顶层分区只是 UI 投影，不是本体节点、父子层级或关系边。
-const (
-	CognitiveDomainManagementArchitecture = "management_architecture" // 管理架构：组织/角色/制度/政策
-	CognitiveDomainBusinessOperation      = "business_operation"      // 业务运营：业务对象/事件/流程/产物
-	CognitiveDomainSharedFoundation       = "shared_foundation"       // 共用基础：跨域字典/标准/通用引用
-)
+// CognitiveDomain 不再硬编码枚举。
+// 合法值由行业包 manifest.cognitive_domains 声明，loader 做闭合校验。
+// 以下常量仅用于测试和迁移兼容，新代码不应引用。
 
 // PropertyDef 属性定义
 type PropertyDef struct {

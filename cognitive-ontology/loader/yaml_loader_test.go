@@ -3,8 +3,6 @@ package loader
 import (
 	"strings"
 	"testing"
-
-	"dintal.io/ontology/schema"
 )
 
 const baseOntology = `
@@ -21,9 +19,10 @@ entity_types:
 
 func TestParseAcceptsValidCognitiveDomain(t *testing.T) {
 	cases := []string{
-		schema.CognitiveDomainManagementArchitecture,
-		schema.CognitiveDomainBusinessOperation,
-		schema.CognitiveDomainSharedFoundation,
+		"management_architecture",
+		"business_operation",
+		"shared_foundation",
+		"custom_domain", // 任何非空值都应该被 parse 接受，合法性由 loader 对照 manifest 校验
 	}
 	for _, domain := range cases {
 		t.Run(domain, func(t *testing.T) {
@@ -39,14 +38,15 @@ func TestParseAcceptsValidCognitiveDomain(t *testing.T) {
 	}
 }
 
-func TestParseRejectsUnknownCognitiveDomain(t *testing.T) {
+func TestParseAcceptsUnknownCognitiveDomain(t *testing.T) {
+	// cognitive_domain 合法性不再由 parser 校验，由 loader 对照 manifest 校验
 	yaml := strings.Replace(baseOntology, "    identity_fields:", "    cognitive_domain: unknown\n    identity_fields:", 1)
-	_, err := Parse([]byte(yaml))
-	if err == nil {
-		t.Fatal("expected error for unknown cognitive_domain")
+	model, err := Parse([]byte(yaml))
+	if err != nil {
+		t.Fatalf("parse should accept any non-empty cognitive_domain: %v", err)
 	}
-	if !strings.Contains(err.Error(), "cognitive_domain") {
-		t.Fatalf("error %q does not mention cognitive_domain", err.Error())
+	if got := model.EntityTypes["Brand"].CognitiveDomain; got != "unknown" {
+		t.Fatalf("cognitive_domain = %q, want %q", got, "unknown")
 	}
 }
 
