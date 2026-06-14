@@ -70,13 +70,6 @@ type ChangeListener interface {
 	OnChange(ctx context.Context, event ChangeEvent)
 }
 
-// ObjectGateway 通用 CRUD 网关
-type ObjectGateway struct {
-	snapshot  SnapshotProvider
-	store     GatewayStore
-	listeners []ChangeListener
-}
-
 // GatewayStore 网关需要的存储接口（由 ontology store 实现）
 type GatewayStore interface {
 	GetEntity(ctx context.Context, id string) (*registry.Entity, error)
@@ -85,8 +78,29 @@ type GatewayStore interface {
 	UpsertRelation(ctx context.Context, rel *registry.RelationInstance) error
 }
 
+// TimelineStore 时序属性存储接口 — 只存变化点
+type TimelineStore interface {
+	// GetLatest 取某属性最近一条观测值（用于去重比较）
+	GetLatest(ctx context.Context, entityID, prop string) (value any, observedAt time.Time, err error)
+	// Append 追加一条观测（调用方已保证值与上一条不同）
+	Append(ctx context.Context, entityID, prop string, value any, sourceID string, observedAt time.Time) error
+}
+
+// ObjectGateway 通用 CRUD 网关
+type ObjectGateway struct {
+	snapshot  SnapshotProvider
+	store     GatewayStore
+	timeline  TimelineStore // 可选，nil 则不记 timeline
+	listeners []ChangeListener
+}
+
 func NewObjectGateway(snapshot SnapshotProvider, store GatewayStore) *ObjectGateway {
 	return &ObjectGateway{snapshot: snapshot, store: store}
+}
+
+// SetTimeline 注入时序存储（可选）
+func (g *ObjectGateway) SetTimeline(ts TimelineStore) {
+	g.timeline = ts
 }
 
 // AddListener 注册变更事件监听
@@ -237,6 +251,9 @@ func (g *ObjectGateway) UpdateObject(ctx context.Context, req ObjectWriteRequest
 		return nil, fmt.Errorf("gateway: write entity: %w", err)
 	}
 
+	// Timeline: 对 shape=series_ref/windowed 的属性，只在值变化时追加观测
+	g.recordTimeline(ctx, req.ID, req.Props, existing, etDef, req.SourceID)
+
 	// 变更事件
 	g.emit(ctx, ChangeEvent{
 		EventType:  "object_updated",
@@ -287,7 +304,6 @@ func (g *ObjectGateway) CreateRelation(ctx context.Context, req RelationWriteReq
 		RelationType:   req.RelationType,
 		ToEntityID:     req.ToEntityID,
 		Props:          req.Properties,
-		DerivationMode: req.DiscoveryMode,
 		LifecycleState: registry.LifecycleActive,
 		Confidence:     req.Confidence,
 		SchemaVersion:  model.Version,
@@ -405,4 +421,31 @@ func generateEntityID(entityType string, identityFields map[string]any) string {
 	data, _ := json.Marshal(identityFields)
 	hash := sha256.Sum256(append([]byte(entityType+":"), data...))
 	return fmt.Sprintf("%x", hash)[:16]
+}
+
+// recordTimeline 对 shape=series_ref 或 shape=windowed 的属性，值变化时追加到 timeline store。
+// 只存变化点：新值与旧值相同则跳过（IoT 风格去重）。
+func (g *ObjectGateway) recordTimeline(ctx context.Context, entityID string, newProps map[string]any, existing *registry.Entity, etDef schema.EntityTypeDef, sourceID string) {
+	if g.timeline == nil {
+		return
+	}
+	now := time.Now()
+	for propKey, propDef := range etDef.Properties {
+		if propDef.Shape != "series_ref" && propDef.Shape != "windowed" {
+			continue
+		}
+		newVal, hasNew := newProps[propKey]
+		if !hasNew {
+			continue
+		}
+		// 比较旧值：从 existing 实例取（比从 timeline store 取更高效）
+		if existing != nil && existing.Props != nil {
+			oldVal := existing.Props[propKey]
+			if fmt.Sprintf("%v", oldVal) == fmt.Sprintf("%v", newVal) {
+				continue // 值没变，不记录
+			}
+		}
+		// 值变了，追加
+		_ = g.timeline.Append(ctx, entityID, propKey, newVal, sourceID, now)
+	}
 }
