@@ -18,3 +18,7 @@ node_modules/
 # 误放进引擎仓的前端工程副本与临时 plans，不属于 harvest 引擎代码
 /apps/
 /docs/superpowers/
+
+# model_packs 通过 symlink 引用 dintal-document/architecture/50-model-packs
+/model_packs/ducha
+/model_packs/auto_retail

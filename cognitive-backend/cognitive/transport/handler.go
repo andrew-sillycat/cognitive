@@ -33,6 +33,7 @@ type Deps struct {
 	CapEngine       *cognitive.CapabilityEngine
 	AIFoundation    *cognitive.AIFoundationService
 	GraphTraverse   *cognitive.GraphTraverseService
+	Vocabulary      *cognitive.VocabularyService
 	ModelDomain     string
 	ModelVersion    string
 }
@@ -69,6 +70,7 @@ func NewHandler(deps Deps) http.Handler {
 	mux.HandleFunc("/api/cognitive/ai-foundation", s.handleAIFoundation)
 	mux.HandleFunc("/api/cognitive/entity-types", s.handleEntityTypesRoot)
 	mux.HandleFunc("/api/cognitive/entity-types/", s.handleEntityTypes)
+	mux.HandleFunc("/api/cognitive/projections/entity-workbench/", s.handleProjectionEntityWorkbench)
 	mux.HandleFunc("/api/cognitive/meta-models", s.handleMetaModels)
 	mux.HandleFunc("/api/cognitive/meta-models/", s.handleMetaModelDetail)
 	mux.HandleFunc("/api/cognitive/meta-models-topology", s.handleMetaModelTopology)
@@ -78,6 +80,12 @@ func NewHandler(deps Deps) http.Handler {
 	mux.HandleFunc("/api/cognitive/business-map/logics", s.handleBusinessMapLogics)
 	mux.HandleFunc("/api/cognitive/business-map/actions", s.handleBusinessMapActions)
 	mux.HandleFunc("/api/cognitive/graph/traverse", s.handleGraphTraverse)
+	mux.HandleFunc("/api/cognitive/vocabulary/summary", s.handleVocabularySummary)
+	mux.HandleFunc("/api/cognitive/vocabulary", s.handleVocabulary)
+	mux.HandleFunc("/api/cognitive/terms/polish", s.handleTermPolish)
+	mux.HandleFunc("/api/cognitive/terms/", s.handleTermDetail)
+	mux.HandleFunc("/api/cognitive/terms", s.handleTerms)
+	mux.HandleFunc("/api/cognitive/business-domains", s.handleBusinessDomains)
 	mux.HandleFunc("/api/ask", s.handleAsk)
 	return mux
 }

@@ -62,3 +62,7 @@ func decodeBinding(w http.ResponseWriter, r *http.Request) (*schema.SourceBindin
 	}
 	return &b, true
 }
+
+func extractPathSuffix(path, prefix string) string {
+	return strings.TrimPrefix(path, prefix)
+}

@@ -78,7 +78,8 @@ func (l *LLMClient) Resolve(query string, ctx string) (*intent.Intent, error) {
 	var result struct {
 		Choices []struct {
 			Message struct {
-				Content string `json:"content"`
+				Content          string `json:"content"`
+				ReasoningContent string `json:"reasoning_content"`
 			} `json:"message"`
 		} `json:"choices"`
 	}
@@ -90,6 +91,9 @@ func (l *LLMClient) Resolve(query string, ctx string) (*intent.Intent, error) {
 	}
 
 	content := result.Choices[0].Message.Content
+	if content == "" {
+		content = result.Choices[0].Message.ReasoningContent
+	}
 	content = strings.TrimPrefix(content, "```json")
 	content = strings.TrimPrefix(content, "```")
 	content = strings.TrimSuffix(content, "```")

@@ -79,15 +79,16 @@ func (e *Engine) Ask(ctx context.Context, query string) (AskResult, error) {
 	}
 
 	// 条件1: 纯 schema 查询 — 含本体元词但不含实例词 → 只返回属性定义
-	if intent.Goal == GoalList && len(intent.TargetObjects) > 0 && len(intent.RequestedOutput.Fields) == 0 && isSchemaQuery(query) && !isInstanceQuery(query) {
+	// 不检查 Fields（"字段"可能被 L0 误匹配为 TermProperty 填入 Fields，不应阻断 schema 路由）
+	if isListLike(intent) && isSchemaQuery(query) && !isInstanceQuery(query) {
 		return e.schemaViaOAG(ctx, query, intent)
 	}
 	// 条件2: MetaConcept 命中 + 无明确目标实体 → schema_meta（查全局元本体概念）
 	if intent.MetaConcept != "" && len(intent.TargetObjects) == 0 {
 		return e.metaViaOAG(ctx, query, intent)
 	}
-	// 条件3: 查实例数据（GoalList + 有目标实体）→ 自动带 schema + LLM 整理
-	if intent.Goal == GoalList && len(intent.TargetObjects) > 0 {
+	// 条件3: 查实例数据（list-like + 有目标实体）→ 自动带 schema + LLM 整理
+	if isListLike(intent) {
 		return e.dataPlusSchemaViaOAG(ctx, query, intent)
 	}
 
@@ -251,6 +252,24 @@ func allResultsEmpty(results map[string]*oag.OAGQueryResult) bool {
 		}
 	}
 	return true
+}
+
+// isListLike 判断意图是否为"列举/查看某类实体"（list 或无具体 ObjectID 的 lookup）。
+// 这些场景都应走 dataPlusSchemaViaOAG（自动带 schema + LLM 整理）。
+func isListLike(intent ReasoningIntent) bool {
+	if len(intent.TargetObjects) == 0 {
+		return false
+	}
+	switch intent.Goal {
+	case GoalList:
+		return true
+	case GoalLookup, GoalPropertyLookup, "":
+		// 无具体实例 ID 时视为 list（"查看落实情况" / "专项的字段定义"）
+		// goal 为空说明无 operation 词但有实体，同样视为 list
+		return intent.TargetObjects[0].ObjectID == ""
+	default:
+		return false
+	}
 }
 
 // schemaMetaWords 本体元词 — 出现在 query 中说明用户问的是 schema 结构而非实例数据。

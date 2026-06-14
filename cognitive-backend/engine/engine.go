@@ -27,7 +27,7 @@ type Engine struct {
 	kernel      *runtime.Kernel
 	evolver     *runtime.Evolver
 	router      *intent.Router
-	index       *intent.MatchIndex
+	synonym     *intent.SynonymIndex
 	planner     *planner.Planner
 	store       Registry
 	km          km.KMClient
@@ -55,8 +55,8 @@ type Config struct {
 
 func New(cfg Config) *Engine {
 	kernel := runtime.NewKernel(cfg.Model)
-	idx := intent.BuildMatchIndex(cfg.Model)
-	router := intent.NewRouter(idx, nil, nil)
+	synonym := intent.BuildSynonymIndex(cfg.Model)
+	router := intent.NewRouter(synonym, nil, nil)
 	accessor := &ontologyAccessor{kernel: kernel}
 	p := planner.NewPlanner(accessor)
 
@@ -64,7 +64,7 @@ func New(cfg Config) *Engine {
 		kernel:   kernel,
 		evolver:  runtime.NewEvolver(kernel),
 		router:   router,
-		index:    idx,
+		synonym:  synonym,
 		planner:  p,
 		store:    cfg.Store,
 		km:       cfg.KM,
@@ -284,10 +284,11 @@ func (e *Engine) Evolve(ctx context.Context, req EvolveRequest) error {
 	// 记录本体变更溯源
 	e.ontTrace.RecordFromEvolution(result, versionFrom, versionTo, req.Actor)
 
-	// 重建 MatchIndex（新属性可被意图识别命中）
-	newIdx := intent.BuildMatchIndex(newSnap.Model)
-	e.index = newIdx
-	e.router.Index = newIdx
+	// 重建 SynonymIndex（新属性可被意图识别命中）
+	newSynonym := intent.BuildSynonymIndex(newSnap.Model)
+	newSynonym.CompileIfDirty()
+	e.synonym = newSynonym
+	e.router.Synonym = newSynonym
 
 	// 重建 Planner（新本体元数据）
 	accessor := &ontologyAccessor{kernel: e.kernel}
