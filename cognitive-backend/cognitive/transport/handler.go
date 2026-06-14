@@ -34,6 +34,7 @@ type Deps struct {
 	AIFoundation    *cognitive.AIFoundationService
 	GraphTraverse   *cognitive.GraphTraverseService
 	Vocabulary      *cognitive.VocabularyService
+	ObjectGateway   *cognitive.ObjectGateway
 	ModelDomain     string
 	ModelVersion    string
 }
@@ -86,6 +87,9 @@ func NewHandler(deps Deps) http.Handler {
 	mux.HandleFunc("/api/cognitive/terms/", s.handleTermDetail)
 	mux.HandleFunc("/api/cognitive/terms", s.handleTerms)
 	mux.HandleFunc("/api/cognitive/business-domains", s.handleBusinessDomains)
+	mux.HandleFunc("/api/objects/", s.handleObjectGateway)
+	mux.HandleFunc("/api/objects", s.handleObjectGatewayRoot)
+	mux.HandleFunc("/api/relations", s.handleRelationGateway)
 	mux.HandleFunc("/api/ask", s.handleAsk)
 	return mux
 }

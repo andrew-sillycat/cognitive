@@ -200,6 +200,10 @@ func main() {
 
 	twinService := newTwinService(snap, oagClient, dataSupplyStore, bindingStore)
 
+	// 通用 CRUD Gateway — 所有写入操作的统一入口
+	gatewayStore := cognitive.NewRegistryGatewayAdapter(regStore)
+	objectGateway := cognitive.NewObjectGateway(snap, gatewayStore)
+
 	cognitiveHandler := transport.NewHandler(transport.Deps{
 		Skeleton:        cognitive.NewSkeletonService(snap, oagClient),
 		Instance:        cognitive.NewInstanceService(snap, oagClient),
@@ -219,6 +223,7 @@ func main() {
 		AIFoundation:    aiFoundation,
 		GraphTraverse:   graphTraverse,
 		Vocabulary:      cognitive.NewVocabularyService(model, cognitive.NewMySQLTermStore(db), cognitive.NewMySQLBusinessDomainStore(db), chatClient),
+		ObjectGateway:   objectGateway,
 		ModelDomain:     model.Domain,
 		ModelVersion:    model.Version,
 	})
