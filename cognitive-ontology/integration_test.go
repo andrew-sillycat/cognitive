@@ -92,7 +92,7 @@ func TestFullLoop(t *testing.T) {
 		Props:          props,
 		ContentHash:    contentHash,
 		Seq:            1,
-		QualityState:   registry.QualityUnverified,
+		LifecycleState:   registry.LifecycleExperimental,
 		SyncState:      registry.SyncPending,
 		SchemaVersion:  ont.Version,
 		CreatedAt:      now,
@@ -149,11 +149,11 @@ func TestFullLoop(t *testing.T) {
 		t.Fatalf("record mutation: %v", err)
 	}
 
-	// 8. 按 quality_state 过滤查询
-	verified := registry.QualityVerified
+	// 8. 按 lifecycle_state 过滤查询
+	verified := registry.LifecycleActive
 	results, err := store.Query(ctx, registry.EntityFilter{
 		EntityType:   "VehicleTrim",
-		QualityState: &verified,
+		LifecycleState: &verified,
 	})
 	if err != nil {
 		t.Fatalf("query: %v", err)
@@ -163,10 +163,10 @@ func TestFullLoop(t *testing.T) {
 	}
 
 	// 查询 unverified 应该能找到
-	unverified := registry.QualityUnverified
+	unverified := registry.LifecycleExperimental
 	results, err = store.Query(ctx, registry.EntityFilter{
 		EntityType:   "VehicleTrim",
-		QualityState: &unverified,
+		LifecycleState: &unverified,
 	})
 	if err != nil {
 		t.Fatalf("query: %v", err)

@@ -61,10 +61,12 @@ var alterMigrations = []string{
 	`ALTER TABLE relation_type_def ADD COLUMN direction VARCHAR(16) DEFAULT 'outgoing'`,
 	`ALTER TABLE entity_relation ADD COLUMN relation_id VARCHAR(128)`,
 	`ALTER TABLE entity_relation ADD COLUMN tenant_id VARCHAR(64) NOT NULL DEFAULT ''`,
-	`ALTER TABLE entity_relation ADD COLUMN quality_state ENUM('unverified','verified','rejected','conflict') DEFAULT 'unverified'`,
+	`ALTER TABLE entity_relation ADD COLUMN lifecycle_state ENUM('unverified','verified','rejected','conflict') DEFAULT 'unverified'`,
 	`ALTER TABLE entity_relation ADD COLUMN schema_version VARCHAR(20) NOT NULL DEFAULT '1.0'`,
 	`ALTER TABLE entity_relation ADD COLUMN provenance_refs JSON`,
 	`ALTER TABLE entity_relation ADD COLUMN updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP`,
+	// T-005-B: E-03 补充 label 字段
+	`ALTER TABLE data_source_object ADD COLUMN label VARCHAR(256) AFTER name`,
 }
 
 var migrations = []string{
@@ -288,7 +290,7 @@ var migrations = []string{
 		props           JSON NOT NULL,
 		content_hash    VARCHAR(64) NOT NULL DEFAULT '',
 		seq             BIGINT NOT NULL DEFAULT 0,
-		quality_state   ENUM('unverified','verified','rejected','conflict') DEFAULT 'unverified',
+		lifecycle_state   ENUM('experimental','active','deprecated') DEFAULT 'experimental',
 		sync_state      ENUM('pending','synced','stale') DEFAULT 'pending',
 		business_state  VARCHAR(32),
 		schema_version  VARCHAR(20) NOT NULL DEFAULT '1.0',
@@ -300,7 +302,7 @@ var migrations = []string{
 		created_at      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
 		updated_at      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 		INDEX idx_type_tenant (entity_type, tenant_id),
-		INDEX idx_type_quality (entity_type, quality_state),
+		INDEX idx_type_quality (entity_type, lifecycle_state),
 		INDEX idx_content_hash (content_hash),
 		INDEX idx_schema_ver (schema_version),
 		INDEX idx_source (source_id),
@@ -328,10 +330,10 @@ var migrations = []string{
 		last_refreshed_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
 		revision          INT NOT NULL DEFAULT 1,
 		provenance_id     BIGINT,
-		quality_state     ENUM('unverified','verified','rejected','conflict') DEFAULT 'unverified',
+		lifecycle_state     ENUM('unverified','verified','rejected','conflict') DEFAULT 'unverified',
 		PRIMARY KEY (entity_id, prop),
 		INDEX idx_refresh (last_refreshed_at),
-		INDEX idx_quality (quality_state)
+		INDEX idx_quality (lifecycle_state)
 	)`,
 	// L1 — 时序观测：报价/库存等带历史的属性，按 (entity_id, prop, observed_at) 时间轴留 last-N。
 	`CREATE TABLE IF NOT EXISTS property_observation (
@@ -369,7 +371,7 @@ var migrations = []string{
 		to_entity_id    VARCHAR(64) NOT NULL,
 		properties      JSON,
 		discovery_mode  ENUM('explicit','rule_based','llm_inferred') NOT NULL,
-		quality_state   ENUM('unverified','verified','rejected','conflict') DEFAULT 'unverified',
+		lifecycle_state   ENUM('experimental','active','deprecated') DEFAULT 'experimental',
 		confidence      FLOAT,
 		schema_version  VARCHAR(20) NOT NULL DEFAULT '1.0',
 		provenance_refs JSON,
@@ -491,6 +493,37 @@ var migrations = []string{
 		expires         VARCHAR(64),
 		INDEX idx_source (source_id)
 	)`,
-	// T-005-B: E-03 补充 label 字段
-	`ALTER TABLE data_source_object ADD COLUMN label VARCHAR(256) AFTER name`,
+	// --- 术语子页 ---
+	`CREATE TABLE IF NOT EXISTS glossary_term (
+		id              VARCHAR(64) PRIMARY KEY,
+		tenant_id       VARCHAR(64) NOT NULL DEFAULT 'default',
+		term            VARCHAR(256) NOT NULL,
+		definition      TEXT,
+		tags            JSON,
+		status          ENUM('draft','active','disabled') NOT NULL DEFAULT 'draft',
+		created_at      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+		updated_at      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+		INDEX idx_tenant_status (tenant_id, status)
+	)`,
+	`CREATE TABLE IF NOT EXISTS business_domain (
+		id              VARCHAR(64) PRIMARY KEY,
+		tenant_id       VARCHAR(64) NOT NULL DEFAULT 'default',
+		name            VARCHAR(256) NOT NULL,
+		description     TEXT,
+		entity_type_ids JSON,
+		created_at      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+		updated_at      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+		INDEX idx_tenant (tenant_id)
+	)`,
+	// L1 — 业务状态迁移历史：仅记录 business_state 变化，不记录普通属性修改。
+	`CREATE TABLE IF NOT EXISTS entity_state_history (
+		id              BIGINT PRIMARY KEY AUTO_INCREMENT,
+		entity_id       VARCHAR(64) NOT NULL,
+		entity_type     VARCHAR(64) NOT NULL,
+		from_state      VARCHAR(32) NOT NULL,
+		to_state        VARCHAR(32) NOT NULL,
+		changed_at      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+		changed_by      VARCHAR(64) NOT NULL DEFAULT '',
+		INDEX idx_entity_time (entity_id, changed_at)
+	)`,
 }

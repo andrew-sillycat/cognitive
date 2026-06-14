@@ -23,7 +23,7 @@ type SeedEntity struct {
 	ID                        string         `yaml:"id"`
 	EntityType                string         `yaml:"entity_type"`
 	EntityTypeContractVersion string         `yaml:"entity_type_contract_version"`
-	QualityState              string         `yaml:"quality_state"`
+	LifecycleState              string         `yaml:"lifecycle_state"`
 	Props                     map[string]any `yaml:"props"`
 }
 
@@ -112,16 +112,16 @@ func writeSeedEntity(ctx context.Context, tx *sql.Tx, e SeedEntity, sourceID, ve
 	identityJSON, _ := json.Marshal(identity)
 	propsJSON, _ := json.Marshal(e.Props)
 	contentHash := computeEntityHash(e.EntityType, e.Props)
-	quality := mapQualityState(e.QualityState)
+	quality := mapLifecycleState(e.LifecycleState)
 
 	_, err := tx.ExecContext(ctx,
 		`INSERT INTO entity (id, entity_type, tenant_id, source_id, identity_fields, props,
-		                     content_hash, quality_state, sync_state, business_state, schema_version)
+		                     content_hash, lifecycle_state, sync_state, business_state, schema_version)
 		 VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'synced', '', ?)
 		 ON DUPLICATE KEY UPDATE
 		   props=VALUES(props),
 		   content_hash=VALUES(content_hash),
-		   quality_state=VALUES(quality_state),
+		   lifecycle_state=VALUES(lifecycle_state),
 		   sync_state=VALUES(sync_state),
 		   schema_version=VALUES(schema_version)`,
 		e.ID, e.EntityType, "default", sourceID, identityJSON, propsJSON,
@@ -134,12 +134,12 @@ func writeSeedRelation(ctx context.Context, tx *sql.Tx, r SeedRelation, version 
 	propsJSON, _ := json.Marshal(r.Props)
 	_, err := tx.ExecContext(ctx,
 		`INSERT INTO entity_relation (relation_id, tenant_id, from_entity_id, relation_type, to_entity_id,
-		                              properties, discovery_mode, quality_state, schema_version)
+		                              properties, discovery_mode, lifecycle_state, schema_version)
 		 VALUES (?, 'default', ?, ?, ?, ?, 'explicit', 'verified', ?)
 		 ON DUPLICATE KEY UPDATE
 		   properties=VALUES(properties),
 		   discovery_mode=VALUES(discovery_mode),
-		   quality_state=VALUES(quality_state),
+		   lifecycle_state=VALUES(lifecycle_state),
 		   schema_version=VALUES(schema_version)`,
 		r.ID, r.Source, r.RelationType, r.Target, propsJSON, version,
 	)
@@ -174,16 +174,14 @@ func computeEntityHash(entityType string, props map[string]any) string {
 	return hex.EncodeToString(h[:])
 }
 
-// mapQualityState seed yaml 用业务化状态名（approved/draft），entity 表枚举是 verified/unverified/rejected/conflict
-func mapQualityState(s string) string {
+// mapLifecycleState seed yaml 用业务化状态名映射到 lifecycle_state 枚举
+func mapLifecycleState(s string) string {
 	switch s {
-	case "approved", "verified":
-		return "verified"
-	case "rejected":
-		return "rejected"
-	case "conflict":
-		return "conflict"
+	case "active", "approved", "verified":
+		return "active"
+	case "deprecated", "rejected":
+		return "deprecated"
 	default:
-		return "unverified"
+		return "experimental"
 	}
 }

@@ -9,17 +9,15 @@ type Transition struct {
 	Trigger string
 }
 
-var qualityTransitions = []Transition{
-	{From: "unverified", To: "verified", Trigger: "verify"},
-	{From: "unverified", To: "rejected", Trigger: "reject"},
-	{From: "verified", To: "unverified", Trigger: "invalidate"},
-	{From: "unverified", To: "conflict", Trigger: "conflict"},
-	{From: "verified", To: "conflict", Trigger: "conflict"},
+var lifecycleTransitions = []Transition{
+	{From: "experimental", To: "active", Trigger: "activate"},
+	{From: "active", To: "deprecated", Trigger: "deprecate"},
+	{From: "deprecated", To: "active", Trigger: "reactivate"},
 }
 
-// CanTransition 检查状态转换是否合法
+// CanTransition 检查生命周期状态转换是否合法
 func CanTransition(from, to string) bool {
-	for _, t := range qualityTransitions {
+	for _, t := range lifecycleTransitions {
 		if t.From == from && t.To == to {
 			return true
 		}
@@ -27,10 +25,15 @@ func CanTransition(from, to string) bool {
 	return false
 }
 
-// TransitionQuality 执行状态转换，非法转换返回错误
-func TransitionQuality(current, target string) error {
+// TransitionLifecycle 执行生命周期状态转换，非法转换返回错误
+func TransitionLifecycle(current, target string) error {
 	if !CanTransition(current, target) {
-		return fmt.Errorf("invalid quality transition: %s -> %s", current, target)
+		return fmt.Errorf("invalid lifecycle transition: %s -> %s", current, target)
 	}
 	return nil
+}
+
+// TransitionQuality is deprecated alias for TransitionLifecycle.
+func TransitionQuality(current, target string) error {
+	return TransitionLifecycle(current, target)
 }

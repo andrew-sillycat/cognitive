@@ -6,7 +6,7 @@ import "context"
 type EntityFilter struct {
 	EntityType   string
 	TenantID     string
-	QualityState *QualityState
+	LifecycleState *LifecycleState
 	Limit        int
 	Offset       int
 }

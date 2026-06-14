@@ -73,6 +73,13 @@ type EntityTypeDef struct {
 	CognitiveRules   []CognitiveRuleDef     `yaml:"cognitive_rules,omitempty"`
 	IntentVisibility string                 `yaml:"intent_visibility,omitempty"`
 	CognitiveDomain  string                 `yaml:"cognitive_domain,omitempty"`
+	States           EntityStatesDef        `yaml:"states,omitempty"`
+}
+
+// EntityStatesDef 业务状态枚举声明 — 业务人员在本体建模时定义对象可经历的状态。
+type EntityStatesDef struct {
+	Values  []string `yaml:"values"`
+	Default string   `yaml:"default"`
 }
 
 // IntentVisibility 常量 — 控制 Entity 是否进入不同入口的意图候选。

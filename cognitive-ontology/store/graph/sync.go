@@ -47,7 +47,7 @@ func (s *Syncer) SyncEntity(ctx context.Context, entityID string) error {
 		// 实体不存在，从图库删除
 		return s.graph.DeleteNode(ctx, entityID)
 	}
-	if entity.QualityState != registry.QualityVerified {
+	if entity.LifecycleState != registry.LifecycleActive {
 		// 非 verified 不入图
 		return nil
 	}
@@ -63,7 +63,7 @@ func (s *Syncer) SyncEntity(ctx context.Context, entityID string) error {
 
 // SyncRelation 同步单条关系到图库
 func (s *Syncer) SyncRelation(ctx context.Context, rel *registry.RelationInstance) error {
-	if rel.QualityState != registry.QualityVerified {
+	if rel.LifecycleState != registry.LifecycleActive {
 		return nil
 	}
 	if rel.Confidence < s.config.MinConfidence {
@@ -76,11 +76,11 @@ func (s *Syncer) SyncRelation(ctx context.Context, rel *registry.RelationInstanc
 
 // BulkSync 批量同步指定类型的全部 verified 实体
 func (s *Syncer) BulkSync(ctx context.Context, entityType string, tenantID string) (synced int, err error) {
-	verified := registry.QualityVerified
+	verified := registry.LifecycleActive
 	entities, err := s.registry.Query(ctx, registry.EntityFilter{
 		EntityType:   entityType,
 		TenantID:     tenantID,
-		QualityState: &verified,
+		LifecycleState: &verified,
 		Limit:        10000,
 	})
 	if err != nil {
@@ -107,7 +107,7 @@ func (s *Syncer) BulkSync(ctx context.Context, entityType string, tenantID strin
 	return len(entities), nil
 }
 
-// RemoveEntity 从图库移除实体（当 quality_state 降级或删除时调用）
+// RemoveEntity 从图库移除实体（当 lifecycle_state 降级或删除时调用）
 func (s *Syncer) RemoveEntity(ctx context.Context, entityID string) error {
 	return s.graph.DeleteNode(ctx, entityID)
 }
@@ -160,7 +160,7 @@ func (s *Syncer) syncRelationsForEntity(ctx context.Context, entityID string) er
 		return err
 	}
 	for _, rel := range outRels {
-		if rel.QualityState == registry.QualityVerified && rel.Confidence >= s.config.MinConfidence {
+		if rel.LifecycleState == registry.LifecycleActive && rel.Confidence >= s.config.MinConfidence {
 			if err := s.graph.UpsertEdge(ctx, s.relationToEdge(rel)); err != nil {
 				return err
 			}
@@ -175,7 +175,7 @@ func (s *Syncer) syncRelationsForEntity(ctx context.Context, entityID string) er
 		return err
 	}
 	for _, rel := range inRels {
-		if rel.QualityState == registry.QualityVerified && rel.Confidence >= s.config.MinConfidence {
+		if rel.LifecycleState == registry.LifecycleActive && rel.Confidence >= s.config.MinConfidence {
 			if err := s.graph.UpsertEdge(ctx, s.relationToEdge(rel)); err != nil {
 				return err
 			}

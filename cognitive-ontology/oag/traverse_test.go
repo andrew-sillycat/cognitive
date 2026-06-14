@@ -40,22 +40,22 @@ func TestGraphTraverse_MultiHop(t *testing.T) {
 
 	// --- 关系 ---
 	// TestDrive → signed_at → Dealer
-	_ = store.PutRelation(ctx, &registry.RelationInstance{ID: "r1", TenantID: "t1", RelationType: "signed_at", FromEntityID: "td:001", ToEntityID: "dealer:pudong", QualityState: registry.QualityVerified})
-	_ = store.PutRelation(ctx, &registry.RelationInstance{ID: "r2", TenantID: "t1", RelationType: "signed_at", FromEntityID: "td:002", ToEntityID: "dealer:pudong", QualityState: registry.QualityVerified})
-	_ = store.PutRelation(ctx, &registry.RelationInstance{ID: "r3", TenantID: "t1", RelationType: "signed_at", FromEntityID: "td:003", ToEntityID: "dealer:pudong", QualityState: registry.QualityVerified})
+	_ = store.PutRelation(ctx, &registry.RelationInstance{ID: "r1", TenantID: "t1", RelationType: "signed_at", FromEntityID: "td:001", ToEntityID: "dealer:pudong", LifecycleState: registry.LifecycleActive})
+	_ = store.PutRelation(ctx, &registry.RelationInstance{ID: "r2", TenantID: "t1", RelationType: "signed_at", FromEntityID: "td:002", ToEntityID: "dealer:pudong", LifecycleState: registry.LifecycleActive})
+	_ = store.PutRelation(ctx, &registry.RelationInstance{ID: "r3", TenantID: "t1", RelationType: "signed_at", FromEntityID: "td:003", ToEntityID: "dealer:pudong", LifecycleState: registry.LifecycleActive})
 
 	// TestDrive → customer_of → Customer
-	_ = store.PutRelation(ctx, &registry.RelationInstance{ID: "r4", TenantID: "t1", RelationType: "customer_of", FromEntityID: "td:001", ToEntityID: "cust:zhang", QualityState: registry.QualityVerified})
-	_ = store.PutRelation(ctx, &registry.RelationInstance{ID: "r5", TenantID: "t1", RelationType: "customer_of", FromEntityID: "td:002", ToEntityID: "cust:li", QualityState: registry.QualityVerified})
-	_ = store.PutRelation(ctx, &registry.RelationInstance{ID: "r6", TenantID: "t1", RelationType: "customer_of", FromEntityID: "td:003", ToEntityID: "cust:wang", QualityState: registry.QualityVerified})
+	_ = store.PutRelation(ctx, &registry.RelationInstance{ID: "r4", TenantID: "t1", RelationType: "customer_of", FromEntityID: "td:001", ToEntityID: "cust:zhang", LifecycleState: registry.LifecycleActive})
+	_ = store.PutRelation(ctx, &registry.RelationInstance{ID: "r5", TenantID: "t1", RelationType: "customer_of", FromEntityID: "td:002", ToEntityID: "cust:li", LifecycleState: registry.LifecycleActive})
+	_ = store.PutRelation(ctx, &registry.RelationInstance{ID: "r6", TenantID: "t1", RelationType: "customer_of", FromEntityID: "td:003", ToEntityID: "cust:wang", LifecycleState: registry.LifecycleActive})
 
 	// Customer → assigned_to → SalesAdvisor
-	_ = store.PutRelation(ctx, &registry.RelationInstance{ID: "r7", TenantID: "t1", RelationType: "assigned_to", FromEntityID: "cust:zhang", ToEntityID: "adv:a1", QualityState: registry.QualityVerified})
-	_ = store.PutRelation(ctx, &registry.RelationInstance{ID: "r8", TenantID: "t1", RelationType: "assigned_to", FromEntityID: "cust:li", ToEntityID: "adv:a1", QualityState: registry.QualityVerified})
-	_ = store.PutRelation(ctx, &registry.RelationInstance{ID: "r9", TenantID: "t1", RelationType: "assigned_to", FromEntityID: "cust:wang", ToEntityID: "adv:a2", QualityState: registry.QualityVerified})
+	_ = store.PutRelation(ctx, &registry.RelationInstance{ID: "r7", TenantID: "t1", RelationType: "assigned_to", FromEntityID: "cust:zhang", ToEntityID: "adv:a1", LifecycleState: registry.LifecycleActive})
+	_ = store.PutRelation(ctx, &registry.RelationInstance{ID: "r8", TenantID: "t1", RelationType: "assigned_to", FromEntityID: "cust:li", ToEntityID: "adv:a1", LifecycleState: registry.LifecycleActive})
+	_ = store.PutRelation(ctx, &registry.RelationInstance{ID: "r9", TenantID: "t1", RelationType: "assigned_to", FromEntityID: "cust:wang", ToEntityID: "adv:a2", LifecycleState: registry.LifecycleActive})
 
 	// Customer → places → SalesOrder (只有张三下了单)
-	_ = store.PutRelation(ctx, &registry.RelationInstance{ID: "r10", TenantID: "t1", RelationType: "places", FromEntityID: "cust:zhang", ToEntityID: "order:001", QualityState: registry.QualityVerified})
+	_ = store.PutRelation(ctx, &registry.RelationInstance{ID: "r10", TenantID: "t1", RelationType: "places", FromEntityID: "cust:zhang", ToEntityID: "order:001", LifecycleState: registry.LifecycleActive})
 
 	// --- 构建 OAG Service ---
 	svc := NewService(&schema.OntologyModel{EntityTypes: map[string]schema.EntityTypeDef{
@@ -144,7 +144,7 @@ func TestGraphTraverse_ExistenceCheckNonNegated(t *testing.T) {
 	_ = store.Put(ctx, &registry.Entity{ID: "c1", EntityType: "Customer", TenantID: "t1", Props: map[string]any{"name": "A"}})
 	_ = store.Put(ctx, &registry.Entity{ID: "c2", EntityType: "Customer", TenantID: "t1", Props: map[string]any{"name": "B"}})
 	_ = store.Put(ctx, &registry.Entity{ID: "o1", EntityType: "Order", TenantID: "t1", Props: map[string]any{}})
-	_ = store.PutRelation(ctx, &registry.RelationInstance{ID: "r1", TenantID: "t1", RelationType: "places", FromEntityID: "c1", ToEntityID: "o1", QualityState: registry.QualityVerified})
+	_ = store.PutRelation(ctx, &registry.RelationInstance{ID: "r1", TenantID: "t1", RelationType: "places", FromEntityID: "c1", ToEntityID: "o1", LifecycleState: registry.LifecycleActive})
 
 	svc := NewService(&schema.OntologyModel{EntityTypes: map[string]schema.EntityTypeDef{"Customer": {}, "Order": {}}}, store, store)
 

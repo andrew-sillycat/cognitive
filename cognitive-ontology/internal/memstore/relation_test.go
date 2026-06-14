@@ -16,7 +16,7 @@ func TestRelationStorePutGetAndQuery(t *testing.T) {
 		FromEntityID:   "company:a",
 		ToEntityID:     "company:b",
 		DerivationMode: "explicit",
-		QualityState:   registry.QualityVerified,
+		LifecycleState:   registry.LifecycleActive,
 		Confidence:     0.9,
 		SchemaVersion:  "1.0",
 		ProvenanceRefs: []int64{101},
@@ -33,12 +33,12 @@ func TestRelationStorePutGetAndQuery(t *testing.T) {
 		t.Fatalf("unexpected relation: %#v", got)
 	}
 
-	verified := registry.QualityVerified
+	verified := registry.LifecycleActive
 	matches, err := store.QueryRelations(context.Background(), registry.RelationFilter{
 		TenantID:     "tenant-1",
 		RelationType: "supplier_of",
 		FromEntityID: "company:a",
-		QualityState: &verified,
+		LifecycleState: &verified,
 	})
 	if err != nil {
 		t.Fatal(err)

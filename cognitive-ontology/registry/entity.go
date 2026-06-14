@@ -2,14 +2,13 @@ package registry
 
 import "time"
 
-// QualityState 数据质量状态
-type QualityState string
+// LifecycleState 对象类型生命周期状态（对标 Palantir Experimental/Active/Deprecated）
+type LifecycleState string
 
 const (
-	QualityUnverified QualityState = "unverified"
-	QualityVerified   QualityState = "verified"
-	QualityRejected   QualityState = "rejected"
-	QualityConflict   QualityState = "conflict"
+	LifecycleExperimental LifecycleState = "experimental"
+	LifecycleActive       LifecycleState = "active"
+	LifecycleDeprecated   LifecycleState = "deprecated"
 )
 
 // SyncState 同步状态
@@ -31,7 +30,7 @@ type Entity struct {
 	Props          map[string]any
 	ContentHash    string
 	Seq            int64
-	QualityState   QualityState
+	LifecycleState LifecycleState
 	SyncState      SyncState
 	BusinessState  string
 	SchemaVersion  string

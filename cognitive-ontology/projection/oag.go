@@ -17,7 +17,7 @@ type QueryView struct {
 	SortableFields   []string
 	VectorizedFields []QueryField
 	PrimaryProps     []string
-	DefaultQuality   []registry.QualityState
+	DefaultQuality   []registry.LifecycleState
 }
 
 type RelationViewDef struct {
@@ -37,7 +37,7 @@ func (p *Projector) QueryView(entityType string) *QueryView {
 	}
 	view := &QueryView{
 		EntityType:     entityType,
-		DefaultQuality: []registry.QualityState{registry.QualityVerified},
+		DefaultQuality: []registry.LifecycleState{registry.LifecycleActive},
 	}
 	for name, prop := range et.Properties {
 		field := QueryField{Name: name, Type: prop.Type, Label: prop.DisplayLabel, VectorIndex: prop.VectorIndex}

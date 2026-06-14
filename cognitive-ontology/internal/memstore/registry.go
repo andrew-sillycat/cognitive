@@ -61,7 +61,7 @@ func (s *RegistryStore) Query(_ context.Context, filter registry.EntityFilter) (
 		if filter.TenantID != "" && e.TenantID != filter.TenantID {
 			continue
 		}
-		if filter.QualityState != nil && e.QualityState != *filter.QualityState {
+		if filter.LifecycleState != nil && e.LifecycleState != *filter.LifecycleState {
 			continue
 		}
 		result = append(result, e)
@@ -113,7 +113,7 @@ func (s *RegistryStore) QueryRelations(_ context.Context, filter registry.Relati
 		if filter.ToEntityID != "" && relation.ToEntityID != filter.ToEntityID {
 			continue
 		}
-		if filter.QualityState != nil && relation.QualityState != *filter.QualityState {
+		if filter.LifecycleState != nil && relation.LifecycleState != *filter.LifecycleState {
 			continue
 		}
 		result = append(result, relation)

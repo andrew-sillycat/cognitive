@@ -11,8 +11,8 @@ import (
 
 func TestDefaultScopeOnlyReturnsVerifiedObjects(t *testing.T) {
 	store := memstore.NewRegistryStore()
-	_ = store.Put(context.Background(), &registry.Entity{ID: "company:verified", EntityType: "Company", TenantID: "tenant-1", Props: map[string]any{"name": "BYD"}, QualityState: registry.QualityVerified})
-	_ = store.Put(context.Background(), &registry.Entity{ID: "company:unverified", EntityType: "Company", TenantID: "tenant-1", Props: map[string]any{"name": "Draft"}, QualityState: registry.QualityUnverified})
+	_ = store.Put(context.Background(), &registry.Entity{ID: "company:verified", EntityType: "Company", TenantID: "tenant-1", Props: map[string]any{"name": "BYD"}, LifecycleState: registry.LifecycleActive})
+	_ = store.Put(context.Background(), &registry.Entity{ID: "company:unverified", EntityType: "Company", TenantID: "tenant-1", Props: map[string]any{"name": "Draft"}, LifecycleState: registry.LifecycleExperimental})
 
 	service := NewService(&schema.OntologyModel{EntityTypes: map[string]schema.EntityTypeDef{"Company": {}}}, store, store)
 	result, err := service.Query(context.Background(), QueryRequest{
@@ -35,7 +35,7 @@ func TestDefaultScopeOnlyReturnsVerifiedObjects(t *testing.T) {
 
 func TestReviewerCanQueryUnverifiedObjects(t *testing.T) {
 	store := memstore.NewRegistryStore()
-	_ = store.Put(context.Background(), &registry.Entity{ID: "company:unverified", EntityType: "Company", TenantID: "tenant-1", Props: map[string]any{"name": "Draft"}, QualityState: registry.QualityUnverified})
+	_ = store.Put(context.Background(), &registry.Entity{ID: "company:unverified", EntityType: "Company", TenantID: "tenant-1", Props: map[string]any{"name": "Draft"}, LifecycleState: registry.LifecycleExperimental})
 
 	service := NewService(&schema.OntologyModel{EntityTypes: map[string]schema.EntityTypeDef{"Company": {}}}, store, store)
 	result, err := service.Query(context.Background(), QueryRequest{
@@ -44,14 +44,14 @@ func TestReviewerCanQueryUnverifiedObjects(t *testing.T) {
 		Constraints: Constraints{
 			TenantID:        "tenant-1",
 			PermissionScope: ScopeReviewer,
-			QualityStates:   []registry.QualityState{registry.QualityUnverified},
+			LifecycleStates:   []registry.LifecycleState{registry.LifecycleExperimental},
 			Limit:           20,
 		},
 	})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(result.Objects) != 1 || result.Objects[0].QualityState != registry.QualityUnverified {
+	if len(result.Objects) != 1 || result.Objects[0].LifecycleState != registry.LifecycleExperimental {
 		t.Fatalf("expected unverified review object, got %#v", result.Objects)
 	}
 }
@@ -74,7 +74,7 @@ func TestRelationLookupReturnsRelations(t *testing.T) {
 		FromEntityID:   "company:a",
 		ToEntityID:     "company:b",
 		DerivationMode: "explicit",
-		QualityState:   registry.QualityVerified,
+		LifecycleState:   registry.LifecycleActive,
 		ProvenanceRefs: []int64{1},
 	})
 

@@ -15,7 +15,7 @@ type RelationInstance struct {
 	ToEntityID     string
 	Props          map[string]any
 	DerivationMode string
-	QualityState   QualityState
+	LifecycleState   LifecycleState
 	Confidence     float64
 	SchemaVersion  string
 	ProvenanceRefs []int64
@@ -28,7 +28,7 @@ type RelationFilter struct {
 	RelationType string
 	FromEntityID string
 	ToEntityID   string
-	QualityState *QualityState
+	LifecycleState *LifecycleState
 	Limit        int
 	Offset       int
 }

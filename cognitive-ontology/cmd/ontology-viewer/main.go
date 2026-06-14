@@ -214,7 +214,7 @@ func putEntity(ctx context.Context, entityType string, identity map[string]any, 
 		TenantID:       "default",
 		IdentityFields: identity,
 		Props:          props,
-		QualityState:   registry.QualityVerified,
+		LifecycleState:   registry.LifecycleActive,
 		SyncState:      registry.SyncSynced,
 		SchemaVersion:  "1.0",
 	}

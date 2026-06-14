@@ -73,7 +73,7 @@ type Query struct {
 
 type Constraints struct {
 	TenantID             string                  `json:"tenant_id,omitempty"`
-	QualityStates        []registry.QualityState `json:"quality_states,omitempty"`
+	LifecycleStates        []registry.LifecycleState `json:"lifecycle_states,omitempty"`
 	PermissionScope      string                  `json:"permission_scope,omitempty"`
 	MaxDepth             int                     `json:"max_depth,omitempty"`
 	Limit                int                     `json:"limit,omitempty"`
@@ -118,7 +118,7 @@ type BusinessObjectView struct {
 	ObjectID     string                `json:"object_id"`
 	ObjectType   string                `json:"object_type"`
 	PrimaryProps map[string]any        `json:"primary_props,omitempty"`
-	QualityState registry.QualityState `json:"quality_state"`
+	LifecycleState registry.LifecycleState `json:"lifecycle_state"`
 }
 
 type BusinessRelationView struct {
@@ -127,7 +127,7 @@ type BusinessRelationView struct {
 	FromObjectID   string                `json:"from_object_id"`
 	ToObjectID     string                `json:"to_object_id"`
 	DerivationMode string                `json:"derivation_mode"`
-	QualityState   registry.QualityState `json:"quality_state"`
+	LifecycleState   registry.LifecycleState `json:"lifecycle_state"`
 	Confidence     float64               `json:"confidence,omitempty"`
 	ProvenanceRefs []int64               `json:"provenance_refs,omitempty"`
 }

@@ -53,7 +53,7 @@ func normalizeRequest(req QueryRequest) QueryRequest {
 }
 
 func (s *Service) queryObjects(ctx context.Context, req QueryRequest) (*OAGQueryResult, error) {
-	states, err := allowedQualityStates(req)
+	states, err := allowedLifecycleStates(req)
 	if err != nil {
 		return nil, err
 	}
@@ -65,7 +65,7 @@ func (s *Service) queryObjects(ctx context.Context, req QueryRequest) (*OAGQuery
 			if err != nil {
 				continue
 			}
-			if !qualityAllowed(entity.QualityState, states) || !tenantAllowed(entity.TenantID, req.Constraints.TenantID) {
+			if !lifecycleAllowed(entity.LifecycleState, states) || !tenantAllowed(entity.TenantID, req.Constraints.TenantID) {
 				continue
 			}
 			objects = append(objects, objectView(entity))
@@ -74,7 +74,7 @@ func (s *Service) queryObjects(ctx context.Context, req QueryRequest) (*OAGQuery
 	}
 	for _, entityType := range entityTypes {
 		for _, state := range states {
-			entities, err := s.registry.Query(ctx, registry.EntityFilter{EntityType: entityType, TenantID: req.Constraints.TenantID, QualityState: &state, Limit: req.Constraints.Limit})
+			entities, err := s.registry.Query(ctx, registry.EntityFilter{EntityType: entityType, TenantID: req.Constraints.TenantID, LifecycleState: &state, Limit: req.Constraints.Limit})
 			if err != nil {
 				return nil, &QueryError{Code: ErrRegistryUnavailable, Message: err.Error()}
 			}
@@ -90,13 +90,13 @@ func (s *Service) queryObjects(ctx context.Context, req QueryRequest) (*OAGQuery
 }
 
 func (s *Service) queryRelations(ctx context.Context, req QueryRequest) (*OAGQueryResult, error) {
-	states, err := allowedQualityStates(req)
+	states, err := allowedLifecycleStates(req)
 	if err != nil {
 		return nil, err
 	}
 	var result []BusinessRelationView
 	for _, state := range states {
-		filter := registry.RelationFilter{TenantID: req.Constraints.TenantID, QualityState: &state, Limit: req.Constraints.Limit}
+		filter := registry.RelationFilter{TenantID: req.Constraints.TenantID, LifecycleState: &state, Limit: req.Constraints.Limit}
 		if len(req.Target.RelationTypes) > 0 {
 			filter.RelationType = req.Target.RelationTypes[0]
 		}
@@ -114,21 +114,21 @@ func (s *Service) queryRelations(ctx context.Context, req QueryRequest) (*OAGQue
 	return &OAGQueryResult{Relations: capRelations(result, req.Constraints.Limit)}, nil
 }
 
-func allowedQualityStates(req QueryRequest) ([]registry.QualityState, error) {
-	if len(req.Constraints.QualityStates) == 0 {
-		return []registry.QualityState{registry.QualityVerified}, nil
+func allowedLifecycleStates(req QueryRequest) ([]registry.LifecycleState, error) {
+	if len(req.Constraints.LifecycleStates) == 0 {
+		return []registry.LifecycleState{registry.LifecycleActive}, nil
 	}
 	if req.Constraints.PermissionScope != ScopeReviewer && req.Constraints.PermissionScope != ScopeAdmin {
-		for _, state := range req.Constraints.QualityStates {
-			if state != registry.QualityVerified {
-				return nil, &QueryError{Code: ErrPermissionDenied, Message: "quality_state requires reviewer/admin scope"}
+		for _, state := range req.Constraints.LifecycleStates {
+			if state != registry.LifecycleActive {
+				return nil, &QueryError{Code: ErrPermissionDenied, Message: "lifecycle_state requires reviewer/admin scope"}
 			}
 		}
 	}
-	return req.Constraints.QualityStates, nil
+	return req.Constraints.LifecycleStates, nil
 }
 
-func qualityAllowed(state registry.QualityState, allowed []registry.QualityState) bool {
+func lifecycleAllowed(state registry.LifecycleState, allowed []registry.LifecycleState) bool {
 	for _, item := range allowed {
 		if state == item {
 			return true
@@ -156,11 +156,11 @@ func toString(value any) string {
 }
 
 func objectView(entity *registry.Entity) BusinessObjectView {
-	return BusinessObjectView{ObjectID: entity.ID, ObjectType: entity.EntityType, PrimaryProps: entity.Props, QualityState: entity.QualityState}
+	return BusinessObjectView{ObjectID: entity.ID, ObjectType: entity.EntityType, PrimaryProps: entity.Props, LifecycleState: entity.LifecycleState}
 }
 
 func relationView(relation *registry.RelationInstance) BusinessRelationView {
-	return BusinessRelationView{RelationID: relation.ID, RelationType: relation.RelationType, FromObjectID: relation.FromEntityID, ToObjectID: relation.ToEntityID, DerivationMode: relation.DerivationMode, QualityState: relation.QualityState, Confidence: relation.Confidence, ProvenanceRefs: relation.ProvenanceRefs}
+	return BusinessRelationView{RelationID: relation.ID, RelationType: relation.RelationType, FromObjectID: relation.FromEntityID, ToObjectID: relation.ToEntityID, DerivationMode: relation.DerivationMode, LifecycleState: relation.LifecycleState, Confidence: relation.Confidence, ProvenanceRefs: relation.ProvenanceRefs}
 }
 
 func capObjects(objects []BusinessObjectView, limit int) []BusinessObjectView {
