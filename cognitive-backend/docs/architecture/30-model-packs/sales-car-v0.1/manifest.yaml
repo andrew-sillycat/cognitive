@@ -17,9 +17,12 @@ requires:
   metamodel_epoch: "01"
 
 cognitive_domains:
-  - management_architecture
-  - business_operation
-  - shared_foundation
+  - key: management_architecture
+    label: 管理架构域
+  - key: business_operation
+    label: 业务运营域
+  - key: shared_foundation
+    label: 共用基础域
 
 entities:
   - SalesProcessGroup

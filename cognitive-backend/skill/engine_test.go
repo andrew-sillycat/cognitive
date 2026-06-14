@@ -27,8 +27,8 @@ func TestLoadPacks(t *testing.T) {
 	if pack.Name != "任务超期风险评估" {
 		t.Errorf("name = %q, want 任务超期风险评估", pack.Name)
 	}
-	if len(pack.Steps) != 4 {
-		t.Errorf("steps = %d, want 4", len(pack.Steps))
+	if len(pack.Steps) != 5 {
+		t.Errorf("steps = %d, want 5", len(pack.Steps))
 	}
 	if pack.Governance.Mode != "propose_only" {
 		t.Errorf("governance.mode = %q, want propose_only", pack.Governance.Mode)
@@ -90,6 +90,18 @@ func (m *mockLogic) Eval(ctx context.Context, logicRef string, inputs map[string
 	}, nil
 }
 
+// mockLLM 测试用 LLM 推理器
+type mockLLM struct{}
+
+func (m *mockLLM) Eval(ctx context.Context, prompt string, outputSchema map[string]OutputFieldDef) (map[string]any, error) {
+	return map[string]any{
+		"risk_level":     "high",
+		"days_remaining": 2,
+		"basis":          []string{"距销号日期仅剩2天", "最近一次反馈在15天前"},
+		"proposal":       "建议立即发送催办函",
+	}, nil
+}
+
 func TestEngineExecute(t *testing.T) {
 	e := NewEngine()
 	if err := e.Load(testDataDir()); err != nil {
@@ -99,7 +111,7 @@ func TestEngineExecute(t *testing.T) {
 	ctx := context.Background()
 	target := SkillTarget{EntityID: "task-001", EntityType: "Task"}
 
-	result, err := e.Execute(ctx, "assess-task-overdue-risk", target, &mockOAG{}, &mockLogic{})
+	result, err := e.Execute(ctx, "assess-task-overdue-risk", target, &mockOAG{}, &mockLogic{}, &mockLLM{})
 	if err != nil {
 		t.Fatalf("Execute: %v", err)
 	}
@@ -116,8 +128,8 @@ func TestEngineExecute(t *testing.T) {
 	if result.Governance.Status != "awaiting_confirmation" {
 		t.Errorf("governance.status = %q", result.Governance.Status)
 	}
-	if len(result.Steps) != 4 {
-		t.Errorf("steps executed = %d, want 4", len(result.Steps))
+	if len(result.Steps) != 5 {
+		t.Errorf("steps executed = %d, want 5", len(result.Steps))
 	}
 	if len(result.Evidence) == 0 {
 		t.Error("expected evidence items")

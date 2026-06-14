@@ -219,12 +219,14 @@ func firstNonEmpty(values ...string) string {
 
 func semanticRoleFor(domain string) string {
 	switch domain {
-	case schema.CognitiveDomainManagementArchitecture:
+	case "management_architecture", "organization_structure":
 		return "governance"
-	case schema.CognitiveDomainBusinessOperation:
+	case "business_operation", "supervision_execution":
 		return "core"
-	case schema.CognitiveDomainSharedFoundation:
+	case "shared_foundation":
 		return "foundation"
+	case "decision_governance":
+		return "governance"
 	default:
 		return "support"
 	}

@@ -37,9 +37,10 @@ type ContextRelDef struct {
 // SkillStep 执行步骤
 type SkillStep struct {
 	ID        string         `yaml:"id"`
-	Type      string         `yaml:"type"`       // "oag_query" | "logic_eval"
+	Type      string         `yaml:"type"`       // "oag_query" | "logic_eval" | "llm_eval"
 	Query     map[string]any `yaml:"query,omitempty"`
 	LogicRef  string         `yaml:"logic_ref,omitempty"`
+	Prompt    string         `yaml:"prompt,omitempty"`    // llm_eval 的推理提示词
 	InputRefs []string       `yaml:"input_refs,omitempty"`
 }
 

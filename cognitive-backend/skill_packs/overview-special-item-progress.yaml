@@ -1,0 +1,77 @@
+id: overview-special-item-progress
+version: "1.0"
+name: 专项进度总览
+description: 汇总专项下所有任务的执行状态，识别风险任务
+
+triggers:
+  - "进度"
+  - "总览"
+  - "整体情况"
+  - "完成率"
+  - "专项"
+
+input:
+  target:
+    entity_type: SpecialItem
+    required: true
+  context:
+    - relation: contains
+
+steps:
+  - id: fetch-special-item
+    type: oag_query
+    query:
+      type: object_lookup
+      entity_id: "$target.id"
+      select: [ITEM_NAME, STATUS0]
+
+  - id: fetch-tasks
+    type: oag_query
+    query:
+      type: neighborhood
+      entity_id: "$target.id"
+      relation: contains
+      select: [TASK_NAME, STATUS0, XIAOHAO_DATE, JJCD]
+
+  - id: eval-progress
+    type: llm_eval
+    prompt: |
+      你是政务督办系统的进度分析专家。请汇总该专项下所有任务的执行情况。
+
+      ## 专项信息
+      {{fetch-special-item}}
+
+      ## 下属任务列表
+      {{fetch-tasks}}
+
+      ## 分析要求
+      1. 统计总任务数、已办结数、存在风险数、已逾期数
+      2. 计算完成率（已办结/总数）
+      3. 列出存在风险的任务名称（距销号≤7天且未办结）
+      4. 给出整体建议（是否需要批量催办）
+
+      请输出结构化 JSON 结果。
+    input_refs: [fetch-special-item, fetch-tasks]
+
+output:
+  schema:
+    total_tasks:
+      type: number
+    completed:
+      type: number
+    at_risk:
+      type: number
+    overdue:
+      type: number
+    completion_rate:
+      type: number
+    risk_tasks:
+      type: array
+      items: string
+    proposal:
+      type: string
+
+evidence: required
+governance:
+  mode: propose_only
+  confirm_action: batch-reminder

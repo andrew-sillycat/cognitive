@@ -14,9 +14,15 @@ type OAGClient interface {
 	Neighborhood(ctx context.Context, entityID, relation string) ([]map[string]any, error)
 }
 
-// LogicEvaluator 事理计算能力（只读）。
+// LogicEvaluator 事理计算能力（纯规则，确定性）。
 type LogicEvaluator interface {
 	Eval(ctx context.Context, logicRef string, inputs map[string]any) (map[string]any, error)
+}
+
+// LLMEvaluator LLM 推理能力 — 由框架层注入，harvest 不持有 LLM。
+// prompt 是已渲染好的完整提示词，outputSchema 约束返回格式。
+type LLMEvaluator interface {
+	Eval(ctx context.Context, prompt string, outputSchema map[string]OutputFieldDef) (map[string]any, error)
 }
 
 // Engine 业务能力执行引擎。
@@ -83,7 +89,7 @@ func (e *Engine) Match(query string) (skillID string, confidence float64, ok boo
 }
 
 // Execute 执行指定技能，返回结构化结果。
-func (e *Engine) Execute(ctx context.Context, skillID string, target SkillTarget, oag OAGClient, logic LogicEvaluator) (*SkillResult, error) {
+func (e *Engine) Execute(ctx context.Context, skillID string, target SkillTarget, oag OAGClient, logic LogicEvaluator, llm ...LLMEvaluator) (*SkillResult, error) {
 	pack, ok := e.packs[skillID]
 	if !ok {
 		return nil, fmt.Errorf("skill not found: %s", skillID)
@@ -114,6 +120,12 @@ func (e *Engine) Execute(ctx context.Context, skillID string, target SkillTarget
 			stepResult, err = e.executeOAGStep(ctx, step, target, oag)
 		case "logic_eval":
 			stepResult, err = e.executeLogicStep(ctx, step, stepResults, logic)
+		case "llm_eval":
+			var llmClient LLMEvaluator
+			if len(llm) > 0 && llm[0] != nil {
+				llmClient = llm[0]
+			}
+			stepResult, err = e.executeLLMStep(ctx, step, stepResults, pack.Output, llmClient)
 		default:
 			err = fmt.Errorf("unknown step type: %s", step.Type)
 		}
@@ -129,9 +141,9 @@ func (e *Engine) Execute(ctx context.Context, skillID string, target SkillTarget
 		stepResults[step.ID] = stepResult
 	}
 
-	// 最后一个 logic_eval 步骤的结果作为 output
+	// 最后一个 eval 步骤（logic_eval 或 llm_eval）的结果作为 output
 	for i := len(pack.Steps) - 1; i >= 0; i-- {
-		if pack.Steps[i].Type == "logic_eval" {
+		if pack.Steps[i].Type == "logic_eval" || pack.Steps[i].Type == "llm_eval" {
 			if out, ok := stepResults[pack.Steps[i].ID]; ok {
 				if m, ok := out.(map[string]any); ok {
 					result.Output = m
@@ -161,10 +173,26 @@ func (e *Engine) executeOAGStep(ctx context.Context, step SkillStep, target Skil
 		return nil, fmt.Errorf("oag client not available")
 	}
 
+	// 解析 select 字段列表（可选，不声明则返回全部）
+	var selectFields []string
+	if sel, ok := step.Query["select"]; ok {
+		if arr, ok := sel.([]any); ok {
+			for _, item := range arr {
+				if s, ok := item.(string); ok {
+					selectFields = append(selectFields, s)
+				}
+			}
+		}
+	}
+
 	queryType, _ := step.Query["type"].(string)
 	switch queryType {
 	case "object_lookup":
-		return oag.Lookup(ctx, target.EntityID)
+		result, err := oag.Lookup(ctx, target.EntityID)
+		if err != nil {
+			return nil, err
+		}
+		return projectFields(result, selectFields), nil
 	case "object_search":
 		entityType, _ := step.Query["entity_type"].(string)
 		filter := make(map[string]any)
@@ -177,13 +205,47 @@ func (e *Engine) executeOAGStep(ctx context.Context, step SkillStep, target Skil
 				}
 			}
 		}
-		return oag.Search(ctx, entityType, filter)
+		results, err := oag.Search(ctx, entityType, filter)
+		if err != nil {
+			return nil, err
+		}
+		return projectList(results, selectFields), nil
 	case "neighborhood":
 		relation, _ := step.Query["relation"].(string)
-		return oag.Neighborhood(ctx, target.EntityID, relation)
+		results, err := oag.Neighborhood(ctx, target.EntityID, relation)
+		if err != nil {
+			return nil, err
+		}
+		return projectList(results, selectFields), nil
 	default:
 		return nil, fmt.Errorf("unknown oag query type: %s", queryType)
 	}
+}
+
+// projectFields 只保留 select 声明的字段，未声明则返回全部。
+func projectFields(data map[string]any, fields []string) map[string]any {
+	if len(fields) == 0 || data == nil {
+		return data
+	}
+	projected := make(map[string]any, len(fields))
+	for _, f := range fields {
+		if v, ok := data[f]; ok {
+			projected[f] = v
+		}
+	}
+	return projected
+}
+
+// projectList 对列表中的每个元素做属性投影。
+func projectList(list []map[string]any, fields []string) []map[string]any {
+	if len(fields) == 0 {
+		return list
+	}
+	result := make([]map[string]any, len(list))
+	for i, item := range list {
+		result[i] = projectFields(item, fields)
+	}
+	return result
 }
 
 func (e *Engine) executeLogicStep(ctx context.Context, step SkillStep, priorResults map[string]any, logic LogicEvaluator) (any, error) {
@@ -196,5 +258,21 @@ func (e *Engine) executeLogicStep(ctx context.Context, step SkillStep, priorResu
 		inputs[ref] = priorResults[ref]
 	}
 	return logic.Eval(ctx, step.LogicRef, inputs)
+}
+
+func (e *Engine) executeLLMStep(ctx context.Context, step SkillStep, priorResults map[string]any, output SkillOutput, llm LLMEvaluator) (any, error) {
+	if llm == nil {
+		return nil, fmt.Errorf("llm evaluator not available")
+	}
+
+	// 渲染 prompt：把 {{step-id}} 占位符替换为前序步骤结果
+	rendered := step.Prompt
+	for _, ref := range step.InputRefs {
+		placeholder := "{{" + ref + "}}"
+		data := priorResults[ref]
+		rendered = strings.ReplaceAll(rendered, placeholder, fmt.Sprintf("%v", data))
+	}
+
+	return llm.Eval(ctx, rendered, output.Schema)
 }
 

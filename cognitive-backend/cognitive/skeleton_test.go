@@ -21,7 +21,7 @@ func newTestModel() *schema.OntologyModel {
 			"Brand": {
 				Alias:           "品牌",
 				NLDefinition:    "汽车品牌",
-				CognitiveDomain: schema.CognitiveDomainSharedFoundation,
+				CognitiveDomain: "shared_foundation",
 				IdentityFields:  []string{"name"},
 				Properties: map[string]schema.PropertyDef{
 					"name":    {Type: "string", Required: true, Description: "品牌名"},
@@ -30,7 +30,7 @@ func newTestModel() *schema.OntologyModel {
 			},
 			"VehicleTrim": {
 				Alias:           "车型",
-				CognitiveDomain: schema.CognitiveDomainBusinessOperation,
+				CognitiveDomain: "business_operation",
 				IdentityFields:  []string{"brand", "model"},
 				Properties: map[string]schema.PropertyDef{
 					"brand": {Type: "string", Required: true},
@@ -40,7 +40,7 @@ func newTestModel() *schema.OntologyModel {
 			},
 			"Dealer": {
 				Alias:           "经销商",
-				CognitiveDomain: schema.CognitiveDomainManagementArchitecture,
+				CognitiveDomain: "management_architecture",
 				IdentityFields:  []string{"code"},
 				Properties: map[string]schema.PropertyDef{
 					"code": {Type: "string", Required: true},
@@ -176,7 +176,7 @@ func TestSkeletonListBusinessObjects(t *testing.T) {
 	if cards[0].VerifiedInstanceCount != 1 {
 		t.Fatalf("Brand instance count=%d, want 1", cards[0].VerifiedInstanceCount)
 	}
-	if cards[0].CognitiveDomain != schema.CognitiveDomainSharedFoundation {
+	if cards[0].CognitiveDomain != "shared_foundation" {
 		t.Fatalf("Brand cognitive_domain=%q", cards[0].CognitiveDomain)
 	}
 	// VehicleTrim 卡片：作为 target 在 produces 中出现 1 次，RuleCount=1
@@ -194,7 +194,7 @@ func TestSkeletonListBusinessObjects(t *testing.T) {
 func TestSkeletonListFiltersByCognitiveDomain(t *testing.T) {
 	svc := NewSkeletonService(staticSnapshot{model: newTestModel()}, &fakeOAG{})
 	cards, err := svc.ListBusinessObjects(context.Background(), ListBusinessObjectsRequest{
-		CognitiveDomain: schema.CognitiveDomainBusinessOperation,
+		CognitiveDomain: "business_operation",
 	})
 	if err != nil {
 		t.Fatalf("list: %v", err)
@@ -472,7 +472,7 @@ relations:
 	svc := NewSkeletonService(staticSnapshot{model: model}, &fakeOAG{})
 
 	cards, err := svc.ListBusinessObjects(context.Background(), ListBusinessObjectsRequest{
-		CognitiveDomain: schema.CognitiveDomainManagementArchitecture,
+		CognitiveDomain: "management_architecture",
 	})
 	if err != nil {
 		t.Fatalf("list: %v", err)
@@ -480,7 +480,7 @@ relations:
 	if len(cards) != 1 || cards[0].EntityType != "Org" {
 		t.Fatalf("expected only Org in management_architecture, got %+v", cards)
 	}
-	if cards[0].CognitiveDomain != schema.CognitiveDomainManagementArchitecture {
+	if cards[0].CognitiveDomain != "management_architecture" {
 		t.Fatalf("cognitive_domain = %q", cards[0].CognitiveDomain)
 	}
 }

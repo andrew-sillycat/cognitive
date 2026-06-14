@@ -134,14 +134,14 @@ func (s *InstanceGraphService) GetInstanceGraph(ctx context.Context, req Instanc
 		}
 		et := model.EntityTypes[etName]
 		domain := firstNonEmpty(et.CognitiveDomain, "_unspecified")
-		domainLabel := domainDisplayName(domain)
+		domainLabel := model.DomainLabel(domain)
 
 		resp.Nodes = append(resp.Nodes, GraphNode{
 			ID:             "T:" + etName,
 			Label:          firstNonEmpty(et.Alias, etName),
 			Type:           "onto",
 			Domain:         domainLabel,
-			Color:          "#2d5ba0",
+			Color:          "",
 			R:              22,
 			Description:    et.Description,
 			APIName:        etName,
@@ -158,7 +158,7 @@ func (s *InstanceGraphService) GetInstanceGraph(ctx context.Context, req Instanc
 		}
 		et := model.EntityTypes[etName]
 		domain := firstNonEmpty(et.CognitiveDomain, "_unspecified")
-		domainLabel := domainDisplayName(domain)
+		domainLabel := model.DomainLabel(domain)
 
 		instances := s.fetchInstances(ctx, etName, req.Limit-nodeCount)
 		instCount := len(instances)
@@ -175,7 +175,7 @@ func (s *InstanceGraphService) GetInstanceGraph(ctx context.Context, req Instanc
 		if _, ok := domainStats[domainLabel]; !ok {
 			domainStats[domainLabel] = &GraphDomain{
 				Name:  domainLabel,
-				Color: domainColor(domain),
+				Color: "",
 			}
 		}
 		domainStats[domainLabel].InstanceCount += instCount
@@ -193,7 +193,7 @@ func (s *InstanceGraphService) GetInstanceGraph(ctx context.Context, req Instanc
 				Label:      instLabel,
 				Type:       "inst",
 				Domain:     domainLabel,
-				Color:      "#0d4c40",
+				Color:      "",
 				R:          14,
 				FullName:   instLabel,
 				EntityType: firstNonEmpty(et.Alias, etName),
@@ -271,7 +271,7 @@ func (s *InstanceGraphService) filterEntityTypes(model *schema.OntologyModel, do
 			continue
 		}
 		if domain != "" && domain != "all" {
-			etDomain := domainDisplayName(firstNonEmpty(et.CognitiveDomain, "_unspecified"))
+			etDomain := model.DomainLabel(firstNonEmpty(et.CognitiveDomain, "_unspecified"))
 			if etDomain != domain {
 				continue
 			}
@@ -408,36 +408,20 @@ func propDisplayLabel(key string, def schema.PropertyDef) string {
 }
 
 func propColor(isWarning bool) string {
-	if isWarning {
-		return "#d89a25"
-	}
-	return "#9b6b3d"
+	// 颜色由前端决定，后端不提供色值
+	return ""
 }
 
 func domainDisplayName(domain string) string {
-	switch domain {
-	case schema.CognitiveDomainManagementArchitecture:
-		return "管理架构域"
-	case schema.CognitiveDomainBusinessOperation:
-		return "业务运营域"
-	case schema.CognitiveDomainSharedFoundation:
-		return "共用基础域"
-	case "_unspecified":
+	// 不再硬编码——调用方应使用 model.DomainLabel(key)。
+	// 此函数仅作 fallback，当 model 不可用时使用。
+	if domain == "" || domain == "_unspecified" {
 		return "未分类"
-	default:
-		return domain
 	}
+	return domain
 }
 
 func domainColor(domain string) string {
-	switch domain {
-	case schema.CognitiveDomainManagementArchitecture:
-		return "#2d5ba0"
-	case schema.CognitiveDomainBusinessOperation:
-		return "#0d4c40"
-	case schema.CognitiveDomainSharedFoundation:
-		return "#9b6b3d"
-	default:
-		return "#6b7280"
-	}
+	// 颜色由前端决定，后端不再提供硬编码色值。
+	return ""
 }
