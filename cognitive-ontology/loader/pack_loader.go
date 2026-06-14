@@ -123,6 +123,11 @@ func LoadPack(rootPath string) (*LoadedPack, error) {
 		return nil, err
 	}
 
+	// 关系属性治理校验
+	if err := checkRelationProperties(model); err != nil {
+		return nil, err
+	}
+
 	// cognitive_domain 必须在 manifest 声明的列表内
 	if err := checkCognitiveDomains(model, manifest.CognitiveDomains); err != nil {
 		return nil, err
@@ -573,6 +578,19 @@ func checkBusinessStates(model *schema.OntologyModel) error {
 			continue
 		}
 		if err := schema.ValidateBusinessStates(name, et.States, model.Governance); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// checkRelationProperties 校验所有关系定义的属性数量是否符合治理约束
+func checkRelationProperties(model *schema.OntologyModel) error {
+	for _, rel := range model.Relations {
+		if len(rel.Properties) == 0 {
+			continue
+		}
+		if err := schema.ValidateRelationProperties(rel.Type, rel.Properties, model.Governance); err != nil {
 			return err
 		}
 	}

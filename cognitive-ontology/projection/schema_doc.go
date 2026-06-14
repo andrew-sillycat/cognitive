@@ -109,7 +109,7 @@ func writeRelationViews(b *strings.Builder, views []RelationViewDef) {
 	}
 	values := make([]string, 0, len(views))
 	for _, view := range views {
-		values = append(values, fmt.Sprintf("%s %s->%s (%s)", view.RelationType, view.SourceEntity, view.TargetEntity, view.DerivationMode))
+		values = append(values, fmt.Sprintf("%s %s->%s (%s)", view.RelationType, view.SourceEntity, view.TargetEntity, view.DiscoveryMode))
 	}
 	sort.Strings(values)
 	b.WriteString(strings.Join(values, ", "))

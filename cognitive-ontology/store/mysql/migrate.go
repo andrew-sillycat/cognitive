@@ -67,6 +67,15 @@ var alterMigrations = []string{
 	`ALTER TABLE entity_relation ADD COLUMN updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP`,
 	// T-005-B: E-03 补充 label 字段
 	`ALTER TABLE data_source_object ADD COLUMN label VARCHAR(256) AFTER name`,
+	// entity_relation 演进：去掉 discovery_mode/updated_at，加 run_id/review_state/reviewed_at
+	`ALTER TABLE entity_relation ADD COLUMN run_id VARCHAR(64)`,
+	`ALTER TABLE entity_relation ADD COLUMN review_state ENUM('pending','approved','rejected')`,
+	`ALTER TABLE entity_relation ADD COLUMN reviewed_at DATETIME`,
+	`ALTER TABLE entity_relation ADD COLUMN effective_from DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP`,
+	`ALTER TABLE entity_relation ADD COLUMN effective_to DATETIME`,
+	`ALTER TABLE entity_relation ADD INDEX idx_run (run_id)`,
+	`ALTER TABLE entity_relation ADD INDEX idx_review (review_state, created_at)`,
+	`ALTER TABLE entity_relation ADD INDEX idx_effective (from_entity_id, relation_type, to_entity_id, effective_from)`,
 }
 
 var migrations = []string{
@@ -363,25 +372,29 @@ var migrations = []string{
 		INDEX idx_time (mutated_at)
 	)`,
 	`CREATE TABLE IF NOT EXISTS entity_relation (
-		id              BIGINT PRIMARY KEY AUTO_INCREMENT,
-		relation_id     VARCHAR(128) NOT NULL,
+		relation_id     VARCHAR(64) PRIMARY KEY,
 		tenant_id       VARCHAR(64) NOT NULL DEFAULT '',
 		from_entity_id  VARCHAR(64) NOT NULL,
 		relation_type   VARCHAR(64) NOT NULL,
 		to_entity_id    VARCHAR(64) NOT NULL,
 		properties      JSON,
-		discovery_mode  ENUM('explicit','rule_based','llm_inferred') NOT NULL,
-		lifecycle_state   ENUM('experimental','active','deprecated') DEFAULT 'experimental',
-		confidence      FLOAT,
+		confidence      FLOAT NOT NULL DEFAULT 1.0,
+		run_id          VARCHAR(64),
+		review_state    ENUM('pending','approved','rejected'),
+		reviewed_at     DATETIME,
+		lifecycle_state ENUM('experimental','active','deprecated') NOT NULL DEFAULT 'active',
 		schema_version  VARCHAR(20) NOT NULL DEFAULT '1.0',
 		provenance_refs JSON,
+		effective_from  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+		effective_to    DATETIME,
 		created_at      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-		updated_at      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 		INDEX idx_from (from_entity_id, relation_type),
 		INDEX idx_to (to_entity_id, relation_type),
 		INDEX idx_tenant_type (tenant_id, relation_type),
-		UNIQUE idx_relation_id (relation_id),
-		UNIQUE idx_unique_rel (from_entity_id, relation_type, to_entity_id)
+		INDEX idx_run (run_id),
+		INDEX idx_review (review_state, created_at),
+		INDEX idx_effective (from_entity_id, relation_type, to_entity_id, effective_from),
+		UNIQUE idx_unique_rel (from_entity_id, relation_type, to_entity_id, effective_from)
 	)`,
 	`CREATE TABLE IF NOT EXISTS business_event (
 		id              BIGINT PRIMARY KEY AUTO_INCREMENT,

@@ -79,7 +79,7 @@ func TestOAGRelationViewsIncludeDerivedAndExplicitRelations(t *testing.T) {
 	if len(views) != 2 {
 		t.Fatalf("expected 2 relation views, got %#v", views)
 	}
-	if views[0].DerivationMode == "" || views[1].DerivationMode == "" {
+	if views[0].DiscoveryMode == "" || views[1].DiscoveryMode == "" {
 		t.Fatalf("expected derivation modes, got %#v", views)
 	}
 }

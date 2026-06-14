@@ -15,7 +15,7 @@ func TestRelationStorePutGetAndQuery(t *testing.T) {
 		RelationType:   "supplier_of",
 		FromEntityID:   "company:a",
 		ToEntityID:     "company:b",
-		DerivationMode: "explicit",
+		RunID: "",
 		LifecycleState:   registry.LifecycleActive,
 		Confidence:     0.9,
 		SchemaVersion:  "1.0",

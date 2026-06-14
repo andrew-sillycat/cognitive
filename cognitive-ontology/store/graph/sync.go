@@ -147,7 +147,7 @@ func (s *Syncer) relationToEdge(r *registry.RelationInstance) *Edge {
 		ToEntityID:    r.ToEntityID,
 		Props:         r.Props,
 		Confidence:    r.Confidence,
-		DiscoveryMode: r.DerivationMode,
+		DiscoveryMode: r.RunID, // run_id 替代原 derivation_mode，graph 层暂用此字段追溯
 	}
 }
 

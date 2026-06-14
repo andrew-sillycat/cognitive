@@ -93,15 +93,15 @@ func (s *RegistryStore) PutRelation(ctx context.Context, r *registry.RelationIns
 	props, _ := json.Marshal(r.Props)
 	refs, _ := json.Marshal(r.ProvenanceRefs)
 	_, err := s.db.ExecContext(ctx,
-		`INSERT INTO entity_relation (relation_id,tenant_id,from_entity_id,relation_type,to_entity_id,properties,discovery_mode,lifecycle_state,confidence,schema_version,provenance_refs)
-		 VALUES (?,?,?,?,?,?,?,?,?,?,?)
-		 ON DUPLICATE KEY UPDATE properties=VALUES(properties),discovery_mode=VALUES(discovery_mode),lifecycle_state=VALUES(lifecycle_state),confidence=VALUES(confidence),schema_version=VALUES(schema_version),provenance_refs=VALUES(provenance_refs)`,
-		r.ID, r.TenantID, r.FromEntityID, r.RelationType, r.ToEntityID, props, r.DerivationMode, r.LifecycleState, r.Confidence, r.SchemaVersion, refs)
+		`INSERT INTO entity_relation (relation_id,tenant_id,from_entity_id,relation_type,to_entity_id,properties,confidence,run_id,review_state,lifecycle_state,schema_version,provenance_refs)
+		 VALUES (?,?,?,?,?,?,?,?,?,?,?,?)
+		 ON DUPLICATE KEY UPDATE properties=VALUES(properties),confidence=VALUES(confidence),run_id=VALUES(run_id),review_state=VALUES(review_state),lifecycle_state=VALUES(lifecycle_state),schema_version=VALUES(schema_version),provenance_refs=VALUES(provenance_refs)`,
+		r.ID, r.TenantID, r.FromEntityID, r.RelationType, r.ToEntityID, props, r.Confidence, nullStr(r.RunID), nullStr(r.ReviewState), r.LifecycleState, r.SchemaVersion, refs)
 	return err
 }
 
 func (s *RegistryStore) QueryRelations(ctx context.Context, filter registry.RelationFilter) ([]*registry.RelationInstance, error) {
-	q := "SELECT relation_id,tenant_id,from_entity_id,relation_type,to_entity_id,properties,discovery_mode,lifecycle_state,confidence,schema_version,provenance_refs FROM entity_relation WHERE 1=1"
+	q := "SELECT relation_id,tenant_id,from_entity_id,relation_type,to_entity_id,properties,confidence,run_id,review_state,lifecycle_state,schema_version,provenance_refs FROM entity_relation WHERE 1=1"
 	var args []any
 	if filter.TenantID != "" {
 		q += " AND tenant_id=?"
@@ -122,6 +122,14 @@ func (s *RegistryStore) QueryRelations(ctx context.Context, filter registry.Rela
 	if filter.LifecycleState != nil {
 		q += " AND lifecycle_state=?"
 		args = append(args, string(*filter.LifecycleState))
+	}
+	if filter.ReviewState != "" {
+		q += " AND review_state=?"
+		args = append(args, filter.ReviewState)
+	}
+	if filter.RunID != "" {
+		q += " AND run_id=?"
+		args = append(args, filter.RunID)
 	}
 	if filter.Limit > 0 {
 		q += fmt.Sprintf(" LIMIT %d", filter.Limit)
@@ -173,24 +181,30 @@ func scanEntityRows(rows *sql.Rows) (*registry.Entity, error) {
 func scanRelation(row *sql.Row) (*registry.RelationInstance, error) {
 	var relation registry.RelationInstance
 	var propsJSON, refsJSON []byte
-	err := row.Scan(&relation.ID, &relation.TenantID, &relation.FromEntityID, &relation.RelationType, &relation.ToEntityID, &propsJSON, &relation.DerivationMode, &relation.LifecycleState, &relation.Confidence, &relation.SchemaVersion, &refsJSON)
+	var runID, reviewState sql.NullString
+	err := row.Scan(&relation.ID, &relation.TenantID, &relation.FromEntityID, &relation.RelationType, &relation.ToEntityID, &propsJSON, &relation.Confidence, &runID, &reviewState, &relation.LifecycleState, &relation.SchemaVersion, &refsJSON)
 	if err != nil {
 		return nil, err
 	}
 	json.Unmarshal(propsJSON, &relation.Props)
 	json.Unmarshal(refsJSON, &relation.ProvenanceRefs)
+	relation.RunID = runID.String
+	relation.ReviewState = reviewState.String
 	return &relation, nil
 }
 
 func scanRelationRows(rows *sql.Rows) (*registry.RelationInstance, error) {
 	var relation registry.RelationInstance
 	var propsJSON, refsJSON []byte
-	err := rows.Scan(&relation.ID, &relation.TenantID, &relation.FromEntityID, &relation.RelationType, &relation.ToEntityID, &propsJSON, &relation.DerivationMode, &relation.LifecycleState, &relation.Confidence, &relation.SchemaVersion, &refsJSON)
+	var runID, reviewState sql.NullString
+	err := rows.Scan(&relation.ID, &relation.TenantID, &relation.FromEntityID, &relation.RelationType, &relation.ToEntityID, &propsJSON, &relation.Confidence, &runID, &reviewState, &relation.LifecycleState, &relation.SchemaVersion, &refsJSON)
 	if err != nil {
 		return nil, err
 	}
 	json.Unmarshal(propsJSON, &relation.Props)
 	json.Unmarshal(refsJSON, &relation.ProvenanceRefs)
+	relation.RunID = runID.String
+	relation.ReviewState = reviewState.String
 	return &relation, nil
 }
 

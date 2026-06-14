@@ -14,23 +14,35 @@ type RelationInstance struct {
 	FromEntityID   string
 	ToEntityID     string
 	Props          map[string]any
-	DerivationMode string
-	LifecycleState   LifecycleState
 	Confidence     float64
+	RunID          string
+	ReviewState    string // pending/approved/rejected
+	ReviewedAt     *time.Time
+	LifecycleState LifecycleState
 	SchemaVersion  string
 	ProvenanceRefs []int64
+	EffectiveFrom  time.Time
+	EffectiveTo    *time.Time // nil = 当前有效
 	CreatedAt      time.Time
-	UpdatedAt      time.Time
 }
 
+// ReviewState 常量
+const (
+	ReviewPending  = "pending"
+	ReviewApproved = "approved"
+	ReviewRejected = "rejected"
+)
+
 type RelationFilter struct {
-	TenantID     string
-	RelationType string
-	FromEntityID string
-	ToEntityID   string
+	TenantID       string
+	RelationType   string
+	FromEntityID   string
+	ToEntityID     string
 	LifecycleState *LifecycleState
-	Limit        int
-	Offset       int
+	ReviewState    string
+	RunID          string
+	Limit          int
+	Offset         int
 }
 
 func ComputeRelationID(relationType, fromEntityID, toEntityID string) string {

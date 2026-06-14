@@ -9,6 +9,7 @@ type RelationDef struct {
 	TargetEntity string                `yaml:"target_entity"`
 	Cardinality  string                `yaml:"cardinality"`
 	Direction    string                `yaml:"direction,omitempty"`
+	Timeline     bool                  `yaml:"timeline,omitempty"` // true=允许同一对有多条历史记录
 	Discovery    RelationDiscovery     `yaml:"discovery,omitempty"`
 	Derivation   RelationDerivationDef `yaml:"derivation,omitempty"`
 	Properties   []RelationPropDef     `yaml:"properties,omitempty"`
@@ -28,9 +29,11 @@ type RelationDiscovery struct {
 }
 
 type RelationPropDef struct {
-	Name        string `yaml:"name"`
-	Type        string `yaml:"type"`
-	Description string `yaml:"description,omitempty"`
+	Name        string   `yaml:"name"`
+	Type        string   `yaml:"type"`
+	Description string   `yaml:"description,omitempty"`
+	Required    bool     `yaml:"required,omitempty"`
+	Enum        []string `yaml:"enum,omitempty"`
 }
 
 // LogicDef 事理元模型 — 本体里"做判断"的知识单元。

@@ -73,7 +73,7 @@ func TestRelationLookupReturnsRelations(t *testing.T) {
 		RelationType:   "supplier_of",
 		FromEntityID:   "company:a",
 		ToEntityID:     "company:b",
-		DerivationMode: "explicit",
+		RunID: "",
 		LifecycleState:   registry.LifecycleActive,
 		ProvenanceRefs: []int64{1},
 	})

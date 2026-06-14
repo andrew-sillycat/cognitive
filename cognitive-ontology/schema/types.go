@@ -40,7 +40,8 @@ func (m *OntologyModel) DomainLabel(key string) string {
 
 // GovernanceDef 行业包治理配置 — 约束不写死代码，跟随行业包配置
 type GovernanceDef struct {
-	BusinessState BusinessStateGovernance `yaml:"business_state"`
+	BusinessState      BusinessStateGovernance      `yaml:"business_state"`
+	RelationProperties RelationPropertiesGovernance `yaml:"relation_properties,omitempty"`
 }
 
 // BusinessStateGovernance 业务状态治理约束
@@ -56,6 +57,20 @@ func DefaultBusinessStateGovernance() BusinessStateGovernance {
 		MaxValues:      7,
 		RecommendedMin: 3,
 		RecommendedMax: 5,
+	}
+}
+
+// RelationPropertiesGovernance 关系属性治理约束
+type RelationPropertiesGovernance struct {
+	MaxProperties  int `yaml:"max_properties"`            // 硬上限，超过则加载报错
+	RecommendedMax int `yaml:"recommended_max,omitempty"` // 建议最多（超过警告，不阻断）
+}
+
+// DefaultRelationPropertiesGovernance 无配置时的默认值
+func DefaultRelationPropertiesGovernance() RelationPropertiesGovernance {
+	return RelationPropertiesGovernance{
+		MaxProperties:  5,
+		RecommendedMax: 3,
 	}
 }
 

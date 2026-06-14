@@ -126,7 +126,8 @@ type BusinessRelationView struct {
 	RelationType   string                `json:"relation_type"`
 	FromObjectID   string                `json:"from_object_id"`
 	ToObjectID     string                `json:"to_object_id"`
-	DerivationMode string                `json:"derivation_mode"`
+	RunID          string                `json:"run_id,omitempty"`
+	ReviewState    string                `json:"review_state,omitempty"`
 	LifecycleState   registry.LifecycleState `json:"lifecycle_state"`
 	Confidence     float64               `json:"confidence,omitempty"`
 	ProvenanceRefs []int64               `json:"provenance_refs,omitempty"`

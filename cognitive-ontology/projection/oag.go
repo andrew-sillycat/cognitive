@@ -25,7 +25,7 @@ type RelationViewDef struct {
 	SourceEntity   string
 	TargetEntity   string
 	Direction      string
-	DerivationMode string
+	DiscoveryMode string
 	SourceProperty string
 	TargetProperty string
 }
@@ -75,7 +75,7 @@ func (p *Projector) RelationViews(entityType string) []RelationViewDef {
 			SourceEntity:   rel.SourceEntity,
 			TargetEntity:   rel.TargetEntity,
 			Direction:      rel.Direction,
-			DerivationMode: mode,
+			DiscoveryMode: mode,
 			SourceProperty: rel.Derivation.SourceProperty,
 			TargetProperty: rel.Derivation.TargetProperty,
 		})

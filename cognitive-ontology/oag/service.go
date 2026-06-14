@@ -160,7 +160,7 @@ func objectView(entity *registry.Entity) BusinessObjectView {
 }
 
 func relationView(relation *registry.RelationInstance) BusinessRelationView {
-	return BusinessRelationView{RelationID: relation.ID, RelationType: relation.RelationType, FromObjectID: relation.FromEntityID, ToObjectID: relation.ToEntityID, DerivationMode: relation.DerivationMode, LifecycleState: relation.LifecycleState, Confidence: relation.Confidence, ProvenanceRefs: relation.ProvenanceRefs}
+	return BusinessRelationView{RelationID: relation.ID, RelationType: relation.RelationType, FromObjectID: relation.FromEntityID, ToObjectID: relation.ToEntityID, RunID: relation.RunID, ReviewState: relation.ReviewState, LifecycleState: relation.LifecycleState, Confidence: relation.Confidence, ProvenanceRefs: relation.ProvenanceRefs}
 }
 
 func capObjects(objects []BusinessObjectView, limit int) []BusinessObjectView {
