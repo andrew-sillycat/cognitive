@@ -10,7 +10,6 @@ package main
 import (
 	"context"
 	"database/sql"
-	"embed"
 	"flag"
 	"fmt"
 	"log"
@@ -21,10 +20,12 @@ import (
 	"strings"
 
 	_ "github.com/go-sql-driver/mysql"
+	"gopkg.in/yaml.v3"
 
 	"dintal.io/harvest/cognitive"
 	"dintal.io/harvest/cognitive/transport"
 	"dintal.io/harvest/intent"
+	"dintal.io/harvest/internal/demo/provider"
 	"dintal.io/harvest/observability/agentops"
 	"dintal.io/harvest/reasoning"
 	"dintal.io/ontology/loader"
@@ -33,16 +34,15 @@ import (
 	mysqlstore "dintal.io/ontology/store/mysql"
 )
 
-//go:embed cognitive.html home.html
-var static embed.FS
-
 const (
 	defaultDSN         = "ontology:ontology@tcp(127.0.0.1:3306)/dintal-ontology?parseTime=true"
 	defaultModelPack   = "model_packs/auto_retail/ontology.yaml"
 	defaultListenAddr  = ":9902"
+	defaultLLMConfig   = "config.yaml"
 	envDSN             = "HARVEST_MYSQL_DSN"
 	envListenAddr      = "HARVEST_LISTEN_ADDR"
 	envModelPack       = "HARVEST_MODEL_PACK"
+	envLLMConfig       = "HARVEST_LLM_CONFIG"
 	envAgentopsBaseURL = "HARVEST_AGENTOPS_BASE_URL"
 	envAgentopsPubKey  = "HARVEST_AGENTOPS_PUBLIC_KEY"
 	envAgentopsSecKey  = "HARVEST_AGENTOPS_SECRET_KEY"
@@ -52,6 +52,7 @@ func main() {
 	dsn := flag.String("dsn", envOr(envDSN, defaultDSN), "MySQL DSN, env "+envDSN)
 	addr := flag.String("addr", envOr(envListenAddr, defaultListenAddr), "Listen address, env "+envListenAddr)
 	modelPack := flag.String("model-pack", envOr(envModelPack, defaultModelPack), "Path to model_pack ontology.yaml, env "+envModelPack)
+	llmConfig := flag.String("llm-config", envOr(envLLMConfig, defaultLLMConfig), "Path to LLM config.yaml, env "+envLLMConfig)
 	migrate := flag.Bool("migrate", true, "Run MySQL DDL migrations on startup")
 	agentopsBaseURL := flag.String("agentops-base-url", envOr(envAgentopsBaseURL, ""), "agentops/Langfuse base URL, empty disables upload, env "+envAgentopsBaseURL)
 	agentopsPubKey := flag.String("agentops-public-key", envOr(envAgentopsPubKey, ""), "agentops public key, env "+envAgentopsPubKey)
@@ -81,6 +82,11 @@ func main() {
 		log.Fatalf("cognitive-server: load model_pack %s: %v", *modelPack, err)
 	}
 
+	// 同步本体定义（含 bound_sources）到 L0 表（幂等 UPSERT）
+	if err := mysqlstore.SyncModelToDB(ctx, db, model); err != nil {
+		log.Fatalf("cognitive-server: sync model to db: %v", err)
+	}
+
 	regStore := mysqlstore.NewRegistryStore(db)
 	oagService := oag.NewService(model, regStore, regStore)
 
@@ -88,15 +94,56 @@ func main() {
 	oagClient := cognitive.ServiceOAGClient{Service: oagService}
 
 	reasoningOAG := reasoning.ServiceOAGClient{Service: oagService}
-	matchIndex := intent.BuildMatchIndex(model)
-	if err := intent.LoadEntityInstances(ctx, matchIndex, model, regStore, "", 500); err != nil {
-		log.Printf("warning: load entity instances: %v", err)
+
+	// L0: AC 同义词索引
+	synonymIndex := intent.BuildSynonymIndex(model)
+	if err := synonymIndex.LoadInstances(ctx, model, regStore, "", 500); err != nil {
+		log.Printf("warning: load entity instances into synonym index: %v", err)
 	}
-	intentRouter := intent.NewRouter(matchIndex, nil, nil)
+	synonymIndex.CompileIfDirty()
+
+	// 加载 LLM 配置，接入 L2 语义匹配 + L3 LLM 意图理解
+	var semanticIndex *intent.SemanticIndex
+	var llmResolver intent.LLMResolver
+	llmCfg, llmCfgErr := loadLLMConfig(*llmConfig)
+	if llmCfgErr != nil {
+		log.Printf("warning: load llm config %s: %v (L2/L3 intent disabled)", *llmConfig, llmCfgErr)
+	} else {
+		emb, llm := provider.NewFromConfig(llmCfg)
+		llmResolver = llm
+		if emb != nil {
+			if encoder, ok := emb.(intent.Encoder); ok {
+				semanticIndex = intent.NewSemanticIndex(encoder, intent.SemanticIndexConfig{})
+				intent.LoadSemanticEntries(semanticIndex, model)
+				log.Printf("L2 semantic index loaded (embedding=%s)", llmCfg.Embedding.Model)
+			}
+		}
+		if llm != nil {
+			log.Printf("L3 LLM resolver enabled (model=%s)", llmCfg.LLM.Model)
+		}
+	}
+
+	intentRouter := intent.NewRouter(synonymIndex, semanticIndex, llmResolver)
+	log.Printf("L0 synonym index loaded (%d terms)", synonymIndex.Size())
+
+	// 构建 chat fallback client（闲聊/低置信意图走 LLM 直接回复）
+	var chatClient reasoning.ChatClient
+	if llmCfgErr == nil && llmCfg.LLM.BaseURL != "" && llmCfg.LLM.APIKey != "" {
+		chatClient = &reasoning.OpenAIChatClient{
+			BaseURL:   llmCfg.LLM.BaseURL,
+			APIKey:    llmCfg.LLM.APIKey,
+			Model:     llmCfg.LLM.Model,
+			MaxTokens: llmCfg.LLM.MaxTokens,
+		}
+		log.Printf("Chat fallback enabled (model=%s)", llmCfg.LLM.Model)
+	}
+
 	engine := reasoning.NewEngine(reasoning.EngineConfig{
 		Extractor: reasoning.RouterIntentExtractor{Router: intentRouter},
 		OAG:       reasoningOAG,
+		Schema:    snap,
 		Answers:   reasoning.AnswerBuilder{},
+		Chat:      chatClient,
 	})
 	agentopsClient := agentops.NewClient(*agentopsBaseURL, *agentopsPubKey, *agentopsSecKey)
 	if agentopsClient != nil {
@@ -152,6 +199,7 @@ func main() {
 		CapEngine:       capEngine,
 		AIFoundation:    aiFoundation,
 		GraphTraverse:   graphTraverse,
+		Vocabulary:      cognitive.NewVocabularyService(model, cognitive.NewMySQLTermStore(db), cognitive.NewMySQLBusinessDomainStore(db), chatClient),
 		ModelDomain:     model.Domain,
 		ModelVersion:    model.Version,
 	})
@@ -165,8 +213,6 @@ func main() {
 		}
 		fmt.Fprintln(w, "ok")
 	})
-	mux.HandleFunc("/skeleton", serveSkeletonPage)
-	mux.HandleFunc("/", serveHomePage)
 
 	httpSrv := &http.Server{Addr: *addr, Handler: mux}
 	log.Printf("业务版图工作台: http://%s/  (model_pack=%s@%s, mysql=%s)", displayAddr(*addr), model.Domain, model.Version, redactDSN(*dsn))
@@ -222,34 +268,21 @@ func redactDSN(dsn string) string {
 	return dsn[:colon+1] + "***" + dsn[at:]
 }
 
-func serveHomePage(w http.ResponseWriter, r *http.Request) {
-	if r.URL.Path != "/" {
-		http.NotFound(w, r)
-		return
-	}
-	servePage(w, "home.html")
-}
-
-func serveSkeletonPage(w http.ResponseWriter, r *http.Request) {
-	if r.URL.Path != "/skeleton" && r.URL.Path != "/cognitive" {
-		http.NotFound(w, r)
-		return
-	}
-	servePage(w, "cognitive.html")
-}
-
-func servePage(w http.ResponseWriter, name string) {
-	data, err := static.ReadFile(name)
-	if err != nil {
-		http.Error(w, err.Error(), http.StatusInternalServerError)
-		return
-	}
-	w.Header().Set("Content-Type", "text/html; charset=utf-8")
-	w.Write(data)
-}
-
 func newTwinService(snap cognitive.SnapshotProvider, oagClient cognitive.OAGClient, ds cognitive.DataSupplyStore, bs cognitive.BindingStore) *cognitive.TwinService {
 	svc := cognitive.NewTwinService(snap, oagClient)
 	svc.SetDataSupply(ds, bs)
 	return svc
+}
+
+// loadLLMConfig 加载 LLM config.yaml（OpenAI 兼容协议配置）
+func loadLLMConfig(path string) (provider.Config, error) {
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return provider.Config{}, err
+	}
+	var cfg provider.Config
+	if err := yaml.Unmarshal(data, &cfg); err != nil {
+		return provider.Config{}, fmt.Errorf("parse %s: %w", path, err)
+	}
+	return cfg, nil
 }
