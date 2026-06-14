@@ -28,6 +28,7 @@ import (
 	"dintal.io/harvest/internal/demo/provider"
 	"dintal.io/harvest/observability/agentops"
 	"dintal.io/harvest/reasoning"
+	"dintal.io/harvest/skill"
 	"dintal.io/ontology/loader"
 	"dintal.io/ontology/oag"
 	"dintal.io/ontology/schema"
@@ -102,6 +103,23 @@ func main() {
 	}
 	synonymIndex.CompileIfDirty()
 
+	// 加载业务能力（SkillPack）
+	skillEngine := skill.NewEngine()
+	skillPackDir := filepath.Join(filepath.Dir(os.Args[0]), "skill_packs")
+	if info, err := os.Stat("skill_packs"); err == nil && info.IsDir() {
+		skillPackDir = "skill_packs"
+	}
+	if err := skillEngine.Load(skillPackDir); err != nil {
+		log.Printf("warning: load skill_packs from %s: %v", skillPackDir, err)
+	} else if skillEngine.PackCount() > 0 {
+		// 注入 triggers 到同义词索引
+		for id, pack := range skillEngine.Packs() {
+			synonymIndex.AddSkillTriggers(id, pack.Triggers)
+		}
+		synonymIndex.CompileIfDirty()
+		log.Printf("SkillEngine loaded (%d packs)", skillEngine.PackCount())
+	}
+
 	// 加载 LLM 配置，接入 L2 语义匹配 + L3 LLM 意图理解
 	var semanticIndex *intent.SemanticIndex
 	var llmResolver intent.LLMResolver
@@ -144,6 +162,7 @@ func main() {
 		Schema:    snap,
 		Answers:   reasoning.AnswerBuilder{},
 		Chat:      chatClient,
+		Skill:     skillEngine,
 	})
 	agentopsClient := agentops.NewClient(*agentopsBaseURL, *agentopsPubKey, *agentopsSecKey)
 	if agentopsClient != nil {

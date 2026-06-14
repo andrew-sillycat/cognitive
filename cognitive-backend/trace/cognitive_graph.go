@@ -227,7 +227,7 @@ func (b *cognitiveGraphBuilder) addEntities() {
 			continue
 		}
 		entityID := entityNodeID(entity.ID)
-		b.addNode(GraphNode{ID: entityID, Kind: "entity", Label: entityLabel(entity), Layer: LayerRuntime, RefType: "entity", RefID: entity.ID, Summary: string(entity.QualityState), Metrics: map[string]any{"entityType": entity.EntityType, "quality": string(entity.QualityState)}})
+		b.addNode(GraphNode{ID: entityID, Kind: "entity", Label: entityLabel(entity), Layer: LayerRuntime, RefType: "entity", RefID: entity.ID, Summary: string(entity.LifecycleState), Metrics: map[string]any{"entityType": entity.EntityType, "quality": string(entity.LifecycleState)}})
 		b.addEdge(ontologyTypeNodeID(entity.EntityType), entityID, "instantiated_by", "instance", 1)
 		for _, p := range b.input.ProvenanceByEntity[entity.ID] {
 			if p == nil {

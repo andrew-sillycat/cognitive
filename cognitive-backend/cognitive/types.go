@@ -29,7 +29,7 @@ type BusinessObjectCard struct {
 	RelationCount int `json:"relation_count"`
 	RuleCount     int `json:"rule_count"`
 
-	// VerifiedInstanceCount 该 EntityType 当前可信实例数（quality_state=verified）。
+	// VerifiedInstanceCount 该 EntityType 当前可信实例数（lifecycle_state=verified）。
 	// 通过 OAG object_search 限定 entity_type 取一份样本上限的计数；
 	// 上限默认为 OAG limit（最多 100），用于业务版图首屏感知规模，**不**是
 	// 精确总数。架构 §2.3.4 健康度展示需要时由飞轮治理另算。
@@ -90,12 +90,12 @@ type LogicView struct {
 type InstancePreview struct {
 	ObjectID       string                `json:"object_id"`
 	IdentityFields map[string]any        `json:"identity_fields,omitempty"`
-	QualityState   registry.QualityState `json:"quality_state"`
+	LifecycleState   registry.LifecycleState `json:"lifecycle_state"`
 }
 
 // InstanceOverview 单实例 360° 概览 tab — 对应 §2.3.11 概览栏。
 //
-// 只承载概览所需的最小集合：identity / quality_state / 主属性。
+// 只承载概览所需的最小集合：identity / lifecycle_state / 主属性。
 // 属性、关系、痕迹、审核四个 tab 在后续迭代落地。
 type InstanceOverview struct {
 	ObjectID       string                `json:"object_id"`
@@ -103,7 +103,7 @@ type InstanceOverview struct {
 	Alias          string                `json:"alias,omitempty"`
 	IdentityFields map[string]any        `json:"identity_fields,omitempty"`
 	PrimaryProps   map[string]any        `json:"primary_props,omitempty"`
-	QualityState   registry.QualityState `json:"quality_state"`
+	LifecycleState   registry.LifecycleState `json:"lifecycle_state"`
 }
 
 type GetHomeTwinViewRequest struct {
@@ -208,7 +208,7 @@ type EntityAttributeView struct {
 	Label        string `json:"label"`
 	Value        any    `json:"value"`
 	DisplayType  string `json:"display_type"`
-	QualityState string `json:"quality_state"`
+	LifecycleState string `json:"lifecycle_state"`
 }
 
 type EntityProvenanceView struct {
@@ -230,7 +230,7 @@ type EntityDetailView struct {
 	EntityID     string                 `json:"entity_id"`
 	Title        string                 `json:"title"`
 	Subtitle     string                 `json:"subtitle"`
-	QualityState string                 `json:"quality_state"`
+	LifecycleState string                 `json:"lifecycle_state"`
 	Attributes   []EntityAttributeView  `json:"attributes"`
 	Provenance   []EntityProvenanceView `json:"provenance"`
 	UpdatedAt    string                 `json:"updated_at,omitempty"`
@@ -243,14 +243,14 @@ type GetEntityNeighborhoodRequest struct {
 	Depth        int
 	Limit        int
 	Cursor       string
-	QualityState string
+	LifecycleState string
 }
 
 type EntityNeighborhoodNodeView struct {
 	EntityType   string `json:"entity_type"`
 	EntityID     string `json:"entity_id"`
 	Title        string `json:"title"`
-	QualityState string `json:"quality_state"`
+	LifecycleState string `json:"lifecycle_state"`
 }
 
 type EntityNeighborhoodEdgeView struct {
@@ -258,7 +258,7 @@ type EntityNeighborhoodEdgeView struct {
 	SourceID     string `json:"source_id"`
 	TargetID     string `json:"target_id"`
 	RelationType string `json:"relation_type"`
-	QualityState string `json:"quality_state"`
+	LifecycleState string `json:"lifecycle_state"`
 }
 
 type EntityNeighborhoodView struct {
@@ -369,7 +369,7 @@ func newAgentDefaultConstraints(tenantID string, limit int) oag.Constraints {
 	return oag.Constraints{
 		TenantID:        tenantID,
 		PermissionScope: oag.ScopeAgentDefault,
-		QualityStates:   []registry.QualityState{registry.QualityVerified},
+		LifecycleStates:   []registry.LifecycleState{registry.LifecycleActive},
 		Limit:           limit,
 	}
 }

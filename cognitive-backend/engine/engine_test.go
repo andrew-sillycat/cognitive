@@ -51,7 +51,7 @@ func TestQueryEvolveCompare(t *testing.T) {
 	store.entities = append(store.entities, &registry.Entity{
 		ID: "rc-001", EntityType: "VehicleRecall",
 		Props:        map[string]any{"brand": "宝马", "model": "X3", "recall_date": "2025-01-15"},
-		QualityState: registry.QualityVerified,
+		LifecycleState: registry.LifecycleActive,
 	})
 
 	eng := New(Config{

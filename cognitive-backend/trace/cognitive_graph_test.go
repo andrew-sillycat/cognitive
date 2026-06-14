@@ -21,7 +21,7 @@ func TestBuildCognitiveGraph_MetamodelOntologyQuestionClosure(t *testing.T) {
 		ID:           "recall-001",
 		EntityType:   "VehicleRecall",
 		Props:        map[string]any{"brand": "宝马", "affected_count": 31524},
-		QualityState: registry.QualityVerified,
+		LifecycleState: registry.LifecycleActive,
 		CreatedAt:    now,
 		UpdatedAt:    now,
 	}
@@ -51,7 +51,7 @@ func TestBuildCognitiveGraph_MetamodelOntologyQuestionClosure(t *testing.T) {
 			EntityID:   entity.ID,
 			EntityType: entity.EntityType,
 			Properties: entity.Props,
-			Quality:    string(entity.QualityState),
+			Quality:    string(entity.LifecycleState),
 			Provenance: prov,
 		}},
 		Answer: AnswerTrace{Text: "宝马X3/X4召回影响数量：31524辆。", SourceRefs: []string{"https://example.test/recall/001"}, Confidence: 0.9},

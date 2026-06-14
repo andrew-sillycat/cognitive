@@ -34,25 +34,25 @@ func (vp *VerdictProcessor) Process(ctx context.Context, v *Verdict) error {
 
 	switch v.Action {
 	case ActionApprove:
-		if err := quality.TransitionQuality(string(entity.QualityState), "verified"); err != nil {
+		if err := quality.TransitionLifecycle(string(entity.LifecycleState), "active"); err != nil {
 			return err
 		}
-		entity.QualityState = registry.QualityVerified
+		entity.LifecycleState = registry.LifecycleActive
 
 	case ActionReject:
-		if err := quality.TransitionQuality(string(entity.QualityState), "rejected"); err != nil {
+		if err := quality.TransitionLifecycle(string(entity.LifecycleState), "deprecated"); err != nil {
 			return err
 		}
-		entity.QualityState = registry.QualityRejected
+		entity.LifecycleState = registry.LifecycleDeprecated
 
 	case ActionCorrect:
-		if err := quality.TransitionQuality(string(entity.QualityState), "verified"); err != nil {
+		if err := quality.TransitionLifecycle(string(entity.LifecycleState), "active"); err != nil {
 			return err
 		}
 		for k, val := range v.CorrectedProps {
 			entity.Props[k] = val
 		}
-		entity.QualityState = registry.QualityVerified
+		entity.LifecycleState = registry.LifecycleActive
 
 	default:
 		return fmt.Errorf("unknown verdict action: %s", v.Action)

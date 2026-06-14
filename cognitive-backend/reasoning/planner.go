@@ -199,7 +199,7 @@ func (p *Planner) objectSearchStep(id string, target TargetObject, constraints m
 }
 
 func defaultConstraints(values map[string]any) oag.Constraints {
-	constraints := oag.Constraints{PermissionScope: oag.ScopeAgentDefault, QualityStates: []registry.QualityState{registry.QualityVerified}, Limit: 20}
+	constraints := oag.Constraints{PermissionScope: oag.ScopeAgentDefault, LifecycleStates: []registry.LifecycleState{registry.LifecycleActive}, Limit: 20}
 	if tenantID, ok := values["tenant_id"].(string); ok {
 		constraints.TenantID = tenantID
 	}

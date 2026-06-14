@@ -264,12 +264,12 @@ func syncTable(ctx context.Context, srcDB, dstDB *sql.DB, m tableMapping, tenant
 
 		// UPSERT
 		_, err := dstDB.ExecContext(ctx, `
-			INSERT INTO entity (id, entity_type, tenant_id, source_id, identity_fields, props, content_hash, seq, quality_state, schema_version, fetched_at)
-			VALUES (?, ?, ?, ?, ?, ?, ?, 0, 'verified', '1.0', ?)
+			INSERT INTO entity (id, entity_type, tenant_id, source_id, identity_fields, props, content_hash, seq, lifecycle_state, schema_version, fetched_at)
+			VALUES (?, ?, ?, ?, ?, ?, ?, 0, 'active', '1.0', ?)
 			ON DUPLICATE KEY UPDATE
 				props = VALUES(props),
 				content_hash = VALUES(content_hash),
-				quality_state = 'verified',
+				lifecycle_state = 'active',
 				fetched_at = VALUES(fetched_at),
 				updated_at = NOW()
 		`, id, m.EntityType, tenantID, m.SourceKey, identJSON, propsJSON, contentHash, time.Now())
@@ -346,8 +346,8 @@ func syncRelations(ctx context.Context, srcDB, dstDB *sql.DB, model *schema.Onto
 			}
 
 			_, err := dstDB.ExecContext(ctx, `
-				INSERT INTO entity_relation (relation_id, tenant_id, from_entity_id, relation_type, to_entity_id, discovery_mode, quality_state, confidence, schema_version)
-				VALUES (?, ?, ?, ?, ?, 'explicit', 'verified', 1.0, '1.0')
+				INSERT INTO entity_relation (relation_id, tenant_id, from_entity_id, relation_type, to_entity_id, discovery_mode, lifecycle_state, confidence, schema_version)
+				VALUES (?, ?, ?, ?, ?, 'explicit', 'active', 1.0, '1.0')
 				ON DUPLICATE KEY UPDATE updated_at = NOW()
 			`, relID, tenantID, parentID, spec.relType, childID)
 			if err != nil {

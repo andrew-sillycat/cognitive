@@ -160,7 +160,7 @@ func (p *Processor) processEntity(ctx context.Context, handoffID string, req sup
 
 	if evalErr != nil {
 		gate.Decision = TrustGateDecisionNeedsReview
-		gate.QualityState = registry.QualityUnverified
+		gate.LifecycleState = registry.LifecycleExperimental
 		entry.DecisionReason = fmt.Sprintf("evaluation skill failed: %v", evalErr)
 	}
 	if gate.Decision == TrustGateDecisionRejected {
@@ -171,13 +171,13 @@ func (p *Processor) processEntity(ctx context.Context, handoffID string, req sup
 		return "", p.saveTrace(ctx, handoffID, req, cand.CandidateID, evidenceScore, evalResult, gate, entry)
 	}
 
-	quality := registry.QualityUnverified
+	quality := registry.LifecycleExperimental
 	entry.CandidateState = CandidateStateNeedsReview
 	if gate.Decision == TrustGateDecisionAccepted {
-		quality = registry.QualityVerified
+		quality = registry.LifecycleActive
 		entry.CandidateState = CandidateStateAccepted
 	}
-	entity := &registry.Entity{ID: entityID, EntityType: cand.EntityType, IdentityFields: identity, Props: cloneMap(cand.Props), ContentHash: registry.ComputeContentHash(cand.Props), QualityState: quality, SyncState: registry.SyncPending, SourceID: prov.Origin.SourceID, CreatedAt: now, UpdatedAt: now}
+	entity := &registry.Entity{ID: entityID, EntityType: cand.EntityType, IdentityFields: identity, Props: cloneMap(cand.Props), ContentHash: registry.ComputeContentHash(cand.Props), LifecycleState: quality, SyncState: registry.SyncPending, SourceID: prov.Origin.SourceID, CreatedAt: now, UpdatedAt: now}
 	if p.registry != nil {
 		if existing, err := p.registry.FindByIdentity(ctx, cand.EntityType, identity); err == nil && existing != nil {
 			if existing.ContentHash == entity.ContentHash {
@@ -274,12 +274,12 @@ func (p *Processor) processRelation(ctx context.Context, handoffID string, req s
 	relationID := fmt.Sprintf("rel_%s_%s_%s", cand.RelationType, fromID, toID)
 	entry.RelationInstanceID = relationID
 	entry.CandidateState = CandidateStateNeedsReview
-	quality := registry.QualityUnverified
+	quality := registry.LifecycleExperimental
 	if gate.Decision == TrustGateDecisionAccepted {
 		entry.CandidateState = CandidateStateAccepted
-		quality = registry.QualityVerified
+		quality = registry.LifecycleActive
 	}
-	if err := p.relations.Upsert(ctx, RelationInstance{InstanceID: relationID, RelationType: cand.RelationType, FromEntityID: fromID, ToEntityID: toID, Props: cloneMap(cand.Props), QualityState: quality, CreatedAt: p.now(), UpdatedAt: p.now()}); err != nil {
+	if err := p.relations.Upsert(ctx, RelationInstance{InstanceID: relationID, RelationType: cand.RelationType, FromEntityID: fromID, ToEntityID: toID, Props: cloneMap(cand.Props), LifecycleState: quality, CreatedAt: p.now(), UpdatedAt: p.now()}); err != nil {
 		return err
 	}
 	if gate.Decision == TrustGateDecisionNeedsReview {

@@ -180,7 +180,7 @@ func (e *Engine) Query(ctx context.Context, question string) *trace.FullQueryTra
 				}
 				results = append(results, trace.ResultTrace{
 					EntityID: ent.ID, EntityType: ent.EntityType,
-					Properties: props, Quality: string(ent.QualityState),
+					Properties: props, Quality: string(ent.LifecycleState),
 				})
 			}
 		case "ragflow":

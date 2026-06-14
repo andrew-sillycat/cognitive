@@ -20,7 +20,7 @@ type TrustGateInput struct {
 
 type TrustGateResult struct {
 	Decision     TrustGateDecision
-	QualityState registry.QualityState
+	LifecycleState registry.LifecycleState
 	TrustScore   float64
 	Reason       string
 }
@@ -39,10 +39,10 @@ func (g *TrustGate) Decide(input TrustGateInput) TrustGateResult {
 	sourceTrust := g.policy.SourceTrust[input.SourceID]
 	trustScore := sourceTrust * input.ExtractionConfidence * input.EvidenceScore
 	if trustScore >= g.policy.AutoVerifyThreshold {
-		return TrustGateResult{Decision: TrustGateDecisionAccepted, QualityState: registry.QualityVerified, TrustScore: trustScore, Reason: "trust_score meets auto verify threshold"}
+		return TrustGateResult{Decision: TrustGateDecisionAccepted, LifecycleState: registry.LifecycleActive, TrustScore: trustScore, Reason: "trust_score meets auto verify threshold"}
 	}
 	if trustScore < g.policy.RejectThreshold {
 		return TrustGateResult{Decision: TrustGateDecisionRejected, TrustScore: trustScore, Reason: "trust_score below reject threshold"}
 	}
-	return TrustGateResult{Decision: TrustGateDecisionNeedsReview, QualityState: registry.QualityUnverified, TrustScore: trustScore, Reason: "trust_score requires review"}
+	return TrustGateResult{Decision: TrustGateDecisionNeedsReview, LifecycleState: registry.LifecycleExperimental, TrustScore: trustScore, Reason: "trust_score requires review"}
 }

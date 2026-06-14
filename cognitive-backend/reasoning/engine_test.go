@@ -30,8 +30,8 @@ func TestEngineReturnsEligibleAnswerWithCitationsAndTrace(t *testing.T) {
 	engine := NewEngine(EngineConfig{
 		Extractor: stubExtractor{intent: ReasoningIntent{IntentID: "intent_001", Goal: GoalEligibilityCheck, TargetObjects: []TargetObject{{EntityType: "VehicleTrim", Constraints: map[string]any{"brand": "比亚迪", "series": "汉"}}}, Constraints: map[string]any{"region": "广东"}}},
 		OAG: stubOAGClient{results: map[string]*oag.OAGQueryResult{
-			"VehicleTrim":   {Objects: []oag.BusinessObjectView{{ObjectID: "vehicle_trim_001", ObjectType: "VehicleTrim", QualityState: registry.QualityVerified, PrimaryProps: map[string]any{"brand": "比亚迪", "series": "汉", "energy_type": "纯电"}}}},
-			"SubsidyPolicy": {Objects: []oag.BusinessObjectView{{ObjectID: "policy_001", ObjectType: "SubsidyPolicy", QualityState: registry.QualityVerified, PrimaryProps: map[string]any{"region": "广东", "status": "effective", "amount": 10000, "policy_basis": "广东新能源补贴政策"}}}},
+			"VehicleTrim":   {Objects: []oag.BusinessObjectView{{ObjectID: "vehicle_trim_001", ObjectType: "VehicleTrim", LifecycleState: registry.LifecycleActive, PrimaryProps: map[string]any{"brand": "比亚迪", "series": "汉", "energy_type": "纯电"}}}},
+			"SubsidyPolicy": {Objects: []oag.BusinessObjectView{{ObjectID: "policy_001", ObjectType: "SubsidyPolicy", LifecycleState: registry.LifecycleActive, PrimaryProps: map[string]any{"region": "广东", "status": "effective", "amount": 10000, "policy_basis": "广东新能源补贴政策"}}}},
 		}},
 	})
 
@@ -54,7 +54,7 @@ func TestEngineReturnsGapSignalWhenOAGHasNoPolicy(t *testing.T) {
 	engine := NewEngine(EngineConfig{
 		Extractor: stubExtractor{intent: ReasoningIntent{IntentID: "intent_001", Goal: GoalEligibilityCheck, TargetObjects: []TargetObject{{EntityType: "VehicleTrim", Constraints: map[string]any{"brand": "比亚迪", "series": "汉"}}}, Constraints: map[string]any{"region": "广东"}}},
 		OAG: stubOAGClient{results: map[string]*oag.OAGQueryResult{
-			"VehicleTrim":   {Objects: []oag.BusinessObjectView{{ObjectID: "vehicle_trim_001", ObjectType: "VehicleTrim", QualityState: registry.QualityVerified, PrimaryProps: map[string]any{"brand": "比亚迪", "series": "汉", "energy_type": "纯电"}}}},
+			"VehicleTrim":   {Objects: []oag.BusinessObjectView{{ObjectID: "vehicle_trim_001", ObjectType: "VehicleTrim", LifecycleState: registry.LifecycleActive, PrimaryProps: map[string]any{"brand": "比亚迪", "series": "汉", "energy_type": "纯电"}}}},
 			"SubsidyPolicy": {Objects: nil},
 		}},
 	})

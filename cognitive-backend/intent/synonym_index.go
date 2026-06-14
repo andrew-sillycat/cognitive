@@ -282,6 +282,15 @@ func (si *SynonymIndex) addCapability(cap schema.CapabilityDef) {
 	}
 }
 
+// AddSkillTriggers 将业务能力（SkillPack）的 triggers 注入同义词索引。
+// skillID 作为 CanonicalID，每个 trigger 作为一条 TermCapability 条目。
+func (si *SynonymIndex) AddSkillTriggers(skillID string, triggers []string) {
+	entry := TermEntry{Kind: TermCapability, CanonicalID: skillID, Priority: 7}
+	for _, trigger := range triggers {
+		si.Add(trigger, entry)
+	}
+}
+
 // LoadInstances 从 Registry 加载实体实例名到索引，让 L0 能识别具体实例。
 // 单个 EntityType 拉失败只记 warning，不中断。完成后需调用 CompileIfDirty。
 func (si *SynonymIndex) LoadInstances(ctx context.Context, model *schema.OntologyModel, store registry.RegistryStore, tenantID string, pageSize int) error {

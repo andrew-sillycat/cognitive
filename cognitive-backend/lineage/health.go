@@ -21,8 +21,8 @@ type HealthChecker struct {
 }
 
 func (c HealthChecker) CheckVerifiedFacts(ctx context.Context, tenantID string) ([]LineageHealthFinding, error) {
-	verified := registry.QualityVerified
-	entities, err := c.Registry.Query(ctx, registry.EntityFilter{TenantID: tenantID, QualityState: &verified})
+	verified := registry.LifecycleActive
+	entities, err := c.Registry.Query(ctx, registry.EntityFilter{TenantID: tenantID, LifecycleState: &verified})
 	if err != nil {
 		return nil, err
 	}

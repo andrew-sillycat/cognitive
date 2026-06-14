@@ -13,9 +13,9 @@ import (
 //
 // 当前阶段只实现概览 tab，对应 §2.3.11 表格的"概览"行：
 //
-//	identity / quality_state / 关键属性 / 健康度摘要 / 上下文回路条
+//	identity / lifecycle_state / 关键属性 / 健康度摘要 / 上下文回路条
 //
-// 健康度摘要、上下文回路条由 UI 侧拼装；服务层只回 identity / 主属性 / quality_state。
+// 健康度摘要、上下文回路条由 UI 侧拼装；服务层只回 identity / 主属性 / lifecycle_state。
 //
 // 入口形态遵守 §2.3.10：调用方必带 ObjectID，服务层不接受"凭空搜实例"的入参。
 type InstanceService struct {
@@ -78,7 +78,7 @@ func (s *InstanceService) GetEntityDetail(ctx context.Context, req GetEntityDeta
 		EntityID:     object.ObjectID,
 		Title:        titleForObject(object),
 		Subtitle:     object.ObjectType,
-		QualityState: string(nonEmptyQualityState(object.QualityState)),
+		LifecycleState: string(nonEmptyLifecycleState(object.LifecycleState)),
 		Attributes:   attributesForObject(object),
 		Provenance: []EntityProvenanceView{{
 			SourceID:   "source_ontology_registry",
@@ -109,7 +109,7 @@ func (s *InstanceService) GetEntityNeighborhood(ctx context.Context, req GetEnti
 		Constraints: oag.Constraints{
 			TenantID:        req.TenantID,
 			PermissionScope: oag.ScopeAgentDefault,
-			QualityStates:   []registry.QualityState{registry.QualityVerified},
+			LifecycleStates:   []registry.LifecycleState{registry.LifecycleActive},
 			MaxDepth:        depth,
 			Limit:           limit,
 		},
@@ -117,7 +117,7 @@ func (s *InstanceService) GetEntityNeighborhood(ctx context.Context, req GetEnti
 	if err != nil {
 		return nil, fmt.Errorf("cognitive: lookup entity neighborhood: %w", err)
 	}
-	center := EntityNeighborhoodNodeView{EntityType: req.EntityType, EntityID: req.EntityID, Title: req.EntityID, QualityState: string(registry.QualityVerified)}
+	center := EntityNeighborhoodNodeView{EntityType: req.EntityType, EntityID: req.EntityID, Title: req.EntityID, LifecycleState: string(registry.LifecycleActive)}
 	if len(result.Objects) > 0 {
 		center = nodeViewForObject(result.Objects[0])
 	}
@@ -134,7 +134,7 @@ func (s *InstanceService) GetEntityNeighborhood(ctx context.Context, req GetEnti
 			SourceID:     edge.FromObjectID,
 			TargetID:     edge.ToObjectID,
 			RelationType: edge.RelationType,
-			QualityState: string(nonEmptyQualityState(edge.QualityState)),
+			LifecycleState: string(nonEmptyLifecycleState(edge.LifecycleState)),
 		})
 	}
 	return view, nil
@@ -180,7 +180,7 @@ func attributesForObject(object oag.BusinessObjectView) []EntityAttributeView {
 			Label:        name,
 			Value:        value,
 			DisplayType:  displayTypeFor(value),
-			QualityState: string(nonEmptyQualityState(object.QualityState)),
+			LifecycleState: string(nonEmptyLifecycleState(object.LifecycleState)),
 		})
 	}
 	return attributes
@@ -202,13 +202,13 @@ func nodeViewForObject(object oag.BusinessObjectView) EntityNeighborhoodNodeView
 		EntityType:   object.ObjectType,
 		EntityID:     object.ObjectID,
 		Title:        titleForObject(object),
-		QualityState: string(nonEmptyQualityState(object.QualityState)),
+		LifecycleState: string(nonEmptyLifecycleState(object.LifecycleState)),
 	}
 }
 
-func nonEmptyQualityState(state registry.QualityState) registry.QualityState {
+func nonEmptyLifecycleState(state registry.LifecycleState) registry.LifecycleState {
 	if state == "" {
-		return registry.QualityUnverified
+		return registry.LifecycleExperimental
 	}
 	return state
 }
@@ -219,7 +219,7 @@ func (s *InstanceService) buildOverview(obj oag.BusinessObjectView) *InstanceOve
 		ObjectID:     obj.ObjectID,
 		EntityType:   obj.ObjectType,
 		PrimaryProps: obj.PrimaryProps,
-		QualityState: obj.QualityState,
+		LifecycleState: obj.LifecycleState,
 	}
 	if model != nil {
 		if def, ok := model.EntityTypes[obj.ObjectType]; ok {
@@ -227,8 +227,8 @@ func (s *InstanceService) buildOverview(obj oag.BusinessObjectView) *InstanceOve
 			overview.IdentityFields = extractIdentity(obj.PrimaryProps, def.IdentityFields)
 		}
 	}
-	if overview.QualityState == "" {
-		overview.QualityState = registry.QualityUnverified
+	if overview.LifecycleState == "" {
+		overview.LifecycleState = registry.LifecycleExperimental
 	}
 	return overview
 }

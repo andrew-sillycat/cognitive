@@ -197,7 +197,7 @@ func (s *InstanceGraphService) GetInstanceGraph(ctx context.Context, req Instanc
 				R:          14,
 				FullName:   instLabel,
 				EntityType: firstNonEmpty(et.Alias, etName),
-				Quality:    string(inst.QualityState),
+				Quality:    string(inst.LifecycleState),
 				Health:     85, // Phase 1: 固定值
 				Properties: buildGraphProps(inst, et),
 			}
@@ -231,7 +231,7 @@ func (s *InstanceGraphService) GetInstanceGraph(ctx context.Context, req Instanc
 						OwnerLabel:  instLabel,
 						Source:      p.Source,
 						Confidence:  p.Confidence,
-						Quality:     string(inst.QualityState),
+						Quality:     string(inst.LifecycleState),
 					})
 					nodeCount++
 
@@ -301,7 +301,7 @@ func (s *InstanceGraphService) fetchInstances(ctx context.Context, entityType st
 			ID:           obj.ObjectID,
 			EntityType:   entityType,
 			Props:        obj.PrimaryProps,
-			QualityState: obj.QualityState,
+			LifecycleState: obj.LifecycleState,
 		})
 	}
 	return entities

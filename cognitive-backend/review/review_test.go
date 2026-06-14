@@ -98,7 +98,7 @@ func TestTrigger_Submit(t *testing.T) {
 
 func TestVerdictProcessor_Approve(t *testing.T) {
 	store := &mockStore{entities: map[string]*registry.Entity{
-		"entity-001": {ID: "entity-001", EntityType: "VehicleRecall", QualityState: registry.QualityUnverified, Props: map[string]any{"brand": "比亚迪"}},
+		"entity-001": {ID: "entity-001", EntityType: "VehicleRecall", LifecycleState: registry.LifecycleExperimental, Props: map[string]any{"brand": "比亚迪"}},
 	}}
 	tracker := &mockTracker{}
 	queue := review.NewQueue()
@@ -118,8 +118,8 @@ func TestVerdictProcessor_Approve(t *testing.T) {
 	}
 
 	entity := store.entities["entity-001"]
-	if entity.QualityState != registry.QualityVerified {
-		t.Fatalf("expected verified, got %s", entity.QualityState)
+	if entity.LifecycleState != registry.LifecycleActive {
+		t.Fatalf("expected verified, got %s", entity.LifecycleState)
 	}
 	if len(tracker.mutations) != 1 {
 		t.Fatalf("expected 1 mutation, got %d", len(tracker.mutations))
@@ -131,7 +131,7 @@ func TestVerdictProcessor_Approve(t *testing.T) {
 
 func TestVerdictProcessor_Correct(t *testing.T) {
 	store := &mockStore{entities: map[string]*registry.Entity{
-		"entity-002": {ID: "entity-002", EntityType: "VehicleTrim", QualityState: registry.QualityUnverified, Props: map[string]any{"guide_price": 24.98}},
+		"entity-002": {ID: "entity-002", EntityType: "VehicleTrim", LifecycleState: registry.LifecycleExperimental, Props: map[string]any{"guide_price": 24.98}},
 	}}
 	tracker := &mockTracker{}
 	queue := review.NewQueue()
@@ -152,8 +152,8 @@ func TestVerdictProcessor_Correct(t *testing.T) {
 	}
 
 	entity := store.entities["entity-002"]
-	if entity.QualityState != registry.QualityVerified {
-		t.Fatalf("expected verified, got %s", entity.QualityState)
+	if entity.LifecycleState != registry.LifecycleActive {
+		t.Fatalf("expected verified, got %s", entity.LifecycleState)
 	}
 	if entity.Props["guide_price"] != 25.98 {
 		t.Fatalf("expected 25.98, got %v", entity.Props["guide_price"])

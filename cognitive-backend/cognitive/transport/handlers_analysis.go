@@ -125,7 +125,7 @@ func (s *server) handleCognitiveEntity(w http.ResponseWriter, r *http.Request) {
 			Depth:        atoiDefault(r.URL.Query().Get("depth"), 1),
 			Limit:        atoiDefault(r.URL.Query().Get("limit"), 50),
 			Cursor:       r.URL.Query().Get("cursor"),
-			QualityState: r.URL.Query().Get("quality_state"),
+			LifecycleState: r.URL.Query().Get("lifecycle_state"),
 		})
 		writeCognitiveResponse(w, view, err)
 	case "evidence":

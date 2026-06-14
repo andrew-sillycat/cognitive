@@ -41,7 +41,7 @@ func (s *fakeOAGStore) Query(_ context.Context, filter registry.EntityFilter) ([
 		if filter.TenantID != "" && entity.TenantID != filter.TenantID {
 			continue
 		}
-		if filter.QualityState != nil && entity.QualityState != *filter.QualityState {
+		if filter.LifecycleState != nil && entity.LifecycleState != *filter.LifecycleState {
 			continue
 		}
 		result = append(result, entity)
@@ -69,7 +69,7 @@ func (s *fakeOAGStore) QueryRelations(_ context.Context, filter registry.Relatio
 
 func TestRegisterOAGToolsExecutesBusinessGraphQuery(t *testing.T) {
 	store := newFakeOAGStore()
-	_ = store.Put(context.Background(), &registry.Entity{ID: "company:byd", EntityType: "Company", TenantID: "tenant-1", Props: map[string]any{"name": "BYD"}, QualityState: registry.QualityVerified})
+	_ = store.Put(context.Background(), &registry.Entity{ID: "company:byd", EntityType: "Company", TenantID: "tenant-1", Props: map[string]any{"name": "BYD"}, LifecycleState: registry.LifecycleActive})
 	service := oag.NewService(&schema.OntologyModel{EntityTypes: map[string]schema.EntityTypeDef{"Company": {}}}, store, store)
 
 	reg := &fakeRegistry{}

@@ -18,7 +18,7 @@ func (probeFakeOAG) BusinessGraphQuery(_ context.Context, req oag.QueryRequest) 
 	switch req.QueryType {
 	case oag.QueryObjectLookup, oag.QueryObjectSearch, oag.QueryReviewQuery:
 		return &oag.OAGQueryResult{Objects: []oag.BusinessObjectView{
-			{ObjectID: "o1", ObjectType: "Brand", QualityState: registry.QualityVerified},
+			{ObjectID: "o1", ObjectType: "Brand", LifecycleState: registry.LifecycleActive},
 		}}, nil
 	case oag.QueryRelationLookup, oag.QueryNeighborhood:
 		return &oag.OAGQueryResult{Relations: []oag.BusinessRelationView{

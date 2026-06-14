@@ -14,7 +14,7 @@ func TestTraceQueryServiceReturnsFactLineage(t *testing.T) {
 	store := NewMemoryStore()
 	entityRef := ObjectRef{RefType: RefEntity, RefID: "entity:1"}
 	evidenceRef := ObjectRef{RefType: RefRawEvidence, RefID: "raw:1"}
-	registryStore := &queryRegistry{entities: map[string]*registry.Entity{"entity:1": {ID: "entity:1", EntityType: "Company", TenantID: "tenant-1", QualityState: registry.QualityVerified, SchemaVersion: "1.0"}}}
+	registryStore := &queryRegistry{entities: map[string]*registry.Entity{"entity:1": {ID: "entity:1", EntityType: "Company", TenantID: "tenant-1", LifecycleState: registry.LifecycleActive, SchemaVersion: "1.0"}}}
 	prov := &queryProvenance{byEntity: map[string][]*provenance.Provenance{"entity:1": {{EntityID: "entity:1", Origin: provenance.Origin{SourceID: "source", RawItemID: "raw:1", EvidenceLocator: "$.name", CollectedAt: time.Unix(10, 0)}, Derivation: provenance.Derivation{Confidence: 0.91}}}}}
 
 	if err := store.AppendTrace(ctx, TraceRecord{TraceID: "trace_1", TenantID: "tenant-1", EventType: EventEntityUpserted, Subject: entityRef, InputRefs: []ObjectRef{evidenceRef}, OutputRefs: []ObjectRef{entityRef}, Status: TraceStatusSuccess}); err != nil {
@@ -83,7 +83,7 @@ func (s *queryRegistry) Query(_ context.Context, filter registry.EntityFilter) (
 		if filter.TenantID != "" && entity.TenantID != filter.TenantID {
 			continue
 		}
-		if filter.QualityState != nil && entity.QualityState != *filter.QualityState {
+		if filter.LifecycleState != nil && entity.LifecycleState != *filter.LifecycleState {
 			continue
 		}
 		out = append(out, entity)

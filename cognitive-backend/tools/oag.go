@@ -75,7 +75,7 @@ func parseOAGQuery(params map[string]any) oag.Query {
 func parseOAGConstraints(params map[string]any) oag.Constraints {
 	return oag.Constraints{
 		TenantID:             stringParam(params, "tenant_id"),
-		QualityStates:        qualityStatesParam(params, "quality_states"),
+		LifecycleStates:        qualityStatesParam(params, "lifecycle_states"),
 		PermissionScope:      stringParam(params, "permission_scope"),
 		MaxDepth:             intParam(params, "max_depth"),
 		Limit:                intParam(params, "limit"),
@@ -111,11 +111,11 @@ func stringSliceParam(params map[string]any, key string) []string {
 	return result
 }
 
-func qualityStatesParam(params map[string]any, key string) []registry.QualityState {
+func qualityStatesParam(params map[string]any, key string) []registry.LifecycleState {
 	values := stringSliceParam(params, key)
-	states := make([]registry.QualityState, 0, len(values))
+	states := make([]registry.LifecycleState, 0, len(values))
 	for _, value := range values {
-		states = append(states, registry.QualityState(value))
+		states = append(states, registry.LifecycleState(value))
 	}
 	return states
 }

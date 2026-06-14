@@ -179,7 +179,7 @@ func (p *Planner) planSearch(i *intent.Intent) *ExecutionPlan {
 	if len(i.Entities) > 0 {
 		entityType = i.Entities[0].Type
 	}
-	filters := map[string]any{"quality_state": "approved"}
+	filters := map[string]any{"lifecycle_state": "approved"}
 	if entityType != "" {
 		filters["entity_type"] = entityType
 	}

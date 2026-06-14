@@ -135,7 +135,7 @@ type EntityCandidate struct {
 	RawItemID      string         `json:"raw_item_id"`
 	EvidenceRefs   []EvidenceRef  `json:"evidence_refs"`
 	EntityID       string         `json:"entity_id,omitempty"`
-	QualityState   string         `json:"quality_state,omitempty"`
+	LifecycleState   string         `json:"lifecycle_state,omitempty"`
 	ReviewDecision string         `json:"review_decision,omitempty"`
 }
 
@@ -149,7 +149,7 @@ type RelationCandidate struct {
 	RawItemID          string         `json:"raw_item_id"`
 	EvidenceRefs       []EvidenceRef  `json:"evidence_refs"`
 	RelationInstanceID string         `json:"relation_instance_id,omitempty"`
-	QualityState       string         `json:"quality_state,omitempty"`
+	LifecycleState       string         `json:"lifecycle_state,omitempty"`
 	ReviewDecision     string         `json:"review_decision,omitempty"`
 }
 

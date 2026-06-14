@@ -57,8 +57,8 @@ func validateEntityCandidate(index int, cand EntityCandidate, rawItems map[strin
 	if cand.EntityID != "" {
 		return fmt.Errorf("%s must not contain final entity_id", prefix)
 	}
-	if cand.QualityState != "" {
-		return fmt.Errorf("%s must not contain quality_state", prefix)
+	if cand.LifecycleState != "" {
+		return fmt.Errorf("%s must not contain lifecycle_state", prefix)
 	}
 	if cand.ReviewDecision != "" {
 		return fmt.Errorf("%s must not contain review_decision", prefix)
@@ -77,8 +77,8 @@ func validateRelationCandidate(index int, cand RelationCandidate, rawItems map[s
 	if cand.RelationInstanceID != "" {
 		return fmt.Errorf("%s must not contain final relation_instance_id", prefix)
 	}
-	if cand.QualityState != "" {
-		return fmt.Errorf("%s must not contain quality_state", prefix)
+	if cand.LifecycleState != "" {
+		return fmt.Errorf("%s must not contain lifecycle_state", prefix)
 	}
 	if cand.ReviewDecision != "" {
 		return fmt.Errorf("%s must not contain review_decision", prefix)

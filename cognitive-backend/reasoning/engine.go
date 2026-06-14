@@ -6,6 +6,7 @@ import (
 	"strings"
 	"time"
 
+	"dintal.io/harvest/skill"
 	"dintal.io/ontology/oag"
 	"dintal.io/ontology/registry"
 	"dintal.io/ontology/schema"
@@ -24,6 +25,7 @@ type EngineConfig struct {
 	Rules     RuleEvaluator
 	Answers   AnswerBuilder
 	Chat      ChatClient // 对话兜底（闲聊/低置信意图走 LLM 直接回复）
+	Skill     *skill.Engine // 业务能力执行引擎（可选）
 	Now       func() time.Time
 }
 
@@ -35,6 +37,7 @@ type Engine struct {
 	rules     RuleEvaluator
 	answers   AnswerBuilder
 	chat      ChatClient
+	skill     *skill.Engine
 	now       func() time.Time
 }
 
@@ -55,7 +58,7 @@ func NewEngine(cfg EngineConfig) *Engine {
 	if now == nil {
 		now = time.Now
 	}
-	return &Engine{extractor: cfg.Extractor, planner: planner, oag: cfg.OAG, schema: cfg.Schema, rules: rules, answers: cfg.Answers, chat: cfg.Chat, now: now}
+	return &Engine{extractor: cfg.Extractor, planner: planner, oag: cfg.OAG, schema: cfg.Schema, rules: rules, answers: cfg.Answers, chat: cfg.Chat, skill: cfg.Skill, now: now}
 }
 
 func (e *Engine) Ask(ctx context.Context, query string) (AskResult, error) {
@@ -71,6 +74,13 @@ func (e *Engine) Ask(ctx context.Context, query string) (AskResult, error) {
 	}
 	if intent.UserQuery == "" {
 		intent.UserQuery = query
+	}
+
+	// 优先检查是否命中业务能力（GraphSkill）
+	if e.skill != nil {
+		if skillID, conf, ok := e.skill.Match(query); ok && conf > 0.5 {
+			return e.executeSkill(ctx, query, skillID, intent)
+		}
 	}
 
 	// 低置信度 / 无目标实体 / 全部 unresolved → 走 LLM 对话兜底
@@ -366,7 +376,7 @@ func (e *Engine) dataPlusSchemaViaOAG(ctx context.Context, query string, intent 
 	dataReq := oag.QueryRequest{
 		QueryType:   oag.QueryObjectSearch,
 		Target:      oag.Target{EntityTypes: []string{entityType}},
-		Constraints: oag.Constraints{QualityStates: []registry.QualityState{registry.QualityVerified}, PermissionScope: oag.ScopeAgentDefault, Limit: 10},
+		Constraints: oag.Constraints{LifecycleStates: []registry.LifecycleState{registry.LifecycleActive}, PermissionScope: oag.ScopeAgentDefault, Limit: 10},
 		Output:      oag.Output{Evidence: "summary", IncludeSourceSummary: true},
 	}
 
@@ -472,6 +482,50 @@ func (e *Engine) fallbackFormatData(entityType string, objects []oag.BusinessObj
 			name = obj.ObjectID
 		}
 		lines = append(lines, fmt.Sprintf("%d. %s（%s）", i+1, name, obj.ObjectID))
+	}
+	return strings.Join(lines, "\n")
+}
+
+// executeSkill 执行业务能力并返回 AskResult。
+func (e *Engine) executeSkill(ctx context.Context, query, skillID string, intent ReasoningIntent) (AskResult, error) {
+	// 从意图中解析 target entity
+	var target skill.SkillTarget
+	if len(intent.TargetObjects) > 0 {
+		target.EntityID = intent.TargetObjects[0].ObjectID
+		target.EntityType = intent.TargetObjects[0].EntityType
+	}
+
+	// 执行技能（OAG 和 Logic 暂用 nil — 第一阶段走 mock/stub）
+	result, err := e.skill.Execute(ctx, skillID, target, nil, nil)
+	if err != nil {
+		return AskResult{}, fmt.Errorf("skill execute %s: %w", skillID, err)
+	}
+
+	// 构建 AskResult
+	return AskResult{
+		Answer: ReasoningAnswer{
+			Answer:     formatSkillResult(result),
+			Conclusion: result.Output,
+		},
+		Trace: ReasoningTrace{
+			UserQuery: query,
+			Intent:    intent,
+			OAGQueries: []OAGQueryTrace{{
+				QueryID:   "skill_exec_" + skillID,
+				QueryType: string(StepSkillExec),
+			}},
+		},
+	}, nil
+}
+
+func formatSkillResult(result *skill.SkillResult) string {
+	var lines []string
+	lines = append(lines, fmt.Sprintf("【%s】执行结果：", result.SkillID))
+	for k, v := range result.Output {
+		lines = append(lines, fmt.Sprintf("  %s: %v", k, v))
+	}
+	if result.Governance.Status == "awaiting_confirmation" {
+		lines = append(lines, fmt.Sprintf("\n⏳ 建议行动「%s」等待确认", result.Governance.PendingAction))
 	}
 	return strings.Join(lines, "\n")
 }

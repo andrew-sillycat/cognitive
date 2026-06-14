@@ -1,0 +1,65 @@
+id: assess-task-overdue-risk
+version: "1.0"
+name: 任务超期风险评估
+description: 评估督办任务是否存在超期风险，输出风险等级+依据+建议
+
+triggers:
+  - "超期"
+  - "逾期"
+  - "到期"
+  - "风险"
+  - "来得及吗"
+
+input:
+  target:
+    entity_type: Task
+    required: true
+  context:
+    - relation: assigned_to
+    - relation: receives
+
+steps:
+  - id: fetch-task
+    type: oag_query
+    query:
+      type: object_lookup
+      entity_id: "$target.id"
+
+  - id: fetch-feedback
+    type: oag_query
+    query:
+      type: object_search
+      entity_type: Feedback
+      filter:
+        TASK_GUID: "$target.id"
+
+  - id: fetch-reminders
+    type: oag_query
+    query:
+      type: object_search
+      entity_type: Reminder
+      filter:
+        TASK_GUID: "$target.id"
+
+  - id: eval-overdue-risk
+    type: logic_eval
+    logic_ref: task-overdue-risk
+    input_refs: [fetch-task, fetch-feedback, fetch-reminders]
+
+output:
+  schema:
+    risk_level:
+      type: enum
+      values: [high, medium, low]
+    days_remaining:
+      type: number
+    basis:
+      type: array
+      items: string
+    proposal:
+      type: string
+
+evidence: required
+governance:
+  mode: propose_only
+  confirm_action: send-reminder

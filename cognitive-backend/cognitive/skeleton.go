@@ -162,7 +162,7 @@ func (s *SkeletonService) fetchInstancePreview(ctx context.Context, tenantID, en
 		previews = append(previews, InstancePreview{
 			ObjectID:       obj.ObjectID,
 			IdentityFields: extractIdentity(obj.PrimaryProps, lookupEntityIdentity(s.snapshot.CurrentModel(), entityType)),
-			QualityState:   obj.QualityState,
+			LifecycleState:   obj.LifecycleState,
 		})
 	}
 	return previews, count, nil

@@ -85,7 +85,7 @@ func TestProcessorWritesVerifiedEntityAndProvenanceForTrustedCandidate(t *testin
 		t.Fatalf("candidate state = %s", entries[0].CandidateState)
 	}
 	entity := registryStore.entities[entries[0].EntityID]
-	if entity == nil || entity.QualityState != registry.QualityVerified {
+	if entity == nil || entity.LifecycleState != registry.LifecycleActive {
 		t.Fatalf("verified entity not written: %#v", entity)
 	}
 	provs := tracker.byEntity[entries[0].EntityID]

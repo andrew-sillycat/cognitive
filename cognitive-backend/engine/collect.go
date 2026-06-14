@@ -52,7 +52,7 @@ func (e *Engine) Collect(ctx context.Context, req CollectRequest) (*CollectResul
 	now := time.Now()
 	for _, ent := range gaps {
 		ent.Props[req.Field] = mockCollectValue(req.Field)
-		ent.QualityState = registry.QualityUnverified
+		ent.LifecycleState = registry.LifecycleExperimental
 		if err := e.store.Put(ctx, ent); err != nil {
 			continue
 		}

@@ -127,7 +127,7 @@ func buildScenarioRequiredData() []ScenarioRequiredDataView {
 		{Kind: "ontology", Required: []string{"EntityType", "RelationType", "Scenario"}, Source: "modelpack snapshot"},
 		{Kind: "facts", Required: []string{"Entity", "RelationInstance"}, Source: "OAG business_graph_query"},
 		{Kind: "sources", Required: []string{"DatasourceCoverage", "SupplyRunStat"}, Source: "采集适配读接口"},
-		{Kind: "quality", Required: []string{"QualityState", "EvidenceSummary"}, Source: "事实入库与溯源治理读接口"},
+		{Kind: "quality", Required: []string{"LifecycleState", "EvidenceSummary"}, Source: "事实入库与溯源治理读接口"},
 	}
 }
 

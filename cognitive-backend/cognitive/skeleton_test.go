@@ -104,8 +104,8 @@ func TestTwinServiceGetHomeTwinView(t *testing.T) {
 	model := newTestModel()
 	oagClient := &fakeOAG{
 		objectsByType: map[string][]oag.BusinessObjectView{
-			"Brand":       {{ObjectID: "brand-1", ObjectType: "Brand", QualityState: registry.QualityVerified}},
-			"VehicleTrim": {{ObjectID: "trim-1", ObjectType: "VehicleTrim", QualityState: registry.QualityVerified}, {ObjectID: "trim-2", ObjectType: "VehicleTrim", QualityState: registry.QualityVerified}},
+			"Brand":       {{ObjectID: "brand-1", ObjectType: "Brand", LifecycleState: registry.LifecycleActive}},
+			"VehicleTrim": {{ObjectID: "trim-1", ObjectType: "VehicleTrim", LifecycleState: registry.LifecycleActive}, {ObjectID: "trim-2", ObjectType: "VehicleTrim", LifecycleState: registry.LifecycleActive}},
 		},
 	}
 	service := NewTwinService(staticSnapshot{model: model}, oagClient)
@@ -149,8 +149,8 @@ func TestSkeletonListBusinessObjects(t *testing.T) {
 	model := newTestModel()
 	oagClient := &fakeOAG{
 		objectsByType: map[string][]oag.BusinessObjectView{
-			"Brand":       {{ObjectID: "brand-1", ObjectType: "Brand", QualityState: registry.QualityVerified}},
-			"VehicleTrim": {{ObjectID: "trim-1", ObjectType: "VehicleTrim", QualityState: registry.QualityVerified}, {ObjectID: "trim-2", ObjectType: "VehicleTrim", QualityState: registry.QualityVerified}},
+			"Brand":       {{ObjectID: "brand-1", ObjectType: "Brand", LifecycleState: registry.LifecycleActive}},
+			"VehicleTrim": {{ObjectID: "trim-1", ObjectType: "VehicleTrim", LifecycleState: registry.LifecycleActive}, {ObjectID: "trim-2", ObjectType: "VehicleTrim", LifecycleState: registry.LifecycleActive}},
 		},
 	}
 	svc := NewSkeletonService(staticSnapshot{model: model}, oagClient)
@@ -209,8 +209,8 @@ func TestSkeletonGetEntityTypeDetail(t *testing.T) {
 	oagClient := &fakeOAG{
 		objectsByType: map[string][]oag.BusinessObjectView{
 			"VehicleTrim": {
-				{ObjectID: "trim-1", ObjectType: "VehicleTrim", PrimaryProps: map[string]any{"brand": "比亚迪", "model": "汉EV", "price": 25.0}, QualityState: registry.QualityVerified},
-				{ObjectID: "trim-2", ObjectType: "VehicleTrim", PrimaryProps: map[string]any{"brand": "蔚来", "model": "ET5"}, QualityState: registry.QualityVerified},
+				{ObjectID: "trim-1", ObjectType: "VehicleTrim", PrimaryProps: map[string]any{"brand": "比亚迪", "model": "汉EV", "price": 25.0}, LifecycleState: registry.LifecycleActive},
+				{ObjectID: "trim-2", ObjectType: "VehicleTrim", PrimaryProps: map[string]any{"brand": "蔚来", "model": "ET5"}, LifecycleState: registry.LifecycleActive},
 			},
 		},
 	}
@@ -256,7 +256,7 @@ func TestInstanceServiceGetOverview(t *testing.T) {
 	model := newTestModel()
 	oagClient := &fakeOAG{
 		objectsByID: map[string]oag.BusinessObjectView{
-			"trim-1": {ObjectID: "trim-1", ObjectType: "VehicleTrim", PrimaryProps: map[string]any{"brand": "比亚迪", "model": "汉EV", "price": 25.0}, QualityState: registry.QualityVerified},
+			"trim-1": {ObjectID: "trim-1", ObjectType: "VehicleTrim", PrimaryProps: map[string]any{"brand": "比亚迪", "model": "汉EV", "price": 25.0}, LifecycleState: registry.LifecycleActive},
 		},
 	}
 	svc := NewInstanceService(staticSnapshot{model: model}, oagClient)
@@ -274,8 +274,8 @@ func TestInstanceServiceGetOverview(t *testing.T) {
 	if got.IdentityFields["brand"] != "比亚迪" {
 		t.Fatalf("identity = %+v", got.IdentityFields)
 	}
-	if got.QualityState != registry.QualityVerified {
-		t.Fatalf("quality_state = %q", got.QualityState)
+	if got.LifecycleState != registry.LifecycleActive {
+		t.Fatalf("lifecycle_state = %q", got.LifecycleState)
 	}
 }
 
@@ -305,7 +305,7 @@ func TestInstanceServiceGetEntityDetail(t *testing.T) {
 				ObjectID:     "company-1",
 				ObjectType:   "Brand",
 				PrimaryProps: map[string]any{"name": "Acme"},
-				QualityState: registry.QualityVerified,
+				LifecycleState: registry.LifecycleActive,
 			},
 		},
 	})
@@ -334,9 +334,9 @@ func TestInstanceServiceGetEntityDetail(t *testing.T) {
 func TestInstanceServiceGetEntityNeighborhood(t *testing.T) {
 	service := NewInstanceService(staticSnapshot{model: newTestModel()}, &fakeOAG{
 		objectsByID: map[string]oag.BusinessObjectView{
-			"company-1": {ObjectID: "company-1", ObjectType: "Brand", QualityState: registry.QualityVerified},
+			"company-1": {ObjectID: "company-1", ObjectType: "Brand", LifecycleState: registry.LifecycleActive},
 		},
-		relations: []oag.BusinessRelationView{{RelationID: "rel-1", FromObjectID: "company-1", ToObjectID: "process-1", RelationType: "owns", QualityState: registry.QualityVerified}},
+		relations: []oag.BusinessRelationView{{RelationID: "rel-1", FromObjectID: "company-1", ToObjectID: "process-1", RelationType: "owns", LifecycleState: registry.LifecycleActive}},
 	})
 
 	view, err := service.GetEntityNeighborhood(context.Background(), GetEntityNeighborhoodRequest{
@@ -345,7 +345,7 @@ func TestInstanceServiceGetEntityNeighborhood(t *testing.T) {
 		EntityID:     "company-1",
 		Depth:        1,
 		Limit:        50,
-		QualityState: "verified",
+		LifecycleState: "verified",
 	})
 
 	if err != nil {
@@ -362,7 +362,7 @@ func TestInstanceServiceGetEntityNeighborhood(t *testing.T) {
 func TestInstanceServiceGetEntityEvidence(t *testing.T) {
 	service := NewInstanceService(staticSnapshot{model: newTestModel()}, &fakeOAG{
 		objectsByID: map[string]oag.BusinessObjectView{
-			"company-1": {ObjectID: "company-1", ObjectType: "Brand", QualityState: registry.QualityVerified},
+			"company-1": {ObjectID: "company-1", ObjectType: "Brand", LifecycleState: registry.LifecycleActive},
 		},
 	})
 
@@ -384,7 +384,7 @@ func TestInstanceServiceGetEntityEvidence(t *testing.T) {
 func TestScenarioServiceListScenarios(t *testing.T) {
 	service := NewScenarioService(staticSnapshot{model: newTestModel()}, &fakeOAG{
 		objectsByType: map[string][]oag.BusinessObjectView{
-			"Brand": {{ObjectID: "brand-1", ObjectType: "Brand", QualityState: registry.QualityVerified}},
+			"Brand": {{ObjectID: "brand-1", ObjectType: "Brand", LifecycleState: registry.LifecycleActive}},
 		},
 	})
 

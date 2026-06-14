@@ -109,7 +109,7 @@ type RelationInstance struct {
 	FromEntityID string
 	ToEntityID   string
 	Props        map[string]any
-	QualityState registry.QualityState
+	LifecycleState registry.LifecycleState
 	CreatedAt    time.Time
 	UpdatedAt    time.Time
 }

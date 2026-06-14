@@ -29,7 +29,7 @@ func (s *fakeOAGStore) Query(_ context.Context, filter registry.EntityFilter) ([
 		if filter.EntityType != "" && entity.EntityType != filter.EntityType {
 			continue
 		}
-		if filter.QualityState != nil && entity.QualityState != *filter.QualityState {
+		if filter.LifecycleState != nil && entity.LifecycleState != *filter.LifecycleState {
 			continue
 		}
 		result = append(result, entity)
@@ -47,7 +47,7 @@ func (s *fakeOAGStore) QueryRelations(context.Context, registry.RelationFilter) 
 
 func TestServiceOAGClientCallsBusinessGraphQuery(t *testing.T) {
 	store := &fakeOAGStore{entities: map[string]*registry.Entity{
-		"company:byd": {ID: "company:byd", EntityType: "Company", Props: map[string]any{"name": "BYD"}, QualityState: registry.QualityVerified},
+		"company:byd": {ID: "company:byd", EntityType: "Company", Props: map[string]any{"name": "BYD"}, LifecycleState: registry.LifecycleActive},
 	}}
 	service := oag.NewService(&schema.OntologyModel{EntityTypes: map[string]schema.EntityTypeDef{"Company": {}}}, store, store)
 	client := ServiceOAGClient{Service: service}

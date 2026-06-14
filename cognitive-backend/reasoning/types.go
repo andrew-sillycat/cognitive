@@ -27,6 +27,7 @@ const (
 	StepCompose        StepType = "compose"
 	StepAnswerAssembly StepType = "answer_assembly"
 	StepGapSignal      StepType = "gap_signal"
+	StepSkillExec      StepType = "skill_exec"
 )
 
 type RuleStatus string
@@ -78,7 +79,7 @@ type ReasoningStep struct {
 
 func (s ReasoningStep) Validate() error {
 	switch s.Type {
-	case StepOAGQuery, StepRuleEval, StepCompose, StepAnswerAssembly, StepGapSignal:
+	case StepOAGQuery, StepRuleEval, StepCompose, StepAnswerAssembly, StepGapSignal, StepSkillExec:
 		return nil
 	default:
 		return fmt.Errorf("illegal reasoning step type: %s", s.Type)
