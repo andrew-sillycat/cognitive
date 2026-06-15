@@ -301,7 +301,7 @@ func (si *SynonymIndex) LoadInstances(ctx context.Context, model *schema.Ontolog
 		pageSize = 500
 	}
 	var lastErr error
-	for typeName := range model.EntityTypes {
+	for typeName, typeDef := range model.EntityTypes {
 		offset := 0
 		for {
 			entities, err := store.Query(ctx, registry.EntityFilter{
@@ -316,7 +316,7 @@ func (si *SynonymIndex) LoadInstances(ctx context.Context, model *schema.Ontolog
 				break
 			}
 			for _, e := range entities {
-				name := pickInstanceName(e)
+				name := pickInstanceName(e, typeDef.PrimaryDisplay)
 				if name == "" {
 					continue
 				}
@@ -336,18 +336,24 @@ func (si *SynonymIndex) LoadInstances(ctx context.Context, model *schema.Ontolog
 	return lastErr
 }
 
-// pickInstanceName 选取实例可读名
-func pickInstanceName(e *registry.Entity) string {
+// pickInstanceName 选取实例可读名。优先用 primary_display 声明的字段。
+func pickInstanceName(e *registry.Entity, primaryDisplay string) string {
 	if e == nil {
 		return ""
 	}
-	if v, ok := e.Props["name"].(string); ok && v != "" {
-		return v
+	// 优先用本体声明的 primary_display 字段
+	if primaryDisplay != "" {
+		if v, ok := e.Props[primaryDisplay].(string); ok && v != "" {
+			return v
+		}
+	}
+	// fallback: 常见字段名
+	for _, key := range []string{"name", "UNIT_NAME", "TASK_NAME", "ITEM_NAME", "title", "名称"} {
+		if v, ok := e.Props[key].(string); ok && v != "" {
+			return v
+		}
 	}
 	if v, ok := e.IdentityFields["name"].(string); ok && v != "" {
-		return v
-	}
-	if v, ok := e.IdentityFields["code"].(string); ok && v != "" {
 		return v
 	}
 	return ""

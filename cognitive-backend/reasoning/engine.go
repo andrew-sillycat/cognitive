@@ -30,15 +30,16 @@ type EngineConfig struct {
 }
 
 type Engine struct {
-	extractor IntentExtractor
-	planner   *Planner
-	oag       OAGClient
-	schema    SchemaProvider
-	rules     RuleEvaluator
-	answers   AnswerBuilder
-	chat      ChatClient
-	skill     *skill.Engine
-	now       func() time.Time
+	extractor  IntentExtractor
+	planner    *Planner
+	pathFinder *PathFinder
+	oag        OAGClient
+	schema     SchemaProvider
+	rules      RuleEvaluator
+	answers    AnswerBuilder
+	chat       ChatClient
+	skill      *skill.Engine
+	now        func() time.Time
 }
 
 func NewEngine(cfg EngineConfig) *Engine {
@@ -50,6 +51,10 @@ func NewEngine(cfg EngineConfig) *Engine {
 			planner = NewPlanner()
 		}
 	}
+	var pathFinder *PathFinder
+	if cfg.Schema != nil {
+		pathFinder = NewPathFinder(cfg.Schema.CurrentModel())
+	}
 	rules := cfg.Rules
 	if rules == nil {
 		rules = DeterministicRuleEvaluator{}
@@ -58,7 +63,7 @@ func NewEngine(cfg EngineConfig) *Engine {
 	if now == nil {
 		now = time.Now
 	}
-	return &Engine{extractor: cfg.Extractor, planner: planner, oag: cfg.OAG, schema: cfg.Schema, rules: rules, answers: cfg.Answers, chat: cfg.Chat, skill: cfg.Skill, now: now}
+	return &Engine{extractor: cfg.Extractor, planner: planner, pathFinder: pathFinder, oag: cfg.OAG, schema: cfg.Schema, rules: rules, answers: cfg.Answers, chat: cfg.Chat, skill: cfg.Skill, now: now}
 }
 
 func (e *Engine) Ask(ctx context.Context, query string) (AskResult, error) {
@@ -75,6 +80,9 @@ func (e *Engine) Ask(ctx context.Context, query string) (AskResult, error) {
 	if intent.UserQuery == "" {
 		intent.UserQuery = query
 	}
+
+	// 路径补全：用户提到了一个实例+一个目标类型，自动补全中间跳
+	e.completePathIfNeeded(&intent)
 
 	// 优先检查是否命中业务能力（GraphSkill）
 	if e.skill != nil {
@@ -528,4 +536,34 @@ func formatSkillResult(result *skill.SkillResult) string {
 		lines = append(lines, fmt.Sprintf("\n⏳ 建议行动「%s」等待确认", result.Governance.PendingAction))
 	}
 	return strings.Join(lines, "\n")
+}
+
+
+// completePathIfNeeded 当 intent 有一个实例起点和一个不同类型的目标时，
+// 用 PathFinder 补全中间跳，使 planMultiHopTraverse 能正确规划。
+func (e *Engine) completePathIfNeeded(intent *ReasoningIntent) {
+	if e.pathFinder == nil {
+		return
+	}
+	if len(intent.TargetObjects) < 2 {
+		return
+	}
+	// 条件：第一个有 ObjectID（实例），最后一个只有 EntityType（目标类型）
+	start := intent.TargetObjects[0]
+	end := intent.TargetObjects[len(intent.TargetObjects)-1]
+	if start.ObjectID == "" || start.EntityType == "" {
+		return
+	}
+	if end.EntityType == "" || end.EntityType == start.EntityType {
+		return
+	}
+	// 只有 2 个 targets 且不相邻（schema 中无直接关系）时才补全
+	if len(intent.TargetObjects) == 2 {
+		completed := e.pathFinder.CompleteTargetObjects(start.EntityType, start.ObjectID, end.EntityType)
+		if completed != nil && len(completed) > 2 {
+			// 补全成功，路径多于直接连接
+			intent.TargetObjects = completed
+			intent.Goal = GoalTraverse
+		}
+	}
 }
