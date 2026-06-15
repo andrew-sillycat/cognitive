@@ -9,10 +9,18 @@ type RelationDef struct {
 	TargetEntity string                `yaml:"target_entity"`
 	Cardinality  string                `yaml:"cardinality"`
 	Direction    string                `yaml:"direction,omitempty"`
-	Timeline     bool                  `yaml:"timeline,omitempty"` // true=允许同一对有多条历史记录
+	Timeline     bool                  `yaml:"timeline,omitempty"`
 	Discovery    RelationDiscovery     `yaml:"discovery,omitempty"`
 	Derivation   RelationDerivationDef `yaml:"derivation,omitempty"`
 	Properties   []RelationPropDef     `yaml:"properties,omitempty"`
+	AnswerView   *RelationAnswerView   `yaml:"answer_view,omitempty"`
+}
+
+// RelationAnswerView 关系的答案输出契约
+type RelationAnswerView struct {
+	Verbalize             string   `yaml:"verbalize"`                         // 模板："{target.unit_name}以{role}身份承办{source.task_name}"
+	MustIncludeProperties []string `yaml:"must_include_properties,omitempty"` // 必须输出的关系属性
+	RoleProperty          string   `yaml:"role_property,omitempty"`           // 哪个属性表示角色
 }
 
 type RelationDerivationDef struct {

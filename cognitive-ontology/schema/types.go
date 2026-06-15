@@ -122,6 +122,7 @@ type EntityTypeDef struct {
 	NLDefinition     string                 `yaml:"natural_language_definition"`
 	Description      string                 `yaml:"description"`
 	IdentityFields   []string               `yaml:"identity_fields"`
+	PrimaryDisplay   string                 `yaml:"primary_display,omitempty"` // 人可读主标识字段
 	Properties       map[string]PropertyDef `yaml:"properties"`
 	BoundSources     []SourceBindingDef     `yaml:"bound_sources,omitempty"`
 	Storage          StorageDef             `yaml:"storage"`
@@ -131,6 +132,20 @@ type EntityTypeDef struct {
 	IntentVisibility string                 `yaml:"intent_visibility,omitempty"`
 	CognitiveDomain  string                 `yaml:"cognitive_domain,omitempty"`
 	States           EntityStatesDef        `yaml:"states,omitempty"`
+	AnswerView       *AnswerViewDef         `yaml:"answer_view,omitempty"`
+}
+
+// AnswerViewDef 答案输出契约 — 声明该对象在问答结果中如何被人看懂。
+// 引擎做确定性翻译，LLM 只负责组织语言。
+type AnswerViewDef struct {
+	TitleField       string   `yaml:"title_field"`                  // 作为标题的字段 key
+	SubtitleFields   []string `yaml:"subtitle_fields,omitempty"`    // 副标题字段列表
+	TimeField        string   `yaml:"time_field,omitempty"`         // 时间字段（排序用）
+	SortDefault      string   `yaml:"sort_default,omitempty"`       // 默认排序（如 "submitted_at asc"）
+	MustInclude      []string `yaml:"must_include"`                 // 必须出现在答案中的字段
+	IncludeIfPresent []string `yaml:"include_if_present,omitempty"` // 有值就包含，没值就省略
+	HighlightOn      []string `yaml:"highlight_on,omitempty"`       // 什么条件需要高亮（状态值或表达式）
+	EvidenceFields   []string `yaml:"evidence_fields,omitempty"`    // 溯源字段，不进正文，留给证据区
 }
 
 // EntityStatesDef 业务状态枚举声明 — 业务人员在本体建模时定义对象可经历的状态。
