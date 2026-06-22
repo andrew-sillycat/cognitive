@@ -40,6 +40,14 @@ func (s *AIWorkbenchService) WithRecommendCache(c recommend.RecommendationStore)
 	return s
 }
 
+// WithEngine 注入已装配好的推荐引擎（含 L3 Refiner）。
+// 不注入时 metricEngine() lazy 构建 NewDefaultEngine(nil)，退化到 L0/L1/L2 确定性结果。
+// 注入后熔炉坊指标探查与平台能力清单看同一引擎，L3 语义精修生效。返回自身。
+func (s *AIWorkbenchService) WithEngine(e *recommend.Engine) *AIWorkbenchService {
+	s.engine = e
+	return s
+}
+
 // CardIntentRouter 语义匹配抽象:把一段应用描述匹配到本体已定义的 Capability。
 // 用接口包一层,real adapter 包 intent.Router(L0/L2/L3),测试可 mock。
 type CardIntentRouter interface {

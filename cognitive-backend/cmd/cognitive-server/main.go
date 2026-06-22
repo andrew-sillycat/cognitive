@@ -215,7 +215,9 @@ func main() {
 	// 业务词汇/术语服务(供 Deps 与 AI 工作台 L1 指标类比复用同一实例)
 	vocabularyService := cognitive.NewVocabularyService(model, cognitive.NewMySQLTermStore(db), cognitive.NewMySQLBusinessDomainStore(db), chatClient)
 	// 推荐引擎 + L2 数据画像缓存 + 周期调度器(指标探查;实时 L0/L1 + 周期 L2)
-	recommendEngine := recommend.NewDefaultEngine(nil)
+	// L3 语义精修(P6):chatClient 非 nil 时接框架 LLM 做候选重排/置信度微调;nil 时退化到确定性结果。
+	recommendRefiner := cognitive.NewMetricRefiner(chatClient)
+	recommendEngine := recommend.NewDefaultEngine(recommendRefiner)
 	recommendCache := recommend.NewMemRecommendationStore()
 	recommendQuery := cognitive.NewOAGReadOnlyQuery(oagClient, "")
 	recommendScheduler := recommend.NewScheduler(recommendEngine, recommendCache, nil)
@@ -316,7 +318,7 @@ func main() {
 		LogicList:        cognitive.NewLogicListService(snap),
 		LogicDryRun:      cognitive.NewLogicDryRunService(snap, chatClient),
 		CapabilityDryRun: capabilityDryRun,
-		AIWorkbench:      cognitive.NewAIWorkbenchService(snap, aiWorkbenchStore, cardRouter, capabilityDryRun).WithVocab(cognitive.NewVocabTermLookup(vocabularyService)).WithRecommendCache(recommendCache),
+		AIWorkbench:      cognitive.NewAIWorkbenchService(snap, aiWorkbenchStore, cardRouter, capabilityDryRun).WithVocab(cognitive.NewVocabTermLookup(vocabularyService)).WithRecommendCache(recommendCache).WithEngine(recommendEngine),
 		LineageView:      lineageView,
 		Cards:            cardService,
 		Drafting:         draftingService,
