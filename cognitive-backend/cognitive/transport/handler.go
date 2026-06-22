@@ -16,27 +16,36 @@ import (
 
 // Deps 装配 HTTP 处理所需的服务层依赖。由宿主构造后传入 NewHandler。
 type Deps struct {
-	Skeleton        *cognitive.SkeletonService
-	Instance        *cognitive.InstanceService
-	Twin            *cognitive.TwinService
-	Analysis        cognitive.AnalysisEngine
-	Ask             *cognitive.AskService
-	Mapping         *cognitive.MappingService
-	SourceSupply    *cognitive.SourceSupplyService
-	MetaModel       *cognitive.MetaModelService
-	BusinessMap     *cognitive.BusinessMapService
-	EntityWorkbench *cognitive.EntityWorkbenchService
-	DataSource      *cognitive.DataSourceService
-	InstanceGraph   *cognitive.InstanceGraphService
-	DataSupply      *cognitive.DataSupplyService
-	Asset           *cognitive.AssetService
-	CapEngine       *cognitive.CapabilityEngine
-	AIFoundation    *cognitive.AIFoundationService
-	GraphTraverse   *cognitive.GraphTraverseService
-	Vocabulary      *cognitive.VocabularyService
-	ObjectGateway   *cognitive.ObjectGateway
-	ModelDomain     string
-	ModelVersion    string
+	Skeleton         *cognitive.SkeletonService
+	Instance         *cognitive.InstanceService
+	Twin             *cognitive.TwinService
+	Analysis         cognitive.AnalysisEngine
+	Ask              *cognitive.AskService
+	Mapping          *cognitive.MappingService
+	SourceSupply     *cognitive.SourceSupplyService
+	MetaModel        *cognitive.MetaModelService
+	BusinessMap      *cognitive.BusinessMapService
+	EntityWorkbench  *cognitive.EntityWorkbenchService
+	DataSource       *cognitive.DataSourceService
+	InstanceGraph    *cognitive.InstanceGraphService
+	DataSupply       *cognitive.DataSupplyService
+	Asset            *cognitive.AssetService
+	CapEngine        *cognitive.CapabilityEngine
+	CapRuntime       *cognitive.CapabilityRuntime
+	AIFoundation     *cognitive.AIFoundationService
+	GraphTraverse    *cognitive.GraphTraverseService
+	Vocabulary       *cognitive.VocabularyService
+	ObjectGateway    *cognitive.ObjectGateway
+	InstanceTimeline *cognitive.InstanceTimelineService
+	LogicList        *cognitive.LogicListService
+	LogicDryRun      *cognitive.LogicDryRunService
+	CapabilityDryRun *cognitive.CapabilityDryRunService
+	AIWorkbench      *cognitive.AIWorkbenchService
+	LineageView      *cognitive.LineageViewService
+	Cards            *cognitive.CardService
+	Drafting         *cognitive.DraftingService
+	ModelDomain      string
+	ModelVersion     string
 }
 
 type server struct {
@@ -61,12 +70,14 @@ func NewHandler(deps Deps) http.Handler {
 	mux.HandleFunc("/api/cognitive/model/", s.handleModelBindings)
 	mux.HandleFunc("/api/cognitive/data-sources", s.handleDataSources)
 	mux.HandleFunc("/api/cognitive/data-sources/", s.handleDataSourceSchema)
+	mux.HandleFunc("/api/cognitive/instance-graph/timeline", s.handleInstanceGraphTimeline)
 	mux.HandleFunc("/api/cognitive/instance-graph", s.handleInstanceGraph)
 	mux.HandleFunc("/api/cognitive/datasources/summary", s.handleDatasourcesSummary)
 	mux.HandleFunc("/api/cognitive/datasources", s.handleDatasources)
 	mux.HandleFunc("/api/cognitive/datasources/", s.handleDatasourcesDetail)
 	mux.HandleFunc("/api/cognitive/capability/route", s.handleCapabilityRoute)
 	mux.HandleFunc("/api/cognitive/capability/action", s.handleCapabilityAction)
+	mux.HandleFunc("/api/capabilities/", s.handleCapabilityRuntime)
 	mux.HandleFunc("/api/cognitive/ai-foundation/", s.handleAIFoundation)
 	mux.HandleFunc("/api/cognitive/ai-foundation", s.handleAIFoundation)
 	mux.HandleFunc("/api/cognitive/entity-types", s.handleEntityTypesRoot)
@@ -75,6 +86,8 @@ func NewHandler(deps Deps) http.Handler {
 	mux.HandleFunc("/api/cognitive/meta-models", s.handleMetaModels)
 	mux.HandleFunc("/api/cognitive/meta-models/", s.handleMetaModelDetail)
 	mux.HandleFunc("/api/cognitive/meta-models-topology", s.handleMetaModelTopology)
+	mux.HandleFunc("/api/cognitive/logic/", s.handleLogicDryRun)
+	mux.HandleFunc("/api/cognitive/logic", s.handleLogicList)
 	mux.HandleFunc("/api/cognitive/business-map/summary", s.handleBusinessMapSummary)
 	mux.HandleFunc("/api/cognitive/business-map/entities", s.handleBusinessMapEntities)
 	mux.HandleFunc("/api/cognitive/business-map/relations", s.handleBusinessMapRelations)
@@ -90,6 +103,15 @@ func NewHandler(deps Deps) http.Handler {
 	mux.HandleFunc("/api/objects/", s.handleObjectGateway)
 	mux.HandleFunc("/api/objects", s.handleObjectGatewayRoot)
 	mux.HandleFunc("/api/relations", s.handleRelationGateway)
+	mux.HandleFunc("/api/ai-workbench/sessions", s.handleAIWorkbenchSessionsRoot)
+	mux.HandleFunc("/api/ai-workbench/sessions/", s.handleAIWorkbenchSessions)
+	mux.HandleFunc("/api/ai-workbench/proposals/", s.handleAIWorkbenchProposalConfirm)
+	mux.HandleFunc("/api/cognitive/lineage/fact-assets", s.handleLineageFactAssets)
+	mux.HandleFunc("/api/cognitive/lineage/design-assets", s.handleLineageDesignAssets)
+	mux.HandleFunc("/api/cognitive/lineage/reasoning-traces", s.handleLineageReasoningTraces)
+	mux.HandleFunc("/api/cognitive/cards/explore", s.handleExploreCards)
+	mux.HandleFunc("/api/cognitive/drafting/tasks", s.handleDraftingTasks)
+	mux.HandleFunc("/api/cognitive/drafting/tasks/", s.handleDraftingTasks)
 	mux.HandleFunc("/api/ask", s.handleAsk)
 	return mux
 }

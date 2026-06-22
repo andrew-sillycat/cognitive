@@ -17,12 +17,14 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"sort"
 	"strings"
 
 	_ "github.com/go-sql-driver/mysql"
 	"gopkg.in/yaml.v3"
 
 	"dintal.io/harvest/cognitive"
+	"dintal.io/harvest/cognitive/recommend"
 	"dintal.io/harvest/cognitive/transport"
 	"dintal.io/harvest/intent"
 	"dintal.io/harvest/internal/demo/provider"
@@ -32,6 +34,8 @@ import (
 	"dintal.io/ontology/loader"
 	"dintal.io/ontology/oag"
 	"dintal.io/ontology/schema"
+	graphsync "dintal.io/ontology/store/graph"
+	memgraphstore "dintal.io/ontology/store/graph/memgraph"
 	mysqlstore "dintal.io/ontology/store/mysql"
 )
 
@@ -88,8 +92,37 @@ func main() {
 		log.Fatalf("cognitive-server: sync model to db: %v", err)
 	}
 
+	// 连接 Memgraph 图数据库
+	graphStore, err := memgraphstore.New(memgraphstore.Config{URI: envOr("HARVEST_GRAPH_URI", "bolt://localhost:7687")})
+	if err != nil {
+		log.Printf("cognitive-server: memgraph connect: %v (graph features disabled)", err)
+	} else {
+		if err := graphStore.Ping(ctx); err != nil {
+			log.Printf("cognitive-server: memgraph ping: %v (graph features disabled)", err)
+			graphStore = nil
+		} else {
+			log.Println("cognitive-server: memgraph connected")
+			defer graphStore.Close(ctx)
+		}
+	}
+
 	regStore := mysqlstore.NewRegistryStore(db)
 	oagService := oag.NewService(model, regStore, regStore)
+
+	// 图同步：MySQL → Memgraph（仅在图库可用时执行）
+	if graphStore != nil {
+		syncer := graphsync.NewSyncer(graphStore, regStore, regStore, graphsync.SyncConfig{
+			MinConfidence: 0.5,
+		})
+		for entityType := range model.EntityTypes {
+			synced, err := syncer.BulkSync(ctx, entityType, "default")
+			if err != nil {
+				log.Printf("cognitive-server: graph sync %s: %v", entityType, err)
+			} else if synced > 0 {
+				log.Printf("cognitive-server: graph sync %s: %d nodes", entityType, synced)
+			}
+		}
+	}
 
 	snap := cognitive.StaticSnapshot{Model: model}
 	oagClient := cognitive.ServiceOAGClient{Service: oagService}
@@ -178,6 +211,36 @@ func main() {
 	proposalStore := cognitive.NewMemProposalStore()
 	schemaCache := cognitive.NewMemSchemaCache()
 	entityTypeProposalStore := cognitive.NewMemEntityTypeProposalStore()
+	aiWorkbenchStore := cognitive.NewMemAIWorkbenchStore()
+	// 业务词汇/术语服务(供 Deps 与 AI 工作台 L1 指标类比复用同一实例)
+	vocabularyService := cognitive.NewVocabularyService(model, cognitive.NewMySQLTermStore(db), cognitive.NewMySQLBusinessDomainStore(db), chatClient)
+	// 推荐引擎 + L2 数据画像缓存 + 周期调度器(指标探查;实时 L0/L1 + 周期 L2)
+	recommendEngine := recommend.NewDefaultEngine(nil)
+	recommendCache := recommend.NewMemRecommendationStore()
+	recommendQuery := cognitive.NewOAGReadOnlyQuery(oagClient, "")
+	recommendScheduler := recommend.NewScheduler(recommendEngine, recommendCache, nil)
+	// 注册周期目标:对全部实体跑 L2 数据画像(batch)
+	recommendScheduler.Register(recommend.ScheduleTarget{
+		CapabilityID: recommend.MetricCapabilityID,
+		EntityIDs:    sortedModelEntityIDs(model),
+		ContextFn: func() *recommend.RecommendContext {
+			return &recommend.RecommendContext{
+				Model:     snap.CurrentModel(),
+				Query:     recommendQuery,
+				EntityIDs: sortedModelEntityIDs(snap.CurrentModel()),
+			}
+		},
+	})
+	// 每日 03:17 预计算 L2 画像(避开整点);冷启动先跑一次填缓存
+	if err := recommendScheduler.Start(ctx, "17 3 * * *"); err != nil {
+		log.Printf("cognitive-server: recommend scheduler start: %v", err)
+	} else {
+		defer recommendScheduler.Stop()
+	}
+	// 能力级 dry-run(供 Deps 与 AI 工作台卡片生成复用同一实例)
+	capabilityDryRun := cognitive.NewCapabilityDryRunService(snap, cognitive.NewLogicDryRunService(snap, chatClient), oagClient)
+	// AI 工作台卡片生成的语义匹配:复用 intentRouter(L0/L2/L3),适配成 CardIntentRouter
+	cardRouter := cardRouterAdapter{router: intentRouter}
 
 	entityWorkbench := cognitive.NewEntityWorkbenchService(snap, oagClient, bindingStore, overlayStore, proposalStore)
 	entityWorkbench.SetEntityTypeProposalStore(entityTypeProposalStore)
@@ -190,9 +253,21 @@ func main() {
 
 	assetStore := cognitive.NewMemAssetStore()
 	assetService := cognitive.NewAssetService(snap, assetStore)
+	eventStore := mysqlstore.NewEventStore(db)
+	instanceTimeline := cognitive.NewInstanceTimelineService(ontologyTimelineStore{store: eventStore})
 
-	capRunStore := cognitive.NewMemCapabilityRunStore()
+	// CapabilityRun 落 MySQL（store 用 schema.CapabilityRun，结构化满足 cognitive 接口，无需适配器）。
+	capRunStore := mysqlstore.NewCapabilityRunStore(db)
 	capEngine := cognitive.NewCapabilityEngine(snap, oagClient, capRunStore)
+
+	// 能力运行时编排（T-020 Phase 2）：路由 → Logic 引擎 → Action 执行器 → 留痕。
+	// 复用上面已构造的 capabilityDryRun 内含的 LogicDryRunService 作单条规则评估真相。
+	// 留痕落 MySQL（ontology store），cmd 适配器翻译 cognitive 类型 ↔ store row。
+	ruleTraceStore := ruleTraceStoreAdapter{store: mysqlstore.NewRuleTraceStore(db)}
+	actionLogStore := actionLogStoreAdapter{store: mysqlstore.NewActionLogStore(db)}
+	logicEngine := cognitive.NewLogicEngine(snap, cognitive.NewLogicDryRunService(snap, chatClient), ruleTraceStore)
+	actionExecutor := cognitive.NewActionExecutor(snap, capEngine, actionLogStore)
+	capRuntime := cognitive.NewCapabilityRuntime(capEngine, logicEngine, actionExecutor, capRunStore, ruleTraceStore, actionLogStore)
 
 	aiFoundation := cognitive.NewAIFoundationService()
 
@@ -204,28 +279,57 @@ func main() {
 	gatewayStore := cognitive.NewRegistryGatewayAdapter(regStore)
 	objectGateway := cognitive.NewObjectGateway(snap, gatewayStore)
 
+	// 知识溯源 — 双追溯。knowledge 从快照+provenance 派生，reasoning 从内存 trace store seed。
+	// 回填 reasoning lookup，让 knowledge 详情能反查 linked_trace_refs（红线 R4 双向穿透）。
+	reasoningTraceStore := cognitive.NewMemReasoningTraceStore()
+	reasoningLineage := cognitive.NewReasoningLineageService(reasoningTraceStore)
+	knowledgeLineage := cognitive.NewKnowledgeLineageService(snap, bindingStore)
+	knowledgeLineage.SetReasoningLookup(reasoningLineage)
+	// 视图投影层：把双追溯数据层压平成前端 三模式 契约（fact-assets/design-assets/reasoning-traces）。
+	lineageView := cognitive.NewLineageViewService(knowledgeLineage, reasoningLineage, snap)
+
+	// 业务版图服务单独命名，供 Deps 与 CardService 复用同一实例。
+	businessMap := cognitive.NewBusinessMapService(snap, oagClient, bindingStore)
+	// 卡片底座产卡编排层：S4 探索诊断卡片流（诊断/缺口/统计/溯源/追踪），只读。
+	cardService := cognitive.NewCardService(businessMap, lineageView)
+
+	// 拟办状态迁移应用（§16，M2）：状态机引擎 + Task 聚合根 + 可插拔路由 + 溯源。
+	// 路由用 LogicRoutingPlanner（跑职责匹配规则；本体无规则时返回空链，不伪造）。
+	draftingPlanner := cognitive.NewLogicRoutingPlanner(logicEngine)
+	draftingService := cognitive.NewDraftingService(
+		cognitive.NewMemDraftingTaskStore(), capRunStore, actionLogStore, ruleTraceStore, draftingPlanner)
+
 	cognitiveHandler := transport.NewHandler(transport.Deps{
-		Skeleton:        cognitive.NewSkeletonService(snap, oagClient),
-		Instance:        cognitive.NewInstanceService(snap, oagClient),
-		Twin:            twinService,
-		Analysis:        cognitive.NewAnalysisEngineWithTwin(twinService, snap, oagClient),
-		Ask:             cognitive.NewAskService(engine, agentopsClient, qaIndex),
-		Mapping:         cognitive.NewMappingService(snap, bindingStore, model.Version),
-		SourceSupply:    cognitive.NewSourceSupplyService(snap, bindingStore),
-		MetaModel:       cognitive.NewMetaModelService(snap),
-		BusinessMap:     cognitive.NewBusinessMapService(snap, oagClient, bindingStore),
-		EntityWorkbench: entityWorkbench,
-		DataSource:      cognitive.NewDataSourceService(snap, bindingStore, schemaCache),
-		InstanceGraph:   cognitive.NewInstanceGraphService(snap, oagClient, bindingStore),
-		DataSupply:      dataSupplyService,
-		Asset:           assetService,
-		CapEngine:       capEngine,
-		AIFoundation:    aiFoundation,
-		GraphTraverse:   graphTraverse,
-		Vocabulary:      cognitive.NewVocabularyService(model, cognitive.NewMySQLTermStore(db), cognitive.NewMySQLBusinessDomainStore(db), chatClient),
-		ObjectGateway:   objectGateway,
-		ModelDomain:     model.Domain,
-		ModelVersion:    model.Version,
+		Skeleton:         cognitive.NewSkeletonService(snap, oagClient),
+		Instance:         cognitive.NewInstanceService(snap, oagClient),
+		Twin:             twinService,
+		Analysis:         cognitive.NewAnalysisEngineWithTwin(twinService, snap, oagClient),
+		Ask:              cognitive.NewAskService(engine, agentopsClient, qaIndex),
+		Mapping:          cognitive.NewMappingService(snap, bindingStore, model.Version),
+		SourceSupply:     cognitive.NewSourceSupplyService(snap, bindingStore),
+		MetaModel:        cognitive.NewMetaModelService(snap),
+		BusinessMap:      businessMap,
+		EntityWorkbench:  entityWorkbench,
+		DataSource:       cognitive.NewDataSourceService(snap, bindingStore, schemaCache),
+		InstanceGraph:    cognitive.NewInstanceGraphService(snap, oagClient, bindingStore),
+		InstanceTimeline: instanceTimeline,
+		LogicList:        cognitive.NewLogicListService(snap),
+		LogicDryRun:      cognitive.NewLogicDryRunService(snap, chatClient),
+		CapabilityDryRun: capabilityDryRun,
+		AIWorkbench:      cognitive.NewAIWorkbenchService(snap, aiWorkbenchStore, cardRouter, capabilityDryRun).WithVocab(cognitive.NewVocabTermLookup(vocabularyService)).WithRecommendCache(recommendCache),
+		LineageView:      lineageView,
+		Cards:            cardService,
+		Drafting:         draftingService,
+		DataSupply:       dataSupplyService,
+		Asset:            assetService,
+		CapEngine:        capEngine,
+		CapRuntime:       capRuntime,
+		AIFoundation:     aiFoundation,
+		GraphTraverse:    graphTraverse,
+		Vocabulary:       vocabularyService,
+		ObjectGateway:    objectGateway,
+		ModelDomain:      model.Domain,
+		ModelVersion:     model.Version,
 	})
 
 	mux := http.NewServeMux()
@@ -271,6 +375,19 @@ func loadModel(path string) (*schema.OntologyModel, error) {
 	return loader.LoadYAML(path)
 }
 
+// sortedModelEntityIDs 返回模型里全部实体类型名（升序，调度器周期画像目标用）。
+func sortedModelEntityIDs(model *schema.OntologyModel) []string {
+	if model == nil {
+		return nil
+	}
+	ids := make([]string, 0, len(model.EntityTypes))
+	for name := range model.EntityTypes {
+		ids = append(ids, name)
+	}
+	sort.Strings(ids)
+	return ids
+}
+
 func displayAddr(addr string) string {
 	host, port, err := net.SplitHostPort(addr)
 	if err != nil {
@@ -309,4 +426,22 @@ func loadLLMConfig(path string) (provider.Config, error) {
 		return provider.Config{}, fmt.Errorf("parse %s: %w", path, err)
 	}
 	return cfg, nil
+}
+
+// cardRouterAdapter 把 intent.Router 适配成 cognitive.CardIntentRouter。
+// AI 工作台卡片生成的语义匹配复用同一套 L0/L2/L3 路由,不重复造。
+type cardRouterAdapter struct {
+	router *intent.Router
+}
+
+func (a cardRouterAdapter) Route(query string) cognitive.CardRouteResult {
+	in := a.router.Route(query)
+	if in == nil {
+		return cognitive.CardRouteResult{}
+	}
+	return cognitive.CardRouteResult{
+		CapabilityID: in.CapabilityID,
+		Confidence:   in.Confidence,
+		ResolvedBy:   in.ResolvedBy,
+	}
 }

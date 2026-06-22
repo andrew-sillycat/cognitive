@@ -1,6 +1,10 @@
 package cognitive
 
-import "context"
+import (
+	"context"
+
+	"dintal.io/harvest/cognitive/recommend"
+)
 
 // AnalysisEngine 聚合认知中心工作台的页面级查询能力。
 type AnalysisEngine interface {
@@ -28,7 +32,7 @@ func NewAnalysisEngine(snapshot SnapshotProvider, oagClient OAGClient) AnalysisE
 		scenario:           NewScenarioService(snapshot, oagClient),
 		instance:           NewInstanceService(snapshot, oagClient),
 		capability:         NewCapabilityService(snapshot, oagClient),
-		platformCapability: NewPlatformCapabilityService(snapshot, oagClient),
+		platformCapability: NewPlatformCapabilityService(snapshot, oagClient).WithRecommendEngine(recommend.NewDefaultEngine(nil)),
 	}
 }
 
@@ -39,7 +43,7 @@ func NewAnalysisEngineWithTwin(twin *TwinService, snapshot SnapshotProvider, oag
 		scenario:           NewScenarioService(snapshot, oagClient),
 		instance:           NewInstanceService(snapshot, oagClient),
 		capability:         NewCapabilityService(snapshot, oagClient),
-		platformCapability: NewPlatformCapabilityService(snapshot, oagClient),
+		platformCapability: NewPlatformCapabilityService(snapshot, oagClient).WithRecommendEngine(recommend.NewDefaultEngine(nil)),
 	}
 }
 
