@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"sort"
 
+	"dintal.io/harvest/cognitive/recommend"
 	"dintal.io/ontology/oag"
 	"dintal.io/ontology/schema"
 )
@@ -19,10 +20,18 @@ import (
 type PlatformCapabilityService struct {
 	snapshot SnapshotProvider
 	oag      OAGClient
+	engine   *recommend.Engine // 推荐引擎（analysis 类能力来源）；nil 时不投影 analysis 能力
 }
 
 func NewPlatformCapabilityService(snapshot SnapshotProvider, oagClient OAGClient) *PlatformCapabilityService {
 	return &PlatformCapabilityService{snapshot: snapshot, oag: oagClient}
+}
+
+// WithRecommendEngine 注入推荐引擎，使平台能力清单包含 analysis 类（指标探查等）。
+// 返回自身以便链式装配。
+func (s *PlatformCapabilityService) WithRecommendEngine(engine *recommend.Engine) *PlatformCapabilityService {
+	s.engine = engine
+	return s
 }
 
 // platformCapabilitySpec 一个 OAG 查询原语的静态契约（与运行时无关的部分）。
@@ -91,7 +100,52 @@ func (s *PlatformCapabilityService) GetPlatformCapabilities(ctx context.Context,
 		view.Capabilities = append(view.Capabilities, cap)
 	}
 
+	// analysis 类：推荐引擎已注册能力（指标探查等），非 OAG 原语，按引擎自省如实投影。
+	s.appendAnalysisCapabilities(entityTypes, view)
+
 	return view, nil
+}
+
+// appendAnalysisCapabilities 把推荐引擎已注册能力投影成 analysis 类平台能力。
+// 诚实来源 = 引擎自省（已注册 = available；探针 kind/resolved_by 如实暴露），无 LLM 时仍可用（L0/L1 确定性）。
+func (s *PlatformCapabilityService) appendAnalysisCapabilities(entityTypes []string, view *PlatformCapabilityListView) {
+	if s.engine == nil {
+		return
+	}
+	for _, d := range s.engine.Capabilities() {
+		view.TotalDeclared++
+		cap := PlatformCapabilityView{
+			ID:                string(d.CapabilityID),
+			Name:              analysisCapabilityName(d.CapabilityID),
+			Category:          PlatformCapabilityCategoryAnalysis,
+			Question:          analysisCapabilityQuestion(d.CapabilityID),
+			Status:            PlatformCapabilityAvailable, // 已注册即可用（确定性探针不依赖运行时探测）
+			ProbeMeasured:     true,
+			ProbeSampleCount:  d.ProbeCount,
+			ServesEntityTypes: entityTypes,
+			ResolvedBy:        d.ResolvedBy,
+			ComputeKinds:      d.Kinds,
+		}
+		view.TotalAvailable++
+		view.Capabilities = append(view.Capabilities, cap)
+	}
+}
+
+// analysisCapabilityName / Question 给已知 analysis 能力人话标签，未知回退 id。
+func analysisCapabilityName(id string) string {
+	switch id {
+	case recommend.MetricCapabilityID:
+		return "指标探查"
+	}
+	return id
+}
+
+func analysisCapabilityQuestion(id string) string {
+	switch id {
+	case recommend.MetricCapabilityID:
+		return "从选中实体与上传数据推断可入库的指标口径与下钻维度"
+	}
+	return "推荐引擎能力"
 }
 
 // probe 对单个能力发一次最小 OAG 请求，按返回结果落 Status/ProbeSampleCount。

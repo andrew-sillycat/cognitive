@@ -4,6 +4,7 @@ import (
 	"context"
 	"testing"
 
+	"dintal.io/harvest/cognitive/recommend"
 	"dintal.io/ontology/oag"
 	"dintal.io/ontology/registry"
 )
@@ -129,5 +130,54 @@ func TestPlatformCapabilitiesGrounding(t *testing.T) {
 	nb := byID[string(oag.QueryNeighborhood)]
 	if len(nb.ServesRelationTypes) != 2 {
 		t.Fatalf("neighborhood ServesRelationTypes = %v, want 2 relation types", nb.ServesRelationTypes)
+	}
+}
+
+// TestPlatformCapabilitiesIncludeAnalysisWhenEngineWired 注入推荐引擎后，平台能力清单含 analysis 类（指标探查），
+// 且如实暴露 resolved_by / compute_kinds（可追溯），已注册即 available。
+func TestPlatformCapabilitiesIncludeAnalysisWhenEngineWired(t *testing.T) {
+	svc := NewPlatformCapabilityService(staticSnapshot{model: newTestModel()}, nil).
+		WithRecommendEngine(recommend.NewDefaultEngine(nil))
+
+	view, err := svc.GetPlatformCapabilities(context.Background(), GetPlatformCapabilitiesRequest{TenantID: "t1"})
+	if err != nil {
+		t.Fatalf("GetPlatformCapabilities() error = %v", err)
+	}
+
+	var analysis *PlatformCapabilityView
+	for i := range view.Capabilities {
+		if view.Capabilities[i].Category == PlatformCapabilityCategoryAnalysis {
+			analysis = &view.Capabilities[i]
+		}
+	}
+	if analysis == nil {
+		t.Fatal("expected an analysis-category capability when engine wired")
+	}
+	if analysis.ID != recommend.MetricCapabilityID {
+		t.Errorf("analysis capability id = %q, want %q", analysis.ID, recommend.MetricCapabilityID)
+	}
+	if analysis.Status != PlatformCapabilityAvailable {
+		t.Errorf("analysis status = %q, want available (registered)", analysis.Status)
+	}
+	// 可追溯：含 L0 结构 + L1 类比 + L2 数据画像
+	if !containsString(analysis.ResolvedBy, "structural") {
+		t.Errorf("resolved_by = %v, want contains structural", analysis.ResolvedBy)
+	}
+	if !containsString(analysis.ResolvedBy, "analogy") {
+		t.Errorf("resolved_by = %v, want contains analogy (L1)", analysis.ResolvedBy)
+	}
+	if !containsString(analysis.ResolvedBy, "data") {
+		t.Errorf("resolved_by = %v, want contains data (L2 数据画像)", analysis.ResolvedBy)
+	}
+	// 计算模型：含 realtime(L0/L1) + batch(L2)
+	if !containsString(analysis.ComputeKinds, "realtime") {
+		t.Errorf("compute_kinds = %v, want contains realtime", analysis.ComputeKinds)
+	}
+	if !containsString(analysis.ComputeKinds, "batch") {
+		t.Errorf("compute_kinds = %v, want contains batch (L2)", analysis.ComputeKinds)
+	}
+	// TotalDeclared 比纯 OAG 多了 analysis 能力
+	if view.TotalDeclared != len(oagCapabilitySpecs)+1 {
+		t.Errorf("total_declared = %d, want %d (oag + 1 analysis)", view.TotalDeclared, len(oagCapabilitySpecs)+1)
 	}
 }
