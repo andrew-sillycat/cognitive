@@ -130,6 +130,7 @@ const (
 	PlatformCapabilityCategoryReview   PlatformCapabilityCategory = "review"
 	PlatformCapabilityCategoryEvidence PlatformCapabilityCategory = "evidence"
 	PlatformCapabilityCategoryExplain  PlatformCapabilityCategory = "explain"
+	PlatformCapabilityCategoryAnalysis PlatformCapabilityCategory = "analysis" // 推荐引擎能力（指标探查等），非 OAG 原语
 )
 
 // 平台能力实测状态 — 设计铁律：实测不到标 unprobed，绝不把"没探测"说成"不可用"。
@@ -157,6 +158,8 @@ type PlatformCapabilityView struct {
 	ProbeSampleCount    int                        `json:"probe_sample_count"`
 	ServesEntityTypes   []string                   `json:"serves_entity_types,omitempty"`
 	ServesRelationTypes []string                   `json:"serves_relation_types,omitempty"`
+	ResolvedBy          []string                   `json:"resolved_by,omitempty"`   // analysis 类：候选可追溯到哪层（structural/analogy/data/llm）
+	ComputeKinds        []string                   `json:"compute_kinds,omitempty"` // analysis 类：realtime / batch
 }
 
 // PlatformCapabilityListView 平台能力清单完整载荷。

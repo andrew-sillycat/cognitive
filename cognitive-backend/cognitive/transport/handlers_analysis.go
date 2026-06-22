@@ -1,6 +1,7 @@
 package transport
 
 import (
+	"encoding/json"
 	"net/http"
 	"strings"
 
@@ -60,17 +61,24 @@ func (s *server) handleCognitivePlatformCapabilities(w http.ResponseWriter, r *h
 	writeCognitiveResponse(w, view, err)
 }
 
-// GET /api/cognitive/capabilities/{capability_id}
-// Phase 1 仅支持 capability_id = ontology-health
+// GET  /api/cognitive/capabilities/{capability_id}            能力健康(Phase 1)
+// POST /api/cognitive/capabilities/{capability_id}/dry-run     能力级 dry-run(追溯)
 func (s *server) handleCognitiveCapability(w http.ResponseWriter, r *http.Request) {
-	if r.Method != http.MethodGet {
-		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
-		return
-	}
 	path := strings.TrimPrefix(r.URL.Path, "/api/cognitive/capabilities/")
 	parts := strings.Split(strings.Trim(path, "/"), "/")
 	if len(parts) == 0 || parts[0] == "" {
 		http.Error(w, "capability_id is required", http.StatusBadRequest)
+		return
+	}
+
+	// POST {id}/dry-run → 能力级 dry-run
+	if len(parts) == 2 && parts[1] == "dry-run" {
+		s.handleCapabilityDryRun(w, r, parts[0])
+		return
+	}
+
+	if r.Method != http.MethodGet {
+		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
 		return
 	}
 	if len(parts) > 1 {
@@ -82,6 +90,26 @@ func (s *server) handleCognitiveCapability(w http.ResponseWriter, r *http.Reques
 		CapabilityID: parts[0],
 	})
 	writeCognitiveResponse(w, view, err)
+}
+
+// handleCapabilityDryRun POST /api/cognitive/capabilities/{id}/dry-run
+func (s *server) handleCapabilityDryRun(w http.ResponseWriter, r *http.Request, capabilityID string) {
+	if r.Method != http.MethodPost {
+		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+	if s.deps.CapabilityDryRun == nil {
+		http.Error(w, "capability dry-run service not configured", http.StatusServiceUnavailable)
+		return
+	}
+	var req cognitive.CapabilityDryRunRequest
+	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+		http.Error(w, "invalid request body", http.StatusBadRequest)
+		return
+	}
+	req.CapabilityID = capabilityID
+	result, err := s.deps.CapabilityDryRun.DryRunCapability(r.Context(), req)
+	writeAIWorkbenchResponse(w, result, err) // "not found"→404
 }
 
 // GET /api/cognitive/entities/{entity_type}/{entity_id}

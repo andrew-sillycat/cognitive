@@ -27,6 +27,7 @@ func (s *server) handleInstanceGraph(w http.ResponseWriter, r *http.Request) {
 		EntityType: q.Get("entity_type"),
 		Depth:      depth,
 		Limit:      limit,
+		Relation:   q.Get("relation"),
 	}
 
 	result, err := s.deps.InstanceGraph.GetInstanceGraph(r.Context(), req)

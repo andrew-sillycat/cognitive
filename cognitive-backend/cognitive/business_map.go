@@ -51,15 +51,27 @@ type BusinessMapSummary struct {
 	Attention []BusinessMapAttention   `json:"attention"`
 }
 
+type BusinessMapCapabilityRef struct {
+	ID     string `json:"id"`
+	Label  string `json:"label"`
+	Status string `json:"status,omitempty"`
+}
+
 type BusinessMapEntity struct {
-	Name          string `json:"name"`
-	Alias         string `json:"alias"`
-	Domain        string `json:"domain"`
-	PropertyCount int    `json:"property_count"`
-	RelationCount int    `json:"relation_count"`
-	Coverage      string `json:"coverage"`
-	Status        string `json:"status"` // healthy | gap | missing | pending_review | structure_defined
-	SourceSummary string `json:"source_summary"`
+	Name            string                     `json:"name"`
+	Alias           string                     `json:"alias"`
+	Domain          string                     `json:"domain"`
+	DomainLabel     string                     `json:"domain_label"`
+	PropertyCount   int                        `json:"property_count"`
+	RelationCount   int                        `json:"relation_count"`
+	Coverage        string                     `json:"coverage"`
+	Status          string                     `json:"status"` // healthy | gap | missing | pending_review | structure_defined
+	LifecycleState  string                     `json:"lifecycle_state"`
+	LifecycleLabel  string                     `json:"lifecycle_label"`
+	CapabilityRefs  []BusinessMapCapabilityRef `json:"capability_refs"`
+	SourceSummary   string                     `json:"source_summary"`
+	SourceLabels    []string                   `json:"source_labels"`
+	SourceSummaries []string                   `json:"source_summaries"`
 }
 
 type BusinessMapEntityList struct {
@@ -108,9 +120,11 @@ type BusinessMapActionList struct {
 // --- Query params ---
 
 type ListEntitiesParams struct {
-	Keyword string
-	Domain  string
-	Status  string
+	Keyword    string
+	Domain     string
+	Status     string
+	Lifecycle  string
+	Capability string
 }
 
 type ListRelationsParams struct {
@@ -251,6 +265,8 @@ func (s *BusinessMapService) ListEntities(ctx context.Context, params ListEntiti
 	}
 
 	relationCounts := countRelationsByEntity(model.Relations)
+	capabilityRefs := capabilityRefsByEntity(model.Capabilities)
+	capabilityIDs := capabilityIDsByEntity(capabilityRefs)
 	items := make([]BusinessMapEntity, 0, len(model.EntityTypes))
 
 	for name, et := range model.EntityTypes {
@@ -266,7 +282,8 @@ func (s *BusinessMapService) ListEntities(ctx context.Context, params ListEntiti
 			continue
 		}
 
-		status := entityStatusWithBindings(et, s.entityBindings(ctx, name, et))
+		bindings := s.entityBindings(ctx, name, et)
+		status := entityStatusWithBindings(et, bindings)
 		// status 过滤
 		if params.Status != "" && params.Status != "all" {
 			if params.Status == "gap" && status != "gap" && status != "missing" {
@@ -277,23 +294,42 @@ func (s *BusinessMapService) ListEntities(ctx context.Context, params ListEntiti
 			}
 		}
 
+		lifecycleState := entityLifecycleState(et)
+		if params.Lifecycle != "" && params.Lifecycle != "all" && lifecycleState != params.Lifecycle {
+			continue
+		}
+
+		refs := capabilityRefs[name]
+		if refs == nil {
+			refs = []BusinessMapCapabilityRef{}
+		}
+		if params.Capability != "" && params.Capability != "all" && !containsString(capabilityIDs[name], params.Capability) {
+			continue
+		}
+
+		sourceLabels, sourceSummaries := bindingSourceLabels(bindings)
 		sourceSummary := ""
-		bindings := s.entityBindings(ctx, name, et)
-		if len(bindings) > 0 {
-			sourceSummary = bindings[0].Key
+		if len(sourceLabels) > 0 {
+			sourceSummary = sourceLabels[0]
 		}
 
 		coverage := entityCoveragePercentWithBindings(et, bindings)
 
 		items = append(items, BusinessMapEntity{
-			Name:          name,
-			Alias:         firstNonEmpty(et.Alias, name),
-			Domain:        et.CognitiveDomain,
-			PropertyCount: len(et.Properties),
-			RelationCount: relationCounts[name],
-			Coverage:      coverage,
-			Status:        status,
-			SourceSummary: sourceSummary,
+			Name:            name,
+			Alias:           firstNonEmpty(et.Alias, name),
+			Domain:          et.CognitiveDomain,
+			DomainLabel:     model.DomainLabel(et.CognitiveDomain),
+			PropertyCount:   len(et.Properties),
+			RelationCount:   relationCounts[name],
+			Coverage:        coverage,
+			Status:          status,
+			LifecycleState:  lifecycleState,
+			LifecycleLabel:  lifecycleStateLabel(lifecycleState),
+			CapabilityRefs:  refs,
+			SourceSummary:   sourceSummary,
+			SourceLabels:    sourceLabels,
+			SourceSummaries: sourceSummaries,
 		})
 	}
 
@@ -324,10 +360,10 @@ func (s *BusinessMapService) ListRelations(ctx context.Context, params ListRelat
 
 		items = append(items, BusinessMapRelation{
 			Name:          firstNonEmpty(r.Alias, r.Type),
-			Source:        r.SourceEntity,
-			Target:        r.TargetEntity,
+			Source:        entityAliasOf(model, r.SourceEntity),
+			Target:        entityAliasOf(model, r.TargetEntity),
 			Cardinality:   r.Cardinality,
-			DiscoveryMode: mode,
+			DiscoveryMode: discoveryModeLabel(mode),
 			Coverage:      "100%", // Phase 1: 声明即覆盖
 		})
 	}
@@ -491,4 +527,113 @@ func relationDiscoveryMode(r schema.RelationDef) string {
 		return "declared"
 	}
 	return "learned"
+}
+
+// entityAliasOf 按实体类型名取中文 alias；无 alias 时退回类型名，保证供数不空。
+func entityAliasOf(model *schema.OntologyModel, name string) string {
+	if et, ok := model.EntityTypes[name]; ok {
+		return firstNonEmpty(et.Alias, name)
+	}
+	return name
+}
+
+// discoveryModeLabel 发现模式中文名。mode 已归一为 declared/learned。
+func discoveryModeLabel(mode string) string {
+	switch mode {
+	case "declared":
+		return "声明"
+	case "learned":
+		return "学得"
+	default:
+		return mode
+	}
+}
+
+func entityLifecycleState(et schema.EntityTypeDef) string {
+	if len(et.States.Values) > 0 {
+		return "active"
+	}
+	return "experimental"
+}
+
+func lifecycleStateLabel(state string) string {
+	switch state {
+	case "active":
+		return "正式可用"
+	case "deprecated":
+		return "已废弃"
+	case "experimental":
+		return "试验中"
+	default:
+		return state
+	}
+}
+
+func capabilityRefsByEntity(capabilities []schema.CapabilityDef) map[string][]BusinessMapCapabilityRef {
+	refs := map[string][]BusinessMapCapabilityRef{}
+	seen := map[string]bool{} // entity|capabilityID 去重：同一能力经多个参与槽指向同一实体只记一次
+	addRef := func(entity string, ref BusinessMapCapabilityRef) {
+		if entity == "" {
+			return
+		}
+		key := entity + "|" + ref.ID
+		if seen[key] {
+			return
+		}
+		seen[key] = true
+		refs[entity] = append(refs[entity], ref)
+	}
+	for _, capability := range capabilities {
+		ref := BusinessMapCapabilityRef{ID: capability.ID, Label: firstNonEmpty(capability.Alias, capability.Name, capability.ID), Status: "bound"}
+		addRef(capability.Participants.Primary, ref)
+		for _, related := range capability.Participants.Related {
+			addRef(related.Entity, ref)
+		}
+	}
+	for entity := range refs {
+		sort.Slice(refs[entity], func(i, j int) bool { return refs[entity][i].ID < refs[entity][j].ID })
+	}
+	return refs
+}
+
+func capabilityIDsByEntity(refs map[string][]BusinessMapCapabilityRef) map[string][]string {
+	ids := map[string][]string{}
+	for entity, entityRefs := range refs {
+		for _, ref := range entityRefs {
+			ids[entity] = append(ids[entity], ref.ID)
+		}
+	}
+	return ids
+}
+
+func bindingSourceLabels(bindings []*schema.SourceBindingDef) ([]string, []string) {
+	labels := make([]string, 0, len(bindings))
+	summaries := make([]string, 0, len(bindings))
+	seen := map[string]bool{}
+	for _, binding := range bindings {
+		if binding == nil {
+			continue
+		}
+		label := firstNonEmpty(binding.Descriptor["source"], binding.Descriptor["object_name"], binding.Key)
+		if label == "" || seen[label] {
+			continue
+		}
+		seen[label] = true
+		labels = append(labels, label)
+		summary := label
+		if objectName := binding.Descriptor["object_name"]; objectName != "" && objectName != label {
+			summary += " / " + objectName
+		}
+		summaries = append(summaries, summary)
+	}
+	return labels, summaries
+}
+
+func containsString(items []string, target string) bool {
+	for _, item := range items {
+		if item == target {
+			return true
+		}
+	}
+	return false
 }
