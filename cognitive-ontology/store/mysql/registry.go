@@ -182,12 +182,14 @@ func scanRelation(row *sql.Row) (*registry.RelationInstance, error) {
 	var relation registry.RelationInstance
 	var propsJSON, refsJSON []byte
 	var runID, reviewState sql.NullString
-	err := row.Scan(&relation.ID, &relation.TenantID, &relation.FromEntityID, &relation.RelationType, &relation.ToEntityID, &propsJSON, &relation.Confidence, &runID, &reviewState, &relation.LifecycleState, &relation.SchemaVersion, &refsJSON)
+	var confidence sql.NullFloat64
+	err := row.Scan(&relation.ID, &relation.TenantID, &relation.FromEntityID, &relation.RelationType, &relation.ToEntityID, &propsJSON, &confidence, &runID, &reviewState, &relation.LifecycleState, &relation.SchemaVersion, &refsJSON)
 	if err != nil {
 		return nil, err
 	}
 	json.Unmarshal(propsJSON, &relation.Props)
 	json.Unmarshal(refsJSON, &relation.ProvenanceRefs)
+	relation.Confidence = relationConfidence(confidence)
 	relation.RunID = runID.String
 	relation.ReviewState = reviewState.String
 	return &relation, nil
@@ -197,15 +199,26 @@ func scanRelationRows(rows *sql.Rows) (*registry.RelationInstance, error) {
 	var relation registry.RelationInstance
 	var propsJSON, refsJSON []byte
 	var runID, reviewState sql.NullString
-	err := rows.Scan(&relation.ID, &relation.TenantID, &relation.FromEntityID, &relation.RelationType, &relation.ToEntityID, &propsJSON, &relation.Confidence, &runID, &reviewState, &relation.LifecycleState, &relation.SchemaVersion, &refsJSON)
+	var confidence sql.NullFloat64
+	err := rows.Scan(&relation.ID, &relation.TenantID, &relation.FromEntityID, &relation.RelationType, &relation.ToEntityID, &propsJSON, &confidence, &runID, &reviewState, &relation.LifecycleState, &relation.SchemaVersion, &refsJSON)
 	if err != nil {
 		return nil, err
 	}
 	json.Unmarshal(propsJSON, &relation.Props)
 	json.Unmarshal(refsJSON, &relation.ProvenanceRefs)
+	relation.Confidence = relationConfidence(confidence)
 	relation.RunID = runID.String
 	relation.ReviewState = reviewState.String
 	return &relation, nil
+}
+
+// relationConfidence 把可空 confidence 列归一：NULL → 1.0（与 entity_relation 列 DEFAULT 1.0 一致，
+// 兼容建表前/绕过默认值写入的历史行，避免 scan 报 "converting NULL to float64 unsupported"）。
+func relationConfidence(c sql.NullFloat64) float64 {
+	if !c.Valid {
+		return 1.0
+	}
+	return c.Float64
 }
 
 // UpdateBusinessState 更新实体业务状态并记录迁移历史。
