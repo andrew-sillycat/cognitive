@@ -17,6 +17,17 @@ type OntologyModel struct {
 	ModelVersions    []ModelVersionDef        `yaml:"model_versions,omitempty"`
 	IntentHints      *IntentHintsDef          `yaml:"intent_hints,omitempty"`
 	Capabilities     []CapabilityDef          `yaml:"capabilities,omitempty"`
+	Provenance       []ProvenanceEntry        `yaml:"provenance,omitempty"`
+}
+
+// ProvenanceEntry 知识追溯台账条目 — 一条 logic/action 由哪些原始材料支撑。
+// 通过 ref 与 LogicDef.Supply.Descriptor["provenance_ref"] 关联（PROV-<rule_id>）。
+type ProvenanceEntry struct {
+	Ref          string   `yaml:"ref" json:"ref"`                       // PROV-<rule_id>
+	RuleID       string   `yaml:"rule_id" json:"rule_id"`               // 关联的 logic/action id
+	SourceFiles  []string `yaml:"source_files" json:"source_files"`     // 印证文件（代表）
+	Universality string   `yaml:"universality" json:"universality"`     // 通用 / 单位特有
+	VariantNote  string   `yaml:"variant_note,omitempty" json:"variant_note,omitempty"` // 变体/加强说明
 }
 
 // CognitiveDomainDef 认知域定义 — key 是代码标识（英文），label 是展示名（中文）。
@@ -114,6 +125,14 @@ type CapabilityDef struct {
 	Actions      []CapActionContract  `yaml:"action_contracts"`
 	Evidence     CapEvidenceSpec      `yaml:"evidence_spec"`
 	Learning     CapLearningConfig    `yaml:"learning"`
+	RuleSet      *RuleSetDef          `yaml:"rule_set,omitempty"` // 业务能力内嵌规则集
+}
+
+// RuleSetDef 规则集 — 组织一组 LogicDef，内嵌于 CapabilityDef。
+// 规则集是业务能力的内部组织方式，不独立于 ontology 顶层。
+type RuleSetDef struct {
+	Version string   `yaml:"version,omitempty"` // 规则集版本
+	Rules   []string `yaml:"rules"`            // LogicDef.ID 列表
 }
 
 // EntityTypeDef 实体类型定义

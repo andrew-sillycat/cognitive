@@ -52,8 +52,8 @@ type LogicDef struct {
 	ID          string        `yaml:"id"`
 	Name        string        `yaml:"name"`
 	Description string        `yaml:"description,omitempty"`
-	Intent      string        `yaml:"intent"`                 // [必填] 自然语言判断意图
-	LogicType   string        `yaml:"logic_type"`             // validation/calculation/inference/risk/trigger
+	Intent      string        `yaml:"intent"`                 // [必填] 自然语言判断意图 — 一等真相
+	LogicType   string        `yaml:"logic_type"`             // validation/calculation/inference/risk/trigger/constraint
 	Supply      SupplyDef     `yaml:"supply"`                 // 来历轴: declared/expert/learned/sourced
 	Resolution  ResolutionDef `yaml:"resolution"`             // 裁决方式: reasoning(基线)/deterministic/hybrid/model/orchestrated
 	Expression  string        `yaml:"expression,omitempty"`   // Intent 结晶后的确定性表达式
@@ -64,6 +64,17 @@ type LogicDef struct {
 	OnConflict  string        `yaml:"on_conflict,omitempty"`
 	Anomaly     *AnomalyDef   `yaml:"anomaly,omitempty"` // logic_type=risk 时可选
 	ActionRef   string        `yaml:"action_ref,omitempty"`
+
+	// ── 以下为 PLM 评审采纳的治理增强字段 ──
+
+	Scope     *LogicScopeDef     `yaml:"scope,omitempty"`     // 适用边界: domain/unit_ref/scenario
+	Reads     []string           `yaml:"reads,omitempty"`     // 读取声明: EntityType.Property 或 RelationType
+	Writes    []string           `yaml:"writes,omitempty"`    // 写入声明: EntityType.Property 或 RelationType
+	Condition *LogicConditionDef `yaml:"condition,omitempty"` // [可选] 结晶态条件 — 仅 deterministic/hybrid 时有意义
+	Priority  int                `yaml:"priority,omitempty"`  // 冲突裁决优先级, 0=未设置
+	Strength  string             `yaml:"strength,omitempty"`  // hard/firm/soft/advisory
+	Evidence  *LogicEvidenceDef  `yaml:"evidence,omitempty"`  // 单条事理证据要求
+	Trace     *LogicTraceDef     `yaml:"trace,omitempty"`     // 运行留痕声明
 }
 
 // ResolutionDef 裁决方式 — 智能是基线,确定性是结晶。
@@ -78,6 +89,59 @@ type AnomalyDef struct {
 	MinBase      float64 `yaml:"min_base,omitempty"`
 	Action       string  `yaml:"action,omitempty"`
 }
+
+// ── LogicDef 治理增强辅助结构 ──
+
+// LogicScopeDef 事理适用边界 — 控制规则在哪些域/单位/场景下生效。
+type LogicScopeDef struct {
+	Domain   string `yaml:"domain,omitempty"`   // 认知域 key
+	UnitRef  string `yaml:"unit_ref,omitempty"` // Unit 实例 ID（不硬编码中文名）
+	Scenario string `yaml:"scenario,omitempty"` // 场景标识
+}
+
+// LogicConditionDef 事理结晶态条件 — 只在 resolution.kind=deterministic/hybrid 时有意义。
+// Intent 是一等真相；condition 是 Intent 稳定后可自动评估的结晶产物。
+type LogicConditionDef struct {
+	All []LogicPredicateDef `yaml:"all,omitempty"` // 全部满足
+	Any []LogicPredicateDef `yaml:"any,omitempty"` // 任一满足
+	Not []LogicPredicateDef `yaml:"not,omitempty"` // 全部不满足
+}
+
+// LogicPredicateDef 单条谓词
+type LogicPredicateDef struct {
+	Fact     string      `yaml:"fact"`            // EntityType.Property 或 RelationType
+	Operator string      `yaml:"operator"`        // contains_any/equals/gt/lt/has_explicit_calendar_date/...
+	Value    interface{} `yaml:"value,omitempty"` // 比较值（string/[]string/number/bool）
+}
+
+// LogicEvidenceDef 单条事理证据要求
+type LogicEvidenceDef struct {
+	Required           bool     `yaml:"required"`                       // 命中后是否必须产出证据
+	SourceSpanRequired bool     `yaml:"source_span_required,omitempty"` // 是否必须有原文片段
+	Fields             []string `yaml:"fields,omitempty"`               // 证据来源字段
+}
+
+// LogicTraceDef 事理运行留痕声明
+type LogicTraceDef struct {
+	EmitEvent        string `yaml:"emit_event,omitempty"`         // 命中后发射的事件类型（如 rule_matched）
+	ExposeToTimeline bool   `yaml:"expose_to_timeline,omitempty"` // 是否进入对象 timeline
+}
+
+// Strength 常量 — 控制事理的约束刚性
+const (
+	StrengthHard     = "hard"     // 不可突破（法规/流程底线）
+	StrengthFirm     = "firm"     // 默认遵守，人工审批可覆盖
+	StrengthSoft     = "soft"     // 建议遵守，可被更高优先级规则覆盖
+	StrengthAdvisory = "advisory" // 仅作为模型建议或人工参考
+)
+
+// OnConflict 常量
+const (
+	ConflictHigherPriorityWins = "higher_priority_wins"
+	ConflictMergeOutputs       = "merge_outputs"
+	ConflictRequireHumanReview = "require_human_review"
+	ConflictBlockOutput        = "block_output"
+)
 
 // Resolution.kind 常量
 const (
