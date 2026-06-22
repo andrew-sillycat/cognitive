@@ -112,7 +112,7 @@ func writeSeedEntity(ctx context.Context, tx *sql.Tx, e SeedEntity, sourceID, ve
 	identityJSON, _ := json.Marshal(identity)
 	propsJSON, _ := json.Marshal(e.Props)
 	contentHash := computeEntityHash(e.EntityType, e.Props)
-	quality := mapLifecycleState(e.LifecycleState)
+	lifecycle := mapLifecycleState(e.LifecycleState)
 
 	_, err := tx.ExecContext(ctx,
 		`INSERT INTO entity (id, entity_type, tenant_id, source_id, identity_fields, props,
@@ -125,7 +125,7 @@ func writeSeedEntity(ctx context.Context, tx *sql.Tx, e SeedEntity, sourceID, ve
 		   sync_state=VALUES(sync_state),
 		   schema_version=VALUES(schema_version)`,
 		e.ID, e.EntityType, "default", sourceID, identityJSON, propsJSON,
-		contentHash, quality, version,
+		contentHash, lifecycle, version,
 	)
 	return err
 }
@@ -135,7 +135,7 @@ func writeSeedRelation(ctx context.Context, tx *sql.Tx, r SeedRelation, version 
 	_, err := tx.ExecContext(ctx,
 		`INSERT INTO entity_relation (relation_id, tenant_id, from_entity_id, relation_type, to_entity_id,
 		                              properties, discovery_mode, lifecycle_state, schema_version)
-		 VALUES (?, 'default', ?, ?, ?, ?, 'explicit', 'verified', ?)
+		 VALUES (?, 'default', ?, ?, ?, ?, 'explicit', 'active', ?)
 		 ON DUPLICATE KEY UPDATE
 		   properties=VALUES(properties),
 		   discovery_mode=VALUES(discovery_mode),

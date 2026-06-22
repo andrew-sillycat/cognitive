@@ -113,6 +113,28 @@ func LoadPack(rootPath string) (*LoadedPack, error) {
 		}
 	}
 
+	// 加载 provenance（知识追溯台账）
+	if manifest.ProvenanceFile != "" {
+		bytes, err := os.ReadFile(filepath.Join(rootPath, manifest.ProvenanceFile))
+		if err != nil {
+			return nil, fmt.Errorf("read provenance: %w", err)
+		}
+		if err := mergeProvenanceFile(bytes, model); err != nil {
+			return nil, fmt.Errorf("%s: %w", manifest.ProvenanceFile, err)
+		}
+	}
+
+	// 加载 capabilities（业务能力，含 rule_set）
+	if manifest.CapabilitiesFile != "" {
+		bytes, err := os.ReadFile(filepath.Join(rootPath, manifest.CapabilitiesFile))
+		if err != nil {
+			return nil, fmt.Errorf("read capabilities: %w", err)
+		}
+		if err := mergeCapabilitiesFile(bytes, model); err != nil {
+			return nil, fmt.Errorf("%s: %w", manifest.CapabilitiesFile, err)
+		}
+	}
+
 	// 跨引用闭合校验
 	if err := checkCrossRefs(model); err != nil {
 		return nil, err
@@ -432,6 +454,46 @@ func mergeActionsFile(b []byte, model *schema.OntologyModel) error {
 				RuntimeOwner: a.OwnerModule,
 			},
 		})
+	}
+	return nil
+}
+
+// === provenance.yaml ===
+
+type provenanceFile struct {
+	Provenance []schema.ProvenanceEntry `yaml:"provenance"`
+}
+
+func mergeProvenanceFile(b []byte, model *schema.OntologyModel) error {
+	var f provenanceFile
+	if err := yaml.Unmarshal(b, &f); err != nil {
+		return fmt.Errorf("parse: %w", err)
+	}
+	for _, p := range f.Provenance {
+		if p.Ref == "" {
+			return fmt.Errorf("provenance entry missing ref")
+		}
+		model.Provenance = append(model.Provenance, p)
+	}
+	return nil
+}
+
+// === capabilities.yaml ===
+
+type capabilitiesFile struct {
+	Capabilities []schema.CapabilityDef `yaml:"capabilities"`
+}
+
+func mergeCapabilitiesFile(b []byte, model *schema.OntologyModel) error {
+	var f capabilitiesFile
+	if err := yaml.Unmarshal(b, &f); err != nil {
+		return fmt.Errorf("parse: %w", err)
+	}
+	for _, c := range f.Capabilities {
+		if c.ID == "" {
+			return fmt.Errorf("capability missing id")
+		}
+		model.Capabilities = append(model.Capabilities, c)
 	}
 	return nil
 }

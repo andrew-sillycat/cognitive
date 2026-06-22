@@ -30,6 +30,8 @@ type Manifest struct {
 	RelationsFile    string               `yaml:"relations_file,omitempty"`
 	RulesFile        string               `yaml:"rules_file,omitempty"`
 	ActionsFile      string               `yaml:"actions_file,omitempty"`
+	ProvenanceFile   string               `yaml:"provenance_file,omitempty"`
+	CapabilitiesFile string               `yaml:"capabilities_file,omitempty"`
 	SeedData         []string             `yaml:"seed_data,omitempty"`
 	ValidationSamples []string            `yaml:"validation_samples,omitempty"`
 	Phase1Acceptance []string             `yaml:"phase1_acceptance,omitempty"`
