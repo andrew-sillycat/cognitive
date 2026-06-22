@@ -33,9 +33,9 @@ func SyncModelToDB(ctx context.Context, db *sql.DB, m *schema.OntologyModel) err
 	// entity_type_def
 	for name, td := range m.EntityTypes {
 		_, err := db.ExecContext(ctx,
-			`INSERT INTO entity_type_def (name,description,domain,identity_fields,conflict_strategy,storage_primary,storage_attachments,schema_version)
-			 VALUES (?,?,?,?,?,?,?,?) ON DUPLICATE KEY UPDATE description=VALUES(description),conflict_strategy=VALUES(conflict_strategy),schema_version=VALUES(schema_version)`,
-			name, td.Description, m.Domain, mustJSON(td.IdentityFields), td.ConflictStrategy, td.Storage.Primary, td.Storage.Attachments, m.Version)
+			`INSERT INTO entity_type_def (name,alias,description,domain,identity_fields,conflict_strategy,storage_primary,storage_attachments,schema_version)
+			 VALUES (?,?,?,?,?,?,?,?,?) ON DUPLICATE KEY UPDATE alias=VALUES(alias),description=VALUES(description),conflict_strategy=VALUES(conflict_strategy),schema_version=VALUES(schema_version)`,
+			name, td.Alias, td.Description, m.Domain, mustJSON(td.IdentityFields), td.ConflictStrategy, td.Storage.Primary, td.Storage.Attachments, m.Version)
 		if err != nil {
 			return err
 		}
@@ -58,9 +58,9 @@ func SyncModelToDB(ctx context.Context, db *sql.DB, m *schema.OntologyModel) err
 				binds = name
 			}
 			_, err := db.ExecContext(ctx,
-				`INSERT INTO source_binding_def (entity_type,binding_key,provider_type,binds_entity,descriptor,field_map,identity_map,schema_version)
-				 VALUES (?,?,?,?,?,?,?,?) ON DUPLICATE KEY UPDATE provider_type=VALUES(provider_type),binds_entity=VALUES(binds_entity),descriptor=VALUES(descriptor),field_map=VALUES(field_map),identity_map=VALUES(identity_map),schema_version=VALUES(schema_version)`,
-				name, bs.Key, bs.ProviderType, binds, mustJSON(bs.Descriptor), mustJSON(bs.FieldMap), mustJSON(bs.IdentityMap), m.Version)
+				`INSERT INTO source_binding_def (entity_type,binding_key,binds_entity,descriptor,field_map,identity_map,schema_version)
+				 VALUES (?,?,?,?,?,?,?) ON DUPLICATE KEY UPDATE binds_entity=VALUES(binds_entity),descriptor=VALUES(descriptor),field_map=VALUES(field_map),identity_map=VALUES(identity_map),schema_version=VALUES(schema_version)`,
+				name, bs.Key, binds, mustJSON(bs.Descriptor), mustJSON(bs.FieldMap), mustJSON(bs.IdentityMap), m.Version)
 			if err != nil {
 				return err
 			}
@@ -81,9 +81,9 @@ func SyncModelToDB(ctx context.Context, db *sql.DB, m *schema.OntologyModel) err
 	// logic_def
 	for _, l := range m.Logic {
 		_, err := db.ExecContext(ctx,
-			`INSERT INTO logic_def (id,name,description,intent,logic_type,resolution_kind,supply_kind,supply_descriptor,expression,model_ref,workflow_ref,applies_to,trigger_on,on_conflict,schema_version)
-			 VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) ON DUPLICATE KEY UPDATE name=VALUES(name),intent=VALUES(intent),resolution_kind=VALUES(resolution_kind),expression=VALUES(expression),schema_version=VALUES(schema_version)`,
-			l.ID, l.Name, l.Description, l.Intent, l.LogicType, defaultStr(l.Resolution.Kind, schema.ResolutionReasoning), defaultSupplyKind(l.Supply.Kind), mustJSON(l.Supply.Descriptor), l.Expression, l.ModelRef, l.WorkflowRef, l.AppliesTo, defaultStr(l.TriggerOn, "on_write"), l.OnConflict, m.Version)
+			`INSERT INTO logic_def (id,name,description,intent,logic_type,resolution_kind,supply_kind,supply_descriptor,expression,model_ref,workflow_ref,applies_to,trigger_on,on_conflict,priority,strength,scope_json,reads_json,writes_json,condition_json,evidence_json,trace_json,schema_version)
+			 VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) ON DUPLICATE KEY UPDATE name=VALUES(name),intent=VALUES(intent),resolution_kind=VALUES(resolution_kind),expression=VALUES(expression),priority=VALUES(priority),strength=VALUES(strength),scope_json=VALUES(scope_json),reads_json=VALUES(reads_json),writes_json=VALUES(writes_json),condition_json=VALUES(condition_json),evidence_json=VALUES(evidence_json),trace_json=VALUES(trace_json),schema_version=VALUES(schema_version)`,
+			l.ID, l.Name, l.Description, l.Intent, l.LogicType, defaultStr(l.Resolution.Kind, schema.ResolutionReasoning), defaultSupplyKind(l.Supply.Kind), mustJSON(l.Supply.Descriptor), l.Expression, l.ModelRef, l.WorkflowRef, l.AppliesTo, defaultStr(l.TriggerOn, "on_write"), l.OnConflict, l.Priority, l.Strength, mustJSON(l.Scope), mustJSON(l.Reads), mustJSON(l.Writes), mustJSON(l.Condition), mustJSON(l.Evidence), mustJSON(l.Trace), m.Version)
 		if err != nil {
 			return err
 		}

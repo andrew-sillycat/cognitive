@@ -21,11 +21,19 @@ func Migrate(ctx context.Context, db *sql.DB) error {
 	}
 	for _, alter := range alterMigrations {
 		if _, err := db.ExecContext(ctx, alter); err != nil {
-			// MySQL Error 1060 (Duplicate column) means the column already exists; idempotent path.
-			if !isDuplicateColumnErr(err) {
+			// 已应用过的 ALTER 视为幂等：1060 重复列 / 1061 重复索引。
+			if !isAlreadyAppliedErr(err) {
 				return fmt.Errorf("migrate alter: %w", err)
 			}
 		}
+	}
+	// quality_state → lifecycle_state 收敛：旧库可能停在 quality_state 列或旧值域，
+	// 此处补列 / 改值域 / 搬数据 / 删旧列，可重入。
+	if err := reconcileLifecycleState(ctx, db); err != nil {
+		return fmt.Errorf("migrate reconcile lifecycle_state: %w", err)
+	}
+	if err := reconcileDropProviderType(ctx, db); err != nil {
+		return fmt.Errorf("migrate reconcile drop provider_type: %w", err)
 	}
 	return nil
 }
@@ -37,12 +45,137 @@ var dropMigrations = []string{
 	`DROP TABLE IF EXISTS rule_def`,
 }
 
-func isDuplicateColumnErr(err error) bool {
+func isAlreadyAppliedErr(err error) bool {
 	if err == nil {
 		return false
 	}
 	msg := err.Error()
-	return strings.Contains(msg, "Error 1060") || strings.Contains(msg, "Duplicate column")
+	// 1060: Duplicate column；1061: Duplicate key name（重复索引）。
+	return strings.Contains(msg, "Error 1060") || strings.Contains(msg, "Duplicate column") ||
+		strings.Contains(msg, "Error 1061") || strings.Contains(msg, "Duplicate key name")
+}
+
+// lifecycleEnumDDL 生命周期三态值域；entity 默认 active，relation 默认 active。
+const lifecycleEnumDDL = `ENUM('experimental','active','deprecated') NOT NULL DEFAULT 'active'`
+
+// columnExists 用 information_schema 探测列是否存在（连接默认 schema）。
+func columnExists(ctx context.Context, db *sql.DB, table, column string) (bool, error) {
+	var n int
+	err := db.QueryRowContext(ctx,
+		`SELECT COUNT(*) FROM information_schema.columns
+		 WHERE table_schema = DATABASE() AND table_name = ? AND column_name = ?`,
+		table, column).Scan(&n)
+	return n > 0, err
+}
+
+// columnType 返回列的 COLUMN_TYPE（如 enum('experimental',...)），列不存在时返回空串。
+func columnType(ctx context.Context, db *sql.DB, table, column string) (string, error) {
+	var t sql.NullString
+	err := db.QueryRowContext(ctx,
+		`SELECT COLUMN_TYPE FROM information_schema.columns
+		 WHERE table_schema = DATABASE() AND table_name = ? AND column_name = ?`,
+		table, column).Scan(&t)
+	if err == sql.ErrNoRows {
+		return "", nil
+	}
+	return t.String, err
+}
+
+// reconcileLifecycleState 把 entity / entity_relation 的状态列统一到 lifecycle_state
+// （值域 experimental/active/deprecated）。处理三种旧库形态，全程可重入：
+//  1. 只有 quality_state 列            → 补 lifecycle_state，搬数据，删 quality_state
+//  2. lifecycle_state 列存在但值域是质量四态 → 改值域并按质量态搬到生命周期态
+//  3. 已是目标形态                      → 无操作
+//
+// reconcileDropProviderType 删除已废弃的 source_binding_def.provider_type 列（可重入）。
+// 该字段语义并入属性级 supply.kind；历史库自动清理。
+func reconcileDropProviderType(ctx context.Context, db *sql.DB) error {
+	has, err := columnExists(ctx, db, "source_binding_def", "provider_type")
+	if err != nil {
+		return err
+	}
+	if !has {
+		return nil
+	}
+	if _, err := db.ExecContext(ctx, "ALTER TABLE source_binding_def DROP COLUMN provider_type"); err != nil {
+		return fmt.Errorf("drop provider_type: %w", err)
+	}
+	return nil
+}
+
+func reconcileLifecycleState(ctx context.Context, db *sql.DB) error {
+	for _, table := range []string{"entity", "entity_relation"} {
+		if err := reconcileTableLifecycle(ctx, db, table); err != nil {
+			return fmt.Errorf("%s: %w", table, err)
+		}
+	}
+	return nil
+}
+
+func reconcileTableLifecycle(ctx context.Context, db *sql.DB, table string) error {
+	hasLifecycle, err := columnExists(ctx, db, table, "lifecycle_state")
+	if err != nil {
+		return err
+	}
+	hasQuality, err := columnExists(ctx, db, table, "quality_state")
+	if err != nil {
+		return err
+	}
+
+	// 1) 缺 lifecycle_state 列：补列。
+	if !hasLifecycle {
+		if _, err := db.ExecContext(ctx,
+			fmt.Sprintf("ALTER TABLE %s ADD COLUMN lifecycle_state %s", table, lifecycleEnumDDL)); err != nil {
+			return fmt.Errorf("add lifecycle_state: %w", err)
+		}
+	} else {
+		// 2) 列已存在但值域可能是旧的质量四态。直接 UPDATE 写新值会被旧 ENUM 截断，
+		// 因此先放宽成 VARCHAR，再按质量态搬值，最后收窄回生命周期 ENUM。
+		lt, err := columnType(ctx, db, table, "lifecycle_state")
+		if err != nil {
+			return err
+		}
+		if strings.Contains(lt, "unverified") { // 旧质量值域特征
+			if _, err := db.ExecContext(ctx,
+				fmt.Sprintf("ALTER TABLE %s MODIFY COLUMN lifecycle_state VARCHAR(32)", table)); err != nil {
+				return fmt.Errorf("widen lifecycle_state: %w", err)
+			}
+			if err := migrateLifecycleValues(ctx, db, table, "lifecycle_state"); err != nil {
+				return err
+			}
+			if _, err := db.ExecContext(ctx,
+				fmt.Sprintf("ALTER TABLE %s MODIFY COLUMN lifecycle_state %s", table, lifecycleEnumDDL)); err != nil {
+				return fmt.Errorf("modify lifecycle_state enum: %w", err)
+			}
+		}
+	}
+
+	// 3) 残留 quality_state：把其值映射进 lifecycle_state 后删除该列。
+	if hasQuality {
+		if err := migrateLifecycleValues(ctx, db, table, "quality_state"); err != nil {
+			return err
+		}
+		if _, err := db.ExecContext(ctx,
+			fmt.Sprintf("ALTER TABLE %s DROP COLUMN quality_state", table)); err != nil {
+			return fmt.Errorf("drop quality_state: %w", err)
+		}
+	}
+	return nil
+}
+
+// migrateLifecycleValues 按质量态语义把 srcCol 的值搬进 lifecycle_state：
+// verified/active→active，rejected/deprecated→deprecated，其余(unverified/conflict/空)→experimental。
+// srcCol 与 lifecycle_state 同列时为「就地改值域前的值搬迁」。
+func migrateLifecycleValues(ctx context.Context, db *sql.DB, table, srcCol string) error {
+	stmt := fmt.Sprintf(`UPDATE %s SET lifecycle_state = CASE %s
+		WHEN 'verified' THEN 'active'
+		WHEN 'active' THEN 'active'
+		WHEN 'approved' THEN 'active'
+		WHEN 'rejected' THEN 'deprecated'
+		WHEN 'deprecated' THEN 'deprecated'
+		ELSE 'experimental' END`, table, srcCol)
+	_, err := db.ExecContext(ctx, stmt)
+	return err
 }
 
 // alterMigrations 已建表的列演进（每条单独 ALTER，命中 Duplicate column 视为幂等）
@@ -61,7 +194,8 @@ var alterMigrations = []string{
 	`ALTER TABLE relation_type_def ADD COLUMN direction VARCHAR(16) DEFAULT 'outgoing'`,
 	`ALTER TABLE entity_relation ADD COLUMN relation_id VARCHAR(128)`,
 	`ALTER TABLE entity_relation ADD COLUMN tenant_id VARCHAR(64) NOT NULL DEFAULT ''`,
-	`ALTER TABLE entity_relation ADD COLUMN lifecycle_state ENUM('unverified','verified','rejected','conflict') DEFAULT 'unverified'`,
+	// lifecycle_state 列由 reconcileLifecycleState 统一管理（值域 experimental/active/deprecated），
+	// 不在此处 ADD，避免建成旧的质量四态值域再回纠。
 	`ALTER TABLE entity_relation ADD COLUMN schema_version VARCHAR(20) NOT NULL DEFAULT '1.0'`,
 	`ALTER TABLE entity_relation ADD COLUMN provenance_refs JSON`,
 	`ALTER TABLE entity_relation ADD COLUMN updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP`,
@@ -76,6 +210,19 @@ var alterMigrations = []string{
 	`ALTER TABLE entity_relation ADD INDEX idx_run (run_id)`,
 	`ALTER TABLE entity_relation ADD INDEX idx_review (review_state, created_at)`,
 	`ALTER TABLE entity_relation ADD INDEX idx_effective (from_entity_id, relation_type, to_entity_id, effective_from)`,
+	// logic_def 一等事理字段演进（旧库 logic_def 停在精简版，补齐 SyncModelToDB 写入所需列）
+	`ALTER TABLE logic_def ADD COLUMN priority INT NOT NULL DEFAULT 0`,
+	`ALTER TABLE logic_def ADD COLUMN strength VARCHAR(32) DEFAULT ''`,
+	`ALTER TABLE logic_def ADD COLUMN scope_json JSON`,
+	`ALTER TABLE logic_def ADD COLUMN reads_json JSON`,
+	`ALTER TABLE logic_def ADD COLUMN writes_json JSON`,
+	`ALTER TABLE logic_def ADD COLUMN condition_json JSON`,
+	`ALTER TABLE logic_def ADD COLUMN evidence_json JSON`,
+	`ALTER TABLE logic_def ADD COLUMN trace_json JSON`,
+	// logic_type / trigger_on 旧库停在窄 ENUM；建表已放宽为 VARCHAR（trigger_on 承载触发事件/动作名，
+	// logic_type 容纳 constraint 等新类），旧库 MODIFY 对齐。MODIFY 幂等。
+	`ALTER TABLE logic_def MODIFY COLUMN logic_type VARCHAR(32) NOT NULL DEFAULT 'validation'`,
+	`ALTER TABLE logic_def MODIFY COLUMN trigger_on VARCHAR(64) DEFAULT 'on_write'`,
 }
 
 var migrations = []string{
@@ -162,7 +309,7 @@ var migrations = []string{
 		name            VARCHAR(128) NOT NULL,
 		description     TEXT,
 		intent          TEXT,
-		logic_type      ENUM('validation','calculation','inference','risk','trigger') NOT NULL,
+		logic_type      VARCHAR(32) NOT NULL DEFAULT 'validation',
 		resolution_kind ENUM('reasoning','deterministic','hybrid','model','orchestrated') NOT NULL DEFAULT 'reasoning',
 		supply_kind     ENUM('declared','expert','learned','sourced') NOT NULL DEFAULT 'declared',
 		supply_descriptor JSON,
@@ -170,9 +317,17 @@ var migrations = []string{
 		model_ref       VARCHAR(64),
 		workflow_ref    VARCHAR(64),
 		applies_to      VARCHAR(64) NOT NULL,
-		trigger_on      ENUM('on_write','on_query','on_schedule','manual') DEFAULT 'on_write',
+		trigger_on      VARCHAR(64) DEFAULT 'on_write',
 		on_conflict     VARCHAR(32),
 		anomaly_config  JSON,
+		priority        INT NOT NULL DEFAULT 0,
+		strength        VARCHAR(32) DEFAULT '',
+		scope_json      JSON,
+		reads_json      JSON,
+		writes_json     JSON,
+		condition_json  JSON,
+		evidence_json   JSON,
+		trace_json      JSON,
 		schema_version  VARCHAR(20) NOT NULL,
 		created_at      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
 		INDEX idx_applies (applies_to),
@@ -183,7 +338,6 @@ var migrations = []string{
 		id              BIGINT PRIMARY KEY AUTO_INCREMENT,
 		entity_type     VARCHAR(64) NOT NULL,
 		binding_key     VARCHAR(64) NOT NULL,
-		provider_type   ENUM('system','expert') NOT NULL,
 		binds_entity    VARCHAR(64) NOT NULL,
 		descriptor      JSON,
 		field_map       JSON,
@@ -538,5 +692,62 @@ var migrations = []string{
 		changed_at      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
 		changed_by      VARCHAR(64) NOT NULL DEFAULT '',
 		INDEX idx_entity_time (entity_id, changed_at)
+	)`,
+	// 运行时 — 能力执行规则留痕（T-020 Phase 2）。一次 CapabilityRun 对 rule_set 每条规则产一行。
+	`CREATE TABLE IF NOT EXISTS rule_trace (
+		trace_id          VARCHAR(64) PRIMARY KEY,
+		rule_id           VARCHAR(128) NOT NULL,
+		rule_name         VARCHAR(255) NOT NULL DEFAULT '',
+		capability_id     VARCHAR(128) NOT NULL,
+		capability_run_id VARCHAR(64) NOT NULL,
+		matched           BOOLEAN NOT NULL DEFAULT FALSE,
+		status            VARCHAR(32) NOT NULL,
+		resolution_kind   VARCHAR(32) NOT NULL DEFAULT '',
+		reason            TEXT,
+		` + "`reads`" + `             JSON,
+		read_values       JSON,
+		written_values    JSON,
+		action_ref        VARCHAR(128) NOT NULL DEFAULT '',
+		evidence_refs      JSON,
+		priority          INT NOT NULL DEFAULT 0,
+		strength          VARCHAR(16) NOT NULL DEFAULT '',
+		confidence        FLOAT NOT NULL DEFAULT 0,
+		overridden_by     VARCHAR(128) NOT NULL DEFAULT '',
+		review_flags       JSON,
+		occurred_at       VARCHAR(40) NOT NULL,
+		created_at        DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+		INDEX idx_run (capability_run_id, occurred_at)
+	)`,
+	// 运行时 — 能力执行动作留痕（T-020 Phase 2）。命中规则的 action_ref 经门禁裁决后产一行。
+	`CREATE TABLE IF NOT EXISTS action_log (
+		log_id            VARCHAR(64) PRIMARY KEY,
+		action_id         VARCHAR(128) NOT NULL,
+		action_name       VARCHAR(255) NOT NULL DEFAULT '',
+		capability_id     VARCHAR(128) NOT NULL,
+		capability_run_id VARCHAR(64) NOT NULL,
+		triggered_by_rule VARCHAR(128) NOT NULL DEFAULT '',
+		status            VARCHAR(32) NOT NULL,
+		verdict           VARCHAR(32) NOT NULL DEFAULT '',
+		reason            TEXT,
+		approver          VARCHAR(64) NOT NULL DEFAULT '',
+		effects_intent     JSON,
+		evidence_refs      JSON,
+		occurred_at       VARCHAR(40) NOT NULL,
+		created_at        DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+		INDEX idx_run (capability_run_id, occurred_at)
+	)`,
+	// 运行时 — 能力运行实例（T-020 Phase 2）。一次能力激活产一行，状态机随执行推进。
+	`CREATE TABLE IF NOT EXISTS capability_run (
+		id               VARCHAR(64) PRIMARY KEY,
+		capability_id    VARCHAR(128) NOT NULL,
+		trigger_event_id VARCHAR(64) NOT NULL DEFAULT '',
+		primary_entity   VARCHAR(255) NOT NULL DEFAULT '',
+		status           VARCHAR(32) NOT NULL,
+		context_snapshot JSON,
+		evidence_refs     JSON,
+		created_at       VARCHAR(40) NOT NULL,
+		completed_at     VARCHAR(40) NOT NULL DEFAULT '',
+		INDEX idx_status (status),
+		INDEX idx_capability (capability_id, created_at)
 	)`,
 }
