@@ -48,8 +48,8 @@ type ReasoningIntent struct {
 	Constraints     map[string]any  `json:"constraints,omitempty"`
 	Confidence      float64         `json:"confidence"`
 	UnresolvedSlots []string        `json:"unresolved_slots,omitempty"`
-	MetaConcept     string          `json:"meta_concept,omitempty"`  // 系统元本体概念
-	MetaRoute       string          `json:"meta_route,omitempty"`    // meta 短路路由
+	MetaConcept     string          `json:"meta_concept,omitempty"` // 系统元本体概念
+	MetaRoute       string          `json:"meta_route,omitempty"`   // meta 短路路由
 }
 
 type TargetObject struct {
@@ -64,9 +64,10 @@ type RequestedOutput struct {
 }
 
 type ReasoningPlan struct {
-	PlanID   string          `json:"plan_id"`
-	IntentID string          `json:"intent_id"`
-	Steps    []ReasoningStep `json:"steps"`
+	PlanID        string             `json:"plan_id"`
+	IntentID      string             `json:"intent_id"`
+	OntologyQuery *OntologyQueryPlan `json:"ontology_query,omitempty"`
+	Steps         []ReasoningStep    `json:"steps"`
 }
 
 type ReasoningStep struct {

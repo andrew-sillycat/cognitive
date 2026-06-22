@@ -24,7 +24,7 @@ type EngineConfig struct {
 	Schema    SchemaProvider
 	Rules     RuleEvaluator
 	Answers   AnswerBuilder
-	Chat      ChatClient // 对话兜底（闲聊/低置信意图走 LLM 直接回复）
+	Chat      ChatClient    // 对话兜底（闲聊/低置信意图走 LLM 直接回复）
 	Skill     *skill.Engine // 业务能力执行引擎（可选）
 	Now       func() time.Time
 }
@@ -83,6 +83,7 @@ func (e *Engine) Ask(ctx context.Context, query string) (AskResult, error) {
 
 	// 路径补全：用户提到了一个实例+一个目标类型，自动补全中间跳
 	e.completePathIfNeeded(&intent)
+	reasoningQuery := BuildOntologyQueryPlan(query, &intent, e.now())
 
 	// 优先检查是否命中业务能力（GraphSkill）
 	if e.skill != nil {
@@ -106,13 +107,17 @@ func (e *Engine) Ask(ctx context.Context, query string) (AskResult, error) {
 		return e.metaViaOAG(ctx, query, intent)
 	}
 	// 条件3: 查实例数据（list-like + 有目标实体）→ 自动带 schema + LLM 整理
-	if isListLike(intent) {
-		return e.dataPlusSchemaViaOAG(ctx, query, intent)
+	if isListLike(intent) && intent.Goal != GoalEligibilityCheck {
+		return e.dataPlusSchemaViaOAG(ctx, query, intent, reasoningQuery)
 	}
 
 	plan, err := e.planner.Plan(intent)
 	if err != nil {
 		return AskResult{}, err
+	}
+
+	if reasoningQuery != nil {
+		plan.OntologyQuery = reasoningQuery
 	}
 
 	results := map[string]*oag.OAGQueryResult{}
@@ -329,13 +334,13 @@ func (e *Engine) schemaViaOAG(ctx context.Context, query string, intent Reasonin
 	}
 
 	trace := ReasoningTrace{
-		TraceID:   "reason_trace_schema_" + nonEmpty(intent.IntentID, "001"),
-		UserQuery: query,
-		Intent:    intent,
-		Plan:      ReasoningPlan{PlanID: "plan_schema_list", IntentID: intent.IntentID, Steps: []ReasoningStep{{StepID: "oag_schema_lookup", Type: StepOAGQuery, OAGQuery: req}}},
+		TraceID:    "reason_trace_schema_" + nonEmpty(intent.IntentID, "001"),
+		UserQuery:  query,
+		Intent:     intent,
+		Plan:       ReasoningPlan{PlanID: "plan_schema_list", IntentID: intent.IntentID, Steps: []ReasoningStep{{StepID: "oag_schema_lookup", Type: StepOAGQuery, OAGQuery: req}}},
 		OAGQueries: []OAGQueryTrace{{QueryID: "oag_schema_lookup", QueryType: string(oag.QuerySchemaLookup), ResultCount: len(result.Schema.Items)}},
-		AnswerID:  "answer_schema_" + nonEmpty(intent.IntentID, "001"),
-		CreatedAt: e.now(),
+		AnswerID:   "answer_schema_" + nonEmpty(intent.IntentID, "001"),
+		CreatedAt:  e.now(),
 	}
 	answer := ReasoningAnswer{
 		Answer:     result.Schema.Answer,
@@ -356,13 +361,13 @@ func (e *Engine) metaViaOAG(ctx context.Context, query string, intent ReasoningI
 	}
 
 	trace := ReasoningTrace{
-		TraceID:   "reason_trace_meta_" + nonEmpty(intent.IntentID, "001"),
-		UserQuery: query,
-		Intent:    intent,
-		Plan:      ReasoningPlan{PlanID: "plan_meta", IntentID: intent.IntentID, Steps: []ReasoningStep{{StepID: "oag_schema_meta", Type: StepOAGQuery, OAGQuery: req}}},
+		TraceID:    "reason_trace_meta_" + nonEmpty(intent.IntentID, "001"),
+		UserQuery:  query,
+		Intent:     intent,
+		Plan:       ReasoningPlan{PlanID: "plan_meta", IntentID: intent.IntentID, Steps: []ReasoningStep{{StepID: "oag_schema_meta", Type: StepOAGQuery, OAGQuery: req}}},
 		OAGQueries: []OAGQueryTrace{{QueryID: "oag_schema_meta", QueryType: string(oag.QuerySchemaMeta), ResultCount: len(result.Schema.Items)}},
-		AnswerID:  "answer_meta_" + nonEmpty(intent.IntentID, "001"),
-		CreatedAt: e.now(),
+		AnswerID:   "answer_meta_" + nonEmpty(intent.IntentID, "001"),
+		CreatedAt:  e.now(),
 	}
 	answer := ReasoningAnswer{
 		Answer:     result.Schema.Answer,
@@ -373,8 +378,19 @@ func (e *Engine) metaViaOAG(ctx context.Context, query string, intent ReasoningI
 
 // dataPlusSchemaViaOAG 查实例数据并自动附带 schema 定义。
 // schema 部分用程序格式化（表格），实例部分走 LLM 整理为自然语言。
-func (e *Engine) dataPlusSchemaViaOAG(ctx context.Context, query string, intent ReasoningIntent) (AskResult, error) {
+func (e *Engine) dataPlusSchemaViaOAG(ctx context.Context, query string, intent ReasoningIntent, reasoningQuery *OntologyQueryPlan) (AskResult, error) {
 	entityType := intent.TargetObjects[0].EntityType
+	filters := copyFilters(intent.TargetObjects[0].Constraints)
+	limit := 10
+	if reasoningQuery != nil {
+		if reasoningQuery.EntityType != "" {
+			entityType = reasoningQuery.EntityType
+		}
+		filters = copyFilters(reasoningQuery.Filters)
+		if reasoningQuery.Limit > 0 {
+			limit = reasoningQuery.Limit
+		}
+	}
 
 	// 并行查 schema + instances
 	schemaReq := oag.QueryRequest{
@@ -384,7 +400,8 @@ func (e *Engine) dataPlusSchemaViaOAG(ctx context.Context, query string, intent 
 	dataReq := oag.QueryRequest{
 		QueryType:   oag.QueryObjectSearch,
 		Target:      oag.Target{EntityTypes: []string{entityType}},
-		Constraints: oag.Constraints{LifecycleStates: []registry.LifecycleState{registry.LifecycleActive}, PermissionScope: oag.ScopeAgentDefault, Limit: 10},
+		Query:       oag.Query{Filters: filters},
+		Constraints: oag.Constraints{LifecycleStates: []registry.LifecycleState{registry.LifecycleActive}, PermissionScope: oag.ScopeAgentDefault, Limit: limit},
 		Output:      oag.Output{Evidence: "summary", IncludeSourceSummary: true},
 	}
 
@@ -397,25 +414,27 @@ func (e *Engine) dataPlusSchemaViaOAG(ctx context.Context, query string, intent 
 		return AskResult{}, err
 	}
 
-	// Schema 部分：程序格式化（OAG 已经返回表格格式）
-	answerText := schemaResult.Schema.Answer
+	schemaItemCount := 0
+	if schemaResult.Schema != nil {
+		schemaItemCount = len(schemaResult.Schema.Items)
+	}
 
-	// 实例部分：尝试 LLM 整理
-	answerText += "\n\n---\n\n"
+	var answerText string
+	status := "data_with_schema"
 	if len(dataResult.Objects) > 0 {
-		llmAnswer := e.formatDataWithLLM(ctx, entityType, schemaResult.Schema, dataResult.Objects)
-		answerText += llmAnswer
+		answerText = e.formatDataWithLLM(ctx, entityType, schemaResult.Schema, dataResult.Objects)
 	} else {
-		answerText += fmt.Sprintf("当前图谱中「%s」暂无实例数据。", entityType)
+		status = "no_instance_data"
+		answerText = fmt.Sprintf("当前图谱中「%s」暂无实例数据。", entityType)
 	}
 
 	trace := ReasoningTrace{
 		TraceID:   "reason_trace_data_schema_" + nonEmpty(intent.IntentID, "001"),
 		UserQuery: query,
 		Intent:    intent,
-		Plan:      ReasoningPlan{PlanID: "plan_data_schema", IntentID: intent.IntentID, Steps: []ReasoningStep{{StepID: "oag_schema_lookup", Type: StepOAGQuery, OAGQuery: schemaReq}, {StepID: "oag_data_search", Type: StepOAGQuery, OAGQuery: dataReq}}},
+		Plan:      ReasoningPlan{PlanID: "plan_data_schema", IntentID: intent.IntentID, OntologyQuery: reasoningQuery, Steps: []ReasoningStep{{StepID: "oag_schema_lookup", Type: StepOAGQuery, OAGQuery: schemaReq}, {StepID: "oag_data_search", Type: StepOAGQuery, OAGQuery: dataReq}}},
 		OAGQueries: []OAGQueryTrace{
-			{QueryID: "oag_schema_lookup", QueryType: string(oag.QuerySchemaLookup), ResultCount: len(schemaResult.Schema.Items)},
+			{QueryID: "oag_schema_lookup", QueryType: string(oag.QuerySchemaLookup), ResultCount: schemaItemCount},
 			{QueryID: "oag_data_search", QueryType: string(oag.QueryObjectSearch), ResultCount: len(dataResult.Objects)},
 		},
 		AnswerID:  "answer_data_schema_" + nonEmpty(intent.IntentID, "001"),
@@ -423,7 +442,7 @@ func (e *Engine) dataPlusSchemaViaOAG(ctx context.Context, query string, intent 
 	}
 	answer := ReasoningAnswer{
 		Answer:     answerText,
-		Conclusion: map[string]any{"status": "data_with_schema", "source": "oag", "schema_items": len(schemaResult.Schema.Items), "instance_count": len(dataResult.Objects)},
+		Conclusion: map[string]any{"status": status, "source": "oag", "schema_items": schemaItemCount, "instance_count": len(dataResult.Objects)},
 		Citations:  buildCitations(map[string]*oag.OAGQueryResult{"data": dataResult}),
 	}
 	return AskResult{Answer: answer, Trace: trace}, nil
@@ -537,7 +556,6 @@ func formatSkillResult(result *skill.SkillResult) string {
 	}
 	return strings.Join(lines, "\n")
 }
-
 
 // completePathIfNeeded 当 intent 有一个实例起点和一个不同类型的目标时，
 // 用 PathFinder 补全中间跳，使 planMultiHopTraverse 能正确规划。

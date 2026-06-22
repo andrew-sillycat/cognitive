@@ -51,9 +51,12 @@ type SkillOutput struct {
 
 // OutputFieldDef 输出字段定义
 type OutputFieldDef struct {
-	Type   string   `yaml:"type"`             // "enum" | "number" | "boolean" | "string" | "array"
+	Type   string   `yaml:"type"`             // "enum" | "number" | "boolean" | "string" | "array" | "object"
 	Values []string `yaml:"values,omitempty"` // enum 可选值
-	Items  string   `yaml:"items,omitempty"`  // array 元素类型
+	Items  string   `yaml:"items,omitempty"`  // array 标量元素类型（与 Fields 二选一）
+	// Fields 描述对象结构：type=object 时直接生效；type=array 且元素为对象时，
+	// 表达数组每个元素的字段 schema（此时 Items 留空）。
+	Fields map[string]OutputFieldDef `yaml:"fields,omitempty"`
 }
 
 // GovernanceDef 治理模式声明

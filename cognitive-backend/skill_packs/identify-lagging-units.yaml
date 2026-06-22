@@ -69,21 +69,19 @@ output:
   schema:
     lagging_units:
       type: array
-      items:
-        type: object
-        fields:
-          unit_name:
-            type: string
-          task_count:
-            type: number
-          overdue_count:
-            type: number
-          reasons:
-            type: array
-            items: string
-          priority:
-            type: enum
-            values: [high, medium, low]
+      fields:
+        unit_name:
+          type: string
+        task_count:
+          type: number
+        overdue_count:
+          type: number
+        reasons:
+          type: array
+          items: string
+        priority:
+          type: enum
+          values: [high, medium, low]
     summary:
       type: string
     proposal:
