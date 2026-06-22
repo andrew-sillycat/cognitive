@@ -79,6 +79,9 @@ func (s *Service) queryObjects(ctx context.Context, req QueryRequest) (*OAGQuery
 				return nil, &QueryError{Code: ErrRegistryUnavailable, Message: err.Error()}
 			}
 			for _, entity := range entities {
+				if !matchesFilters(entity, req.Query.Filters) {
+					continue
+				}
 				if req.Query.Text != "" && !matchesText(entity, req.Query.Text) {
 					continue
 				}
@@ -149,6 +152,25 @@ func matchesText(entity *registry.Entity, text string) bool {
 		}
 	}
 	return false
+}
+
+func matchesFilters(entity *registry.Entity, filters map[string]any) bool {
+	if len(filters) == 0 {
+		return true
+	}
+	for key, expected := range filters {
+		if strings.HasSuffix(key, "__gte") {
+			propKey := strings.TrimSuffix(key, "__gte")
+			if toString(entity.Props[propKey]) < toString(expected) {
+				return false
+			}
+			continue
+		}
+		if toString(entity.Props[key]) != toString(expected) {
+			return false
+		}
+	}
+	return true
 }
 
 func toString(value any) string {
