@@ -6,12 +6,12 @@ package cognitive
 
 // EntityWorkbenchProjection GET /api/cognitive/projections/entity-workbench/{entityType} 响应。
 type EntityWorkbenchProjection struct {
-	EntityType string                     `json:"entity_type"`
-	Profile    ProjectionProfile          `json:"profile"`
-	Cognitions []ProjectionCognitionGroup `json:"cognitions"`
-	Relations  []ProjectionRelation       `json:"relations"`
-	Rules      []ProjectionRule           `json:"rules"`
-	IntentHints ProjectionIntentHints     `json:"intent_hints"`
+	EntityType  string                     `json:"entity_type"`
+	Profile     ProjectionProfile          `json:"profile"`
+	Cognitions  []ProjectionCognitionGroup `json:"cognitions"`
+	Relations   []ProjectionRelation       `json:"relations"`
+	Rules       []ProjectionRule           `json:"rules"`
+	IntentHints ProjectionIntentHints      `json:"intent_hints"`
 }
 
 // ProjectionProfile — 来自 Ontology Model 上下文。
@@ -40,15 +40,15 @@ type ProjectionCognitionGroup struct {
 
 // CognitionAttr 分组内的单条认知属性。
 type CognitionAttr struct {
-	Attr            SourceNode  `json:"attr"`
-	Type            string      `json:"type"`
-	Level           string      `json:"level"`
-	Description     string      `json:"description,omitempty"`
-	AIUsage         string      `json:"ai_usage,omitempty"`
-	SupplyKind      string      `json:"supply_kind"`
-	Aliases         []string    `json:"aliases,omitempty"`
-	SourceAttr      *SourceNode `json:"source_attr,omitempty"`
-	IsIdentityField bool        `json:"is_identity_field"`
+	Attr            SourceNode   `json:"attr"`
+	Type            string       `json:"type"`
+	Level           string       `json:"level"`
+	Description     string       `json:"description,omitempty"`
+	AIUsage         string       `json:"ai_usage,omitempty"`
+	SupplyKind      string       `json:"supply_kind"`
+	Aliases         []string     `json:"aliases,omitempty"`
+	SourceAttr      *SourceNode  `json:"source_attr,omitempty"`
+	IsIdentityField bool         `json:"is_identity_field"`
 	Expert          *ExpertBlock `json:"expert,omitempty"`
 }
 

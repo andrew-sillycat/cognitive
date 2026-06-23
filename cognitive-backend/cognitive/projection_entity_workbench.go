@@ -94,7 +94,7 @@ func buildProjectionCognitions(et schema.EntityTypeDef, bindings []*schema.Sourc
 		srcName := bs.Descriptor["source"]
 		objKey := bs.Descriptor["object"]
 		objName := bs.Descriptor["object_name"]
-		sched := projScheduleFromBinding(bs.Descriptor, bs.ProviderType)
+		sched := projScheduleFromBinding(bs.Descriptor)
 		for srcField, targetProp := range bs.FieldMap {
 			if _, exists := propSource[targetProp]; !exists {
 				propSource[targetProp] = &propSrcInfo{
@@ -109,7 +109,7 @@ func buildProjectionCognitions(et schema.EntityTypeDef, bindings []*schema.Sourc
 		srcName := b.Descriptor["source"]
 		objKey := b.Descriptor["object"]
 		objName := b.Descriptor["object_name"]
-		sched := projScheduleFromBinding(b.Descriptor, b.ProviderType)
+		sched := projScheduleFromBinding(b.Descriptor)
 		for srcField, targetProp := range b.FieldMap {
 			if _, exists := propSource[targetProp]; !exists {
 				propSource[targetProp] = &propSrcInfo{
@@ -145,7 +145,7 @@ func buildProjectionCognitions(et schema.EntityTypeDef, bindings []*schema.Sourc
 				}
 				grp.Object = &SourceNode{Key: objKey, Alias: objName}
 			}
-			if sched := projScheduleFromBinding(bs.Descriptor, bs.ProviderType); sched != "" {
+			if sched := projScheduleFromBinding(bs.Descriptor); sched != "" {
 				grp.Schedule = &sched
 			}
 			groupMap[gk] = grp
@@ -304,16 +304,10 @@ func buildProjectionIntentHints(et schema.EntityTypeDef, model *schema.OntologyM
 	}
 }
 
-// projScheduleFromBinding 从 binding descriptor 或 provider_type 推导同步频率描述。
-func projScheduleFromBinding(descriptor map[string]string, providerType string) string {
+// projScheduleFromBinding 从 binding descriptor 推导同步频率描述（无声明则空）。
+func projScheduleFromBinding(descriptor map[string]string) string {
 	if s := descriptor["schedule"]; s != "" {
 		return s
-	}
-	if providerType == schema.ProviderSystem {
-		return "每日增量"
-	}
-	if providerType == schema.ProviderExpert {
-		return "按需"
 	}
 	return ""
 }

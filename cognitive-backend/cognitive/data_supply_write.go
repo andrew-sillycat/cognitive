@@ -43,7 +43,7 @@ type DataSupplyDeleteConflict struct {
 
 // FieldMappingRequest E-10 POST 批量映射请求体。
 type FieldMappingRequest struct {
-	ObjectName string            `json:"object_name"`
+	ObjectName string             `json:"object_name"`
 	Mappings   []FieldMappingItem `json:"mappings"`
 }
 
@@ -79,7 +79,7 @@ type FieldUnmappingRequest struct {
 
 // MappingTargetItem E-12 映射目标选项。
 type MappingTargetItem struct {
-	Value    string `json:"value"`    // "EntityType.property_key"
+	Value    string `json:"value"` // "EntityType.property_key"
 	Entity   string `json:"entity"`
 	Property string `json:"property"`
 	Type     string `json:"type"`

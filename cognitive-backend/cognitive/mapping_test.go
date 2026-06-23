@@ -72,7 +72,7 @@ func newMappingSvc() (*MappingService, *memBindingStore) {
 func TestMapping_UpsertValidBinding(t *testing.T) {
 	svc, store := newMappingSvc()
 	b := &schema.SourceBindingDef{
-		Key: "crm", ProviderType: schema.ProviderSystem, BindsEntity: "Dealer",
+		Key: "crm", BindsEntity: "Dealer",
 		FieldMap:    map[string]string{"src_code": "code", "src_city": "city"},
 		IdentityMap: map[string]string{"src_code": "code"},
 	}
@@ -91,7 +91,7 @@ func TestMapping_UpsertValidBinding(t *testing.T) {
 func TestMapping_RejectFieldMapOutOfBounds(t *testing.T) {
 	svc, store := newMappingSvc()
 	b := &schema.SourceBindingDef{
-		Key: "crm", ProviderType: schema.ProviderSystem, BindsEntity: "Dealer",
+		Key: "crm", BindsEntity: "Dealer",
 		FieldMap: map[string]string{"src_x": "no_such_prop"},
 	}
 	res, err := svc.UpsertBinding(context.Background(), "Dealer", "alice", b)
@@ -108,7 +108,7 @@ func TestMapping_RejectFieldMapOutOfBounds(t *testing.T) {
 
 func TestMapping_RejectCrossEntityBinding(t *testing.T) {
 	svc, _ := newMappingSvc()
-	b := &schema.SourceBindingDef{Key: "x", ProviderType: schema.ProviderSystem, BindsEntity: "Brand"}
+	b := &schema.SourceBindingDef{Key: "x", BindsEntity: "Brand"}
 	res, err := svc.UpsertBinding(context.Background(), "Dealer", "alice", b)
 	if err != nil {
 		t.Fatal(err)
@@ -120,7 +120,7 @@ func TestMapping_RejectCrossEntityBinding(t *testing.T) {
 
 func TestMapping_ListAndDelete(t *testing.T) {
 	svc, _ := newMappingSvc()
-	b := &schema.SourceBindingDef{Key: "crm", ProviderType: schema.ProviderSystem, BindsEntity: "Dealer", FieldMap: map[string]string{"s": "code"}}
+	b := &schema.SourceBindingDef{Key: "crm", BindsEntity: "Dealer", FieldMap: map[string]string{"s": "code"}}
 	if _, err := svc.UpsertBinding(context.Background(), "Dealer", "a", b); err != nil {
 		t.Fatal(err)
 	}

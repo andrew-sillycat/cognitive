@@ -21,9 +21,9 @@ type QAIndexWriter interface {
 // AskService 是 /api/ask 后端的编排层。
 //
 // 职责：
-//   1. 调用 reasoning.Engine.Ask 拿到 AskResult
-//   2. 同步把 trace 涉及的实体写入 qa_entity_index（要立刻可反查）
-//   3. 异步把完整 trace 上报到 agentops（fire-and-forget）
+//  1. 调用 reasoning.Engine.Ask 拿到 AskResult
+//  2. 同步把 trace 涉及的实体写入 qa_entity_index（要立刻可反查）
+//  3. 异步把完整 trace 上报到 agentops（fire-and-forget）
 //
 // agentops 客户端可以为 nil，表示未配置上报；此时只走索引写入。
 type AskService struct {
@@ -44,9 +44,9 @@ type AskRequest struct {
 }
 
 type AskResponse struct {
-	TraceID string                     `json:"trace_id"`
-	Answer  reasoning.ReasoningAnswer  `json:"answer"`
-	Trace   reasoning.ReasoningTrace   `json:"trace"`
+	TraceID string                    `json:"trace_id"`
+	Answer  reasoning.ReasoningAnswer `json:"answer"`
+	Trace   reasoning.ReasoningTrace  `json:"trace"`
 }
 
 func (s *AskService) Ask(ctx context.Context, req AskRequest) (*AskResponse, error) {

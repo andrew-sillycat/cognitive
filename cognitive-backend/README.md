@@ -30,7 +30,7 @@ go run ./cmd/cognitive-server
 go run ./cmd/cognitive-server \
   --dsn "ontology:ontology@tcp(127.0.0.1:3306)/dintal-ontology?parseTime=true" \
   --addr ":9902" \
-  --model-pack model_packs/auto_retail/ontology.yaml
+  --model-pack model_packs/futian-oa-drafting-v0.2
 
 # 也可以用环境变量
 HARVEST_MYSQL_DSN=... HARVEST_LISTEN_ADDR=:9902 HARVEST_MODEL_PACK=... \

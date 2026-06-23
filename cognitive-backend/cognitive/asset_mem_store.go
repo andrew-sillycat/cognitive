@@ -50,21 +50,21 @@ func (s *MemAssetStore) seed() {
 			PropertyName: "exterior_photos", SubKey: "front_45",
 			FileName: "front_45.jpg", FileSize: 2048000, MimeType: "image/jpeg",
 			StoragePath: fmt.Sprintf("/VehicleTrim/%s/exterior/front_45.jpg", entityID),
-			UploadedBy: "采集系统", Status: "approved", CreatedAt: baseTime,
+			UploadedBy:  "采集系统", Status: "approved", CreatedAt: baseTime,
 		},
 		{
 			ID: "asset_002", EntityType: "VehicleTrim", EntityID: entityID,
 			PropertyName: "exterior_photos", SubKey: "side",
 			FileName: "side.jpg", FileSize: 1850000, MimeType: "image/jpeg",
 			StoragePath: fmt.Sprintf("/VehicleTrim/%s/exterior/side.jpg", entityID),
-			UploadedBy: "采集系统", Status: "approved", CreatedAt: baseTime,
+			UploadedBy:  "采集系统", Status: "approved", CreatedAt: baseTime,
 		},
 		{
 			ID: "asset_003", EntityType: "VehicleTrim", EntityID: entityID,
 			PropertyName: "exterior_photos", SubKey: "rear",
 			FileName: "rear.jpg", FileSize: 1720000, MimeType: "image/jpeg",
 			StoragePath: fmt.Sprintf("/VehicleTrim/%s/exterior/rear.jpg", entityID),
-			UploadedBy: "采集系统", Status: "approved", CreatedAt: baseTime,
+			UploadedBy:  "采集系统", Status: "approved", CreatedAt: baseTime,
 		},
 		// 内饰只有 1/7：dashboard
 		{
@@ -72,7 +72,7 @@ func (s *MemAssetStore) seed() {
 			PropertyName: "interior_photos", SubKey: "dashboard",
 			FileName: "dashboard.jpg", FileSize: 2100000, MimeType: "image/jpeg",
 			StoragePath: fmt.Sprintf("/VehicleTrim/%s/interior/dashboard.jpg", entityID),
-			UploadedBy: "FDE-王明", Status: "approved", CreatedAt: baseTime.Add(24 * time.Hour),
+			UploadedBy:  "FDE-王明", Status: "approved", CreatedAt: baseTime.Add(24 * time.Hour),
 		},
 	}
 }

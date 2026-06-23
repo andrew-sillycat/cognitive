@@ -15,14 +15,14 @@ import (
 
 // AnalyzeFileResult E-13 分析结果。
 type AnalyzeFileResult struct {
-	FileName              string          `json:"file_name"`
-	SuggestedName         string          `json:"suggested_name"`
-	SuggestedCategory     string          `json:"suggested_category"`
-	SuggestedType         string          `json:"suggested_type"`
-	RowCount              int             `json:"row_count"`
-	Fields                []AnalyzedField `json:"fields"`
-	AISummary             string          `json:"ai_summary"`
-	SuggestedIdentityField string         `json:"suggested_identity_field"`
+	FileName               string          `json:"file_name"`
+	SuggestedName          string          `json:"suggested_name"`
+	SuggestedCategory      string          `json:"suggested_category"`
+	SuggestedType          string          `json:"suggested_type"`
+	RowCount               int             `json:"row_count"`
+	Fields                 []AnalyzedField `json:"fields"`
+	AISummary              string          `json:"ai_summary"`
+	SuggestedIdentityField string          `json:"suggested_identity_field"`
 }
 
 // AnalyzedField 分析出的单个字段。
@@ -35,13 +35,13 @@ type AnalyzedField struct {
 
 // ImportConfirmRequest E-14 确认请求。
 type ImportConfirmRequest struct {
-	FileName      string              `json:"file_name"`
-	Name          string              `json:"name"`
-	Category      string              `json:"category"`
-	Type          string              `json:"type"`
-	Level         string              `json:"level"`
+	FileName      string               `json:"file_name"`
+	Name          string               `json:"name"`
+	Category      string               `json:"category"`
+	Type          string               `json:"type"`
+	Level         string               `json:"level"`
 	Fields        []ImportConfirmField `json:"fields"`
-	IdentityField string              `json:"identity_field"`
+	IdentityField string               `json:"identity_field"`
 }
 
 // ImportConfirmField 用户确认的字段定义。

@@ -98,9 +98,9 @@ type VocabularyResponse struct {
 
 // DomainModelAliasEntity 属性别名 — 实体维度
 type DomainModelAliasEntity struct {
-	EntityTypeID  string                    `json:"entity_type_id"`
-	EntityLabel   string                    `json:"entity_label"`
-	EntityAliases []string                  `json:"entity_aliases,omitempty"`
+	EntityTypeID  string                     `json:"entity_type_id"`
+	EntityLabel   string                     `json:"entity_label"`
+	EntityAliases []string                   `json:"entity_aliases,omitempty"`
 	Properties    []DomainModelAliasProperty `json:"properties"`
 }
 

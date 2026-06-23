@@ -26,11 +26,10 @@ type DataSourceSchemaCache interface {
 
 // DataSourceSummary B-01 数据源概览。
 type DataSourceSummary struct {
-	Key          string `json:"key"`
-	Name         string `json:"name"`
-	ProviderType string `json:"provider_type"`
-	FieldCount   int    `json:"field_count"`
-	Status       string `json:"status"`
+	Key        string `json:"key"`
+	Name       string `json:"name"`
+	FieldCount int    `json:"field_count"`
+	Status     string `json:"status"`
 }
 
 // DataSourceListResponse B-01 响应。
@@ -51,11 +50,10 @@ type DataSourceField struct {
 
 // DataSourceSchema B-02 缓存对象。
 type DataSourceSchema struct {
-	SourceKey    string            `json:"source_key"`
-	SourceName   string            `json:"source_name"`
-	ProviderType string            `json:"provider_type"`
-	TableName    string            `json:"table_name"`
-	Fields       []DataSourceField `json:"fields"`
+	SourceKey  string            `json:"source_key"`
+	SourceName string            `json:"source_name"`
+	TableName  string            `json:"table_name"`
+	Fields     []DataSourceField `json:"fields"`
 }
 
 func NewDataSourceService(snapshot SnapshotProvider, store BindingStore, cache DataSourceSchemaCache) *DataSourceService {
@@ -79,11 +77,10 @@ func (s *DataSourceService) ListDataSources(ctx context.Context) (*DataSourceLis
 				continue
 			}
 			seen[bs.Key] = &DataSourceSummary{
-				Key:          bs.Key,
-				Name:         bs.Key,
-				ProviderType: providerTypeLabel(bs.ProviderType),
-				FieldCount:   len(bs.FieldMap),
-				Status:       "active",
+				Key:        bs.Key,
+				Name:       bs.Key,
+				FieldCount: len(bs.FieldMap),
+				Status:     "active",
 			}
 		}
 	}
@@ -103,11 +100,10 @@ func (s *DataSourceService) ListDataSources(ctx context.Context) (*DataSourceLis
 				continue
 			}
 			seen[b.Key] = &DataSourceSummary{
-				Key:          b.Key,
-				Name:         b.Key,
-				ProviderType: providerTypeLabel(b.ProviderType),
-				FieldCount:   len(b.FieldMap),
-				Status:       "active",
+				Key:        b.Key,
+				Name:       b.Key,
+				FieldCount: len(b.FieldMap),
+				Status:     "active",
 			}
 		}
 	}
@@ -185,26 +181,16 @@ func (s *DataSourceService) GetDataSourceSchema(ctx context.Context, sourceKey s
 	}
 
 	result := &DataSourceSchema{
-		SourceKey:    sourceKey,
-		SourceName:   sourceKey,
-		ProviderType: providerTypeLabel(binding.ProviderType),
-		TableName:    "",
-		Fields:       fields,
+		SourceKey:  sourceKey,
+		SourceName: sourceKey,
+		TableName:  "",
+		Fields:     fields,
 	}
 
 	// 写入缓存供后续使用
 	_ = s.schemaCache.PutSchema(ctx, sourceKey, result)
 
 	return result, nil
-}
-
-func providerTypeLabel(pt string) string {
-	switch pt {
-	case schema.ProviderExpert:
-		return "expert · 手动录入"
-	default:
-		return "system · 自动同步"
-	}
 }
 
 // --- 内存实现 Schema Cache ---

@@ -18,7 +18,7 @@ import (
 // ObjectWriteRequest 通用写入请求
 type ObjectWriteRequest struct {
 	EntityType     string         `json:"entity_type"`
-	ID             string         `json:"id,omitempty"`        // 更新时必填，创建时可空（自动生成）
+	ID             string         `json:"id,omitempty"` // 更新时必填，创建时可空（自动生成）
 	TenantID       string         `json:"tenant_id"`
 	IdentityFields map[string]any `json:"identity_fields"`
 	Props          map[string]any `json:"props"`
@@ -28,22 +28,22 @@ type ObjectWriteRequest struct {
 
 // ObjectWriteResponse 通用写入响应
 type ObjectWriteResponse struct {
-	ID             string `json:"id"`
-	EntityType     string `json:"entity_type"`
-	Version        int64  `json:"version"`         // 写入后的版本号
-	IsNew          bool   `json:"is_new"`          // 是新建还是更新
-	ContentHash    string `json:"content_hash"`
+	ID          string `json:"id"`
+	EntityType  string `json:"entity_type"`
+	Version     int64  `json:"version"` // 写入后的版本号
+	IsNew       bool   `json:"is_new"`  // 是新建还是更新
+	ContentHash string `json:"content_hash"`
 }
 
 // RelationWriteRequest 关系写入请求
 type RelationWriteRequest struct {
-	RelationType   string         `json:"relation_type"`
-	TenantID       string         `json:"tenant_id"`
-	FromEntityID   string         `json:"from_entity_id"`
-	ToEntityID     string         `json:"to_entity_id"`
-	Properties     map[string]any `json:"properties,omitempty"`
-	DiscoveryMode  string         `json:"discovery_mode"` // explicit/rule_based/llm_inferred
-	Confidence     float64        `json:"confidence"`
+	RelationType  string         `json:"relation_type"`
+	TenantID      string         `json:"tenant_id"`
+	FromEntityID  string         `json:"from_entity_id"`
+	ToEntityID    string         `json:"to_entity_id"`
+	Properties    map[string]any `json:"properties,omitempty"`
+	DiscoveryMode string         `json:"discovery_mode"` // explicit/rule_based/llm_inferred
+	Confidence    float64        `json:"confidence"`
 }
 
 // RelationWriteResponse 关系写入响应
@@ -54,15 +54,15 @@ type RelationWriteResponse struct {
 
 // ChangeEvent 变更事件 — 每次写入产生，供下游消费（事理重算、通知、审计）
 type ChangeEvent struct {
-	EventType    string         `json:"event_type"`    // object_created/object_updated/relation_created
-	EntityType   string         `json:"entity_type"`
-	EntityID     string         `json:"entity_id"`
-	TenantID     string         `json:"tenant_id"`
-	ChangedProps []string       `json:"changed_props,omitempty"` // 更新时：哪些属性变了
-	OldHash      string         `json:"old_hash,omitempty"`
-	NewHash      string         `json:"new_hash"`
-	SourceID     string         `json:"source_id,omitempty"`
-	Timestamp    time.Time      `json:"timestamp"`
+	EventType    string    `json:"event_type"` // object_created/object_updated/relation_created
+	EntityType   string    `json:"entity_type"`
+	EntityID     string    `json:"entity_id"`
+	TenantID     string    `json:"tenant_id"`
+	ChangedProps []string  `json:"changed_props,omitempty"` // 更新时：哪些属性变了
+	OldHash      string    `json:"old_hash,omitempty"`
+	NewHash      string    `json:"new_hash"`
+	SourceID     string    `json:"source_id,omitempty"`
+	Timestamp    time.Time `json:"timestamp"`
 }
 
 // ChangeListener 变更事件监听者

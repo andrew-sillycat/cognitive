@@ -9,14 +9,14 @@ import (
 
 // CreateEntityTypeRequest B-03 一次性创建实体的完整请求体。
 type CreateEntityTypeRequest struct {
-	Name           string                   `json:"name"`
-	Alias          string                   `json:"alias"`
-	Domain         string                   `json:"domain"`
-	Description    string                   `json:"description"`
-	IdentityField  IdentityFieldDef         `json:"identity_field"`
-	SourceBindings []SourceBindingInput     `json:"source_bindings"`
-	AssetBindings  []AssetBindingInput      `json:"asset_bindings,omitempty"`
-	Cognitions     []CognitionInput         `json:"cognitions"`
+	Name           string               `json:"name"`
+	Alias          string               `json:"alias"`
+	Domain         string               `json:"domain"`
+	Description    string               `json:"description"`
+	IdentityField  IdentityFieldDef     `json:"identity_field"`
+	SourceBindings []SourceBindingInput `json:"source_bindings"`
+	AssetBindings  []AssetBindingInput  `json:"asset_bindings,omitempty"`
+	Cognitions     []CognitionInput     `json:"cognitions"`
 }
 
 // IdentityFieldDef 主键字段定义。

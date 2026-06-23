@@ -54,22 +54,22 @@ type CognitionListResponse struct {
 
 // WorkbenchRelation — §3.3 关系卡片。
 type WorkbenchRelation struct {
-	ID                 string              `json:"id"`
-	Direction          string              `json:"direction"`
-	Name               string              `json:"name"`
-	SourceEntity       string              `json:"source_entity"`
-	TargetEntity       string              `json:"target_entity"`
-	Cardinality        string              `json:"cardinality"`
-	Description        string              `json:"description,omitempty"`
-	JoinKey            string              `json:"join_key,omitempty"`
-	AIUsage            string              `json:"ai_usage,omitempty"`
-	DataEvidence       string              `json:"data_evidence,omitempty"`
-	DiscoveryMode      string              `json:"discovery_mode"`
-	Coverage           string              `json:"coverage"`
-	CoverageDetail     string              `json:"coverage_detail,omitempty"`
-	Frequency          string              `json:"frequency,omitempty"`
-	PendingReview      bool                `json:"pending_review"`
-	RelationProperties []RelationPropView  `json:"relation_properties"`
+	ID                 string             `json:"id"`
+	Direction          string             `json:"direction"`
+	Name               string             `json:"name"`
+	SourceEntity       string             `json:"source_entity"`
+	TargetEntity       string             `json:"target_entity"`
+	Cardinality        string             `json:"cardinality"`
+	Description        string             `json:"description,omitempty"`
+	JoinKey            string             `json:"join_key,omitempty"`
+	AIUsage            string             `json:"ai_usage,omitempty"`
+	DataEvidence       string             `json:"data_evidence,omitempty"`
+	DiscoveryMode      string             `json:"discovery_mode"`
+	Coverage           string             `json:"coverage"`
+	CoverageDetail     string             `json:"coverage_detail,omitempty"`
+	Frequency          string             `json:"frequency,omitempty"`
+	PendingReview      bool               `json:"pending_review"`
+	RelationProperties []RelationPropView `json:"relation_properties"`
 }
 
 // RelationPropView 关系自有属性视图。
@@ -121,13 +121,12 @@ type ActionListResponse struct {
 
 // WorkbenchSource — §3.6 来历卡片。
 type WorkbenchSource struct {
-	Key              string `json:"key"`
-	Name             string `json:"name"`
-	ProviderType     string `json:"provider_type"`
-	IdentityMap      string `json:"identity_map"`
+	Key               string `json:"key"`
+	Name              string `json:"name"`
+	IdentityMap       string `json:"identity_map"`
 	SuppliedKnowledge string `json:"supplied_knowledge"`
-	Schedule         string `json:"schedule"`
-	PendingConfirm   bool   `json:"pending_confirm"`
+	Schedule          string `json:"schedule"`
+	PendingConfirm    bool   `json:"pending_confirm"`
 }
 
 // SourceGap §3.6 缺口项。
@@ -146,15 +145,15 @@ type SourceListResponse struct {
 
 // CreateCognitionRequest §3.7 请求体。
 type CreateCognitionRequest struct {
-	Key             string                 `json:"key"`
-	Label           string                 `json:"label"`
-	Type            string                 `json:"type"`
-	Level           string                 `json:"level"`
-	Description     string                 `json:"description"`
-	IsIdentityField bool                   `json:"is_identity_field"`
-	SourceBindingKey string                `json:"source_binding_key,omitempty"`
-	IdentityMap     map[string]string      `json:"identity_map,omitempty"`
-	FieldMap        map[string]string      `json:"field_map,omitempty"`
+	Key              string            `json:"key"`
+	Label            string            `json:"label"`
+	Type             string            `json:"type"`
+	Level            string            `json:"level"`
+	Description      string            `json:"description"`
+	IsIdentityField  bool              `json:"is_identity_field"`
+	SourceBindingKey string            `json:"source_binding_key,omitempty"`
+	IdentityMap      map[string]string `json:"identity_map,omitempty"`
+	FieldMap         map[string]string `json:"field_map,omitempty"`
 }
 
 // CreateCognitionResponse §3.7 响应。
@@ -166,11 +165,10 @@ type CreateCognitionResponse struct {
 
 // CreateSourceRequest §3.8 请求体。
 type CreateSourceRequest struct {
-	Key          string            `json:"key"`
-	Name         string            `json:"name"`
-	ProviderType string            `json:"provider_type"`
-	IdentityMap  map[string]string `json:"identity_map,omitempty"`
-	Schedule     *SourceSchedule   `json:"schedule,omitempty"`
+	Key         string            `json:"key"`
+	Name        string            `json:"name"`
+	IdentityMap map[string]string `json:"identity_map,omitempty"`
+	Schedule    *SourceSchedule   `json:"schedule,omitempty"`
 }
 
 // SourceSchedule 数据源调度配置。
@@ -187,13 +185,17 @@ type CreateSourceResponse struct {
 
 // PatchCognitionRequest §3.9 请求体。
 type PatchCognitionRequest struct {
-	Description  *string `json:"description,omitempty"`
-	DisplayOrder *int    `json:"display_order,omitempty"`
+	Description  *string  `json:"description,omitempty"`
+	DisplayOrder *int     `json:"display_order,omitempty"`
+	Alias        *string  `json:"alias,omitempty"`    // 业务命名（中文名）覆盖，本体补充层
+	Synonyms     []string `json:"synonyms,omitempty"` // 同义词覆盖，本体补充层（source=ontology, locked=false）
 }
 
 // PatchCognitionResponse §3.9 响应。
 type PatchCognitionResponse struct {
-	Key          string  `json:"key"`
-	Description  *string `json:"description,omitempty"`
-	DisplayOrder *int    `json:"display_order,omitempty"`
+	Key          string   `json:"key"`
+	Description  *string  `json:"description,omitempty"`
+	DisplayOrder *int     `json:"display_order,omitempty"`
+	Alias        *string  `json:"alias,omitempty"`
+	Synonyms     []string `json:"synonyms,omitempty"`
 }

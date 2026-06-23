@@ -80,7 +80,7 @@ func (s *EntityWorkbenchService) ListCognitionsGrouped(ctx context.Context, enti
 	for _, bs := range et.BoundSources {
 		sourceMeta[bs.Key] = sourceInfo{
 			name:        bs.Key,
-			sourceType:  providerTypeLabel(bs.ProviderType),
+			sourceType:  "system",
 			identityMap: buildIdentityMapText(bs.IdentityMap, et.IdentityFields),
 		}
 	}
@@ -88,7 +88,7 @@ func (s *EntityWorkbenchService) ListCognitionsGrouped(ctx context.Context, enti
 		if _, ok := sourceMeta[b.Key]; !ok {
 			sourceMeta[b.Key] = sourceInfo{
 				name:        b.Key,
-				sourceType:  providerTypeLabel(b.ProviderType),
+				sourceType:  "system",
 				identityMap: buildIdentityMapText(b.IdentityMap, et.IdentityFields),
 			}
 		}

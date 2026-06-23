@@ -16,18 +16,18 @@ import (
 
 // AIModelRecord 已注册 AI 模型。
 type AIModelRecord struct {
-	ID             string   `json:"id"`
-	Name           string   `json:"name"`
-	Provider       string   `json:"provider"`
-	ModelType      string   `json:"model_type"`       // LLM/多模态/embedding/reranker
-	ModelID        string   `json:"model_id"`         // 厂商 model ID（实际调用用）
-	Params         string   `json:"params"`           // 参数规模描述
-	ContextWindow  string   `json:"context_window"`
-	Capabilities   []string `json:"capabilities"`
-	Status         string   `json:"status"`           // online/offline/standby
-	OfflineReason  string   `json:"offline_reason,omitempty"`
-	LastSynced     string   `json:"last_synced"`
-	Version        string   `json:"version"`
+	ID            string   `json:"id"`
+	Name          string   `json:"name"`
+	Provider      string   `json:"provider"`
+	ModelType     string   `json:"model_type"` // LLM/多模态/embedding/reranker
+	ModelID       string   `json:"model_id"`   // 厂商 model ID（实际调用用）
+	Params        string   `json:"params"`     // 参数规模描述
+	ContextWindow string   `json:"context_window"`
+	Capabilities  []string `json:"capabilities"`
+	Status        string   `json:"status"` // online/offline/standby
+	OfflineReason string   `json:"offline_reason,omitempty"`
+	LastSynced    string   `json:"last_synced"`
+	Version       string   `json:"version"`
 
 	// 健康探测配置
 	HealthEndpoint string            `json:"-"` // 探测 URL
@@ -36,10 +36,10 @@ type AIModelRecord struct {
 	HealthBody     string            `json:"-"` // POST body
 
 	// 统计（Phase 1: 静态种子）
-	CallsToday int     `json:"calls_today"`
-	AvgLatency string  `json:"avg_latency"`
+	CallsToday  int    `json:"calls_today"`
+	AvgLatency  string `json:"avg_latency"`
 	SuccessRate string `json:"success_rate"`
-	TokensUsed string  `json:"tokens_used"`
+	TokensUsed  string `json:"tokens_used"`
 }
 
 // AICapabilityBinding 能力×模型绑定。
@@ -63,10 +63,10 @@ type AIFoundationSummaryResponse struct {
 }
 
 type AIModelStats struct {
-	TodayCalls   int      `json:"today_calls"`
-	AvgLatencyMs *int     `json:"avg_latency_ms"`
-	SuccessRate  *float64 `json:"success_rate"`
-	TokenConsumed string  `json:"token_consumed,omitempty"`
+	TodayCalls    int      `json:"today_calls"`
+	AvgLatencyMs  *int     `json:"avg_latency_ms"`
+	SuccessRate   *float64 `json:"success_rate"`
+	TokenConsumed string   `json:"token_consumed,omitempty"`
 }
 
 type AIModelView struct {
@@ -82,24 +82,24 @@ type AIModelView struct {
 }
 
 type AIModelDetailView struct {
-	ID               string                `json:"id"`
-	Name             string                `json:"name"`
-	Provider         string                `json:"provider"`
-	ModelType        string                `json:"model_type"`
-	ModelVersion     string                `json:"model_version"`
-	Status           string                `json:"status"`
-	OfflineReason    *string               `json:"offline_reason"`
-	ParamScale       string                `json:"param_scale"`
-	ContextWindow    string                `json:"context_window"`
-	Capabilities     []string              `json:"capabilities"`
-	Stats            AIModelStats          `json:"stats"`
-	LastSynced       string                `json:"last_synced"`
-	BoundCapabilities []AIBoundCapability  `json:"bound_capabilities"`
+	ID                string              `json:"id"`
+	Name              string              `json:"name"`
+	Provider          string              `json:"provider"`
+	ModelType         string              `json:"model_type"`
+	ModelVersion      string              `json:"model_version"`
+	Status            string              `json:"status"`
+	OfflineReason     *string             `json:"offline_reason"`
+	ParamScale        string              `json:"param_scale"`
+	ContextWindow     string              `json:"context_window"`
+	Capabilities      []string            `json:"capabilities"`
+	Stats             AIModelStats        `json:"stats"`
+	LastSynced        string              `json:"last_synced"`
+	BoundCapabilities []AIBoundCapability `json:"bound_capabilities"`
 }
 
 type AIBoundCapability struct {
 	Capability string `json:"capability"`
-	Role       string `json:"role"`     // primary/fallback
+	Role       string `json:"role"` // primary/fallback
 	Scenario   string `json:"scenario"`
 }
 
@@ -109,13 +109,13 @@ type AIFoundationModelsResponse struct {
 }
 
 type AIBindingView struct {
-	Capability       string  `json:"capability"`
-	PrimaryModel     string  `json:"primary_model"`
-	PrimaryModelName string  `json:"primary_model_name"`
-	FallbackModel    *string `json:"fallback_model"`
+	Capability        string  `json:"capability"`
+	PrimaryModel      string  `json:"primary_model"`
+	PrimaryModelName  string  `json:"primary_model_name"`
+	FallbackModel     *string `json:"fallback_model"`
 	FallbackModelName *string `json:"fallback_model_name"`
-	Scenario         string  `json:"scenario"`
-	Status           string  `json:"status"` // running/fallback/pending/unavailable
+	Scenario          string  `json:"scenario"`
+	Status            string  `json:"status"` // running/fallback/pending/unavailable
 }
 
 type AIFoundationBindingsResponse struct {
@@ -124,14 +124,14 @@ type AIFoundationBindingsResponse struct {
 }
 
 type AIFoundationTracesResponse struct {
-	TotalCalls        int     `json:"total_calls"`
-	TotalCallsDelta   float64 `json:"total_calls_delta_pct"`
-	AvgLatencyMs      int     `json:"avg_latency_ms"`
-	AvgLatencyP99Ms   int     `json:"avg_latency_p99_ms"`
-	SuccessRate       float64 `json:"success_rate"`
-	FailureCount      int     `json:"failure_count"`
-	TokenConsumed     string  `json:"token_consumed"`
-	BudgetUsagePct    int     `json:"budget_usage_pct"`
+	TotalCalls      int     `json:"total_calls"`
+	TotalCallsDelta float64 `json:"total_calls_delta_pct"`
+	AvgLatencyMs    int     `json:"avg_latency_ms"`
+	AvgLatencyP99Ms int     `json:"avg_latency_p99_ms"`
+	SuccessRate     float64 `json:"success_rate"`
+	FailureCount    int     `json:"failure_count"`
+	TokenConsumed   string  `json:"token_consumed"`
+	BudgetUsagePct  int     `json:"budget_usage_pct"`
 }
 
 type AIHealthProbeResult struct {
@@ -498,56 +498,56 @@ func (s *AIFoundationService) seed() {
 			ID: "claude-opus-4-8", Name: "Claude Opus 4.8", Provider: "Anthropic",
 			ModelType: "LLM", ModelID: "claude-opus-4-8", Params: "Large", ContextWindow: "1M tokens",
 			Capabilities: []string{"关系推理", "能力涌现", "沙箱评测", "复杂对话"},
-			Status: "online", LastSynced: "10 分钟前", Version: "claude-opus-4-8",
+			Status:       "online", LastSynced: "10 分钟前", Version: "claude-opus-4-8",
 			HealthEndpoint: proxyBase,
 			HealthMethod:   "POST",
 			HealthHeaders:  authHeader,
 			HealthBody:     `{"model":"claude-opus-4-8","max_tokens":1,"messages":[{"role":"user","content":"ping"}]}`,
-			CallsToday: 1280, AvgLatency: "3.8s", SuccessRate: "99.1%", TokensUsed: "980K",
+			CallsToday:     1280, AvgLatency: "3.8s", SuccessRate: "99.1%", TokensUsed: "980K",
 		},
 		{
 			ID: "gpt-5.5", Name: "GPT-5.5", Provider: "OpenAI",
 			ModelType: "LLM", ModelID: "gpt-4o", Params: "Large", ContextWindow: "128K tokens",
 			Capabilities: []string{"通用对话", "代码生成", "多模态"},
-			Status: "online", LastSynced: "15 分钟前", Version: "gpt-4o-2024-11-20",
+			Status:       "online", LastSynced: "15 分钟前", Version: "gpt-4o-2024-11-20",
 			HealthEndpoint: proxyBase,
 			HealthMethod:   "POST",
 			HealthHeaders:  authHeader,
 			HealthBody:     `{"model":"gpt-4o","max_tokens":1,"messages":[{"role":"user","content":"ping"}]}`,
-			CallsToday: 2100, AvgLatency: "1.6s", SuccessRate: "99.3%", TokensUsed: "1.1M",
+			CallsToday:     2100, AvgLatency: "1.6s", SuccessRate: "99.3%", TokensUsed: "1.1M",
 		},
 		{
 			ID: "deepseek-v4-pro", Name: "DeepSeek V4 Pro", Provider: "DeepSeek",
 			ModelType: "LLM", ModelID: "deepseek-chat", Params: "671B MoE", ContextWindow: "128K tokens",
 			Capabilities: []string{"Schema映射", "代码生成", "数学推理"},
-			Status: "online", LastSynced: "30 分钟前", Version: "deepseek-chat",
+			Status:       "online", LastSynced: "30 分钟前", Version: "deepseek-chat",
 			HealthEndpoint: proxyBase,
 			HealthMethod:   "POST",
 			HealthHeaders:  authHeader,
 			HealthBody:     `{"model":"deepseek-chat","max_tokens":1,"messages":[{"role":"user","content":"ping"}]}`,
-			CallsToday: 3120, AvgLatency: "1.1s", SuccessRate: "99.4%", TokensUsed: "620K",
+			CallsToday:     3120, AvgLatency: "1.1s", SuccessRate: "99.4%", TokensUsed: "620K",
 		},
 		{
 			ID: "deepseek-v4-flash", Name: "DeepSeek V4 Flash", Provider: "DeepSeek",
 			ModelType: "LLM", ModelID: "deepseek-reasoner", Params: "MoE-fast", ContextWindow: "128K tokens",
 			Capabilities: []string{"快速对话", "轻量推理", "Schema映射备选"},
-			Status: "online", LastSynced: "30 分钟前", Version: "deepseek-reasoner",
+			Status:       "online", LastSynced: "30 分钟前", Version: "deepseek-reasoner",
 			HealthEndpoint: proxyBase,
 			HealthMethod:   "POST",
 			HealthHeaders:  authHeader,
 			HealthBody:     `{"model":"deepseek-reasoner","max_tokens":1,"messages":[{"role":"user","content":"ping"}]}`,
-			CallsToday: 5200, AvgLatency: "0.6s", SuccessRate: "99.6%", TokensUsed: "420K",
+			CallsToday:     5200, AvgLatency: "0.6s", SuccessRate: "99.6%", TokensUsed: "420K",
 		},
 		{
 			ID: "glm-5.1", Name: "GLM 5.1", Provider: "Zhipu AI",
 			ModelType: "LLM", ModelID: "glm-4-plus", Params: "Large", ContextWindow: "128K tokens",
 			Capabilities: []string{"中文对话", "知识问答", "文档理解"},
-			Status: "online", LastSynced: "1 小时前", Version: "glm-4-plus",
+			Status:       "online", LastSynced: "1 小时前", Version: "glm-4-plus",
 			HealthEndpoint: proxyBase,
 			HealthMethod:   "POST",
 			HealthHeaders:  authHeader,
 			HealthBody:     `{"model":"glm-4-plus","max_tokens":1,"messages":[{"role":"user","content":"ping"}]}`,
-			CallsToday: 1800, AvgLatency: "1.3s", SuccessRate: "99.0%", TokensUsed: "350K",
+			CallsToday:     1800, AvgLatency: "1.3s", SuccessRate: "99.0%", TokensUsed: "350K",
 		},
 	}
 

@@ -88,9 +88,9 @@ type LogicView struct {
 // InstancePreview 单条实例预览（Top N），仅给视觉核对用。
 // 不暴露完整实例陈列 — 殊相不可枚举原则（§2.3.10）。
 type InstancePreview struct {
-	ObjectID       string                `json:"object_id"`
-	IdentityFields map[string]any        `json:"identity_fields,omitempty"`
-	LifecycleState   registry.LifecycleState `json:"lifecycle_state"`
+	ObjectID       string                  `json:"object_id"`
+	IdentityFields map[string]any          `json:"identity_fields,omitempty"`
+	LifecycleState registry.LifecycleState `json:"lifecycle_state"`
 }
 
 // InstanceOverview 单实例 360° 概览 tab — 对应 §2.3.11 概览栏。
@@ -98,12 +98,12 @@ type InstancePreview struct {
 // 只承载概览所需的最小集合：identity / lifecycle_state / 主属性。
 // 属性、关系、痕迹、审核四个 tab 在后续迭代落地。
 type InstanceOverview struct {
-	ObjectID       string                `json:"object_id"`
-	EntityType     string                `json:"entity_type"`
-	Alias          string                `json:"alias,omitempty"`
-	IdentityFields map[string]any        `json:"identity_fields,omitempty"`
-	PrimaryProps   map[string]any        `json:"primary_props,omitempty"`
-	LifecycleState   registry.LifecycleState `json:"lifecycle_state"`
+	ObjectID       string                  `json:"object_id"`
+	EntityType     string                  `json:"entity_type"`
+	Alias          string                  `json:"alias,omitempty"`
+	IdentityFields map[string]any          `json:"identity_fields,omitempty"`
+	PrimaryProps   map[string]any          `json:"primary_props,omitempty"`
+	LifecycleState registry.LifecycleState `json:"lifecycle_state"`
 }
 
 type GetHomeTwinViewRequest struct {
@@ -204,10 +204,10 @@ type HomeTwinView struct {
 }
 
 type EntityAttributeView struct {
-	Name         string `json:"name"`
-	Label        string `json:"label"`
-	Value        any    `json:"value"`
-	DisplayType  string `json:"display_type"`
+	Name           string `json:"name"`
+	Label          string `json:"label"`
+	Value          any    `json:"value"`
+	DisplayType    string `json:"display_type"`
 	LifecycleState string `json:"lifecycle_state"`
 }
 
@@ -226,38 +226,38 @@ type GetEntityDetailRequest struct {
 }
 
 type EntityDetailView struct {
-	EntityType   string                 `json:"entity_type"`
-	EntityID     string                 `json:"entity_id"`
-	Title        string                 `json:"title"`
-	Subtitle     string                 `json:"subtitle"`
+	EntityType     string                 `json:"entity_type"`
+	EntityID       string                 `json:"entity_id"`
+	Title          string                 `json:"title"`
+	Subtitle       string                 `json:"subtitle"`
 	LifecycleState string                 `json:"lifecycle_state"`
-	Attributes   []EntityAttributeView  `json:"attributes"`
-	Provenance   []EntityProvenanceView `json:"provenance"`
-	UpdatedAt    string                 `json:"updated_at,omitempty"`
+	Attributes     []EntityAttributeView  `json:"attributes"`
+	Provenance     []EntityProvenanceView `json:"provenance"`
+	UpdatedAt      string                 `json:"updated_at,omitempty"`
 }
 
 type GetEntityNeighborhoodRequest struct {
-	TenantID     string
-	EntityType   string
-	EntityID     string
-	Depth        int
-	Limit        int
-	Cursor       string
+	TenantID       string
+	EntityType     string
+	EntityID       string
+	Depth          int
+	Limit          int
+	Cursor         string
 	LifecycleState string
 }
 
 type EntityNeighborhoodNodeView struct {
-	EntityType   string `json:"entity_type"`
-	EntityID     string `json:"entity_id"`
-	Title        string `json:"title"`
+	EntityType     string `json:"entity_type"`
+	EntityID       string `json:"entity_id"`
+	Title          string `json:"title"`
 	LifecycleState string `json:"lifecycle_state"`
 }
 
 type EntityNeighborhoodEdgeView struct {
-	ID           string `json:"id"`
-	SourceID     string `json:"source_id"`
-	TargetID     string `json:"target_id"`
-	RelationType string `json:"relation_type"`
+	ID             string `json:"id"`
+	SourceID       string `json:"source_id"`
+	TargetID       string `json:"target_id"`
+	RelationType   string `json:"relation_type"`
 	LifecycleState string `json:"lifecycle_state"`
 }
 
@@ -369,7 +369,7 @@ func newAgentDefaultConstraints(tenantID string, limit int) oag.Constraints {
 	return oag.Constraints{
 		TenantID:        tenantID,
 		PermissionScope: oag.ScopeAgentDefault,
-		LifecycleStates:   []registry.LifecycleState{registry.LifecycleActive},
+		LifecycleStates: []registry.LifecycleState{registry.LifecycleActive},
 		Limit:           limit,
 	}
 }

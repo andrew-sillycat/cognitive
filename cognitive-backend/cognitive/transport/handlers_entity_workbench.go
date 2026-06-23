@@ -30,6 +30,13 @@ func (s *server) handleEntityTypes(w http.ResponseWriter, r *http.Request) {
 		extraKey = parts[2]
 	}
 
+	// 全局生命周期汇总: GET /api/cognitive/entity-types/summary
+	// 必须在按实体名分发前拦截，否则 entityType="summary" 会被当成实体名。
+	if entityType == "summary" && subpath == "" && r.Method == http.MethodGet {
+		s.handleEntityTypesGlobalSummary(w, r)
+		return
+	}
+
 	switch {
 	// §3.1 Entity header
 	case subpath == "" && r.Method == http.MethodGet:
@@ -267,6 +274,17 @@ func (s *server) handleEWSummary(w http.ResponseWriter, r *http.Request, entityT
 		return
 	}
 	result, err := s.deps.EntityWorkbench.GetEntitySummary(r.Context(), entityType)
+	writeEWResponse(w, result, err)
+}
+
+// handleEntityTypesGlobalSummary GET /api/cognitive/entity-types/summary —
+// 全局类型级生命周期三态汇总（非单实体）。数据源 BusinessMapService（持有 snapshot）。
+func (s *server) handleEntityTypesGlobalSummary(w http.ResponseWriter, r *http.Request) {
+	if s.deps.BusinessMap == nil {
+		http.Error(w, "business map service not configured", http.StatusNotImplemented)
+		return
+	}
+	result, err := s.deps.BusinessMap.GetEntityTypeLifecycleSummary(r.Context())
 	writeEWResponse(w, result, err)
 }
 

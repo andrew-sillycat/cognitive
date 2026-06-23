@@ -44,6 +44,9 @@ type Deps struct {
 	LineageView      *cognitive.LineageViewService
 	Cards            *cognitive.CardService
 	Drafting         *cognitive.DraftingService
+	Governance       *cognitive.GovernanceProjectionService
+	Orchestration    *cognitive.OrchestrationService
+	Ingest           *cognitive.IngestService
 	ModelDomain      string
 	ModelVersion     string
 }
@@ -83,6 +86,11 @@ func NewHandler(deps Deps) http.Handler {
 	mux.HandleFunc("/api/cognitive/entity-types", s.handleEntityTypesRoot)
 	mux.HandleFunc("/api/cognitive/entity-types/", s.handleEntityTypes)
 	mux.HandleFunc("/api/cognitive/projections/entity-workbench/", s.handleProjectionEntityWorkbench)
+	mux.HandleFunc("/api/cognitive/projections/metadata-governance", s.handleProjectionMetadataGovernance)
+	mux.HandleFunc("/api/cognitive/projections/metadata-governance/", s.handleProjectionMetadataGovernance)
+	mux.HandleFunc("/api/cognitive/orchestrations", s.handleOrchestrations)
+	mux.HandleFunc("/api/cognitive/orchestrations/", s.handleOrchestrations)
+	mux.HandleFunc("/api/ingest/", s.handleIngest)
 	mux.HandleFunc("/api/cognitive/meta-models", s.handleMetaModels)
 	mux.HandleFunc("/api/cognitive/meta-models/", s.handleMetaModelDetail)
 	mux.HandleFunc("/api/cognitive/meta-models-topology", s.handleMetaModelTopology)

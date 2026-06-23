@@ -392,10 +392,9 @@ func (s *EntityWorkbenchService) CreateSource(ctx context.Context, entityType st
 	}
 
 	b := &schema.SourceBindingDef{
-		Key:          req.Key,
-		ProviderType: firstNonEmpty(req.ProviderType, schema.ProviderSystem),
-		BindsEntity:  entityType,
-		IdentityMap:  req.IdentityMap,
+		Key:         req.Key,
+		BindsEntity: entityType,
+		IdentityMap: req.IdentityMap,
 	}
 	_, err := s.store.UpsertBinding(ctx, entityType, model.Version, "FDE", b)
 	if err != nil {
@@ -422,6 +421,8 @@ func (s *EntityWorkbenchService) PatchCognition(ctx context.Context, entityType,
 		Key:          key,
 		Description:  req.Description,
 		DisplayOrder: req.DisplayOrder,
+		Alias:        req.Alias,
+		Synonyms:     req.Synonyms,
 	}
 	if err := s.overlays.UpsertOverlay(ctx, entityType, overlay); err != nil {
 		return nil, err
@@ -430,6 +431,8 @@ func (s *EntityWorkbenchService) PatchCognition(ctx context.Context, entityType,
 		Key:          key,
 		Description:  req.Description,
 		DisplayOrder: req.DisplayOrder,
+		Alias:        req.Alias,
+		Synonyms:     req.Synonyms,
 	}, nil
 }
 
@@ -725,26 +728,13 @@ func buildExpertBlock(descriptor map[string]string) *ExpertBlock {
 }
 
 func buildWorkbenchSource(bs schema.SourceBindingDef, et schema.EntityTypeDef) WorkbenchSource {
-	providerType := bs.ProviderType
-	if providerType == "" {
-		providerType = schema.ProviderSystem
-	}
-	providerLabel := providerType + " · 自动同步"
-	if providerType == schema.ProviderExpert {
-		providerLabel = "expert · 手动录入"
-	}
-
 	identityMapText := buildIdentityMapText(bs.IdentityMap, et.IdentityFields)
 	suppliedKnowledge := buildSuppliedKnowledgeText(bs.FieldMap, et)
-	schedule := "按需"
-	if providerType == schema.ProviderSystem {
-		schedule = "每日增量"
-	}
+	schedule := bs.Descriptor["schedule"]
 
 	return WorkbenchSource{
 		Key:               bs.Key,
 		Name:              bs.Key,
-		ProviderType:      providerLabel,
 		IdentityMap:       identityMapText,
 		SuppliedKnowledge: suppliedKnowledge,
 		Schedule:          schedule,

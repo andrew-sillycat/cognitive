@@ -10,10 +10,10 @@ import (
 
 // LineageGraphResponse B-07 来历图谱响应。
 type LineageGraphResponse struct {
-	EntityType    string              `json:"entity_type"`
+	EntityType    string               `json:"entity_type"`
 	IdentityField LineageIdentityField `json:"identity_field"`
-	Sources       []LineageSource     `json:"sources"`
-	Gaps          []SourceGap         `json:"gaps"`
+	Sources       []LineageSource      `json:"sources"`
+	Gaps          []SourceGap          `json:"gaps"`
 }
 
 // LineageIdentityField 主键信息。
@@ -25,15 +25,14 @@ type LineageIdentityField struct {
 
 // LineageSource 来历图谱中的数据源卡片。
 type LineageSource struct {
-	Key                 string             `json:"key"`
-	Name                string             `json:"name"`
-	ProviderType        string             `json:"provider_type"`
-	IsPrimary           bool               `json:"is_primary"`
-	IdentityMap         LineageIdentityMap  `json:"identity_map"`
-	SuppliedCognitions  []string           `json:"supplied_cognitions"`
-	SuppliedCount       int                `json:"supplied_count"`
-	Schedule            string             `json:"schedule"`
-	LastSync            *string            `json:"last_sync"`
+	Key                string             `json:"key"`
+	Name               string             `json:"name"`
+	IsPrimary          bool               `json:"is_primary"`
+	IdentityMap        LineageIdentityMap `json:"identity_map"`
+	SuppliedCognitions []string           `json:"supplied_cognitions"`
+	SuppliedCount      int                `json:"supplied_count"`
+	Schedule           string             `json:"schedule"`
+	LastSync           *string            `json:"last_sync"`
 }
 
 // LineageIdentityMap 结构化身份映射。
@@ -96,12 +95,11 @@ func (s *EntityWorkbenchService) GetLineageGraph(ctx context.Context, entityType
 		sources = append(sources, LineageSource{
 			Key:                bs.Key,
 			Name:               bs.Key,
-			ProviderType:       providerTypeLabel(bs.ProviderType),
 			IsPrimary:          i == 0, // 第一个为 primary
 			IdentityMap:        buildLineageIdentityMap(bs, et.IdentityFields),
 			SuppliedCognitions: supplied,
 			SuppliedCount:      len(supplied),
-			Schedule:           deriveScheduleText(bs.ProviderType),
+			Schedule:           bs.Descriptor["schedule"],
 			LastSync:           nil,
 		})
 	}
@@ -118,12 +116,11 @@ func (s *EntityWorkbenchService) GetLineageGraph(ctx context.Context, entityType
 		sources = append(sources, LineageSource{
 			Key:                b.Key,
 			Name:               b.Key,
-			ProviderType:       providerTypeLabel(b.ProviderType),
 			IsPrimary:          false,
 			IdentityMap:        buildLineageIdentityMap(*b, et.IdentityFields),
 			SuppliedCognitions: supplied,
 			SuppliedCount:      len(supplied),
-			Schedule:           deriveScheduleText(b.ProviderType),
+			Schedule:           b.Descriptor["schedule"],
 			LastSync:           nil,
 		})
 	}
@@ -176,11 +173,4 @@ func buildLineageIdentityMap(bs schema.SourceBindingDef, identityFields []string
 		MatchMode:   matchMode,
 		Label:       label,
 	}
-}
-
-func deriveScheduleText(providerType string) string {
-	if providerType == schema.ProviderExpert {
-		return "手动录入"
-	}
-	return "每日增量"
 }

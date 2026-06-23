@@ -51,6 +51,19 @@ type BusinessMapSummary struct {
 	Attention []BusinessMapAttention   `json:"attention"`
 }
 
+// EntityTypeLifecycleSummary 全局类型级生命周期汇总 — 三态计数。
+// 数据源是 EntityType.lifecycle_state 真实字段（非启发式）；未声明的类型归 experimental。
+type EntityTypeLifecycleSummary struct {
+	Lifecycle EntityTypeLifecycleCounts `json:"lifecycle"`
+}
+
+// EntityTypeLifecycleCounts 三态计数。
+type EntityTypeLifecycleCounts struct {
+	Experimental int `json:"experimental"`
+	Active       int `json:"active"`
+	Deprecated   int `json:"deprecated"`
+}
+
 type BusinessMapCapabilityRef struct {
 	ID     string `json:"id"`
 	Label  string `json:"label"`
@@ -166,6 +179,27 @@ func (s *BusinessMapService) entityBindings(ctx context.Context, entityType stri
 }
 
 // GetSummary 返回业务版图总览统计。
+// GetEntityTypeLifecycleSummary 返回全局类型级生命周期三态计数。
+// 遍历本体所有 EntityType，按 lifecycle_state 真实字段聚合（非启发式）。
+func (s *BusinessMapService) GetEntityTypeLifecycleSummary(_ context.Context) (*EntityTypeLifecycleSummary, error) {
+	model := s.snapshot.CurrentModel()
+	if model == nil {
+		return nil, fmt.Errorf("cognitive: ontology snapshot is nil")
+	}
+	var counts EntityTypeLifecycleCounts
+	for _, et := range model.EntityTypes {
+		switch entityLifecycleState(et) {
+		case schema.EntityLifecycleActive:
+			counts.Active++
+		case schema.EntityLifecycleDeprecated:
+			counts.Deprecated++
+		default:
+			counts.Experimental++
+		}
+	}
+	return &EntityTypeLifecycleSummary{Lifecycle: counts}, nil
+}
+
 func (s *BusinessMapService) GetSummary(ctx context.Context) (*BusinessMapSummary, error) {
 	model := s.snapshot.CurrentModel()
 	if model == nil {
@@ -550,10 +584,11 @@ func discoveryModeLabel(mode string) string {
 }
 
 func entityLifecycleState(et schema.EntityTypeDef) string {
-	if len(et.States.Values) > 0 {
-		return "active"
+	// 读类型级真实字段（loader 已归一，空/非法→experimental）。
+	if et.LifecycleState != "" {
+		return et.LifecycleState
 	}
-	return "experimental"
+	return schema.EntityLifecycleExperimental
 }
 
 func lifecycleStateLabel(state string) string {

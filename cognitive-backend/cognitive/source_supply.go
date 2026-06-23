@@ -59,7 +59,6 @@ type RelationCoverageView struct {
 type SourceBindingBriefView struct {
 	Key           string  `json:"key"`
 	Name          string  `json:"name"`
-	ProviderType  string  `json:"provider_type"`
 	HealthStatus  string  `json:"health_status"`
 	LastSuccessAt *string `json:"last_success_at"`
 }
@@ -201,20 +200,12 @@ func buildSourceBriefs(bindings []*schema.SourceBindingDef) []SourceBindingBrief
 		out = append(out, SourceBindingBriefView{
 			Key:           b.Key,
 			Name:          b.Key,
-			ProviderType:  providerOrSystem(b.ProviderType),
 			HealthStatus:  healthUnmeasured,
 			LastSuccessAt: nil,
 		})
 	}
 	sort.Slice(out, func(i, j int) bool { return out[i].Key < out[j].Key })
 	return out
-}
-
-func providerOrSystem(p string) string {
-	if p == "" {
-		return schema.ProviderSystem
-	}
-	return p
 }
 
 // deriveSourceGaps sourced 属性无 binding 覆盖 → source_gap。

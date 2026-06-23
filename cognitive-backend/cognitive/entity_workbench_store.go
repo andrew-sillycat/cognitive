@@ -6,11 +6,15 @@ import (
 )
 
 // CognitionOverlay 认知卡片轻量覆盖（PATCH 端点持久化）。
-// 不修改本体模型本身，只覆盖展示层属性（description、display_order）。
+// 不修改本体模型本身，只覆盖展示层属性（description、display_order、业务命名 alias、本体补充 synonyms）。
+// alias/synonyms 是"本体补充"层：source=ontology, locked=false，可编辑；
+// 治理源带出的同义词不进 overlay，投影时只读合并（source=governance, locked=true）。
 type CognitionOverlay struct {
-	Key          string  `json:"key"`
-	Description  *string `json:"description,omitempty"`
-	DisplayOrder *int    `json:"display_order,omitempty"`
+	Key          string   `json:"key"`
+	Description  *string  `json:"description,omitempty"`
+	DisplayOrder *int     `json:"display_order,omitempty"`
+	Alias        *string  `json:"alias,omitempty"`
+	Synonyms     []string `json:"synonyms,omitempty"`
 }
 
 // CognitionOverlayStore 认知覆盖持久化接口。Phase 1 可用内存实现。

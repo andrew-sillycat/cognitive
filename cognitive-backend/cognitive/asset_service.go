@@ -28,7 +28,7 @@ type AssetRecord struct {
 	FileName     string    `json:"file_name"`
 	FileSize     int64     `json:"file_size"`
 	MimeType     string    `json:"mime_type"`
-	StoragePath  string    `json:"storage_path"`  // OBS/本地路径
+	StoragePath  string    `json:"storage_path"` // OBS/本地路径
 	UploadedBy   string    `json:"uploaded_by"`
 	Description  string    `json:"description"`
 	Status       string    `json:"status"` // pending/approved/rejected
@@ -39,26 +39,26 @@ type AssetRecord struct {
 
 // AssetCoverageResponse 资产完整性查询响应。
 type AssetCoverageResponse struct {
-	EntityType   string              `json:"entity_type"`
-	EntityID     string              `json:"entity_id"`
-	PropertyName string              `json:"property_name"`
-	PropertyLabel string             `json:"property_label"`
-	MediaType    string              `json:"media_type"`
-	TotalSlots   int                 `json:"total_slots"`
-	FilledSlots  int                 `json:"filled_slots"`
-	RequiredSlots int                `json:"required_slots"`
-	FilledRequired int               `json:"filled_required"`
-	CoveragePercent int              `json:"coverage_percent"`
-	Slots        []AssetSlotStatus   `json:"slots"`
+	EntityType      string            `json:"entity_type"`
+	EntityID        string            `json:"entity_id"`
+	PropertyName    string            `json:"property_name"`
+	PropertyLabel   string            `json:"property_label"`
+	MediaType       string            `json:"media_type"`
+	TotalSlots      int               `json:"total_slots"`
+	FilledSlots     int               `json:"filled_slots"`
+	RequiredSlots   int               `json:"required_slots"`
+	FilledRequired  int               `json:"filled_required"`
+	CoveragePercent int               `json:"coverage_percent"`
+	Slots           []AssetSlotStatus `json:"slots"`
 }
 
 // AssetSlotStatus 单个子属性槽位状态。
 type AssetSlotStatus struct {
-	Key         string        `json:"key"`
-	Label       string        `json:"label"`
-	Description string        `json:"description"`
-	Required    bool          `json:"required"`
-	Filled      bool          `json:"filled"`
+	Key         string          `json:"key"`
+	Label       string          `json:"label"`
+	Description string          `json:"description"`
+	Required    bool            `json:"required"`
+	Filled      bool            `json:"filled"`
 	Files       []AssetFileView `json:"files,omitempty"` // 已填充时返回文件列表
 }
 
@@ -77,7 +77,7 @@ type AssetFileView struct {
 
 // AssetUploadRequest 资产上传绑定请求。
 type AssetUploadRequest struct {
-	SubKey      string `json:"sub_key"`      // 子属性 key
+	SubKey      string `json:"sub_key"` // 子属性 key
 	FileName    string `json:"file_name"`
 	FileSize    int64  `json:"file_size"`
 	MimeType    string `json:"mime_type"`

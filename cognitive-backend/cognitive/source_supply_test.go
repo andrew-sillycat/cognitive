@@ -46,7 +46,7 @@ func findProp(props []PropertyCoverageView, key string) *PropertyCoverageView {
 func TestSourceCoverage_SourcedWithBindingIsCovered(t *testing.T) {
 	svc, store := newCoverageSvc()
 	store.data["SalesOpportunity"] = map[string]*schema.SourceBindingDef{
-		"crm": {Key: "crm", ProviderType: schema.ProviderSystem, BindsEntity: "SalesOpportunity",
+		"crm": {Key: "crm", BindsEntity: "SalesOpportunity",
 			FieldMap: map[string]string{"lead_id": "external_opportunity_id", "level": "intent_level"}},
 	}
 
@@ -70,7 +70,7 @@ func TestSourceCoverage_SourcedWithBindingIsCovered(t *testing.T) {
 func TestSourceCoverage_SourcedWithoutBindingIsMissingGap(t *testing.T) {
 	svc, store := newCoverageSvc()
 	store.data["SalesOpportunity"] = map[string]*schema.SourceBindingDef{
-		"crm": {Key: "crm", ProviderType: schema.ProviderSystem, BindsEntity: "SalesOpportunity",
+		"crm": {Key: "crm", BindsEntity: "SalesOpportunity",
 			FieldMap: map[string]string{"lead_id": "external_opportunity_id"}},
 	}
 
@@ -137,7 +137,7 @@ func TestSourceCoverage_UnknownEntity(t *testing.T) {
 func TestSourceCoverage_ContractShapeStable(t *testing.T) {
 	svc, store := newCoverageSvc()
 	store.data["SalesOpportunity"] = map[string]*schema.SourceBindingDef{
-		"crm": {Key: "crm", ProviderType: schema.ProviderSystem, BindsEntity: "SalesOpportunity",
+		"crm": {Key: "crm", BindsEntity: "SalesOpportunity",
 			FieldMap: map[string]string{"lead_id": "external_opportunity_id"}},
 	}
 	view, err := svc.GetSourceCoverage(context.Background(), "SalesOpportunity")

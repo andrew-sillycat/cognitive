@@ -41,7 +41,7 @@ import (
 
 const (
 	defaultDSN         = "ontology:ontology@tcp(127.0.0.1:3306)/dintal-ontology?parseTime=true"
-	defaultModelPack   = "model_packs/auto_retail/ontology.yaml"
+	defaultModelPack   = "model_packs/futian-oa-drafting-v0.2"
 	defaultListenAddr  = ":9902"
 	defaultLLMConfig   = "config.yaml"
 	envDSN             = "HARVEST_MYSQL_DSN"
@@ -247,6 +247,29 @@ func main() {
 	entityWorkbench := cognitive.NewEntityWorkbenchService(snap, oagClient, bindingStore, overlayStore, proposalStore)
 	entityWorkbench.SetEntityTypeProposalStore(entityTypeProposalStore)
 
+	// 治理投影 — 复用与 entity-workbench 同源依赖（snapshot/binding/overlay），只读组合。
+	governanceProjection := cognitive.NewGovernanceProjectionService(snap, bindingStore, overlayStore)
+
+	// 能力编排：3 类 executor（det/validate 零 LLM；llm 走框架 chatClient，不 import LLM SDK）。
+	orchExecutors := map[string]cognitive.BlockExecutor{
+		schema.ActionEvalDeterministic: cognitive.NewDeterministicExecutor(),
+		schema.ActionEvalValidate:      cognitive.NewValidateExecutor(),
+	}
+	if chatClient != nil {
+		orchExecutors[schema.ActionEvalLLM] = cognitive.NewLLMExecutor(chatClient, snap)
+	}
+	orchEngine := cognitive.NewOrchestrationEngine(snap, orchExecutors)
+	orchestrationService := cognitive.NewOrchestrationService(
+		snap, orchEngine,
+		cognitive.NewMemOrchestrationDraftStore(),
+		cognitive.NewMemOrchestrationRunStore(),
+		proposalStore,
+	)
+
+	// 知识入图（T-023）：inbox 本地目录（Phase 1，真实 OBS 待 adapter）。
+	ingestInboxDir := envOr("HARVEST_INGEST_INBOX", "")
+	ingestService := cognitive.NewIngestService(snap, cognitive.NewMemIngestTaskStore(), proposalStore, ingestInboxDir)
+
 	dataSupplyStore := cognitive.NewMySQLDataSupplyStore(db)
 	if err := dataSupplyStore.SeedDucha(ctx); err != nil {
 		log.Printf("warning: seed ducha datasources: %v", err)
@@ -312,6 +335,9 @@ func main() {
 		MetaModel:        cognitive.NewMetaModelService(snap),
 		BusinessMap:      businessMap,
 		EntityWorkbench:  entityWorkbench,
+		Governance:       governanceProjection,
+		Orchestration:    orchestrationService,
+		Ingest:           ingestService,
 		DataSource:       cognitive.NewDataSourceService(snap, bindingStore, schemaCache),
 		InstanceGraph:    cognitive.NewInstanceGraphService(snap, oagClient, bindingStore),
 		InstanceTimeline: instanceTimeline,

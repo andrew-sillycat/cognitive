@@ -307,10 +307,10 @@ func (s *MySQLDataSupplyStore) SeedDucha(ctx context.Context) error {
 		{
 			ID: "ds-ducha-01", Name: "督查编码系统", Category: "db", Type: "Oracle",
 			Level: "readwrite", Status: "ok",
-			Connection:  map[string]any{"host": "10.8.1.50", "port": 1521, "database": "DUCHA_PROD", "service_name": "ducha"},
-			CreatedAt:   now.Add(-30 * time.Minute),
-			UpdatedAt:   now.Add(-30 * time.Minute),
-			Objects:     s.duchaObjects(m),
+			Connection: map[string]any{"host": "10.8.1.50", "port": 1521, "database": "DUCHA_PROD", "service_name": "ducha"},
+			CreatedAt:  now.Add(-30 * time.Minute),
+			UpdatedAt:  now.Add(-30 * time.Minute),
+			Objects:    s.duchaObjects(m),
 		},
 		{
 			ID: "ds-ducha-02", Name: "组织人事系统", Category: "api", Type: "REST",

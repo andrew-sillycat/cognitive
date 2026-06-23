@@ -74,12 +74,12 @@ func (s *InstanceService) GetEntityDetail(ctx context.Context, req GetEntityDeta
 	}
 	object := result.Objects[0]
 	return &EntityDetailView{
-		EntityType:   firstNonEmpty(req.EntityType, object.ObjectType),
-		EntityID:     object.ObjectID,
-		Title:        titleForObject(object),
-		Subtitle:     object.ObjectType,
+		EntityType:     firstNonEmpty(req.EntityType, object.ObjectType),
+		EntityID:       object.ObjectID,
+		Title:          titleForObject(object),
+		Subtitle:       object.ObjectType,
 		LifecycleState: string(nonEmptyLifecycleState(object.LifecycleState)),
-		Attributes:   attributesForObject(object),
+		Attributes:     attributesForObject(object),
 		Provenance: []EntityProvenanceView{{
 			SourceID:   "source_ontology_registry",
 			SourceName: "本体实例库",
@@ -109,7 +109,7 @@ func (s *InstanceService) GetEntityNeighborhood(ctx context.Context, req GetEnti
 		Constraints: oag.Constraints{
 			TenantID:        req.TenantID,
 			PermissionScope: oag.ScopeAgentDefault,
-			LifecycleStates:   []registry.LifecycleState{registry.LifecycleActive},
+			LifecycleStates: []registry.LifecycleState{registry.LifecycleActive},
 			MaxDepth:        depth,
 			Limit:           limit,
 		},
@@ -130,10 +130,10 @@ func (s *InstanceService) GetEntityNeighborhood(ctx context.Context, req GetEnti
 	}
 	for _, edge := range result.Relations {
 		view.Edges = append(view.Edges, EntityNeighborhoodEdgeView{
-			ID:           edge.RelationID,
-			SourceID:     edge.FromObjectID,
-			TargetID:     edge.ToObjectID,
-			RelationType: edge.RelationType,
+			ID:             edge.RelationID,
+			SourceID:       edge.FromObjectID,
+			TargetID:       edge.ToObjectID,
+			RelationType:   edge.RelationType,
 			LifecycleState: string(nonEmptyLifecycleState(edge.LifecycleState)),
 		})
 	}
@@ -176,10 +176,10 @@ func attributesForObject(object oag.BusinessObjectView) []EntityAttributeView {
 	for _, name := range keys {
 		value := object.PrimaryProps[name]
 		attributes = append(attributes, EntityAttributeView{
-			Name:         name,
-			Label:        name,
-			Value:        value,
-			DisplayType:  displayTypeFor(value),
+			Name:           name,
+			Label:          name,
+			Value:          value,
+			DisplayType:    displayTypeFor(value),
 			LifecycleState: string(nonEmptyLifecycleState(object.LifecycleState)),
 		})
 	}
@@ -199,9 +199,9 @@ func displayTypeFor(value any) string {
 
 func nodeViewForObject(object oag.BusinessObjectView) EntityNeighborhoodNodeView {
 	return EntityNeighborhoodNodeView{
-		EntityType:   object.ObjectType,
-		EntityID:     object.ObjectID,
-		Title:        titleForObject(object),
+		EntityType:     object.ObjectType,
+		EntityID:       object.ObjectID,
+		Title:          titleForObject(object),
 		LifecycleState: string(nonEmptyLifecycleState(object.LifecycleState)),
 	}
 }
@@ -216,9 +216,9 @@ func nonEmptyLifecycleState(state registry.LifecycleState) registry.LifecycleSta
 func (s *InstanceService) buildOverview(obj oag.BusinessObjectView) *InstanceOverview {
 	model := s.snapshot.CurrentModel()
 	overview := &InstanceOverview{
-		ObjectID:     obj.ObjectID,
-		EntityType:   obj.ObjectType,
-		PrimaryProps: obj.PrimaryProps,
+		ObjectID:       obj.ObjectID,
+		EntityType:     obj.ObjectType,
+		PrimaryProps:   obj.PrimaryProps,
 		LifecycleState: obj.LifecycleState,
 	}
 	if model != nil {

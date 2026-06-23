@@ -68,8 +68,8 @@ func (e *CapabilityEngine) RouteEvent(ctx context.Context, event CapabilityEvent
 			for _, conflict := range best.Activation.ConflictsWith {
 				if run.CapabilityID == conflict {
 					return &CapabilityRouteResult{
-						Matched:  false,
-						Reason:   fmt.Sprintf("与活跃能力 %s 互斥", conflict),
+						Matched: false,
+						Reason:  fmt.Sprintf("与活跃能力 %s 互斥", conflict),
 					}, nil
 				}
 			}
@@ -363,22 +363,22 @@ func (e *CapabilityEngine) buildAvailableActions(cap *schema.CapabilityDef) []Av
 
 // CapabilityEvent 触发能力路由的业务事件。
 type CapabilityEvent struct {
-	EventID    string         `json:"event_id"`
-	EventType  string         `json:"event_type"`
-	EntityType string         `json:"entity_type"`
-	EntityID   string         `json:"entity_id"`
-	EntityState string        `json:"entity_state,omitempty"`
-	Properties map[string]any `json:"properties,omitempty"`
+	EventID     string         `json:"event_id"`
+	EventType   string         `json:"event_type"`
+	EntityType  string         `json:"entity_type"`
+	EntityID    string         `json:"entity_id"`
+	EntityState string         `json:"entity_state,omitempty"`
+	Properties  map[string]any `json:"properties,omitempty"`
 }
 
 // CapabilityRouteResult 路由结果。
 type CapabilityRouteResult struct {
-	Matched      bool                  `json:"matched"`
-	CapabilityID string                `json:"capability_id,omitempty"`
-	RunID        string                `json:"run_id,omitempty"`
-	Reason       string                `json:"reason,omitempty"`
+	Matched      bool                   `json:"matched"`
+	CapabilityID string                 `json:"capability_id,omitempty"`
+	RunID        string                 `json:"run_id,omitempty"`
+	Reason       string                 `json:"reason,omitempty"`
 	ContextView  *CapabilityContextView `json:"context_view,omitempty"`
-	Actions      []AvailableAction     `json:"actions,omitempty"`
+	Actions      []AvailableAction      `json:"actions,omitempty"`
 }
 
 // CapabilityContextView 投影后的 AI 可见视图。

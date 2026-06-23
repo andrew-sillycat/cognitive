@@ -23,26 +23,26 @@ type DataSupplyStore interface {
 
 // DataSourceRecord 数据源注册记录。
 type DataSourceRecord struct {
-	ID           string            `json:"id"`
-	Name         string            `json:"name"`
-	Category     string            `json:"category"`      // db/api/mq/file
-	Type         string            `json:"type"`          // mysql/pgsql/rest/kafka/s3...
-	Level        string            `json:"level"`         // readwrite/read/schema
-	Status       string            `json:"status"`        // ok/err/pending
-	Connection   map[string]any    `json:"connection"`    // host/port/database or base_url etc
-	ConnectorRef string            `json:"connector_ref"` // connector 标识
-	Objects      []DataSourceObject `json:"objects"`      // 表/端点/topic 列表
+	ID           string             `json:"id"`
+	Name         string             `json:"name"`
+	Category     string             `json:"category"`            // db/api/mq/file
+	Type         string             `json:"type"`                // mysql/pgsql/rest/kafka/s3...
+	Level        string             `json:"level"`               // readwrite/read/schema
+	Status       string             `json:"status"`              // ok/err/pending
+	Connection   map[string]any     `json:"connection"`          // host/port/database or base_url etc
+	ConnectorRef string             `json:"connector_ref"`       // connector 标识
+	Objects      []DataSourceObject `json:"objects"`             // 表/端点/topic 列表
 	Directory    *FileDirectoryInfo `json:"directory,omitempty"` // file 类型专有
-	CreatedAt    time.Time         `json:"created_at"`
-	UpdatedAt    time.Time         `json:"updated_at"`
+	CreatedAt    time.Time          `json:"created_at"`
+	UpdatedAt    time.Time          `json:"updated_at"`
 }
 
 // DataSourceObject 数据源内的对象（表/端点/topic/文件模式）。
 type DataSourceObject struct {
-	Name         string              `json:"name"`
-	Label        *string             `json:"label,omitempty"`         // 中文注释（表注释/端点别名）
-	ExtractPath  string              `json:"extract_path,omitempty"`  // API 类型
-	SchemaFormat string              `json:"schema_format,omitempty"` // MQ 类型
+	Name         string               `json:"name"`
+	Label        *string              `json:"label,omitempty"`         // 中文注释（表注释/端点别名）
+	ExtractPath  string               `json:"extract_path,omitempty"`  // API 类型
+	SchemaFormat string               `json:"schema_format,omitempty"` // MQ 类型
 	Fields       []DataSourceObjField `json:"fields"`
 	// MQ 专有
 	ConsumerGroups []ConsumerGroupInfo `json:"consumer_groups,omitempty"`
@@ -83,20 +83,20 @@ type DataSourcePermission struct {
 
 // DataSupplySummaryResponse E-01 顶部统计栏。
 type DataSupplySummaryResponse struct {
-	Total        int `json:"total"`
-	Healthy      int `json:"healthy"`
-	Error        int `json:"error"`
-	Pending      int `json:"pending"`
-	TotalFields  int `json:"total_fields"`
-	MappedFields int `json:"mapped_fields"`
+	Total         int `json:"total"`
+	Healthy       int `json:"healthy"`
+	Error         int `json:"error"`
+	Pending       int `json:"pending"`
+	TotalFields   int `json:"total_fields"`
+	MappedFields  int `json:"mapped_fields"`
 	MappedPercent int `json:"mapped_percent"`
 }
 
 // DataSupplyListResponse E-02 数据源列表。
 type DataSupplyListResponse struct {
-	Sources       []DataSupplyListItem   `json:"sources"`
-	Total         int                    `json:"total"`
-	CategoryCounts map[string]int        `json:"category_counts"`
+	Sources        []DataSupplyListItem `json:"sources"`
+	Total          int                  `json:"total"`
+	CategoryCounts map[string]int       `json:"category_counts"`
 }
 
 // DataSupplyListItem E-02 列表项。
@@ -117,25 +117,25 @@ type DataSupplyListItem struct {
 
 // DataSupplyDetailResponse E-03 数据源详情。
 type DataSupplyDetailResponse struct {
-	ID            string              `json:"id"`
-	Name          string              `json:"name"`
-	Category      string              `json:"category"`
-	Type          string              `json:"type"`
-	Level         string              `json:"level"`
-	Status        string              `json:"status"`
-	Host          string              `json:"host"`
-	Database      *string             `json:"database,omitempty"`
-	LastRefreshed *string             `json:"last_refreshed,omitempty"`
-	Objects       []DataSourceObject  `json:"objects,omitempty"`
-	Topics        []DataSourceObject  `json:"topics,omitempty"`  // MQ 类型
-	Directory     *FileDirectoryInfo  `json:"directory,omitempty"`
+	ID            string             `json:"id"`
+	Name          string             `json:"name"`
+	Category      string             `json:"category"`
+	Type          string             `json:"type"`
+	Level         string             `json:"level"`
+	Status        string             `json:"status"`
+	Host          string             `json:"host"`
+	Database      *string            `json:"database,omitempty"`
+	LastRefreshed *string            `json:"last_refreshed,omitempty"`
+	Objects       []DataSourceObject `json:"objects,omitempty"`
+	Topics        []DataSourceObject `json:"topics,omitempty"` // MQ 类型
+	Directory     *FileDirectoryInfo `json:"directory,omitempty"`
 }
 
 // DataSupplyPermissionsResponse E-04 权限列表。
 type DataSupplyPermissionsResponse struct {
-	SourceID     string                 `json:"source_id"`
-	SourceName   string                 `json:"source_name"`
-	CurrentLevel string                 `json:"current_level"`
+	SourceID     string                  `json:"source_id"`
+	SourceName   string                  `json:"source_name"`
+	CurrentLevel string                  `json:"current_level"`
 	Permissions  []*DataSourcePermission `json:"permissions"`
 }
 
@@ -223,10 +223,15 @@ func (s *DataSupplyService) ListSources(ctx context.Context, category string) (*
 	}
 
 	categoryCounts := make(map[string]int)
+	// 固定 category 集合补零 — 保证前端 Tab 计数完整，缺失类别显式为 0（不靠动态键）。
+	for _, c := range []string{"db", "api", "mq", "file", "upload"} {
+		categoryCounts[c] = 0
+	}
 	items := make([]DataSupplyListItem, 0, len(records))
 
 	for _, rec := range records {
 		categoryCounts[rec.Category]++
+		categoryCounts["all"]++
 
 		if category != "" && category != "all" && rec.Category != category {
 			continue

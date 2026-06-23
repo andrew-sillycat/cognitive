@@ -302,9 +302,9 @@ func TestInstanceServiceGetEntityDetail(t *testing.T) {
 	service := NewInstanceService(staticSnapshot{model: newTestModel()}, &fakeOAG{
 		objectsByID: map[string]oag.BusinessObjectView{
 			"company-1": {
-				ObjectID:     "company-1",
-				ObjectType:   "Brand",
-				PrimaryProps: map[string]any{"name": "Acme"},
+				ObjectID:       "company-1",
+				ObjectType:     "Brand",
+				PrimaryProps:   map[string]any{"name": "Acme"},
 				LifecycleState: registry.LifecycleActive,
 			},
 		},
@@ -340,11 +340,11 @@ func TestInstanceServiceGetEntityNeighborhood(t *testing.T) {
 	})
 
 	view, err := service.GetEntityNeighborhood(context.Background(), GetEntityNeighborhoodRequest{
-		TenantID:     "tenant-001",
-		EntityType:   "Brand",
-		EntityID:     "company-1",
-		Depth:        1,
-		Limit:        50,
+		TenantID:       "tenant-001",
+		EntityType:     "Brand",
+		EntityID:       "company-1",
+		Depth:          1,
+		Limit:          50,
 		LifecycleState: "verified",
 	})
 

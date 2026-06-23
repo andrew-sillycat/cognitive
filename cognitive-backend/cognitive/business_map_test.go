@@ -15,10 +15,11 @@ func TestBusinessMapEntitiesProjectLifecycleCapabilitiesAndSourceLabels(t *testi
 			"Feedback": {
 				Alias:           "反馈",
 				CognitiveDomain: "supervision_execution",
+				LifecycleState:  schema.EntityLifecycleActive,
 				States:          schema.EntityStatesDef{Values: []string{"待提交", "已提交"}, Default: "待提交"},
 				BoundSources: []schema.SourceBindingDef{
-					{Key: "ds-ducha-01", ProviderType: schema.ProviderSystem, BindsEntity: "Feedback", Descriptor: map[string]string{"source": "督查编码系统", "object_name": "反馈表"}},
-					{Key: "ds-ducha-04", ProviderType: schema.ProviderSystem, BindsEntity: "Feedback", Descriptor: map[string]string{"source": "AI 审核服务", "object_name": "AI反馈审核结果"}},
+					{Key: "ds-ducha-01", BindsEntity: "Feedback", Descriptor: map[string]string{"source": "督查编码系统", "object_name": "反馈表"}},
+					{Key: "ds-ducha-04", BindsEntity: "Feedback", Descriptor: map[string]string{"source": "AI 审核服务", "object_name": "AI反馈审核结果"}},
 				},
 				Properties: map[string]schema.PropertyDef{
 					"UNIT_NAME":    {Supply: schema.SupplyDef{Kind: schema.SupplySourced}},

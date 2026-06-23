@@ -9,13 +9,13 @@ import (
 
 // EntitySummaryResponse C-02 节点摘要卡片响应。
 type EntitySummaryResponse struct {
-	EntityType  string              `json:"entity_type"`
-	DisplayName string              `json:"display_name"`
-	Domain      string              `json:"domain"`
-	Health      string              `json:"health"`
-	Counts      EntitySummaryCounts `json:"counts"`
-	TopRelations []SummaryRelation  `json:"top_relations"`
-	Gaps        []SummaryGap        `json:"gaps"`
+	EntityType   string              `json:"entity_type"`
+	DisplayName  string              `json:"display_name"`
+	Domain       string              `json:"domain"`
+	Health       string              `json:"health"`
+	Counts       EntitySummaryCounts `json:"counts"`
+	TopRelations []SummaryRelation   `json:"top_relations"`
+	Gaps         []SummaryGap        `json:"gaps"`
 }
 
 // EntitySummaryCounts 摘要计数。
