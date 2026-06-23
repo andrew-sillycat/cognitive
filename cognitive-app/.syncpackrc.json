@@ -1,0 +1,78 @@
+{
+  "$schema": "https://unpkg.com/syncpack@13.0.4/dist/schema.json",
+  "indent": "\t",
+  "sortAz": [
+    "contributors",
+    "dependencies",
+    "devDependencies",
+    "keywords",
+    "peerDependencies",
+    "resolutions",
+    "scripts"
+  ],
+  "sortFirst": [
+    "name",
+    "version",
+    "private",
+    "description",
+    "author",
+    "license",
+    "main",
+    "types",
+    "exports",
+    "scripts"
+  ],
+  "versionGroups": [
+    {
+      "label": "Workspace 内部依赖使用 workspace 协议",
+      "packages": ["**"],
+      "dependencies": ["@dintal/**"],
+      "dependencyTypes": ["prod", "dev"],
+      "policy": "ignored"
+    },
+    {
+      "label": "核心工具链必须保持相同版本",
+      "packages": ["**"],
+      "dependencies": ["typescript", "vue", "vue-router", "pinia", "vite", "@vitejs/plugin-vue"],
+      "dependencyTypes": ["prod", "dev"],
+      "policy": "sameRange"
+    },
+    {
+      "label": "VueUse 和 UI 框架保持相同版本",
+      "packages": ["**"],
+      "dependencies": ["@vueuse/core", "naive-ui", "vant"],
+      "dependencyTypes": ["prod", "dev"],
+      "policy": "sameRange"
+    },
+    {
+      "label": "Capacitor 插件必须保持相同版本",
+      "packages": ["**"],
+      "dependencies": ["@capacitor/**"],
+      "dependencyTypes": ["prod", "dev"],
+      "policy": "sameRange"
+    },
+    {
+      "label": "允许 peerDependencies 使用不同版本范围",
+      "packages": ["**"],
+      "dependencies": ["**"],
+      "dependencyTypes": ["peer"],
+      "policy": "ignored"
+    }
+  ],
+  "semverGroups": [
+    {
+      "label": "生产依赖使用 ^ 范围",
+      "packages": ["**"],
+      "dependencies": ["**"],
+      "dependencyTypes": ["prod"],
+      "range": "^"
+    },
+    {
+      "label": "开发依赖使用 ^ 范围",
+      "packages": ["**"],
+      "dependencies": ["**"],
+      "dependencyTypes": ["dev"],
+      "range": "^"
+    }
+  ]
+}

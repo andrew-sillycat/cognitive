@@ -1,0 +1,74 @@
+# Dependencies
+node_modules/
+.pnpm-debug.log
+.pnpm-lock.yaml
+
+# Build outputs
+dist/
+out/
+release/
+*.log
+*.tsbuildinfo
+
+# Environment variables
+# 注意：本项目所有环境变量文件（.env, .env.*）都提交到 Git
+# 密钥通过 CI/CD 或部署时注入
+
+# IDE
+.vscode/
+.idea/
+*.sublime-*
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Electron
+electron/dist/
+dist-electron/
+
+# Capacitor
+.capacitor/
+
+# Capacitor 动态配置
+.capacitor-server-url
+
+# Capacitor - 注意: apps/mobile/android 和 apps/mobile/ios 需要提交到 Git
+# 因为需要手动修改 MainActivity.java 和 info.plist
+# 只忽略其他位置可能生成的 android/ios 目录
+/**/android/build/
+/**/android/.gradle/
+/**/android/app/build/
+/**/ios/App/Pods/
+/**/ios/App/build/
+/**/ios/App/*.xcworkspace/xcuserdata/
+
+# iOS SPM (Swift Package Manager) - Capacitor 8.0+
+# 参考: https://developer.apple.com/documentation/xcode/adding-package-dependencies-to-your-app
+/**/ios/App/App.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
+# 注意: 保留 configuration/ 目录以确保团队设置一致
+# Package.resolved 文件应该提交(Apple 官方推荐),但这里忽略以避免冲突
+# 可以根据团队实际情况调整
+
+# Testing
+coverage/
+
+# Temporary files
+*.tmp
+*.temp
+.cache/
+
+# Claude Code local settings
+.claude/settings.local.json
+.worktrees/
+/.claude/worktrees
+docs/superpowers/File Store - Agent 引擎文档.html
+/.agents
+/ios_ivw_e867a88f2_v1.0.13_v2.2.15-rc6
+apps/mobile/ios/ios_ivw_e867a88f2_v1.0.13_v2.2.15-rc6/
+/docs/guides/实时语音识别（WebSocket）_腾讯云_files
+/docs/guides/Dintal-speaker
+/docs/guides/语音识别 实时说话人分离（WebSocket）_腾讯云_files
+.pnpm-store

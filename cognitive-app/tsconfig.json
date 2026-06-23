@@ -1,0 +1,45 @@
+{
+  "compilerOptions": {
+    // 基础配置
+    "target": "ES2022",
+    "module": "ESNext",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+
+    // 严格模式
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedIndexedAccess": true,
+
+    // 输出配置
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "outDir": "dist",
+
+    // 模块解析
+    "esModuleInterop": true,
+    "allowSyntheticDefaultImports": true,
+    "forceConsistentCasingInFileNames": true,
+
+    // Vue 支持
+    "jsx": "preserve",
+    "jsxImportSource": "vue",
+
+    // 类型检查优化
+    "skipLibCheck": true,
+    "isolatedModules": true,
+
+    // Path mapping（各子包会覆盖）
+    "baseUrl": ".",
+    "paths": {},
+
+    // 类型定义文件
+    "types": []
+  },
+  "files": ["vite-env.d.ts"],
+  "exclude": ["node_modules", "dist", "**/node_modules", "**/dist"]
+}
