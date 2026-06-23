@@ -43,7 +43,7 @@
     "lefthook": "^1.9.7",
     "syncpack": "^13.0.4",
     "typescript": "^5.7.2",
-    "ultracite": "^6.3.4",
+    "ultracite": "6.3.4",
     "unocss": "^66.5.6"
   }
 }
