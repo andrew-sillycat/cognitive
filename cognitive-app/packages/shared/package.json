@@ -1,0 +1,53 @@
+{
+  "name": "@dintal/shared",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared types, utilities, and business logic",
+  "main": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./plugins": "./src/plugins/index.ts",
+    "./components": "./src/components/index.ts",
+    "./api": "./src/api/index.ts",
+    "./api/system": "./src/api/system/index.ts",
+    "./api/career": "./src/api/career/index.ts",
+    "./api/onboarding": "./src/api/onboarding/index.ts",
+    "./api/common": "./src/api/common/index.ts",
+    "./api/assets": "./src/api/assets/index.ts",
+    "./api/employee": "./src/api/employee/index.ts",
+    "./api/employee/types": "./src/api/employee/types.ts",
+    "./api/agent": "./src/api/agent/index.ts"
+  },
+  "scripts": {
+    "build": "vue-tsc --build",
+    "rebuild": "rm -rf dist *.tsbuildinfo && vue-tsc --build",
+    "type-check": "vue-tsc --noEmit",
+    "clean": "rm -rf dist *.tsbuildinfo"
+  },
+  "dependencies": {
+    "@capacitor/core": "^8.0.0",
+    "@capacitor/network": "^8.0.0",
+    "@capacitor-community/bluetooth-le": "^7.3.0",
+    "@dintal/auth": "workspace:*",
+    "@dintal/common": "workspace:*",
+    "@dintal/i18n": "workspace:*",
+    "@dintal/platform": "workspace:*",
+    "@vueuse/core": "^14.1.0",
+    "@vueuse/integrations": "^14.1.0",
+    "axios": "^1.7.9",
+    "app-icon": "link:../../plugins/app-icon",
+    "bluetooth-headset": "link:../../plugins/bluetooth-headset",
+    "native-tts": "link:../../plugins/native-tts",
+    "crypto-js": "^4.2.0",
+    "marked": "^17.0.1",
+    "morphdom": "^2.7.8",
+    "pinia": "^3.0.1",
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@types/crypto-js": "^4.2.2",
+    "typescript": "^5.7.2",
+    "vue-tsc": "^2.2.0"
+  }
+}

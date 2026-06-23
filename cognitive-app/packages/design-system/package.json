@@ -1,0 +1,27 @@
+{
+  "name": "@dintal/design-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Design tokens, theme configs, and shared styles",
+  "main": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./styles/*.css": "./src/styles/*.css",
+    "./assets/*": "./src/assets/*"
+  },
+  "scripts": {
+    "build": "vue-tsc --build",
+    "rebuild": "rm -rf dist *.tsbuildinfo && vue-tsc --build",
+    "type-check": "vue-tsc --noEmit",
+    "clean": "rm -rf dist *.tsbuildinfo"
+  },
+  "dependencies": {
+    "vue": "^3.5.13",
+    "@vueuse/core": "^14.1.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2",
+    "vue-tsc": "^2.2.0",
+    "sass": "^1.83.0"
+  }
+}

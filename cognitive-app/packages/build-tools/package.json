@@ -1,0 +1,48 @@
+{
+  "name": "@dintal/build-tools",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Build-time tools and configurations (Vite config, env utilities)",
+  "main": "dist/vite-config/index.js",
+  "types": "dist/vite-config/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/vite-config/index.d.ts",
+      "import": "./dist/vite-config/index.js"
+    },
+    "./vite-config": {
+      "types": "./dist/vite-config/index.d.ts",
+      "import": "./dist/vite-config/index.js"
+    },
+    "./vite-config/base": {
+      "types": "./dist/vite-config/base.d.ts",
+      "import": "./dist/vite-config/base.js"
+    },
+    "./vite-config/optimized": {
+      "types": "./dist/vite-config/optimized.d.ts",
+      "import": "./dist/vite-config/optimized.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc --build",
+    "rebuild": "rm -rf dist *.tsbuildinfo && tsc --build",
+    "type-check": "tsc --noEmit",
+    "clean": "rm -rf dist *.tsbuildinfo"
+  },
+  "peerDependencies": {
+    "@vitejs/plugin-vue": "^5.0.0",
+    "unocss": "^66.0.0",
+    "vite": "^6.0.0",
+    "vite-plugin-svg-icons": "^2.0.0",
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.1",
+    "typescript": "^5.7.2",
+    "unocss": "^66.5.6",
+    "vite": "^6.0.3",
+    "vite-plugin-svg-icons": "^2.0.1",
+    "vue": "^3.5.13"
+  }
+}
