@@ -21,9 +21,9 @@ type MetaModelSummary struct {
 // MetaModelDetailView 元模型详情视图 — 包含字段、引用、约束、实例统计
 type MetaModelDetailView struct {
 	schema.MetaModelDef
-	InstanceCount int              `json:"instance_count"`
-	Topology      []MetaRefEdge    `json:"topology"` // 引用拓扑中的出边 + 入边
-	Statistics    MetaModelStats   `json:"statistics"`
+	InstanceCount int            `json:"instance_count"`
+	Topology      []MetaRefEdge  `json:"topology"` // 引用拓扑中的出边 + 入边
+	Statistics    MetaModelStats `json:"statistics"`
 }
 
 // MetaRefEdge 元模型引用拓扑中的一条边
@@ -37,10 +37,10 @@ type MetaRefEdge struct {
 
 // MetaModelStats 当前本体中该元模型的统计信息
 type MetaModelStats struct {
-	Total       int            `json:"total"`
-	ByDomain    map[string]int `json:"by_domain,omitempty"`    // entity_type 按 cognitive_domain 分布
-	ByType      map[string]int `json:"by_type,omitempty"`      // logic 按 logic_type 分布
-	ByCategory  map[string]int `json:"by_category,omitempty"`  // 通用分类计数
+	Total      int            `json:"total"`
+	ByDomain   map[string]int `json:"by_domain,omitempty"`   // entity_type 按 cognitive_domain 分布
+	ByType     map[string]int `json:"by_type,omitempty"`     // logic 按 logic_type 分布
+	ByCategory map[string]int `json:"by_category,omitempty"` // 通用分类计数
 }
 
 // MetaModelTopology 完整的元模型引用拓扑图
@@ -235,9 +235,13 @@ func (p *Projector) buildStats(name string) MetaModelStats {
 		}
 	case "source_binding":
 		stats.ByCategory = make(map[string]int)
-		for _, et := range p.ontology.EntityTypes {
+		for etName, et := range p.ontology.EntityTypes {
 			for _, sb := range et.BoundSources {
-				stats.ByCategory[sb.ProviderType]++
+				binds := sb.BindsEntity
+				if binds == "" {
+					binds = etName
+				}
+				stats.ByCategory[binds]++
 			}
 		}
 	}

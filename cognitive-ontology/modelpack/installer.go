@@ -241,13 +241,13 @@ func writeSourceBindings(ctx context.Context, tx *sql.Tx, m *schema.OntologyMode
 	for ename, td := range m.EntityTypes {
 		for _, bs := range td.BoundSources {
 			_, err := tx.ExecContext(ctx,
-				`INSERT INTO source_binding_def (entity_type, binding_key, provider_type, binds_entity, descriptor, field_map, identity_map, schema_version)
-				 VALUES (?,?,?,?,?,?,?,?)
+				`INSERT INTO source_binding_def (entity_type, binding_key, binds_entity, descriptor, field_map, identity_map, schema_version)
+				 VALUES (?,?,?,?,?,?,?)
 				 ON DUPLICATE KEY UPDATE
-				   provider_type=VALUES(provider_type), binds_entity=VALUES(binds_entity),
+				   binds_entity=VALUES(binds_entity),
 				   descriptor=VALUES(descriptor), field_map=VALUES(field_map), identity_map=VALUES(identity_map),
 				   schema_version=VALUES(schema_version)`,
-				ename, bs.Key, bs.ProviderType, defaultStr(bs.BindsEntity, ename),
+				ename, bs.Key, defaultStr(bs.BindsEntity, ename),
 				mustJSON(bs.Descriptor), mustJSON(bs.FieldMap), mustJSON(bs.IdentityMap), version,
 			)
 			if err != nil {

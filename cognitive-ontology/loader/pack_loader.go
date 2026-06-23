@@ -135,6 +135,22 @@ func LoadPack(rootPath string) (*LoadedPack, error) {
 		}
 	}
 
+	// 加载 orchestrations（能力编排 — 线性管道串接 action block）
+	if manifest.OrchestrationsFile != "" {
+		bytes, err := os.ReadFile(filepath.Join(rootPath, manifest.OrchestrationsFile))
+		if err != nil {
+			return nil, fmt.Errorf("read orchestrations: %w", err)
+		}
+		if err := mergeOrchestrationsFile(bytes, model); err != nil {
+			return nil, fmt.Errorf("%s: %w", manifest.OrchestrationsFile, err)
+		}
+	}
+
+	// 编排引用的 block 必须是已声明的 action（闭合校验）
+	if err := checkOrchestrationBlocks(model); err != nil {
+		return nil, err
+	}
+
 	// 跨引用闭合校验
 	if err := checkCrossRefs(model); err != nil {
 		return nil, err
@@ -213,7 +229,9 @@ type rawEntity struct {
 	NLDefinition     string             `yaml:"natural_language_definition"`
 	Description      string             `yaml:"description"`
 	Identity         rawIdentity        `yaml:"identity"`
-	Lifecycle        any                `yaml:"lifecycle,omitempty"`
+	LifecycleState   string             `yaml:"lifecycle_state,omitempty"` // 类型成熟度: experimental/active/deprecated（缺省 experimental）
+	Lifecycle        any                `yaml:"lifecycle,omitempty"`       // 兼容旧 lifecycle: 块（保留解析，不再消费）
+	States           rawStates          `yaml:"states,omitempty"`          // 实例级 business_state 枚举声明
 	Invariants       []any              `yaml:"invariants,omitempty"`
 	Properties       map[string]rawProp `yaml:"properties"`
 	BoundSources     []rawBoundSource   `yaml:"bound_sources,omitempty"`
@@ -222,21 +240,30 @@ type rawEntity struct {
 	ConflictStrategy string             `yaml:"conflict_strategy,omitempty"`
 }
 
+type rawStates struct {
+	Values  []string `yaml:"values"`
+	Default string   `yaml:"default"`
+}
+
 type rawIdentity struct {
 	Fields        []string `yaml:"fields"`
 	MatchStrategy string   `yaml:"match_strategy,omitempty"`
 }
 
 type rawProp struct {
-	Type        string         `yaml:"type"`
-	Supply      rawSupply      `yaml:"supply,omitempty"`
-	Carrier     string         `yaml:"carrier,omitempty"`
-	Shape       string         `yaml:"shape,omitempty"`
-	Storage     string         `yaml:"storage,omitempty"`
-	Validation  *rawValidation `yaml:"validation,omitempty"`
-	Display     *rawDisplay    `yaml:"display,omitempty"`
-	Values      []string       `yaml:"values,omitempty"`
-	Description string         `yaml:"description,omitempty"`
+	Type         string         `yaml:"type"`
+	Supply       rawSupply      `yaml:"supply,omitempty"`
+	Carrier      string         `yaml:"carrier,omitempty"`
+	Shape        string         `yaml:"shape,omitempty"`
+	Storage      string         `yaml:"storage,omitempty"`
+	Validation   *rawValidation `yaml:"validation,omitempty"`
+	Display      *rawDisplay    `yaml:"display,omitempty"`
+	Values       []string       `yaml:"values,omitempty"`
+	Description  string         `yaml:"description,omitempty"`
+	SemanticRole string         `yaml:"semantic_role,omitempty"`
+	Searchable   bool           `yaml:"searchable,omitempty"`
+	Vectorized   bool           `yaml:"vectorized,omitempty"`
+	VectorIndex  string         `yaml:"vector_index,omitempty"`
 }
 
 type rawSupply struct {
@@ -245,12 +272,11 @@ type rawSupply struct {
 }
 
 type rawBoundSource struct {
-	Key          string            `yaml:"key"`
-	ProviderType string            `yaml:"provider_type"`
-	BindsEntity  string            `yaml:"binds_entity"`
-	Descriptor   map[string]string `yaml:"descriptor,omitempty"`
-	FieldMap     map[string]string `yaml:"field_map,omitempty"`
-	IdentityMap  map[string]string `yaml:"identity_map,omitempty"`
+	Key         string            `yaml:"key"`
+	BindsEntity string            `yaml:"binds_entity"`
+	Descriptor  map[string]string `yaml:"descriptor,omitempty"`
+	FieldMap    map[string]string `yaml:"field_map,omitempty"`
+	IdentityMap map[string]string `yaml:"identity_map,omitempty"`
 }
 
 type rawValidation struct {
@@ -277,7 +303,7 @@ func mergeEntitiesFile(b []byte, model *schema.OntologyModel, industry string, l
 		}
 		props := map[string]schema.PropertyDef{}
 		for pname, rp := range raw.Properties {
-			props[pname] = schema.PropertyDef{
+			pd := schema.PropertyDef{
 				Type:         rp.Type,
 				Required:     rp.Validation != nil && rp.Validation.Required,
 				Description:  rp.Description,
@@ -285,8 +311,14 @@ func mergeEntitiesFile(b []byte, model *schema.OntologyModel, industry string, l
 				Supply:       schema.SupplyDef{Kind: rp.Supply.Kind, Descriptor: rp.Supply.Descriptor},
 				Carrier:      rp.Carrier,
 				Shape:        rp.Shape,
+				SemanticRole: rp.SemanticRole,
+				Searchable:   rp.Searchable,
+				Vectorized:   rp.Vectorized,
+				VectorIndex:  rp.VectorIndex,
 				Validation:   convertValidation(rp.Validation),
 			}
+			pd.NormalizeSemanticRole()
+			props[pname] = pd
 		}
 		bound := make([]schema.SourceBindingDef, 0, len(raw.BoundSources))
 		for _, bs := range raw.BoundSources {
@@ -295,12 +327,11 @@ func mergeEntitiesFile(b []byte, model *schema.OntologyModel, industry string, l
 				binds = name // 默认绑定到声明它的实体
 			}
 			bound = append(bound, schema.SourceBindingDef{
-				Key:          bs.Key,
-				ProviderType: bs.ProviderType,
-				BindsEntity:  binds,
-				Descriptor:   bs.Descriptor,
-				FieldMap:     bs.FieldMap,
-				IdentityMap:  bs.IdentityMap,
+				Key:         bs.Key,
+				BindsEntity: binds,
+				Descriptor:  bs.Descriptor,
+				FieldMap:    bs.FieldMap,
+				IdentityMap: bs.IdentityMap,
 			})
 		}
 		et := schema.EntityTypeDef{
@@ -313,7 +344,10 @@ func mergeEntitiesFile(b []byte, model *schema.OntologyModel, industry string, l
 			Storage:          schema.StorageDef{Primary: raw.Storage["primary"], Attachments: raw.Storage["attachments"]},
 			ConflictStrategy: raw.ConflictStrategy,
 			CognitiveDomain:  raw.CognitiveDomain,
+			LifecycleState:   raw.LifecycleState,
+			States:           schema.EntityStatesDef{Values: raw.States.Values, Default: raw.States.Default},
 		}
+		et.NormalizeLifecycleState()
 		if et.Storage.Primary == "" {
 			et.Storage.Primary = "registry"
 		}
@@ -424,15 +458,17 @@ type actionsFile struct {
 }
 
 type rawAction struct {
-	ID           string         `yaml:"id"`
-	Name         string         `yaml:"name"`
-	Alias        string         `yaml:"alias,omitempty"`
-	ActionType   string         `yaml:"action_type,omitempty"`
-	OwnerModule  string         `yaml:"owner_module,omitempty"`
-	Description  string         `yaml:"description,omitempty"`
-	InputSchema  map[string]any `yaml:"input_schema,omitempty"`
-	OutputSchema map[string]any `yaml:"output_schema,omitempty"`
-	Routing      map[string]any `yaml:"routing,omitempty"`
+	ID           string              `yaml:"id"`
+	Name         string              `yaml:"name"`
+	Alias        string              `yaml:"alias,omitempty"`
+	ActionType   string              `yaml:"action_type,omitempty"`
+	OwnerModule  string              `yaml:"owner_module,omitempty"`
+	Description  string              `yaml:"description,omitempty"`
+	Instruction  string              `yaml:"instruction,omitempty"`
+	InputSchema  map[string]any      `yaml:"input_schema,omitempty"`
+	OutputSchema map[string]any      `yaml:"output_schema,omitempty"`
+	Routing      map[string]any      `yaml:"routing,omitempty"`
+	IO           *schema.ActionIODef `yaml:"io,omitempty"`
 }
 
 func mergeActionsFile(b []byte, model *schema.OntologyModel) error {
@@ -444,15 +480,20 @@ func mergeActionsFile(b []byte, model *schema.OntologyModel) error {
 		if a.ID == "" {
 			return fmt.Errorf("action missing id")
 		}
+		if a.IO != nil {
+			a.IO.NormalizeEvalKind()
+		}
 		model.Actions = append(model.Actions, schema.ActionDef{
 			ID:          a.ID,
 			Name:        a.Name,
 			Alias:       a.Alias,
 			Description: a.Description,
+			Instruction: a.Instruction,
 			SkillRef: schema.SkillRefDef{
 				SkillID:      a.ID,
 				RuntimeOwner: a.OwnerModule,
 			},
+			IO: a.IO,
 		})
 	}
 	return nil
@@ -494,6 +535,46 @@ func mergeCapabilitiesFile(b []byte, model *schema.OntologyModel) error {
 			return fmt.Errorf("capability missing id")
 		}
 		model.Capabilities = append(model.Capabilities, c)
+	}
+	return nil
+}
+
+// === orchestrations.yaml ===
+
+type orchestrationsFile struct {
+	Orchestrations []schema.OrchestrationDef `yaml:"orchestrations"`
+}
+
+func mergeOrchestrationsFile(b []byte, model *schema.OntologyModel) error {
+	var f orchestrationsFile
+	if err := yaml.Unmarshal(b, &f); err != nil {
+		return fmt.Errorf("parse: %w", err)
+	}
+	for _, o := range f.Orchestrations {
+		if o.ID == "" {
+			return fmt.Errorf("orchestration missing id")
+		}
+		if len(o.Pipeline) == 0 {
+			return fmt.Errorf("orchestration %q: pipeline is empty", o.ID)
+		}
+		o.Normalize()
+		model.Orchestrations = append(model.Orchestrations, o)
+	}
+	return nil
+}
+
+// checkOrchestrationBlocks 校验编排引用的 block 都是已声明的 action（闭合）。
+func checkOrchestrationBlocks(m *schema.OntologyModel) error {
+	actionIDs := make(map[string]struct{}, len(m.Actions))
+	for _, a := range m.Actions {
+		actionIDs[a.ID] = struct{}{}
+	}
+	for _, o := range m.Orchestrations {
+		for _, step := range o.Pipeline {
+			if _, ok := actionIDs[step.Block]; !ok {
+				return fmt.Errorf("orchestration %q: pipeline block %q not declared as action", o.ID, step.Block)
+			}
+		}
 	}
 	return nil
 }

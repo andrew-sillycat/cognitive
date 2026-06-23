@@ -24,11 +24,11 @@ func NewBindingStore(db *sql.DB) *BindingStore {
 // GetBinding 读单条；不存在返回 (nil, nil)。
 func (s *BindingStore) GetBinding(ctx context.Context, entityType, key string) (*schema.SourceBindingDef, error) {
 	row := s.db.QueryRowContext(ctx,
-		"SELECT binding_key,provider_type,binds_entity,descriptor,field_map,identity_map FROM source_binding_def WHERE entity_type=? AND binding_key=?",
+		"SELECT binding_key,binds_entity,descriptor,field_map,identity_map FROM source_binding_def WHERE entity_type=? AND binding_key=?",
 		entityType, key)
 	var b schema.SourceBindingDef
 	var desc, fm, im []byte
-	if err := row.Scan(&b.Key, &b.ProviderType, &b.BindsEntity, &desc, &fm, &im); err != nil {
+	if err := row.Scan(&b.Key, &b.BindsEntity, &desc, &fm, &im); err != nil {
 		if err == sql.ErrNoRows {
 			return nil, nil
 		}
@@ -43,7 +43,7 @@ func (s *BindingStore) GetBinding(ctx context.Context, entityType, key string) (
 // ListBindings 列出某实体全部 binding。
 func (s *BindingStore) ListBindings(ctx context.Context, entityType string) ([]*schema.SourceBindingDef, error) {
 	rows, err := s.db.QueryContext(ctx,
-		"SELECT binding_key,provider_type,binds_entity,descriptor,field_map,identity_map FROM source_binding_def WHERE entity_type=? ORDER BY binding_key",
+		"SELECT binding_key,binds_entity,descriptor,field_map,identity_map FROM source_binding_def WHERE entity_type=? ORDER BY binding_key",
 		entityType)
 	if err != nil {
 		return nil, err
@@ -53,7 +53,7 @@ func (s *BindingStore) ListBindings(ctx context.Context, entityType string) ([]*
 	for rows.Next() {
 		var b schema.SourceBindingDef
 		var desc, fm, im []byte
-		if err := rows.Scan(&b.Key, &b.ProviderType, &b.BindsEntity, &desc, &fm, &im); err != nil {
+		if err := rows.Scan(&b.Key, &b.BindsEntity, &desc, &fm, &im); err != nil {
 			return nil, err
 		}
 		unmarshalMap(desc, &b.Descriptor)
@@ -82,10 +82,10 @@ func (s *BindingStore) UpsertBinding(ctx context.Context, entityType, version, a
 	defer tx.Rollback()
 
 	if _, err := tx.ExecContext(ctx,
-		`INSERT INTO source_binding_def (entity_type,binding_key,provider_type,binds_entity,descriptor,field_map,identity_map,schema_version)
-		 VALUES (?,?,?,?,?,?,?,?)
-		 ON DUPLICATE KEY UPDATE provider_type=VALUES(provider_type),binds_entity=VALUES(binds_entity),descriptor=VALUES(descriptor),field_map=VALUES(field_map),identity_map=VALUES(identity_map),schema_version=VALUES(schema_version)`,
-		entityType, b.Key, b.ProviderType, defaultStr(b.BindsEntity, entityType),
+		`INSERT INTO source_binding_def (entity_type,binding_key,binds_entity,descriptor,field_map,identity_map,schema_version)
+		 VALUES (?,?,?,?,?,?,?)
+		 ON DUPLICATE KEY UPDATE binds_entity=VALUES(binds_entity),descriptor=VALUES(descriptor),field_map=VALUES(field_map),identity_map=VALUES(identity_map),schema_version=VALUES(schema_version)`,
+		entityType, b.Key, defaultStr(b.BindsEntity, entityType),
 		mustJSON(b.Descriptor), mustJSON(b.FieldMap), mustJSON(b.IdentityMap), version,
 	); err != nil {
 		return false, fmt.Errorf("binding upsert: write def: %w", err)

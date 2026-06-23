@@ -1,5 +1,7 @@
 package schema
 
+import "strings"
+
 // OntologyModel 本体顶层容器 — 一个行业领域的完整知识定义
 type OntologyModel struct {
 	Version          string                   `yaml:"version"`
@@ -17,16 +19,17 @@ type OntologyModel struct {
 	ModelVersions    []ModelVersionDef        `yaml:"model_versions,omitempty"`
 	IntentHints      *IntentHintsDef          `yaml:"intent_hints,omitempty"`
 	Capabilities     []CapabilityDef          `yaml:"capabilities,omitempty"`
+	Orchestrations   []OrchestrationDef       `yaml:"orchestrations,omitempty"`
 	Provenance       []ProvenanceEntry        `yaml:"provenance,omitempty"`
 }
 
 // ProvenanceEntry 知识追溯台账条目 — 一条 logic/action 由哪些原始材料支撑。
 // 通过 ref 与 LogicDef.Supply.Descriptor["provenance_ref"] 关联（PROV-<rule_id>）。
 type ProvenanceEntry struct {
-	Ref          string   `yaml:"ref" json:"ref"`                       // PROV-<rule_id>
-	RuleID       string   `yaml:"rule_id" json:"rule_id"`               // 关联的 logic/action id
-	SourceFiles  []string `yaml:"source_files" json:"source_files"`     // 印证文件（代表）
-	Universality string   `yaml:"universality" json:"universality"`     // 通用 / 单位特有
+	Ref          string   `yaml:"ref" json:"ref"`                                       // PROV-<rule_id>
+	RuleID       string   `yaml:"rule_id" json:"rule_id"`                               // 关联的 logic/action id
+	SourceFiles  []string `yaml:"source_files" json:"source_files"`                     // 印证文件（代表）
+	Universality string   `yaml:"universality" json:"universality"`                     // 通用 / 单位特有
 	VariantNote  string   `yaml:"variant_note,omitempty" json:"variant_note,omitempty"` // 变体/加强说明
 }
 
@@ -57,7 +60,7 @@ type GovernanceDef struct {
 
 // BusinessStateGovernance 业务状态治理约束
 type BusinessStateGovernance struct {
-	MaxValues      int `yaml:"max_values"`       // 硬上限，超过则加载报错
+	MaxValues      int `yaml:"max_values"`                // 硬上限，超过则加载报错
 	RecommendedMin int `yaml:"recommended_min,omitempty"` // 建议最少
 	RecommendedMax int `yaml:"recommended_max,omitempty"` // 建议最多（超过警告，不阻断）
 }
@@ -88,11 +91,11 @@ func DefaultRelationPropertiesGovernance() RelationPropertiesGovernance {
 // IntentHintsDef 意图识别配置 — 从 model_pack 加载，替代硬编码
 // 只描述本体语义下的候选意图和归因边界，不管理模型 provider、endpoint 或 retry。
 type IntentHintsDef struct {
-	OperationKeys   map[string]string  `yaml:"operation_keys,omitempty"`
-	SysMetaGlossary []SysMetaTermDef   `yaml:"sys_meta_glossary,omitempty"`
-	ConstraintPats  []string           `yaml:"constraint_patterns,omitempty"`
-	Intents         []IntentDef        `yaml:"intents,omitempty"`
-	MinConfidence   float64            `yaml:"min_confidence,omitempty"`
+	OperationKeys   map[string]string `yaml:"operation_keys,omitempty"`
+	SysMetaGlossary []SysMetaTermDef  `yaml:"sys_meta_glossary,omitempty"`
+	ConstraintPats  []string          `yaml:"constraint_patterns,omitempty"`
+	Intents         []IntentDef       `yaml:"intents,omitempty"`
+	MinConfidence   float64           `yaml:"min_confidence,omitempty"`
 }
 
 // SysMetaTermDef 系统元本体术语定义 — 描述框架固有概念（实体类型、关系、数据源等）。
@@ -114,25 +117,25 @@ type IntentDef struct {
 }
 
 type CapabilityDef struct {
-	ID    string `yaml:"id"`
-	Name  string `yaml:"name"`
-	Alias string `yaml:"alias,omitempty"`
+	ID           string `yaml:"id"`
+	Name         string `yaml:"name"`
+	Alias        string `yaml:"alias,omitempty"`
 	NLDefinition string `yaml:"natural_language_definition,omitempty"`
 
-	Activation   CapActivationDef     `yaml:"activation"`
-	Participants CapParticipantsDef   `yaml:"participants"`
-	ContextView  CapContextViewDef    `yaml:"context_view"`
-	Actions      []CapActionContract  `yaml:"action_contracts"`
-	Evidence     CapEvidenceSpec      `yaml:"evidence_spec"`
-	Learning     CapLearningConfig    `yaml:"learning"`
-	RuleSet      *RuleSetDef          `yaml:"rule_set,omitempty"` // 业务能力内嵌规则集
+	Activation   CapActivationDef    `yaml:"activation"`
+	Participants CapParticipantsDef  `yaml:"participants"`
+	ContextView  CapContextViewDef   `yaml:"context_view"`
+	Actions      []CapActionContract `yaml:"action_contracts"`
+	Evidence     CapEvidenceSpec     `yaml:"evidence_spec"`
+	Learning     CapLearningConfig   `yaml:"learning"`
+	RuleSet      *RuleSetDef         `yaml:"rule_set,omitempty"` // 业务能力内嵌规则集
 }
 
 // RuleSetDef 规则集 — 组织一组 LogicDef，内嵌于 CapabilityDef。
 // 规则集是业务能力的内部组织方式，不独立于 ontology 顶层。
 type RuleSetDef struct {
 	Version string   `yaml:"version,omitempty"` // 规则集版本
-	Rules   []string `yaml:"rules"`            // LogicDef.ID 列表
+	Rules   []string `yaml:"rules"`             // LogicDef.ID 列表
 }
 
 // EntityTypeDef 实体类型定义
@@ -151,7 +154,28 @@ type EntityTypeDef struct {
 	IntentVisibility string                 `yaml:"intent_visibility,omitempty"`
 	CognitiveDomain  string                 `yaml:"cognitive_domain,omitempty"`
 	States           EntityStatesDef        `yaml:"states,omitempty"`
+	LifecycleState   string                 `yaml:"lifecycle_state,omitempty"` // 类型级成熟度: experimental/active/deprecated（实例级 lifecycle 在 registry，二者同名不同层）
 	AnswerView       *AnswerViewDef         `yaml:"answer_view,omitempty"`
+}
+
+// EntityType lifecycle_state 常量 — 类型成熟度（管类型可见性/可依赖/可供业务能力）。
+// 注意：与 registry 包的实例级 LifecycleState 同名不同层——本字段描述 EntityType 类型成熟度，
+// registry.LifecycleState 描述单个 Entity 实例的生命周期。
+const (
+	EntityLifecycleExperimental = "experimental" // 试验中，可能变化（默认）
+	EntityLifecycleActive       = "active"       // 正式可用，稳定
+	EntityLifecycleDeprecated   = "deprecated"   // 已废弃
+)
+
+// NormalizeLifecycleState 归一类型级 lifecycle_state。
+// 空或非法值一律归 experimental（最保守默认：未声明的类型视为未成熟，不伪造成熟度）。
+func (e *EntityTypeDef) NormalizeLifecycleState() {
+	switch e.LifecycleState {
+	case EntityLifecycleActive, EntityLifecycleDeprecated, EntityLifecycleExperimental:
+		// 合法值保留
+	default:
+		e.LifecycleState = EntityLifecycleExperimental
+	}
 }
 
 // AnswerViewDef 答案输出契约 — 声明该对象在问答结果中如何被人看懂。
@@ -202,13 +226,69 @@ type PropertyDef struct {
 	Sortable     bool           `yaml:"sortable,omitempty"`
 	Vectorized   bool           `yaml:"vectorized,omitempty"`
 	VectorIndex  string         `yaml:"vector_index,omitempty"`
+	SemanticRole string         `yaml:"semantic_role,omitempty"` // 检索语义角色: lexical/embedding/lexical+embedding/none，收敛 Searchable/Vectorized 零散开关（见 [本体契约·语义检索与混合召回]）
 	Validation   *ValidationDef `yaml:"validation,omitempty"`
+}
+
+// semantic_role 常量 — 属性在检索中扮演的角色（声明侧，引擎据此派生索引）。
+const (
+	SemanticRoleNone      = "none"      // 不参与检索，纯业务字段（默认）
+	SemanticRoleLexical   = "lexical"   // 词法信号：精确/同义词命中 → L0 关键词索引（AC 自动机）
+	SemanticRoleEmbedding = "embedding" // 语义信号：向量相似度召回 → L2 向量索引
+)
+
+// HasLexical 该属性是否参与 L0 词法检索（含组合声明）。
+func (p PropertyDef) HasLexical() bool {
+	return roleContains(p.SemanticRole, SemanticRoleLexical)
+}
+
+// HasEmbedding 该属性是否参与 L2 语义检索（含组合声明）。
+func (p PropertyDef) HasEmbedding() bool {
+	return roleContains(p.SemanticRole, SemanticRoleEmbedding)
+}
+
+// NormalizeSemanticRole 把零散的旧检索开关（Vectorized/Searchable）归一到 semantic_role，
+// 向后兼容旧 pack（不强制迁移）。已显式声明 semantic_role 的以声明为准。
+//   - Vectorized=true  → 含 embedding
+//   - Searchable=true   → 含 lexical
+//
+// 归一后回写 Searchable/Vectorized 保持与 semantic_role 一致，供既有消费方（projection 等）继续读。
+func (p *PropertyDef) NormalizeSemanticRole() {
+	hasLex := roleContains(p.SemanticRole, SemanticRoleLexical) || p.Searchable
+	hasEmb := roleContains(p.SemanticRole, SemanticRoleEmbedding) || p.Vectorized
+
+	switch {
+	case hasLex && hasEmb:
+		p.SemanticRole = SemanticRoleLexical + "+" + SemanticRoleEmbedding
+	case hasLex:
+		p.SemanticRole = SemanticRoleLexical
+	case hasEmb:
+		p.SemanticRole = SemanticRoleEmbedding
+	default:
+		p.SemanticRole = SemanticRoleNone
+	}
+	// 回写旧开关，保持一致（既有 projection.oag 读 Vectorized/VectorIndex）
+	p.Searchable = hasLex
+	p.Vectorized = hasEmb
+}
+
+// roleContains 判断 semantic_role 声明（可能是 "lexical+embedding" 组合）是否含某角色。
+func roleContains(role, want string) bool {
+	if role == "" {
+		return false
+	}
+	for _, part := range strings.Split(role, "+") {
+		if strings.TrimSpace(part) == want {
+			return true
+		}
+	}
+	return false
 }
 
 // scope 常量
 const (
 	ScopeInstance = "instance" // 每个实例有独立值（默认）
-	ScopeType    = "type"     // 对该类型所有实例通用的知识
+	ScopeType     = "type"     // 对该类型所有实例通用的知识
 )
 
 // SemanticDef 语义身份 — 供 OAG 查询路由和认知中心展示
@@ -216,40 +296,40 @@ type SemanticDef struct {
 	Description     string   `yaml:"description"`                // [必填] 业务描述 — 这条认知在业务中代表什么
 	AIUsage         string   `yaml:"ai_usage,omitempty"`         // [可选] AI 用途 — Agent 拿这条认知做什么判断
 	Alias           string   `yaml:"alias"`                      // [必填] 中文别名
-	Aliases         []string `yaml:"aliases,omitempty"`           // [可选] 同义词/别名列表 — Intent Mapping 消费
+	Aliases         []string `yaml:"aliases,omitempty"`          // [可选] 同义词/别名列表 — Intent Mapping 消费
 	EmbeddingCached bool     `yaml:"embedding_cached,omitempty"` // [系统字段] 是否已缓存 embedding
 }
 
 // AssetMetaDef 文件资产集合的结构定义 — type=asset_set 时必填
 type AssetMetaDef struct {
-	MediaType     string             `yaml:"media_type"`               // image/document/audio_video
-	SubProperties []AssetSubPropDef  `yaml:"sub_properties"`           // 子属性定义（至少1项）
-	Convention    *AssetConventionDef `yaml:"convention,omitempty"`     // 存储约定
-	Pipeline      *AssetPipelineDef  `yaml:"pipeline,omitempty"`       // 预处理管线配置
+	MediaType     string              `yaml:"media_type"`           // image/document/audio_video
+	SubProperties []AssetSubPropDef   `yaml:"sub_properties"`       // 子属性定义（至少1项）
+	Convention    *AssetConventionDef `yaml:"convention,omitempty"` // 存储约定
+	Pipeline      *AssetPipelineDef   `yaml:"pipeline,omitempty"`   // 预处理管线配置
 }
 
 // AssetSubPropDef 资产集合的子属性（对应一个 tag/槽位）
 type AssetSubPropDef struct {
-	Key         string `yaml:"key"`                    // 子属性标识（如 front, contract），同时是文件名前缀
-	Label       string `yaml:"label"`                  // 中文标签
-	Description string `yaml:"description,omitempty"`  // 说明
-	Required    bool   `yaml:"required,omitempty"`     // 是否必填
+	Key         string `yaml:"key"`                   // 子属性标识（如 front, contract），同时是文件名前缀
+	Label       string `yaml:"label"`                 // 中文标签
+	Description string `yaml:"description,omitempty"` // 说明
+	Required    bool   `yaml:"required,omitempty"`    // 是否必填
 }
 
 // AssetConventionDef 存储路径约定
 type AssetConventionDef struct {
-	PathPattern    string   `yaml:"path_pattern,omitempty"`     // 如 /{source}/{entity_type}/{instance_id}/{key}/
-	FilePattern    string   `yaml:"file_pattern,omitempty"`     // 如 {key}.{ext}，伴随描述文件为 {key}.txt
-	MaxFilesPerKey int      `yaml:"max_files_per_key,omitempty"` // 每子属性上限，默认 1
-	MaxFileSize    string   `yaml:"max_file_size,omitempty"`    // 如 20MB
-	AcceptedFormats []string `yaml:"accepted_formats,omitempty"` // 如 [jpg, png, webp]
+	PathPattern     string   `yaml:"path_pattern,omitempty"`      // 如 /{source}/{entity_type}/{instance_id}/{key}/
+	FilePattern     string   `yaml:"file_pattern,omitempty"`      // 如 {key}.{ext}，伴随描述文件为 {key}.txt
+	MaxFilesPerKey  int      `yaml:"max_files_per_key,omitempty"` // 每子属性上限，默认 1
+	MaxFileSize     string   `yaml:"max_file_size,omitempty"`     // 如 20MB
+	AcceptedFormats []string `yaml:"accepted_formats,omitempty"`  // 如 [jpg, png, webp]
 }
 
 // AssetPipelineDef 预处理管线引用
 type AssetPipelineDef struct {
-	Template    string            `yaml:"template"`              // 管线模板标识（image_default/document_default/av_default）
-	Params      map[string]string `yaml:"params,omitempty"`      // 可覆盖参数
-	Schedule    *PipelineScheduleDef `yaml:"schedule,omitempty"` // 调度配置
+	Template string               `yaml:"template"`           // 管线模板标识（image_default/document_default/av_default）
+	Params   map[string]string    `yaml:"params,omitempty"`   // 可覆盖参数
+	Schedule *PipelineScheduleDef `yaml:"schedule,omitempty"` // 调度配置
 }
 
 // PipelineScheduleDef 管线调度
@@ -262,8 +342,8 @@ type PipelineScheduleDef struct {
 
 // AssetMediaType 常量
 const (
-	AssetMediaImage     = "image"
-	AssetMediaDocument  = "document"
+	AssetMediaImage      = "image"
+	AssetMediaDocument   = "document"
 	AssetMediaAudioVideo = "audio_video"
 )
 
@@ -276,15 +356,15 @@ const (
 
 // SupplyDef 来历轴 — 值/事理由谁供给,本质是变更权威。
 type SupplyDef struct {
-	Kind       string            `yaml:"kind"`                 // property: declared/sourced/derived/relational/stateful/none; logic: declared/expert/learned/sourced
-	Descriptor map[string]string `yaml:"descriptor,omitempty"` // 按 kind 取一支,一律是指针/值: declared_value/source_ref/logic_ref/relates_to/state_machine_ref 或 expert 归属字段
-	Schedule   *SupplyScheduleDef `yaml:"schedule,omitempty"`  // [P2] 调度声明 — 仅 kind=sourced 时有效
+	Kind       string             `yaml:"kind"`                 // property: declared/sourced/derived/relational/stateful/none; logic: declared/expert/learned/sourced
+	Descriptor map[string]string  `yaml:"descriptor,omitempty"` // 按 kind 取一支,一律是指针/值: declared_value/source_ref/logic_ref/relates_to/state_machine_ref 或 expert 归属字段
+	Schedule   *SupplyScheduleDef `yaml:"schedule,omitempty"`   // [P2] 调度声明 — 仅 kind=sourced 时有效
 }
 
 // SupplyScheduleDef 供给调度声明 — "多久刷一次"的业务期望
 type SupplyScheduleDef struct {
-	Frequency string `yaml:"frequency"`            // realtime/5min/15min/hourly/6h/daily/weekly
-	SyncMode  string `yaml:"sync_mode,omitempty"`  // incremental/full — 仅 shape=point 时有效
+	Frequency string `yaml:"frequency"`           // realtime/5min/15min/hourly/6h/daily/weekly
+	SyncMode  string `yaml:"sync_mode,omitempty"` // incremental/full — 仅 shape=point 时有效
 }
 
 // SupplyFrequency 常量
@@ -323,19 +403,12 @@ const (
 // SourceBindingDef 供给者元模型 — property.supply.descriptor.source_ref 指向它。
 // 把专家经验与 data API 统一成同一类对象。住在 EntityType.bound_sources[] 里。
 type SourceBindingDef struct {
-	Key          string            `yaml:"key" json:"key"`                     // [必填] 供给者标识
-	ProviderType string            `yaml:"provider_type" json:"provider_type"` // system/expert
-	BindsEntity  string            `yaml:"binds_entity" json:"binds_entity"`   // [必填] 绑定到恰好一个实体(单对象约束 I1/I2)
-	Descriptor   map[string]string `yaml:"descriptor,omitempty" json:"descriptor,omitempty"`
-	FieldMap     map[string]string `yaml:"field_map,omitempty" json:"field_map,omitempty"`       // 源字段 → 本实体属性 key(不得跨实体)
-	IdentityMap  map[string]string `yaml:"identity_map,omitempty" json:"identity_map,omitempty"` // 用哪些源字段认领本实体实例
+	Key         string            `yaml:"key" json:"key"`                   // [必填] 供给者标识
+	BindsEntity string            `yaml:"binds_entity" json:"binds_entity"` // [必填] 绑定到恰好一个实体(单对象约束 I1/I2)
+	Descriptor  map[string]string `yaml:"descriptor,omitempty" json:"descriptor,omitempty"`
+	FieldMap    map[string]string `yaml:"field_map,omitempty" json:"field_map,omitempty"`       // 源字段 → 本实体属性 key(不得跨实体)
+	IdentityMap map[string]string `yaml:"identity_map,omitempty" json:"identity_map,omitempty"` // 用哪些源字段认领本实体实例
 }
-
-// provider_type 常量
-const (
-	ProviderSystem = "system" // 系统源: connector_ref 接运行时 Connector
-	ProviderExpert = "expert" // 专家源: 值即经验, 来历是人
-)
 
 // ValidationDef 校验规则
 type ValidationDef struct {

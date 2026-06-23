@@ -165,6 +165,49 @@ type ActionDef struct {
 	Preconditions []string          `yaml:"preconditions,omitempty"`
 	Effects       []ActionEffectDef `yaml:"effects,omitempty"`
 	Governance    ActionGovernance  `yaml:"governance,omitempty"`
+	Instruction   string            `yaml:"instruction,omitempty"` // [可选] llm block 的 markdown 方法论正文 — 执行态由 dsl2skill 渲进 skill 指令
+	IO            *ActionIODef      `yaml:"io,omitempty"`          // block I/O 契约 — 供编排串接（output→input）；nil 表示非编排 block
+}
+
+// ActionIODef block 的输入/输出契约 + 执行定性 — 仿 Palantir AIP block。
+// 编排引擎据此串接（前一 block 的 output_schema 喂下一 block 的 input_schema），
+// 并据 eval_kind 决定是否允许 LLM（防幻觉的结构闸）。
+type ActionIODef struct {
+	Input    *ActionIOPort `yaml:"input,omitempty"`  // 吃什么
+	Output   *ActionIOPort `yaml:"output,omitempty"` // 吐什么
+	EvalKind string        `yaml:"eval_kind,omitempty"`
+}
+
+// ActionIOPort 一个 I/O 端口的类型声明（轻量命名引用 + 运行时 duck-typing，不引入完整 JSON Schema）。
+type ActionIOPort struct {
+	Type      string `yaml:"type,omitempty"`       // object/array/string（默认 object）
+	SchemaRef string `yaml:"schema_ref,omitempty"` // pack 内类型命名引用
+}
+
+// eval_kind 常量 — block 执行定性，决定是否允许 LLM。
+const (
+	ActionEvalDeterministic = "deterministic" // 确定性（规则/统计）— 引擎拒绝注入 LLM（默认）
+	ActionEvalLLM           = "llm"           // 归因判断 — 仅此类允许 LLM，且上下文隔离
+	ActionEvalValidate      = "validate"      // 输出校验（schema/证据）— 确定性，不碰 LLM
+)
+
+// NormalizeEvalKind 归一 eval_kind。空或非法值一律归 deterministic（最保守：
+// 漏标的 block 不许碰 LLM，防止幻觉从未声明的步骤泄漏进来）。
+func (io *ActionIODef) NormalizeEvalKind() {
+	if io == nil {
+		return
+	}
+	switch io.EvalKind {
+	case ActionEvalLLM, ActionEvalValidate, ActionEvalDeterministic:
+		// 合法值保留
+	default:
+		io.EvalKind = ActionEvalDeterministic
+	}
+}
+
+// IsLLM 该 block 是否被显式声明为 LLM 执行（唯一允许碰 LLM 的定性）。
+func (a ActionDef) IsLLM() bool {
+	return a.IO != nil && a.IO.EvalKind == ActionEvalLLM
 }
 
 type SkillRefDef struct {

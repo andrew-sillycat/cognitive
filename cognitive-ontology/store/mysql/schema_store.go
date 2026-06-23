@@ -155,7 +155,6 @@ func (s *SchemaStore) ListLogic(ctx context.Context) ([]*LogicDefRow, error) {
 type SourceBindingDefRow struct {
 	EntityType    string
 	BindingKey    string
-	ProviderType  string
 	BindsEntity   string
 	Descriptor    map[string]string
 	FieldMap      map[string]string
@@ -164,7 +163,7 @@ type SourceBindingDefRow struct {
 }
 
 func (s *SchemaStore) ListSourceBindings(ctx context.Context, entityType string) ([]*SourceBindingDefRow, error) {
-	rows, err := s.db.QueryContext(ctx, "SELECT entity_type,binding_key,provider_type,binds_entity,descriptor,field_map,identity_map,schema_version FROM source_binding_def WHERE entity_type=?", entityType)
+	rows, err := s.db.QueryContext(ctx, "SELECT entity_type,binding_key,binds_entity,descriptor,field_map,identity_map,schema_version FROM source_binding_def WHERE entity_type=?", entityType)
 	if err != nil {
 		return nil, err
 	}
@@ -173,7 +172,7 @@ func (s *SchemaStore) ListSourceBindings(ctx context.Context, entityType string)
 	for rows.Next() {
 		var r SourceBindingDefRow
 		var desc, fm, im []byte
-		rows.Scan(&r.EntityType, &r.BindingKey, &r.ProviderType, &r.BindsEntity, &desc, &fm, &im, &r.SchemaVersion)
+		rows.Scan(&r.EntityType, &r.BindingKey, &r.BindsEntity, &desc, &fm, &im, &r.SchemaVersion)
 		if len(desc) > 0 {
 			json.Unmarshal(desc, &r.Descriptor)
 		}

@@ -109,7 +109,7 @@ func TestValidateModel_FieldMapOutOfBounds(t *testing.T) {
 				IdentityFields: []string{"code"},
 				Properties:     map[string]schema.PropertyDef{"code": {Type: "string"}},
 				BoundSources: []schema.SourceBindingDef{
-					{Key: "crm", ProviderType: schema.ProviderSystem, BindsEntity: "Dealer",
+					{Key: "crm", BindsEntity: "Dealer",
 						FieldMap: map[string]string{"src_code": "code", "src_extra": "nonexistent_prop"}},
 				},
 			},
@@ -129,11 +129,10 @@ func TestValidateMapping_LocationIsFieldPrecise(t *testing.T) {
 		Properties:     map[string]schema.PropertyDef{"code": {Type: "string"}},
 	}
 	binding := &schema.SourceBindingDef{
-		Key:          "crm",
-		ProviderType: schema.ProviderSystem,
-		BindsEntity:  "Dealer",
-		FieldMap:     map[string]string{"src_extra": "nonexistent_prop"},
-		IdentityMap:  map[string]string{"src_code": "name"}, // 不覆盖 identity field code
+		Key:         "crm",
+		BindsEntity: "Dealer",
+		FieldMap:    map[string]string{"src_extra": "nonexistent_prop"},
+		IdentityMap: map[string]string{"src_code": "name"}, // 不覆盖 identity field code
 	}
 	r := ValidateMapping("Dealer", et, binding)
 
@@ -149,23 +148,19 @@ func TestValidateMapping_LocationIsFieldPrecise(t *testing.T) {
 	}
 }
 
-func TestValidateMapping_ProviderAndCrossEntityLocations(t *testing.T) {
+func TestValidateMapping_CrossEntityLocation(t *testing.T) {
 	et := &schema.EntityTypeDef{
 		IdentityFields: []string{"code"},
 		Properties:     map[string]schema.PropertyDef{"code": {Type: "string"}},
 	}
 	binding := &schema.SourceBindingDef{
-		Key:          "crm",
-		ProviderType: "bogus",
-		BindsEntity:  "OtherEntity",
+		Key:         "crm",
+		BindsEntity: "OtherEntity",
 	}
 	r := ValidateMapping("Dealer", et, binding)
 	locByCode := map[string]string{}
 	for _, i := range r.Issues {
 		locByCode[i.Code] = i.Location
-	}
-	if got, want := locByCode["binding.provider_invalid"], "entity.Dealer.bound_source.crm.provider_type"; got != want {
-		t.Fatalf("provider_invalid location: got %q want %q", got, want)
 	}
 	if got, want := locByCode["binding.cross_entity"], "entity.Dealer.bound_source.crm.binds_entity"; got != want {
 		t.Fatalf("cross_entity location: got %q want %q", got, want)

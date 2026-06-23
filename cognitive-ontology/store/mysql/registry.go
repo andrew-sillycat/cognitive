@@ -18,18 +18,20 @@ func NewRegistryStore(db *sql.DB) *RegistryStore {
 }
 
 func (s *RegistryStore) Get(ctx context.Context, id string) (*registry.Entity, error) {
-	row := s.db.QueryRowContext(ctx, "SELECT id,entity_type,tenant_id,identity_fields,props,lifecycle_state,sync_state,business_state,schema_version FROM entity WHERE id=?", id)
+	row := s.db.QueryRowContext(ctx, "SELECT id,entity_type,tenant_id,identity_fields,props,lifecycle_state,sync_state,business_state,schema_version,oss_refs,rag_refs FROM entity WHERE id=?", id)
 	return scanEntity(row)
 }
 
 func (s *RegistryStore) Put(ctx context.Context, e *registry.Entity) error {
 	identity, _ := json.Marshal(e.IdentityFields)
 	props, _ := json.Marshal(e.Props)
+	ossRefs, _ := json.Marshal(e.OSSRefs)
+	ragRefs, _ := json.Marshal(e.RagRefs)
 	_, err := s.db.ExecContext(ctx,
-		`INSERT INTO entity (id,entity_type,tenant_id,identity_fields,props,lifecycle_state,sync_state,business_state,schema_version)
-		 VALUES (?,?,?,?,?,?,?,?,?)
-		 ON DUPLICATE KEY UPDATE props=VALUES(props),lifecycle_state=VALUES(lifecycle_state),sync_state=VALUES(sync_state),business_state=VALUES(business_state),schema_version=VALUES(schema_version)`,
-		e.ID, e.EntityType, e.TenantID, identity, props, e.LifecycleState, e.SyncState, e.BusinessState, e.SchemaVersion)
+		`INSERT INTO entity (id,entity_type,tenant_id,identity_fields,props,lifecycle_state,sync_state,business_state,schema_version,oss_refs,rag_refs)
+		 VALUES (?,?,?,?,?,?,?,?,?,?,?)
+		 ON DUPLICATE KEY UPDATE props=VALUES(props),lifecycle_state=VALUES(lifecycle_state),sync_state=VALUES(sync_state),business_state=VALUES(business_state),schema_version=VALUES(schema_version),oss_refs=VALUES(oss_refs),rag_refs=VALUES(rag_refs)`,
+		e.ID, e.EntityType, e.TenantID, identity, props, e.LifecycleState, e.SyncState, e.BusinessState, e.SchemaVersion, ossRefs, ragRefs)
 	return err
 }
 
@@ -43,7 +45,7 @@ func (s *RegistryStore) FindByIdentity(ctx context.Context, entityType string, i
 }
 
 func (s *RegistryStore) Query(ctx context.Context, filter registry.EntityFilter) ([]*registry.Entity, error) {
-	q := "SELECT id,entity_type,tenant_id,identity_fields,props,lifecycle_state,sync_state,business_state,schema_version FROM entity WHERE 1=1"
+	q := "SELECT id,entity_type,tenant_id,identity_fields,props,lifecycle_state,sync_state,business_state,schema_version,oss_refs,rag_refs FROM entity WHERE 1=1"
 	var args []any
 	if filter.EntityType != "" {
 		q += " AND entity_type=?"
@@ -153,13 +155,16 @@ func (s *RegistryStore) QueryRelations(ctx context.Context, filter registry.Rela
 func scanEntity(row *sql.Row) (*registry.Entity, error) {
 	var e registry.Entity
 	var identityJSON, propsJSON []byte
+	var ossRefsJSON, ragRefsJSON []byte
 	var bizState sql.NullString
-	err := row.Scan(&e.ID, &e.EntityType, &e.TenantID, &identityJSON, &propsJSON, &e.LifecycleState, &e.SyncState, &bizState, &e.SchemaVersion)
+	err := row.Scan(&e.ID, &e.EntityType, &e.TenantID, &identityJSON, &propsJSON, &e.LifecycleState, &e.SyncState, &bizState, &e.SchemaVersion, &ossRefsJSON, &ragRefsJSON)
 	if err != nil {
 		return nil, err
 	}
 	json.Unmarshal(identityJSON, &e.IdentityFields)
 	json.Unmarshal(propsJSON, &e.Props)
+	json.Unmarshal(ossRefsJSON, &e.OSSRefs)
+	json.Unmarshal(ragRefsJSON, &e.RagRefs)
 	e.BusinessState = bizState.String
 	return &e, nil
 }
@@ -167,13 +172,16 @@ func scanEntity(row *sql.Row) (*registry.Entity, error) {
 func scanEntityRows(rows *sql.Rows) (*registry.Entity, error) {
 	var e registry.Entity
 	var identityJSON, propsJSON []byte
+	var ossRefsJSON, ragRefsJSON []byte
 	var bizState sql.NullString
-	err := rows.Scan(&e.ID, &e.EntityType, &e.TenantID, &identityJSON, &propsJSON, &e.LifecycleState, &e.SyncState, &bizState, &e.SchemaVersion)
+	err := rows.Scan(&e.ID, &e.EntityType, &e.TenantID, &identityJSON, &propsJSON, &e.LifecycleState, &e.SyncState, &bizState, &e.SchemaVersion, &ossRefsJSON, &ragRefsJSON)
 	if err != nil {
 		return nil, err
 	}
 	json.Unmarshal(identityJSON, &e.IdentityFields)
 	json.Unmarshal(propsJSON, &e.Props)
+	json.Unmarshal(ossRefsJSON, &e.OSSRefs)
+	json.Unmarshal(ragRefsJSON, &e.RagRefs)
 	e.BusinessState = bizState.String
 	return &e, nil
 }

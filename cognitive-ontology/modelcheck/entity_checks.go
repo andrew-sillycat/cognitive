@@ -113,7 +113,6 @@ func checkPropertySupply(ename string, et *schema.EntityTypeDef, logicIDs map[st
 // 声明式映射编辑器逐项红框高亮（I-007）。形态：
 //
 //	entity.{E}.bound_source.{key}                       binding 级（key 缺失时退化为 entity.{E}）
-//	entity.{E}.bound_source.{key}.provider_type         provider_type 字段
 //	entity.{E}.bound_source.{key}.binds_entity          binds_entity 字段
 //	entity.{E}.bound_source.{key}.field_map.{src}       field_map 某源字段行
 //	entity.{E}.bound_source.{key}.identity_map.{idf}    identity_map 某目标 identity 字段
@@ -122,11 +121,6 @@ func checkBoundSources(ename string, et *schema.EntityTypeDef, r *ModelValidatio
 		loc := fmt.Sprintf("entity.%s.bound_source.%s", ename, bs.Key)
 		if bs.Key == "" {
 			r.add(SeverityError, "binding.key_missing", "entity."+ename, "bound_source key is required")
-		}
-		switch bs.ProviderType {
-		case "", schema.ProviderSystem, schema.ProviderExpert:
-		default:
-			r.add(SeverityError, "binding.provider_invalid", loc+".provider_type", "provider_type %q must be system or expert", bs.ProviderType)
 		}
 		// 单对象约束：binds_entity 必须等于属主实体（空视为默认绑定到属主，合法）。
 		if bs.BindsEntity != "" && bs.BindsEntity != ename {

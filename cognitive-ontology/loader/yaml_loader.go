@@ -23,10 +23,24 @@ func Parse(data []byte) (*schema.OntologyModel, error) {
 	if err := yaml.Unmarshal(data, &model); err != nil {
 		return nil, fmt.Errorf("parse ontology yaml: %w", err)
 	}
+	normalizeModel(&model)
 	if err := validate(&model); err != nil {
 		return nil, err
 	}
 	return &model, nil
+}
+
+// normalizeModel 加载后归一：把零散的检索开关（Vectorized/Searchable）收敛到 semantic_role，
+// 向后兼容旧 pack。map 值是拷贝，归一后写回。
+func normalizeModel(m *schema.OntologyModel) {
+	for etName, et := range m.EntityTypes {
+		et.NormalizeLifecycleState()
+		for pName, prop := range et.Properties {
+			prop.NormalizeSemanticRole()
+			et.Properties[pName] = prop
+		}
+		m.EntityTypes[etName] = et
+	}
 }
 
 // validate 校验模型包自身的合法性

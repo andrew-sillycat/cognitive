@@ -333,7 +333,6 @@ func sourceBindingMetaDef() MetaModelDef {
 		Category:    MetaCategoryAuxiliary,
 		Fields: []MetaFieldDef{
 			{Name: "key", Alias: "标识", Type: "string", Required: true, Description: "供给者标识(如 crm_api, erp_db)"},
-			{Name: "provider_type", Alias: "供给者类型", Type: "enum", Required: true, Description: "系统源还是专家源", EnumValues: []string{"system", "expert"}},
 			{Name: "binds_entity", Alias: "绑定实体", Type: "string", Required: true, Description: "绑定到哪个实体类型", RefTarget: "entity_type"},
 			{Name: "field_map", Alias: "字段映射", Type: "map", Required: false, Description: "源字段→本实体属性key的映射"},
 			{Name: "identity_map", Alias: "身份映射", Type: "map", Required: false, Description: "用哪些源字段认领本实体实例"},
@@ -343,7 +342,6 @@ func sourceBindingMetaDef() MetaModelDef {
 		},
 		Constraints: []string{
 			"field_map 的 value 必须是 binds_entity 的 properties key — 不得跨实体",
-			"provider_type=system 时 descriptor 应包含 connector_ref 接运行时 Connector",
 			"一个 SourceBinding 只能绑定一个实体(单对象约束)",
 			"这是 Workspace 数据层(技术元数据) 与 Harvest 本体层(业务聚合) 的桥梁",
 		},
