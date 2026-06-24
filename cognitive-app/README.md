@@ -57,3 +57,5 @@ pnpm test
 - `packages/debug-panel`：`capacitor-plugin-safe-area` 找不到（源仓仅由 `apps/mobile` 声明并被 hoist，本仓已裁掉 mobile 故无 hoist）
 
 这两类与认知中心无关，且修复需改动 `@dintal/*` 包源码（违反抽离红线"不改包内源码"）。认知中心交付物 web-pc 不依赖这些模块，不受影响。
+
+**`pnpm test` 暂不可用（待补）：** 抽离裁剪根 `package.json` 时 `vitest` 被一并移除，根 `test` 脚本（`vitest`）当前为悬空命令。web-pc 本身无测试文件，故无实际影响；如需恢复 `pnpm test`，将 `vitest` 加回根 `devDependencies` 即可（源仓根有此依赖）。
