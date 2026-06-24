@@ -39,3 +39,21 @@ pnpm lint:fix
 pnpm type-check
 pnpm test
 ```
+
+## 验证状态与已知 gap
+
+**交付物（认知中心 web-pc）全绿：**
+
+- `pnpm --filter @dintal/web-pc type-check` 通过（vue-tsc 无错误）
+- `pnpm build:prod:web-pc` 产出 `apps/web-pc/dist/`（含 index.html + assets）
+- 本地 FileServer 冒烟：`/` 与 JS entry 均 200，hash 路由子路由刷新不 404
+- `pnpm lint:fix` 无需修复
+
+**已知 gap（pre-existing 源仓债务，非本次抽离引入）：**
+
+根仓 `pnpm type-check`（`pnpm -r --parallel type-check`）在 `packages/shared` 与 `packages/debug-panel` 报错，与源仓 `dintal-app` 完全一致：
+
+- `packages/shared`：`native-tts`、`bluetooth-headset` 模块找不到（源仓 `plugins/native-tts`、移动端专用插件，本仓未搬 plugins/，且源仓同样报错）
+- `packages/debug-panel`：`capacitor-plugin-safe-area` 找不到（源仓仅由 `apps/mobile` 声明并被 hoist，本仓已裁掉 mobile 故无 hoist）
+
+这两类与认知中心无关，且修复需改动 `@dintal/*` 包源码（违反抽离红线"不改包内源码"）。认知中心交付物 web-pc 不依赖这些模块，不受影响。
