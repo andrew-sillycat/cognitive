@@ -1773,3 +1773,134 @@ export interface EntityWorkbenchProjectionContract {
     template_count: number
   }
 }
+
+// --- T-025: Model Pack Loading ---
+
+/** 装载状态：后端判定，前端只展示（不自己判）。spec §4/§7 */
+export const LoadStatusEnum = {
+  NativeCompatible: 'native_compatible',
+  Converted: 'converted',
+  Unloadable: 'unloadable'
+} as const
+export type LoadStatus = (typeof LoadStatusEnum)[keyof typeof LoadStatusEnum]
+
+/** 兼容性缺口项（后端转换时标注）。spec §6 */
+export interface ModelPackGapContract {
+  field: string
+  reason: string
+}
+
+/** 本地包列表项 — GET /api/cognitive/model-packs。load_status 由后端判定。spec §6 */
+export interface ModelPackItemContract {
+  id: string
+  name: string
+  version: string
+  metamodel_epoch: string
+  load_status: LoadStatus
+  gaps: ModelPackGapContract[]
+  reason?: string
+  stats: {
+    entities: number | null
+    capabilities: number | null
+    orchestrations: number | null
+  }
+}
+
+export interface ModelPackListContract {
+  items: ModelPackItemContract[]
+  total: number
+}
+
+/** 当前 active 包 — GET /api/cognitive/model-packs/active。spec §6 */
+export interface ModelPackActiveContract {
+  id: string
+  name: string
+  version: string
+  metamodel_epoch: string
+  activated_at: string | null
+  stats: {
+    entities: number | null
+    relations: number | null
+    rules: number | null
+    orchestrations: number | null
+  }
+}
+
+/** 导入请求 — POST /api/cognitive/model-packs/import (multipart 或 {path})。spec §6 */
+export interface ModelPackImportRequest {
+  path?: string
+}
+
+/** 导入结果 — POST /api/cognitive/model-packs/import。load_status 由后端判定。spec §6 */
+export interface ModelPackImportResponse {
+  load_status: LoadStatus
+  gaps: ModelPackGapContract[]
+  converted_from?: string
+  reason?: string
+  pack_id?: string
+  name?: string
+  version?: string
+}
+
+/** 导出范围 — GET /api/cognitive/model-packs/{id}/export?scope=。spec §6 */
+export const ExportScopeEnum = {
+  Full: 'full',
+  Declarative: 'declarative',
+  Manifest: 'manifest'
+} as const
+export type ExportScope = (typeof ExportScopeEnum)[keyof typeof ExportScopeEnum]
+
+/** 切换 active 请求 — POST /api/cognitive/model-packs/active。spec §6 */
+export interface ModelPackSwitchRequest {
+  pack_id: string
+}
+
+/** 重载核对清单项状态 — GET /api/cognitive/model-packs/active/verify。spec §6 */
+export const VerifyItemStatusEnum = {
+  Pass: 'pass',
+  Fail: 'fail',
+  Wait: 'wait'
+} as const
+export type VerifyItemStatus = (typeof VerifyItemStatusEnum)[keyof typeof VerifyItemStatusEnum]
+
+export interface ModelPackVerifyItemContract {
+  item: string
+  status: VerifyItemStatus
+  detail: string
+}
+
+export interface ModelPackVerifyResultContract {
+  items: ModelPackVerifyItemContract[]
+}
+
+/** 前后 diff — GET /api/cognitive/model-packs/diff?from=&to=。spec §6 */
+export interface ModelPackDiffRowContract {
+  dimension: string
+  from_value: string | null
+  to_value: string | null
+  note: string | null
+}
+
+export interface ModelPackDiffContract {
+  from_id: string
+  to_id: string
+  rows: ModelPackDiffRowContract[]
+}
+
+/** 缓存复位 — POST /api/cognitive/model-packs/cache/invalidate。spec §6 */
+export const CacheScopeEnum = {
+  Ontology: 'ontology',
+  Capability: 'capability',
+  All: 'all'
+} as const
+export type CacheScope = (typeof CacheScopeEnum)[keyof typeof CacheScopeEnum]
+
+export interface ModelPackCacheInvalidateRequest {
+  scope: CacheScope
+}
+
+export interface ModelPackCacheInvalidateResponse {
+  scope: CacheScope
+  invalidated_at: string
+  message: string
+}

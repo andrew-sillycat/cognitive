@@ -35,6 +35,11 @@ const routes: RouteRecordRaw[] = [
         component: () => import('@/features/cognitive/views/MetaGovernanceView.vue')
       },
       {
+        path: 'model-pack-loading',
+        name: 'CognitiveModelPackLoading',
+        component: () => import('@/features/cognitive/views/ModelPackLoadingView.vue')
+      },
+      {
         path: 'ai-foundation',
         name: 'CognitiveAiFoundation',
         component: () => import('@/features/cognitive/views/AiFoundationView.vue')

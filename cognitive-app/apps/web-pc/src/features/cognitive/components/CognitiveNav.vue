@@ -16,6 +16,12 @@
       <span class="nav-icon" aria-hidden="true">⟴</span>
       <span class="nav-label">{{ t('cognitive.nav.metaGovernance') }}</span>
     </router-link>
+    <router-link
+      :to="{ name: 'CognitiveModelPackLoading' }"
+      :class="['nav-item', { active: isActive('CognitiveModelPackLoading') }]">
+      <span class="nav-icon" aria-hidden="true">▣</span>
+      <span class="nav-label">{{ t('cognitive.nav.modelPackLoading') }}</span>
+    </router-link>
 
     <!-- 业务语义 -->
     <div class="nav-zone">
