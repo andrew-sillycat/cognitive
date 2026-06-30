@@ -21,7 +21,30 @@ type OntologyModel struct {
 	Capabilities     []CapabilityDef          `yaml:"capabilities,omitempty"`
 	Orchestrations   []OrchestrationDef       `yaml:"orchestrations,omitempty"`
 	Provenance       []ProvenanceEntry        `yaml:"provenance,omitempty"`
+	Dictionaries     []DictionaryDef          `yaml:"dictionaries,omitempty"` // 术语库受控编码表(每包自带一份) — 见 [本体契约/术语库整改]
 }
+
+// DictionaryDef 受控编码表 — 如行政区划码、证件类型、状态码。
+// 字典随模型包加载,公共字典每包各 copy 一份(平台就简,不做共享层)。
+type DictionaryDef struct {
+	Key     string         `yaml:"key" json:"key"`     // 标识,如 admin_division_code
+	Alias   string         `yaml:"alias" json:"alias"` // 中文名,如 行政区划码
+	Entries []DictEntryDef `yaml:"entries,omitempty" json:"entries,omitempty"`
+}
+
+// DictEntryDef 单条字典值。废弃 code 标 deprecated 不物理删,保留历史。
+type DictEntryDef struct {
+	Code    string `yaml:"code" json:"code"`                           // 110000
+	Label   string `yaml:"label" json:"label"`                         // 北京市
+	Meaning string `yaml:"meaning,omitempty" json:"meaning,omitempty"` // 直辖市
+	State   string `yaml:"state,omitempty" json:"state,omitempty"`     // active(默认) / deprecated
+}
+
+// 字典值状态常量
+const (
+	DictEntryActive     = "active"     // 启用(默认)
+	DictEntryDeprecated = "deprecated" // 废弃(保留历史,不物理删)
+)
 
 // ProvenanceEntry 知识追溯台账条目 — 一条 logic/action 由哪些原始材料支撑。
 // 通过 ref 与 LogicDef.Supply.Descriptor["provenance_ref"] 关联（PROV-<rule_id>）。
@@ -293,11 +316,32 @@ const (
 
 // SemanticDef 语义身份 — 供 OAG 查询路由和认知中心展示
 type SemanticDef struct {
-	Description     string   `yaml:"description"`                // [必填] 业务描述 — 这条认知在业务中代表什么
+	Description     string   `yaml:"description"`                // [必填] 业务描述 — 这条认知在业务中代表什么（术语库释义复用此字段）
 	AIUsage         string   `yaml:"ai_usage,omitempty"`         // [可选] AI 用途 — Agent 拿这条认知做什么判断
 	Alias           string   `yaml:"alias"`                      // [必填] 中文别名
-	Aliases         []string `yaml:"aliases,omitempty"`          // [可选] 同义词/别名列表 — Intent Mapping 消费
+	Aliases         []string `yaml:"aliases,omitempty"`          // [可选] 同义词/别名列表 — Intent Mapping 消费（术语库同义词复用此字段）
 	EmbeddingCached bool     `yaml:"embedding_cached,omitempty"` // [系统字段] 是否已缓存 embedding
+
+	// ── 术语库(Glossary)增强字段 ── 见 [本体契约/术语库整改]
+	Usage          string `yaml:"usage,omitempty"`           // [可选] 口径/坑/边界（markdown）— "用这个词要注意什么"
+	NormalizeState string `yaml:"normalize_state,omitempty"` // [可选] 归一状态: active(默认) / pending_merge(别名挂多候选标准词,待归一)
+	Category       string `yaml:"category,omitempty"`        // [可选] 术语分类节点 key — Phase 1 自由字符串,后续接统一分类骨架
+}
+
+// 术语归一状态常量
+const (
+	NormalizeStateActive       = "active"        // 已归一(默认)
+	NormalizeStatePendingMerge = "pending_merge" // 待归一: 一个别名挂多个候选标准词
+)
+
+// NormalizeSemanticState 归一 normalize_state。空或非法值一律归 active。
+func (s *SemanticDef) NormalizeSemanticState() {
+	switch s.NormalizeState {
+	case NormalizeStateActive, NormalizeStatePendingMerge:
+		// 合法值保留
+	default:
+		s.NormalizeState = NormalizeStateActive
+	}
 }
 
 // AssetMetaDef 文件资产集合的结构定义 — type=asset_set 时必填

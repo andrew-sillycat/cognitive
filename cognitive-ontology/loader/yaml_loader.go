@@ -37,9 +37,27 @@ func normalizeModel(m *schema.OntologyModel) {
 		et.NormalizeLifecycleState()
 		for pName, prop := range et.Properties {
 			prop.NormalizeSemanticRole()
+			if prop.Semantic != nil {
+				prop.Semantic.NormalizeSemanticState()
+			}
 			et.Properties[pName] = prop
 		}
 		m.EntityTypes[etName] = et
+	}
+	normalizeDictionaries(m)
+}
+
+// normalizeDictionaries 归一字典值状态：空或非法 state 一律归 active。
+func normalizeDictionaries(m *schema.OntologyModel) {
+	for di := range m.Dictionaries {
+		for ei := range m.Dictionaries[di].Entries {
+			switch m.Dictionaries[di].Entries[ei].State {
+			case schema.DictEntryActive, schema.DictEntryDeprecated:
+				// 合法值保留
+			default:
+				m.Dictionaries[di].Entries[ei].State = schema.DictEntryActive
+			}
+		}
 	}
 }
 
@@ -57,6 +75,34 @@ func validate(m *schema.OntologyModel) error {
 	for name, et := range m.EntityTypes {
 		if err := validateEntityType(name, &et); err != nil {
 			return err
+		}
+	}
+	if err := validateDictionaries(m); err != nil {
+		return err
+	}
+	return nil
+}
+
+// validateDictionaries 校验字典：key 必填、字典内 code 唯一。
+func validateDictionaries(m *schema.OntologyModel) error {
+	seenDict := map[string]struct{}{}
+	for _, d := range m.Dictionaries {
+		if d.Key == "" {
+			return fmt.Errorf("dictionary: key is required")
+		}
+		if _, dup := seenDict[d.Key]; dup {
+			return fmt.Errorf("dictionary %q: duplicate dictionary key", d.Key)
+		}
+		seenDict[d.Key] = struct{}{}
+		seenCode := map[string]struct{}{}
+		for _, e := range d.Entries {
+			if e.Code == "" {
+				return fmt.Errorf("dictionary %q: entry code is required", d.Key)
+			}
+			if _, dup := seenCode[e.Code]; dup {
+				return fmt.Errorf("dictionary %q: duplicate code %q", d.Key, e.Code)
+			}
+			seenCode[e.Code] = struct{}{}
 		}
 	}
 	return nil
