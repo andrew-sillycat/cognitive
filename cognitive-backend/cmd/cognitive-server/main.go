@@ -18,14 +18,18 @@ import (
 	"path/filepath"
 	"sort"
 	"strings"
+	"time"
 
 	_ "github.com/go-sql-driver/mysql"
 	"gopkg.in/yaml.v3"
 
 	"dintal.io/harvest/cognitive"
+	datasupplyinfra "dintal.io/harvest/cognitive/datasupply/infrastructure"
 	"dintal.io/harvest/cognitive/mcp"
 	"dintal.io/harvest/cognitive/recommend"
 	"dintal.io/harvest/cognitive/transport"
+	"dintal.io/harvest/collector"
+	"dintal.io/harvest/jobcenter"
 	"dintal.io/harvest/intent"
 	"dintal.io/harvest/internal/demo/provider"
 	"dintal.io/harvest/observability/agentops"
@@ -484,6 +488,34 @@ func main() {
 		ObjectGateway: objectGateway,
 	})
 	mux.Handle("/mcp", mcpServer)
+
+	// 作业中心（T-028）+ 文件目录采集器：自底向上四块地基的装配。
+	// 注入点现状：TaxonomyProvider←GetTaxonomy、LLMProfiler←chatClient 接真实现；
+	// FileLister/StructuredParser 待 OBS connector，先用 unconfigured（路由在、profile fail-closed）。
+	jobIDGen := func() string { return fmt.Sprintf("run-%d", time.Now().UnixNano()) }
+	jobStore := jobcenter.NewMemStore()
+	jobCenter := jobcenter.NewCenter(jobStore, jobIDGen)
+	collectorStore := collector.NewMemCollectorStore()
+	collectorTax := collector.NewGlossaryTaxonomy(sourceGlossaryService)
+	collectorSvc := collector.NewService(
+		collector.NewUnconfiguredLister(), // 待接 T-026 OBS connector
+		collector.NewUnconfiguredParser(), // 待接 blob 取文件 + AnalyzeFile
+		collector.NewChatLLMProfiler(chatClient),
+		datasupplyinfra.NewMemDatasetRepo(), // 待接 MySQL（Dataset migration 拍板后）
+		collectorTax,
+		func() string { return fmt.Sprintf("ds-%d", time.Now().UnixNano()) },
+	)
+	if err := collector.RegisterAsJob(jobCenter, collectorSvc, func(ctx context.Context, id string) (collector.Collector, error) {
+		c, err := collectorStore.Get(ctx, id)
+		if err != nil || c == nil {
+			return collector.Collector{}, fmt.Errorf("collector %s not found", id)
+		}
+		return *c, nil
+	}); err != nil {
+		log.Printf("collector: register job failed: %v", err)
+	}
+	jobcenter.NewHandler(jobCenter, jobStore).Routes(mux)
+	collector.NewHandler(collectorSvc, collectorStore, collectorTax, jobIDGen).Routes(mux)
 
 	mux.HandleFunc("/healthz", func(w http.ResponseWriter, r *http.Request) {
 		if err := db.PingContext(r.Context()); err != nil {

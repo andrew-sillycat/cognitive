@@ -88,6 +88,7 @@ func NewHandler(deps Deps) http.Handler {
 	mux.HandleFunc("/api/source/glossary/dictionaries", s.handleGlossaryDictionaries)
 	mux.HandleFunc("/api/source/glossary/dictionaries/", s.handleGlossaryDictEntries)
 	mux.HandleFunc("/api/source/glossary/categories", s.handleGlossaryCategories)
+	mux.HandleFunc("/api/source/glossary/taxonomy", s.handleGlossaryTaxonomy)
 	mux.HandleFunc("/api/cognitive/capability/route", s.handleCapabilityRoute)
 	mux.HandleFunc("/api/cognitive/capability/action", s.handleCapabilityAction)
 	mux.HandleFunc("/api/capabilities/", s.handleCapabilityRuntime)

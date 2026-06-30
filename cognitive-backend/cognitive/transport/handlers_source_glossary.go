@@ -128,6 +128,17 @@ func (s *server) handleGlossaryCategories(w http.ResponseWriter, r *http.Request
 	writeCognitiveResponse(w, resp, err)
 }
 
+// handleGlossaryTaxonomy GET /api/source/glossary/taxonomy?kind=domain|dept|filetype
+// 返回带 Kind/Aliases/ParentID 的分类树，供文件目录采集器归一消费。
+func (s *server) handleGlossaryTaxonomy(w http.ResponseWriter, r *http.Request) {
+	if !s.glossaryReady(w, r, http.MethodGet) {
+		return
+	}
+	kind := r.URL.Query().Get("kind")
+	resp, err := s.deps.SourceGlossary.GetTaxonomy(r.Context(), kind)
+	writeCognitiveResponse(w, resp, err)
+}
+
 // glossaryReady 公共守卫：服务已装配 + 方法匹配。
 func (s *server) glossaryReady(w http.ResponseWriter, r *http.Request, method string) bool {
 	if s.deps.SourceGlossary == nil {
