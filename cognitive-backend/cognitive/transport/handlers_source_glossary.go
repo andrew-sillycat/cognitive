@@ -32,7 +32,6 @@ func (s *server) handleGlossaryTerms(w http.ResponseWriter, r *http.Request) {
 	switch r.Method {
 	case http.MethodGet:
 		filter := cognitive.SourceTermFilter{
-			Status:   r.URL.Query().Get("status"),
 			Category: r.URL.Query().Get("category"),
 			Query:    r.URL.Query().Get("q"),
 		}
@@ -85,29 +84,40 @@ func (s *server) handleGlossaryTermDetail(w http.ResponseWriter, r *http.Request
 	}
 }
 
-// handleGlossarySynonyms GET /api/source/glossary/synonyms?state=pending_merge
+// handleGlossarySynonyms GET /api/source/glossary/synonyms
+// 返回同义词归并组：标准词 + 其别名列表（有别名才进，空别名词不在此列）。
 func (s *server) handleGlossarySynonyms(w http.ResponseWriter, r *http.Request) {
 	if !s.glossaryReady(w, r, http.MethodGet) {
 		return
 	}
-	resp, err := s.deps.SourceGlossary.ListSynonyms(r.Context(), r.URL.Query().Get("state"))
+	resp, err := s.deps.SourceGlossary.ListSynonyms(r.Context())
 	writeCognitiveResponse(w, resp, err)
 }
 
-// handleGlossaryDictionaries GET /api/source/glossary/dictionaries
+// handleGlossaryDictionaries GET 列表 / POST 新建字典
 func (s *server) handleGlossaryDictionaries(w http.ResponseWriter, r *http.Request) {
-	if !s.glossaryReady(w, r, http.MethodGet) {
-		return
+	switch r.Method {
+	case http.MethodGet:
+		resp, err := s.deps.SourceGlossary.ListDictionaries(r.Context())
+		writeCognitiveResponse(w, resp, err)
+	case http.MethodPost:
+		var d cognitive.Dictionary
+		if err := json.NewDecoder(r.Body).Decode(&d); err != nil {
+			http.Error(w, "invalid json: "+err.Error(), http.StatusBadRequest)
+			return
+		}
+		if err := s.deps.SourceGlossary.CreateDictionary(r.Context(), &d); err != nil {
+			http.Error(w, err.Error(), http.StatusInternalServerError)
+			return
+		}
+		writeJSON(w, d)
+	default:
+		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
 	}
-	resp, err := s.deps.SourceGlossary.ListDictionaries(r.Context())
-	writeCognitiveResponse(w, resp, err)
 }
 
-// handleGlossaryDictEntries GET /api/source/glossary/dictionaries/{key}/entries
+// handleGlossaryDictEntries GET 字典值列表 / POST 新建字典值
 func (s *server) handleGlossaryDictEntries(w http.ResponseWriter, r *http.Request) {
-	if !s.glossaryReady(w, r, http.MethodGet) {
-		return
-	}
 	rest := strings.TrimPrefix(r.URL.Path, "/api/source/glossary/dictionaries/")
 	key := strings.TrimSuffix(rest, "/entries")
 	key = strings.Trim(key, "/")
@@ -115,8 +125,24 @@ func (s *server) handleGlossaryDictEntries(w http.ResponseWriter, r *http.Reques
 		http.Error(w, "dictionary key required", http.StatusBadRequest)
 		return
 	}
-	resp, err := s.deps.SourceGlossary.GetDictionaryEntries(r.Context(), key)
-	writeCognitiveResponse(w, resp, err)
+	switch r.Method {
+	case http.MethodGet:
+		resp, err := s.deps.SourceGlossary.GetDictionaryEntries(r.Context(), key)
+		writeCognitiveResponse(w, resp, err)
+	case http.MethodPost:
+		var e cognitive.DictionaryEntry
+		if err := json.NewDecoder(r.Body).Decode(&e); err != nil {
+			http.Error(w, "invalid json: "+err.Error(), http.StatusBadRequest)
+			return
+		}
+		if err := s.deps.SourceGlossary.AddDictionaryEntry(r.Context(), key, e); err != nil {
+			http.Error(w, err.Error(), http.StatusInternalServerError)
+			return
+		}
+		writeJSON(w, e)
+	default:
+		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
+	}
 }
 
 // handleGlossaryCategories GET /api/source/glossary/categories

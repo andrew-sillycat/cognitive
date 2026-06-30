@@ -8,7 +8,7 @@ import (
 // TestSourceGlossaryService_CategoryTree 验证按术语 category 路径拼递归树 + 计数累加。
 func TestSourceGlossaryService_CategoryTree(t *testing.T) {
 	ctx := context.Background()
-	svc := NewSourceGlossaryService(nil, NewMemSourceTermStore())
+	svc := NewSourceGlossaryService(nil, NewMemSourceTermStore(), NewMemSynonymStore(), nil)
 
 	tree, err := svc.GetCategories(ctx)
 	if err != nil {
@@ -35,7 +35,7 @@ func TestSourceGlossaryService_CategoryTree(t *testing.T) {
 // TestSourceGlossaryService_Stats 验证统计栏派生。
 func TestSourceGlossaryService_Stats(t *testing.T) {
 	ctx := context.Background()
-	svc := NewSourceGlossaryService(nil, NewMemSourceTermStore())
+	svc := NewSourceGlossaryService(nil, NewMemSourceTermStore(), NewMemSynonymStore(), nil)
 
 	stats, err := svc.GetStats(ctx)
 	if err != nil {
@@ -44,11 +44,7 @@ func TestSourceGlossaryService_Stats(t *testing.T) {
 	if stats.Terms != 5 {
 		t.Errorf("terms = %d, want 5", stats.Terms)
 	}
-	// 单位(pending_merge) → 计入 PendingMerge；金额、单位无释义 → PendingDefine。
-	if stats.PendingMerge != 1 {
-		t.Errorf("pending_merge = %d, want 1", stats.PendingMerge)
-	}
-	if stats.PendingDefine != 2 {
-		t.Errorf("pending_define = %d, want 2", stats.PendingDefine)
+	if stats.Defined != 3 { // 手机号/客户/逾期 有释义；单位/金额 无
+		t.Errorf("defined = %d, want 3", stats.Defined)
 	}
 }

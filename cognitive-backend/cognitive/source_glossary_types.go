@@ -5,34 +5,27 @@ import "time"
 // --- T-029 源域术语库 (Glossary) 类型 ---
 //
 // 术语库是源域规范化词表底座：释义/同义词归一/字典/分类。
-// 编辑层 = SourceTerm（用户录入的标准词+释义+口径+别名+归一态），走 store 持久化。
+// 编辑层 = SourceTerm（用户录入的标准词+释义+备注+别名+分类），走 store 持久化。
 // 只读层 = 字典（从模型包 OntologyModel.Dictionaries 读）。
-// 见 [本体契约/术语库整改]。
+//
+// 删减（2026-06-30）：归一治理不做——砍掉四态状态机和 StandardID 归一目标。
+//   原 pending_merge/draft/deprecated 是为"同义词待归一治理流程"预留，该流程不做；
+//   collector 侧文件名归一是即时命中（命中即归、不命中进 collector 待确认队列），
+//   不依赖 term 库的状态机。删除即"删没用的"，恢复单态。
 
-// 术语状态机（与 spec State Matrix 对齐）。
-const (
-	SourceTermDraft        = "draft"         // 新建未启用
-	SourceTermActive       = "active"        // 已启用
-	SourceTermPendingMerge = "pending_merge" // 待归一：别名挂多候选标准词
-	SourceTermDeprecated   = "deprecated"    // 废弃（不物理删，留历史引用）
-)
-
-// SourceTerm 源域术语 — 一个标准词及其释义、口径、别名、分类、归一态。
+// SourceTerm 源域术语 — 一个标准词及其释义、备注、分类。
+// 别名不在本表：归独立同义词表（Synonym），不引用不连。
 type SourceTerm struct {
 	ID         string    `json:"id"`
-	StandardID string    `json:"standard_id,omitempty"` // 归一目标标准词 ID；空=自身即标准词
-	Term       string    `json:"term"`                  // 标准词
-	Definition string    `json:"definition"`            // 释义（markdown）
-	Usage      string    `json:"usage,omitempty"`       // 口径/坑（markdown）
-	Aliases    []string  `json:"aliases"`               // 别名/同义词
-	Category   string    `json:"category,omitempty"`    // 分类路径，如 "客户域/联系方式"
-	Status     string    `json:"status"`                // draft/active/pending_merge/deprecated
+	Term       string    `json:"term"`           // 标准词
+	Definition string    `json:"definition"`     // 释义（markdown）
+	Note       string    `json:"note,omitempty"` // 备注：责任单位 / 经办人 / 口径坑（markdown）
+	Category   string    `json:"category,omitempty"` // 分类路径，如 "客户域/联系方式"
 	UpdatedAt  time.Time `json:"updated_at"`
 }
 
 // SourceTermFilter 术语查询过滤。
 type SourceTermFilter struct {
-	Status   string // 状态过滤
 	Category string // 分类过滤（前缀匹配，含子类）
 	Query    string // 关键词（命中标准词/释义/别名）
 }
@@ -41,12 +34,10 @@ type SourceTermFilter struct {
 
 // GlossaryStatsResponse 顶部统计栏。
 type GlossaryStatsResponse struct {
-	Terms         int `json:"terms"`
-	Defined       int `json:"defined"`
-	Dictionaries  int `json:"dictionaries"`
-	Categories    int `json:"categories"`
-	PendingDefine int `json:"pending_define"`
-	PendingMerge  int `json:"pending_merge"`
+	Terms        int `json:"terms"`
+	Defined      int `json:"defined"`
+	Dictionaries int `json:"dictionaries"`
+	Categories   int `json:"categories"`
 }
 
 // GlossaryTermListResponse 术语列表。
@@ -59,7 +50,6 @@ type SynonymItem struct {
 	ID       string   `json:"id"`
 	Term     string   `json:"term"`
 	Aliases  []string `json:"aliases"`
-	Status   string   `json:"status"`
 	Category string   `json:"category,omitempty"`
 }
 

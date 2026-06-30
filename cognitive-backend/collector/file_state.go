@@ -48,6 +48,7 @@ type FileItem struct {
 	ProfiledAt  string     `json:"profiled_at,omitempty"`
 	ErrorReason string     `json:"error_reason,omitempty"` // failed 时
 	DatasetID   string     `json:"dataset_id,omitempty"`   // profile 成功后
+	NeedsClassify bool     `json:"needs_classify,omitempty"` // 分类0命中/多命中歧义 → 待确认(P2 LLM/人裁)
 	Retry       int        `json:"retry"`
 }
 

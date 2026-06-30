@@ -361,7 +361,7 @@ func main() {
 			sourceTermStore = st
 		}
 	}
-	sourceGlossaryService := cognitive.NewSourceGlossaryService(snap, sourceTermStore)
+	sourceGlossaryService := cognitive.NewSourceGlossaryService(snap, sourceTermStore, cognitive.NewMemSynonymStore(), cognitive.NewMemDictionaryStore())
 
 	assetStore := cognitive.NewMemAssetStore()
 	assetService := cognitive.NewAssetService(snap, assetStore)

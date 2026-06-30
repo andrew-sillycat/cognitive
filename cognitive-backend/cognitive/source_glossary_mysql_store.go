@@ -3,7 +3,6 @@ package cognitive
 import (
 	"context"
 	"database/sql"
-	"encoding/json"
 	"fmt"
 	"strings"
 	"time"
@@ -27,15 +26,11 @@ func NewMySQLSourceTermStore(ctx context.Context, db *sql.DB) (*MySQLSourceTermS
 func (s *MySQLSourceTermStore) ensureSchema(ctx context.Context) error {
 	_, err := s.db.ExecContext(ctx, `CREATE TABLE IF NOT EXISTS source_term (
 		id           VARCHAR(64) PRIMARY KEY,
-		standard_id  VARCHAR(64),
 		term         VARCHAR(256) NOT NULL,
 		definition   TEXT,
-		term_usage   TEXT,
-		aliases      JSON,
+		note         TEXT,
 		category     VARCHAR(256),
-		status       VARCHAR(32) NOT NULL DEFAULT 'draft',
 		updated_at   DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-		INDEX idx_source_term_status (status),
 		INDEX idx_source_term_category (category)
 	)`)
 	if err != nil {
@@ -51,13 +46,9 @@ func (s *MySQLSourceTermStore) Count(ctx context.Context) (int, error) {
 }
 
 func (s *MySQLSourceTermStore) List(ctx context.Context, filter SourceTermFilter) ([]SourceTerm, error) {
-	q := `SELECT id, standard_id, term, definition, term_usage, aliases, category, status, updated_at FROM source_term`
+	q := `SELECT id, term, definition, note, category, updated_at FROM source_term`
 	var conds []string
 	var args []any
-	if filter.Status != "" {
-		conds = append(conds, "status = ?")
-		args = append(args, filter.Status)
-	}
 	if filter.Category != "" {
 		conds = append(conds, "category LIKE ?")
 		args = append(args, filter.Category+"%")
@@ -88,7 +79,7 @@ func (s *MySQLSourceTermStore) List(ctx context.Context, filter SourceTermFilter
 }
 
 func (s *MySQLSourceTermStore) GetByID(ctx context.Context, id string) (*SourceTerm, error) {
-	row := s.db.QueryRowContext(ctx, `SELECT id, standard_id, term, definition, term_usage, aliases, category, status, updated_at FROM source_term WHERE id = ?`, id)
+	row := s.db.QueryRowContext(ctx, `SELECT id, term, definition, note, category, updated_at FROM source_term WHERE id = ?`, id)
 	t, err := scanSourceTermRow(row)
 	if err == sql.ErrNoRows {
 		return nil, nil
@@ -104,10 +95,9 @@ func (s *MySQLSourceTermStore) Create(ctx context.Context, t *SourceTerm) error 
 		t.ID = fmt.Sprintf("sterm-%d", time.Now().UnixMilli())
 	}
 	t.UpdatedAt = time.Now()
-	aliasesJSON, _ := json.Marshal(t.Aliases)
 	_, err := s.db.ExecContext(ctx,
-		`INSERT INTO source_term (id, standard_id, term, definition, term_usage, aliases, category, status, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-		t.ID, nullStr2(t.StandardID), t.Term, t.Definition, t.Usage, string(aliasesJSON), t.Category, t.Status, t.UpdatedAt,
+		`INSERT INTO source_term (id, term, definition, note, category, updated_at) VALUES (?, ?, ?, ?, ?, ?)`,
+		t.ID, t.Term, t.Definition, t.Note, t.Category, t.UpdatedAt,
 	)
 	if err != nil {
 		return fmt.Errorf("source_term_store: create: %w", err)
@@ -117,10 +107,9 @@ func (s *MySQLSourceTermStore) Create(ctx context.Context, t *SourceTerm) error 
 
 func (s *MySQLSourceTermStore) Update(ctx context.Context, t *SourceTerm) error {
 	t.UpdatedAt = time.Now()
-	aliasesJSON, _ := json.Marshal(t.Aliases)
 	_, err := s.db.ExecContext(ctx,
-		`UPDATE source_term SET standard_id=?, term=?, definition=?, term_usage=?, aliases=?, category=?, status=?, updated_at=? WHERE id=?`,
-		nullStr2(t.StandardID), t.Term, t.Definition, t.Usage, string(aliasesJSON), t.Category, t.Status, t.UpdatedAt, t.ID,
+		`UPDATE source_term SET term=?, definition=?, note=?, category=?, updated_at=? WHERE id=?`,
+		t.Term, t.Definition, t.Note, t.Category, t.UpdatedAt, t.ID,
 	)
 	if err != nil {
 		return fmt.Errorf("source_term_store: update: %w", err)

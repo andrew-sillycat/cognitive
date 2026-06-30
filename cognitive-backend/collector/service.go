@@ -25,6 +25,7 @@ type RawFile struct {
 	Ext   string
 	Mtime string
 	Size  int64
+	DocNo string // 采集期从文件名抽的文号（如 福府办〔2024〕27号），分类权威轴用
 }
 
 // FileLister 列桶/目录文件。
@@ -97,6 +98,16 @@ func (s *Service) Profile(ctx context.Context, col Collector) ([]FileItem, error
 		}
 	}
 
+	// 分类节点（契约驱动 Classify 用）：把各 kind 树展开成带规则的 ClassNode。
+	var classNodes []ClassNode
+	for _, t := range trees {
+		classNodes = append(classNodes, FlattenToClassNodes(t)...)
+	}
+	classByID := map[string]ClassNode{}
+	for _, n := range classNodes {
+		classByID[n.ID] = n
+	}
+
 	var items []FileItem
 	for _, rf := range raws {
 		// D 排除：命中直接跳过，不入队
@@ -106,8 +117,17 @@ func (s *Service) Profile(ctx context.Context, col Collector) ([]FileItem, error
 		item := FileItem{
 			ID: s.idGen(), Name: rf.Name, Ext: rf.Ext, Mtime: rf.Mtime,
 			Status: FileQueued,
-			Tags:   ExtractTags(rf.Name, col.Config.NameRules, trees), // B
+			Tags:   ExtractTags(rf.Name, col.Config.NameRules, trees), // B 正则抽取
 			Imp:    Importance(rf.Name, col.Config.ImpRules),          // C
+		}
+		// 分类：契约驱动 Classify（档1命名直配+档2归一），叠加到 Tags。
+		cls := ResolveMulti(Classify(rf.Name, rf.DocNo, classNodes), classByID)
+		for _, m := range cls.Matches {
+			item.Tags = append(item.Tags, Tag{Kind: m.Kind, Value: m.Name, Raw: m.MatchedOn, TaxonomyID: m.NodeID})
+		}
+		// 0命中或多命中歧义 → 标待确认（P2 接 LLM 兜底/人裁）
+		if cls.Pending {
+			item.NeedsClassify = true
 		}
 		// F 用途：硬规则优先（短路 LLM）
 		item.UsageTags = ResolveUsageHard(rf.Name, col.Config.UsageRules)

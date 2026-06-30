@@ -41,6 +41,15 @@ func (s *SourceGlossaryService) GetTaxonomy(ctx context.Context, kind string) (*
 	if err != nil {
 		return nil, err
 	}
+	// 别名独立在同义词表（Synonym），按标准词建索引，挂到对应分类节点。
+	synByTerm := map[string][]string{}
+	if s.synonyms != nil {
+		if syns, err := s.synonyms.List(ctx); err == nil {
+			for _, syn := range syns {
+				synByTerm[syn.Term] = syn.Aliases
+			}
+		}
+	}
 	// 收集该 kind 下的所有 term：category 以 "kind/" 开头，或 category == kind。
 	type agg struct {
 		name    string
@@ -75,7 +84,8 @@ func (s *SourceGlossaryService) GetTaxonomy(ctx context.Context, kind string) (*
 		}
 		leaf := ensure(cat)
 		leaf.count++
-		for _, a := range t.Aliases {
+		// 别名来自独立同义词表（按标准词匹配），不再在 SourceTerm 上。
+		for _, a := range synByTerm[t.Term] {
 			if strings.TrimSpace(a) != "" {
 				leaf.aliases[a] = struct{}{}
 			}

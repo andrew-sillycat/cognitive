@@ -3,7 +3,6 @@ package cognitive
 import (
 	"context"
 	"database/sql"
-	"encoding/json"
 	"fmt"
 	"strings"
 	"time"
@@ -48,13 +47,10 @@ func (s *SQLiteSourceTermStore) seedIfEmpty(ctx context.Context) error {
 func (s *SQLiteSourceTermStore) ensureSchema(ctx context.Context) error {
 	_, err := s.db.ExecContext(ctx, `CREATE TABLE IF NOT EXISTS source_term (
 		id           TEXT PRIMARY KEY,
-		standard_id  TEXT,
 		term         TEXT NOT NULL,
 		definition   TEXT,
-		term_usage   TEXT,
-		aliases      TEXT,
+		note         TEXT,
 		category     TEXT,
-		status       TEXT NOT NULL DEFAULT 'draft',
 		updated_at   TEXT NOT NULL DEFAULT (datetime('now'))
 	)`)
 	if err != nil {
@@ -70,13 +66,9 @@ func (s *SQLiteSourceTermStore) Count(ctx context.Context) (int, error) {
 }
 
 func (s *SQLiteSourceTermStore) List(ctx context.Context, filter SourceTermFilter) ([]SourceTerm, error) {
-	q := `SELECT id, standard_id, term, definition, term_usage, aliases, category, status, updated_at FROM source_term`
+	q := `SELECT id, term, definition, note, category, updated_at FROM source_term`
 	var conds []string
 	var args []any
-	if filter.Status != "" {
-		conds = append(conds, "status = ?")
-		args = append(args, filter.Status)
-	}
 	if filter.Category != "" {
 		conds = append(conds, "category LIKE ?")
 		args = append(args, filter.Category+"%")
@@ -108,7 +100,7 @@ func (s *SQLiteSourceTermStore) List(ctx context.Context, filter SourceTermFilte
 }
 
 func (s *SQLiteSourceTermStore) GetByID(ctx context.Context, id string) (*SourceTerm, error) {
-	row := s.db.QueryRowContext(ctx, `SELECT id, standard_id, term, definition, term_usage, aliases, category, status, updated_at FROM source_term WHERE id = ?`, id)
+	row := s.db.QueryRowContext(ctx, `SELECT id, term, definition, note, category, updated_at FROM source_term WHERE id = ?`, id)
 	t, err := scanSourceTermRow(row)
 	if err == sql.ErrNoRows {
 		return nil, nil
@@ -124,10 +116,9 @@ func (s *SQLiteSourceTermStore) Create(ctx context.Context, t *SourceTerm) error
 		t.ID = fmt.Sprintf("sterm-%d", time.Now().UnixMilli())
 	}
 	t.UpdatedAt = time.Now()
-	aliasesJSON, _ := json.Marshal(t.Aliases)
 	_, err := s.db.ExecContext(ctx,
-		`INSERT INTO source_term (id, standard_id, term, definition, term_usage, aliases, category, status, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-		t.ID, nullStr2(t.StandardID), t.Term, t.Definition, t.Usage, string(aliasesJSON), t.Category, t.Status, t.UpdatedAt,
+		`INSERT INTO source_term (id, term, definition, note, category, updated_at) VALUES (?, ?, ?, ?, ?, ?)`,
+		t.ID, t.Term, t.Definition, t.Note, t.Category, t.UpdatedAt,
 	)
 	if err != nil {
 		return fmt.Errorf("source_term_store: create: %w", err)
@@ -137,10 +128,9 @@ func (s *SQLiteSourceTermStore) Create(ctx context.Context, t *SourceTerm) error
 
 func (s *SQLiteSourceTermStore) Update(ctx context.Context, t *SourceTerm) error {
 	t.UpdatedAt = time.Now()
-	aliasesJSON, _ := json.Marshal(t.Aliases)
 	_, err := s.db.ExecContext(ctx,
-		`UPDATE source_term SET standard_id=?, term=?, definition=?, term_usage=?, aliases=?, category=?, status=?, updated_at=? WHERE id=?`,
-		nullStr2(t.StandardID), t.Term, t.Definition, t.Usage, string(aliasesJSON), t.Category, t.Status, t.UpdatedAt, t.ID,
+		`UPDATE source_term SET term=?, definition=?, note=?, category=?, updated_at=? WHERE id=?`,
+		t.Term, t.Definition, t.Note, t.Category, t.UpdatedAt, t.ID,
 	)
 	if err != nil {
 		return fmt.Errorf("source_term_store: update: %w", err)
@@ -152,35 +142,30 @@ func (s *SQLiteSourceTermStore) Update(ctx context.Context, t *SourceTerm) error
 
 func scanSourceTerm(rows *sql.Rows) (SourceTerm, error) {
 	var t SourceTerm
-	var standardID, def, usage, aliases, category sql.NullString
+	var def, note, category sql.NullString
 	var updatedAt sql.NullString
-	if err := rows.Scan(&t.ID, &standardID, &t.Term, &def, &usage, &aliases, &category, &t.Status, &updatedAt); err != nil {
+	if err := rows.Scan(&t.ID, &t.Term, &def, &note, &category, &updatedAt); err != nil {
 		return t, err
 	}
-	fillSourceTerm(&t, standardID, def, usage, aliases, category, updatedAt)
+	fillSourceTerm(&t, def, note, category, updatedAt)
 	return t, nil
 }
 
 func scanSourceTermRow(row *sql.Row) (SourceTerm, error) {
 	var t SourceTerm
-	var standardID, def, usage, aliases, category sql.NullString
+	var def, note, category sql.NullString
 	var updatedAt sql.NullString
-	if err := row.Scan(&t.ID, &standardID, &t.Term, &def, &usage, &aliases, &category, &t.Status, &updatedAt); err != nil {
+	if err := row.Scan(&t.ID, &t.Term, &def, &note, &category, &updatedAt); err != nil {
 		return t, err
 	}
-	fillSourceTerm(&t, standardID, def, usage, aliases, category, updatedAt)
+	fillSourceTerm(&t, def, note, category, updatedAt)
 	return t, nil
 }
 
-func fillSourceTerm(t *SourceTerm, standardID, def, usage, aliases, category, updatedAt sql.NullString) {
-	t.StandardID = standardID.String
+func fillSourceTerm(t *SourceTerm, def, note, category, updatedAt sql.NullString) {
 	t.Definition = def.String
-	t.Usage = usage.String
+	t.Note = note.String
 	t.Category = category.String
-	t.Aliases = []string{}
-	if aliases.Valid && aliases.String != "" {
-		json.Unmarshal([]byte(aliases.String), &t.Aliases)
-	}
 	if updatedAt.Valid {
 		if ts, err := time.Parse("2006-01-02 15:04:05", updatedAt.String); err == nil {
 			t.UpdatedAt = ts
