@@ -29,6 +29,7 @@ type Deps struct {
 	DataSource       *cognitive.DataSourceService
 	InstanceGraph    *cognitive.InstanceGraphService
 	DataSupply       *cognitive.DataSupplyService
+	SourceGlossary   *cognitive.SourceGlossaryService
 	Asset            *cognitive.AssetService
 	CapEngine        *cognitive.CapabilityEngine
 	CapRuntime       *cognitive.CapabilityRuntime
@@ -47,6 +48,7 @@ type Deps struct {
 	Governance       *cognitive.GovernanceProjectionService
 	Orchestration    *cognitive.OrchestrationService
 	Ingest           *cognitive.IngestService
+	ModelPack        *cognitive.ModelPackService
 	ModelDomain      string
 	ModelVersion     string
 }
@@ -78,6 +80,14 @@ func NewHandler(deps Deps) http.Handler {
 	mux.HandleFunc("/api/cognitive/datasources/summary", s.handleDatasourcesSummary)
 	mux.HandleFunc("/api/cognitive/datasources", s.handleDatasources)
 	mux.HandleFunc("/api/cognitive/datasources/", s.handleDatasourcesDetail)
+	// 源域术语库 (Glossary, T-029)
+	mux.HandleFunc("/api/source/glossary/stats", s.handleGlossaryStats)
+	mux.HandleFunc("/api/source/glossary/terms", s.handleGlossaryTerms)
+	mux.HandleFunc("/api/source/glossary/terms/", s.handleGlossaryTermDetail)
+	mux.HandleFunc("/api/source/glossary/synonyms", s.handleGlossarySynonyms)
+	mux.HandleFunc("/api/source/glossary/dictionaries", s.handleGlossaryDictionaries)
+	mux.HandleFunc("/api/source/glossary/dictionaries/", s.handleGlossaryDictEntries)
+	mux.HandleFunc("/api/source/glossary/categories", s.handleGlossaryCategories)
 	mux.HandleFunc("/api/cognitive/capability/route", s.handleCapabilityRoute)
 	mux.HandleFunc("/api/cognitive/capability/action", s.handleCapabilityAction)
 	mux.HandleFunc("/api/capabilities/", s.handleCapabilityRuntime)
@@ -90,6 +100,8 @@ func NewHandler(deps Deps) http.Handler {
 	mux.HandleFunc("/api/cognitive/projections/metadata-governance/", s.handleProjectionMetadataGovernance)
 	mux.HandleFunc("/api/cognitive/orchestrations", s.handleOrchestrations)
 	mux.HandleFunc("/api/cognitive/orchestrations/", s.handleOrchestrations)
+	mux.HandleFunc("/api/cognitive/model-packs", s.handleModelPacks)
+	mux.HandleFunc("/api/cognitive/model-packs/", s.handleModelPacks)
 	mux.HandleFunc("/api/ingest/", s.handleIngest)
 	mux.HandleFunc("/api/cognitive/meta-models", s.handleMetaModels)
 	mux.HandleFunc("/api/cognitive/meta-models/", s.handleMetaModelDetail)

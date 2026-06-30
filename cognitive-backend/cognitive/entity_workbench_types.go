@@ -5,6 +5,7 @@ type EntityWorkbenchHeader struct {
 	EntityType     string   `json:"entity_type"`
 	DisplayName    string   `json:"display_name"`
 	Alias          string   `json:"alias"`
+	Synonyms       []string `json:"synonyms,omitempty"`
 	Domain         string   `json:"domain"`
 	Description    string   `json:"description"`
 	HealthPercent  int      `json:"health_percent"`
@@ -20,6 +21,7 @@ type EntityWorkbenchHeader struct {
 type CognitionCard struct {
 	Key             string       `json:"key"`
 	Label           string       `json:"label"`
+	Synonyms        []string     `json:"synonyms,omitempty"`
 	Type            string       `json:"type"`
 	Level           string       `json:"level"`
 	LevelDetail     *string      `json:"level_detail"`
@@ -198,4 +200,44 @@ type PatchCognitionResponse struct {
 	DisplayOrder *int     `json:"display_order,omitempty"`
 	Alias        *string  `json:"alias,omitempty"`
 	Synonyms     []string `json:"synonyms,omitempty"`
+}
+
+// PropertyAnnotationResponse B-1b: GET /entity-types/{id}/properties item.
+type PropertyAnnotationResponse struct {
+	Name     string   `json:"name"`
+	Type     string   `json:"type"`
+	Required bool     `json:"required"`
+	Supply   string   `json:"supply"`
+	Alias    string   `json:"alias,omitempty"`
+	Synonyms []string `json:"synonyms,omitempty"`
+}
+
+// PatchEntityTypeRequest B-1b: 对象级同义词轻量编辑。
+type PatchEntityTypeRequest struct {
+	Synonyms []string `json:"synonyms,omitempty"`
+}
+
+// PatchEntityTypeResponse B-1b: 对象级同义词轻量编辑响应。
+type PatchEntityTypeResponse struct {
+	EntityType     string   `json:"entity_type"`
+	Synonyms       []string `json:"synonyms,omitempty"`
+	IndexRebuild   string   `json:"index_rebuild"`
+	RebuildTargets []string `json:"rebuild_targets"`
+}
+
+// SuggestMetadataRequest B-1a: AI 推荐认知元数据请求。
+type SuggestMetadataRequest struct {
+	SourceID      string         `json:"source_id"`
+	FieldName     string         `json:"field_name"`
+	FieldType     string         `json:"field_type"`
+	EntityContext map[string]any `json:"entity_context,omitempty"`
+}
+
+// SuggestMetadataResponse B-1a: AI 推荐认知元数据响应。
+type SuggestMetadataResponse struct {
+	AttributeName string   `json:"attribute_name"`
+	ChineseName   string   `json:"chinese_name"`
+	Description   string   `json:"description"`
+	AIUsage       string   `json:"ai_usage"`
+	Synonyms      []string `json:"synonyms"`
 }

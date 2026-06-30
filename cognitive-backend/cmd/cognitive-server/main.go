@@ -9,7 +9,6 @@ package main
 
 import (
 	"context"
-	"database/sql"
 	"flag"
 	"fmt"
 	"log"
@@ -24,6 +23,7 @@ import (
 	"gopkg.in/yaml.v3"
 
 	"dintal.io/harvest/cognitive"
+	"dintal.io/harvest/cognitive/mcp"
 	"dintal.io/harvest/cognitive/recommend"
 	"dintal.io/harvest/cognitive/transport"
 	"dintal.io/harvest/intent"
@@ -37,6 +37,8 @@ import (
 	graphsync "dintal.io/ontology/store/graph"
 	memgraphstore "dintal.io/ontology/store/graph/memgraph"
 	mysqlstore "dintal.io/ontology/store/mysql"
+
+	_ "modernc.org/sqlite"
 )
 
 const (
@@ -44,6 +46,7 @@ const (
 	defaultModelPack   = "model_packs/futian-oa-drafting-v0.2"
 	defaultListenAddr  = ":9902"
 	defaultLLMConfig   = "config.yaml"
+	defaultSQLiteDSN   = "file:dintal-ontology.sqlite?_pragma=foreign_keys(1)&_pragma=busy_timeout(5000)"
 	envDSN             = "HARVEST_MYSQL_DSN"
 	envListenAddr      = "HARVEST_LISTEN_ADDR"
 	envModelPack       = "HARVEST_MODEL_PACK"
@@ -51,6 +54,10 @@ const (
 	envAgentopsBaseURL = "HARVEST_AGENTOPS_BASE_URL"
 	envAgentopsPubKey  = "HARVEST_AGENTOPS_PUBLIC_KEY"
 	envAgentopsSecKey  = "HARVEST_AGENTOPS_SECRET_KEY"
+	envStore           = "HARVEST_STORE" // mysql | sqlite
+	envMCPSecret       = "HARVEST_MCP_BEARER_SECRET" // MCP 共享 bearer；空则 /mcp fail-closed
+	envMCPTenant       = "HARVEST_MCP_TENANT"        // MCP 单租户部署的租户 id
+	envSQLiteDSN       = "HARVEST_SQLITE_DSN"
 )
 
 func main() {
@@ -58,7 +65,9 @@ func main() {
 	addr := flag.String("addr", envOr(envListenAddr, defaultListenAddr), "Listen address, env "+envListenAddr)
 	modelPack := flag.String("model-pack", envOr(envModelPack, defaultModelPack), "Path to model_pack ontology.yaml, env "+envModelPack)
 	llmConfig := flag.String("llm-config", envOr(envLLMConfig, defaultLLMConfig), "Path to LLM config.yaml, env "+envLLMConfig)
-	migrate := flag.Bool("migrate", true, "Run MySQL DDL migrations on startup")
+	migrate := flag.Bool("migrate", true, "Run DB DDL migrations on startup")
+	storeKind := flag.String("store", envOr(envStore, "mysql"), "Storage backend: mysql|sqlite (sqlite for local T-025 testing without MySQL), env "+envStore)
+	sqliteDSN := flag.String("sqlite-dsn", envOr(envSQLiteDSN, defaultSQLiteDSN), "SQLite DSN when --store=sqlite, env "+envSQLiteDSN)
 	agentopsBaseURL := flag.String("agentops-base-url", envOr(envAgentopsBaseURL, ""), "agentops/Langfuse base URL, empty disables upload, env "+envAgentopsBaseURL)
 	agentopsPubKey := flag.String("agentops-public-key", envOr(envAgentopsPubKey, ""), "agentops public key, env "+envAgentopsPubKey)
 	agentopsSecKey := flag.String("agentops-secret-key", envOr(envAgentopsSecKey, ""), "agentops secret key, env "+envAgentopsSecKey)
@@ -66,18 +75,23 @@ func main() {
 
 	ctx := context.Background()
 
-	db, err := sql.Open("mysql", *dsn)
+	// 装配存储后端。mysql = 生产路径（不变）；sqlite = 本地 T-025 换包端点端到端测试，
+	// 不起 MySQL —— ontology 有完整 store/sqlite 镜像（纯 Go modernc.org/sqlite）。
+	// SQLite 下 memgraph/data_supply/vocabulary(NOW() 方言) 等不支持的部分软禁用（log warning，不 fatal），
+	// T-025 的 8 端点只依赖 model_pack 表 + LiveSnapshot + 本地包目录，不受影响。
+	backend := newStorageBackend(*storeKind)
+	db, err := backend.open(ctx, *dsn, *sqliteDSN)
 	if err != nil {
-		log.Fatalf("cognitive-server: open mysql: %v", err)
+		log.Fatalf("cognitive-server: open db (%s): %v", *storeKind, err)
 	}
 	defer db.Close()
 
 	if err := db.PingContext(ctx); err != nil {
-		log.Fatalf("cognitive-server: ping mysql %s: %v", *dsn, err)
+		log.Fatalf("cognitive-server: ping db (%s): %v", *storeKind, err)
 	}
 
 	if *migrate {
-		if err := mysqlstore.Migrate(ctx, db); err != nil {
+		if err := backend.migrate(ctx, db); err != nil {
 			log.Fatalf("cognitive-server: migrate: %v", err)
 		}
 	}
@@ -88,25 +102,32 @@ func main() {
 	}
 
 	// 同步本体定义（含 bound_sources）到 L0 表（幂等 UPSERT）
-	if err := mysqlstore.SyncModelToDB(ctx, db, model); err != nil {
+	if err := backend.syncModel(ctx, db, model); err != nil {
 		log.Fatalf("cognitive-server: sync model to db: %v", err)
 	}
 
-	// 连接 Memgraph 图数据库
-	graphStore, err := memgraphstore.New(memgraphstore.Config{URI: envOr("HARVEST_GRAPH_URI", "bolt://localhost:7687")})
-	if err != nil {
-		log.Printf("cognitive-server: memgraph connect: %v (graph features disabled)", err)
+	// 连接 Memgraph 图数据库（SQLite/无图库时软禁用，不 fatal —— T-025 端点不依赖图）。
+	var graphStore *memgraphstore.Store
+	if !backend.supportsGraph() {
+		log.Printf("cognitive-server: graph features disabled (%s backend)", *storeKind)
 	} else {
-		if err := graphStore.Ping(ctx); err != nil {
-			log.Printf("cognitive-server: memgraph ping: %v (graph features disabled)", err)
+		var err error
+		graphStore, err = memgraphstore.New(memgraphstore.Config{URI: envOr("HARVEST_GRAPH_URI", "bolt://localhost:7687")})
+		if err != nil {
+			log.Printf("cognitive-server: memgraph connect: %v (graph features disabled)", err)
 			graphStore = nil
 		} else {
-			log.Println("cognitive-server: memgraph connected")
-			defer graphStore.Close(ctx)
+			if err := graphStore.Ping(ctx); err != nil {
+				log.Printf("cognitive-server: memgraph ping: %v (graph features disabled)", err)
+				graphStore = nil
+			} else {
+				log.Println("cognitive-server: memgraph connected")
+				defer graphStore.Close(ctx)
+			}
 		}
 	}
 
-	regStore := mysqlstore.NewRegistryStore(db)
+	regStore := backend.registryStore(db)
 	oagService := oag.NewService(model, regStore, regStore)
 
 	// 图同步：MySQL → Memgraph（仅在图库可用时执行）
@@ -124,7 +145,9 @@ func main() {
 		}
 	}
 
-	snap := cognitive.StaticSnapshot{Model: model}
+	// LiveSnapshot 是可热换的 SnapshotProvider：T-025 换包经 SetModel 原子提交，
+	// 全域依赖 CurrentModel() 的认知服务下次请求即见新模型（红线 2）。
+	snap := cognitive.NewLiveSnapshot(model)
 	oagClient := cognitive.ServiceOAGClient{Service: oagService}
 
 	reasoningOAG := reasoning.ServiceOAGClient{Service: oagService}
@@ -201,19 +224,48 @@ func main() {
 	if agentopsClient != nil {
 		log.Printf("agentops upload enabled: %s", *agentopsBaseURL)
 	}
-	qaIndex := mysqlstore.NewQAIndexStore(db)
+	// QA 索引（Ask 留痕）：mysql 落库；sqlite 下软禁用为内存 noop（T-025 端点不依赖）。
+	var qaIndex cognitive.QAIndexWriter
+	if backend.kind() == "sqlite" {
+		qaIndex = noopQAIndexWriter{}
+	} else {
+		qaIndex = &mysqlQAIndexAdapter{store: mysqlstore.NewQAIndexStore(db)}
+	}
 
 	// 装配 cognitive 服务层，投影成 /api/cognitive/... 路由（transport 层）。
 	// cmd 只做装配 + 宿主关切（健康检查、页面 serving），不持有业务 handler。
 	// 单个 BindingStore 实例供 Mapping 与 SourceSupply 复用，避免两 service 的 store 行为分叉。
-	bindingStore := mysqlstore.NewBindingStore(db)
+	bindingStore := backend.bindingStore(db)
 	overlayStore := cognitive.NewMemOverlayStore()
 	proposalStore := cognitive.NewMemProposalStore()
-	schemaCache := cognitive.NewMemSchemaCache()
+	// 数据源字段 schema 缓存：两后端一律持久化（进程重启不丢）；构造失败降级内存兜底。
+	var schemaCache cognitive.DataSourceSchemaCache = cognitive.NewMemSchemaCache()
+	if backend.kind() == "sqlite" {
+		if sc, err := cognitive.NewSQLiteSchemaCache(ctx, db); err != nil {
+			log.Printf("warning: sqlite schema cache init failed, falling back to in-memory: %v", err)
+		} else {
+			schemaCache = sc
+		}
+	} else {
+		if sc, err := cognitive.NewMySQLSchemaCache(ctx, db); err != nil {
+			log.Printf("warning: mysql schema cache init failed, falling back to in-memory: %v", err)
+		} else {
+			schemaCache = sc
+		}
+	}
 	entityTypeProposalStore := cognitive.NewMemEntityTypeProposalStore()
 	aiWorkbenchStore := cognitive.NewMemAIWorkbenchStore()
 	// 业务词汇/术语服务(供 Deps 与 AI 工作台 L1 指标类比复用同一实例)
-	vocabularyService := cognitive.NewVocabularyService(model, cognitive.NewMySQLTermStore(db), cognitive.NewMySQLBusinessDomainStore(db), chatClient)
+	// 持 LiveSnapshot —— 换包后术语页即见新模型（vocabulary 热换修复）。
+	// SQLite 下 term/business-domain store 含 NOW() 方言，写路径会失败 —— 传 nil 软禁用
+	// （VocabularyService 在 store==nil 时返回空列表，不 panic）；T-025 端点不碰这两张表。
+	var termStore cognitive.TermStore
+	var domainStore cognitive.BusinessDomainStore
+	if backend.kind() != "sqlite" {
+		termStore = cognitive.NewMySQLTermStore(db)
+		domainStore = cognitive.NewMySQLBusinessDomainStore(db)
+	}
+	vocabularyService := cognitive.NewVocabularyService(snap, termStore, domainStore, chatClient)
 	// 推荐引擎 + L2 数据画像缓存 + 周期调度器(指标探查;实时 L0/L1 + 周期 L2)
 	// L3 语义精修(P6):chatClient 非 nil 时接框架 LLM 做候选重排/置信度微调;nil 时退化到确定性结果。
 	recommendRefiner := cognitive.NewMetricRefiner(chatClient)
@@ -270,26 +322,64 @@ func main() {
 	ingestInboxDir := envOr("HARVEST_INGEST_INBOX", "")
 	ingestService := cognitive.NewIngestService(snap, cognitive.NewMemIngestTaskStore(), proposalStore, ingestInboxDir)
 
-	dataSupplyStore := cognitive.NewMySQLDataSupplyStore(db)
-	if err := dataSupplyStore.SeedDucha(ctx); err != nil {
-		log.Printf("warning: seed ducha datasources: %v", err)
+	// 数据源注册表：mysql/sqlite 各用同接口实现；SeedDucha 在 sqlite 下走 SQLiteDataSupplyStore（已修 NOW()→datetime('now')）。
+	var dataSupplyStore cognitive.DataSupplyStore
+	if backend.kind() == "sqlite" {
+		sqliteDS := cognitive.NewSQLiteDataSupplyStore(db)
+		if err := sqliteDS.SeedDucha(ctx); err != nil {
+			log.Printf("warning: seed ducha datasources: %v", err)
+		}
+		dataSupplyStore = sqliteDS
+	} else {
+		mysqlDS := cognitive.NewMySQLDataSupplyStore(db)
+		if err := mysqlDS.SeedDucha(ctx); err != nil {
+			log.Printf("warning: seed ducha datasources: %v", err)
+		}
+		dataSupplyStore = mysqlDS
 	}
 	dataSupplyService := cognitive.NewDataSupplyService(dataSupplyStore, snap, bindingStore)
 
+	// 源域术语库 (Glossary, T-029)：术语可写落库(SQLite/MySQL 各一套，SQLite 不软禁用)，
+	// 字典从模型包派生(只读)。store 构造失败不致命，降级 mem 保进程可启动。
+	var sourceTermStore cognitive.SourceTermStore
+	if backend.kind() == "sqlite" {
+		if st, err := cognitive.NewSQLiteSourceTermStore(ctx, db); err != nil {
+			log.Printf("warning: source_term sqlite store, fallback to mem: %v", err)
+			sourceTermStore = cognitive.NewMemSourceTermStore()
+		} else {
+			sourceTermStore = st
+		}
+	} else {
+		if st, err := cognitive.NewMySQLSourceTermStore(ctx, db); err != nil {
+			log.Printf("warning: source_term mysql store, fallback to mem: %v", err)
+			sourceTermStore = cognitive.NewMemSourceTermStore()
+		} else {
+			sourceTermStore = st
+		}
+	}
+	sourceGlossaryService := cognitive.NewSourceGlossaryService(snap, sourceTermStore)
+
 	assetStore := cognitive.NewMemAssetStore()
 	assetService := cognitive.NewAssetService(snap, assetStore)
-	eventStore := mysqlstore.NewEventStore(db)
-	instanceTimeline := cognitive.NewInstanceTimelineService(ontologyTimelineStore{store: eventStore})
-
-	// CapabilityRun 落 MySQL（store 用 schema.CapabilityRun，结构化满足 cognitive 接口，无需适配器）。
-	capRunStore := mysqlstore.NewCapabilityRunStore(db)
+	// 实例时间线 / 能力运行 / 留痕：mysql 落 ontology store；sqlite 下软禁用为内存 noop
+	// （这些功能路径在本地换包测试中不被 T-025 八端点触碰；保持 Deps 可装配、进程可启动）。
+	var instanceTimeline *cognitive.InstanceTimelineService
+	var capRunStore cognitive.CapabilityRunStore
+	var ruleTraceStore cognitive.RuleTraceStore
+	var actionLogStore cognitive.ActionLogStore
+	if backend.kind() == "sqlite" {
+		instanceTimeline = cognitive.NewInstanceTimelineService(noopTimelineStore{})
+		capRunStore = cognitive.NewMemCapabilityRunStore()
+		ruleTraceStore = cognitive.NewMemRuleTraceStore()
+		actionLogStore = cognitive.NewMemActionLogStore()
+	} else {
+		instanceTimeline = cognitive.NewInstanceTimelineService(ontologyTimelineStore{store: mysqlstore.NewEventStore(db)})
+		capRunStore = mysqlstore.NewCapabilityRunStore(db)
+		ruleTraceStore = ruleTraceStoreAdapter{store: mysqlstore.NewRuleTraceStore(db)}
+		actionLogStore = actionLogStoreAdapter{store: mysqlstore.NewActionLogStore(db)}
+	}
 	capEngine := cognitive.NewCapabilityEngine(snap, oagClient, capRunStore)
 
-	// 能力运行时编排（T-020 Phase 2）：路由 → Logic 引擎 → Action 执行器 → 留痕。
-	// 复用上面已构造的 capabilityDryRun 内含的 LogicDryRunService 作单条规则评估真相。
-	// 留痕落 MySQL（ontology store），cmd 适配器翻译 cognitive 类型 ↔ store row。
-	ruleTraceStore := ruleTraceStoreAdapter{store: mysqlstore.NewRuleTraceStore(db)}
-	actionLogStore := actionLogStoreAdapter{store: mysqlstore.NewActionLogStore(db)}
 	logicEngine := cognitive.NewLogicEngine(snap, cognitive.NewLogicDryRunService(snap, chatClient), ruleTraceStore)
 	actionExecutor := cognitive.NewActionExecutor(snap, capEngine, actionLogStore)
 	capRuntime := cognitive.NewCapabilityRuntime(capEngine, logicEngine, actionExecutor, capRunStore, ruleTraceStore, actionLogStore)
@@ -324,6 +414,10 @@ func main() {
 	draftingService := cognitive.NewDraftingService(
 		cognitive.NewMemDraftingTaskStore(), capRunStore, actionLogStore, ruleTraceStore, draftingPlanner)
 
+	// T-025 模型包装载工作台（8 端点）：依赖 model_pack 表（驱动无关）+ LiveSnapshot（热换）+
+	// 当前 model-pack 目录作导入导出的本地落点。SQLite/MySQL 均可装配。
+	modelPackService := cognitive.NewModelPackService(db, snap, *modelPack)
+
 	cognitiveHandler := transport.NewHandler(transport.Deps{
 		Skeleton:         cognitive.NewSkeletonService(snap, oagClient),
 		Instance:         cognitive.NewInstanceService(snap, oagClient),
@@ -338,6 +432,7 @@ func main() {
 		Governance:       governanceProjection,
 		Orchestration:    orchestrationService,
 		Ingest:           ingestService,
+		ModelPack:        modelPackService,
 		DataSource:       cognitive.NewDataSourceService(snap, bindingStore, schemaCache),
 		InstanceGraph:    cognitive.NewInstanceGraphService(snap, oagClient, bindingStore),
 		InstanceTimeline: instanceTimeline,
@@ -349,6 +444,7 @@ func main() {
 		Cards:            cardService,
 		Drafting:         draftingService,
 		DataSupply:       dataSupplyService,
+		SourceGlossary:   sourceGlossaryService,
 		Asset:            assetService,
 		CapEngine:        capEngine,
 		CapRuntime:       capRuntime,
@@ -362,6 +458,33 @@ func main() {
 
 	mux := http.NewServeMux()
 	mux.Handle("/api/", cognitiveHandler)
+
+	// MCP Server：把本体能力暴露为 MCP（Claw 等 MCP host 接入）。
+	// 见 architecture/30-interface/mcp/。
+	//
+	// 认证现实（2026-06-30 核实）：栈里无 keycloak、无多租户身份；claw 用单个静态
+	// 共享 bearer 与下游通信。故用 StaticTokenVerifier：bearer 匹配配置 secret 才放行，
+	// tenant 来自部署配置（HARVEST_MCP_TENANT），绝不取自请求参数（AUTH-2）。
+	// secret/tenant 任一未配 → fail-closed，/mcp 拒一切（AUTH-4）。绝无匿名/dev 绕过。
+	// 将来上 keycloak/带 tenant 的 JWT，换一个 TokenVerifier 实现即可。
+	mcpVerifier := mcp.NewStaticTokenVerifier(
+		os.Getenv(envMCPSecret),
+		os.Getenv(envMCPTenant),
+		"claw",
+	)
+	mcpServer := mcp.NewServer(mcp.ServerInfo{
+		Name:         "harvest-mcp",
+		Version:      "0.1",
+		ModelDomain:  model.Domain,
+		ModelVersion: model.Version,
+	}, mcpVerifier)
+	mcp.RegisterCommon(mcpServer, mcp.Deps{
+		Ask:           cognitive.NewAskService(engine, agentopsClient, qaIndex),
+		MetaModel:     cognitive.NewMetaModelService(snap),
+		ObjectGateway: objectGateway,
+	})
+	mux.Handle("/mcp", mcpServer)
+
 	mux.HandleFunc("/healthz", func(w http.ResponseWriter, r *http.Request) {
 		if err := db.PingContext(r.Context()); err != nil {
 			http.Error(w, err.Error(), http.StatusServiceUnavailable)

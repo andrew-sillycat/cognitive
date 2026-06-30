@@ -8,14 +8,26 @@ import (
 
 	"dintal.io/harvest/observability/agentops"
 	"dintal.io/harvest/reasoning"
-
-	mysqlstore "dintal.io/ontology/store/mysql"
 )
+
+// QAIndexRecord 是问答索引一行，后端无关。
+// 旧实现直接复用 ontology store/mysql.QAIndexRecord，使 QAIndexWriter 与 mysql 后端耦合；
+// 认知中心切 sqlite 后改为本地类型，由各后端装配层（cmd 层薄适配器）在 mysql/sqlite
+// 的同名 record 之间翻译。字段与两侧 store 的 QAIndexRecord 逐字一致。
+type QAIndexRecord struct {
+	TraceID    string
+	TenantID   string
+	EntityType string
+	EntityID   string
+	Intent     string
+	UserID     string
+	OccurredAt time.Time
+}
 
 // QAIndexWriter 把问答 trace 与实体的反查关系登记到 ontology 索引表。
 // AskService 通过该接口写入，避免直接操作 *sql.DB（保持 harvest -> ontology 单向依赖）。
 type QAIndexWriter interface {
-	Insert(ctx context.Context, records []mysqlstore.QAIndexRecord) error
+	Insert(ctx context.Context, records []QAIndexRecord) error
 }
 
 // AskService 是 /api/ask 后端的编排层。
@@ -97,13 +109,13 @@ func (s *AskService) Ask(ctx context.Context, req AskRequest) (*AskResponse, err
 	}, nil
 }
 
-func buildQAIndexRecords(trace reasoning.ReasoningTrace, tenantID, userID string, occurredAt time.Time) []mysqlstore.QAIndexRecord {
+func buildQAIndexRecords(trace reasoning.ReasoningTrace, tenantID, userID string, occurredAt time.Time) []QAIndexRecord {
 	if trace.TraceID == "" {
 		return nil
 	}
 	intent := string(trace.Intent.Goal)
 	seen := make(map[string]struct{})
-	var records []mysqlstore.QAIndexRecord
+	var records []QAIndexRecord
 	for _, target := range trace.Intent.TargetObjects {
 		if target.EntityType == "" || target.ObjectID == "" {
 			continue
@@ -113,7 +125,7 @@ func buildQAIndexRecords(trace reasoning.ReasoningTrace, tenantID, userID string
 			continue
 		}
 		seen[key] = struct{}{}
-		records = append(records, mysqlstore.QAIndexRecord{
+		records = append(records, QAIndexRecord{
 			TraceID:    trace.TraceID,
 			TenantID:   tenantID,
 			EntityType: target.EntityType,

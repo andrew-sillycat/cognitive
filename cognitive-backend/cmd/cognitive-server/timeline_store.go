@@ -56,3 +56,25 @@ func convertTimelineEvidenceRefs(refs []mysqlstore.TimelineEvidenceRef) []cognit
 	}
 	return out
 }
+
+// mysqlQAIndexAdapter 把 mysqlstore.QAIndexStore 适配到 cognitive.QAIndexWriter。
+// cognitive.QAIndexRecord 已改为后端无关类型，此处翻译为 mysqlstore 同名 record。
+type mysqlQAIndexAdapter struct {
+	store *mysqlstore.QAIndexStore
+}
+
+func (a *mysqlQAIndexAdapter) Insert(ctx context.Context, records []cognitive.QAIndexRecord) error {
+	rows := make([]mysqlstore.QAIndexRecord, 0, len(records))
+	for _, r := range records {
+		rows = append(rows, mysqlstore.QAIndexRecord{
+			TraceID:    r.TraceID,
+			TenantID:   r.TenantID,
+			EntityType: r.EntityType,
+			EntityID:   r.EntityID,
+			Intent:     r.Intent,
+			UserID:     r.UserID,
+			OccurredAt: r.OccurredAt,
+		})
+	}
+	return a.store.Insert(ctx, rows)
+}

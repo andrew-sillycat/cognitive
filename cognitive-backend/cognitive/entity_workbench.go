@@ -19,6 +19,7 @@ type EntityWorkbenchService struct {
 	oag                 OAGClient
 	store               BindingStore
 	overlays            CognitionOverlayStore
+	entityTypeOverlays  EntityTypeOverlayStore
 	proposals           CognitionProposalStore
 	entityTypeProposals EntityTypeProposalStore
 }
@@ -31,11 +32,12 @@ func NewEntityWorkbenchService(
 	proposals CognitionProposalStore,
 ) *EntityWorkbenchService {
 	return &EntityWorkbenchService{
-		snapshot:  snapshot,
-		oag:       oag,
-		store:     store,
-		overlays:  overlays,
-		proposals: proposals,
+		snapshot:           snapshot,
+		oag:                oag,
+		store:              store,
+		overlays:           overlays,
+		entityTypeOverlays: NewMemEntityTypeOverlayStore(),
+		proposals:          proposals,
 	}
 }
 
@@ -65,11 +67,13 @@ func (s *EntityWorkbenchService) GetHeader(ctx context.Context, entityType strin
 	healthPct, healthStatus := deriveWorkbenchHealth(et, bindings)
 	relationCount := countRelationsForEntity(model.Relations, entityType)
 	instanceCount := s.countInstances(ctx, entityType)
+	synonyms := s.entitySynonyms(ctx, entityType)
 
 	return &EntityWorkbenchHeader{
 		EntityType:     entityType,
 		DisplayName:    firstNonEmpty(et.Alias, entityType),
 		Alias:          et.Alias,
+		Synonyms:       synonyms,
 		Domain:         et.CognitiveDomain,
 		Description:    et.Description,
 		HealthPercent:  healthPct,
@@ -115,6 +119,43 @@ func (s *EntityWorkbenchService) ListCognitions(ctx context.Context, entityType 
 		Cognitions: cards,
 		Total:      len(cards),
 	}, nil
+}
+
+// ListProperties B-1b 返回属性语义注解，兼容 Task Pack 的 /properties 契约。
+func (s *EntityWorkbenchService) ListProperties(ctx context.Context, entityType string) ([]PropertyAnnotationResponse, error) {
+	model := s.snapshot.CurrentModel()
+	if model == nil {
+		return nil, fmt.Errorf("entity_workbench: ontology snapshot is nil")
+	}
+	et, ok := model.EntityTypes[entityType]
+	if !ok {
+		return nil, fmt.Errorf("entity_workbench: entity_type %q not found", entityType)
+	}
+
+	overlays, _ := s.overlays.GetOverlays(ctx, entityType)
+	items := make([]PropertyAnnotationResponse, 0, len(et.Properties))
+	for key, prop := range et.Properties {
+		alias := cognitionLabel(prop, key)
+		synonyms := propertySynonyms(prop)
+		if ov := overlays[key]; ov != nil {
+			if ov.Alias != nil && *ov.Alias != "" {
+				alias = *ov.Alias
+			}
+			if ov.Synonyms != nil {
+				synonyms = safeStrings(ov.Synonyms)
+			}
+		}
+		items = append(items, PropertyAnnotationResponse{
+			Name:     key,
+			Type:     prop.Type,
+			Required: prop.Required,
+			Supply:   effectiveSupplyKind(prop.Supply.Kind),
+			Alias:    alias,
+			Synonyms: synonyms,
+		})
+	}
+	sort.Slice(items, func(i, j int) bool { return items[i].Name < items[j].Name })
+	return items, nil
 }
 
 // ListRelations §3.3 返回关系列表。
@@ -436,6 +477,46 @@ func (s *EntityWorkbenchService) PatchCognition(ctx context.Context, entityType,
 	}, nil
 }
 
+// PatchEntityType B-1b 对象级同义词轻量编辑。
+func (s *EntityWorkbenchService) PatchEntityType(ctx context.Context, entityType string, req PatchEntityTypeRequest) (*PatchEntityTypeResponse, error) {
+	model := s.snapshot.CurrentModel()
+	if model == nil {
+		return nil, fmt.Errorf("entity_workbench: ontology snapshot is nil")
+	}
+	if _, ok := model.EntityTypes[entityType]; !ok {
+		return nil, fmt.Errorf("entity_workbench: entity_type %q not found", entityType)
+	}
+	overlay := &EntityTypeOverlay{
+		EntityType: entityType,
+		Synonyms:   dedupeNonEmpty(req.Synonyms),
+	}
+	if err := s.entityTypeOverlays.UpsertEntityTypeOverlay(ctx, overlay); err != nil {
+		return nil, err
+	}
+	return &PatchEntityTypeResponse{
+		EntityType:     entityType,
+		Synonyms:       overlay.Synonyms,
+		IndexRebuild:   "queued",
+		RebuildTargets: []string{"match_index", "semantic_index"},
+	}, nil
+}
+
+// SuggestMetadata B-1a 返回一组确定性元数据建议，后续可替换为 AI provider。
+func (s *EntityWorkbenchService) SuggestMetadata(_ context.Context, req SuggestMetadataRequest) (*SuggestMetadataResponse, error) {
+	if req.FieldName == "" {
+		return nil, &ValidationError{Field: "field_name", Message: "field_name is required"}
+	}
+	name := normalizeAttributeName(req.FieldName)
+	chinese := titleFromFieldName(name)
+	return &SuggestMetadataResponse{
+		AttributeName: name,
+		ChineseName:   chinese,
+		Description:   fmt.Sprintf("%s，用于描述对象的%s。", chinese, chinese),
+		AIUsage:       fmt.Sprintf("用于对象识别、筛选和%s相关判断。", chinese),
+		Synonyms:      suggestSynonyms(name, chinese),
+	}, nil
+}
+
 // --- Error types ---
 
 // ValidationError 校验错误 — transport 层捕获返回 400。
@@ -552,6 +633,17 @@ func safeStrings(s []string) []string {
 	return s
 }
 
+func (s *EntityWorkbenchService) entitySynonyms(ctx context.Context, entityType string) []string {
+	if s.entityTypeOverlays == nil {
+		return []string{}
+	}
+	overlay, err := s.entityTypeOverlays.GetEntityTypeOverlay(ctx, entityType)
+	if err != nil || overlay == nil {
+		return []string{}
+	}
+	return safeStrings(overlay.Synonyms)
+}
+
 func buildCognitionCard(key string, prop schema.PropertyDef, coveredBy map[string][]string, overlays map[string]*CognitionOverlay, instanceCount int, identityFields []string) CognitionCard {
 	level := "instance"
 	if prop.Scope == schema.ScopeType {
@@ -570,6 +662,13 @@ func buildCognitionCard(key string, prop schema.PropertyDef, coveredBy map[strin
 		if ov.Description != nil {
 			desc = *ov.Description
 		}
+		if ov.Alias != nil && *ov.Alias != "" {
+			label = *ov.Alias
+		}
+	}
+	synonyms := propertySynonyms(prop)
+	if ov, ok := overlays[key]; ok && ov.Synonyms != nil {
+		synonyms = safeStrings(ov.Synonyms)
 	}
 
 	supplyKind := effectiveSupplyKind(prop.Supply.Kind)
@@ -594,6 +693,7 @@ func buildCognitionCard(key string, prop schema.PropertyDef, coveredBy map[strin
 	return CognitionCard{
 		Key:             key,
 		Label:           label,
+		Synonyms:        synonyms,
 		Type:            prop.Type,
 		Level:           level,
 		LevelDetail:     nil,
@@ -620,6 +720,72 @@ func cognitionLabel(prop schema.PropertyDef, key string) string {
 		return prop.DisplayLabel
 	}
 	return key
+}
+
+func propertySynonyms(prop schema.PropertyDef) []string {
+	if prop.Semantic == nil {
+		return []string{}
+	}
+	return safeStrings(prop.Semantic.Aliases)
+}
+
+func dedupeNonEmpty(values []string) []string {
+	out := make([]string, 0, len(values))
+	seen := make(map[string]bool)
+	for _, value := range values {
+		value = strings.TrimSpace(value)
+		if value == "" || seen[value] {
+			continue
+		}
+		seen[value] = true
+		out = append(out, value)
+	}
+	return out
+}
+
+func normalizeAttributeName(fieldName string) string {
+	name := strings.TrimSpace(fieldName)
+	name = strings.ReplaceAll(name, "-", "_")
+	name = strings.ReplaceAll(name, " ", "_")
+	return strings.ToLower(name)
+}
+
+func titleFromFieldName(fieldName string) string {
+	parts := strings.FieldsFunc(fieldName, func(r rune) bool { return r == '_' || r == '-' || r == ' ' })
+	if len(parts) == 0 {
+		return fieldName
+	}
+	known := map[string]string{
+		"id":       "ID",
+		"name":     "名称",
+		"status":   "状态",
+		"type":     "类型",
+		"date":     "日期",
+		"time":     "时间",
+		"amount":   "金额",
+		"code":     "编码",
+		"desc":     "描述",
+		"reason":   "原因",
+		"customer": "客户",
+		"task":     "任务",
+	}
+	labels := make([]string, 0, len(parts))
+	for _, part := range parts {
+		if label, ok := known[strings.ToLower(part)]; ok {
+			labels = append(labels, label)
+			continue
+		}
+		labels = append(labels, part)
+	}
+	return strings.Join(labels, "")
+}
+
+func suggestSynonyms(attributeName, chineseName string) []string {
+	synonyms := []string{attributeName}
+	if chineseName != "" && chineseName != attributeName {
+		synonyms = append(synonyms, chineseName)
+	}
+	return dedupeNonEmpty(synonyms)
 }
 
 func cognitionDescription(prop schema.PropertyDef) string {

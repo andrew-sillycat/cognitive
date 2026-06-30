@@ -36,11 +36,19 @@ func (s *server) handleEntityTypes(w http.ResponseWriter, r *http.Request) {
 		s.handleEntityTypesGlobalSummary(w, r)
 		return
 	}
+	if entityType == "suggest-metadata" && subpath == "" && r.Method == http.MethodPost {
+		s.handleEWSuggestMetadata(w, r)
+		return
+	}
 
 	switch {
 	// §3.1 Entity header
 	case subpath == "" && r.Method == http.MethodGet:
 		s.handleEWHeader(w, r, entityType)
+
+	// B-1b Patch entity-level synonyms.
+	case subpath == "" && r.Method == http.MethodPatch:
+		s.handleEWPatchEntityType(w, r, entityType)
 
 	// C-02 Entity summary (lightweight card for graph click)
 	case subpath == "summary" && r.Method == http.MethodGet:
@@ -65,6 +73,18 @@ func (s *server) handleEntityTypes(w http.ResponseWriter, r *http.Request) {
 
 	// §3.9 Patch cognition
 	case subpath == "cognitions" && extraKey != "" && r.Method == http.MethodPatch:
+		s.handleEWPatchCognition(w, r, entityType, extraKey)
+
+	// B-1b Semantic property annotations.
+	case subpath == "properties" && extraKey == "" && r.Method == http.MethodGet:
+		s.handleEWListProperties(w, r, entityType)
+
+	// B-2 Create cognition canonical Task Pack path.
+	case subpath == "properties" && extraKey == "" && r.Method == http.MethodPost:
+		s.handleEWCreateCognition(w, r, entityType)
+
+	// B-1b/B-4 Patch cognition canonical Task Pack path.
+	case subpath == "properties" && extraKey != "" && r.Method == http.MethodPatch:
 		s.handleEWPatchCognition(w, r, entityType, extraKey)
 
 	// §3.3 Relations
@@ -127,6 +147,15 @@ func (s *server) handleEWListCognitions(w http.ResponseWriter, r *http.Request, 
 		return
 	}
 	result, err := s.deps.EntityWorkbench.ListCognitions(r.Context(), entityType)
+	writeEWResponse(w, result, err)
+}
+
+func (s *server) handleEWListProperties(w http.ResponseWriter, r *http.Request, entityType string) {
+	if s.deps.EntityWorkbench == nil {
+		http.Error(w, "entity workbench service not configured", http.StatusNotImplemented)
+		return
+	}
+	result, err := s.deps.EntityWorkbench.ListProperties(r.Context(), entityType)
 	writeEWResponse(w, result, err)
 }
 
@@ -230,6 +259,44 @@ func (s *server) handleEWPatchCognition(w http.ResponseWriter, r *http.Request, 
 	}
 	result, err := s.deps.EntityWorkbench.PatchCognition(r.Context(), entityType, key, req)
 	writeEWResponse(w, result, err)
+}
+
+func (s *server) handleEWPatchEntityType(w http.ResponseWriter, r *http.Request, entityType string) {
+	if s.deps.EntityWorkbench == nil {
+		http.Error(w, "entity workbench service not configured", http.StatusNotImplemented)
+		return
+	}
+	var req cognitive.PatchEntityTypeRequest
+	if err := json.NewDecoder(io.LimitReader(r.Body, 1<<20)).Decode(&req); err != nil {
+		http.Error(w, "invalid json: "+err.Error(), http.StatusBadRequest)
+		return
+	}
+	result, err := s.deps.EntityWorkbench.PatchEntityType(r.Context(), entityType, req)
+	writeEWResponse(w, result, err)
+}
+
+func (s *server) handleEWSuggestMetadata(w http.ResponseWriter, r *http.Request) {
+	if s.deps.EntityWorkbench == nil {
+		http.Error(w, "entity workbench service not configured", http.StatusNotImplemented)
+		return
+	}
+	var req cognitive.SuggestMetadataRequest
+	if err := json.NewDecoder(io.LimitReader(r.Body, 1<<20)).Decode(&req); err != nil {
+		http.Error(w, "invalid json: "+err.Error(), http.StatusBadRequest)
+		return
+	}
+	result, err := s.deps.EntityWorkbench.SuggestMetadata(r.Context(), req)
+	if err != nil {
+		if ve, ok := err.(*cognitive.ValidationError); ok {
+			w.Header().Set("Content-Type", "application/json; charset=utf-8")
+			w.WriteHeader(http.StatusBadRequest)
+			json.NewEncoder(w).Encode(ve)
+			return
+		}
+		writeEWResponse(w, nil, err)
+		return
+	}
+	writeJSON(w, result)
 }
 
 // writeEWResponse 统一响应编码 + entity not found → 404。

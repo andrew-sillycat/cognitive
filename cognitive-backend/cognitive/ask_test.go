@@ -7,17 +7,16 @@ import (
 	"time"
 
 	"dintal.io/harvest/reasoning"
-	mysqlstore "dintal.io/ontology/store/mysql"
 
 	"dintal.io/ontology/oag"
 )
 
 type fakeQAIndex struct {
 	mu      sync.Mutex
-	records []mysqlstore.QAIndexRecord
+	records []QAIndexRecord
 }
 
-func (f *fakeQAIndex) Insert(_ context.Context, records []mysqlstore.QAIndexRecord) error {
+func (f *fakeQAIndex) Insert(_ context.Context, records []QAIndexRecord) error {
 	f.mu.Lock()
 	defer f.mu.Unlock()
 	f.records = append(f.records, records...)

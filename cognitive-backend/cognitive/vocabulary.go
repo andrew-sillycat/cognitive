@@ -4,13 +4,14 @@ import (
 	"context"
 	"fmt"
 	"sort"
-
-	"dintal.io/ontology/schema"
 )
 
 // VocabularyService 术语子页服务层 — 提供词汇表 summary、只读术语（alias/sys_meta/operation）。
+//
+// 持有 SnapshotProvider（而非裸 model 指针），换包后 CurrentModel() 即见新模型 ——
+// 与认知全域热换机制一致（见 LiveSnapshot）。
 type VocabularyService struct {
-	model       *schema.OntologyModel
+	snapshot    SnapshotProvider
 	termStore   TermStore
 	domainStore BusinessDomainStore
 	polisher    ChatPolisher
@@ -31,8 +32,10 @@ type BusinessDomainStore interface {
 	Create(ctx context.Context, d *BusinessDomain) error
 }
 
-func NewVocabularyService(model *schema.OntologyModel, ts TermStore, ds BusinessDomainStore, polisher ChatPolisher) *VocabularyService {
-	return &VocabularyService{model: model, termStore: ts, domainStore: ds, polisher: polisher}
+// NewVocabularyService 构造术语服务。首参为 SnapshotProvider（生产传 *LiveSnapshot），
+// 换包后 CurrentModel() 即见新模型 —— 不再持有裸 model 指针，避免换包后术语页陈旧。
+func NewVocabularyService(snap SnapshotProvider, ts TermStore, ds BusinessDomainStore, polisher ChatPolisher) *VocabularyService {
+	return &VocabularyService{snapshot: snap, termStore: ts, domainStore: ds, polisher: polisher}
 }
 
 // --- Summary ---
@@ -60,9 +63,9 @@ func (s *VocabularyService) GetSummary(ctx context.Context) (*VocabularySummaryR
 	aliasCount := s.countAliases()
 	sysMetaCount := 0
 	opCount := 0
-	if s.model != nil && s.model.IntentHints != nil {
-		sysMetaCount = len(s.model.IntentHints.SysMetaGlossary)
-		opCount = len(s.model.IntentHints.OperationKeys)
+	if m := s.snapshot.CurrentModel(); m != nil && m.IntentHints != nil {
+		sysMetaCount = len(m.IntentHints.SysMetaGlossary)
+		opCount = len(m.IntentHints.OperationKeys)
 	}
 	return &VocabularySummaryResponse{Items: []VocabularySummaryItem{
 		{Kind: "glossary", Count: glossaryCount},
@@ -74,11 +77,12 @@ func (s *VocabularyService) GetSummary(ctx context.Context) (*VocabularySummaryR
 }
 
 func (s *VocabularyService) countAliases() int {
-	if s.model == nil {
+	m := s.snapshot.CurrentModel()
+	if m == nil {
 		return 0
 	}
 	count := 0
-	for _, td := range s.model.EntityTypes {
+	for _, td := range m.EntityTypes {
 		for pname, prop := range td.Properties {
 			if prop.DisplayLabel != "" && prop.DisplayLabel != pname {
 				count++
@@ -139,11 +143,12 @@ func (s *VocabularyService) GetByKind(_ context.Context, kind string) (*Vocabula
 }
 
 func (s *VocabularyService) buildAliases() []DomainModelAliasEntity {
-	if s.model == nil {
+	m := s.snapshot.CurrentModel()
+	if m == nil {
 		return nil
 	}
 	var result []DomainModelAliasEntity
-	for name, td := range s.model.EntityTypes {
+	for name, td := range m.EntityTypes {
 		label := td.Alias
 		if label == "" {
 			label = name
@@ -196,11 +201,12 @@ func (s *VocabularyService) buildAliases() []DomainModelAliasEntity {
 }
 
 func (s *VocabularyService) buildSysMeta() []SysMetaGlossaryItem {
-	if s.model == nil || s.model.IntentHints == nil {
+	m := s.snapshot.CurrentModel()
+	if m == nil || m.IntentHints == nil {
 		return nil
 	}
 	var items []SysMetaGlossaryItem
-	for _, meta := range s.model.IntentHints.SysMetaGlossary {
+	for _, meta := range m.IntentHints.SysMetaGlossary {
 		items = append(items, SysMetaGlossaryItem{
 			Key:     meta.Concept,
 			Label:   meta.Concept,
@@ -211,12 +217,13 @@ func (s *VocabularyService) buildSysMeta() []SysMetaGlossaryItem {
 }
 
 func (s *VocabularyService) buildOperationKeys() []OperationKeyItem {
-	if s.model == nil || s.model.IntentHints == nil {
+	m := s.snapshot.CurrentModel()
+	if m == nil || m.IntentHints == nil {
 		return nil
 	}
 	// 按 operation 分组，列出所有 keywords
 	grouped := map[string][]string{}
-	for kw, op := range s.model.IntentHints.OperationKeys {
+	for kw, op := range m.IntentHints.OperationKeys {
 		grouped[op] = append(grouped[op], kw)
 	}
 	var items []OperationKeyItem
@@ -383,12 +390,13 @@ func (s *VocabularyService) CreateDomain(ctx context.Context, name, description 
 }
 
 func (s *VocabularyService) resolveEntityLabels(ids []string) []string {
-	if s.model == nil {
+	m := s.snapshot.CurrentModel()
+	if m == nil {
 		return ids
 	}
 	labels := make([]string, 0, len(ids))
 	for _, id := range ids {
-		if td, ok := s.model.EntityTypes[id]; ok && td.Alias != "" {
+		if td, ok := m.EntityTypes[id]; ok && td.Alias != "" {
 			labels = append(labels, td.Alias)
 		} else {
 			labels = append(labels, id)

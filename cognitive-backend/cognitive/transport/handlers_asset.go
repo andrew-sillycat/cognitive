@@ -10,9 +10,10 @@ import (
 )
 
 // handleAssets 路由: /api/cognitive/entities/{type}/{id}/assets[/...]
-//   GET  .../assets?property=exterior_photos        → 完整性查询
-//   GET  .../assets/properties                      → 列出 asset_set 属性
-//   POST .../assets?property=exterior_photos        → 上传绑定
+//
+//	GET  .../assets?property=exterior_photos        → 完整性查询
+//	GET  .../assets/properties                      → 列出 asset_set 属性
+//	POST .../assets?property=exterior_photos        → 上传绑定
 func (s *server) handleAssets(w http.ResponseWriter, r *http.Request) {
 	if s.deps.Asset == nil {
 		http.Error(w, "asset service not configured", http.StatusNotImplemented)

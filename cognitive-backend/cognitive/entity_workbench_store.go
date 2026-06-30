@@ -23,6 +23,18 @@ type CognitionOverlayStore interface {
 	UpsertOverlay(ctx context.Context, entityType string, o *CognitionOverlay) error
 }
 
+// EntityTypeOverlay 保存对象类型级轻量覆盖。
+type EntityTypeOverlay struct {
+	EntityType string   `json:"entity_type"`
+	Synonyms   []string `json:"synonyms,omitempty"`
+}
+
+// EntityTypeOverlayStore 对象类型覆盖持久化接口。
+type EntityTypeOverlayStore interface {
+	GetEntityTypeOverlay(ctx context.Context, entityType string) (*EntityTypeOverlay, error)
+	UpsertEntityTypeOverlay(ctx context.Context, overlay *EntityTypeOverlay) error
+}
+
 // CognitionProposal 新增认知提案（待 DA 审批）。
 type CognitionProposal struct {
 	Key              string            `json:"key"`
@@ -62,6 +74,27 @@ func (m *MemOverlayStore) UpsertOverlay(_ context.Context, entityType string, o 
 		m.data[entityType] = make(map[string]*CognitionOverlay)
 	}
 	m.data[entityType][o.Key] = o
+	return nil
+}
+
+// MemEntityTypeOverlayStore 内存实现 — 开发/测试用。
+type MemEntityTypeOverlayStore struct {
+	data map[string]*EntityTypeOverlay
+}
+
+func NewMemEntityTypeOverlayStore() *MemEntityTypeOverlayStore {
+	return &MemEntityTypeOverlayStore{data: make(map[string]*EntityTypeOverlay)}
+}
+
+func (m *MemEntityTypeOverlayStore) GetEntityTypeOverlay(_ context.Context, entityType string) (*EntityTypeOverlay, error) {
+	return m.data[entityType], nil
+}
+
+func (m *MemEntityTypeOverlayStore) UpsertEntityTypeOverlay(_ context.Context, overlay *EntityTypeOverlay) error {
+	if overlay == nil {
+		return nil
+	}
+	m.data[overlay.EntityType] = overlay
 	return nil
 }
 

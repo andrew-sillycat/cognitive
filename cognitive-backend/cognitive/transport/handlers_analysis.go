@@ -147,12 +147,12 @@ func (s *server) handleCognitiveEntity(w http.ResponseWriter, r *http.Request) {
 	switch parts[2] {
 	case "neighborhood":
 		view, err := s.deps.Analysis.GetEntityNeighborhood(r.Context(), cognitive.GetEntityNeighborhoodRequest{
-			TenantID:     firstQuery(r, "tenant_id", "default"),
-			EntityType:   entityType,
-			EntityID:     entityID,
-			Depth:        atoiDefault(r.URL.Query().Get("depth"), 1),
-			Limit:        atoiDefault(r.URL.Query().Get("limit"), 50),
-			Cursor:       r.URL.Query().Get("cursor"),
+			TenantID:       firstQuery(r, "tenant_id", "default"),
+			EntityType:     entityType,
+			EntityID:       entityID,
+			Depth:          atoiDefault(r.URL.Query().Get("depth"), 1),
+			Limit:          atoiDefault(r.URL.Query().Get("limit"), 50),
+			Cursor:         r.URL.Query().Get("cursor"),
 			LifecycleState: r.URL.Query().Get("lifecycle_state"),
 		})
 		writeCognitiveResponse(w, view, err)

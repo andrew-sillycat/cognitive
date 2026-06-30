@@ -38,10 +38,10 @@ func TestGovernanceListObjects(t *testing.T) {
 	svc, store, _ := newGovernanceSvc(t)
 	// 给 CHECK_REASON 建一个映射 binding
 	store.UpsertBinding(context.Background(), "CheckRecord", "1.0", "tester", &schema.SourceBindingDef{
-		Key:          "ds-ducha-01",
-				BindsEntity:  "CheckRecord",
-		Descriptor:   map[string]string{"source_object": "DC_CHECK_RECORD"},
-		FieldMap:     map[string]string{"CHECK_REASON": "CHECK_REASON"},
+		Key:         "ds-ducha-01",
+		BindsEntity: "CheckRecord",
+		Descriptor:  map[string]string{"source_object": "DC_CHECK_RECORD"},
+		FieldMap:    map[string]string{"CHECK_REASON": "CHECK_REASON"},
 	})
 
 	resp, err := svc.ListObjects(context.Background(), "")
