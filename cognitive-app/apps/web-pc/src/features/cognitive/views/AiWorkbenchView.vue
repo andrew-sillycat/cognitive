@@ -249,7 +249,7 @@
                 <div v-if="!m.dismissed && !m.confirmed" class="c-actions">
                   <button :class="['btn', m.warn ? 'warn' : 'primary']" @click="confirmMetric(m.id)">{{ t('cognitive.aiForge.confirmWrite') }}</button>
                   <button class="btn" @click="toast(t('cognitive.aiForge.reviseCaliber'))">{{ t('cognitive.aiForge.reviseCaliber') }}</button>
-                  <button class="btn" style="color: var(--color-error, #bd604f)" @click="dismissMetric(m.id)">{{ t('cognitive.aiForge.dismiss') }}</button>
+                  <button class="btn" style="color: var(--color-error, #f87171)" @click="dismissMetric(m.id)">{{ t('cognitive.aiForge.dismiss') }}</button>
                 </div>
               </div>
             </div>
@@ -603,10 +603,10 @@ function scrollStream() {
 }
 
 function confColor(c: number) {
-  return c >= 0.85 ? '#0d4c40' : c >= 0.7 ? '#b77918' : '#bd604f'
+  return c >= 0.85 ? '#60a5fa' : c >= 0.7 ? '#fbbf24' : '#f87171'
 }
 function confBg(c: number) {
-  return c >= 0.85 ? 'rgba(13,76,64,.08)' : c >= 0.7 ? 'rgba(183,121,24,.12)' : 'rgba(189,96,79,.08)'
+  return c >= 0.85 ? 'rgba(96, 165, 250, 0.08)' : c >= 0.7 ? 'rgba(251, 191, 36, 0.12)' : 'rgba(248, 113, 113, 0.08)'
 }
 function confIcon(c: number) {
   return c >= 0.85 ? '●' : c >= 0.7 ? '◐' : '○'
@@ -869,22 +869,22 @@ onUnmounted(() => document.removeEventListener('click', onDocumentClick))
 </script>
 
 <style lang="scss" scoped>
-$green: #0d4c40;
-$green2: rgba(13, 76, 64, 0.07);
-$ink: #10221e;
-$muted: #58756d;
-$faint: #8aa09a;
-$paper: #fffcf5;
-$gold: #b77918;
-$gold-soft: rgba(183, 121, 24, 0.12);
-$blue: #315c9b;
-$blue-soft: rgba(49, 92, 155, 0.1);
-$purple: #7552a1;
-$purple-soft: rgba(117, 82, 161, 0.1);
-$red: #bd604f;
-$red-soft: rgba(189, 96, 79, 0.08);
-$line: rgba(16, 34, 30, 0.1);
-$shadow-sm: 0 4px 14px rgba(13, 76, 64, 0.05);
+$green: #60a5fa;
+$green2: rgba(96, 165, 250, 0.07);
+$ink: #e2e8f0;
+$muted: #94a3b8;
+$faint: #64748b;
+$paper: #1e293b;
+$gold: #fbbf24;
+$gold-soft: rgba(251, 191, 36, 0.12);
+$blue: #60a5fa;
+$blue-soft: rgba(96, 165, 250, 0.1);
+$purple: #a78bfa;
+$purple-soft: rgba(167, 139, 250, 0.1);
+$red: #f87171;
+$red-soft: rgba(248, 113, 113, 0.08);
+$line: rgba(148, 163, 184, 0.1);
+$shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.3);
 
 .ai-forge {
   height: 100%;
@@ -892,7 +892,7 @@ $shadow-sm: 0 4px 14px rgba(13, 76, 64, 0.05);
   display: grid;
   grid-template-rows: auto 1fr;
   overflow: hidden;
-  background: radial-gradient(circle at 78% -12%, rgba(13, 76, 64, 0.12), transparent 35%), linear-gradient(135deg, #f7f1e5, #eadbc0);
+  background: radial-gradient(circle at 78% -12%, rgba(96, 165, 250, 0.12), transparent 35%), linear-gradient(135deg, var(--paper), var(--paper-2));
   color: $ink;
   font-family: 'Avenir Next', system-ui, -apple-system, sans-serif;
 }
@@ -905,7 +905,7 @@ $shadow-sm: 0 4px 14px rgba(13, 76, 64, 0.05);
   justify-content: space-between;
   gap: 16px;
   border-bottom: 1px solid $line;
-  background: rgba(255, 252, 245, 0.5);
+  background: rgba(30, 41, 59, 0.5);
 
   h1 {
     font-family: Georgia, 'Times New Roman', serif;
@@ -930,16 +930,16 @@ $shadow-sm: 0 4px 14px rgba(13, 76, 64, 0.05);
 
 .pill {
   border-radius: 999px;
-  background: rgba(255, 252, 245, 0.8);
+  background: rgba(30, 41, 59, 0.8);
   border: 1px solid $line;
   padding: 5px 10px;
   font-size: 11px;
   font-weight: 900;
-  color: #4d6d65;
+  color: #94a3b8;
 
   &.active {
     background: $green;
-    color: #fff8e9;
+    color: #0a0f18;
     border-color: $green;
   }
 }
@@ -996,7 +996,7 @@ $shadow-sm: 0 4px 14px rgba(13, 76, 64, 0.05);
   justify-content: center;
   font-size: 10px;
   background: $green;
-  color: #fff8e9;
+  color: #0a0f18;
 
   .fde & {
     background: #d8c29c;
@@ -1018,7 +1018,7 @@ $shadow-sm: 0 4px 14px rgba(13, 76, 64, 0.05);
   max-width: 600px;
   margin-left: auto;
   background: $green;
-  color: #fff8e9;
+  color: #0a0f18;
   border-radius: 16px;
   padding: 10px 14px;
   font-size: 13px;
@@ -1037,7 +1037,7 @@ $shadow-sm: 0 4px 14px rgba(13, 76, 64, 0.05);
 
   &.confirmed {
     opacity: 0.78;
-    border-color: rgba(22, 160, 116, 0.15);
+    border-color: rgba(74, 222, 128, 0.15);
   }
 
   &.dismissed {
@@ -1117,15 +1117,15 @@ $shadow-sm: 0 4px 14px rgba(13, 76, 64, 0.05);
 }
 
 .calc {
-  background: rgba(13, 76, 64, 0.04);
-  border: 1px solid rgba(13, 76, 64, 0.07);
+  background: rgba(96, 165, 250, 0.04);
+  border: 1px solid rgba(96, 165, 250, 0.07);
   border-radius: 9px;
   padding: 8px 11px;
   font: 12px / 1.6 'SF Mono', Menlo, monospace;
-  color: #1e423a;
+  color: #e2e8f0;
 
   :deep(.match) {
-    background: rgba(22, 160, 116, 0.12);
+    background: rgba(74, 222, 128, 0.12);
     padding: 1px 4px;
     border-radius: 3px;
     font-weight: 900;
@@ -1149,7 +1149,7 @@ $shadow-sm: 0 4px 14px rgba(13, 76, 64, 0.05);
   font-size: 11px;
   padding: 4px 8px;
   border-radius: 6px;
-  background: rgba(255, 255, 255, 0.5);
+  background: rgba(15, 23, 42, 0.5);
 }
 
 .meta-k {
@@ -1168,13 +1168,13 @@ $shadow-sm: 0 4px 14px rgba(13, 76, 64, 0.05);
   line-height: 1.55;
   padding: 6px 8px;
   border-radius: 7px;
-  background: rgba(13, 76, 64, 0.025);
+  background: rgba(96, 165, 250, 0.025);
 }
 
 .warn-line {
   font-size: 11px;
   font-weight: 800;
-  color: #8a570b;
+  color: #fbbf24;
   padding: 5px 8px;
   border-radius: 7px;
   background: $gold-soft;
@@ -1212,7 +1212,7 @@ $shadow-sm: 0 4px 14px rgba(13, 76, 64, 0.05);
   padding: 3px 8px;
   border: 1px solid $line;
   border-radius: 999px;
-  background: #fff;
+  background: var(--panel);
   color: $muted;
 }
 
@@ -1266,21 +1266,21 @@ $shadow-sm: 0 4px 14px rgba(13, 76, 64, 0.05);
   align-items: center;
   gap: 10px;
   padding: 10px 14px;
-  border: 1.5px dashed rgba(13, 76, 64, 0.18);
+  border: 1.5px dashed rgba(96, 165, 250, 0.18);
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.6);
+  background: rgba(15, 23, 42, 0.6);
   cursor: pointer;
   transition: 0.12s;
 
   &:hover {
-    border-color: rgba(13, 76, 64, 0.35);
-    background: rgba(13, 76, 64, 0.04);
+    border-color: rgba(96, 165, 250, 0.35);
+    background: rgba(96, 165, 250, 0.04);
   }
 
   &.done {
     border-style: solid;
-    border-color: rgba(22, 160, 116, 0.2);
-    background: rgba(22, 160, 116, 0.04);
+    border-color: rgba(74, 222, 128, 0.2);
+    background: rgba(74, 222, 128, 0.04);
   }
 }
 
@@ -1302,7 +1302,7 @@ $shadow-sm: 0 4px 14px rgba(13, 76, 64, 0.05);
 }
 
 .ns-check {
-  color: #148060;
+  color: #4ade80;
   font-size: 16px;
   font-weight: 900;
   margin-left: auto;
@@ -1328,21 +1328,21 @@ $shadow-sm: 0 4px 14px rgba(13, 76, 64, 0.05);
   align-items: center;
   gap: 6px;
   padding: 6px 11px;
-  border: 1.5px solid rgba(16, 34, 30, 0.1);
+  border: 1.5px solid rgba(148, 163, 184, 0.1);
   border-radius: 999px;
-  background: #fff;
+  background: var(--panel);
   font-size: 12px;
   font-weight: 800;
   color: $muted;
   cursor: pointer;
   transition: 0.12s;
 
-  &:hover { border-color: rgba(13, 76, 64, 0.28); }
+  &:hover { border-color: rgba(96, 165, 250, 0.28); }
 
   &.selected {
     background: $green;
     border-color: $green;
-    color: #fff8e9;
+    color: #0a0f18;
   }
 }
 
@@ -1364,8 +1364,8 @@ $shadow-sm: 0 4px 14px rgba(13, 76, 64, 0.05);
   align-items: center;
   gap: 8px;
   padding: 8px 12px;
-  background: #fff;
-  border: 1.5px solid rgba(13, 76, 64, 0.12);
+  background: var(--panel);
+  border: 1.5px solid rgba(96, 165, 250, 0.12);
   border-radius: 12px;
   font-size: 12px;
 }
@@ -1389,14 +1389,14 @@ $shadow-sm: 0 4px 14px rgba(13, 76, 64, 0.05);
   gap: 6px;
   padding: 10px 18px;
   border-top: 1px solid $line;
-  background: rgba(255, 252, 245, 0.45);
+  background: rgba(30, 41, 59, 0.45);
 }
 
 .btn {
-  border: 1px solid rgba(16, 34, 30, 0.13);
+  border: 1px solid rgba(148, 163, 184, 0.13);
   border-radius: 9px;
-  background: #fff;
-  color: #42655d;
+  background: var(--panel);
+  color: #94a3b8;
   font-size: 11px;
   font-weight: 900;
   padding: 7px 11px;
@@ -1406,13 +1406,13 @@ $shadow-sm: 0 4px 14px rgba(13, 76, 64, 0.05);
 
   &:hover {
     transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(13, 76, 64, 0.06);
+    box-shadow: 0 4px 12px rgba(96, 165, 250, 0.06);
   }
 
   &.primary {
     background: $green;
     border-color: $green;
-    color: #fff8e9;
+    color: #0a0f18;
   }
 
   &:disabled {
@@ -1425,7 +1425,7 @@ $shadow-sm: 0 4px 14px rgba(13, 76, 64, 0.05);
 .intent-bar {
   padding: 12px 20px;
   border-top: 1px solid $line;
-  background: rgba(255, 252, 245, 0.5);
+  background: rgba(30, 41, 59, 0.5);
 }
 
 .intent-tools {
@@ -1442,7 +1442,7 @@ $shadow-sm: 0 4px 14px rgba(13, 76, 64, 0.05);
   padding: 3px 9px;
   border: 1px solid $line;
   border-radius: 999px;
-  background: #fff;
+  background: var(--panel);
   font-size: 10px;
   font-weight: 800;
   color: $muted;
@@ -1450,7 +1450,7 @@ $shadow-sm: 0 4px 14px rgba(13, 76, 64, 0.05);
   transition: 0.1s;
 
   &:hover {
-    border-color: rgba(13, 76, 64, 0.25);
+    border-color: rgba(96, 165, 250, 0.25);
     color: $green;
   }
 }
@@ -1471,11 +1471,11 @@ $shadow-sm: 0 4px 14px rgba(13, 76, 64, 0.05);
 
 .intent-input {
   flex: 1;
-  border: 2px solid rgba(16, 34, 30, 0.08);
+  border: 2px solid rgba(148, 163, 184, 0.08);
   border-radius: 14px;
   padding: 10px 14px;
   font-size: 14px;
-  background: #fff;
+  background: var(--panel);
   color: $ink;
   outline: none;
   font-family: inherit;
@@ -1486,8 +1486,8 @@ $shadow-sm: 0 4px 14px rgba(13, 76, 64, 0.05);
   transition: 0.15s;
 
   &:focus {
-    border-color: rgba(13, 76, 64, 0.3);
-    box-shadow: 0 0 0 3px rgba(13, 76, 64, 0.06);
+    border-color: rgba(96, 165, 250, 0.3);
+    box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.06);
   }
 
   &::placeholder { color: $faint; }
@@ -1500,7 +1500,7 @@ $shadow-sm: 0 4px 14px rgba(13, 76, 64, 0.05);
   border-radius: 14px;
   border: none;
   background: $green;
-  color: #fff8e9;
+  color: #0a0f18;
   font-size: 18px;
   cursor: pointer;
   transition: 0.12s;
@@ -1508,7 +1508,7 @@ $shadow-sm: 0 4px 14px rgba(13, 76, 64, 0.05);
   align-items: center;
   justify-content: center;
 
-  &:hover { box-shadow: 0 4px 16px rgba(13, 76, 64, 0.25); }
+  &:hover { box-shadow: 0 4px 16px rgba(96, 165, 250, 0.25); }
   &:disabled { opacity: 0.35; pointer-events: none; }
 }
 
@@ -1519,7 +1519,7 @@ $shadow-sm: 0 4px 14px rgba(13, 76, 64, 0.05);
   gap: 10px;
   padding: 12px 16px;
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.7);
+  background: rgba(15, 23, 42, 0.7);
   border: 1px solid $line;
   max-width: 680px;
 }
@@ -1527,7 +1527,7 @@ $shadow-sm: 0 4px 14px rgba(13, 76, 64, 0.05);
 .spinner {
   width: 22px;
   height: 22px;
-  border: 3px solid rgba(16, 34, 30, 0.06);
+  border: 3px solid rgba(148, 163, 184, 0.06);
   border-top-color: $green;
   border-radius: 50%;
   animation: spin 0.7s linear infinite;
@@ -1548,7 +1548,7 @@ $shadow-sm: 0 4px 14px rgba(13, 76, 64, 0.05);
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  background: rgba(255, 252, 245, 0.4);
+  background: rgba(30, 41, 59, 0.4);
 }
 
 .ph {
@@ -1572,8 +1572,8 @@ $shadow-sm: 0 4px 14px rgba(13, 76, 64, 0.05);
 
 .stat {
   border-radius: 14px;
-  background: #fff;
-  border: 1px solid rgba(16, 34, 30, 0.06);
+  background: var(--panel);
+  border: 1px solid rgba(148, 163, 184, 0.06);
   padding: 12px 14px;
 }
 
@@ -1612,7 +1612,7 @@ $shadow-sm: 0 4px 14px rgba(13, 76, 64, 0.05);
   gap: 6px;
   padding: 4px 8px;
   border-radius: 7px;
-  background: rgba(13, 76, 64, 0.04);
+  background: rgba(96, 165, 250, 0.04);
   font-size: 11px;
   font-weight: 700;
   color: $ink;
@@ -1636,7 +1636,7 @@ $shadow-sm: 0 4px 14px rgba(13, 76, 64, 0.05);
   margin-left: auto;
 
   &:hover {
-    background: rgba(189, 96, 79, 0.15);
+    background: rgba(248, 113, 113, 0.15);
     color: $red;
   }
 }
@@ -1668,7 +1668,7 @@ $shadow-sm: 0 4px 14px rgba(13, 76, 64, 0.05);
 .log-item {
   padding: 8px 10px;
   border-radius: 10px;
-  background: rgba(13, 76, 64, 0.03);
+  background: rgba(96, 165, 250, 0.03);
   font-size: 11px;
 }
 
@@ -1695,7 +1695,7 @@ $shadow-sm: 0 4px 14px rgba(13, 76, 64, 0.05);
   padding: 5px 12px;
   border: 1px solid $line;
   border-radius: 999px;
-  background: #fff;
+  background: var(--panel);
   font-size: 11px;
   font-weight: 800;
   color: $muted;
@@ -1703,14 +1703,14 @@ $shadow-sm: 0 4px 14px rgba(13, 76, 64, 0.05);
   transition: 0.12s;
 
   &:hover {
-    border-color: rgba(13, 76, 64, 0.28);
+    border-color: rgba(96, 165, 250, 0.28);
     color: $green;
   }
 
   &.open {
     background: $green;
     border-color: $green;
-    color: #fff8e9;
+    color: #0a0f18;
   }
 }
 
@@ -1720,16 +1720,16 @@ $shadow-sm: 0 4px 14px rgba(13, 76, 64, 0.05);
   border-radius: 50%;
   background: $faint;
 
-  .ctx-toggle.open & { background: #fff8e9; }
+  .ctx-toggle.open & { background: #0a0f18; }
   &.live { background: $green; }
-  .ctx-toggle.open &.live { background: #fff8e9; }
+  .ctx-toggle.open &.live { background: #0a0f18; }
 }
 
 .ctx-count {
   font-size: 10px;
   color: $faint;
 
-  .ctx-toggle.open & { color: rgba(255, 248, 233, 0.7); }
+  .ctx-toggle.open & { color: rgba(10, 15, 24, 0.7); }
 }
 
 .ctx-panel {
@@ -1742,7 +1742,7 @@ $shadow-sm: 0 4px 14px rgba(13, 76, 64, 0.05);
   background: $paper;
   border: 1px solid $line;
   border-radius: 18px;
-  box-shadow: 0 20px 50px rgba(13, 76, 64, 0.14);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
   z-index: 50;
   overflow: hidden;
 
@@ -1776,16 +1776,16 @@ $shadow-sm: 0 4px 14px rgba(13, 76, 64, 0.05);
   gap: 8px;
   padding: 8px 10px;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.5);
-  border: 1px solid rgba(16, 34, 30, 0.04);
+  background: rgba(15, 23, 42, 0.5);
+  border: 1px solid rgba(148, 163, 184, 0.04);
   font-size: 12px;
   cursor: pointer;
   transition: 0.12s;
   user-select: none;
 
   &:hover {
-    background: rgba(255, 255, 255, 0.85);
-    border-color: rgba(16, 34, 30, 0.1);
+    background: rgba(15, 23, 42, 0.85);
+    border-color: rgba(148, 163, 184, 0.1);
   }
 }
 
@@ -1813,7 +1813,7 @@ $shadow-sm: 0 4px 14px rgba(13, 76, 64, 0.05);
 .ctx-cat-bar {
   height: 3px;
   border-radius: 999px;
-  background: rgba(16, 34, 30, 0.06);
+  background: rgba(148, 163, 184, 0.06);
   overflow: hidden;
   margin: 0 10px 6px;
 
@@ -1837,7 +1837,7 @@ $shadow-sm: 0 4px 14px rgba(13, 76, 64, 0.05);
   gap: 8px;
   padding: 5px 8px;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.5);
+  background: rgba(15, 23, 42, 0.5);
   font-size: 11px;
   margin: 2px 0;
 }
@@ -1878,7 +1878,7 @@ $shadow-sm: 0 4px 14px rgba(13, 76, 64, 0.05);
   flex-wrap: wrap;
   padding: 10px 16px;
   border-top: 1px solid $line;
-  background: rgba(255, 252, 245, 0.5);
+  background: rgba(30, 41, 59, 0.5);
 
   .btn { font-size: 10px; padding: 5px 9px; }
 }
@@ -1889,12 +1889,12 @@ $shadow-sm: 0 4px 14px rgba(13, 76, 64, 0.05);
   right: 22px;
   bottom: 22px;
   background: $green;
-  color: #fff8e9;
+  color: #0a0f18;
   border-radius: 12px;
   padding: 10px 14px;
   font-size: 12px;
   font-weight: 800;
-  box-shadow: 0 12px 30px rgba(13, 76, 64, 0.2);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
   opacity: 0;
   transform: translateY(8px);
   transition: 0.2s;
@@ -1958,9 +1958,9 @@ $shadow-sm: 0 4px 14px rgba(13, 76, 64, 0.05);
 
 .wi-card {
   padding: 16px 16px 14px;
-  border: 1.5px solid rgba(16, 34, 30, 0.09);
+  border: 1.5px solid rgba(148, 163, 184, 0.09);
   border-radius: 18px;
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(15, 23, 42, 0.72);
   cursor: pointer;
   transition: 0.16s;
   display: grid;
@@ -1972,15 +1972,15 @@ $shadow-sm: 0 4px 14px rgba(13, 76, 64, 0.05);
     content: '';
     position: absolute;
     inset: 0;
-    background: radial-gradient(circle at 80% 0%, rgba(13, 76, 64, 0.04), transparent 60%);
+    background: radial-gradient(circle at 80% 0%, rgba(96, 165, 250, 0.04), transparent 60%);
     pointer-events: none;
   }
 
   &:hover {
-    border-color: rgba(13, 76, 64, 0.28);
-    background: #fff;
+    border-color: rgba(96, 165, 250, 0.28);
+    background: var(--panel);
     transform: translateY(-3px);
-    box-shadow: 0 8px 24px rgba(13, 76, 64, 0.1);
+    box-shadow: 0 8px 24px rgba(96, 165, 250, 0.1);
 
     .wi-arrow {
       opacity: 1;
@@ -2034,7 +2034,7 @@ $shadow-sm: 0 4px 14px rgba(13, 76, 64, 0.05);
 }
 
 .wc-dot {
-  color: rgba(16, 34, 30, 0.15);
+  color: rgba(148, 163, 184, 0.15);
 }
 
 .wc-ready {

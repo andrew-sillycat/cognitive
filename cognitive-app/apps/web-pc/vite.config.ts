@@ -54,11 +54,27 @@ export default defineConfig(({ command, mode }) => {
         target: 'http://127.0.0.1:9902',
         changeOrigin: true
       },
+      '/api/source': {
+        target: 'http://127.0.0.1:9902',
+        changeOrigin: true
+      },
+      '/api/harvest': {
+        target: 'http://127.0.0.1:9902',
+        changeOrigin: true
+      },
       '/api/ai-workbench': {
         target: 'http://127.0.0.1:9902',
         changeOrigin: true
       },
       '/api/ask': {
+        target: 'http://127.0.0.1:9902',
+        changeOrigin: true
+      },
+      '/api/ingest': {
+        target: 'http://127.0.0.1:9902',
+        changeOrigin: true
+      },
+      '/api/ontology': {
         target: 'http://127.0.0.1:9902',
         changeOrigin: true
       },

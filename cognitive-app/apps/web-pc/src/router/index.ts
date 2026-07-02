@@ -11,8 +11,12 @@ const routes: RouteRecordRaw[] = [
     children: [
       {
         path: '',
-        name: 'CognitiveHome',
-        component: () => import('@/features/cognitive/views/CognitiveHomeView.vue')
+        redirect: 'glossary'
+      },
+      {
+        path: 'glossary',
+        name: 'CognitiveGlossary',
+        component: () => import('@/features/cognitive/views/GlossaryView.vue')
       },
       {
         path: 'business-map',
@@ -20,14 +24,14 @@ const routes: RouteRecordRaw[] = [
         component: () => import('@/features/cognitive/views/BusinessMapView.vue')
       },
       {
-        path: 'scenarios',
-        name: 'CognitiveBusinessScenarios',
-        component: () => import('@/features/cognitive/views/BusinessScenariosView.vue')
-      },
-      {
         path: 'metamodel',
         name: 'CognitiveMetamodel',
         component: () => import('@/features/cognitive/views/MetamodelBaseView.vue')
+      },
+      {
+        path: 'collection-schedule',
+        name: 'CognitiveCollectionSchedule',
+        component: () => import('@/features/cognitive/views/CollectionScheduleView.vue')
       },
       {
         path: 'meta-governance',
@@ -53,6 +57,16 @@ const routes: RouteRecordRaw[] = [
         path: 'ai-workbench',
         name: 'CognitiveAiWorkbench',
         component: () => import('@/features/cognitive/views/AiWorkbenchView.vue')
+      },
+      {
+        path: 'capability-orchestration',
+        name: 'CognitiveCapabilityOrchestration',
+        component: () => import('@/features/cognitive/views/CapabilityOrchestrationView.vue')
+      },
+      {
+        path: 'knowledge-into-graph',
+        name: 'CognitiveKnowledgeIntoGraph',
+        component: () => import('@/features/cognitive/views/KnowledgeIntoGraphView.vue')
       },
       {
         path: 'lineage',
@@ -88,20 +102,17 @@ const routes: RouteRecordRaw[] = [
         path: 'map/entity/:entityType/sources/file/:assetId',
         name: 'CognitiveFileAssetProcessing',
         component: () => import('@/features/cognitive/views/FileProcessingPlaceholderView.vue')
+      },
+      {
+        path: 'metamodel/collector/:collectorId',
+        name: 'CognitiveFileCollector',
+        component: () => import('@/features/cognitive/views/FileDirectoryCollectorView.vue')
       }
     ]
   },
   {
     path: '/explore/ai-workbench',
     redirect: '/cognitive/ai-workbench'
-  },
-  {
-    path: '/cognitive/business-twin',
-    redirect: '/cognitive/business-map'
-  },
-  {
-    path: '/cognitive/business-scenarios',
-    redirect: '/cognitive/scenarios'
   }
 ]
 

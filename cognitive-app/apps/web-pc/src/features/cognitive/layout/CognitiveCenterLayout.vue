@@ -9,13 +9,16 @@
     </aside>
 
     <section class="cognitive-main">
-      <router-view />
+      <n-config-provider :theme="darkTheme" class="cognitive-provider">
+        <router-view />
+      </n-config-provider>
     </section>
   </main>
 </template>
 
 <script setup lang="ts">
 import { t } from '@dintal/i18n'
+import { darkTheme, NConfigProvider } from 'naive-ui'
 import CognitiveNav from '../components/CognitiveNav.vue'
 </script>
 
@@ -23,12 +26,28 @@ import CognitiveNav from '../components/CognitiveNav.vue'
 .cognitive-center-layout {
   position: relative;
   min-height: 100vh;
-  --cognitive-sidebar-width: 180px;
-  color: var(--color-text-primary);
+  --cognitive-sidebar-width: 148px;
+  // Dark token block (cognitive.html palette) — cascades to all cognitive pages.
+  --ink: #e2e8f0;
+  --muted: #94a3b8;
+  --faint: #64748b;
+  --paper: #0f172a;
+  --paper-2: #0a0f18;
+  --panel: #1e293b;
+  --line: #334155;
+  --line-soft: #1e293b;
+  --grid: rgba(148, 163, 184, 0.06);
+  --graph: #60a5fa;
+  --source: #f59e0b;
+  --good: #4ade80;
+  --gap: #fbbf24;
+  --missing: #64748b;
+  --danger: #f87171;
+  color: var(--ink);
   background:
-    radial-gradient(circle at 14% 10%, color-mix(in srgb, var(--color-success), transparent 80%), transparent 28%),
-    radial-gradient(circle at 78% 4%, color-mix(in srgb, var(--color-warning), transparent 82%), transparent 30%),
-    linear-gradient(135deg, var(--warm-grey-1) 0%, var(--color-bg-layout) 50%, var(--warm-grey-3) 100%);
+    radial-gradient(circle at 14% 8%, rgba(96, 165, 250, 0.10), transparent 30%),
+    radial-gradient(circle at 82% 2%, rgba(245, 158, 11, 0.08), transparent 32%),
+    #0a0f18;
   overflow-x: hidden;
 
   &::before {
@@ -37,8 +56,8 @@ import CognitiveNav from '../components/CognitiveNav.vue'
     inset: 0;
     pointer-events: none;
     background-image:
-      linear-gradient(color-mix(in srgb, var(--teal-9), transparent 94%) 1px, transparent 1px),
-      linear-gradient(90deg, color-mix(in srgb, var(--teal-9), transparent 94%) 1px, transparent 1px);
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
     background-size: 30px 30px;
     mask-image: radial-gradient(ellipse at center, black 0%, transparent 82%);
   }
@@ -53,18 +72,19 @@ import CognitiveNav from '../components/CognitiveNav.vue'
   width: var(--cognitive-sidebar-width);
   --sidebar-label-opacity: 1;
   overflow: hidden;
-  background: var(--teal-10);
+  background: var(--paper-2);
+  border-right: 1px solid var(--line-soft);
   box-shadow: var(--shadow-xl);
 }
 
 .sidebar-brand {
   @apply f-row;
   align-items: center;
-  gap: var(--spacing-12);
-  min-height: 56px;
-  padding: 0 var(--spacing-16);
-  border-bottom: 1px solid var(--white-12);
-  color: var(--yellow-1);
+  gap: var(--spacing-10);
+  min-height: 48px;
+  padding: 0 var(--spacing-12);
+  border-bottom: 1px solid var(--line-soft);
+  color: var(--graph);
 }
 
 .brand-icon {
@@ -73,14 +93,14 @@ import CognitiveNav from '../components/CognitiveNav.vue'
   width: var(--spacing-24);
   height: var(--spacing-24);
   border-radius: var(--radius-sm);
-  background: var(--white-12);
-  color: var(--yellow-1);
+  background: var(--line-soft);
+  color: var(--graph);
   font-size: var(--font-size-14);
 }
 
 .brand-text {
   white-space: nowrap;
-  color: var(--yellow-1);
+  color: var(--ink);
   font-size: var(--font-size-14);
   font-weight: var(--font-weight-bold);
   opacity: var(--sidebar-label-opacity);
@@ -92,6 +112,10 @@ import CognitiveNav from '../components/CognitiveNav.vue'
   z-index: 1;
   min-height: 100vh;
   margin-left: var(--cognitive-sidebar-width);
-  background: var(--color-bg-base);
+  background: transparent;
+}
+
+.cognitive-provider {
+  display: contents;
 }
 </style>

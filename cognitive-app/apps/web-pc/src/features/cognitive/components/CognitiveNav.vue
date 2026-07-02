@@ -1,9 +1,15 @@
 <template>
   <nav class="cognitive-nav" :aria-label="t('cognitive.nav.sidebarLabel')">
-    <!-- 数字世界 -->
+    <!-- 源域 -->
     <div class="nav-zone">
       <span class="nav-zone-label">{{ t('cognitive.nav.dataWorld') }}</span>
     </div>
+    <router-link
+      :to="{ name: 'CognitiveGlossary' }"
+      :class="['nav-item', { active: isActive('CognitiveGlossary') }]">
+      <span class="nav-icon" aria-hidden="true">📖</span>
+      <span class="nav-label">{{ t('cognitive.nav.glossary') }}</span>
+    </router-link>
     <router-link
       :to="{ name: 'CognitiveMetamodel' }"
       :class="['nav-item', { active: isActive('CognitiveMetamodel') }]">
@@ -16,14 +22,8 @@
       <span class="nav-icon" aria-hidden="true">⟴</span>
       <span class="nav-label">{{ t('cognitive.nav.metaGovernance') }}</span>
     </router-link>
-    <router-link
-      :to="{ name: 'CognitiveModelPackLoading' }"
-      :class="['nav-item', { active: isActive('CognitiveModelPackLoading') }]">
-      <span class="nav-icon" aria-hidden="true">▣</span>
-      <span class="nav-label">{{ t('cognitive.nav.modelPackLoading') }}</span>
-    </router-link>
 
-    <!-- 业务语义 -->
+    <!-- 智域 -->
     <div class="nav-zone">
       <span class="nav-zone-label">{{ t('cognitive.nav.cognitiveWorld') }}</span>
     </div>
@@ -45,14 +45,8 @@
       <span class="nav-icon" aria-hidden="true">⟠</span>
       <span class="nav-label">{{ t('cognitive.nav.instanceGraph') }}</span>
     </router-link>
-    <router-link
-      :to="{ name: 'CognitiveHome' }"
-      :class="['nav-item', { active: isActive('CognitiveHome') }]">
-      <span class="nav-icon" aria-hidden="true">◈</span>
-      <span class="nav-label">{{ t('cognitive.nav.home') }}</span>
-    </router-link>
 
-    <!-- 探索世界 -->
+    <!-- 场域 -->
     <div class="nav-zone">
       <span class="nav-zone-label">{{ t('cognitive.nav.explorationWorld') }}</span>
     </div>
@@ -67,6 +61,18 @@
       :class="['nav-item', { active: isActive('CognitiveAiWorkbench') }]">
       <span class="nav-icon" aria-hidden="true">✦</span>
       <span class="nav-label">{{ t('cognitive.nav.aiWorkbench') }}</span>
+    </router-link>
+    <router-link
+      :to="{ name: 'CognitiveCapabilityOrchestration' }"
+      :class="['nav-item', { active: isActive('CognitiveCapabilityOrchestration') }]">
+      <span class="nav-icon" aria-hidden="true">🔗</span>
+      <span class="nav-label">{{ t('cognitive.nav.capabilityOrchestration') }}</span>
+    </router-link>
+    <router-link
+      :to="{ name: 'CognitiveKnowledgeIntoGraph' }"
+      :class="['nav-item', { active: isActive('CognitiveKnowledgeIntoGraph') }]">
+      <span class="nav-icon" aria-hidden="true">⇄</span>
+      <span class="nav-label">{{ t('cognitive.nav.knowledgeIntoGraph') }}</span>
     </router-link>
   </nav>
 </template>
@@ -95,19 +101,19 @@ function isActive(routeName: string): boolean {
 }
 
 .nav-zone {
-  height: var(--spacing-26);
-  margin-top: var(--spacing-6);
-  padding: 0 var(--spacing-16);
+  height: var(--spacing-22);
+  margin-top: var(--spacing-4);
+  padding: 0 var(--spacing-12);
   overflow: hidden;
 }
 
 .nav-zone-label {
   display: block;
-  color: color-mix(in srgb, var(--yellow-1), transparent 50%);
+  color: var(--muted);
   font-size: var(--font-size-10);
   font-weight: var(--font-weight-bold);
-  letter-spacing: 0.16em;
-  line-height: var(--spacing-26);
+  letter-spacing: 0.12em;
+  line-height: var(--spacing-22);
   text-transform: uppercase;
   white-space: nowrap;
   opacity: var(--sidebar-label-opacity);
@@ -117,25 +123,25 @@ function isActive(routeName: string): boolean {
 .nav-item {
   @apply f-row;
   align-items: center;
-  gap: var(--spacing-12);
-  min-height: 44px;
-  margin: 0 var(--spacing-8);
+  gap: var(--spacing-8);
+  min-height: 36px;
+  margin: 0 var(--spacing-6);
   border-radius: var(--radius-lg);
   padding: 0 var(--spacing-8);
-  color: color-mix(in srgb, var(--yellow-1), transparent 40%);
+  color: var(--muted);
   text-decoration: none;
   overflow: hidden;
   white-space: nowrap;
   transition: color var(--duration-fast) var(--ease-out), background var(--duration-fast) var(--ease-out);
 
   &:hover {
-    color: color-mix(in srgb, var(--yellow-1), transparent 10%);
-    background: var(--white-8);
+    color: var(--ink);
+    background: var(--line-soft);
   }
 
   &.active {
-    color: var(--yellow-1);
-    background: var(--white-12);
+    color: var(--graph);
+    background: var(--panel);
   }
 }
 

@@ -563,7 +563,7 @@ function jumpToReasoning() {
   overflow-x: hidden;
   min-height: calc(100vh - var(--spacing-36));
   padding: var(--spacing-24) var(--spacing-30) var(--spacing-48);
-  color: var(--color-text-primary);
+  color: var(--ink);
 }
 
 .title-row,
@@ -591,16 +591,16 @@ function jumpToReasoning() {
 }
 
 .claim {
-  border: 1px solid color-mix(in srgb, var(--warm-grey-10), transparent 90%);
+  border: 1px solid rgba(148, 163, 184, 0.14);
   border-radius: var(--radius-full);
-  background: color-mix(in srgb, var(--yellow-1), transparent 12%);
+  background: rgba(30, 41, 59, 0.78);
   padding: var(--spacing-8) var(--spacing-10);
-  color: var(--color-text-secondary);
+  color: var(--muted);
   font-size: var(--font-size-11);
   white-space: nowrap;
 
   strong {
-    color: var(--teal-10);
+    color: var(--graph);
   }
 }
 
@@ -609,9 +609,9 @@ function jumpToReasoning() {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   width: min(620px, 100%);
   margin: 0 0 var(--spacing-18);
-  border: 1px solid color-mix(in srgb, var(--teal-10), transparent 82%);
+  border: 1px solid color-mix(in srgb, var(--graph), transparent 82%);
   border-radius: var(--radius-xl);
-  background: color-mix(in srgb, var(--yellow-1), transparent 10%);
+  background: var(--panel);
   box-shadow: var(--shadow-lg);
   padding: var(--spacing-6);
 
@@ -633,8 +633,8 @@ function jumpToReasoning() {
 .summary-card,
 .toolbar,
 .panel {
-  border: 1px solid color-mix(in srgb, var(--warm-grey-10), transparent 89%);
-  background: color-mix(in srgb, var(--yellow-1), transparent 8%);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  background: var(--panel);
   box-shadow: var(--shadow-lg);
 }
 
@@ -646,7 +646,7 @@ function jumpToReasoning() {
 .summary-k,
 .section-title,
 .node-type {
-  color: var(--color-text-tertiary);
+  color: var(--muted);
   font-size: var(--font-size-11);
   font-weight: var(--font-weight-bold);
   letter-spacing: 0.08em;
@@ -654,7 +654,7 @@ function jumpToReasoning() {
 }
 
 .summary-v {
-  color: var(--teal-10);
+  color: var(--graph);
   font-size: var(--font-size-15);
   font-weight: var(--font-weight-bold);
 }
@@ -666,7 +666,7 @@ function jumpToReasoning() {
 .fact-card p,
 .rule-reason,
 .toolbar-note {
-  color: var(--color-text-secondary);
+  color: var(--muted);
   font-size: var(--font-size-13);
   line-height: 1.65;
 }
@@ -712,19 +712,19 @@ function jumpToReasoning() {
   align-items: center;
   justify-content: space-between;
   gap: var(--spacing-12);
-  border-bottom: 1px solid color-mix(in srgb, var(--warm-grey-10), transparent 89%);
-  background: color-mix(in srgb, var(--yellow-1), transparent 12%);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  background: rgba(30, 41, 59, 0.78);
   padding: var(--spacing-14) var(--spacing-16);
 }
 
 .panel-title {
-  color: var(--teal-10);
+  color: var(--graph);
   font-size: var(--font-size-13);
   font-weight: var(--font-weight-bold);
 }
 
 .panel-note {
-  color: var(--color-text-tertiary);
+  color: var(--muted);
   font-size: var(--font-size-11);
 }
 
@@ -737,7 +737,7 @@ function jumpToReasoning() {
   gap: var(--spacing-10);
   width: 100%;
   border: 0;
-  border-bottom: 1px solid color-mix(in srgb, var(--warm-grey-10), transparent 94%);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.08);
   background: transparent;
   padding: var(--spacing-16) var(--spacing-18);
   text-align: left;
@@ -745,12 +745,12 @@ function jumpToReasoning() {
 
   &:hover,
   &.active {
-    background: color-mix(in srgb, var(--teal-10), transparent 95%);
+    background: rgba(96, 165, 250, 0.08);
   }
 }
 
 .asset-title {
-  color: var(--teal-10);
+  color: var(--graph);
   font-size: var(--font-size-16);
   font-weight: var(--font-weight-bold);
   line-height: 1.4;
@@ -762,8 +762,8 @@ function jumpToReasoning() {
   align-items: center;
   width: max-content;
   border-radius: var(--radius-full);
-  background: color-mix(in srgb, var(--teal-10), transparent 90%);
-  color: var(--teal-10);
+  background: color-mix(in srgb, var(--graph), transparent 90%);
+  color: var(--graph);
   padding: var(--spacing-4) var(--spacing-8);
   font-size: var(--font-size-11);
   font-weight: var(--font-weight-bold);
@@ -771,19 +771,19 @@ function jumpToReasoning() {
 
 .chip.gold,
 .asset-meta .chip:nth-child(2) {
-  background: color-mix(in srgb, var(--yellow-8), transparent 88%);
-  color: var(--yellow-9);
+  background: rgba(251, 191, 36, 0.12);
+  color: var(--gap);
 }
 
 .chip.blue,
 .asset-meta .chip:nth-child(3) {
-  background: color-mix(in srgb, var(--teal-8), transparent 88%);
-  color: var(--teal-8);
+  background: rgba(96, 165, 250, 0.12);
+  color: var(--graph);
 }
 
 .chip.gray {
-  background: color-mix(in srgb, var(--warm-grey-8), transparent 88%);
-  color: var(--warm-grey-8);
+  background: rgba(100, 116, 139, 0.16);
+  color: var(--missing);
 }
 
 .mock-tag {
@@ -803,15 +803,15 @@ function jumpToReasoning() {
 
 .section {
   margin-bottom: var(--spacing-14);
-  border: 1px solid color-mix(in srgb, var(--teal-10), transparent 88%);
+  border: 1px solid color-mix(in srgb, var(--graph), transparent 88%);
   border-radius: var(--radius-xl);
-  background: linear-gradient(135deg, color-mix(in srgb, var(--yellow-1), transparent 3%), color-mix(in srgb, var(--teal-10), transparent 97%));
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.92), color-mix(in srgb, var(--graph), transparent 97%));
   padding: var(--spacing-18);
 }
 
 .focus-title {
   margin: 0 0 var(--spacing-12);
-  color: var(--teal-10);
+  color: var(--graph);
   font-family: Georgia, 'Times New Roman', serif;
   font-size: var(--font-size-30);
   line-height: 1.2;
@@ -821,12 +821,12 @@ function jumpToReasoning() {
   display: grid;
   grid-template-columns: 132px minmax(0, 1fr);
   gap: var(--spacing-10) var(--spacing-14);
-  color: var(--color-text-secondary);
+  color: var(--muted);
   font-size: var(--font-size-14);
   line-height: 1.6;
 
   strong {
-    color: var(--color-text-primary);
+    color: var(--ink);
     font-weight: var(--font-weight-bold);
   }
 }
@@ -843,9 +843,9 @@ function jumpToReasoning() {
   grid-template-columns: 168px minmax(0, 1fr);
   gap: var(--spacing-14);
   align-items: start;
-  border: 1px solid color-mix(in srgb, var(--teal-10), transparent 90%);
+  border: 1px solid color-mix(in srgb, var(--graph), transparent 90%);
   border-radius: var(--radius-lg);
-  background: color-mix(in srgb, var(--yellow-1), transparent 8%);
+  background: var(--panel);
   padding: var(--spacing-14) var(--spacing-16);
 
   &:not(:last-child)::after {
@@ -854,13 +854,13 @@ function jumpToReasoning() {
     left: 86px;
     width: 2px;
     height: var(--spacing-8);
-    background: color-mix(in srgb, var(--teal-10), transparent 75%);
+    background: color-mix(in srgb, var(--graph), transparent 75%);
     content: '';
   }
 }
 
 .node-main {
-  color: var(--teal-10);
+  color: var(--graph);
   font-size: var(--font-size-15);
   font-weight: var(--font-weight-bold);
   line-height: 1.45;
@@ -871,8 +871,8 @@ function jumpToReasoning() {
   width: max-content;
   margin-top: var(--spacing-6);
   border-radius: var(--radius-full);
-  background: color-mix(in srgb, var(--teal-10), transparent 92%);
-  color: var(--teal-10);
+  background: color-mix(in srgb, var(--graph), transparent 92%);
+  color: var(--graph);
   padding: var(--spacing-4) var(--spacing-8);
   font-size: var(--font-size-10);
   font-weight: var(--font-weight-bold);
@@ -885,9 +885,9 @@ function jumpToReasoning() {
   line-height: 1.55;
 
   th {
-    border-bottom: 1px solid color-mix(in srgb, var(--warm-grey-10), transparent 92%);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.1);
     padding: var(--spacing-8);
-    color: var(--color-text-tertiary);
+    color: var(--muted);
     font-size: var(--font-size-10);
     letter-spacing: 0.05em;
     text-align: left;
@@ -895,13 +895,13 @@ function jumpToReasoning() {
   }
 
   td {
-    border-bottom: 1px solid color-mix(in srgb, var(--warm-grey-10), transparent 95%);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.06);
     padding: var(--spacing-8) var(--spacing-8);
     vertical-align: top;
   }
 
   strong {
-    color: var(--teal-10);
+    color: var(--graph);
   }
 }
 
@@ -910,9 +910,9 @@ function jumpToReasoning() {
   align-items: center;
   justify-content: space-between;
   gap: var(--spacing-12);
-  border: 1px dashed color-mix(in srgb, var(--yellow-8), transparent 65%);
+  border: 1px dashed rgba(251, 191, 36, 0.35);
   border-radius: var(--radius-lg);
-  background: color-mix(in srgb, var(--yellow-8), transparent 94%);
+  background: rgba(251, 191, 36, 0.08);
   padding: var(--spacing-12) var(--spacing-14);
 }
 
@@ -921,22 +921,22 @@ function jumpToReasoning() {
 }
 
 .bridge-text {
-  color: var(--yellow-9);
+  color: var(--gap);
   font-size: var(--font-size-12);
   line-height: 1.6;
 }
 
 .trace-input {
-  color: var(--teal-10);
+  color: var(--graph);
   font-family: Georgia, 'Times New Roman', serif;
   font-size: var(--font-size-18);
   line-height: 1.72;
 }
 
 .mark {
-  border-bottom: 2px solid color-mix(in srgb, var(--yellow-8), transparent 55%);
+  border-bottom: 2px solid rgba(251, 191, 36, 0.45);
   border-radius: var(--radius-xs);
-  background: color-mix(in srgb, var(--yellow-8), transparent 80%);
+  background: rgba(251, 191, 36, 0.2);
   padding: 0 var(--spacing-4);
 }
 
@@ -951,9 +951,9 @@ function jumpToReasoning() {
 .info-card {
   display: grid;
   gap: var(--spacing-4);
-  border: 1px solid color-mix(in srgb, var(--warm-grey-10), transparent 92%);
+  border: 1px solid rgba(148, 163, 184, 0.1);
   border-radius: var(--radius-lg);
-  background: var(--color-bg-base);
+  background: var(--panel);
   padding: var(--spacing-12);
   text-align: left;
 }
@@ -962,33 +962,33 @@ function jumpToReasoning() {
   cursor: pointer;
 
   &:hover {
-    border-color: color-mix(in srgb, var(--teal-10), transparent 70%);
-    background: color-mix(in srgb, var(--teal-10), transparent 96%);
+    border-color: color-mix(in srgb, var(--graph), transparent 70%);
+    background: color-mix(in srgb, var(--graph), transparent 96%);
   }
 }
 
 .fact-card strong,
 .info-card strong {
-  color: var(--teal-10);
+  color: var(--graph);
   font-size: var(--font-size-12);
 }
 
 .rule-node {
-  border: 1px solid color-mix(in srgb, var(--warm-grey-10), transparent 92%);
+  border: 1px solid rgba(148, 163, 184, 0.1);
   border-radius: var(--radius-lg);
-  background: var(--color-bg-base);
+  background: var(--panel);
   overflow: hidden;
 
   &.matched {
-    border-left: 5px solid var(--teal-10);
+    border-left: 5px solid var(--graph);
   }
 
   &.unmatched {
-    border-left: 5px solid var(--warm-grey-8);
+    border-left: 5px solid var(--missing);
   }
 
   &.skipped {
-    border-left: 5px solid var(--yellow-8);
+    border-left: 5px solid var(--gap);
   }
 }
 
@@ -1000,14 +1000,14 @@ function jumpToReasoning() {
 
 .rule-name {
   margin-bottom: var(--spacing-6);
-  color: var(--teal-10);
+  color: var(--graph);
   font-size: var(--font-size-14);
   font-weight: var(--font-weight-bold);
 }
 
 .empty {
   padding: var(--spacing-32);
-  color: var(--color-text-tertiary);
+  color: var(--muted);
   font-size: var(--font-size-13);
   text-align: center;
 }

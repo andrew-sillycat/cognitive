@@ -3,16 +3,20 @@
     <header class="twin-header">
       <section class="header-left">
         <div class="eyebrow">Scenario · Ontology Graph · Data Source</div>
-        <h1 class="twin-title">Dintal <em>Business Twin</em></h1>
+        <h1 class="twin-title">{{ t('cognitive.home.overviewTitle') }}</h1>
         <p class="twin-subtitle">企业业务孪生首页：通过业务场景筛选中间业务本体图谱，并在底层展示数据源对本体节点的供给关系。</p>
       </section>
       <aside class="header-right">
-        <div class="search-box">⌕ 搜索业务对象 / 数据源...</div>
-        <div class="metrics-row">
-          <div class="metric"><strong>{{ metrics.healthy }}</strong><span>正常</span></div>
-          <div class="metric"><strong>{{ metrics.gap }}</strong><span>有缺口</span></div>
-          <div class="metric"><strong>{{ metrics.missing }}</strong><span>待配置</span></div>
-        </div>
+        <router-link
+          class="mp-entry"
+          :to="{ name: 'CognitiveModelPackLoading' }">
+          <span class="mp-icon" aria-hidden="true">📦</span>
+          <span class="mp-body">
+            <span class="mp-title">{{ t('cognitive.home.modelPackEntryTitle') }}</span>
+            <span class="mp-sub">{{ t('cognitive.home.modelPackEntrySub') }}</span>
+          </span>
+          <span class="mp-arrow" aria-hidden="true">›</span>
+        </router-link>
       </aside>
     </header>
 
@@ -22,7 +26,7 @@
           <strong>业务场景</strong>
           <span>{{ activeScenarioLabel }}</span>
         </div>
-        <div class="chips">
+        <div v-if="scenarios.length" class="chips">
           <span :class="['chip', { strong: !activeScenario }]" @click="activeScenario = ''">全部</span>
           <span
             v-for="sc in scenarios"
@@ -31,6 +35,7 @@
             @click="activeScenario = sc.id">{{ sc.name }}</span>
           <span :class="['chip', { strong: activeScenario === '_gap' }]" @click="activeScenario = '_gap'">只看有缺口</span>
         </div>
+        <div v-else class="scenario-empty">暂无业务场景</div>
       </section>
 
       <section ref="boardRef" class="graph-board">
@@ -77,6 +82,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
+import { t } from '@dintal/i18n'
 import { getEntitySummary, getHomeTwin } from '../api/businessMap.api'
 import { BackendStateEnum } from '../types'
 import type { EntitySummaryContract, HomeTwinScenarioContract } from '../types'
@@ -116,24 +122,13 @@ const activeScenarioLabel = computed(() => {
   return scenarios.value.find((s) => s.id === activeScenario.value)?.name || ''
 })
 
-const metrics = computed(() => {
-  let healthy = 0, gap = 0, missing = 0
-  for (const n of graphNodes.value) {
-    if (n.type !== 'entity') continue
-    if (n.health === 'healthy' || n.health === 'good') healthy++
-    else if (n.health === 'structure_defined' || n.health === 'degraded' || n.health === 'gap') gap++
-    else missing++
-  }
-  return { healthy, gap, missing }
-})
-
 // --- Health utilities ---
 function healthToColor(quality: string): string {
-  if (quality === 'healthy' || quality === 'good') return '#16a074'
-  if (quality === 'degraded' || quality === 'structure_defined' || quality === 'gap') return '#d89a25'
-  if (quality === 'missing') return '#8d948c'
-  if (quality === 'disconnected' || quality === 'danger') return '#bd604f'
-  return '#64756f'
+  if (quality === 'healthy' || quality === 'good') return '#4ade80'
+  if (quality === 'degraded' || quality === 'structure_defined' || quality === 'gap') return '#fbbf24'
+  if (quality === 'missing') return '#64748b'
+  if (quality === 'disconnected' || quality === 'danger') return '#f87171'
+  return '#94a3b8'
 }
 
 function healthColor(q?: string) { return healthToColor(q || '') }
@@ -155,14 +150,14 @@ function buildSvgDom() {
 
   const defs = svgEl('defs', {})
   defs.innerHTML = `
-    <marker id="bt-arrow" markerWidth="9" markerHeight="9" refX="8" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,7 L8,3.5 z" fill="rgba(13,76,64,.62)"/></marker>
-    <marker id="bt-arrow-gap" markerWidth="9" markerHeight="9" refX="8" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,7 L8,3.5 z" fill="rgba(216,154,37,.76)"/></marker>
-    <marker id="bt-arrow-src" markerWidth="9" markerHeight="9" refX="8" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,7 L8,3.5 z" fill="rgba(123,76,44,.22)"/></marker>
+    <marker id="bt-arrow" markerWidth="9" markerHeight="9" refX="8" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,7 L8,3.5 z" fill="#60a5fa"/></marker>
+    <marker id="bt-arrow-gap" markerWidth="9" markerHeight="9" refX="8" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,7 L8,3.5 z" fill="#fbbf24"/></marker>
+    <marker id="bt-arrow-src" markerWidth="9" markerHeight="9" refX="8" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,7 L8,3.5 z" fill="#f59e0b"/></marker>
   `
   svg.appendChild(defs)
 
   // Separator line (outside root so unaffected by zoom)
-  const sep = svgEl('line', { x1: '0', y1: String(H * 0.72), x2: String(W), y2: String(H * 0.72), stroke: 'rgba(123,76,44,.18)', 'stroke-width': '1' })
+  const sep = svgEl('line', { x1: '0', y1: String(H * 0.72), x2: String(W), y2: String(H * 0.72), stroke: '#334155', 'stroke-width': '1' })
   svg.appendChild(sep)
 
   rootGroup = svgEl('g', { class: 'bt-root' })
@@ -171,13 +166,13 @@ function buildSvgDom() {
 
   // Build links
   for (const l of graphLinks.value) {
-    const stroke = l.kind === 'source' ? 'rgba(123,76,44,.22)' : l.kind === 'gap' ? 'rgba(216,154,37,.78)' : 'rgba(13,76,64,.58)'
+    const stroke = l.kind === 'source' ? '#f59e0b' : l.kind === 'gap' ? '#fbbf24' : '#60a5fa'
     const marker = l.kind === 'source' ? 'url(#bt-arrow-src)' : l.kind === 'gap' ? 'url(#bt-arrow-gap)' : 'url(#bt-arrow)'
     const dash = l.kind === 'source' ? '6 4' : l.kind === 'gap' ? '8 6' : ''
-    const line = svgEl('line', { stroke, 'stroke-width': l.kind === 'source' ? '1.2' : l.kind === 'gap' ? '2.2' : '2', 'stroke-dasharray': dash, 'marker-end': marker })
+    const line = svgEl('line', { stroke, 'stroke-width': l.kind === 'source' ? '0.9' : l.kind === 'gap' ? '1.2' : '1', 'stroke-dasharray': dash, 'marker-end': marker, opacity: l.kind === 'source' ? '0.32' : '0.46' })
     l.el = line
     linksG.appendChild(line)
-    const txt = svgEl('text', { 'font-size': '10', fill: '#66756f', 'text-anchor': 'middle' })
+    const txt = svgEl('text', { 'font-size': '10', fill: '#94a3b8', 'text-anchor': 'middle' })
     txt.textContent = l.label
     l.elt = txt
     linksG.appendChild(txt)
@@ -186,26 +181,52 @@ function buildSvgDom() {
   // Build nodes
   for (const n of graphNodes.value) {
     const g = svgEl('g', { class: 'bt-gnode', 'data-id': n.id })
-    const circle = svgEl('circle', {
-      r: String(n.r),
-      fill: n.type === 'source' ? '#fffaf0' : n.color,
-      'fill-opacity': n.type === 'source' ? '0.95' : '0.18',
-      stroke: n.color,
-      'stroke-width': n.type === 'source' ? '2' : '3'
-    })
-    g.appendChild(circle)
-    if (n.type === 'entity') {
-      const dot = svgEl('circle', { r: '4', cy: '-6', fill: n.color })
+    if (n.type === 'source') {
+      const body = svgEl('path', {
+        d: 'M-18,-9 C-18,-16 18,-16 18,-9 L18,10 C18,17 -18,17 -18,10 Z',
+        fill: '#1e293b',
+        'fill-opacity': '0.72',
+        stroke: n.color,
+        'stroke-opacity': '0.58',
+        'stroke-width': '1.2'
+      })
+      const top = svgEl('ellipse', {
+        cx: '0',
+        cy: '-9',
+        rx: '18',
+        ry: '7',
+        fill: '#334155',
+        'fill-opacity': '0.42',
+        stroke: n.color,
+        'stroke-opacity': '0.62',
+        'stroke-width': '1.2'
+      })
+      const mid = svgEl('path', {
+        d: 'M-18,1 C-18,8 18,8 18,1',
+        fill: 'none',
+        stroke: n.color,
+        'stroke-opacity': '0.28',
+        'stroke-width': '1'
+      })
+      g.appendChild(body)
+      g.appendChild(top)
+      g.appendChild(mid)
+    } else {
+      const circle = svgEl('circle', {
+        r: String(n.r),
+        fill: n.color,
+        'fill-opacity': '0.06',
+        stroke: n.color,
+        'stroke-opacity': '0.44',
+        'stroke-width': '1.4'
+      })
+      g.appendChild(circle)
+      const dot = svgEl('circle', { r: '3', cy: '-6', fill: n.color, 'fill-opacity': '0.72' })
       g.appendChild(dot)
     }
-    const lb = svgEl('text', { 'font-size': n.type === 'source' ? '10' : '11', 'font-weight': '800', 'text-anchor': 'middle', y: String(n.r + 13) })
+    const lb = svgEl('text', { 'font-size': n.type === 'source' ? '10' : '11', 'font-weight': '900', 'text-anchor': 'middle', 'dominant-baseline': 'middle', y: n.type === 'source' ? '27' : '2', fill: '#ffffff', style: 'fill: #ffffff !important;', 'paint-order': 'stroke', stroke: '#020617', 'stroke-width': '3', 'stroke-linejoin': 'round' })
     lb.textContent = n.label
     g.appendChild(lb)
-    if (n.type === 'entity') {
-      const meta = svgEl('text', { 'font-size': '8', 'text-anchor': 'middle', y: String(n.r + 24), fill: n.color })
-      meta.textContent = n.health === 'healthy' ? '● 正常' : n.health === 'gap' || n.health === 'degraded' || n.health === 'structure_defined' ? '△ 有缺口' : n.health === 'missing' ? '! 待配置' : '0 实例'
-      g.appendChild(meta)
-    }
     n.el = g as unknown as SVGGElement
     nodesG.appendChild(g)
   }
@@ -488,7 +509,7 @@ async function loadData() {
     const rr = 360
     gNodes.push({
       id: s.id, label: s.name, type: 'source', health: s.health || 'healthy',
-      color: s.health === 'disconnected' ? '#bd604f' : s.health === 'gap' ? '#d89a25' : '#7b4c2c',
+      color: s.health === 'disconnected' ? '#f87171' : s.health === 'gap' ? '#fbbf24' : '#f59e0b',
       r: 16, domain: '', x: W / 2 + Math.cos(angle) * rr, y: H - 105 + Math.sin(angle) * rr * 0.68,
       vx: 0, vy: 0, el: null, meta: s.primary_feed ? `feeds ${s.primary_feed}` : ''
     })
@@ -540,31 +561,54 @@ onBeforeUnmount(() => { unmounted = true; if (rafId) { cancelAnimationFrame(rafI
 </script>
 <!-- STYLE_PLACEHOLDER -->
 <style lang="scss" scoped>
-.business-twin-page { color: #10221e; }
+.business-twin-page {
+  --ink: #e2e8f0;
+  --muted: #94a3b8;
+  --faint: #64748b;
+  --paper: #0f172a;
+  --paper-2: #0a0f18;
+  --panel: #1e293b;
+  --line: #334155;
+  --line-soft: #1e293b;
+  --grid: rgba(148, 163, 184, 0.06);
+  --graph: #60a5fa;
+  --source: #f59e0b;
+  --good: #4ade80;
+  --gap: #fbbf24;
+  --missing: #64748b;
+  --danger: #f87171;
+  color: var(--ink);
+}
 
-.twin-header { display: grid; grid-template-columns: 1fr 430px; gap: 28px; padding: 28px 34px 18px; border-bottom: 1px solid rgba(16, 34, 30, 0.13); background: rgba(255, 255, 255, 0.24); }
+.twin-header { display: grid; grid-template-columns: 1fr 260px; gap: 28px; padding: 22px 34px 16px; border-bottom: 1px solid var(--line-soft); background: rgba(15, 23, 42, 0.55); align-items: center; }
 .header-left { min-width: 0; }
-.eyebrow { color: #66756f; font-size: 12px; font-weight: 900; letter-spacing: 0.22em; text-transform: uppercase; }
-.twin-title { margin: 8px 0 9px; color: #0d4c40; font-family: Georgia, serif; font-size: clamp(38px, 5vw, 70px); line-height: 0.94; letter-spacing: -0.06em; em { color: #d89a25; font-weight: 400; } }
-.twin-subtitle { max-width: 900px; margin: 0; color: #66756f; font-size: 16px; line-height: 1.65; }
-.header-right { display: grid; gap: 11px; align-content: start; }
-.search-box { border: 1px solid rgba(13, 76, 64, 0.23); border-radius: 999px; padding: 13px 17px; background: rgba(255, 255, 255, 0.70); color: #66756f; box-shadow: 0 10px 28px rgba(16, 34, 30, 0.07); cursor: pointer; }
-.metrics-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.metric { border: 1px solid rgba(16, 34, 30, 0.12); border-radius: 16px; padding: 11px 13px; background: rgba(255, 255, 255, 0.48); strong { display: block; font-size: 24px; line-height: 1; } span { color: #66756f; font-size: 12px; } }
+.eyebrow { color: var(--muted); font-size: 12px; font-weight: 900; letter-spacing: 0.22em; text-transform: uppercase; }
+.twin-title { margin: 4px 0 5px; color: var(--graph); font-family: Georgia, serif; font-size: clamp(22px, 2.6vw, 30px); line-height: 1.05; letter-spacing: -0.03em; em { color: var(--gap); font-weight: 400; } }
+.twin-subtitle { max-width: 900px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.header-right { display: grid; align-content: start; }
+.mp-entry { display: flex; align-items: center; gap: 12px; border: 1px solid #2563eb; border-radius: 16px; padding: 14px 16px; background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); color: #f1f5f9; box-shadow: 0 14px 32px rgba(37, 99, 235, 0.30); text-decoration: none; transition: transform 0.15s ease, box-shadow 0.15s ease;
+  &:hover { transform: translateY(-2px); box-shadow: 0 18px 40px rgba(37, 99, 235, 0.40); }
+  .mp-icon { flex: 0 0 auto; font-size: 24px; line-height: 1; }
+  .mp-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .mp-title { font-size: 15px; font-weight: 900; letter-spacing: -0.01em; }
+  .mp-sub { color: rgba(241, 245, 249, 0.65); font-size: 11px; line-height: 1.4; }
+  .mp-arrow { flex: 0 0 auto; color: rgba(241, 245, 249, 0.5); font-size: 22px; font-weight: 700; line-height: 1; }
+}
 
 .page-body { padding: 22px 28px 30px; }
 
-.scenario-layer { border: 1px solid rgba(51, 65, 102, 0.16); border-radius: 24px; padding: 16px 18px; background: rgba(255, 255, 255, 0.42); box-shadow: 0 16px 42px rgba(16, 34, 30, 0.08); }
-.layer-title { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; strong { color: #334166; font-family: Georgia, serif; font-size: 24px; letter-spacing: -0.04em; } span { color: #66756f; font-size: 12px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; } }
+.scenario-layer { border: 1px solid var(--line); border-radius: 24px; padding: 16px 18px; background: var(--panel); }
+.layer-title { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; strong { color: var(--graph); font-family: Georgia, serif; font-size: 24px; letter-spacing: -0.04em; } span { color: var(--muted); font-size: 12px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; } }
 .chips { display: flex; flex-wrap: wrap; gap: 10px; }
-.chip { border: 1px solid rgba(16, 34, 30, 0.14); border-radius: 999px; padding: 9px 14px; background: rgba(255, 255, 255, 0.62); color: #10221e; font-size: 13px; font-weight: 800; cursor: pointer; transition: all 0.12s; &:hover { border-color: #334166; } &.strong { background: #334166; color: #fff8e9; border-color: #334166; } }
+.chip { border: 1px solid var(--line); border-radius: 999px; padding: 9px 14px; background: var(--panel); color: var(--ink); font-size: 13px; font-weight: 800; cursor: pointer; transition: all 0.12s; &:hover { border-color: var(--graph); } &.strong { background: var(--graph); color: var(--paper-2); border-color: var(--graph); } }
+.scenario-empty { color: var(--faint); font-size: 12px; }
 
 /* Graph board */
-.graph-board { position: relative; min-height: 700px; margin-top: 16px; border: 1px solid rgba(16, 34, 30, 0.12); border-radius: 30px; background: linear-gradient(180deg, rgba(13, 76, 64, 0.055) 0% 72%, rgba(123, 76, 44, 0.06) 72% 100%), rgba(255, 255, 255, 0.28); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 24px 68px rgba(16, 34, 30, 0.10); overflow: hidden; }
+.graph-board { position: relative; min-height: 700px; margin-top: 16px; border: 1px solid var(--line); border-radius: 30px; background: var(--paper-2); overflow: hidden; }
 .graph-title, .source-title { position: absolute; left: 26px; z-index: 4; display: flex; align-items: baseline; gap: 10px; pointer-events: none; }
-.graph-title { top: 22px; strong { color: #0d4c40; font-family: Georgia, serif; font-size: 26px; letter-spacing: -0.04em; } span { color: #66756f; font-size: 12px; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase; } }
-.source-title { bottom: 160px; strong { color: #7b4c2c; font-family: Georgia, serif; font-size: 26px; letter-spacing: -0.04em; } span { color: #66756f; font-size: 12px; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase; } }
-.bt-hint { position: absolute; top: 22px; right: 28px; z-index: 4; padding: 8px 14px; border: 1px dashed rgba(16, 34, 30, 0.18); border-radius: 18px; background: rgba(255, 255, 255, 0.55); color: #66756f; font-size: 12px; pointer-events: none; }
+.graph-title { top: 22px; strong { color: var(--graph); font-family: Georgia, serif; font-size: 26px; letter-spacing: -0.04em; } span { color: var(--muted); font-size: 12px; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase; } }
+.source-title { bottom: 160px; strong { color: var(--source); font-family: Georgia, serif; font-size: 26px; letter-spacing: -0.04em; } span { color: var(--muted); font-size: 12px; font-weight: 900; letter-spacing: 0.12em; text-transform: uppercase; } }
+.bt-hint { position: absolute; top: 22px; right: 28px; z-index: 4; padding: 8px 14px; border: 1px dashed var(--line); border-radius: 18px; background: var(--panel); color: var(--muted); font-size: 12px; pointer-events: none; }
 
 /* SVG */
 .graph-svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; cursor: grab; &:active { cursor: grabbing; } }
@@ -579,20 +623,20 @@ onBeforeUnmount(() => { unmounted = true; if (rafId) { cancelAnimationFrame(rafI
 :deep(.bt-glabel-edge.dim) { opacity: 0.1; }
 
 /* Node card */
-.node-card { position: absolute; right: 28px; top: 268px; z-index: 8; width: 320px; border: 1px solid rgba(13, 76, 64, 0.18); border-radius: 20px; padding: 20px; background: rgba(255, 250, 238, 0.92); box-shadow: 0 24px 70px rgba(16, 34, 30, 0.17); backdrop-filter: blur(14px); }
+.node-card { position: absolute; right: 28px; top: 268px; z-index: 8; width: 320px; border: 1px solid var(--line); border-radius: 20px; padding: 20px; background: var(--panel); box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45); backdrop-filter: blur(14px); }
 .nc-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
 .nc-health { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
-.nc-name { font-family: Georgia, serif; font-size: 20px; font-weight: 700; letter-spacing: -0.03em; }
-.nc-domain { margin-left: auto; font-size: 11px; color: #66756f; background: rgba(13, 76, 64, 0.06); padding: 3px 8px; border-radius: 6px; }
+.nc-name { font-family: Georgia, serif; font-size: 20px; font-weight: 700; letter-spacing: -0.03em; color: var(--ink); }
+.nc-domain { margin-left: auto; font-size: 11px; color: var(--muted); background: var(--line-soft); padding: 3px 8px; border-radius: 6px; }
 .nc-stats { display: flex; gap: 6px; margin-bottom: 14px; }
-.nc-stat { flex: 1; text-align: center; padding: 8px 4px; border-radius: 10px; background: rgba(255, 255, 255, 0.7); border: 1px solid rgba(13, 76, 64, 0.18); .num { font-size: 18px; font-weight: 900; } .lbl { font-size: 9px; color: #66756f; margin-top: 2px; } }
-.nc-rels { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 6px; li { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 10px; background: rgba(255, 255, 255, 0.56); font-size: 12px; } .arrow { color: #0d4c40; font-weight: 700; } .rel-name { color: #66756f; margin-left: auto; font-size: 10px; } }
-.cta { margin-top: 13px; border: 0; border-radius: 999px; padding: 11px 15px; background: #0d4c40; color: #fff8e9; font-weight: 900; cursor: pointer; width: 100%; transition: opacity 0.12s; &:hover { opacity: 0.9; } }
+.nc-stat { flex: 1; text-align: center; padding: 8px 4px; border-radius: 10px; background: var(--line-soft); border: 1px solid var(--line); .num { font-size: 18px; font-weight: 900; color: var(--ink); } .lbl { font-size: 9px; color: var(--muted); margin-top: 2px; } }
+.nc-rels { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 6px; li { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 10px; background: var(--line-soft); font-size: 12px; color: var(--ink); } .arrow { color: var(--graph); font-weight: 700; } .rel-name { color: var(--muted); margin-left: auto; font-size: 10px; } }
+.cta { margin-top: 13px; border: 0; border-radius: 999px; padding: 11px 15px; background: var(--graph); color: var(--paper-2); font-weight: 900; cursor: pointer; width: 100%; transition: opacity 0.12s; &:hover { opacity: 0.9; } }
 
 /* Tooltip */
-.bt-pop { position: absolute; z-index: 10; padding: 10px 14px; border: 1px solid rgba(16, 34, 30, 0.18); border-radius: 12px; background: rgba(255, 250, 238, 0.92); box-shadow: 0 12px 34px rgba(16, 34, 30, 0.14); backdrop-filter: blur(10px); pointer-events: none; b { font-size: 13px; color: #0d4c40; } }
-.bt-pop-meta { color: #66756f; font-size: 11px; margin-top: 3px; }
-.bt-pop-hint { color: #66756f; font-size: 10px; margin-top: 5px; }
+.bt-pop { position: absolute; z-index: 10; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45); backdrop-filter: blur(10px); pointer-events: none; b { font-size: 13px; color: var(--graph); } }
+.bt-pop-meta { color: var(--muted); font-size: 11px; margin-top: 3px; }
+.bt-pop-hint { color: var(--muted); font-size: 10px; margin-top: 5px; }
 
 @media (max-width: 1100px) {
   .twin-header { grid-template-columns: 1fr; }

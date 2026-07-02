@@ -100,15 +100,15 @@ onMounted(() => { void loadEntities() })
   width: 140px;
   min-height: calc(100vh - 36px);
   padding: 20px 0;
-  border-right: 1px solid rgba(16, 34, 30, 0.08);
-  background: rgba(255, 252, 245, 0.95);
+  border-right: 1px solid var(--line-soft);
+  background: rgba(15, 23, 42, 0.95);
   overflow-y: auto;
 }
 
 .l-title {
   padding: 0 16px;
   margin-bottom: 12px;
-  color: #8a9e99;
+  color: var(--faint);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.8px;
@@ -124,7 +124,7 @@ onMounted(() => { void loadEntities() })
   border: 0;
   border-left: 3px solid transparent;
   background: transparent;
-  color: #4a6b64;
+  color: var(--muted);
   font-size: 13px;
   font-weight: 500;
   text-align: left;
@@ -132,15 +132,15 @@ onMounted(() => { void loadEntities() })
   transition: all 0.1s;
 
   &:hover {
-    background: rgba(13, 76, 64, 0.04);
-    color: #0d4c40;
+    background: rgba(96, 165, 250, 0.08);
+    color: var(--graph);
   }
 
   &.active {
-    color: #0d4c40;
+    color: var(--graph);
     font-weight: 700;
-    border-left-color: #0d4c40;
-    background: rgba(13, 76, 64, 0.04);
+    border-left-color: var(--graph);
+    background: rgba(96, 165, 250, 0.08);
   }
 }
 
@@ -157,10 +157,10 @@ onMounted(() => { void loadEntities() })
   width: calc(100% - 12px);
   padding: 4px 8px;
   margin-bottom: 4px;
-  border: 1px solid rgba(16, 34, 30, 0.1);
+  border: 1px solid var(--line);
   border-radius: 5px;
-  background: #fff;
-  color: #10221e;
+  background: var(--panel);
+  color: var(--ink);
   font-size: 10px;
 }
 
@@ -170,21 +170,21 @@ onMounted(() => { void loadEntities() })
   border: 0;
   border-radius: 5px;
   background: transparent;
-  color: #6b8a83;
+  color: var(--muted);
   font-size: 11px;
   text-align: left;
   cursor: pointer;
   transition: all 0.1s;
 
   &:hover {
-    background: rgba(13, 76, 64, 0.04);
-    color: #0d4c40;
+    background: rgba(96, 165, 250, 0.08);
+    color: var(--graph);
   }
 
   &.active {
-    color: #0d4c40;
+    color: var(--graph);
     font-weight: 700;
-    background: rgba(13, 76, 64, 0.06);
+    background: rgba(96, 165, 250, 0.1);
   }
 }
 </style>

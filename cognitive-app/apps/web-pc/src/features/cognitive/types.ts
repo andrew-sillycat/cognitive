@@ -267,6 +267,19 @@ export interface BackendResult<T> {
   status?: number
 }
 
+// --- T-029: Source Glossary (源域术语库) ---
+
+export const GlossaryTabEnum = {
+  Overview: 'overview',
+  Term: 'term',
+  Synonym: 'synonym',
+  Dictionary: 'dictionary',
+  Domain: 'domain',
+  Category: 'category'
+} as const
+
+export type GlossaryTab = (typeof GlossaryTabEnum)[keyof typeof GlossaryTabEnum]
+
 export interface BusinessMapSummaryCardContract {
   key: string
   label: string
@@ -1903,4 +1916,230 @@ export interface ModelPackCacheInvalidateResponse {
   scope: CacheScope
   invalidated_at: string
   message: string
+}
+
+// --- T-024: Capability Orchestration ---
+
+export const CapabilityEvalKindEnum = {
+  Deterministic: 'deterministic',
+  Llm: 'llm',
+  Validate: 'validate'
+} as const
+export type CapabilityEvalKind = (typeof CapabilityEvalKindEnum)[keyof typeof CapabilityEvalKindEnum]
+
+export interface CapabilityOrchestrationStatsContract {
+  orchestration_count: number
+  capability_count: number
+  run_count: number
+  success_count: number
+}
+
+export interface CapabilityOrchestrationListItemContract {
+  id: string
+  name: string
+  block_count: number
+  run_count: number
+  trigger: string
+  write_gate: string
+}
+
+export interface CapabilityOrchestrationListContract {
+  items: CapabilityOrchestrationListItemContract[]
+  total: number
+}
+
+export interface CapabilityOrchestrationBlockContract {
+  step: number
+  block: string
+  label: string
+  eval_kind: CapabilityEvalKind
+  in_schema: string
+  out_schema: string
+}
+
+export interface CapabilityOrchestrationDetailContract {
+  id: string
+  name: string
+  trigger: string
+  write_gate: string
+  blocks: CapabilityOrchestrationBlockContract[]
+}
+
+// --- T-023: Knowledge Into Graph ---
+
+export interface KnowledgeIntoGraphTaskContract {
+  id: string
+  name: string
+  source_path: string
+  status: string
+  current_step: string
+  progress: number
+  mode: string
+  owner: string
+  created_at: string
+  ingested?: {
+    entities: number
+    edges: number
+  }
+  review_count?: number
+  conflict_count?: number
+  failure_reason?: string
+}
+
+export interface KnowledgeIntoGraphTaskListContract {
+  items: KnowledgeIntoGraphTaskContract[]
+  total: number
+}
+
+export interface KnowledgeIntoGraphInboxFileContract {
+  name: string
+  path: string
+  type: string
+  size: number
+  mtime: string
+  readable: boolean
+}
+
+export interface KnowledgeIntoGraphInboxFilesContract {
+  inbox_files: KnowledgeIntoGraphInboxFileContract[]
+}
+
+// ═══ File Directory Collector ═══
+
+export const CollectorModeEnum = {
+  Design: 'design',
+  Run: 'run'
+} as const
+export type CollectorMode = (typeof CollectorModeEnum)[keyof typeof CollectorModeEnum]
+
+export const CollectorLightEnum = {
+  Green: 'g',
+  Yellow: 'y',
+  Red: 'r',
+  White: 'w'
+} as const
+export type CollectorLight = (typeof CollectorLightEnum)[keyof typeof CollectorLightEnum]
+
+export const FileImportanceEnum = {
+  High: 'h',
+  Medium: 'm',
+  Low: 'l'
+} as const
+export type FileImportance = (typeof FileImportanceEnum)[keyof typeof FileImportanceEnum]
+
+export const FilePurposeEnum = {
+  Knowledge: 'knowledge',
+  DataQuery: 'data_query',
+  Rag: 'rag',
+  Reference: 'reference',
+  Archive: 'archive'
+} as const
+export type FilePurpose = (typeof FilePurposeEnum)[keyof typeof FilePurposeEnum]
+
+export const FileTagKindEnum = {
+  Date: 'date',
+  Department: 'dept',
+  Domain: 'dom',
+  DocNumber: 'docno'
+} as const
+export type FileTagKind = (typeof FileTagKindEnum)[keyof typeof FileTagKindEnum]
+
+export interface CollectorFileTag {
+  kind: FileTagKind
+  value: string
+}
+
+export interface CollectorFileItem {
+  name: string
+  ext: string
+  status: CollectorLight
+  tags: CollectorFileTag[]
+  importance: FileImportance
+  profileTime: string
+}
+
+export interface CollectorDeptNode {
+  name: string
+  count: number
+  status: CollectorLight
+}
+
+export interface CollectorDomainNode {
+  name: string
+  count: number
+  status: CollectorLight
+  departments: CollectorDeptNode[]
+}
+
+export interface CollectorDashboardContract {
+  totalFiles: number
+  completionPercent: number
+  lights: { green: number; yellow: number; red: number; white: number }
+  byDomain: CollectorDomainNode[]
+  byType: { name: string; count: number; status: CollectorLight; percent: string }[]
+  byDept: { name: string; count: number; status: CollectorLight; percent: string }[]
+}
+
+export interface CollectorTypeRouteRule {
+  extensions: string
+  path: string
+  isLlm: boolean
+  note: string
+}
+
+export interface CollectorFilenameRule {
+  tag: string
+  pattern: string
+  examples: string
+  glossaryBind?: string
+}
+
+export interface CollectorImportanceRule {
+  level: FileImportance
+  pattern: string
+  note: string
+}
+
+export interface CollectorExcludeRule {
+  kind: string
+  pattern: string
+  note?: string
+}
+
+export interface CollectorPurposeLabel {
+  id: string
+  label: string
+  downstream: string
+  color: string
+}
+
+export interface CollectorPurposeHardRule {
+  purpose: string
+  condition: string
+  note: string
+}
+
+export interface CollectorConfigContract {
+  taxonomyTree: string
+  typeRoutes: CollectorTypeRouteRule[]
+  filenameRules: CollectorFilenameRule[]
+  importanceRules: CollectorImportanceRule[]
+  excludeRules: CollectorExcludeRule[]
+  llmPrompt: string
+  llmScope: { metadata: boolean; content: boolean; chunking: boolean }
+  confidenceThreshold: number
+  purposeLabels: CollectorPurposeLabel[]
+  purposeHardRules: CollectorPurposeHardRule[]
+  purposeLlmInstruction: string
+  incrementStrategy: { newFile: string; modifiedFile: string; deletedFile: string }
+  schedule: { startHour: number; endHour: number; quotaPerNight: number; retryCount: number }
+}
+
+export interface CollectorHeaderMeta {
+  id: string
+  bucket: string
+  prefix: string
+  totalFiles: number
+  fileTypes: string
+  locked: boolean
 }
