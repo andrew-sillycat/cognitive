@@ -1,6 +1,7 @@
 package intent
 
 import (
+	"context"
 	"log"
 	"math"
 
@@ -23,9 +24,27 @@ type SemanticIndex struct {
 	relationVecs [][]float64
 	relationIDs  []string
 
-	encoder      Encoder
+	encoder       Encoder
+	cache         VectorCache // 可选:向量持久化缓存,nil 时退化为纯内存
 	ThresholdHigh float64
 	ThresholdLow  float64
+}
+
+// VectorCache 向量持久化缓存接口 — 由 dintal-ontology 的 vecstore 实现。
+// nil 时退化为纯内存(现状行为,启动每次重算远程 embedding)。
+// 命中则启动跳过远程 embedding;本体 reload 时同步刷新。
+type VectorCache interface {
+	LoadByModel(ctx context.Context, modelVersion string) ([]VecItem, error)
+	PutVectors(ctx context.Context, modelVersion string, items []VecItem) error
+}
+
+// VecItem 向量条目(cache 与 ontology vecstore 共用的契约)。
+// kind: entity|property|relation;key: 实体名 / 属性名(entity.prop) / 关系类型。
+type VecItem struct {
+	Kind string
+	Key  string
+	Text string
+	Vec  []float64
 }
 
 // SemanticIndexConfig 构建配置
@@ -53,6 +72,13 @@ func NewSemanticIndex(encoder Encoder, cfg SemanticIndexConfig) *SemanticIndex {
 		ThresholdHigh: high,
 		ThresholdLow:  low,
 	}
+}
+
+// WithCache 注入向量持久化缓存。启动时 LoadSemanticEntries 命中缓存则跳过远程 embedding;
+// 本体 reload 时同步刷新。nil 则退化为纯内存(现状行为)。
+func (si *SemanticIndex) WithCache(c VectorCache) *SemanticIndex {
+	si.cache = c
+	return si
 }
 
 // EntityEntry 实体向量加载条目
@@ -230,12 +256,55 @@ func (si *SemanticIndex) UpdateRelation(relType string, vec []float64) {
 	si.relationVecs = append(si.relationVecs, vec)
 }
 
-// LoadSemanticEntries 从本体模型构建向量并加载到索引（启动时一次性调用）
+// ExportItems 导出当前内存全量向量(用于 reload 后同步刷缓存)。
+func (si *SemanticIndex) ExportItems() []VecItem {
+	out := make([]VecItem, 0, len(si.entityIDs)+len(si.relationIDs)+8)
+	for i, id := range si.entityIDs {
+		if i < len(si.entityVecs) {
+			out = append(out, VecItem{Kind: "entity", Key: id, Text: si.entityTexts[i], Vec: si.entityVecs[i]})
+		}
+	}
+	for et, vecs := range si.propertyVecs {
+		ids := si.propertyIDs[et]
+		for i, v := range vecs {
+			if i < len(ids) {
+				out = append(out, VecItem{Kind: "property", Key: et + "." + ids[i], Vec: v})
+			}
+		}
+	}
+	for i, rt := range si.relationIDs {
+		if i < len(si.relationVecs) {
+			out = append(out, VecItem{Kind: "relation", Key: rt, Vec: si.relationVecs[i]})
+		}
+	}
+	return out
+}
+
+// LoadSemanticEntries 从本体模型构建向量并加载到索引（启动时一次性调用）。
+//
+// 缓存策略:若 si.cache 非 nil,先按 model.Version 查持久化缓存。
+//   - 命中 → 直接 Load,跳过全部远程 embedding 调用(省 ~60s 启动时间)
+//   - 未命中 → 走原有 encoder.Encode 路径,算完后 PutVectors 写回缓存
 func LoadSemanticEntries(si *SemanticIndex, model *schema.OntologyModel) {
 	if si == nil || si.encoder == nil || model == nil {
 		return
 	}
 
+	// 1. 尝试缓存命中
+	if si.cache != nil && model.Version != "" {
+		items, err := si.cache.LoadByModel(context.Background(), model.Version)
+		if err != nil {
+			log.Printf("semantic: cache load failed, fallback to encode: %v", err)
+		} else if len(items) > 0 {
+			entities, properties, relations := groupVecItems(items)
+			si.Load(entities, properties, relations)
+			log.Printf("semantic index loaded (cached=true): %d entities, %d properties, %d relations",
+				len(entities), len(properties), len(relations))
+			return
+		}
+	}
+
+	// 2. 未命中:走远程 embedding
 	var entities []EntityEntry
 	var properties []PropertyEntry
 	var relations []RelationEntry
@@ -255,7 +324,7 @@ func LoadSemanticEntries(si *SemanticIndex, model *schema.OntologyModel) {
 			if err != nil {
 				continue
 			}
-			properties = append(properties, PropertyEntry{EntityType: name, Name: pname, Vec: pvec})
+			properties = append(properties, PropertyEntry{EntityType: name, Name: pname, Text: ptext, Vec: pvec})
 		}
 	}
 
@@ -270,6 +339,55 @@ func LoadSemanticEntries(si *SemanticIndex, model *schema.OntologyModel) {
 	}
 
 	si.Load(entities, properties, relations)
-	log.Printf("semantic index loaded: %d entities, %d properties, %d relations",
+	log.Printf("semantic index loaded (cached=false): %d entities, %d properties, %d relations",
 		len(entities), len(properties), len(relations))
+
+	// 3. 写回缓存
+	if si.cache != nil && model.Version != "" {
+		items := flattenVecItems(entities, properties, relations)
+		if err := si.cache.PutVectors(context.Background(), model.Version, items); err != nil {
+			log.Printf("semantic: cache writeback failed: %v", err)
+		}
+	}
+}
+
+// groupVecItems 把缓存读出的 VecItem 分组回三类 entry。
+func groupVecItems(items []VecItem) (entities []EntityEntry, properties []PropertyEntry, relations []RelationEntry) {
+	for _, it := range items {
+		switch it.Kind {
+		case "entity":
+			entities = append(entities, EntityEntry{ID: it.Key, Text: it.Text, Vec: it.Vec})
+		case "property":
+			et, name := splitPropertyKey(it.Key)
+			properties = append(properties, PropertyEntry{EntityType: et, Name: name, Text: it.Text, Vec: it.Vec})
+		case "relation":
+			relations = append(relations, RelationEntry{Type: it.Key, Text: it.Text, Vec: it.Vec})
+		}
+	}
+	return
+}
+
+// flattenVecItems 把三类 entry 拍平成 VecItem 写缓存。
+func flattenVecItems(entities []EntityEntry, properties []PropertyEntry, relations []RelationEntry) []VecItem {
+	out := make([]VecItem, 0, len(entities)+len(properties)+len(relations))
+	for _, e := range entities {
+		out = append(out, VecItem{Kind: "entity", Key: e.ID, Text: e.Text, Vec: e.Vec})
+	}
+	for _, p := range properties {
+		out = append(out, VecItem{Kind: "property", Key: p.EntityType + "." + p.Name, Text: p.Text, Vec: p.Vec})
+	}
+	for _, r := range relations {
+		out = append(out, VecItem{Kind: "relation", Key: r.Type, Text: r.Text, Vec: r.Vec})
+	}
+	return out
+}
+
+// splitPropertyKey 拆 "EntityType.PropName" → (EntityType, PropName)。
+func splitPropertyKey(k string) (string, string) {
+	for i := 0; i < len(k); i++ {
+		if k[i] == '.' {
+			return k[:i], k[i+1:]
+		}
+	}
+	return k, ""
 }

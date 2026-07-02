@@ -22,16 +22,19 @@ func (s *MySQLDataSupplyStore) ListAll(ctx context.Context) ([]*DataSourceRecord
 	if err != nil {
 		return nil, fmt.Errorf("data_supply_store: list: %w", err)
 	}
-	defer rows.Close()
 
 	var records []*DataSourceRecord
 	for rows.Next() {
 		rec, err := s.scanSource(rows)
 		if err != nil {
+			rows.Close()
 			return nil, err
 		}
 		records = append(records, rec)
 	}
+	// 显式 Close rows 再 loadObjects:虽然 MySQL 连接池 >1 不会死锁,
+	// 但 SQL 规范不保证 rows 未 close 时同事务/连接能新 query,显式 close 更稳。
+	rows.Close()
 
 	for _, rec := range records {
 		if err := s.loadObjects(ctx, rec); err != nil {
@@ -246,9 +249,12 @@ func (s *MySQLDataSupplyStore) scanSource(rows *sql.Rows) (*DataSourceRecord, er
 	rec := &DataSourceRecord{}
 	var connJSON, dirJSON sql.NullString
 	var connectorRef sql.NullString
-	if err := rows.Scan(&rec.ID, &rec.Name, &rec.Category, &rec.Type, &rec.Level, &rec.Status, &connJSON, &connectorRef, &dirJSON, &rec.CreatedAt, &rec.UpdatedAt); err != nil {
+	var createdAt, updatedAt sql.NullString
+	if err := rows.Scan(&rec.ID, &rec.Name, &rec.Category, &rec.Type, &rec.Level, &rec.Status, &connJSON, &connectorRef, &dirJSON, &createdAt, &updatedAt); err != nil {
 		return nil, err
 	}
+	rec.CreatedAt = parseTimeCol(createdAt)
+	rec.UpdatedAt = parseTimeCol(updatedAt)
 	rec.ConnectorRef = connectorRef.String
 	if connJSON.Valid {
 		json.Unmarshal([]byte(connJSON.String), &rec.Connection)
@@ -264,9 +270,12 @@ func (s *MySQLDataSupplyStore) scanSourceRow(row *sql.Row) (*DataSourceRecord, e
 	rec := &DataSourceRecord{}
 	var connJSON, dirJSON sql.NullString
 	var connectorRef sql.NullString
-	if err := row.Scan(&rec.ID, &rec.Name, &rec.Category, &rec.Type, &rec.Level, &rec.Status, &connJSON, &connectorRef, &dirJSON, &rec.CreatedAt, &rec.UpdatedAt); err != nil {
+	var createdAt, updatedAt sql.NullString
+	if err := row.Scan(&rec.ID, &rec.Name, &rec.Category, &rec.Type, &rec.Level, &rec.Status, &connJSON, &connectorRef, &dirJSON, &createdAt, &updatedAt); err != nil {
 		return nil, err
 	}
+	rec.CreatedAt = parseTimeCol(createdAt)
+	rec.UpdatedAt = parseTimeCol(updatedAt)
 	rec.ConnectorRef = connectorRef.String
 	if connJSON.Valid {
 		json.Unmarshal([]byte(connJSON.String), &rec.Connection)

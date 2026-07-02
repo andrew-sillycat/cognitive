@@ -1,6 +1,9 @@
 package intent
 
 import (
+	"context"
+	"log"
+
 	"dintal.io/ontology/runtime"
 	"dintal.io/ontology/schema"
 )
@@ -37,6 +40,17 @@ func rebuildSemanticVectors(si *SemanticIndex, oldModel, newModel *schema.Ontolo
 		text := rel.Type + " " + rel.Alias + " " + rel.Description
 		if vec, err := si.encoder.Encode(text); err == nil {
 			si.UpdateRelation(rel.Type, vec)
+		}
+	}
+
+	// 同步刷新持久化缓存:本体变更后,把内存全量向量写回 cache(按新 model.Version)。
+	// 这是"修改同步刷新"的落点 — 缓存与最新本体保持一致。
+	if si.cache != nil && newModel.Version != "" {
+		items := si.ExportItems()
+		if err := si.cache.PutVectors(context.Background(), newModel.Version, items); err != nil {
+			log.Printf("semantic: reload cache sync failed: %v", err)
+		} else {
+			log.Printf("semantic: reload cache synced (version=%s, items=%d)", newModel.Version, len(items))
 		}
 	}
 }

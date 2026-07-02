@@ -2,6 +2,7 @@ package cognitive
 
 import (
 	"context"
+	"database/sql"
 	"fmt"
 	"time"
 )
@@ -465,6 +466,29 @@ func friendlyTime(t time.Time) string {
 	default:
 		return fmt.Sprintf("%d天前", int(d.Hours()/24))
 	}
+}
+
+// parseTimeCol 把 created_at/updated_at 列读成 time.Time。
+// 兼容 SQLite/MySQL 驱动未开 parseTime 时返回的字符串，以及 NULL。
+// 尝试多种常见格式：RFC3339、SQLite 默认、MySQL DATETIME。
+func parseTimeCol(v sql.NullString) time.Time {
+	if !v.Valid || v.String == "" {
+		return time.Time{}
+	}
+	s := v.String
+	for _, layout := range []string{
+		time.RFC3339Nano,
+		time.RFC3339,
+		"2006-01-02 15:04:05.999999999-07:00",
+		"2006-01-02 15:04:05.999999999",
+		"2006-01-02 15:04:05",
+		"2006-01-02T15:04:05",
+	} {
+		if t, err := time.Parse(layout, s); err == nil {
+			return t
+		}
+	}
+	return time.Time{}
 }
 
 func isValidCategory(cat string) bool {

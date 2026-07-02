@@ -30,16 +30,19 @@ func (s *SQLiteDataSupplyStore) ListAll(ctx context.Context) ([]*DataSourceRecor
 	if err != nil {
 		return nil, fmt.Errorf("data_supply_store: list: %w", err)
 	}
-	defer rows.Close()
 
 	var records []*DataSourceRecord
 	for rows.Next() {
 		rec, err := s.scanSource(rows)
 		if err != nil {
+			rows.Close()
 			return nil, err
 		}
 		records = append(records, rec)
 	}
+	// 显式 Close rows 再 loadObjects:SQLite 单连接(SetMaxOpenConns(1)),
+	// rows 未 Close 时 loadObjects 的 Query 会阻塞死锁。
+	rows.Close()
 
 	for _, rec := range records {
 		if err := s.loadObjects(ctx, rec); err != nil {
@@ -178,19 +181,27 @@ func (s *SQLiteDataSupplyStore) ListPermissions(ctx context.Context, id string) 
 
 // --- internal helpers ---
 
+// loadObjects 加载数据源的对象列表(表/端点)及其字段。
+// SQLite 单连接(SetMaxOpenConns(1)):外层 rows 未 close 时不能开新 query,
+// 故分两步——先收 objects 并 close rows,再循环查 fields。
 func (s *SQLiteDataSupplyStore) loadObjects(ctx context.Context, rec *DataSourceRecord) error {
 	rows, err := s.db.QueryContext(ctx, `SELECT id, name, label, extract_path, schema_format, consumer_groups FROM data_source_object WHERE source_id = ? ORDER BY id`, rec.ID)
 	if err != nil {
 		return err
 	}
-	defer rows.Close()
 
+	type objRow struct {
+		objID int64
+		obj   DataSourceObject
+	}
+	var objs []objRow
 	for rows.Next() {
 		var objID int64
 		obj := DataSourceObject{}
 		var label, extractPath, schemaFormat sql.NullString
 		var cgJSON sql.NullString
 		if err := rows.Scan(&objID, &obj.Name, &label, &extractPath, &schemaFormat, &cgJSON); err != nil {
+			rows.Close()
 			return err
 		}
 		if label.Valid {
@@ -201,8 +212,12 @@ func (s *SQLiteDataSupplyStore) loadObjects(ctx context.Context, rec *DataSource
 		if cgJSON.Valid && cgJSON.String != "" {
 			json.Unmarshal([]byte(cgJSON.String), &obj.ConsumerGroups)
 		}
+		objs = append(objs, objRow{objID: objID, obj: obj})
+	}
+	rows.Close()
 
-		frows, err := s.db.QueryContext(ctx, `SELECT name, type, mapped_to FROM data_source_field WHERE object_id = ? ORDER BY id`, objID)
+	for _, or := range objs {
+		frows, err := s.db.QueryContext(ctx, `SELECT name, type, mapped_to FROM data_source_field WHERE object_id = ? ORDER BY id`, or.objID)
 		if err != nil {
 			return err
 		}
@@ -216,10 +231,10 @@ func (s *SQLiteDataSupplyStore) loadObjects(ctx context.Context, rec *DataSource
 			if mappedTo.Valid {
 				f.MappedTo = &mappedTo.String
 			}
-			obj.Fields = append(obj.Fields, f)
+			or.obj.Fields = append(or.obj.Fields, f)
 		}
 		frows.Close()
-		rec.Objects = append(rec.Objects, obj)
+		rec.Objects = append(rec.Objects, or.obj)
 	}
 	return nil
 }
@@ -255,9 +270,12 @@ func (s *SQLiteDataSupplyStore) scanSource(rows *sql.Rows) (*DataSourceRecord, e
 	rec := &DataSourceRecord{}
 	var connJSON, dirJSON sql.NullString
 	var connectorRef sql.NullString
-	if err := rows.Scan(&rec.ID, &rec.Name, &rec.Category, &rec.Type, &rec.Level, &rec.Status, &connJSON, &connectorRef, &dirJSON, &rec.CreatedAt, &rec.UpdatedAt); err != nil {
+	var createdAt, updatedAt sql.NullString
+	if err := rows.Scan(&rec.ID, &rec.Name, &rec.Category, &rec.Type, &rec.Level, &rec.Status, &connJSON, &connectorRef, &dirJSON, &createdAt, &updatedAt); err != nil {
 		return nil, err
 	}
+	rec.CreatedAt = parseTimeCol(createdAt)
+	rec.UpdatedAt = parseTimeCol(updatedAt)
 	rec.ConnectorRef = connectorRef.String
 	if connJSON.Valid {
 		json.Unmarshal([]byte(connJSON.String), &rec.Connection)
@@ -273,9 +291,12 @@ func (s *SQLiteDataSupplyStore) scanSourceRow(row *sql.Row) (*DataSourceRecord, 
 	rec := &DataSourceRecord{}
 	var connJSON, dirJSON sql.NullString
 	var connectorRef sql.NullString
-	if err := row.Scan(&rec.ID, &rec.Name, &rec.Category, &rec.Type, &rec.Level, &rec.Status, &connJSON, &connectorRef, &dirJSON, &rec.CreatedAt, &rec.UpdatedAt); err != nil {
+	var createdAt, updatedAt sql.NullString
+	if err := row.Scan(&rec.ID, &rec.Name, &rec.Category, &rec.Type, &rec.Level, &rec.Status, &connJSON, &connectorRef, &dirJSON, &createdAt, &updatedAt); err != nil {
 		return nil, err
 	}
+	rec.CreatedAt = parseTimeCol(createdAt)
+	rec.UpdatedAt = parseTimeCol(updatedAt)
 	rec.ConnectorRef = connectorRef.String
 	if connJSON.Valid {
 		json.Unmarshal([]byte(connJSON.String), &rec.Connection)

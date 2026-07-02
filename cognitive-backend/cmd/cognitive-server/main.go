@@ -29,6 +29,7 @@ import (
 	"dintal.io/harvest/cognitive/recommend"
 	"dintal.io/harvest/cognitive/transport"
 	"dintal.io/harvest/collector"
+	"dintal.io/harvest/harvestschedule"
 	"dintal.io/harvest/jobcenter"
 	"dintal.io/harvest/intent"
 	"dintal.io/harvest/internal/demo/provider"
@@ -192,6 +193,14 @@ func main() {
 		if emb != nil {
 			if encoder, ok := emb.(intent.Encoder); ok {
 				semanticIndex = intent.NewSemanticIndex(encoder, intent.SemanticIndexConfig{})
+				// 注入向量持久化缓存:命中则跳过远程 embedding,本体 reload 时同步刷新。
+				if vc := newSemanticVecCache(*storeKind, db); vc != nil {
+					if err := vc.Migrate(ctx); err != nil {
+						log.Printf("warning: vec cache migrate: %v (cache disabled)", err)
+					} else {
+						semanticIndex.WithCache(vc)
+					}
+				}
 				intent.LoadSemanticEntries(semanticIndex, model)
 				log.Printf("L2 semantic index loaded (embedding=%s)", llmCfg.Embedding.Model)
 			}
@@ -422,6 +431,7 @@ func main() {
 	// 当前 model-pack 目录作导入导出的本地落点。SQLite/MySQL 均可装配。
 	modelPackService := cognitive.NewModelPackService(db, snap, *modelPack)
 
+	dataSourceSvc := cognitive.NewDataSourceService(snap, bindingStore, schemaCache)
 	cognitiveHandler := transport.NewHandler(transport.Deps{
 		Skeleton:         cognitive.NewSkeletonService(snap, oagClient),
 		Instance:         cognitive.NewInstanceService(snap, oagClient),
@@ -437,7 +447,7 @@ func main() {
 		Orchestration:    orchestrationService,
 		Ingest:           ingestService,
 		ModelPack:        modelPackService,
-		DataSource:       cognitive.NewDataSourceService(snap, bindingStore, schemaCache),
+		DataSource:       dataSourceSvc,
 		InstanceGraph:    cognitive.NewInstanceGraphService(snap, oagClient, bindingStore),
 		InstanceTimeline: instanceTimeline,
 		LogicList:        cognitive.NewLogicListService(snap),
@@ -516,6 +526,12 @@ func main() {
 	}
 	jobcenter.NewHandler(jobCenter, jobStore).Routes(mux)
 	collector.NewHandler(collectorSvc, collectorStore, collectorTax, jobIDGen).Routes(mux)
+
+	// 采集调度（前端 harvestSchedule.api.ts 对接）：封装 jobcenter + 补前端契约的丰富字段。
+	// DataSourceInfoProvider 暂用桩实现（host/src_type/src_cat 待补真实数据源元信息）。
+	scheduleStore := harvestschedule.NewMemScheduleStore()
+	scheduleSvc := harvestschedule.NewService(scheduleStore, jobCenter, jobStore, harvestschedule.NoopDataSourceInfoProvider{}, jobIDGen)
+	harvestschedule.NewHandler(scheduleSvc, jobIDGen).Routes(mux)
 
 	mux.HandleFunc("/healthz", func(w http.ResponseWriter, r *http.Request) {
 		if err := db.PingContext(r.Context()); err != nil {
