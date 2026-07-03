@@ -74,6 +74,14 @@
       <span class="nav-icon" aria-hidden="true">⇄</span>
       <span class="nav-label">{{ t('cognitive.nav.knowledgeIntoGraph') }}</span>
     </router-link>
+
+    <router-link class="nav-switch" :to="{ path: '/workspace/overview' }">
+      <span class="switch-ico" aria-hidden="true">⇄</span>
+      <span class="switch-text">
+        <span class="switch-title">{{ t('cognitive.workspace.nav.switchToWorkspace') }}</span>
+        <span class="switch-sub">{{ t('cognitive.workspace.nav.switchToWorkspaceSub') }}</span>
+      </span>
+    </router-link>
   </nav>
 </template>
 
@@ -97,7 +105,9 @@ function isActive(routeName: string): boolean {
 .cognitive-nav {
   @apply f-column;
   gap: var(--spacing-2);
-  padding: var(--spacing-12) 0 var(--spacing-16);
+  padding: var(--spacing-12) 0 var(--spacing-8);
+  min-height: calc(100vh - 49px);
+  --purple: #a78bfa;
 }
 
 .nav-zone {
@@ -161,5 +171,53 @@ function isActive(routeName: string): boolean {
   font-weight: var(--font-weight-semibold);
   opacity: var(--sidebar-label-opacity);
   transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+.nav-switch {
+  @apply f-row;
+  align-items: center;
+  gap: var(--spacing-8);
+  margin: var(--spacing-8) var(--spacing-6) var(--spacing-4);
+  margin-top: auto;
+  padding: var(--spacing-8) var(--spacing-10);
+  border: 1px solid rgba(167, 139, 250, 0.28);
+  border-radius: var(--radius-lg);
+  background: rgba(167, 139, 250, 0.08);
+  text-decoration: none;
+  transition: background var(--duration-fast) var(--ease-out);
+
+  &:hover {
+    background: rgba(167, 139, 250, 0.18);
+  }
+}
+
+.switch-ico {
+  flex: 0 0 auto;
+  color: var(--purple);
+  font-size: var(--font-size-14);
+}
+
+.switch-text {
+  @apply f-column;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.3;
+  opacity: var(--sidebar-label-opacity);
+  transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+.switch-title {
+  color: var(--ink);
+  font-size: var(--font-size-11);
+  font-weight: var(--font-weight-bold);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.switch-sub {
+  color: var(--faint);
+  font-size: var(--font-size-10);
+  font-weight: var(--font-weight-semibold);
 }
 </style>

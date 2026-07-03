@@ -22,7 +22,41 @@ export default {
     modelPackLoading: 'Model Pack Loading',
     capabilityOrchestration: 'Capability Orchestration',
     knowledgeIntoGraph: 'Knowledge Into Graph',
-    glossary: 'Glossary'
+    glossary: 'Data Terms'
+  },
+  workspace: {
+    brandName: 'Nexus',
+    brandTagline: 'Enterprise AI Workspace',
+    sidebarLabel: 'Nexus Workspace navigation',
+    nav: {
+      overview: 'Overview',
+      groupPrep: 'Work Prep',
+      data: 'Data',
+      tools: 'Tools',
+      knowledge: 'Knowledge',
+      groupSkills: 'Work Skills',
+      skills: 'Skills',
+      scripts: 'Scripts',
+      rules: 'Rules',
+      groupAgent: 'Agent',
+      agentDefine: 'Define',
+      agentTest: 'Test',
+      groupApps: 'Apps',
+      tasks: 'Tasks',
+      apps: 'Publish',
+      switchToGovernance: 'Switch to Governance',
+      switchToGovernanceSub: 'FDE Governance',
+      switchToWorkspace: 'Switch to Workspace',
+      switchToWorkspaceSub: 'Task-driven'
+    },
+    overview: {
+      welcome: 'Welcome to Nexus Workspace',
+      desc: 'Task-driven enterprise AI workspace is under construction'
+    },
+    placeholder: {
+      title: 'Under Construction',
+      desc: 'This feature is under construction'
+    }
   },
   home: {
     title: 'Cognitive Center',

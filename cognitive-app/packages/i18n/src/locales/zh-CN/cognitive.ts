@@ -22,7 +22,41 @@ export default {
     modelPackLoading: '模型包装载',
     capabilityOrchestration: '能力编排',
     knowledgeIntoGraph: '知识入图',
-    glossary: '术语库'
+    glossary: '数据术语'
+  },
+  workspace: {
+    brandName: 'Nexus',
+    brandTagline: '企业 AI 工作空间',
+    sidebarLabel: 'Nexus 工作空间导航',
+    nav: {
+      overview: '空间总览',
+      groupPrep: '工作准备',
+      data: '数据',
+      tools: '工具',
+      knowledge: '知识',
+      groupSkills: '工作技能',
+      skills: '技能',
+      scripts: '脚本',
+      rules: '规则',
+      groupAgent: 'Agent',
+      agentDefine: '定义',
+      agentTest: '测试',
+      groupApps: '应用',
+      tasks: '任务',
+      apps: '发布',
+      switchToGovernance: '切换到 知识治理',
+      switchToGovernanceSub: 'FDE 治理台',
+      switchToWorkspace: '切换到 工作空间',
+      switchToWorkspaceSub: '任务驱动'
+    },
+    overview: {
+      welcome: '欢迎使用 Nexus 工作空间',
+      desc: '任务驱动的企业 AI 工作空间正在建设中'
+    },
+    placeholder: {
+      title: '功能建设中',
+      desc: '该功能正在建设中，敬请期待'
+    }
   },
   home: {
     title: '认知中心',
