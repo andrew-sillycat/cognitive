@@ -54,7 +54,7 @@ async function initApp() {
 
   // 条件挂载调试面板（仅在 dev 环境）
   if (getEnvBoolean('VITE_ENABLE_DEBUG_PANEL')) {
-    import('@dintal/debug-panel').then(({ debugPanelPlugin }) => {
+    import(/* @vite-ignore */ '@dintal/debug-panel').then(({ debugPanelPlugin }) => {
       app.use(debugPanelPlugin, { adapter: 'naive-ui' })
     })
   }
