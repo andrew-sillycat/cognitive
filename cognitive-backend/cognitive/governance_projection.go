@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"sort"
+	"sync"
 
 	"dintal.io/ontology/schema"
 )
@@ -20,6 +21,12 @@ type GovernanceProjectionService struct {
 	snapshot SnapshotProvider
 	store    BindingStore
 	overlays CognitionOverlayStore
+	chat     BizRecommendChat // 可选：字段中文名 AI 推荐用，nil 时推荐返回空态（不伪造）
+
+	// 内存存（本轮）：指标决策 + 修正回流。持久化随指标平台/回流管线落地再替换。
+	mu              sync.Mutex
+	metricDecisions map[string]string // entityID/metricID → confirm|reject
+	fixes           []governanceFixRecord
 }
 
 // NewGovernanceProjectionService 注入与 EntityWorkbench 同源的依赖。
@@ -33,6 +40,12 @@ func NewGovernanceProjectionService(
 		store:    store,
 		overlays: overlays,
 	}
+}
+
+// WithChat 注入框架 LLM（用于 recommend-biz）。chat 为 nil 时保持只读投影行为不变。
+func (s *GovernanceProjectionService) WithChat(chat BizRecommendChat) *GovernanceProjectionService {
+	s.chat = chat
+	return s
 }
 
 // --- DTO ---

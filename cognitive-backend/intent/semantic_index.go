@@ -204,7 +204,7 @@ func (si *SemanticIndex) topMatch(queryVec []float64, matrix [][]float64) (int, 
 	bestIdx := -1
 	bestScore := -1.0
 	for i, vec := range matrix {
-		score := cosineSim(queryVec, vec)
+		score := CosineSim(queryVec, vec)
 		if score > bestScore {
 			bestScore = score
 			bestIdx = i
@@ -213,7 +213,9 @@ func (si *SemanticIndex) topMatch(queryVec []float64, matrix [][]float64) (int, 
 	return bestIdx, bestScore
 }
 
-func cosineSim(a, b []float64) float64 {
+// CosineSim 计算两个等长向量的余弦相似度,值域 [-1,1]。
+// 长度不等或为空返回 0。导出供 cognitive/cluster 语义聚类复用。
+func CosineSim(a, b []float64) float64 {
 	if len(a) != len(b) || len(a) == 0 {
 		return 0
 	}

@@ -30,9 +30,9 @@ import (
 	"dintal.io/harvest/cognitive/transport"
 	"dintal.io/harvest/collector"
 	"dintal.io/harvest/harvestschedule"
-	"dintal.io/harvest/jobcenter"
 	"dintal.io/harvest/intent"
 	"dintal.io/harvest/internal/demo/provider"
+	"dintal.io/harvest/jobcenter"
 	"dintal.io/harvest/observability/agentops"
 	"dintal.io/harvest/reasoning"
 	"dintal.io/harvest/skill"
@@ -59,7 +59,7 @@ const (
 	envAgentopsBaseURL = "HARVEST_AGENTOPS_BASE_URL"
 	envAgentopsPubKey  = "HARVEST_AGENTOPS_PUBLIC_KEY"
 	envAgentopsSecKey  = "HARVEST_AGENTOPS_SECRET_KEY"
-	envStore           = "HARVEST_STORE" // mysql | sqlite
+	envStore           = "HARVEST_STORE"             // mysql | sqlite
 	envMCPSecret       = "HARVEST_MCP_BEARER_SECRET" // MCP 共享 bearer；空则 /mcp fail-closed
 	envMCPTenant       = "HARVEST_MCP_TENANT"        // MCP 单租户部署的租户 id
 	envSQLiteDSN       = "HARVEST_SQLITE_DSN"
@@ -314,6 +314,9 @@ func main() {
 
 	// 治理投影 — 复用与 entity-workbench 同源依赖（snapshot/binding/overlay），只读组合。
 	governanceProjection := cognitive.NewGovernanceProjectionService(snap, bindingStore, overlayStore)
+	if chatClient != nil {
+		governanceProjection.WithChat(chatClient) // recommend-biz 接框架 LLM；nil 时返回空建议
+	}
 
 	// 能力编排：3 类 executor（det/validate 零 LLM；llm 走框架 chatClient，不 import LLM SDK）。
 	orchExecutors := map[string]cognitive.BlockExecutor{
@@ -432,42 +435,48 @@ func main() {
 	modelPackService := cognitive.NewModelPackService(db, snap, *modelPack)
 
 	dataSourceSvc := cognitive.NewDataSourceService(snap, bindingStore, schemaCache)
+
+	// Workspace 存储层(SQLite/MySQL 共用主 db)
+	workspaceService := newWorkspaceService(ctx, *storeKind, db)
+
 	cognitiveHandler := transport.NewHandler(transport.Deps{
-		Skeleton:         cognitive.NewSkeletonService(snap, oagClient),
-		Instance:         cognitive.NewInstanceService(snap, oagClient),
-		Twin:             twinService,
-		Analysis:         cognitive.NewAnalysisEngineWithTwin(twinService, snap, oagClient),
-		Ask:              cognitive.NewAskService(engine, agentopsClient, qaIndex),
-		Mapping:          cognitive.NewMappingService(snap, bindingStore, model.Version),
-		SourceSupply:     cognitive.NewSourceSupplyService(snap, bindingStore),
-		MetaModel:        cognitive.NewMetaModelService(snap),
-		BusinessMap:      businessMap,
-		EntityWorkbench:  entityWorkbench,
-		Governance:       governanceProjection,
-		Orchestration:    orchestrationService,
-		Ingest:           ingestService,
-		ModelPack:        modelPackService,
-		DataSource:       dataSourceSvc,
-		InstanceGraph:    cognitive.NewInstanceGraphService(snap, oagClient, bindingStore),
-		InstanceTimeline: instanceTimeline,
-		LogicList:        cognitive.NewLogicListService(snap),
-		LogicDryRun:      cognitive.NewLogicDryRunService(snap, chatClient),
-		CapabilityDryRun: capabilityDryRun,
-		AIWorkbench:      cognitive.NewAIWorkbenchService(snap, aiWorkbenchStore, cardRouter, capabilityDryRun).WithVocab(cognitive.NewVocabTermLookup(vocabularyService)).WithRecommendCache(recommendCache).WithEngine(recommendEngine),
-		LineageView:      lineageView,
-		Cards:            cardService,
-		Drafting:         draftingService,
-		DataSupply:       dataSupplyService,
-		SourceGlossary:   sourceGlossaryService,
-		Asset:            assetService,
-		CapEngine:        capEngine,
-		CapRuntime:       capRuntime,
-		AIFoundation:     aiFoundation,
-		GraphTraverse:    graphTraverse,
-		Vocabulary:       vocabularyService,
-		ObjectGateway:    objectGateway,
-		ModelDomain:      model.Domain,
-		ModelVersion:     model.Version,
+		Skeleton:           cognitive.NewSkeletonService(snap, oagClient),
+		Instance:           cognitive.NewInstanceService(snap, oagClient),
+		Twin:               twinService,
+		Analysis:           cognitive.NewAnalysisEngineWithTwin(twinService, snap, oagClient),
+		Ask:                cognitive.NewAskService(engine, agentopsClient, qaIndex),
+		Mapping:            cognitive.NewMappingService(snap, bindingStore, model.Version),
+		SourceSupply:       cognitive.NewSourceSupplyService(snap, bindingStore),
+		MetaModel:          cognitive.NewMetaModelService(snap),
+		BusinessMap:        businessMap,
+		EntityWorkbench:    entityWorkbench,
+		Governance:         governanceProjection,
+		Orchestration:      orchestrationService,
+		Ingest:             ingestService,
+		ModelPack:          modelPackService,
+		DataSource:         dataSourceSvc,
+		InstanceGraph:      cognitive.NewInstanceGraphService(snap, oagClient, bindingStore),
+		InstanceTimeline:   instanceTimeline,
+		LogicList:          cognitive.NewLogicListService(snap),
+		LogicDryRun:        cognitive.NewLogicDryRunService(snap, chatClient),
+		CapabilityDryRun:   capabilityDryRun,
+		AIWorkbench:        cognitive.NewAIWorkbenchService(snap, aiWorkbenchStore, cardRouter, capabilityDryRun).WithVocab(cognitive.NewVocabTermLookup(vocabularyService)).WithRecommendCache(recommendCache).WithEngine(recommendEngine),
+		LineageView:        lineageView,
+		Cards:              cardService,
+		Drafting:           draftingService,
+		DataSupply:         dataSupplyService,
+		SourceGlossary:     sourceGlossaryService,
+		Asset:              assetService,
+		CapEngine:          capEngine,
+		CapRuntime:         capRuntime,
+		AIFoundation:       aiFoundation,
+		GraphTraverse:      graphTraverse,
+		Vocabulary:         vocabularyService,
+		ObjectGateway:      objectGateway,
+		Workspace:          workspaceService,
+		KnowledgeEvolution: cognitive.NewKnowledgeEvolutionService(),
+		ModelDomain:        model.Domain,
+		ModelVersion:       model.Version,
 	})
 
 	mux := http.NewServeMux()
@@ -506,6 +515,11 @@ func main() {
 	jobStore := jobcenter.NewMemStore()
 	jobCenter := jobcenter.NewCenter(jobStore, jobIDGen)
 	collectorStore := collector.NewMemCollectorStore()
+	// 播种 col-001 演示采集器（仅设计态配置，供前端契约 header/config 端点投影）。
+	// files/dashboard 仍走实时 profile，未接 OBS connector 时为空态，不伪造文件数据。
+	if err := collectorStore.Save(context.Background(), collector.DemoCollector()); err != nil {
+		log.Printf("collector: seed demo collector failed: %v", err)
+	}
 	collectorTax := collector.NewGlossaryTaxonomy(sourceGlossaryService)
 	collectorSvc := collector.NewService(
 		collector.NewUnconfiguredLister(), // 待接 T-026 OBS connector
@@ -526,6 +540,8 @@ func main() {
 	}
 	jobcenter.NewHandler(jobCenter, jobStore).Routes(mux)
 	collector.NewHandler(collectorSvc, collectorStore, collectorTax, jobIDGen).Routes(mux)
+	// 前端展示契约投影（/api/harvest/collector/:id/{header,dashboard,files,config}）。
+	collector.NewPresentationHandler(collectorSvc, collectorStore).Routes(mux)
 
 	// 采集调度（前端 harvestSchedule.api.ts 对接）：封装 jobcenter + 补前端契约的丰富字段。
 	// DataSourceInfoProvider 暂用桩实现（host/src_type/src_cat 待补真实数据源元信息）。

@@ -16,41 +16,43 @@ import (
 
 // Deps 装配 HTTP 处理所需的服务层依赖。由宿主构造后传入 NewHandler。
 type Deps struct {
-	Skeleton         *cognitive.SkeletonService
-	Instance         *cognitive.InstanceService
-	Twin             *cognitive.TwinService
-	Analysis         cognitive.AnalysisEngine
-	Ask              *cognitive.AskService
-	Mapping          *cognitive.MappingService
-	SourceSupply     *cognitive.SourceSupplyService
-	MetaModel        *cognitive.MetaModelService
-	BusinessMap      *cognitive.BusinessMapService
-	EntityWorkbench  *cognitive.EntityWorkbenchService
-	DataSource       *cognitive.DataSourceService
-	InstanceGraph    *cognitive.InstanceGraphService
-	DataSupply       *cognitive.DataSupplyService
-	SourceGlossary   *cognitive.SourceGlossaryService
-	Asset            *cognitive.AssetService
-	CapEngine        *cognitive.CapabilityEngine
-	CapRuntime       *cognitive.CapabilityRuntime
-	AIFoundation     *cognitive.AIFoundationService
-	GraphTraverse    *cognitive.GraphTraverseService
-	Vocabulary       *cognitive.VocabularyService
-	ObjectGateway    *cognitive.ObjectGateway
-	InstanceTimeline *cognitive.InstanceTimelineService
-	LogicList        *cognitive.LogicListService
-	LogicDryRun      *cognitive.LogicDryRunService
-	CapabilityDryRun *cognitive.CapabilityDryRunService
-	AIWorkbench      *cognitive.AIWorkbenchService
-	LineageView      *cognitive.LineageViewService
-	Cards            *cognitive.CardService
-	Drafting         *cognitive.DraftingService
-	Governance       *cognitive.GovernanceProjectionService
-	Orchestration    *cognitive.OrchestrationService
-	Ingest           *cognitive.IngestService
-	ModelPack        *cognitive.ModelPackService
-	ModelDomain      string
-	ModelVersion     string
+	Skeleton           *cognitive.SkeletonService
+	Instance           *cognitive.InstanceService
+	Twin               *cognitive.TwinService
+	Analysis           cognitive.AnalysisEngine
+	Ask                *cognitive.AskService
+	Mapping            *cognitive.MappingService
+	SourceSupply       *cognitive.SourceSupplyService
+	MetaModel          *cognitive.MetaModelService
+	BusinessMap        *cognitive.BusinessMapService
+	EntityWorkbench    *cognitive.EntityWorkbenchService
+	DataSource         *cognitive.DataSourceService
+	InstanceGraph      *cognitive.InstanceGraphService
+	DataSupply         *cognitive.DataSupplyService
+	SourceGlossary     *cognitive.SourceGlossaryService
+	Asset              *cognitive.AssetService
+	CapEngine          *cognitive.CapabilityEngine
+	CapRuntime         *cognitive.CapabilityRuntime
+	AIFoundation       *cognitive.AIFoundationService
+	GraphTraverse      *cognitive.GraphTraverseService
+	Vocabulary         *cognitive.VocabularyService
+	ObjectGateway      *cognitive.ObjectGateway
+	InstanceTimeline   *cognitive.InstanceTimelineService
+	LogicList          *cognitive.LogicListService
+	LogicDryRun        *cognitive.LogicDryRunService
+	CapabilityDryRun   *cognitive.CapabilityDryRunService
+	AIWorkbench        *cognitive.AIWorkbenchService
+	LineageView        *cognitive.LineageViewService
+	Cards              *cognitive.CardService
+	Drafting           *cognitive.DraftingService
+	Governance         *cognitive.GovernanceProjectionService
+	Orchestration      *cognitive.OrchestrationService
+	Ingest             *cognitive.IngestService
+	ModelPack          *cognitive.ModelPackService
+	Workspace          *cognitive.WorkspaceService
+	KnowledgeEvolution *cognitive.KnowledgeEvolutionService
+	ModelDomain        string
+	ModelVersion       string
 }
 
 type server struct {
@@ -133,6 +135,13 @@ func NewHandler(deps Deps) http.Handler {
 	mux.HandleFunc("/api/cognitive/cards/explore", s.handleExploreCards)
 	mux.HandleFunc("/api/cognitive/drafting/tasks", s.handleDraftingTasks)
 	mux.HandleFunc("/api/cognitive/drafting/tasks/", s.handleDraftingTasks)
+	mux.HandleFunc("/api/cognitive/cluster/spec", s.handleClusterSpec)
+	mux.HandleFunc("/api/cognitive/cluster/by-embedding", s.handleClusterByEmbedding)
+	mux.HandleFunc("/api/cognitive/cluster/by-rule", s.handleClusterByRule)
+	mux.HandleFunc("/api/workspace", s.handleWorkspaces)
+	mux.HandleFunc("/api/workspace/", s.handleWorkspaceDetail)
+	mux.HandleFunc("/api/knowledge-evolution/into-graph/", s.handleKnowledgeEvolution)
 	mux.HandleFunc("/api/ask", s.handleAsk)
-	return mux
+	// 所有请求先经身份中间件,把上游注入的 X-User-Id / X-Org-Id 放入 context。
+	return withIdentity(mux)
 }

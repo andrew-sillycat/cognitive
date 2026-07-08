@@ -1,21 +1,27 @@
 package transport
 
 import (
+	"encoding/json"
 	"net/http"
 	"strings"
+
+	"dintal.io/harvest/cognitive"
 )
 
 // handleProjectionMetadataGovernance 处理元数据治理视图投影：
-//   - GET /api/cognitive/projections/metadata-governance          对象列表（可选 ?src= 过滤）
-//   - GET /api/cognitive/projections/metadata-governance/entities/{id}  字段详情
 //
-// 只读聚合投影 read model，不拥有领域事实。写入口在
-// PATCH /api/cognitive/projections/entity-workbench/{entityType}/cognitions/{key}（overlay 层）。
+//	GET  .../metadata-governance                                    对象列表（可选 ?src=）
+//	GET  .../metadata-governance/entities/{id}                      字段详情
+//	POST .../metadata-governance/entities/{id}/recommend-biz        字段中文名 AI 推荐
+//	POST .../metadata-governance/entities/{id}/discover-metrics     指标发现（治理路径 stub；真实发现在熔炉坊）
+//	POST .../metadata-governance/entities/{id}/metrics/{mid}/confirm 指标确认
+//	POST .../metadata-governance/entities/{id}/metrics/{mid}/reject  指标驳回
+//	GET  .../metadata-governance/overview/classify-report           总览日报
+//	POST .../metadata-governance/overview/fix                       问答修正回流
+//	GET  .../metadata-governance/domains                            域/分类列表（复用 Vocabulary.ListDomains）
+//
+// 只读聚合投影 read model。字段级 alias/synonyms 写入口在 entity-workbench overlay 层。
 func (s *server) handleProjectionMetadataGovernance(w http.ResponseWriter, r *http.Request) {
-	if r.Method != http.MethodGet {
-		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
-		return
-	}
 	if s.deps.Governance == nil {
 		http.Error(w, "governance projection service not configured", http.StatusNotImplemented)
 		return
@@ -24,26 +30,90 @@ func (s *server) handleProjectionMetadataGovernance(w http.ResponseWriter, r *ht
 	rest := strings.TrimPrefix(r.URL.Path, "/api/cognitive/projections/metadata-governance")
 	rest = strings.Trim(rest, "/")
 
-	// 字段详情: entities/{id}
+	switch r.Method {
+	case http.MethodPost:
+		s.handleGovernancePost(w, r, rest)
+	case http.MethodGet:
+		s.handleGovernanceGet(w, r, rest)
+	default:
+		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
+	}
+}
+
+func (s *server) handleGovernancePost(w http.ResponseWriter, r *http.Request, rest string) {
+	// overview/fix
+	if rest == "overview/fix" {
+		var req cognitive.GovernanceFixRequest
+		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+			http.Error(w, "invalid json: "+err.Error(), http.StatusBadRequest)
+			return
+		}
+		result, err := s.deps.Governance.SubmitFix(r.Context(), req)
+		writeEWResponse(w, result, err)
+		return
+	}
+
+	// entities/{id}/...
 	if strings.HasPrefix(rest, "entities/") {
-		entityID := strings.TrimPrefix(rest, "entities/")
-		entityID = strings.Trim(entityID, "/")
-		if entityID == "" {
+		parts := strings.Split(strings.TrimPrefix(rest, "entities/"), "/")
+		// parts[0]=id
+		id := parts[0]
+		if id == "" {
 			http.Error(w, "entity_id is required", http.StatusBadRequest)
+			return
+		}
+		switch {
+		case len(parts) == 2 && parts[1] == "recommend-biz":
+			var req cognitive.RecommendBizRequest
+			if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+				http.Error(w, "invalid json: "+err.Error(), http.StatusBadRequest)
+				return
+			}
+			req.EntityID = id
+			result, err := s.deps.Governance.RecommendBiz(r.Context(), req)
+			writeEWResponse(w, result, err)
+			return
+		case len(parts) == 2 && parts[1] == "discover-metrics":
+			result, err := s.deps.Governance.DiscoverMetrics(r.Context(), id)
+			writeEWResponse(w, result, err)
+			return
+		case len(parts) == 4 && parts[1] == "metrics" && (parts[3] == "confirm" || parts[3] == "reject"):
+			decision := "confirm"
+			if parts[3] == "reject" {
+				decision = "reject"
+			}
+			result, err := s.deps.Governance.DecideMetric(r.Context(), id, parts[2], decision)
+			writeEWResponse(w, result, err)
+			return
+		}
+	}
+	http.NotFound(w, r)
+}
+
+func (s *server) handleGovernanceGet(w http.ResponseWriter, r *http.Request, rest string) {
+	switch {
+	case rest == "":
+		result, err := s.deps.Governance.ListObjects(r.Context(), r.URL.Query().Get("src"))
+		writeEWResponse(w, result, err)
+	case rest == "overview/classify-report":
+		result, err := s.deps.Governance.ClassifyReport(r.Context())
+		writeEWResponse(w, result, err)
+	case rest == "domains":
+		if s.deps.Vocabulary == nil {
+			http.Error(w, "vocabulary service not configured", http.StatusNotImplemented)
+			return
+		}
+		result, err := s.deps.Vocabulary.ListDomains(r.Context())
+		writeEWResponse(w, result, err)
+	case strings.HasPrefix(rest, "entities/"):
+		entityID := strings.Trim(strings.TrimPrefix(rest, "entities/"), "/")
+		if entityID == "" || strings.Contains(entityID, "/") {
+			http.NotFound(w, r)
 			return
 		}
 		result, err := s.deps.Governance.GetFieldDetail(r.Context(), entityID)
 		writeEWResponse(w, result, err)
-		return
+	default:
+		http.NotFound(w, r)
 	}
-
-	// 对象列表（rest 为空）
-	if rest == "" {
-		src := r.URL.Query().Get("src")
-		result, err := s.deps.Governance.ListObjects(r.Context(), src)
-		writeEWResponse(w, result, err)
-		return
-	}
-
-	http.NotFound(w, r)
 }
