@@ -110,7 +110,7 @@ func localizeSupply(s string) string {
 }
 
 // querySchemaMeta 查系统元本体概念。
-// Target.MetaConcept 指定概念: EntityTypes / Relations / BoundSources / Properties / Capabilities
+// Target.MetaConcept 指定概念: EntityTypes / Relations / BoundMappings / Properties / Capabilities
 func (s *Service) querySchemaMeta(req QueryRequest) (*OAGQueryResult, error) {
 	if s.ontology == nil {
 		return nil, &QueryError{Code: ErrRegistryUnavailable, Message: "ontology model not loaded"}
@@ -158,10 +158,10 @@ func (s *Service) querySchemaMeta(req QueryRequest) (*OAGQueryResult, error) {
 			items = append(items, SchemaItem{Name: rel.Type, Alias: alias, Type: "relation", Extra: map[string]any{"source": rel.SourceEntity, "target": rel.TargetEntity, "cardinality": rel.Cardinality}})
 		}
 
-	case "BoundSources":
+	case "BoundMappings":
 		sources := map[string][]string{}
 		for typeName, td := range s.ontology.EntityTypes {
-			for _, bs := range td.BoundSources {
+			for _, bs := range td.BoundMappings {
 				sourceName := bs.Key
 				if bs.Descriptor != nil {
 					if src := bs.Descriptor["source"]; src != "" {

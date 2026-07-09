@@ -6,25 +6,25 @@ import (
 	"dintal.io/ontology/schema"
 )
 
-// ValidateMapping 单独体检一条 SourceBinding（建模平台 Mapping API 写回前调用）。
-// et 是该 binding 所属的实体定义（取自当前模型快照），binding 是待写入的草案。
+// ValidateMapping 单独体检一条 SourceMapping（建模平台 Mapping API 写回前调用）。
+// et 是该 mapping 所属的实体定义（取自当前模型快照），binding 是待写入的草案。
 // 永远返回非 nil report；error 级 issue 表示该写回会破坏单对象约束或闭合，应拒绝落库。
-func ValidateMapping(ename string, et *schema.EntityTypeDef, binding *schema.SourceBindingDef) *ModelValidationReport {
+func ValidateMapping(ename string, et *schema.EntityTypeDef, binding *schema.SourceMappingDef) *ModelValidationReport {
 	r := &ModelValidationReport{}
 	if et == nil {
-		r.add(SeverityError, "binding.entity_unknown", "entity."+ename, "entity_type %q not found in current model", ename)
+		r.add(SeverityError, "mapping.entity_unknown", "entity."+ename, "entity_type %q not found in current model", ename)
 		r.OK = false
 		return r
 	}
 	if binding == nil {
-		r.add(SeverityError, "binding.nil", "entity."+ename, "binding is nil")
+		r.add(SeverityError, "mapping.nil", "entity."+ename, "mapping is nil")
 		r.OK = false
 		return r
 	}
-	// 复用 checkBoundSources 的单条逻辑：临时把待写 binding 当作该实体的唯一 bound_source。
+	// 复用 checkBoundMappings 的单条逻辑：临时把待写 mapping 当作该实体的唯一 bound_source。
 	probe := *et
-	probe.BoundSources = []schema.SourceBindingDef{*binding}
-	checkBoundSources(ename, &probe, r)
+	probe.BoundMappings = []schema.SourceMappingDef{*binding}
+	checkBoundMappings(ename, &probe, r)
 	r.OK = r.Errors == 0
 	return r
 }
@@ -34,16 +34,16 @@ func checkEntities(m *schema.OntologyModel, logicIDs map[string]struct{}, r *Mod
 		checkIdentity(ename, &et, r)
 		checkCognitiveDomain(ename, &et, r)
 
-		bindingKeys := make(map[string]schema.SourceBindingDef, len(et.BoundSources))
-		for _, bs := range et.BoundSources {
-			bindingKeys[bs.Key] = bs
+		mappingKeys := make(map[string]schema.SourceMappingDef, len(et.BoundMappings))
+		for _, bs := range et.BoundMappings {
+			mappingKeys[bs.Key] = bs
 		}
 
-		checkPropertySupply(ename, &et, logicIDs, bindingKeys, r)
+		checkPropertySupply(ename, &et, logicIDs, mappingKeys, r)
 		checkPropertyScope(ename, &et, r)
 		checkPropertyAssetSet(ename, &et, r)
 		checkPropertySchedule(ename, &et, r)
-		checkBoundSources(ename, &et, r)
+		checkBoundMappings(ename, &et, r)
 	}
 }
 
@@ -73,7 +73,7 @@ func checkCognitiveDomain(ename string, et *schema.EntityTypeDef, r *ModelValida
 //   - sourced → descriptor.source_ref 必须命中本实体某 bound_source
 //   - relational → descriptor.relates_to 应非空
 //   - stateful → descriptor.state_machine_ref 应非空
-func checkPropertySupply(ename string, et *schema.EntityTypeDef, logicIDs map[string]struct{}, bindingKeys map[string]schema.SourceBindingDef, r *ModelValidationReport) {
+func checkPropertySupply(ename string, et *schema.EntityTypeDef, logicIDs map[string]struct{}, mappingKeys map[string]schema.SourceMappingDef, r *ModelValidationReport) {
 	for pname, pd := range et.Properties {
 		loc := fmt.Sprintf("entity.%s.property.%s", ename, pname)
 		switch pd.Supply.Kind {
@@ -90,8 +90,8 @@ func checkPropertySupply(ename string, et *schema.EntityTypeDef, logicIDs map[st
 			ref := pd.Supply.Descriptor["source_ref"]
 			if ref == "" {
 				r.add(SeverityWarning, "property.sourced_no_source_ref", loc, "supply=sourced but descriptor.source_ref is empty")
-			} else if _, ok := bindingKeys[ref]; !ok {
-				r.add(SeverityError, "property.sourced_source_dangling", loc, "supply=sourced source_ref %q not in this entity's bound_sources", ref)
+			} else if _, ok := mappingKeys[ref]; !ok {
+				r.add(SeverityError, "property.sourced_source_dangling", loc, "supply=sourced source_ref %q not in this entity's bound_mappings", ref)
 			}
 		case schema.SupplyRelational:
 			if pd.Supply.Descriptor["relates_to"] == "" {
@@ -107,29 +107,29 @@ func checkPropertySupply(ename string, et *schema.EntityTypeDef, logicIDs map[st
 	}
 }
 
-// checkBoundSources 校验单对象约束 I1/I2 与 field_map/identity_map 闭合。
+// checkBoundMappings 校验单对象约束 I1/I2 与 field_map/identity_map 闭合。
 //
-// location 约定：每条 issue 的 location 末段精确定位到 binding 表单字段，供前端
+// location 约定：每条 issue 的 location 末段精确定位到 mapping 表单字段，供前端
 // 声明式映射编辑器逐项红框高亮（I-007）。形态：
 //
-//	entity.{E}.bound_source.{key}                       binding 级（key 缺失时退化为 entity.{E}）
+//	entity.{E}.bound_source.{key}                       mapping 级（key 缺失时退化为 entity.{E}）
 //	entity.{E}.bound_source.{key}.binds_entity          binds_entity 字段
 //	entity.{E}.bound_source.{key}.field_map.{src}       field_map 某源字段行
 //	entity.{E}.bound_source.{key}.identity_map.{idf}    identity_map 某目标 identity 字段
-func checkBoundSources(ename string, et *schema.EntityTypeDef, r *ModelValidationReport) {
-	for _, bs := range et.BoundSources {
+func checkBoundMappings(ename string, et *schema.EntityTypeDef, r *ModelValidationReport) {
+	for _, bs := range et.BoundMappings {
 		loc := fmt.Sprintf("entity.%s.bound_source.%s", ename, bs.Key)
 		if bs.Key == "" {
-			r.add(SeverityError, "binding.key_missing", "entity."+ename, "bound_source key is required")
+			r.add(SeverityError, "mapping.key_missing", "entity."+ename, "bound_source key is required")
 		}
 		// 单对象约束：binds_entity 必须等于属主实体（空视为默认绑定到属主，合法）。
 		if bs.BindsEntity != "" && bs.BindsEntity != ename {
-			r.add(SeverityError, "binding.cross_entity", loc+".binds_entity", "binds_entity %q != owning entity %q (single-object constraint I1/I2)", bs.BindsEntity, ename)
+			r.add(SeverityError, "mapping.cross_entity", loc+".binds_entity", "binds_entity %q != owning entity %q (single-object constraint I1/I2)", bs.BindsEntity, ename)
 		}
 		// field_map 目标必须是属主实体的属性。location 定位到出错的源字段行。
 		for src, dst := range bs.FieldMap {
 			if _, ok := et.Properties[dst]; !ok {
-				r.add(SeverityError, "binding.field_map_dangling", loc+".field_map."+src, "field_map %q→%q target is not a property of %s", src, dst, ename)
+				r.add(SeverityError, "mapping.field_map_dangling", loc+".field_map."+src, "field_map %q→%q target is not a property of %s", src, dst, ename)
 			}
 		}
 		// identity_map 目标应覆盖 identity_fields。location 定位到未覆盖的 identity 字段。
@@ -140,7 +140,7 @@ func checkBoundSources(ename string, et *schema.EntityTypeDef, r *ModelValidatio
 		if len(bs.IdentityMap) > 0 {
 			for _, idf := range et.IdentityFields {
 				if _, ok := mapped[idf]; !ok {
-					r.add(SeverityWarning, "binding.identity_map_gap", loc+".identity_map."+idf, "identity_map does not cover identity field %q", idf)
+					r.add(SeverityWarning, "mapping.identity_map_gap", loc+".identity_map."+idf, "identity_map does not cover identity field %q", idf)
 				}
 			}
 		}

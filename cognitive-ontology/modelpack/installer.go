@@ -145,11 +145,14 @@ func Install(ctx context.Context, db *sql.DB, in *InstallInput, dryRun bool) (*I
 	if err := writeLogic(ctx, tx, d, in.Model, m.Version); err != nil {
 		return nil, fmt.Errorf("logic_def: %w", err)
 	}
-	if err := writeSourceBindings(ctx, tx, d, in.Model, m.Version); err != nil {
-		return nil, fmt.Errorf("source_binding_def: %w", err)
+	if err := writeSourceMappings(ctx, tx, d, in.Model, m.Version); err != nil {
+		return nil, fmt.Errorf("source_mapping_def: %w", err)
 	}
 	if err := writeActions(ctx, tx, d, in.Model, m.Version); err != nil {
 		return nil, fmt.Errorf("action_def: %w", err)
+	}
+	if err := writeEvidenceNodes(ctx, tx, d, in.Model, m.Version); err != nil {
+		return nil, fmt.Errorf("evidence_node_def: %w", err)
 	}
 
 	if err := tx.Commit(); err != nil {
@@ -265,19 +268,19 @@ func writeLogic(ctx context.Context, tx *sql.Tx, d dialect, m *schema.OntologyMo
 	return nil
 }
 
-func writeSourceBindings(ctx context.Context, tx *sql.Tx, d dialect, m *schema.OntologyModel, version string) error {
-	upsert := upsertClause(d, "entity_type,binding_key",
+func writeSourceMappings(ctx context.Context, tx *sql.Tx, d dialect, m *schema.OntologyModel, version string) error {
+	upsert := upsertClause(d, "entity_type,mapping_key",
 		[]string{"binds_entity", "descriptor", "field_map", "identity_map", "schema_version"})
 	for ename, td := range m.EntityTypes {
-		for _, bs := range td.BoundSources {
+		for _, bs := range td.BoundMappings {
 			_, err := tx.ExecContext(ctx,
-				`INSERT INTO source_binding_def (entity_type, binding_key, binds_entity, descriptor, field_map, identity_map, schema_version)
+				`INSERT INTO source_mapping_def (entity_type, mapping_key, binds_entity, descriptor, field_map, identity_map, schema_version)
 				 VALUES (?,?,?,?,?,?,?) `+upsert,
 				ename, bs.Key, defaultStr(bs.BindsEntity, ename),
 				mustJSON(bs.Descriptor), mustJSON(bs.FieldMap), mustJSON(bs.IdentityMap), version,
 			)
 			if err != nil {
-				return fmt.Errorf("source_binding %s.%s: %w", ename, bs.Key, err)
+				return fmt.Errorf("source_mapping %s.%s: %w", ename, bs.Key, err)
 			}
 		}
 	}
@@ -365,4 +368,23 @@ func ListInstalled(ctx context.Context, db *sql.DB) ([]*Pack, error) {
 		packs = append(packs, &p)
 	}
 	return packs, rows.Err()
+}
+
+func writeEvidenceNodes(ctx context.Context, tx *sql.Tx, d dialect, m *schema.OntologyModel, version string) error {
+	if len(m.EvidenceNodes) == 0 {
+		return nil
+	}
+	upsert := upsertClause(d, "id",
+		[]string{"name", "alias", "description", "content_type", "schema_version"})
+	for _, en := range m.EvidenceNodes {
+		_, err := tx.ExecContext(ctx,
+			`INSERT INTO evidence_node_def (id, name, alias, description, content_type, schema_version)
+			 VALUES (?,?,?,?,?,?) `+upsert,
+			en.ID, en.Name, en.Alias, en.Description, en.ContentType, version,
+		)
+		if err != nil {
+			return fmt.Errorf("evidence_node_def %s: %w", en.ID, err)
+		}
+	}
+	return nil
 }

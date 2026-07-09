@@ -139,10 +139,10 @@ func (p *Projector) countInstances(metaModelName string) int {
 		return len(p.ontology.ModelVersions)
 	case "capability":
 		return len(p.ontology.Capabilities)
-	case "source_binding":
+	case "source_mapping":
 		count := 0
 		for _, et := range p.ontology.EntityTypes {
-			count += len(et.BoundSources)
+			count += len(et.BoundMappings)
 		}
 		return count
 	case "affordance":
@@ -233,10 +233,10 @@ func (p *Projector) buildStats(name string) MetaModelStats {
 			}
 			stats.ByCategory[owner]++
 		}
-	case "source_binding":
+	case "source_mapping":
 		stats.ByCategory = make(map[string]int)
 		for etName, et := range p.ontology.EntityTypes {
-			for _, sb := range et.BoundSources {
+			for _, sb := range et.BoundMappings {
 				binds := sb.BindsEntity
 				if binds == "" {
 					binds = etName

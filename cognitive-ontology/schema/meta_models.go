@@ -326,3 +326,13 @@ type EvaluationEvidenceDef struct {
 	Verdict      string             `yaml:"verdict"`
 	ReportURI    string             `yaml:"report_uri,omitempty"`
 }
+
+// EvidenceNodeDef 原文证据节点类型 — 非结构化内容块作为本体图一等节点。
+// 知识节点通过 evidence_ref 关联到它，实现低成本回溯。
+type EvidenceNodeDef struct {
+	ID          string `yaml:"id" json:"id"`
+	Name        string `yaml:"name" json:"name"`
+	Alias       string `yaml:"alias,omitempty" json:"alias,omitempty"`
+	Description string `yaml:"description,omitempty" json:"description,omitempty"`
+	ContentType string `yaml:"content_type" json:"content_type"` // text | table | title | image_desc
+}

@@ -32,6 +32,9 @@ func Migrate(ctx context.Context, db *sql.DB) error {
 	if err := reconcileLifecycleState(ctx, db); err != nil {
 		return fmt.Errorf("migrate reconcile lifecycle_state: %w", err)
 	}
+	if err := reconcileRenameBindingToMapping(ctx, db); err != nil {
+		return fmt.Errorf("migrate reconcile rename binding→mapping: %w", err)
+	}
 	if err := reconcileDropProviderType(ctx, db); err != nil {
 		return fmt.Errorf("migrate reconcile drop provider_type: %w", err)
 	}
@@ -68,6 +71,16 @@ func columnExists(ctx context.Context, db *sql.DB, table, column string) (bool, 
 	return n > 0, err
 }
 
+// tableExists 用 information_schema 探测表是否存在。
+func tableExists(ctx context.Context, db *sql.DB, table string) (bool, error) {
+	var n int
+	err := db.QueryRowContext(ctx,
+		`SELECT COUNT(*) FROM information_schema.tables
+		 WHERE table_schema = DATABASE() AND table_name = ?`,
+		table).Scan(&n)
+	return n > 0, err
+}
+
 // columnType 返回列的 COLUMN_TYPE（如 enum('experimental',...)），列不存在时返回空串。
 func columnType(ctx context.Context, db *sql.DB, table, column string) (string, error) {
 	var t sql.NullString
@@ -87,17 +100,44 @@ func columnType(ctx context.Context, db *sql.DB, table, column string) (string, 
 //  2. lifecycle_state 列存在但值域是质量四态 → 改值域并按质量态搬到生命周期态
 //  3. 已是目标形态                      → 无操作
 //
-// reconcileDropProviderType 删除已废弃的 source_binding_def.provider_type 列（可重入）。
-// 该字段语义并入属性级 supply.kind；历史库自动清理。
-func reconcileDropProviderType(ctx context.Context, db *sql.DB) error {
-	has, err := columnExists(ctx, db, "source_binding_def", "provider_type")
+// reconcileRenameBindingToMapping 重命名旧表 source_binding_def → source_mapping_def（可重入）。
+// 同时把 ontology_change.change_type 的旧值迁移到新命名。
+func reconcileRenameBindingToMapping(ctx context.Context, db *sql.DB) error {
+	has, err := tableExists(ctx, db, "source_binding_def")
 	if err != nil {
 		return err
 	}
 	if !has {
 		return nil
 	}
-	if _, err := db.ExecContext(ctx, "ALTER TABLE source_binding_def DROP COLUMN provider_type"); err != nil {
+	if _, err := db.ExecContext(ctx, "RENAME TABLE source_binding_def TO source_mapping_def"); err != nil {
+		return fmt.Errorf("rename source_binding_def: %w", err)
+	}
+	for _, pair := range [][2]string{
+		{"binding_create", "mapping_create"},
+		{"binding_update", "mapping_update"},
+		{"binding_delete", "mapping_delete"},
+	} {
+		db.ExecContext(ctx, "UPDATE ontology_change SET change_type=? WHERE change_type=?", pair[1], pair[0])
+	}
+	hasCol, _ := columnExists(ctx, db, "source_mapping_def", "binding_key")
+	if hasCol {
+		db.ExecContext(ctx, "ALTER TABLE source_mapping_def CHANGE COLUMN binding_key mapping_key VARCHAR(64) NOT NULL")
+	}
+	return nil
+}
+
+// reconcileDropProviderType 删除已废弃的 source_mapping_def.provider_type 列（可重入）。
+// 该字段语义并入属性级 supply.kind；历史库自动清理。
+func reconcileDropProviderType(ctx context.Context, db *sql.DB) error {
+	has, err := columnExists(ctx, db, "source_mapping_def", "provider_type")
+	if err != nil {
+		return err
+	}
+	if !has {
+		return nil
+	}
+	if _, err := db.ExecContext(ctx, "ALTER TABLE source_mapping_def DROP COLUMN provider_type"); err != nil {
 		return fmt.Errorf("drop provider_type: %w", err)
 	}
 	return nil
@@ -334,10 +374,10 @@ var migrations = []string{
 		INDEX idx_type (logic_type),
 		INDEX idx_resolution (resolution_kind)
 	)`,
-	`CREATE TABLE IF NOT EXISTS source_binding_def (
+	`CREATE TABLE IF NOT EXISTS source_mapping_def (
 		id              BIGINT PRIMARY KEY AUTO_INCREMENT,
 		entity_type     VARCHAR(64) NOT NULL,
-		binding_key     VARCHAR(64) NOT NULL,
+		mapping_key     VARCHAR(64) NOT NULL,
 		binds_entity    VARCHAR(64) NOT NULL,
 		descriptor      JSON,
 		field_map       JSON,
@@ -345,14 +385,14 @@ var migrations = []string{
 		schema_version  VARCHAR(20) NOT NULL,
 		created_at      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
 		updated_at      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-		UNIQUE idx_entity_key (entity_type, binding_key),
+		UNIQUE idx_entity_key (entity_type, mapping_key),
 		INDEX idx_binds (binds_entity)
 	)`,
 	// declared 自审批坍缩流的审计账（建模平台写回）：approved_by=applied_by=FDE，
 	// 不走审批 gate 但留完整审计与版本痕迹。change_type 覆盖 mapping 写回的增改删。
 	`CREATE TABLE IF NOT EXISTS ontology_change (
 		id              BIGINT PRIMARY KEY AUTO_INCREMENT,
-		change_type     ENUM('binding_create','binding_update','binding_delete') NOT NULL,
+		change_type     ENUM('mapping_create','mapping_update','mapping_delete') NOT NULL,
 		entity_type     VARCHAR(64) NOT NULL,
 		target_key      VARCHAR(64) NOT NULL,
 		supply          VARCHAR(16) NOT NULL DEFAULT 'declared',
@@ -749,5 +789,70 @@ var migrations = []string{
 		completed_at     VARCHAR(40) NOT NULL DEFAULT '',
 		INDEX idx_status (status),
 		INDEX idx_capability (capability_id, created_at)
+	)`,
+
+	// ── Workspace 层 ─────────────────────────────────────────────────────────
+	`CREATE TABLE IF NOT EXISTS workspace (
+		id          VARCHAR(64) PRIMARY KEY,
+		name        VARCHAR(200) NOT NULL,
+		description TEXT,
+		status      VARCHAR(20) NOT NULL DEFAULT 'active',
+		created_at  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+		updated_at  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+	)`,
+	`CREATE TABLE IF NOT EXISTS workspace_source_ref (
+		workspace_id VARCHAR(64) NOT NULL,
+		source_id    VARCHAR(64) NOT NULL,
+		added_at     DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+		PRIMARY KEY (workspace_id, source_id),
+		INDEX idx_ws_source_ref_ws (workspace_id)
+	)`,
+	"CREATE TABLE IF NOT EXISTS workspace_cognition (" +
+		"id           BIGINT PRIMARY KEY AUTO_INCREMENT," +
+		"workspace_id VARCHAR(64) NOT NULL," +
+		"target_kind  VARCHAR(20) NOT NULL," +
+		"target_id    VARCHAR(200) NOT NULL," +
+		"`key`        VARCHAR(50) NOT NULL," +
+		"value        TEXT NOT NULL," +
+		"updated_at   DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP," +
+		"UNIQUE KEY uq_ws_cognition (workspace_id, target_kind, target_id, `key`)," +
+		"INDEX idx_ws_cognition_ws (workspace_id)," +
+		"INDEX idx_ws_cognition_target (target_kind, target_id)" +
+		")",
+
+	// ── 证据节点（EvidenceNode）─────────────────────────────────────────
+	`CREATE TABLE IF NOT EXISTS evidence_node_def (
+		id              VARCHAR(64) PRIMARY KEY,
+		name            VARCHAR(128) NOT NULL,
+		alias           VARCHAR(128),
+		description     TEXT,
+		content_type    VARCHAR(32) NOT NULL DEFAULT 'text',
+		schema_version  VARCHAR(20) NOT NULL,
+		created_at      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+		INDEX idx_content_type (content_type)
+	)`,
+	`CREATE TABLE IF NOT EXISTS evidence_node (
+		id              VARCHAR(64) PRIMARY KEY,
+		def_id          VARCHAR(64) NOT NULL,
+		source_uri      VARCHAR(512) NOT NULL,
+		chunk_index     INT,
+		content_hash    VARCHAR(64),
+		schema_version  VARCHAR(20) NOT NULL,
+		created_at      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+		INDEX idx_def (def_id),
+		INDEX idx_source (source_uri(255)),
+		CONSTRAINT fk_evidence_node_def FOREIGN KEY (def_id) REFERENCES evidence_node_def(id)
+	)`,
+	`CREATE TABLE IF NOT EXISTS entity_evidence_ref (
+		id               VARCHAR(64) PRIMARY KEY,
+		entity_type      VARCHAR(64) NOT NULL,
+		entity_id        VARCHAR(64) NOT NULL,
+		property_key     VARCHAR(64),
+		evidence_node_id VARCHAR(64) NOT NULL,
+		confidence       FLOAT DEFAULT 1.0,
+		created_at       DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+		INDEX idx_entity (entity_type, entity_id),
+		INDEX idx_evidence (evidence_node_id),
+		CONSTRAINT fk_entity_evidence_node FOREIGN KEY (evidence_node_id) REFERENCES evidence_node(id)
 	)`,
 }

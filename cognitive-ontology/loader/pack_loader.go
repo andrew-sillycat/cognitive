@@ -234,7 +234,8 @@ type rawEntity struct {
 	States           rawStates          `yaml:"states,omitempty"`          // 实例级 business_state 枚举声明
 	Invariants       []any              `yaml:"invariants,omitempty"`
 	Properties       map[string]rawProp `yaml:"properties"`
-	BoundSources     []rawBoundSource   `yaml:"bound_sources,omitempty"`
+	BoundMappings    []rawBoundSource   `yaml:"bound_mappings,omitempty"`
+	BoundSources     []rawBoundSource   `yaml:"bound_sources,omitempty"` // 向后兼容旧 YAML，优先 bound_mappings
 	Relations        []any              `yaml:"relations,omitempty"`
 	Storage          map[string]string  `yaml:"storage,omitempty"`
 	ConflictStrategy string             `yaml:"conflict_strategy,omitempty"`
@@ -320,13 +321,17 @@ func mergeEntitiesFile(b []byte, model *schema.OntologyModel, industry string, l
 			pd.NormalizeSemanticRole()
 			props[pname] = pd
 		}
-		bound := make([]schema.SourceBindingDef, 0, len(raw.BoundSources))
-		for _, bs := range raw.BoundSources {
+		boundRaw := raw.BoundMappings
+		if len(boundRaw) == 0 && len(raw.BoundSources) > 0 {
+			boundRaw = raw.BoundSources
+		}
+		bound := make([]schema.SourceMappingDef, 0, len(boundRaw))
+		for _, bs := range boundRaw {
 			binds := bs.BindsEntity
 			if binds == "" {
 				binds = name // 默认绑定到声明它的实体
 			}
-			bound = append(bound, schema.SourceBindingDef{
+			bound = append(bound, schema.SourceMappingDef{
 				Key:         bs.Key,
 				BindsEntity: binds,
 				Descriptor:  bs.Descriptor,
@@ -340,7 +345,7 @@ func mergeEntitiesFile(b []byte, model *schema.OntologyModel, industry string, l
 			Description:      raw.Description,
 			IdentityFields:   raw.Identity.Fields,
 			Properties:       props,
-			BoundSources:     bound,
+			BoundMappings:    bound,
 			Storage:          schema.StorageDef{Primary: raw.Storage["primary"], Attachments: raw.Storage["attachments"]},
 			ConflictStrategy: raw.ConflictStrategy,
 			CognitiveDomain:  raw.CognitiveDomain,
@@ -599,9 +604,9 @@ func checkCrossRefs(m *schema.OntologyModel) error {
 	}
 	// 属性来历闭合: derived→logic_ref / sourced→source_ref / field_map 落 binds_entity 属性
 	for ename, et := range m.EntityTypes {
-		bindingKeys := map[string]schema.SourceBindingDef{}
-		for _, bs := range et.BoundSources {
-			bindingKeys[bs.Key] = bs
+		mappingKeys := map[string]schema.SourceMappingDef{}
+		for _, bs := range et.BoundMappings {
+			mappingKeys[bs.Key] = bs
 		}
 		for pname, pd := range et.Properties {
 			switch pd.Supply.Kind {
@@ -613,14 +618,14 @@ func checkCrossRefs(m *schema.OntologyModel) error {
 				}
 			case schema.SupplySourced:
 				if ref := pd.Supply.Descriptor["source_ref"]; ref != "" {
-					if _, ok := bindingKeys[ref]; !ok {
-						return fmt.Errorf("property %s.%s: sourced source_ref %q not in bound_sources", ename, pname, ref)
+					if _, ok := mappingKeys[ref]; !ok {
+						return fmt.Errorf("property %s.%s: sourced source_ref %q not in bound_mappings", ename, pname, ref)
 					}
 				}
 			}
 		}
 		// field_map 的目标属性必须是 binds_entity 的属性(单对象约束 I1/I2)
-		for _, bs := range et.BoundSources {
+		for _, bs := range et.BoundMappings {
 			if bs.BindsEntity != ename {
 				return fmt.Errorf("entity %s: bound_source %q binds_entity %q != owning entity (single-object constraint)", ename, bs.Key, bs.BindsEntity)
 			}

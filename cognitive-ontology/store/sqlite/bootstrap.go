@@ -52,15 +52,15 @@ func SyncModelToDB(ctx context.Context, db *sql.DB, m *schema.OntologyModel) err
 			}
 		}
 
-		// source_binding_def — UNIQUE (entity_type, binding_key)
-		for _, bs := range td.BoundSources {
+		// source_mapping_def — UNIQUE (entity_type, mapping_key)
+		for _, bs := range td.BoundMappings {
 			binds := bs.BindsEntity
 			if binds == "" {
 				binds = name
 			}
 			_, err := db.ExecContext(ctx,
-				`INSERT INTO source_binding_def (entity_type,binding_key,binds_entity,descriptor,field_map,identity_map,schema_version)
-				 VALUES (?,?,?,?,?,?,?) ON CONFLICT(entity_type,binding_key) DO UPDATE SET binds_entity=excluded.binds_entity,descriptor=excluded.descriptor,field_map=excluded.field_map,identity_map=excluded.identity_map,schema_version=excluded.schema_version`,
+				`INSERT INTO source_mapping_def (entity_type,mapping_key,binds_entity,descriptor,field_map,identity_map,schema_version)
+				 VALUES (?,?,?,?,?,?,?) ON CONFLICT(entity_type,mapping_key) DO UPDATE SET binds_entity=excluded.binds_entity,descriptor=excluded.descriptor,field_map=excluded.field_map,identity_map=excluded.identity_map,schema_version=excluded.schema_version`,
 				name, bs.Key, binds, mustJSON(bs.Descriptor), mustJSON(bs.FieldMap), mustJSON(bs.IdentityMap), m.Version)
 			if err != nil {
 				return err

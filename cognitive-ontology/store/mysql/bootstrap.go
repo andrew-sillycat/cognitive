@@ -51,14 +51,14 @@ func SyncModelToDB(ctx context.Context, db *sql.DB, m *schema.OntologyModel) err
 			}
 		}
 
-		// source_binding_def
-		for _, bs := range td.BoundSources {
+		// source_mapping_def
+		for _, bs := range td.BoundMappings {
 			binds := bs.BindsEntity
 			if binds == "" {
 				binds = name
 			}
 			_, err := db.ExecContext(ctx,
-				`INSERT INTO source_binding_def (entity_type,binding_key,binds_entity,descriptor,field_map,identity_map,schema_version)
+				`INSERT INTO source_mapping_def (entity_type,mapping_key,binds_entity,descriptor,field_map,identity_map,schema_version)
 				 VALUES (?,?,?,?,?,?,?) ON DUPLICATE KEY UPDATE binds_entity=VALUES(binds_entity),descriptor=VALUES(descriptor),field_map=VALUES(field_map),identity_map=VALUES(identity_map),schema_version=VALUES(schema_version)`,
 				name, bs.Key, binds, mustJSON(bs.Descriptor), mustJSON(bs.FieldMap), mustJSON(bs.IdentityMap), m.Version)
 			if err != nil {

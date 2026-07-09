@@ -13,7 +13,7 @@ func entityTypeMetaDef() MetaModelDef {
 			{Name: "description", Alias: "描述", Type: "string", Required: false, Description: "补充描述"},
 			{Name: "identity_fields", Alias: "身份字段", Type: "array", Required: true, Description: "唯一标识该实体的属性列表"},
 			{Name: "properties", Alias: "属性集合", Type: "map", Required: true, Description: "属性定义 map[key]PropertyDef", RefTarget: "property"},
-			{Name: "bound_sources", Alias: "绑定数据源", Type: "array", Required: false, Description: "技术数据源绑定列表", RefTarget: "source_binding"},
+			{Name: "bound_mappings", Alias: "绑定数据源", Type: "array", Required: false, Description: "技术数据源绑定列表", RefTarget: "source_mapping"},
 			{Name: "storage", Alias: "存储路由", Type: "object", Required: true, Description: "主存储和附件存储路由"},
 			{Name: "conflict_strategy", Alias: "冲突策略", Type: "string", Required: false, Description: "多源冲突时的解决策略"},
 			{Name: "affordances", Alias: "可行动性", Type: "array", Required: false, Description: "该实体上可触发的行动声明", RefTarget: "affordance"},
@@ -23,12 +23,12 @@ func entityTypeMetaDef() MetaModelDef {
 		},
 		References: []MetaRefDef{
 			{Field: "properties", Target: "property", Cardinality: "1:N", Description: "一个实体类型拥有多个属性"},
-			{Field: "bound_sources", Target: "source_binding", Cardinality: "1:N", Description: "一个实体可绑定多个数据源"},
+			{Field: "bound_mappings", Target: "source_mapping", Cardinality: "1:N", Description: "一个实体可绑定多个数据源"},
 			{Field: "affordances", Target: "affordance", Cardinality: "1:N", Description: "一个实体可声明多个可行动性"},
 		},
 		Constraints: []string{
 			"identity_fields 中的字段必须在 properties 中存在",
-			"bound_sources[].binds_entity 必须等于本实体 key",
+			"bound_mappings[].binds_entity 必须等于本实体 key",
 			"cognitive_domain 决定在版图视图中的分区位置",
 		},
 	}
@@ -324,10 +324,10 @@ func capabilityMetaDef() MetaModelDef {
 	}
 }
 
-// sourceBindingMetaDef SourceBinding 元模型的自描述
-func sourceBindingMetaDef() MetaModelDef {
+// sourceMappingMetaDef SourceMapping 元模型的自描述
+func sourceMappingMetaDef() MetaModelDef {
 	return MetaModelDef{
-		Name:        "source_binding",
+		Name:        "source_mapping",
 		Alias:       "数据源绑定",
 		Description: "技术数据源到业务属性的映射桥梁 — N个技术字段聚合成业务对象的关键机制",
 		Category:    MetaCategoryAuxiliary,
@@ -342,7 +342,7 @@ func sourceBindingMetaDef() MetaModelDef {
 		},
 		Constraints: []string{
 			"field_map 的 value 必须是 binds_entity 的 properties key — 不得跨实体",
-			"一个 SourceBinding 只能绑定一个实体(单对象约束)",
+			"一个 SourceMapping 只能绑定一个实体(单对象约束)",
 			"这是 Workspace 数据层(技术元数据) 与 Harvest 本体层(业务聚合) 的桥梁",
 		},
 	}
@@ -368,6 +368,28 @@ func affordanceMetaDef() MetaModelDef {
 		Constraints: []string{
 			"Affordance 住在 EntityType.affordances[] 里，是实体粒度的准入控制",
 			"available_when 和 Action.preconditions 取交集决定最终可用性",
+		},
+	}
+}
+
+// evidenceNodeMetaDef EvidenceNode 元模型的自描述
+func evidenceNodeMetaDef() MetaModelDef {
+	return MetaModelDef{
+		Name:        "evidence_node",
+		Alias:       "证据节点",
+		Description: "非结构化原文块作为本体图一等节点 — 知识节点通过 evidence_ref 关联到它实现低成本回溯",
+		Category:    MetaCategoryStructural,
+		Fields: []MetaFieldDef{
+			{Name: "id", Alias: "标识", Type: "string", Required: true, Description: "证据节点唯一 ID"},
+			{Name: "name", Alias: "名称", Type: "string", Required: true, Description: "人可读名称"},
+			{Name: "alias", Alias: "别名", Type: "string", Required: false, Description: "中文别名"},
+			{Name: "description", Alias: "描述", Type: "string", Required: false, Description: "节点用途说明"},
+			{Name: "content_type", Alias: "内容类型", Type: "enum", Required: true, Description: "原文块类型", EnumValues: []string{"text", "table", "title", "image_desc"}},
+		},
+		Constraints: []string{
+			"EvidenceNode 是全局共享的公共类型，所有实体都可以通过 evidence_ref 引用",
+			"原文内容本身存在数据层(Dataset)，本体图里只放轻量代理节点(id + content_type + source_uri)",
+			"实体→证据是多对多关系：一段原文可抽出多个实体，一个实体可由多段原文佐证",
 		},
 	}
 }

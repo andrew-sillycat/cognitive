@@ -20,7 +20,7 @@ const (
 	MetaCategoryStructural  MetaModelCategory = "structural"  // 结构型：EntityType, Property, Relation, Interface
 	MetaCategoryBehavioral  MetaModelCategory = "behavioral"  // 行为型：Action, EventType, Logic
 	MetaCategoryGovernance  MetaModelCategory = "governance"  // 治理型：Hypothesis, ModelVersion, Capability
-	MetaCategoryAuxiliary   MetaModelCategory = "auxiliary"   // 辅助型：SourceBinding, Affordance, CognitiveRule
+	MetaCategoryAuxiliary   MetaModelCategory = "auxiliary"   // 辅助型：SourceMapping, Affordance, CognitiveRule
 )
 
 // MetaFieldDef 元模型中单个字段的自描述
@@ -66,8 +66,9 @@ func buildRegistry() map[string]MetaModelDef {
 		"hypothesis":    hypothesisMetaDef(),
 		"model_version": modelVersionMetaDef(),
 		"capability":    capabilityMetaDef(),
-		"source_binding": sourceBindingMetaDef(),
-		"affordance":    affordanceMetaDef(),
+		"source_mapping": sourceMappingMetaDef(),
+		"affordance":     affordanceMetaDef(),
+		"evidence_node":  evidenceNodeMetaDef(),
 	}
 	return registry
 }

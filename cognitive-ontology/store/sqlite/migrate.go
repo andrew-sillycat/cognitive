@@ -165,10 +165,10 @@ var terminalSchema = []string{
 	`CREATE INDEX IF NOT EXISTS idx_logic_def_type ON logic_def (logic_type)`,
 	`CREATE INDEX IF NOT EXISTS idx_logic_def_resolution ON logic_def (resolution_kind)`,
 
-	`CREATE TABLE IF NOT EXISTS source_binding_def (
+	`CREATE TABLE IF NOT EXISTS source_mapping_def (
 		id              INTEGER PRIMARY KEY AUTOINCREMENT,
 		entity_type     TEXT NOT NULL,
-		binding_key     TEXT NOT NULL,
+		mapping_key     TEXT NOT NULL,
 		binds_entity    TEXT NOT NULL,
 		descriptor      TEXT,
 		field_map       TEXT,
@@ -176,9 +176,9 @@ var terminalSchema = []string{
 		schema_version  TEXT NOT NULL,
 		created_at      TEXT NOT NULL DEFAULT (datetime('now')),
 		updated_at      TEXT NOT NULL DEFAULT (datetime('now')),
-		UNIQUE (entity_type, binding_key)
+		UNIQUE (entity_type, mapping_key)
 	)`,
-	`CREATE INDEX IF NOT EXISTS idx_source_binding_def_binds ON source_binding_def (binds_entity)`,
+	`CREATE INDEX IF NOT EXISTS idx_source_mapping_def_binds ON source_mapping_def (binds_entity)`,
 
 	// declared 自审批坍缩流的审计账（建模平台写回）
 	`CREATE TABLE IF NOT EXISTS ontology_change (
@@ -606,4 +606,66 @@ var terminalSchema = []string{
 	)`,
 	`CREATE INDEX IF NOT EXISTS idx_capability_run_status ON capability_run (status)`,
 	`CREATE INDEX IF NOT EXISTS idx_capability_run_capability ON capability_run (capability_id, created_at)`,
+
+	// ── Workspace 层 ─────────────────────────────────────────────────────────
+	`CREATE TABLE IF NOT EXISTS workspace (
+		id          TEXT PRIMARY KEY,
+		name        TEXT NOT NULL,
+		description TEXT,
+		status      TEXT NOT NULL DEFAULT 'active',
+		created_at  TEXT NOT NULL DEFAULT (datetime('now')),
+		updated_at  TEXT NOT NULL DEFAULT (datetime('now'))
+	)`,
+	`CREATE TABLE IF NOT EXISTS workspace_source_ref (
+		workspace_id TEXT NOT NULL,
+		source_id    TEXT NOT NULL,
+		added_at     TEXT NOT NULL DEFAULT (datetime('now')),
+		PRIMARY KEY (workspace_id, source_id)
+	)`,
+	`CREATE INDEX IF NOT EXISTS idx_ws_source_ref_ws ON workspace_source_ref (workspace_id)`,
+	`CREATE TABLE IF NOT EXISTS workspace_cognition (
+		id           INTEGER PRIMARY KEY AUTOINCREMENT,
+		workspace_id TEXT NOT NULL,
+		target_kind  TEXT NOT NULL,
+		target_id    TEXT NOT NULL,
+		key          TEXT NOT NULL,
+		value        TEXT NOT NULL,
+		updated_at   TEXT NOT NULL DEFAULT (datetime('now')),
+		UNIQUE (workspace_id, target_kind, target_id, key)
+	)`,
+	`CREATE INDEX IF NOT EXISTS idx_ws_cognition_ws ON workspace_cognition (workspace_id)`,
+	`CREATE INDEX IF NOT EXISTS idx_ws_cognition_target ON workspace_cognition (target_kind, target_id)`,
+
+	// ── 证据节点（EvidenceNode）──────────────────────────────────────────
+	`CREATE TABLE IF NOT EXISTS evidence_node_def (
+		id              TEXT PRIMARY KEY,
+		name            TEXT NOT NULL,
+		alias           TEXT,
+		description     TEXT,
+		content_type    TEXT NOT NULL DEFAULT 'text',
+		schema_version  TEXT NOT NULL,
+		created_at      TEXT NOT NULL DEFAULT (datetime('now'))
+	)`,
+	`CREATE TABLE IF NOT EXISTS evidence_node (
+		id              TEXT PRIMARY KEY,
+		def_id          TEXT NOT NULL REFERENCES evidence_node_def(id),
+		source_uri      TEXT NOT NULL,
+		chunk_index     INTEGER,
+		content_hash    TEXT,
+		schema_version  TEXT NOT NULL,
+		created_at      TEXT NOT NULL DEFAULT (datetime('now'))
+	)`,
+	`CREATE INDEX IF NOT EXISTS idx_evidence_node_def ON evidence_node (def_id)`,
+	`CREATE INDEX IF NOT EXISTS idx_evidence_node_source ON evidence_node (source_uri)`,
+	`CREATE TABLE IF NOT EXISTS entity_evidence_ref (
+		id               TEXT PRIMARY KEY,
+		entity_type      TEXT NOT NULL,
+		entity_id        TEXT NOT NULL,
+		property_key     TEXT,
+		evidence_node_id TEXT NOT NULL REFERENCES evidence_node(id),
+		confidence       REAL DEFAULT 1.0,
+		created_at       TEXT NOT NULL DEFAULT (datetime('now'))
+	)`,
+	`CREATE INDEX IF NOT EXISTS idx_entity_evidence ON entity_evidence_ref (entity_type, entity_id)`,
+	`CREATE INDEX IF NOT EXISTS idx_evidence_ref_node ON entity_evidence_ref (evidence_node_id)`,
 }

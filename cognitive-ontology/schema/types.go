@@ -22,6 +22,7 @@ type OntologyModel struct {
 	Orchestrations   []OrchestrationDef       `yaml:"orchestrations,omitempty"`
 	Provenance       []ProvenanceEntry        `yaml:"provenance,omitempty"`
 	Dictionaries     []DictionaryDef          `yaml:"dictionaries,omitempty"` // 术语库受控编码表(每包自带一份) — 见 [本体契约/术语库整改]
+	EvidenceNodes    []EvidenceNodeDef        `yaml:"evidence_nodes,omitempty"`
 }
 
 // DictionaryDef 受控编码表 — 如行政区划码、证件类型、状态码。
@@ -124,7 +125,7 @@ type IntentHintsDef struct {
 // SysMetaTermDef 系统元本体术语定义 — 描述框架固有概念（实体类型、关系、数据源等）。
 // 命中时走 schema meta 短路，不查 OAG 实例。
 type SysMetaTermDef struct {
-	Concept string   `yaml:"concept"`           // 标识：EntityTypes / Relations / BoundSources / Properties / Capabilities
+	Concept string   `yaml:"concept"`           // 标识：EntityTypes / Relations / BoundMappings / Properties / Capabilities
 	Route   string   `yaml:"route"`             // 短路路由标识：meta.schema.entity.list 等
 	Aliases []string `yaml:"aliases,omitempty"` // 用户可能使用的同义表达
 }
@@ -169,7 +170,7 @@ type EntityTypeDef struct {
 	IdentityFields   []string               `yaml:"identity_fields"`
 	PrimaryDisplay   string                 `yaml:"primary_display,omitempty"` // 人可读主标识字段
 	Properties       map[string]PropertyDef `yaml:"properties"`
-	BoundSources     []SourceBindingDef     `yaml:"bound_sources,omitempty"`
+	BoundMappings     []SourceMappingDef     `yaml:"bound_mappings,omitempty"`
 	Storage          StorageDef             `yaml:"storage"`
 	ConflictStrategy string                 `yaml:"conflict_strategy"`
 	Affordances      []AffordanceDef        `yaml:"affordances,omitempty"`
@@ -431,7 +432,7 @@ const (
 // supply.kind 常量(property 侧)
 const (
 	SupplyDeclared   = "declared"   // 值写死 pack, 无上游供给者(主力)
-	SupplySourced    = "sourced"    // 由供给者(人/系统)供给, descriptor.source_ref → SourceBinding
+	SupplySourced    = "sourced"    // 由供给者(人/系统)供给, descriptor.source_ref → SourceMapping
 	SupplyDerived    = "derived"    // 引擎按一等事理计算, descriptor.logic_ref → LogicDef
 	SupplyRelational = "relational" // 投影自他对象, descriptor.relates_to
 	SupplyStateful   = "stateful"   // 状态机随事件转移, descriptor.state_machine_ref
@@ -440,13 +441,13 @@ const (
 
 // supply.kind 常量(logic 侧) — expert/learned 是事理特有, declared/sourced 与 property 共享
 const (
-	SupplyExpert  = "expert"  // 具名专家口述 SOP, 复用 SourceBinding expert 归属字段
+	SupplyExpert  = "expert"  // 具名专家口述 SOP, 复用 SourceMapping expert 归属字段
 	SupplyLearned = "learned" // 飞轮学出, 先过 review 才可信
 )
 
-// SourceBindingDef 供给者元模型 — property.supply.descriptor.source_ref 指向它。
-// 把专家经验与 data API 统一成同一类对象。住在 EntityType.bound_sources[] 里。
-type SourceBindingDef struct {
+// SourceMappingDef 供给者元模型 — property.supply.descriptor.source_ref 指向它。
+// 把专家经验与 data API 统一成同一类对象。住在 EntityType.bound_mappings[] 里。
+type SourceMappingDef struct {
 	Key         string            `yaml:"key" json:"key"`                   // [必填] 供给者标识
 	BindsEntity string            `yaml:"binds_entity" json:"binds_entity"` // [必填] 绑定到恰好一个实体(单对象约束 I1/I2)
 	Descriptor  map[string]string `yaml:"descriptor,omitempty" json:"descriptor,omitempty"`

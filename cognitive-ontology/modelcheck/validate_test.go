@@ -86,7 +86,7 @@ func TestValidateModel_SupplyClosure(t *testing.T) {
 				Properties: map[string]schema.PropertyDef{
 					"vin":          {Type: "string"},
 					"resale_value": {Type: "float", Supply: schema.SupplyDef{Kind: schema.SupplyDerived, Descriptor: map[string]string{"logic_ref": "no_such_logic"}}},
-					"guide_price":  {Type: "float", Supply: schema.SupplyDef{Kind: schema.SupplySourced, Descriptor: map[string]string{"source_ref": "no_such_binding"}}},
+					"guide_price":  {Type: "float", Supply: schema.SupplyDef{Kind: schema.SupplySourced, Descriptor: map[string]string{"source_ref": "no_such_mapping"}}},
 				},
 			},
 		},
@@ -108,7 +108,7 @@ func TestValidateModel_FieldMapOutOfBounds(t *testing.T) {
 			"Dealer": {
 				IdentityFields: []string{"code"},
 				Properties:     map[string]schema.PropertyDef{"code": {Type: "string"}},
-				BoundSources: []schema.SourceBindingDef{
+				BoundMappings: []schema.SourceMappingDef{
 					{Key: "crm", BindsEntity: "Dealer",
 						FieldMap: map[string]string{"src_code": "code", "src_extra": "nonexistent_prop"}},
 				},
@@ -116,19 +116,19 @@ func TestValidateModel_FieldMapOutOfBounds(t *testing.T) {
 		},
 	}
 	r := ValidateModel(m)
-	if codes(r)["binding.field_map_dangling"] != 1 {
-		t.Fatalf("want binding.field_map_dangling, got %+v", r.Issues)
+	if codes(r)["mapping.field_map_dangling"] != 1 {
+		t.Fatalf("want mapping.field_map_dangling, got %+v", r.Issues)
 	}
 }
 
-// TestValidateMapping_LocationIsFieldPrecise 保证 binding 体检 issue 的 location 末段精确
+// TestValidateMapping_LocationIsFieldPrecise 保证 mapping 体检 issue 的 location 末段精确
 // 定位到表单字段，供前端声明式映射编辑器逐项红框高亮（I-007）。
 func TestValidateMapping_LocationIsFieldPrecise(t *testing.T) {
 	et := &schema.EntityTypeDef{
 		IdentityFields: []string{"code"},
 		Properties:     map[string]schema.PropertyDef{"code": {Type: "string"}},
 	}
-	binding := &schema.SourceBindingDef{
+	binding := &schema.SourceMappingDef{
 		Key:         "crm",
 		BindsEntity: "Dealer",
 		FieldMap:    map[string]string{"src_extra": "nonexistent_prop"},
@@ -140,10 +140,10 @@ func TestValidateMapping_LocationIsFieldPrecise(t *testing.T) {
 	for _, i := range r.Issues {
 		locByCode[i.Code] = i.Location
 	}
-	if got, want := locByCode["binding.field_map_dangling"], "entity.Dealer.bound_source.crm.field_map.src_extra"; got != want {
+	if got, want := locByCode["mapping.field_map_dangling"], "entity.Dealer.bound_source.crm.field_map.src_extra"; got != want {
 		t.Fatalf("field_map_dangling location: got %q want %q", got, want)
 	}
-	if got, want := locByCode["binding.identity_map_gap"], "entity.Dealer.bound_source.crm.identity_map.code"; got != want {
+	if got, want := locByCode["mapping.identity_map_gap"], "entity.Dealer.bound_source.crm.identity_map.code"; got != want {
 		t.Fatalf("identity_map_gap location: got %q want %q", got, want)
 	}
 }
@@ -153,7 +153,7 @@ func TestValidateMapping_CrossEntityLocation(t *testing.T) {
 		IdentityFields: []string{"code"},
 		Properties:     map[string]schema.PropertyDef{"code": {Type: "string"}},
 	}
-	binding := &schema.SourceBindingDef{
+	binding := &schema.SourceMappingDef{
 		Key:         "crm",
 		BindsEntity: "OtherEntity",
 	}
@@ -162,7 +162,7 @@ func TestValidateMapping_CrossEntityLocation(t *testing.T) {
 	for _, i := range r.Issues {
 		locByCode[i.Code] = i.Location
 	}
-	if got, want := locByCode["binding.cross_entity"], "entity.Dealer.bound_source.crm.binds_entity"; got != want {
+	if got, want := locByCode["mapping.cross_entity"], "entity.Dealer.bound_source.crm.binds_entity"; got != want {
 		t.Fatalf("cross_entity location: got %q want %q", got, want)
 	}
 }

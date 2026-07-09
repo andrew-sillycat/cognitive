@@ -61,7 +61,7 @@ type Target struct {
 	EntityTypes   []string `json:"entity_types,omitempty"`
 	RelationTypes []string `json:"relation_types,omitempty"`
 	PropertyPaths []string `json:"property_paths,omitempty"`
-	MetaConcept   string   `json:"meta_concept,omitempty"` // schema_meta 用: EntityTypes / Relations / BoundSources / Properties / Capabilities
+	MetaConcept   string   `json:"meta_concept,omitempty"` // schema_meta 用: EntityTypes / Relations / BoundMappings / Properties / Capabilities
 }
 
 type Query struct {
