@@ -51,6 +51,8 @@ type Deps struct {
 	ModelPack          *cognitive.ModelPackService
 	Workspace          *cognitive.WorkspaceService
 	KnowledgeEvolution *cognitive.KnowledgeEvolutionService
+	Evidence           *cognitive.EvidenceService
+	Snapshot           cognitive.SnapshotProvider
 	ModelDomain        string
 	ModelVersion       string
 }
@@ -74,7 +76,7 @@ func NewHandler(deps Deps) http.Handler {
 	mux.HandleFunc("/api/cognitive/entities/", s.handleCognitiveEntity)
 	mux.HandleFunc("/api/cognitive/instance/", s.handleInstance)
 	mux.HandleFunc("/api/cognitive/model/validate", s.handleModelValidate)
-	mux.HandleFunc("/api/cognitive/model/", s.handleModelBindings)
+	mux.HandleFunc("/api/cognitive/model/", s.handleModelMappings)
 	mux.HandleFunc("/api/cognitive/data-sources", s.handleDataSources)
 	mux.HandleFunc("/api/cognitive/data-sources/", s.handleDataSourceSchema)
 	mux.HandleFunc("/api/cognitive/instance-graph/timeline", s.handleInstanceGraphTimeline)
@@ -141,7 +143,11 @@ func NewHandler(deps Deps) http.Handler {
 	mux.HandleFunc("/api/workspace", s.handleWorkspaces)
 	mux.HandleFunc("/api/workspace/", s.handleWorkspaceDetail)
 	mux.HandleFunc("/api/knowledge-evolution/into-graph/", s.handleKnowledgeEvolution)
+	mux.HandleFunc("/api/ontology/model-pack/active/", s.handleOntologyModelPackActive)
 	mux.HandleFunc("/api/ask", s.handleAsk)
+	mux.HandleFunc("/api/cognitive/evidence/nodes", s.handleEvidenceNodes)
+	mux.HandleFunc("/api/cognitive/evidence/link", s.handleEvidenceLink)
+	mux.HandleFunc("/api/cognitive/evidence/", s.handleEvidenceQuery)
 	// 所有请求先经身份中间件,把上游注入的 X-User-Id / X-Org-Id 放入 context。
 	return withIdentity(mux)
 }

@@ -11,15 +11,15 @@ import (
 
 // BusinessMapService 业务版图总览服务 — 提供 /api/cognitive/business-map/* 系列端点数据。
 //
-// 数据来源：L0 骨架走 SnapshotProvider，实例计数走 OAGClient，覆盖率走 BindingStore。
+// 数据来源：L0 骨架走 SnapshotProvider，实例计数走 OAGClient，覆盖率走 MappingStore。
 // 不持有 *sql.DB，不触发采集。
 type BusinessMapService struct {
 	snapshot SnapshotProvider
 	oag      OAGClient
-	store    BindingStore
+	store    MappingStore
 }
 
-func NewBusinessMapService(snapshot SnapshotProvider, oag OAGClient, store BindingStore) *BusinessMapService {
+func NewBusinessMapService(snapshot SnapshotProvider, oag OAGClient, store MappingStore) *BusinessMapService {
 	return &BusinessMapService{snapshot: snapshot, oag: oag, store: store}
 }
 
@@ -158,19 +158,19 @@ type ListActionsParams struct {
 
 // --- Service methods ---
 
-// entityBindings 查询实体是否有数据源绑定（合并 YAML BoundSources + BindingStore 动态写回）。
-func (s *BusinessMapService) entityBindings(ctx context.Context, entityType string, et schema.EntityTypeDef) []*schema.SourceBindingDef {
-	// 先从 YAML BoundSources
-	if len(et.BoundSources) > 0 {
-		result := make([]*schema.SourceBindingDef, len(et.BoundSources))
-		for i := range et.BoundSources {
-			result[i] = &et.BoundSources[i]
+// entityBindings 查询实体是否有数据源绑定（合并 YAML BoundMappings + MappingStore 动态写回）。
+func (s *BusinessMapService) entityBindings(ctx context.Context, entityType string, et schema.EntityTypeDef) []*schema.SourceMappingDef {
+	// 先从 YAML BoundMappings
+	if len(et.BoundMappings) > 0 {
+		result := make([]*schema.SourceMappingDef, len(et.BoundMappings))
+		for i := range et.BoundMappings {
+			result[i] = &et.BoundMappings[i]
 		}
 		return result
 	}
-	// 再从 BindingStore
+	// 再从 MappingStore
 	if s.store != nil {
-		bindings, _ := s.store.ListBindings(ctx, entityType)
+		bindings, _ := s.store.ListMappings(ctx, entityType)
 		if len(bindings) > 0 {
 			return bindings
 		}
@@ -211,7 +211,7 @@ func (s *BusinessMapService) GetSummary(ctx context.Context) (*BusinessMapSummar
 	logicCount := len(model.Logic)
 	actionCount := len(model.Actions)
 
-	// 计算实体覆盖率：有 bound_sources 或 BindingStore 中有绑定的实体 / 总实体
+	// 计算实体覆盖率：有 bound_mappings 或 MappingStore 中有绑定的实体 / 总实体
 	entityCovered := 0
 	entityGaps := 0
 	attention := make([]BusinessMapAttention, 0)
@@ -511,8 +511,8 @@ func entityStatus(et schema.EntityTypeDef) string {
 	return entityStatusWithBindings(et, nil)
 }
 
-func entityStatusWithBindings(et schema.EntityTypeDef, bindings []*schema.SourceBindingDef) string {
-	hasBound := len(et.BoundSources) > 0 || len(bindings) > 0
+func entityStatusWithBindings(et schema.EntityTypeDef, bindings []*schema.SourceMappingDef) string {
+	hasBound := len(et.BoundMappings) > 0 || len(bindings) > 0
 	if !hasBound {
 		return "gap"
 	}
@@ -534,8 +534,8 @@ func entityCoveragePercent(et schema.EntityTypeDef) string {
 	return entityCoveragePercentWithBindings(et, nil)
 }
 
-func entityCoveragePercentWithBindings(et schema.EntityTypeDef, bindings []*schema.SourceBindingDef) string {
-	hasBound := len(et.BoundSources) > 0 || len(bindings) > 0
+func entityCoveragePercentWithBindings(et schema.EntityTypeDef, bindings []*schema.SourceMappingDef) string {
+	hasBound := len(et.BoundMappings) > 0 || len(bindings) > 0
 	total := 0
 	covered := 0
 	for _, p := range et.Properties {
@@ -641,7 +641,7 @@ func capabilityIDsByEntity(refs map[string][]BusinessMapCapabilityRef) map[strin
 	return ids
 }
 
-func bindingSourceLabels(bindings []*schema.SourceBindingDef) ([]string, []string) {
+func bindingSourceLabels(bindings []*schema.SourceMappingDef) ([]string, []string) {
 	labels := make([]string, 0, len(bindings))
 	summaries := make([]string, 0, len(bindings))
 	seen := map[string]bool{}

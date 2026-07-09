@@ -1,6 +1,6 @@
 // Command sync-ducha 从督查源库（ducha_system MySQL）同步实例数据到认知中心 ontology 库。
 //
-// 按 model_pack ontology.yaml 的 bound_sources.field_map 做字段映射，
+// 按 model_pack ontology.yaml 的 bound_mappings.field_map 做字段映射，
 // 通过 ontology registry 接口写入 entity 表。幂等（基于 GUID 做 UPSERT）。
 package main
 
@@ -90,7 +90,7 @@ func main() {
 	log.Printf("done: %d entities, %d relations synced", totalSynced, relCount)
 }
 
-// buildMappings 从 model_pack 的 bound_sources 解析所有 ds-ducha-01 的表映射。
+// buildMappings 从 model_pack 的 bound_mappings 解析所有 ds-ducha-01 的表映射。
 // 只同步 ds-ducha-01（督查编码系统本库），其余（组织人事系统、AI审核等）不从本库拉。
 func buildMappings(model *schema.OntologyModel) []tableMapping {
 	// 源库表名映射（ontology.yaml descriptor.object → 实际 MySQL 表名）
@@ -127,7 +127,7 @@ func buildMappings(model *schema.OntologyModel) []tableMapping {
 
 	var mappings []tableMapping
 	for typeName, td := range model.EntityTypes {
-		for _, bs := range td.BoundSources {
+		for _, bs := range td.BoundMappings {
 			if bs.Key != "ds-ducha-01" {
 				continue // 只同步主库
 			}

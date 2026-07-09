@@ -155,7 +155,7 @@ func (s *DataSupplyService) DeleteSource(ctx context.Context, id string) (*DataS
 		if model != nil {
 			var deps []string
 			for entityType := range model.EntityTypes {
-				bindings, _ := s.bindings.ListBindings(ctx, entityType)
+				bindings, _ := s.bindings.ListMappings(ctx, entityType)
 				for _, b := range bindings {
 					if srcName, ok := b.Descriptor["source"]; ok && srcName == rec.Name {
 						deps = append(deps, entityType)

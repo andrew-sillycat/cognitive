@@ -64,7 +64,8 @@ func (s *server) handleIngestTasks(w http.ResponseWriter, r *http.Request, parts
 		switch r.Method {
 		case http.MethodGet:
 			result, err := s.deps.Ingest.ListTasks(r.Context())
-			writeIngestResponse(w, map[string]any{"tasks": result, "total": len(result)}, err)
+			// 前端契约键为 items（见 KnowledgeIntoGraphTaskListContract）。
+			writeIngestResponse(w, map[string]any{"items": result, "total": len(result)}, err)
 		case http.MethodPost:
 			var req cognitive.IngestCreateTaskRequest
 			if err := json.NewDecoder(io.LimitReader(r.Body, 1<<20)).Decode(&req); err != nil {

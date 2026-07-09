@@ -10,15 +10,15 @@ import (
 
 // SourceSupplyService 来源供给覆盖只读聚合（架构 [事实消费] SourceSupplyView / G4）。
 //
-// 按 EntityType 聚合：每个属性的来历轴（supply_kind）× 是否被 bound_sources 覆盖，
-// 加上该实体的 binding 列表与缺口清单。纯读派生，数据全部来自本体 Snapshot + BindingStore，
+// 按 EntityType 聚合：每个属性的来历轴（supply_kind）× 是否被 bound_mappings 覆盖，
+// 加上该实体的 binding 列表与缺口清单。纯读派生，数据全部来自本体 Snapshot + MappingStore，
 // 不触发采集、不读 SupplyRun 运行时（health Phase 1 恒 unmeasured）。
 type SourceSupplyService struct {
 	snapshot SnapshotProvider
-	store    BindingStore
+	store    MappingStore
 }
 
-func NewSourceSupplyService(snapshot SnapshotProvider, store BindingStore) *SourceSupplyService {
+func NewSourceSupplyService(snapshot SnapshotProvider, store MappingStore) *SourceSupplyService {
 	return &SourceSupplyService{snapshot: snapshot, store: store}
 }
 
@@ -42,21 +42,21 @@ type PropertyCoverageView struct {
 	Label             string   `json:"label"`
 	SupplyKind        string   `json:"supply_kind"`
 	CoverageStatus    string   `json:"coverage_status"`
-	SourceBindingKeys []string `json:"source_binding_keys"`
+	SourceMappingKeys []string `json:"source_mapping_keys"`
 }
 
 // RelationCoverageView 关系覆盖。Phase 1 占位：关系供给走 RelationDiscovery/Derivation，
-// 不经 SourceBinding.field_map（见 Q-004），故 coverage_status 恒 not_required。
+// 不经 SourceMapping.field_map（见 Q-004），故 coverage_status 恒 not_required。
 type RelationCoverageView struct {
 	Type              string   `json:"type"`
 	TargetEntity      string   `json:"target_entity"`
 	CoverageStatus    string   `json:"coverage_status"`
-	SourceBindingKeys []string `json:"source_binding_keys"`
+	SourceMappingKeys []string `json:"source_mapping_keys"`
 }
 
-// SourceBindingBriefView source-coverage 里的 binding 概要。health Phase 1 恒 unmeasured。
+// SourceMappingBriefView source-coverage 里的 binding 概要。health Phase 1 恒 unmeasured。
 // LastSuccessAt 来自 SupplyRun 读数，Phase 1 未接，恒 null（指针）。
-type SourceBindingBriefView struct {
+type SourceMappingBriefView struct {
 	Key           string  `json:"key"`
 	Name          string  `json:"name"`
 	HealthStatus  string  `json:"health_status"`
@@ -98,7 +98,7 @@ type EntitySourceCoverageView struct {
 	Health      CoverageHealthView       `json:"health"`
 	Properties  []PropertyCoverageView   `json:"properties"`
 	Relations   []RelationCoverageView   `json:"relations"`
-	Sources     []SourceBindingBriefView `json:"sources"`
+	Sources     []SourceMappingBriefView `json:"sources"`
 	Gaps        []CoverageGapView        `json:"gaps"`
 }
 
@@ -113,7 +113,7 @@ func (s *SourceSupplyService) GetSourceCoverage(ctx context.Context, entityType 
 		return nil, fmt.Errorf("cognitive: entity_type %q not found in ontology", entityType)
 	}
 
-	bindings, err := s.store.ListBindings(ctx, entityType)
+	bindings, err := s.store.ListMappings(ctx, entityType)
 	if err != nil {
 		return nil, err
 	}
@@ -151,7 +151,7 @@ func buildPropertyCoverage(et schema.EntityTypeDef, coveredBy map[string][]strin
 			Label:             pd.DisplayLabel,
 			SupplyKind:        supplyKindOrNone(pd.Supply.Kind),
 			CoverageStatus:    coverageForProperty(pd, len(keys)),
-			SourceBindingKeys: keys,
+			SourceMappingKeys: keys,
 		})
 	}
 	sort.Slice(out, func(i, j int) bool { return out[i].Key < out[j].Key })
@@ -187,17 +187,17 @@ func buildRelationCoverage(relations []schema.RelationDef, entityType string) []
 			Type:              rel.Type,
 			TargetEntity:      rel.TargetEntity,
 			CoverageStatus:    coverageNotRequired,
-			SourceBindingKeys: []string{},
+			SourceMappingKeys: []string{},
 		})
 	}
 	sort.Slice(out, func(i, j int) bool { return out[i].Type < out[j].Type })
 	return out
 }
 
-func buildSourceBriefs(bindings []*schema.SourceBindingDef) []SourceBindingBriefView {
-	out := make([]SourceBindingBriefView, 0, len(bindings))
+func buildSourceBriefs(bindings []*schema.SourceMappingDef) []SourceMappingBriefView {
+	out := make([]SourceMappingBriefView, 0, len(bindings))
 	for _, b := range bindings {
-		out = append(out, SourceBindingBriefView{
+		out = append(out, SourceMappingBriefView{
 			Key:           b.Key,
 			Name:          b.Key,
 			HealthStatus:  healthUnmeasured,
@@ -222,7 +222,7 @@ func deriveSourceGaps(props []PropertyCoverageView, et schema.EntityTypeDef) []C
 				Type:             gapSourceGap,
 				Severity:         gapSeverityMed,
 				Title:            label + " 缺少来源供给",
-				Description:      "属性 " + p.Key + " 标记为 sourced 但没有任何 SourceBinding 的 field_map 覆盖",
+				Description:      "属性 " + p.Key + " 标记为 sourced 但没有任何 SourceMapping 的 field_map 覆盖",
 				AffectedProperty: p.Key,
 			})
 		}

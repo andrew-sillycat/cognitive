@@ -28,7 +28,7 @@ func coverageTestModel() *schema.OntologyModel {
 	}
 }
 
-func newCoverageSvc() (*SourceSupplyService, *memBindingStore) {
+func newCoverageSvc() (*SourceSupplyService, *memMappingStore) {
 	store := newMemStore()
 	svc := NewSourceSupplyService(StaticSnapshot{Model: coverageTestModel()}, store)
 	return svc, store
@@ -45,7 +45,7 @@ func findProp(props []PropertyCoverageView, key string) *PropertyCoverageView {
 
 func TestSourceCoverage_SourcedWithBindingIsCovered(t *testing.T) {
 	svc, store := newCoverageSvc()
-	store.data["SalesOpportunity"] = map[string]*schema.SourceBindingDef{
+	store.data["SalesOpportunity"] = map[string]*schema.SourceMappingDef{
 		"crm": {Key: "crm", BindsEntity: "SalesOpportunity",
 			FieldMap: map[string]string{"lead_id": "external_opportunity_id", "level": "intent_level"}},
 	}
@@ -62,14 +62,14 @@ func TestSourceCoverage_SourcedWithBindingIsCovered(t *testing.T) {
 	if intent == nil || intent.CoverageStatus != coverageCovered {
 		t.Fatalf("intent_level should be covered, got %+v", intent)
 	}
-	if len(intent.SourceBindingKeys) != 1 || intent.SourceBindingKeys[0] != "crm" {
-		t.Fatalf("intent_level source_binding_keys = %v", intent.SourceBindingKeys)
+	if len(intent.SourceMappingKeys) != 1 || intent.SourceMappingKeys[0] != "crm" {
+		t.Fatalf("intent_level source_mapping_keys = %v", intent.SourceMappingKeys)
 	}
 }
 
 func TestSourceCoverage_SourcedWithoutBindingIsMissingGap(t *testing.T) {
 	svc, store := newCoverageSvc()
-	store.data["SalesOpportunity"] = map[string]*schema.SourceBindingDef{
+	store.data["SalesOpportunity"] = map[string]*schema.SourceMappingDef{
 		"crm": {Key: "crm", BindsEntity: "SalesOpportunity",
 			FieldMap: map[string]string{"lead_id": "external_opportunity_id"}},
 	}
@@ -136,7 +136,7 @@ func TestSourceCoverage_UnknownEntity(t *testing.T) {
 // sources[].last_success_at 字段存在（Phase 1 为 nil）。回应 GPT review I-001 / I-002。
 func TestSourceCoverage_ContractShapeStable(t *testing.T) {
 	svc, store := newCoverageSvc()
-	store.data["SalesOpportunity"] = map[string]*schema.SourceBindingDef{
+	store.data["SalesOpportunity"] = map[string]*schema.SourceMappingDef{
 		"crm": {Key: "crm", BindsEntity: "SalesOpportunity",
 			FieldMap: map[string]string{"lead_id": "external_opportunity_id"}},
 	}

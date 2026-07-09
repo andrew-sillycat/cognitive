@@ -9,11 +9,11 @@ import (
 
 // DataSourceService 数据源注册表服务 — B-01/B-02 端点数据。
 //
-// 聚合 BindingStore 的 source_binding_def 和本体 BoundSources 为 "可选数据源列表"，
+// 聚合 MappingStore 的 source_binding_def 和本体 BoundMappings 为 "可选数据源列表"，
 // 供建模工具的 "创建实体" 流程使用。
 type DataSourceService struct {
 	snapshot    SnapshotProvider
-	store       BindingStore
+	store       MappingStore
 	schemaCache DataSourceSchemaCache
 }
 
@@ -56,12 +56,12 @@ type DataSourceSchema struct {
 	Fields     []DataSourceField `json:"fields"`
 }
 
-func NewDataSourceService(snapshot SnapshotProvider, store BindingStore, cache DataSourceSchemaCache) *DataSourceService {
+func NewDataSourceService(snapshot SnapshotProvider, store MappingStore, cache DataSourceSchemaCache) *DataSourceService {
 	return &DataSourceService{snapshot: snapshot, store: store, schemaCache: cache}
 }
 
 // ListDataSources B-01: 返回全部已注册数据源。
-// 聚合来源：所有 EntityType 的 BoundSources + BindingStore 运行时写回的 binding。
+// 聚合来源：所有 EntityType 的 BoundMappings + MappingStore 运行时写回的 binding。
 func (s *DataSourceService) ListDataSources(ctx context.Context) (*DataSourceListResponse, error) {
 	model := s.snapshot.CurrentModel()
 	if model == nil {
@@ -70,9 +70,9 @@ func (s *DataSourceService) ListDataSources(ctx context.Context) (*DataSourceLis
 
 	seen := make(map[string]*DataSourceSummary)
 
-	// 从本体 BoundSources 收集
+	// 从本体 BoundMappings 收集
 	for _, et := range model.EntityTypes {
-		for _, bs := range et.BoundSources {
+		for _, bs := range et.BoundMappings {
 			if _, ok := seen[bs.Key]; ok {
 				continue
 			}
@@ -85,9 +85,9 @@ func (s *DataSourceService) ListDataSources(ctx context.Context) (*DataSourceLis
 		}
 	}
 
-	// 从 BindingStore 补充运行时写入的 binding
+	// 从 MappingStore 补充运行时写入的 binding
 	for etName := range model.EntityTypes {
-		bindings, err := s.store.ListBindings(ctx, etName)
+		bindings, err := s.store.ListMappings(ctx, etName)
 		if err != nil {
 			continue
 		}
@@ -144,17 +144,17 @@ func (s *DataSourceService) GetDataSourceSchema(ctx context.Context, sourceKey s
 		return cached, nil
 	}
 
-	// 缓存未命中：从本体 BoundSources 的 field_map 生成基本 schema
+	// 缓存未命中：从本体 BoundMappings 的 field_map 生成基本 schema
 	model := s.snapshot.CurrentModel()
 	if model == nil {
 		return nil, fmt.Errorf("data_source: source %q not found", sourceKey)
 	}
 
-	var binding *schema.SourceBindingDef
+	var binding *schema.SourceMappingDef
 	for _, et := range model.EntityTypes {
-		for i := range et.BoundSources {
-			if et.BoundSources[i].Key == sourceKey {
-				binding = &et.BoundSources[i]
+		for i := range et.BoundMappings {
+			if et.BoundMappings[i].Key == sourceKey {
+				binding = &et.BoundMappings[i]
 				break
 			}
 		}

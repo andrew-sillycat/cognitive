@@ -25,7 +25,7 @@ func governanceTestModel() *schema.OntologyModel {
 	}
 }
 
-func newGovernanceSvc(t *testing.T) (*GovernanceProjectionService, *memBindingStore, *MemOverlayStore) {
+func newGovernanceSvc(t *testing.T) (*GovernanceProjectionService, *memMappingStore, *MemOverlayStore) {
 	t.Helper()
 	snap := &mockLogicSnapshot{model: governanceTestModel()}
 	store := newMemStore()
@@ -37,7 +37,7 @@ func newGovernanceSvc(t *testing.T) (*GovernanceProjectionService, *memBindingSt
 func TestGovernanceListObjects(t *testing.T) {
 	svc, store, _ := newGovernanceSvc(t)
 	// 给 CHECK_REASON 建一个映射 binding
-	store.UpsertBinding(context.Background(), "CheckRecord", "1.0", "tester", &schema.SourceBindingDef{
+	store.UpsertMapping(context.Background(), "CheckRecord", "1.0", "tester", &schema.SourceMappingDef{
 		Key:         "ds-ducha-01",
 		BindsEntity: "CheckRecord",
 		Descriptor:  map[string]string{"source_object": "DC_CHECK_RECORD"},
@@ -71,7 +71,7 @@ func TestGovernanceListObjects(t *testing.T) {
 
 func TestGovernanceListObjectsSrcFilter(t *testing.T) {
 	svc, store, _ := newGovernanceSvc(t)
-	store.UpsertBinding(context.Background(), "CheckRecord", "1.0", "tester", &schema.SourceBindingDef{
+	store.UpsertMapping(context.Background(), "CheckRecord", "1.0", "tester", &schema.SourceMappingDef{
 		Key: "ds-ducha-01", BindsEntity: "CheckRecord",
 	})
 
@@ -162,7 +162,7 @@ func TestGovernanceFieldDetailNotFound(t *testing.T) {
 
 func TestGovernanceFieldMappingStatus(t *testing.T) {
 	svc, store, _ := newGovernanceSvc(t)
-	store.UpsertBinding(context.Background(), "CheckRecord", "1.0", "tester", &schema.SourceBindingDef{
+	store.UpsertMapping(context.Background(), "CheckRecord", "1.0", "tester", &schema.SourceMappingDef{
 		Key: "ds-ducha-01", BindsEntity: "CheckRecord",
 		FieldMap: map[string]string{"CHECK_REASON": "CHECK_REASON"},
 	})

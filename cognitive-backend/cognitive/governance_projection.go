@@ -19,7 +19,7 @@ import (
 // 写入口在 EntityWorkbenchService.PatchCognition（overlay 层），本投影只读。
 type GovernanceProjectionService struct {
 	snapshot SnapshotProvider
-	store    BindingStore
+	store    MappingStore
 	overlays CognitionOverlayStore
 	chat     BizRecommendChat // 可选：字段中文名 AI 推荐用，nil 时推荐返回空态（不伪造）
 
@@ -32,7 +32,7 @@ type GovernanceProjectionService struct {
 // NewGovernanceProjectionService 注入与 EntityWorkbench 同源的依赖。
 func NewGovernanceProjectionService(
 	snapshot SnapshotProvider,
-	store BindingStore,
+	store MappingStore,
 	overlays CognitionOverlayStore,
 ) *GovernanceProjectionService {
 	return &GovernanceProjectionService{
@@ -152,7 +152,7 @@ func (s *GovernanceProjectionService) GetFieldDetail(ctx context.Context, entity
 		return nil, fmt.Errorf("governance: entity_type %q not found", entityID)
 	}
 
-	bindings, err := s.store.ListBindings(ctx, entityID)
+	bindings, err := s.store.ListMappings(ctx, entityID)
 	if err != nil {
 		return nil, err
 	}
@@ -245,12 +245,12 @@ func buildGovernanceSynonyms(prop schema.PropertyDef, overlay *CognitionOverlay)
 }
 
 // deriveGovernanceSource 推导 entity-type 的原始来源对象名/数据源名/类型。
-// 取第一个 bound source（BoundSources 或 binding）作为代表。
+// 取第一个 bound source（BoundMappings 或 binding）作为代表。
 // src_type 从 descriptor.src_type 取，未声明则默认 "db"（provider_type 已移除，不再据其派生）。
-func deriveGovernanceSource(ctx context.Context, store BindingStore, entityType string, et schema.EntityTypeDef) (raw, src, srcType string) {
+func deriveGovernanceSource(ctx context.Context, store MappingStore, entityType string, et schema.EntityTypeDef) (raw, src, srcType string) {
 	srcType = "db"
-	// 先看 schema 内声明的 bound_sources
-	for _, bs := range et.BoundSources {
+	// 先看 schema 内声明的 bound_mappings
+	for _, bs := range et.BoundMappings {
 		if bs.Descriptor != nil {
 			if obj := bs.Descriptor["source_object"]; obj != "" {
 				raw = obj
@@ -263,7 +263,7 @@ func deriveGovernanceSource(ctx context.Context, store BindingStore, entityType 
 		break
 	}
 	// 再看运行时 binding（覆盖 schema 声明）
-	bindings, err := store.ListBindings(ctx, entityType)
+	bindings, err := store.ListMappings(ctx, entityType)
 	if err == nil {
 		for _, b := range bindings {
 			if b == nil {
@@ -287,8 +287,8 @@ func deriveGovernanceSource(ctx context.Context, store BindingStore, entityType 
 }
 
 // governanceFieldCounts 统计 entity-type 的字段总数与已映射数。
-func governanceFieldCounts(ctx context.Context, store BindingStore, entityType string, et schema.EntityTypeDef) (fieldCount, mappedCount int) {
-	bindings, _ := store.ListBindings(ctx, entityType)
+func governanceFieldCounts(ctx context.Context, store MappingStore, entityType string, et schema.EntityTypeDef) (fieldCount, mappedCount int) {
+	bindings, _ := store.ListMappings(ctx, entityType)
 	coveredBy := buildCoveredByMap(bindings)
 	for key := range et.Properties {
 		fieldCount++

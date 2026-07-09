@@ -11,11 +11,11 @@ import (
 
 // KnowledgeLineageService 知识追溯服务 — 回答"这个对象字段/关系/逻辑候选凭什么存在"。
 //
-// 数据来源：L0 骨架 + provenance 台账走 SnapshotProvider，字段级数据源走 BindingStore。
+// 数据来源：L0 骨架 + provenance 台账走 SnapshotProvider，字段级数据源走 MappingStore。
 // 不持有 *sql.DB，不触发采集，只读派生（T-010 红线 R5：不改事实、不重跑 pipeline）。
 type KnowledgeLineageService struct {
 	snapshot  SnapshotProvider
-	store     BindingStore
+	store     MappingStore
 	reasoning ReasoningTraceLookup // 反查"该资产被哪些推理读取"，可选；nil 时 linked_trace_refs 为空
 }
 
@@ -25,7 +25,7 @@ type ReasoningTraceLookup interface {
 	TracesReadingAsset(ctx context.Context, assetID string) []LinkedTraceRef
 }
 
-func NewKnowledgeLineageService(snapshot SnapshotProvider, store BindingStore) *KnowledgeLineageService {
+func NewKnowledgeLineageService(snapshot SnapshotProvider, store MappingStore) *KnowledgeLineageService {
 	return &KnowledgeLineageService{snapshot: snapshot, store: store}
 }
 
@@ -148,9 +148,9 @@ func (s *KnowledgeLineageService) ListAssets(ctx context.Context, params ListKno
 	// 对象类型
 	if typeMatches(params.Type, "object") {
 		for name, et := range model.EntityTypes {
-			srcCount := len(et.BoundSources)
+			srcCount := len(et.BoundMappings)
 			if srcCount == 0 && s.store != nil {
-				if bs, _ := s.store.ListBindings(ctx, name); len(bs) > 0 {
+				if bs, _ := s.store.ListMappings(ctx, name); len(bs) > 0 {
 					srcCount = len(bs)
 				}
 			}
@@ -254,10 +254,10 @@ func (s *KnowledgeLineageService) objectDetail(ctx context.Context, model *schem
 		return nil, fmt.Errorf("cognitive: entity_type %q not found", entityType)
 	}
 	// source → 供给的属性
-	bindings := et.BoundSources
+	bindings := et.BoundMappings
 	if len(bindings) == 0 && s.store != nil {
-		if bs, _ := s.store.ListBindings(ctx, entityType); len(bs) > 0 {
-			bindings = make([]schema.SourceBindingDef, 0, len(bs))
+		if bs, _ := s.store.ListMappings(ctx, entityType); len(bs) > 0 {
+			bindings = make([]schema.SourceMappingDef, 0, len(bs))
 			for _, b := range bs {
 				if b != nil {
 					bindings = append(bindings, *b)

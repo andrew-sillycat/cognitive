@@ -13,11 +13,11 @@ import (
 // EntityWorkbenchService 实体工作台服务 — /api/cognitive/entity-types/{et}/* 系列端点数据。
 //
 // 把一个 EntityType 的完整孪生画像组装给前端：骨架(认知/关系/事理/行动) + 来历(数据源)。
-// 数据全部源自 SnapshotProvider(L0 本体) + OAGClient(L1 实例计数) + BindingStore(binding 覆盖)。
+// 数据全部源自 SnapshotProvider(L0 本体) + OAGClient(L1 实例计数) + MappingStore(binding 覆盖)。
 type EntityWorkbenchService struct {
 	snapshot            SnapshotProvider
 	oag                 OAGClient
-	store               BindingStore
+	store               MappingStore
 	overlays            CognitionOverlayStore
 	entityTypeOverlays  EntityTypeOverlayStore
 	proposals           CognitionProposalStore
@@ -27,7 +27,7 @@ type EntityWorkbenchService struct {
 func NewEntityWorkbenchService(
 	snapshot SnapshotProvider,
 	oag OAGClient,
-	store BindingStore,
+	store MappingStore,
 	overlays CognitionOverlayStore,
 	proposals CognitionProposalStore,
 ) *EntityWorkbenchService {
@@ -59,7 +59,7 @@ func (s *EntityWorkbenchService) GetHeader(ctx context.Context, entityType strin
 		return nil, fmt.Errorf("entity_workbench: entity_type %q not found", entityType)
 	}
 
-	bindings, err := s.store.ListBindings(ctx, entityType)
+	bindings, err := s.store.ListMappings(ctx, entityType)
 	if err != nil {
 		return nil, err
 	}
@@ -81,7 +81,7 @@ func (s *EntityWorkbenchService) GetHeader(ctx context.Context, entityType strin
 		CognitionCount: len(et.Properties),
 		RelationCount:  relationCount,
 		InstanceCount:  instanceCount,
-		SourcesSummary: buildSourcesSummary(et.BoundSources, bindings),
+		SourcesSummary: buildSourcesSummary(et.BoundMappings, bindings),
 		IdentityFields: safeStrings(et.IdentityFields),
 	}, nil
 }
@@ -97,7 +97,7 @@ func (s *EntityWorkbenchService) ListCognitions(ctx context.Context, entityType 
 		return nil, fmt.Errorf("entity_workbench: entity_type %q not found", entityType)
 	}
 
-	bindings, err := s.store.ListBindings(ctx, entityType)
+	bindings, err := s.store.ListMappings(ctx, entityType)
 	if err != nil {
 		return nil, err
 	}
@@ -322,16 +322,16 @@ func (s *EntityWorkbenchService) ListSources(ctx context.Context, entityType str
 		return nil, fmt.Errorf("entity_workbench: entity_type %q not found", entityType)
 	}
 
-	bindings, err := s.store.ListBindings(ctx, entityType)
+	bindings, err := s.store.ListMappings(ctx, entityType)
 	if err != nil {
 		return nil, err
 	}
 
-	// 合并 BoundSources(本体定义) 和 store bindings(运行时写回)
+	// 合并 BoundMappings(本体定义) 和 store bindings(运行时写回)
 	seen := make(map[string]bool)
 	sources := make([]WorkbenchSource, 0)
 
-	for _, bs := range et.BoundSources {
+	for _, bs := range et.BoundMappings {
 		seen[bs.Key] = true
 		sources = append(sources, buildWorkbenchSource(bs, et))
 	}
@@ -344,7 +344,7 @@ func (s *EntityWorkbenchService) ListSources(ctx context.Context, entityType str
 
 	// 缺口：sourced 属性无 binding 覆盖
 	coveredBy := buildCoveredByMap(bindings)
-	for _, bs := range et.BoundSources {
+	for _, bs := range et.BoundMappings {
 		for _, target := range bs.FieldMap {
 			coveredBy[target] = append(coveredBy[target], bs.Key)
 		}
@@ -404,7 +404,7 @@ func (s *EntityWorkbenchService) CreateCognition(ctx context.Context, entityType
 		Level:            req.Level,
 		Description:      req.Description,
 		IsIdentityField:  req.IsIdentityField,
-		SourceBindingKey: req.SourceBindingKey,
+		SourceMappingKey: req.SourceMappingKey,
 		IdentityMap:      req.IdentityMap,
 		FieldMap:         req.FieldMap,
 	}
@@ -432,12 +432,12 @@ func (s *EntityWorkbenchService) CreateSource(ctx context.Context, entityType st
 		return nil, &ValidationError{Field: "key", Message: "key is required"}
 	}
 
-	b := &schema.SourceBindingDef{
+	b := &schema.SourceMappingDef{
 		Key:         req.Key,
 		BindsEntity: entityType,
 		IdentityMap: req.IdentityMap,
 	}
-	_, err := s.store.UpsertBinding(ctx, entityType, model.Version, "FDE", b)
+	_, err := s.store.UpsertMapping(ctx, entityType, model.Version, "FDE", b)
 	if err != nil {
 		return nil, err
 	}
@@ -551,10 +551,10 @@ func newWorkbenchOAGRequest(entityType string) oag.QueryRequest {
 	}
 }
 
-func deriveWorkbenchHealth(et schema.EntityTypeDef, bindings []*schema.SourceBindingDef) (int, string) {
+func deriveWorkbenchHealth(et schema.EntityTypeDef, bindings []*schema.SourceMappingDef) (int, string) {
 	coveredBy := buildCoveredByMap(bindings)
-	// BoundSources 也贡献覆盖
-	for _, bs := range et.BoundSources {
+	// BoundMappings 也贡献覆盖
+	for _, bs := range et.BoundMappings {
 		for _, target := range bs.FieldMap {
 			coveredBy[target] = append(coveredBy[target], bs.Key)
 		}
@@ -585,7 +585,7 @@ func deriveWorkbenchHealth(et schema.EntityTypeDef, bindings []*schema.SourceBin
 	}
 }
 
-func buildCoveredByMap(bindings []*schema.SourceBindingDef) map[string][]string {
+func buildCoveredByMap(bindings []*schema.SourceMappingDef) map[string][]string {
 	coveredBy := make(map[string][]string)
 	for _, b := range bindings {
 		for _, targetProp := range b.FieldMap {
@@ -595,7 +595,7 @@ func buildCoveredByMap(bindings []*schema.SourceBindingDef) map[string][]string 
 	return coveredBy
 }
 
-func buildSourcesSummary(boundSources []schema.SourceBindingDef, bindings []*schema.SourceBindingDef) string {
+func buildSourcesSummary(boundSources []schema.SourceMappingDef, bindings []*schema.SourceMappingDef) string {
 	names := make([]string, 0)
 	seen := make(map[string]bool)
 	for _, bs := range boundSources {
@@ -893,7 +893,7 @@ func buildExpertBlock(descriptor map[string]string) *ExpertBlock {
 	return block
 }
 
-func buildWorkbenchSource(bs schema.SourceBindingDef, et schema.EntityTypeDef) WorkbenchSource {
+func buildWorkbenchSource(bs schema.SourceMappingDef, et schema.EntityTypeDef) WorkbenchSource {
 	identityMapText := buildIdentityMapText(bs.IdentityMap, et.IdentityFields)
 	suppliedKnowledge := buildSuppliedKnowledgeText(bs.FieldMap, et)
 	schedule := bs.Descriptor["schedule"]

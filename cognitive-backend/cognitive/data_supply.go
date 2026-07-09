@@ -177,10 +177,10 @@ type DataSupplyRefreshSchemaResponse struct {
 type DataSupplyService struct {
 	store    DataSupplyStore
 	snapshot SnapshotProvider
-	bindings BindingStore
+	bindings MappingStore
 }
 
-func NewDataSupplyService(store DataSupplyStore, snapshot SnapshotProvider, bindings BindingStore) *DataSupplyService {
+func NewDataSupplyService(store DataSupplyStore, snapshot SnapshotProvider, bindings MappingStore) *DataSupplyService {
 	return &DataSupplyService{store: store, snapshot: snapshot, bindings: bindings}
 }
 

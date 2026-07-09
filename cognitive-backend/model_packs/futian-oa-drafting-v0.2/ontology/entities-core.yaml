@@ -42,7 +42,7 @@ entities:
         type: string
         description: 密级；影响流转范围。
         values: [公开, 内部, 秘密, 机密]
-    bound_sources:
+    bound_mappings:
       - key: input_document
         binds_entity: IncomingDocument
         descriptor:

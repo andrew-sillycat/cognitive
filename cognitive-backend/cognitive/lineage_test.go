@@ -16,7 +16,7 @@ func lineageTestModel() *schema.OntologyModel {
 			"Unit": {
 				Alias:        "单位",
 				NLDefinition: "公文拟办的组织主体。",
-				BoundSources: []schema.SourceBindingDef{
+				BoundMappings: []schema.SourceMappingDef{
 					{Key: "org_api", Descriptor: map[string]string{"source": "组织表 API"}, FieldMap: map[string]string{"org_name": "name"}},
 				},
 				Properties: map[string]schema.PropertyDef{

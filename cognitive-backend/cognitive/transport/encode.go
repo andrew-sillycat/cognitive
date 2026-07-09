@@ -54,8 +54,8 @@ func writeMappingResponse(w http.ResponseWriter, value any, err error) {
 	writeJSON(w, value)
 }
 
-func decodeBinding(w http.ResponseWriter, r *http.Request) (*schema.SourceBindingDef, bool) {
-	var b schema.SourceBindingDef
+func decodeMapping(w http.ResponseWriter, r *http.Request) (*schema.SourceMappingDef, bool) {
+	var b schema.SourceMappingDef
 	if err := json.NewDecoder(io.LimitReader(r.Body, 1<<20)).Decode(&b); err != nil {
 		http.Error(w, "invalid json: "+err.Error(), http.StatusBadRequest)
 		return nil, false

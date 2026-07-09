@@ -19,7 +19,7 @@ type Intent struct {
 	ResolvedBy      string // rule|embedding|llm
 	UnresolvedSpans []string
 	CapabilityID    string
-	MetaConcept     string // 系统元本体概念：EntityTypes / Relations / BoundSources 等
+	MetaConcept     string // 系统元本体概念：EntityTypes / Relations / BoundMappings 等
 	MetaRoute       string // meta 短路路由标识：meta.schema.entity.list 等
 	Trace           []string
 }

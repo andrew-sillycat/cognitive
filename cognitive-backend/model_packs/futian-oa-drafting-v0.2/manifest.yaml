@@ -76,7 +76,7 @@ principles:
   - id: no_long_prompt_as_source_of_truth
     statement: 长 prompt 不是事实源；事实源是对象、属性、关系、规则、Action、Timeline 和 Evidence。
   - id: business_graph_not_excel_order
-    statement: Excel 行列顺序只作为 SourceBinding 和 Evidence；入图后对外表达为业务路由顺序，例如 PRECEDES。
+    statement: Excel 行列顺序只作为 SourceMapping 和 Evidence；入图后对外表达为业务路由顺序，例如 PRECEDES。
   - id: attributes_have_logic
     statement: 认知属性不仅有描述和值，还必须能承载 logic，用于说明该属性如何参与业务判断、规划、告警、复核或 Action 执行。
   - id: timeline_required

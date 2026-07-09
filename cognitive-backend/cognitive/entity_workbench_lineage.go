@@ -55,7 +55,7 @@ func (s *EntityWorkbenchService) GetLineageGraph(ctx context.Context, entityType
 		return nil, fmt.Errorf("entity_workbench: entity_type %q not found", entityType)
 	}
 
-	bindings, err := s.store.ListBindings(ctx, entityType)
+	bindings, err := s.store.ListMappings(ctx, entityType)
 	if err != nil {
 		return nil, err
 	}
@@ -71,7 +71,7 @@ func (s *EntityWorkbenchService) GetLineageGraph(ctx context.Context, entityType
 
 	// 构建 source → 供给的属性列表
 	sourceSupplied := make(map[string][]string)
-	for _, bs := range et.BoundSources {
+	for _, bs := range et.BoundMappings {
 		for _, target := range bs.FieldMap {
 			sourceSupplied[bs.Key] = append(sourceSupplied[bs.Key], target)
 		}
@@ -86,8 +86,8 @@ func (s *EntityWorkbenchService) GetLineageGraph(ctx context.Context, entityType
 	seen := make(map[string]bool)
 	sources := make([]LineageSource, 0)
 
-	// 从本体 BoundSources
-	for i, bs := range et.BoundSources {
+	// 从本体 BoundMappings
+	for i, bs := range et.BoundMappings {
 		seen[bs.Key] = true
 		supplied := sourceSupplied[bs.Key]
 		sort.Strings(supplied)
@@ -104,7 +104,7 @@ func (s *EntityWorkbenchService) GetLineageGraph(ctx context.Context, entityType
 		})
 	}
 
-	// 从 BindingStore 补充
+	// 从 MappingStore 补充
 	for _, b := range bindings {
 		if seen[b.Key] {
 			continue
@@ -151,7 +151,7 @@ func (s *EntityWorkbenchService) GetLineageGraph(ctx context.Context, entityType
 	}, nil
 }
 
-func buildLineageIdentityMap(bs schema.SourceBindingDef, identityFields []string) LineageIdentityMap {
+func buildLineageIdentityMap(bs schema.SourceMappingDef, identityFields []string) LineageIdentityMap {
 	target := ""
 	if len(identityFields) > 0 {
 		target = identityFields[0]

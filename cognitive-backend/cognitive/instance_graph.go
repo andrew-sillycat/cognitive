@@ -112,10 +112,10 @@ type GraphDomain struct {
 type InstanceGraphService struct {
 	snapshot SnapshotProvider
 	oag      OAGClient
-	store    BindingStore
+	store    MappingStore
 }
 
-func NewInstanceGraphService(snapshot SnapshotProvider, oag OAGClient, store BindingStore) *InstanceGraphService {
+func NewInstanceGraphService(snapshot SnapshotProvider, oag OAGClient, store MappingStore) *InstanceGraphService {
 	return &InstanceGraphService{snapshot: snapshot, oag: oag, store: store}
 }
 

@@ -14,7 +14,7 @@ type CreateEntityTypeRequest struct {
 	Domain         string               `json:"domain"`
 	Description    string               `json:"description"`
 	IdentityField  IdentityFieldDef     `json:"identity_field"`
-	SourceBindings []SourceBindingInput `json:"source_bindings"`
+	SourceMappings []SourceMappingInput `json:"source_mappings"`
 	AssetBindings  []AssetBindingInput  `json:"asset_bindings,omitempty"`
 	Cognitions     []CognitionInput     `json:"cognitions"`
 }
@@ -28,8 +28,8 @@ type IdentityFieldDef struct {
 	GovAlias  string `json:"gov_alias"`
 }
 
-// SourceBindingInput 数据源绑定输入。
-type SourceBindingInput struct {
+// SourceMappingInput 数据源绑定输入。
+type SourceMappingInput struct {
 	SourceKey      string         `json:"source_key"`
 	IsPrimary      bool           `json:"is_primary"`
 	IdentityMap    IdentityMapDef `json:"identity_map"`
@@ -126,8 +126,8 @@ func (s *EntityWorkbenchService) CreateEntityType(ctx context.Context, req Creat
 	}
 
 	// 校验至少一个数据源绑定
-	if len(req.SourceBindings) == 0 {
-		return nil, &ValidationError{Field: "source_bindings", Message: "at least one source binding is required"}
+	if len(req.SourceMappings) == 0 {
+		return nil, &ValidationError{Field: "source_mappings", Message: "at least one source binding is required"}
 	}
 
 	// 提交到审批队列
@@ -171,7 +171,7 @@ func (s *EntityWorkbenchService) ValidateEntityType(ctx context.Context, req Cre
 	}
 
 	// 数据源绑定校验
-	if len(req.SourceBindings) == 0 {
+	if len(req.SourceMappings) == 0 {
 		errors = append(errors, "至少需要一个数据源绑定")
 	}
 

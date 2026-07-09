@@ -41,12 +41,12 @@ type registryStore interface {
 	registry.RelationStore
 }
 
-// bindingBackendStore = cognitive.BindingStore（此处单独命名避免与 cognitive 包同名冲突）。
+// bindingBackendStore = cognitive.MappingStore（此处单独命名避免与 cognitive 包同名冲突）。
 type bindingBackendStore interface {
-	GetBinding(ctx context.Context, entityType, key string) (*schema.SourceBindingDef, error)
-	ListBindings(ctx context.Context, entityType string) ([]*schema.SourceBindingDef, error)
-	UpsertBinding(ctx context.Context, entityType, version, actor string, b *schema.SourceBindingDef) (created bool, err error)
-	DeleteBinding(ctx context.Context, entityType, version, actor, key string) (deleted bool, err error)
+	GetMapping(ctx context.Context, entityType, key string) (*schema.SourceMappingDef, error)
+	ListMappings(ctx context.Context, entityType string) ([]*schema.SourceMappingDef, error)
+	UpsertMapping(ctx context.Context, entityType, version, actor string, b *schema.SourceMappingDef) (created bool, err error)
+	DeleteMapping(ctx context.Context, entityType, version, actor, key string) (deleted bool, err error)
 }
 
 // newStorageBackend 按kind 选底座。未知 kind 回退 mysql 并告警。
@@ -91,7 +91,7 @@ func (mysqlBackend) registryStore(db *sql.DB) registryStore {
 }
 
 func (mysqlBackend) bindingStore(db *sql.DB) bindingBackendStore {
-	return mysqlstore.NewBindingStore(db)
+	return mysqlstore.NewMappingStore(db)
 }
 
 // --- SQLite ---
@@ -119,5 +119,5 @@ func (sqliteBackend) registryStore(db *sql.DB) registryStore {
 }
 
 func (sqliteBackend) bindingStore(db *sql.DB) bindingBackendStore {
-	return sqlitestore.NewBindingStore(db)
+	return sqlitestore.NewMappingStore(db)
 }

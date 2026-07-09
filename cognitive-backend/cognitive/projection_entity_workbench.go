@@ -26,7 +26,7 @@ func (s *EntityWorkbenchService) GetEntityWorkbenchProjection(ctx context.Contex
 	profile := buildProjectionProfile(et)
 
 	// --- Cognitions (Ontology Model + Source Binding) ---
-	bindings, _ := s.store.ListBindings(ctx, entityType)
+	bindings, _ := s.store.ListMappings(ctx, entityType)
 	cognitions := buildProjectionCognitions(et, bindings)
 
 	// --- Relations (Ontology Model) ---
@@ -74,10 +74,10 @@ type propSrcInfo struct {
 	schedule   string
 }
 
-func buildProjectionCognitions(et schema.EntityTypeDef, bindings []*schema.SourceBindingDef) []ProjectionCognitionGroup {
+func buildProjectionCognitions(et schema.EntityTypeDef, bindings []*schema.SourceMappingDef) []ProjectionCognitionGroup {
 	// 构建覆盖映射
 	coveredBy := make(map[string][]string)
-	for _, bs := range et.BoundSources {
+	for _, bs := range et.BoundMappings {
 		for _, target := range bs.FieldMap {
 			coveredBy[target] = append(coveredBy[target], bs.Key)
 		}
@@ -90,7 +90,7 @@ func buildProjectionCognitions(et schema.EntityTypeDef, bindings []*schema.Sourc
 
 	// property → 首个覆盖源的详细信息
 	propSource := make(map[string]*propSrcInfo)
-	for _, bs := range et.BoundSources {
+	for _, bs := range et.BoundMappings {
 		srcName := bs.Descriptor["source"]
 		objKey := bs.Descriptor["object"]
 		objName := bs.Descriptor["object_name"]
@@ -127,7 +127,7 @@ func buildProjectionCognitions(et schema.EntityTypeDef, bindings []*schema.Sourc
 	groupOrder := make([]groupKey, 0)
 
 	// 为每个 BoundSource 预注册组（保证输出顺序 = 本体声明顺序）
-	for _, bs := range et.BoundSources {
+	for _, bs := range et.BoundMappings {
 		gk := groupKey{bindingKey: bs.Key, objectKey: bs.Descriptor["object"]}
 		if _, exists := groupMap[gk]; !exists {
 			srcName := bs.Descriptor["source"]

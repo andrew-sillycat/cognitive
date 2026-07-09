@@ -106,7 +106,7 @@ func main() {
 		log.Fatalf("cognitive-server: load model_pack %s: %v", *modelPack, err)
 	}
 
-	// 同步本体定义（含 bound_sources）到 L0 表（幂等 UPSERT）
+	// 同步本体定义（含 bound_mappings）到 L0 表（幂等 UPSERT）
 	if err := backend.syncModel(ctx, db, model); err != nil {
 		log.Fatalf("cognitive-server: sync model to db: %v", err)
 	}
@@ -247,7 +247,7 @@ func main() {
 
 	// 装配 cognitive 服务层，投影成 /api/cognitive/... 路由（transport 层）。
 	// cmd 只做装配 + 宿主关切（健康检查、页面 serving），不持有业务 handler。
-	// 单个 BindingStore 实例供 Mapping 与 SourceSupply 复用，避免两 service 的 store 行为分叉。
+	// 单个 MappingStore 实例供 Mapping 与 SourceSupply 复用，避免两 service 的 store 行为分叉。
 	bindingStore := backend.bindingStore(db)
 	overlayStore := cognitive.NewMemOverlayStore()
 	proposalStore := cognitive.NewMemProposalStore()
@@ -475,6 +475,7 @@ func main() {
 		ObjectGateway:      objectGateway,
 		Workspace:          workspaceService,
 		KnowledgeEvolution: cognitive.NewKnowledgeEvolutionService(),
+		Snapshot:           snap,
 		ModelDomain:        model.Domain,
 		ModelVersion:       model.Version,
 	})
@@ -624,7 +625,7 @@ func redactDSN(dsn string) string {
 	return dsn[:colon+1] + "***" + dsn[at:]
 }
 
-func newTwinService(snap cognitive.SnapshotProvider, oagClient cognitive.OAGClient, ds cognitive.DataSupplyStore, bs cognitive.BindingStore) *cognitive.TwinService {
+func newTwinService(snap cognitive.SnapshotProvider, oagClient cognitive.OAGClient, ds cognitive.DataSupplyStore, bs cognitive.MappingStore) *cognitive.TwinService {
 	svc := cognitive.NewTwinService(snap, oagClient)
 	svc.SetDataSupply(ds, bs)
 	return svc

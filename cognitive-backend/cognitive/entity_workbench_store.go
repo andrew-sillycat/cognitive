@@ -43,7 +43,7 @@ type CognitionProposal struct {
 	Level            string            `json:"level"`
 	Description      string            `json:"description"`
 	IsIdentityField  bool              `json:"is_identity_field"`
-	SourceBindingKey string            `json:"source_binding_key,omitempty"`
+	SourceMappingKey string            `json:"source_mapping_key,omitempty"`
 	IdentityMap      map[string]string `json:"identity_map,omitempty"`
 	FieldMap         map[string]string `json:"field_map,omitempty"`
 }

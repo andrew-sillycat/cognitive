@@ -68,7 +68,7 @@ func (s *EntityWorkbenchService) GetEntitySummary(ctx context.Context, entityTyp
 	instanceCount := s.countInstances(ctx, entityType)
 
 	// health
-	bindings, _ := s.store.ListBindings(ctx, entityType)
+	bindings, _ := s.store.ListMappings(ctx, entityType)
 	healthPct, healthStatus := deriveWorkbenchHealth(et, bindings)
 	_ = healthPct
 
@@ -95,7 +95,7 @@ func (s *EntityWorkbenchService) GetEntitySummary(ctx context.Context, entityTyp
 
 	// gaps
 	coveredBy := buildCoveredByMap(bindings)
-	for _, bs := range et.BoundSources {
+	for _, bs := range et.BoundMappings {
 		for _, target := range bs.FieldMap {
 			coveredBy[target] = append(coveredBy[target], bs.Key)
 		}

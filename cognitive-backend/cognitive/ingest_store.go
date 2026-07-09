@@ -28,8 +28,8 @@ type IngestTask struct {
 	Steps             []IngestStep `json:"steps"`
 	BatchID           string       `json:"batch_id,omitempty"`
 	Ingested          IngestCounts `json:"ingested"`
-	ProposalID        string       `json:"proposal_id,omitempty"` // modeling 产的 ChangeProposal
-	FailReason        string       `json:"fail_reason,omitempty"`
+	ProposalID        string       `json:"proposal_id,omitempty"`    // modeling 产的 ChangeProposal
+	FailReason        string       `json:"failure_reason,omitempty"` // 前端契约键 failure_reason
 	CreatedAt         string       `json:"created_at"`
 	UpdatedAt         string       `json:"updated_at"`
 	// 内部承载 S3/S4 结果（不直接出 JSON，经投影端点暴露）

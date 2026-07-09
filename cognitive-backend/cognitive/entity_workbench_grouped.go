@@ -35,13 +35,13 @@ func (s *EntityWorkbenchService) ListCognitionsGrouped(ctx context.Context, enti
 		return nil, fmt.Errorf("entity_workbench: entity_type %q not found", entityType)
 	}
 
-	bindings, err := s.store.ListBindings(ctx, entityType)
+	bindings, err := s.store.ListMappings(ctx, entityType)
 	if err != nil {
 		return nil, err
 	}
 	coveredBy := buildCoveredByMap(bindings)
-	// BoundSources 也贡献覆盖
-	for _, bs := range et.BoundSources {
+	// BoundMappings 也贡献覆盖
+	for _, bs := range et.BoundMappings {
 		for _, target := range bs.FieldMap {
 			coveredBy[target] = append(coveredBy[target], bs.Key)
 		}
@@ -77,7 +77,7 @@ func (s *EntityWorkbenchService) ListCognitionsGrouped(ctx context.Context, enti
 
 	// 构建 source 元数据
 	sourceMeta := make(map[string]sourceInfo)
-	for _, bs := range et.BoundSources {
+	for _, bs := range et.BoundMappings {
 		sourceMeta[bs.Key] = sourceInfo{
 			name:        bs.Key,
 			sourceType:  "system",

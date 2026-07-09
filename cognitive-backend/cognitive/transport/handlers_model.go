@@ -36,64 +36,64 @@ func (s *server) handleModelValidate(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, report)
 }
 
-// /api/cognitive/model/{entity_type}/bindings
-// /api/cognitive/model/{entity_type}/bindings/{key}
-// /api/cognitive/model/{entity_type}/bindings/validate
+// /api/cognitive/model/{entity_type}/mappings
+// /api/cognitive/model/{entity_type}/mappings/{key}
+// /api/cognitive/model/{entity_type}/mappings/validate
 //
-//	GET    .../bindings            列出
-//	POST   .../bindings            创建/更新（declared 自审批写回）
-//	POST   .../bindings/validate   只体检不写回
-//	PUT    .../bindings/{key}      更新（key 取自路径）
-//	DELETE .../bindings/{key}      删除
-func (s *server) handleModelBindings(w http.ResponseWriter, r *http.Request) {
+//	GET    .../mappings            列出
+//	POST   .../mappings            创建/更新（declared 自审批写回）
+//	POST   .../mappings/validate   只体检不写回
+//	PUT    .../mappings/{key}      更新（key 取自路径）
+//	DELETE .../mappings/{key}      删除
+func (s *server) handleModelMappings(w http.ResponseWriter, r *http.Request) {
 	if s.deps.Mapping == nil {
 		http.Error(w, "mapping service not configured", http.StatusServiceUnavailable)
 		return
 	}
 	rest := strings.TrimPrefix(r.URL.Path, "/api/cognitive/model/")
-	idx := strings.Index(rest, "/bindings")
+	idx := strings.Index(rest, "/mappings")
 	if idx <= 0 {
 		http.Error(w, "entity_type is required", http.StatusBadRequest)
 		return
 	}
 	entityType := rest[:idx]
-	tail := strings.Trim(strings.TrimPrefix(rest[idx:], "/bindings"), "/") // "", "validate", or "{key}"
+	tail := strings.Trim(strings.TrimPrefix(rest[idx:], "/mappings"), "/") // "", "validate", or "{key}"
 	actor := firstQuery(r, "actor", "FDE")
 	ctx := r.Context()
 
 	switch {
 	case tail == "" && r.Method == http.MethodGet:
-		list, err := s.deps.Mapping.ListBindings(ctx, entityType)
-		writeMappingResponse(w, map[string]any{"entity_type": entityType, "bindings": list}, err)
+		list, err := s.deps.Mapping.ListMappings(ctx, entityType)
+		writeMappingResponse(w, map[string]any{"entity_type": entityType, "mappings": list}, err)
 	case tail == "" && r.Method == http.MethodPost:
-		b, ok := decodeBinding(w, r)
+		b, ok := decodeMapping(w, r)
 		if !ok {
 			return
 		}
-		res, err := s.deps.Mapping.UpsertBinding(ctx, entityType, actor, b)
+		res, err := s.deps.Mapping.UpsertMapping(ctx, entityType, actor, b)
 		writeMappingResponse(w, res, err)
 	case tail == "validate" && r.Method == http.MethodPost:
-		b, ok := decodeBinding(w, r)
+		b, ok := decodeMapping(w, r)
 		if !ok {
 			return
 		}
 		report, err := s.deps.Mapping.ValidateBinding(ctx, entityType, b)
 		writeMappingResponse(w, report, err)
 	case tail != "" && tail != "validate" && r.Method == http.MethodPut:
-		b, ok := decodeBinding(w, r)
+		b, ok := decodeMapping(w, r)
 		if !ok {
 			return
 		}
 		b.Key = tail
-		res, err := s.deps.Mapping.UpsertBinding(ctx, entityType, actor, b)
+		res, err := s.deps.Mapping.UpsertMapping(ctx, entityType, actor, b)
 		writeMappingResponse(w, res, err)
 	case tail != "" && tail != "validate" && r.Method == http.MethodDelete:
-		deleted, err := s.deps.Mapping.DeleteBinding(ctx, entityType, actor, tail)
+		deleted, err := s.deps.Mapping.DeleteMapping(ctx, entityType, actor, tail)
 		if err == nil && !deleted {
-			http.Error(w, "binding not found", http.StatusNotFound)
+			http.Error(w, "mapping not found", http.StatusNotFound)
 			return
 		}
-		writeMappingResponse(w, map[string]any{"deleted": deleted, "binding_key": tail}, err)
+		writeMappingResponse(w, map[string]any{"deleted": deleted, "mapping_key": tail}, err)
 	default:
 		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
 	}

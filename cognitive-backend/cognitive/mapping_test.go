@@ -7,39 +7,39 @@ import (
 	"dintal.io/ontology/schema"
 )
 
-// memBindingStore 内存实现，验证 MappingService 的校验门 + CRUD 编排，不碰 DB。
-type memBindingStore struct {
-	data   map[string]map[string]*schema.SourceBindingDef // entityType -> key -> binding
+// memMappingStore 内存实现，验证 MappingService 的校验门 + CRUD 编排，不碰 DB。
+type memMappingStore struct {
+	data   map[string]map[string]*schema.SourceMappingDef // entityType -> key -> binding
 	audits []string
 }
 
-func newMemStore() *memBindingStore {
-	return &memBindingStore{data: map[string]map[string]*schema.SourceBindingDef{}}
+func newMemStore() *memMappingStore {
+	return &memMappingStore{data: map[string]map[string]*schema.SourceMappingDef{}}
 }
 
-func (m *memBindingStore) GetBinding(_ context.Context, et, key string) (*schema.SourceBindingDef, error) {
+func (m *memMappingStore) GetMapping(_ context.Context, et, key string) (*schema.SourceMappingDef, error) {
 	if m.data[et] == nil {
 		return nil, nil
 	}
 	return m.data[et][key], nil
 }
-func (m *memBindingStore) ListBindings(_ context.Context, et string) ([]*schema.SourceBindingDef, error) {
-	var out []*schema.SourceBindingDef
+func (m *memMappingStore) ListMappings(_ context.Context, et string) ([]*schema.SourceMappingDef, error) {
+	var out []*schema.SourceMappingDef
 	for _, b := range m.data[et] {
 		out = append(out, b)
 	}
 	return out, nil
 }
-func (m *memBindingStore) UpsertBinding(_ context.Context, et, version, actor string, b *schema.SourceBindingDef) (bool, error) {
+func (m *memMappingStore) UpsertMapping(_ context.Context, et, version, actor string, b *schema.SourceMappingDef) (bool, error) {
 	if m.data[et] == nil {
-		m.data[et] = map[string]*schema.SourceBindingDef{}
+		m.data[et] = map[string]*schema.SourceMappingDef{}
 	}
 	_, existed := m.data[et][b.Key]
 	m.data[et][b.Key] = b
 	m.audits = append(m.audits, actor+":"+version)
 	return !existed, nil
 }
-func (m *memBindingStore) DeleteBinding(_ context.Context, et, version, actor, key string) (bool, error) {
+func (m *memMappingStore) DeleteMapping(_ context.Context, et, version, actor, key string) (bool, error) {
 	if m.data[et] == nil || m.data[et][key] == nil {
 		return false, nil
 	}
@@ -63,7 +63,7 @@ func mappingTestModel() *schema.OntologyModel {
 	}
 }
 
-func newMappingSvc() (*MappingService, *memBindingStore) {
+func newMappingSvc() (*MappingService, *memMappingStore) {
 	store := newMemStore()
 	svc := NewMappingService(StaticSnapshot{Model: mappingTestModel()}, store, "1.0")
 	return svc, store
@@ -71,12 +71,12 @@ func newMappingSvc() (*MappingService, *memBindingStore) {
 
 func TestMapping_UpsertValidBinding(t *testing.T) {
 	svc, store := newMappingSvc()
-	b := &schema.SourceBindingDef{
+	b := &schema.SourceMappingDef{
 		Key: "crm", BindsEntity: "Dealer",
 		FieldMap:    map[string]string{"src_code": "code", "src_city": "city"},
 		IdentityMap: map[string]string{"src_code": "code"},
 	}
-	res, err := svc.UpsertBinding(context.Background(), "Dealer", "alice", b)
+	res, err := svc.UpsertMapping(context.Background(), "Dealer", "alice", b)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -90,11 +90,11 @@ func TestMapping_UpsertValidBinding(t *testing.T) {
 
 func TestMapping_RejectFieldMapOutOfBounds(t *testing.T) {
 	svc, store := newMappingSvc()
-	b := &schema.SourceBindingDef{
+	b := &schema.SourceMappingDef{
 		Key: "crm", BindsEntity: "Dealer",
 		FieldMap: map[string]string{"src_x": "no_such_prop"},
 	}
-	res, err := svc.UpsertBinding(context.Background(), "Dealer", "alice", b)
+	res, err := svc.UpsertMapping(context.Background(), "Dealer", "alice", b)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -108,8 +108,8 @@ func TestMapping_RejectFieldMapOutOfBounds(t *testing.T) {
 
 func TestMapping_RejectCrossEntityBinding(t *testing.T) {
 	svc, _ := newMappingSvc()
-	b := &schema.SourceBindingDef{Key: "x", BindsEntity: "Brand"}
-	res, err := svc.UpsertBinding(context.Background(), "Dealer", "alice", b)
+	b := &schema.SourceMappingDef{Key: "x", BindsEntity: "Brand"}
+	res, err := svc.UpsertMapping(context.Background(), "Dealer", "alice", b)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -120,19 +120,19 @@ func TestMapping_RejectCrossEntityBinding(t *testing.T) {
 
 func TestMapping_ListAndDelete(t *testing.T) {
 	svc, _ := newMappingSvc()
-	b := &schema.SourceBindingDef{Key: "crm", BindsEntity: "Dealer", FieldMap: map[string]string{"s": "code"}}
-	if _, err := svc.UpsertBinding(context.Background(), "Dealer", "a", b); err != nil {
+	b := &schema.SourceMappingDef{Key: "crm", BindsEntity: "Dealer", FieldMap: map[string]string{"s": "code"}}
+	if _, err := svc.UpsertMapping(context.Background(), "Dealer", "a", b); err != nil {
 		t.Fatal(err)
 	}
-	list, err := svc.ListBindings(context.Background(), "Dealer")
+	list, err := svc.ListMappings(context.Background(), "Dealer")
 	if err != nil || len(list) != 1 {
 		t.Fatalf("list = %v (err=%v)", list, err)
 	}
-	deleted, err := svc.DeleteBinding(context.Background(), "Dealer", "a", "crm")
+	deleted, err := svc.DeleteMapping(context.Background(), "Dealer", "a", "crm")
 	if err != nil || !deleted {
 		t.Fatalf("delete = %v (err=%v)", deleted, err)
 	}
-	list, _ = svc.ListBindings(context.Background(), "Dealer")
+	list, _ = svc.ListMappings(context.Background(), "Dealer")
 	if len(list) != 0 {
 		t.Fatalf("expected empty after delete, got %d", len(list))
 	}
@@ -140,7 +140,7 @@ func TestMapping_ListAndDelete(t *testing.T) {
 
 func TestMapping_UnknownEntity(t *testing.T) {
 	svc, _ := newMappingSvc()
-	_, err := svc.ListBindings(context.Background(), "Ghost")
+	_, err := svc.ListMappings(context.Background(), "Ghost")
 	if err == nil {
 		t.Fatal("expected error for unknown entity_type")
 	}

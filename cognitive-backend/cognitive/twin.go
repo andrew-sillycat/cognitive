@@ -53,12 +53,12 @@ type TwinGraph struct {
 // TwinService 首页业务孪生服务。
 //
 // 数据来源严格按 §1.6：L0 走 SnapshotProvider，L1 计数走 OAG（不直读 MySQL）。
-// sources 数据走 DataSupplyStore + BindingStore（真实数据源注册 + 实体映射）。
+// sources 数据走 DataSupplyStore + MappingStore（真实数据源注册 + 实体映射）。
 type TwinService struct {
 	snapshot   SnapshotProvider
 	oag        OAGClient
 	dataSupply DataSupplyStore
-	bindings   BindingStore
+	bindings   MappingStore
 }
 
 func NewTwinService(snapshot SnapshotProvider, oagClient OAGClient) *TwinService {
@@ -66,7 +66,7 @@ func NewTwinService(snapshot SnapshotProvider, oagClient OAGClient) *TwinService
 }
 
 // SetDataSupply 注入数据供给 store，用于生成真实 sources 列表。可选：不设则退化为 Phase 1 硬编码。
-func (s *TwinService) SetDataSupply(ds DataSupplyStore, bs BindingStore) {
+func (s *TwinService) SetDataSupply(ds DataSupplyStore, bs MappingStore) {
 	s.dataSupply = ds
 	s.bindings = bs
 }
@@ -232,13 +232,13 @@ func semanticRoleFor(domain string) string {
 	}
 }
 
-// sourceCountForEntity 根据 BindingStore 返回该 EntityType 绑定的实际数据源数量。
-// 无 BindingStore 时退化为 Phase 1 行为（恒 1）。
+// sourceCountForEntity 根据 MappingStore 返回该 EntityType 绑定的实际数据源数量。
+// 无 MappingStore 时退化为 Phase 1 行为（恒 1）。
 func (s *TwinService) sourceCountForEntity(ctx context.Context, entityType string) int {
 	if s.bindings == nil {
 		return 1
 	}
-	bindings, _ := s.bindings.ListBindings(ctx, entityType)
+	bindings, _ := s.bindings.ListMappings(ctx, entityType)
 	if len(bindings) == 0 {
 		return 0
 	}
@@ -279,7 +279,7 @@ func deriveHomeScenarios(graph *TwinGraph) []HomeScenarioSummary {
 }
 
 // deriveSourceCoverageFromStore 从 DataSupplyStore 加载真实注册数据源，
-// 结合 BindingStore 计算每个数据源覆盖了哪些 EntityType。
+// 结合 MappingStore 计算每个数据源覆盖了哪些 EntityType。
 // 无 DataSupplyStore 时退化为 Phase 1 硬编码（本体实例库）。
 func (s *TwinService) deriveSourceCoverageFromStore(ctx context.Context, graph *TwinGraph) []SourceCoverageView {
 	if s.dataSupply == nil {
@@ -291,7 +291,7 @@ func (s *TwinService) deriveSourceCoverageFromStore(ctx context.Context, graph *
 		return deriveSourceCoverageFallback(graph)
 	}
 
-	// 构建 sourceID → 覆盖的 entityTypes 映射（从 BindingStore 反查）
+	// 构建 sourceID → 覆盖的 entityTypes 映射（从 MappingStore 反查）
 	sourceEntityMap := map[string][]string{} // datasource_id → []entity_type
 	if s.bindings != nil {
 		// 建立 source name → source ID 索引
@@ -301,7 +301,7 @@ func (s *TwinService) deriveSourceCoverageFromStore(ctx context.Context, graph *
 		}
 
 		for _, node := range graph.Nodes {
-			bindings, _ := s.bindings.ListBindings(ctx, node.EntityType)
+			bindings, _ := s.bindings.ListMappings(ctx, node.EntityType)
 			for _, b := range bindings {
 				// 通过 descriptor["source"] 匹配到注册数据源的 name
 				if srcName, ok := b.Descriptor["source"]; ok {
