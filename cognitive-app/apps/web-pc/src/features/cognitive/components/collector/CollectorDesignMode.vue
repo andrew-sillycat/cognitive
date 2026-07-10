@@ -247,7 +247,7 @@ textarea {
 
   td {
     padding: 9px var(--spacing-10);
-    border-bottom: 1px solid rgba(51, 65, 85, 0.4);
+    border-bottom: 1px solid rgba(216, 225, 220, 0.4);
     color: var(--ink);
   }
 }
@@ -266,12 +266,12 @@ textarea {
 
   &.struct {
     color: var(--good);
-    background: rgba(74, 222, 128, 0.1);
+    background: rgba(181, 122, 78, 0.1);
   }
 
   &.llm {
     color: var(--gap);
-    background: rgba(251, 191, 36, 0.1);
+    background: rgba(166, 106, 46, 0.1);
   }
 }
 
@@ -294,7 +294,7 @@ textarea {
   font-size: var(--font-size-10);
   font-weight: var(--font-weight-bold);
   color: var(--graph);
-  background: rgba(96, 165, 250, 0.12);
+  background: rgba(181, 122, 78, 0.12);
   padding: 2px 8px;
   border-radius: 5px;
 }
@@ -320,17 +320,17 @@ textarea {
 
   &.h {
     color: var(--danger);
-    background: rgba(248, 113, 113, 0.1);
+    background: rgba(199, 107, 91, 0.1);
   }
 
   &.m {
     color: var(--gap);
-    background: rgba(251, 191, 36, 0.1);
+    background: rgba(166, 106, 46, 0.1);
   }
 
   &.l {
     color: var(--faint);
-    background: rgba(148, 163, 184, 0.1);
+    background: rgba(127, 140, 141, 0.1);
   }
 }
 
@@ -465,8 +465,8 @@ textarea {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #2563eb, #1d4ed8);
-  border: 1px solid #1d4ed8;
+  background: linear-gradient(135deg, #B57A4E, #8A5A3A);
+  border: 1px solid #8A5A3A;
   color: #f1f5f9;
   font-size: var(--font-size-12);
   font-weight: var(--font-weight-bold);

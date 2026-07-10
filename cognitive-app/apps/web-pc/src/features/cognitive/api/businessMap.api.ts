@@ -12,6 +12,8 @@ import type {
   BusinessMapLogicListContract,
   BusinessMapRelationListContract,
   BusinessMapSummaryContract,
+  CategoryDetailContract,
+  CategoryTreeContract,
   CognitionsGroupedContract,
   DataSourceContract,
   DataSourceSchemaContract,
@@ -498,4 +500,16 @@ export function getAiFoundationBindings(): Promise<BackendResult<AiBindingListCo
 /** F-05: GET /api/cognitive/ai-foundation/traces/today */
 export function getAiFoundationTracesToday(): Promise<BackendResult<AiTracesTodayContract>> {
   return requestJson<AiTracesTodayContract>('/api/cognitive/ai-foundation/traces/today')
+}
+
+// --- Category (分类) APIs ---
+
+/** CAT-01: GET /api/cognitive/categories */
+export function getCategoryTree(): Promise<BackendResult<CategoryTreeContract>> {
+  return requestJson<CategoryTreeContract>('/api/cognitive/categories')
+}
+
+/** CAT-02: GET /api/cognitive/categories/{id} */
+export function getCategoryDetail(catId: string): Promise<BackendResult<CategoryDetailContract>> {
+  return requestJson<CategoryDetailContract>(`/api/cognitive/categories/${encodeURIComponent(catId)}`)
 }

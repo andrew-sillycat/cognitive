@@ -127,8 +127,8 @@ function handleSaveAndRun() {
 
   &.active {
     color: var(--graph);
-    background: rgba(96, 165, 250, 0.1);
-    border-color: rgba(96, 165, 250, 0.3);
+    background: rgba(181, 122, 78, 0.1);
+    border-color: rgba(181, 122, 78, 0.3);
   }
 }
 

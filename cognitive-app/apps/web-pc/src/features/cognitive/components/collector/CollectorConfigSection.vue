@@ -39,7 +39,7 @@ const collapsed = ref(false)
   align-items: center;
   gap: var(--spacing-10);
   padding: 13px 18px;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  border-bottom: 1px solid rgba(127, 140, 141, 0.14);
   cursor: pointer;
   user-select: none;
 
@@ -52,7 +52,7 @@ const collapsed = ref(false)
   width: 22px;
   height: 22px;
   border-radius: 6px;
-  background: rgba(96, 165, 250, 0.14);
+  background: rgba(181, 122, 78, 0.14);
   color: var(--graph);
   font-size: var(--font-size-10);
   font-weight: var(--font-weight-bold);
@@ -77,12 +77,12 @@ const collapsed = ref(false)
 
   &.auto {
     color: var(--good);
-    background: rgba(74, 222, 128, 0.1);
+    background: rgba(181, 122, 78, 0.1);
   }
 
   &.rule {
     color: var(--gap);
-    background: rgba(251, 191, 36, 0.1);
+    background: rgba(166, 106, 46, 0.1);
   }
 
   &.sched {

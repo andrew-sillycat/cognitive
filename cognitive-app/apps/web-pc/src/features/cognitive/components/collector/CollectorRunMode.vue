@@ -186,8 +186,8 @@ function getDomainCount(name?: string) {
 
   &.active {
     color: var(--graph);
-    background: rgba(96, 165, 250, 0.1);
-    border-color: rgba(96, 165, 250, 0.3);
+    background: rgba(181, 122, 78, 0.1);
+    border-color: rgba(181, 122, 78, 0.3);
   }
 }
 
@@ -237,8 +237,8 @@ function getDomainCount(name?: string) {
 .dash-window {
   font-size: var(--font-size-10);
   color: var(--gap);
-  background: rgba(251, 191, 36, 0.08);
-  border: 1px solid rgba(251, 191, 36, 0.25);
+  background: rgba(166, 106, 46, 0.08);
+  border: 1px solid rgba(166, 106, 46, 0.25);
   border-radius: 999px;
   padding: 5px 12px;
   font-weight: var(--font-weight-bold);
@@ -283,8 +283,8 @@ function getDomainCount(name?: string) {
   }
 
   &.w {
-    background: #64748b;
-    box-shadow: 0 0 8px #64748b;
+    background: #8A847C;
+    box-shadow: 0 0 8px #8A847C;
   }
 }
 
@@ -338,7 +338,7 @@ function getDomainCount(name?: string) {
   align-items: center;
   gap: var(--spacing-8);
   padding: 7px 0;
-  border-bottom: 1px solid rgba(51, 65, 85, 0.4);
+  border-bottom: 1px solid rgba(216, 225, 220, 0.4);
   font-size: var(--font-size-12);
 
   &:last-child {
@@ -365,7 +365,7 @@ function getDomainCount(name?: string) {
   }
 
   &.w {
-    background: #64748b;
+    background: #8A847C;
   }
 }
 
@@ -440,7 +440,7 @@ function getDomainCount(name?: string) {
   white-space: nowrap;
 
   &:hover {
-    background: rgba(96, 165, 250, 0.06);
+    background: rgba(181, 122, 78, 0.06);
   }
 }
 
@@ -463,7 +463,7 @@ function getDomainCount(name?: string) {
   }
 
   &.w {
-    background: #64748b;
+    background: #8A847C;
   }
 }
 
@@ -501,7 +501,7 @@ function getDomainCount(name?: string) {
 
 .t-children {
   margin-left: 18px;
-  border-left: 1px dashed rgba(148, 163, 184, 0.2);
+  border-left: 1px dashed rgba(127, 140, 141, 0.2);
   padding-left: 4px;
 
   &.collapsed {
@@ -552,8 +552,8 @@ function getDomainCount(name?: string) {
 .ro-note {
   font-size: var(--font-size-10);
   color: var(--muted);
-  background: rgba(148, 163, 184, 0.06);
-  border: 1px solid rgba(148, 163, 184, 0.16);
+  background: rgba(127, 140, 141, 0.06);
+  border: 1px solid rgba(127, 140, 141, 0.16);
   border-radius: var(--radius-md);
   padding: 10px 13px;
   margin: 14px 0;
@@ -596,8 +596,8 @@ function getDomainCount(name?: string) {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #2563eb, #1d4ed8);
-  border: 1px solid #1d4ed8;
+  background: linear-gradient(135deg, #B57A4E, #8A5A3A);
+  border: 1px solid #8A5A3A;
   color: #f1f5f9;
   font-size: var(--font-size-12);
   font-weight: var(--font-weight-bold);

@@ -201,7 +201,7 @@
               v-for="(src, idx) in lineageData.sources"
               :key="src.key"
               :d="lineagePath(idx, lineageData.sources.length)"
-              stroke="#60a5fa"
+              stroke="#B57A4E"
               stroke-width="1.5"
               fill="none" />
             <circle
@@ -210,7 +210,7 @@
               :cx="lineageEndX(idx, lineageData.sources.length)"
               cy="48"
               r="3"
-              fill="#60a5fa" />
+              fill="#B57A4E" />
           </svg>
 
           <div class="lineage-sources">
@@ -770,7 +770,7 @@ onMounted(() => { void loadWorkbench() })
     gap: 4px;
     padding: 2px 7px;
     border-radius: 99px;
-    background: rgba(96, 165, 250, 0.1);
+    background: rgba(181, 122, 78, 0.1);
     color: var(--graph);
     font-size: 11px;
     font-weight: 600;
@@ -799,7 +799,7 @@ onMounted(() => { void loadWorkbench() })
   .semantic-cancel,
   .mini-edit,
   .semantic-actions button {
-    border: 1px solid rgba(96, 165, 250, 0.3);
+    border: 1px solid rgba(181, 122, 78, 0.3);
     border-radius: 7px;
     background: var(--panel);
     color: var(--graph);
@@ -823,9 +823,9 @@ onMounted(() => { void loadWorkbench() })
     gap: 6px;
     margin-top: 8px;
     padding: 8px 10px;
-    border: 1px solid rgba(96, 165, 250, 0.15);
+    border: 1px solid rgba(181, 122, 78, 0.15);
     border-radius: 12px;
-    background: rgba(30, 41, 59, 0.5);
+    background: rgba(255, 255, 255, 0.5);
   }
 
   .semantic-saving {
@@ -839,9 +839,9 @@ onMounted(() => { void loadWorkbench() })
     gap: 8px;
     margin: 8px 0;
     padding: 10px;
-    border: 1px dashed rgba(96, 165, 250, 0.25);
+    border: 1px dashed rgba(181, 122, 78, 0.25);
     border-radius: 10px;
-    background: rgba(96, 165, 250, 0.03);
+    background: rgba(181, 122, 78, 0.03);
   }
 
   .semantic-field {
@@ -869,7 +869,7 @@ onMounted(() => { void loadWorkbench() })
   .semantic-input {
     flex: 1;
     padding: 6px 8px;
-    border: 1px solid rgba(148, 163, 184, 0.15);
+    border: 1px solid rgba(127, 140, 141, 0.15);
     border-radius: 7px;
     color: var(--ink);
     font-size: 12px;
@@ -902,14 +902,14 @@ onMounted(() => { void loadWorkbench() })
   font-size: 12px;
   font-weight: 600;
 
-  &.good { background: rgba(74, 222, 128, 0.12); color: var(--good); }
+  &.good { background: rgba(181, 122, 78, 0.12); color: var(--good); }
 }
 
 .tabs {
   display: flex;
   align-items: center;
   margin-bottom: 20px;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+  border-bottom: 1px solid rgba(127, 140, 141, 0.15);
 }
 
 .tab {
@@ -929,7 +929,7 @@ onMounted(() => { void loadWorkbench() })
 .tab-action {
   margin-left: auto;
   padding: 7px 14px;
-  border: 1px solid rgba(96, 165, 250, 0.3);
+  border: 1px solid rgba(181, 122, 78, 0.3);
   border-radius: 8px;
   color: var(--graph);
   font-size: 12px;
@@ -937,7 +937,7 @@ onMounted(() => { void loadWorkbench() })
   cursor: pointer;
   transition: all 0.12s;
 
-  &:hover { background: var(--graph); color: #0a0f18; }
+  &:hover { background: var(--graph); color: #FAF9F6; }
 }
 
 /* Knowledge Cards */
@@ -945,7 +945,7 @@ onMounted(() => { void loadWorkbench() })
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border: 1px solid rgba(148, 163, 184, 0.15);
+  border: 1px solid rgba(127, 140, 141, 0.15);
   border-radius: 14px;
 }
 
@@ -955,11 +955,11 @@ onMounted(() => { void loadWorkbench() })
   align-items: center;
   gap: 10px;
   padding: 6px 16px;
-  background: rgba(96, 165, 250, 0.05);
-  border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+  background: rgba(181, 122, 78, 0.05);
+  border-bottom: 1px solid rgba(127, 140, 141, 0.15);
 
-  &.derived { background: rgba(96, 165, 250, 0.05); }
-  &.expert { background: rgba(245, 158, 11, 0.05); }
+  &.derived { background: rgba(181, 122, 78, 0.05); }
+  &.expert { background: rgba(166, 106, 46, 0.05); }
 }
 
 .kg-icon { font-size: 14px; }
@@ -971,14 +971,14 @@ onMounted(() => { void loadWorkbench() })
 .know-card {
   display: grid;
   grid-template-columns: 1fr 180px 200px;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+  border-bottom: 1px solid rgba(127, 140, 141, 0.1);
   background: var(--panel);
   transition: background 0.1s;
   min-height: 44px;
 
   &:last-child { border-bottom: none; }
-  &:hover { background: rgba(96, 165, 250, 0.03); }
-  &.expert { background: rgba(245, 158, 11, 0.03); &:hover { background: rgba(245, 158, 11, 0.06); } }
+  &:hover { background: rgba(181, 122, 78, 0.03); }
+  &.expert { background: rgba(166, 106, 46, 0.03); &:hover { background: rgba(166, 106, 46, 0.06); } }
 }
 
 .kc-center {
@@ -1003,9 +1003,9 @@ onMounted(() => { void loadWorkbench() })
 }
 
 .kc-key {
-  border: 1px solid rgba(148, 163, 184, 0.15);
+  border: 1px solid rgba(127, 140, 141, 0.15);
   border-radius: 5px;
-  background: rgba(148, 163, 184, 0.08);
+  background: rgba(127, 140, 141, 0.08);
   padding: 2px 6px;
   color: var(--muted);
   font-family: 'SF Mono', Menlo, monospace;
@@ -1025,13 +1025,13 @@ onMounted(() => { void loadWorkbench() })
 .kc-type-badge {
   padding: 1px 6px;
   border-radius: 4px;
-  background: rgba(148, 163, 184, 0.1);
+  background: rgba(127, 140, 141, 0.1);
   color: var(--muted);
   font-family: 'SF Mono', Menlo, monospace;
   font-size: 10px;
   font-weight: 600;
 
-  &.asset { background: rgba(96, 165, 250, 0.12); color: var(--graph); }
+  &.asset { background: rgba(181, 122, 78, 0.12); color: var(--graph); }
 }
 
 .kc-level-badge {
@@ -1040,12 +1040,12 @@ onMounted(() => { void loadWorkbench() })
   font-size: 10px;
   font-weight: 600;
 
-  &.instance { background: rgba(96, 165, 250, 0.1); color: var(--graph); }
-  &.type { background: rgba(245, 158, 11, 0.12); color: var(--source); }
+  &.instance { background: rgba(181, 122, 78, 0.1); color: var(--graph); }
+  &.type { background: rgba(166, 106, 46, 0.12); color: var(--source); }
 }
 
 .kc-alias-edit {
-  border: 1px dashed rgba(96, 165, 250, 0.3);
+  border: 1px dashed rgba(181, 122, 78, 0.3);
   border-radius: 99px;
   background: transparent;
   padding: 2px 7px;
@@ -1054,13 +1054,13 @@ onMounted(() => { void loadWorkbench() })
   font-weight: 700;
   cursor: pointer;
 
-  &:hover { background: rgba(96, 165, 250, 0.06); color: var(--graph); }
+  &:hover { background: rgba(181, 122, 78, 0.06); color: var(--graph); }
 }
 
 .kc-alias-input {
   width: 120px;
   padding: 2px 8px;
-  border: 1px solid rgba(96, 165, 250, 0.35);
+  border: 1px solid rgba(181, 122, 78, 0.35);
   border-radius: 7px;
   background: var(--panel);
   color: var(--ink);
@@ -1130,7 +1130,7 @@ onMounted(() => { void loadWorkbench() })
   margin-top: 6px;
   padding: 6px 10px;
   border-radius: 6px;
-  background: rgba(251, 191, 36, 0.08);
+  background: rgba(166, 106, 46, 0.08);
   color: var(--gap);
   font-size: 11px;
 }
@@ -1138,15 +1138,15 @@ onMounted(() => { void loadWorkbench() })
 .kc-expert-block {
   margin-top: 10px;
   padding-top: 10px;
-  border-top: 1px solid rgba(148, 163, 184, 0.1);
+  border-top: 1px solid rgba(127, 140, 141, 0.1);
 }
 
 .kc-expert-quote {
   padding: 10px 14px;
   margin-bottom: 8px;
-  border-left: 3px solid rgba(245, 158, 11, 0.4);
+  border-left: 3px solid rgba(166, 106, 46, 0.4);
   border-radius: 0 8px 8px 0;
-  background: rgba(245, 158, 11, 0.05);
+  background: rgba(166, 106, 46, 0.05);
 }
 
 .kc-quote-text { color: var(--ink); font-size: 13px; font-style: italic; line-height: 1.6; }
@@ -1160,7 +1160,7 @@ onMounted(() => { void loadWorkbench() })
   justify-content: center;
   gap: 4px;
   padding: 6px 14px;
-  border-left: 1px solid rgba(148, 163, 184, 0.08);
+  border-left: 1px solid rgba(127, 140, 141, 0.08);
 }
 
 .kc-source { color: var(--ink); font-size: 12px; font-weight: 600; }
@@ -1172,12 +1172,12 @@ onMounted(() => { void loadWorkbench() })
   border-radius: 99px;
   font-size: 10px;
 
-  &.sourced { background: rgba(74, 222, 128, 0.12); color: var(--good); }
-  &.derived { background: rgba(96, 165, 250, 0.12); color: var(--graph); }
-  &.declared { background: rgba(148, 163, 184, 0.1); color: var(--faint); }
-  &.none { background: rgba(248, 113, 113, 0.12); color: var(--danger); }
-  &.expert { background: rgba(245, 158, 11, 0.12); color: var(--source); }
-  &.file { background: rgba(96, 165, 250, 0.12); color: var(--graph); }
+  &.sourced { background: rgba(181, 122, 78, 0.12); color: var(--good); }
+  &.derived { background: rgba(181, 122, 78, 0.12); color: var(--graph); }
+  &.declared { background: rgba(127, 140, 141, 0.1); color: var(--faint); }
+  &.none { background: rgba(199, 107, 91, 0.12); color: var(--danger); }
+  &.expert { background: rgba(166, 106, 46, 0.12); color: var(--source); }
+  &.file { background: rgba(181, 122, 78, 0.12); color: var(--graph); }
 }
 
 /* Col 3: Synonyms */
@@ -1187,7 +1187,7 @@ onMounted(() => { void loadWorkbench() })
   align-content: center;
   gap: 5px;
   padding: 6px 12px;
-  border-left: 1px solid rgba(148, 163, 184, 0.08);
+  border-left: 1px solid rgba(127, 140, 141, 0.08);
 
   .syn-tag {
     display: inline-flex;
@@ -1197,9 +1197,9 @@ onMounted(() => { void loadWorkbench() })
     font-weight: 600;
     color: var(--graph);
     padding: 2px 7px;
-    border: 1px solid rgba(96, 165, 250, 0.15);
+    border: 1px solid rgba(181, 122, 78, 0.15);
     border-radius: 99px;
-    background: rgba(96, 165, 250, 0.05);
+    background: rgba(181, 122, 78, 0.05);
   }
 
   .syn-remove {
@@ -1223,17 +1223,17 @@ onMounted(() => { void loadWorkbench() })
     color: var(--graph);
     cursor: pointer;
     padding: 3px 8px;
-    border: 1px dashed rgba(96, 165, 250, 0.3);
+    border: 1px dashed rgba(181, 122, 78, 0.3);
     border-radius: 99px;
     background: transparent;
 
-    &:hover { background: rgba(96, 165, 250, 0.06); }
+    &:hover { background: rgba(181, 122, 78, 0.06); }
   }
 
   .syn-input {
     width: 88px;
     padding: 3px 8px;
-    border: 1px solid rgba(96, 165, 250, 0.35);
+    border: 1px solid rgba(181, 122, 78, 0.35);
     border-radius: 99px;
     background: var(--panel);
     color: var(--ink);
@@ -1258,9 +1258,9 @@ onMounted(() => { void loadWorkbench() })
   justify-content: space-between;
   gap: 12px;
   margin-bottom: 12px;
-  border: 1px solid rgba(74, 222, 128, 0.25);
+  border: 1px solid rgba(181, 122, 78, 0.25);
   border-radius: var(--radius-lg);
-  background: rgba(74, 222, 128, 0.05);
+  background: rgba(181, 122, 78, 0.05);
   color: var(--color-text-secondary);
   font-size: var(--font-size-12);
   padding: var(--spacing-10) var(--spacing-12);
@@ -1276,7 +1276,7 @@ onMounted(() => { void loadWorkbench() })
 .rel-card {
   padding: 14px 18px;
   margin-bottom: 10px;
-  border: 1px solid rgba(148, 163, 184, 0.15);
+  border: 1px solid rgba(127, 140, 141, 0.15);
   border-radius: 14px;
   background: var(--panel);
 }
@@ -1299,7 +1299,7 @@ onMounted(() => { void loadWorkbench() })
 .logic-card {
   padding: 14px 18px;
   margin-bottom: 10px;
-  border: 1px solid rgba(148, 163, 184, 0.15);
+  border: 1px solid rgba(127, 140, 141, 0.15);
   border-radius: 14px;
   background: var(--panel);
 }
@@ -1312,7 +1312,7 @@ onMounted(() => { void loadWorkbench() })
 .action-card {
   padding: 14px 18px;
   margin-bottom: 10px;
-  border: 1px solid rgba(148, 163, 184, 0.15);
+  border: 1px solid rgba(127, 140, 141, 0.15);
   border-radius: 14px;
   background: var(--panel);
 }
@@ -1335,11 +1335,11 @@ onMounted(() => { void loadWorkbench() })
 .supply-card {
   padding: 16px 18px;
   margin-bottom: 12px;
-  border: 1px solid rgba(148, 163, 184, 0.15);
+  border: 1px solid rgba(127, 140, 141, 0.15);
   border-radius: 14px;
   background: var(--panel);
 
-  &.pending-confirm { border-color: rgba(251, 191, 36, 0.3); }
+  &.pending-confirm { border-color: rgba(166, 106, 46, 0.3); }
 }
 
 .supply-head {
@@ -1355,11 +1355,11 @@ onMounted(() => { void loadWorkbench() })
 
 /* Lineage graph */
 .lineage-pk { display: flex; justify-content: center; margin-bottom: 12px; }
-.lineage-pk-node { display: flex; align-items: center; gap: 10px; padding: 10px 18px; border: 2px solid var(--graph); border-radius: 12px; background: linear-gradient(135deg, rgba(96, 165, 250, 0.12), rgba(96, 165, 250, 0.04)); box-shadow: 0 4px 16px rgba(96, 165, 250, 0.15); }
+.lineage-pk-node { display: flex; align-items: center; gap: 10px; padding: 10px 18px; border: 2px solid var(--graph); border-radius: 12px; background: linear-gradient(135deg, rgba(181, 122, 78, 0.12), rgba(181, 122, 78, 0.04)); box-shadow: 0 4px 16px rgba(181, 122, 78, 0.15); }
 .pk-star { font-size: 16px; }
 .pk-name { font: 700 14px/1 'SF Mono', Menlo, monospace; color: var(--graph); }
 .pk-type { font-size: 10px; color: var(--muted); }
 .lineage-lines { display: block; width: 100%; height: 50px; margin-bottom: 8px; }
 .lineage-sources { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-.supply-card.primary { border-color: rgba(96, 165, 250, 0.4); }
+.supply-card.primary { border-color: rgba(181, 122, 78, 0.4); }
 </style>

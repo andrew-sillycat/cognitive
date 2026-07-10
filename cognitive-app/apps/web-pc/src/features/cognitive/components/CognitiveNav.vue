@@ -1,20 +1,28 @@
 <template>
   <nav class="cognitive-nav" :aria-label="t('cognitive.nav.sidebarLabel')">
+    <!-- 治理总览 -->
+    <router-link
+      :to="{ name: 'CognitiveHome' }"
+      :class="['nav-item', { active: isActive('CognitiveHome') }]">
+      <span class="nav-icon" aria-hidden="true">⌂</span>
+      <span class="nav-label">{{ t('cognitive.nav.home') }}</span>
+    </router-link>
+
     <!-- 源域 -->
     <div class="nav-zone">
       <span class="nav-zone-label">{{ t('cognitive.nav.dataWorld') }}</span>
     </div>
     <router-link
-      :to="{ name: 'CognitiveGlossary' }"
-      :class="['nav-item', { active: isActive('CognitiveGlossary') }]">
-      <span class="nav-icon" aria-hidden="true">📖</span>
-      <span class="nav-label">{{ t('cognitive.nav.glossary') }}</span>
-    </router-link>
-    <router-link
       :to="{ name: 'CognitiveMetamodel' }"
       :class="['nav-item', { active: isActive('CognitiveMetamodel') }]">
       <span class="nav-icon" aria-hidden="true">⛁</span>
       <span class="nav-label">{{ t('cognitive.nav.dataSupply') }}</span>
+    </router-link>
+    <router-link
+      :to="{ name: 'CognitiveGlossary' }"
+      :class="['nav-item', { active: isActive('CognitiveGlossary') }]">
+      <span class="nav-icon" aria-hidden="true">📖</span>
+      <span class="nav-label">{{ t('cognitive.nav.glossary') }}</span>
     </router-link>
     <router-link
       :to="{ name: 'CognitiveMetaGovernance' }"
@@ -32,6 +40,12 @@
       :class="['nav-item', { active: isActive('CognitiveBusinessMap') }]">
       <span class="nav-icon" aria-hidden="true">◈</span>
       <span class="nav-label">{{ t('cognitive.nav.businessMap') }}</span>
+    </router-link>
+    <router-link
+      :to="{ name: 'CognitiveKnowledgePipeline' }"
+      :class="['nav-item', { active: isActive('CognitiveKnowledgePipeline') }]">
+      <span class="nav-icon" aria-hidden="true">⟳</span>
+      <span class="nav-label">{{ t('cognitive.nav.knowledgePipeline') }}</span>
     </router-link>
     <router-link
       :to="{ name: 'CognitiveLineage' }"

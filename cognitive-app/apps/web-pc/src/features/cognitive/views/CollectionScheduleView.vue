@@ -20,12 +20,7 @@
     </div>
 
     <!-- stats -->
-    <BackendGapState
-      v-if="statsResult.state === BackendStateEnum.Error"
-      :state="statsResult.state"
-      :message="statsResult.message"
-      @retry="loadStats" />
-    <section v-else class="stats">
+    <section class="stats">
       <div class="stat"><strong>{{ stats.sources }}</strong>{{ t('cognitive.harvestSchedule.statSources') }}</div>
       <div class="stat good"><strong>{{ stats.enabled }}</strong>{{ t('cognitive.harvestSchedule.statEnabled') }}</div>
       <div class="stat"><strong>{{ stats.cron }}</strong>{{ t('cognitive.harvestSchedule.statCron') }}</div>
@@ -56,16 +51,7 @@
         </div>
       </div>
       <div class="table-wrap">
-        <BackendGapState
-          v-if="schedulesResult.state === BackendStateEnum.Error"
-          :state="schedulesResult.state"
-          :message="schedulesResult.message"
-          @retry="loadSchedules" />
-        <BackendGapState
-          v-else-if="schedulesResult.state === BackendStateEnum.Gap"
-          :state="schedulesResult.state"
-          :message="schedulesResult.message" />
-        <table v-else class="sched-table">
+        <table class="sched-table">
           <thead>
             <tr>
               <th style="width:20%">{{ t('cognitive.harvestSchedule.colSource') }}</th>
@@ -117,8 +103,14 @@
                 </div>
               </td>
             </tr>
-            <tr v-if="!schedules.length && schedulesResult.state === BackendStateEnum.Ready">
-              <td colspan="8" class="empty-row">{{ t('cognitive.harvestSchedule.empty') }}</td>
+            <tr v-if="!schedules.length">
+              <td colspan="8" class="empty-row">
+                <div v-if="schedulesLoading" class="table-loading-inline">
+                  <div class="ap-spinner"></div>
+                  <span>采集调度加载中...</span>
+                </div>
+                <span v-else>{{ scheduleEmptyText }}</span>
+              </td>
             </tr>
           </tbody>
         </table>
@@ -139,6 +131,7 @@
           <select v-if="sourceOptions.length" v-model="draft.src_id" class="field-select" @change="onSourceChange">
             <option v-for="o in sourceOptions" :key="o.id" :value="o.id">{{ catIcon(o.category) }} {{ o.name }} · {{ o.type }}</option>
           </select>
+          <div v-else-if="sourcesLoading" class="no-source-hint">数据源加载中...</div>
           <div v-else class="no-source-hint">{{ t('cognitive.harvestSchedule.noSourceForNew') }}</div>
         </div>
         <div class="field-row">
@@ -246,7 +239,6 @@ import {
   triggerHarvestSchedule
 } from '../api/harvestSchedule.api'
 import type { HarvestScheduleItem, HarvestScheduleListParams, HarvestSchedulePayload, HarvestScheduleStats } from '../api/harvestSchedule.api'
-import BackendGapState from '../components/BackendGapState.vue'
 import ListPagination from '../components/ListPagination.vue'
 import { BackendStateEnum, type BackendResult, type DatasourceItemContract } from '../types'
 
@@ -256,12 +248,12 @@ const router = useRouter()
 
 // modal 深色主题覆盖（弹窗 teleport 到 body 脱离深色 provider，手动设深色背景）
 const modalThemeOverrides = {
-  color: '#1e293b',
-  textColor: '#e2e8f0',
-  borderColor: '#334155',
-  titleTextColor: '#e2e8f0',
-  closeIconColor: '#94a3b8',
-  closeIconColorHover: '#e2e8f0'
+  color: '#FFFFFF',
+  textColor: '#2E2E2E',
+  borderColor: '#E5DFD7',
+  titleTextColor: '#2E2E2E',
+  closeIconColor: '#6E6862',
+  closeIconColorHover: '#2E2E2E'
 }
 
 const subTabs = [
@@ -276,14 +268,23 @@ function goSubTab(routeName: string): void {
   void router.push({ name: routeName })
 }
 
-const statsResult = ref<BackendResult<HarvestScheduleStats>>({ state: BackendStateEnum.Gap, data: null, message: '' })
-const schedulesResult = ref<BackendResult<{ items: HarvestScheduleItem[]; total: number }>>({ state: BackendStateEnum.Gap, data: null, message: '' })
-const sourcesResult = ref<BackendResult<{ sources: DatasourceItemContract[] }>>({ state: BackendStateEnum.Gap, data: null, message: '' })
+const statsResult = ref<BackendResult<HarvestScheduleStats>>({ state: BackendStateEnum.Empty, data: null, message: '' })
+const schedulesResult = ref<BackendResult<{ items: HarvestScheduleItem[]; total: number }>>({ state: BackendStateEnum.Empty, data: null, message: '' })
+const sourcesResult = ref<BackendResult<{ sources: DatasourceItemContract[] }>>({ state: BackendStateEnum.Empty, data: null, message: '' })
+const schedulesLoading = ref(true)
+const sourcesLoading = ref(true)
+let statsRequestSeq = 0
+let schedulesRequestSeq = 0
+let sourcesRequestSeq = 0
 
 const stats = computed<HarvestScheduleStats>(() => statsResult.value.data ?? { sources: 0, enabled: 0, cron: 0, event_or_manual: 0, today: 0 })
 const schedules = computed<HarvestScheduleItem[]>(() => schedulesResult.value.data?.items ?? [])
 const schedulesTotal = computed(() => schedulesResult.value.data?.total ?? 0)
 const sourceOptions = computed<DatasourceItemContract[]>(() => sourcesResult.value.data?.sources ?? [])
+const scheduleEmptyText = computed(() => {
+  if (schedulesResult.value.state === BackendStateEnum.Error) return '暂时没有拿到调度数据，可稍后刷新或先新建调度'
+  return '暂无采集调度任务，可先新建调度'
+})
 
 const searchQ = ref('')
 const filterF = ref<'all' | 'cron' | 'event' | 'manual' | 'off'>('all')
@@ -401,7 +402,7 @@ async function saveSchedule(): Promise<void> {
     await loadSchedules()
     await loadStats()
   } else if (res.state === BackendStateEnum.Gap) {
-    message.warning('后端接口尚未实现（Gap）')
+    message.warning('当前功能暂不可用')
   } else {
     message.error(res.message || '保存失败')
   }
@@ -414,7 +415,7 @@ async function runNow(s: HarvestScheduleItem): Promise<void> {
   if (res.state === BackendStateEnum.Ready) {
     message.success(t('cognitive.harvestSchedule.runTriggered'))
   } else if (res.state === BackendStateEnum.Gap) {
-    message.warning('后端接口尚未实现（Gap）')
+    message.warning('当前功能暂不可用')
   } else {
     message.error(res.message || '触发失败')
   }
@@ -428,7 +429,7 @@ async function toggleEnable(s: HarvestScheduleItem): Promise<void> {
     await loadStats()
     await loadSchedules()
   } else if (res.state === BackendStateEnum.Gap) {
-    message.warning('后端接口尚未实现（Gap）')
+    message.warning('当前功能暂不可用')
   } else {
     message.error(res.message || '操作失败')
   }
@@ -467,13 +468,29 @@ function statusText(s: HarvestScheduleItem): string {
 
 // ── loaders ──
 async function loadStats(): Promise<void> {
-  statsResult.value = (await getHarvestScheduleStats()) as BackendResult<HarvestScheduleStats>
+  const seq = ++statsRequestSeq
+  const result = (await getHarvestScheduleStats()) as BackendResult<HarvestScheduleStats>
+  if (seq === statsRequestSeq) {
+    statsResult.value = result
+  }
 }
 async function loadSchedules(): Promise<void> {
-  schedulesResult.value = (await getHarvestSchedules(listParams.value)) as BackendResult<{ items: HarvestScheduleItem[]; total: number }>
+  const seq = ++schedulesRequestSeq
+  schedulesLoading.value = true
+  const result = (await getHarvestSchedules(listParams.value)) as BackendResult<{ items: HarvestScheduleItem[]; total: number }>
+  if (seq === schedulesRequestSeq) {
+    schedulesResult.value = result
+    schedulesLoading.value = false
+  }
 }
 async function loadSources(): Promise<void> {
-  sourcesResult.value = (await getDatasourcesList('all') as BackendResult<{ sources: DatasourceItemContract[] }>)
+  const seq = ++sourcesRequestSeq
+  sourcesLoading.value = true
+  const result = (await getDatasourcesList('all') as BackendResult<{ sources: DatasourceItemContract[] }>)
+  if (seq === sourcesRequestSeq) {
+    sourcesResult.value = result
+    sourcesLoading.value = false
+  }
 }
 
 onMounted(() => {
@@ -491,36 +508,35 @@ onMounted(() => {
   p { font-size: 12px; color: var(--muted); max-width: 780px; line-height: 1.7; margin-top: 6px; margin-bottom: 0; }
 }
 
-.sub-tabs { display: flex; gap: 0; border-bottom: 2px solid rgba(148, 163, 184, 0.14); margin-bottom: 18px; }
+.sub-tabs { display: flex; gap: 0; border-bottom: 2px solid rgba(127, 140, 141, 0.14); margin-bottom: 18px; }
 .sub-tab { padding: 10px 18px; border: 0; background: none; color: var(--muted); font-size: 13px; font-weight: 700; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -2px; font-family: inherit; transition: color 0.12s;
   &:hover { color: var(--graph); }
   &.active { color: var(--graph); border-bottom-color: var(--graph); }
 }
 
 /* stats — 横向 1 行紧凑式，对齐数据注册页 summary-bar */
-.stats { display: flex; align-items: center; gap: 16px; padding: 14px 20px; border-radius: 12px; background: var(--panel); border: 1px solid rgba(148, 163, 184, 0.1); margin-bottom: 20px; flex-wrap: wrap; }
+.stats { display: flex; align-items: center; gap: 16px; padding: 14px 20px; border-radius: 12px; background: var(--panel); border: 1px solid rgba(127, 140, 141, 0.1); margin-bottom: 20px; flex-wrap: wrap; }
 .stat { font-size: 13px; color: var(--muted); white-space: nowrap;
   strong { font-size: 18px; font-weight: 800; color: var(--ink); margin-right: 4px; }
   &.good strong { color: var(--good); }
   &.warn strong { color: var(--gap); }
 }
-
 /* toolbar */
 .toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
 .filter-input { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; color: var(--ink); font-size: 12px; padding: 8px 12px; font-family: inherit; outline: none; min-width: 220px; transition: 0.12s;
   &:focus { border-color: var(--graph); }
 }
 .filter-chip { font-size: 11px; font-weight: 700; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--faint); cursor: pointer; transition: 0.12s; white-space: nowrap;
-  &:hover { color: var(--ink); border-color: rgba(96, 165, 250, 0.3); }
-  &.active { background: rgba(96, 165, 250, 0.1); border-color: rgba(96, 165, 250, 0.3); color: var(--graph); }
+  &:hover { color: var(--ink); border-color: rgba(181, 122, 78, 0.3); }
+  &.active { background: rgba(181, 122, 78, 0.1); border-color: rgba(181, 122, 78, 0.3); color: var(--graph); }
 }
 .filter-count { font-size: 11px; color: var(--faint); }
 
 /* buttons */
 .btn { border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--muted); font-size: 12px; font-weight: 800; padding: 8px 13px; cursor: pointer; font-family: inherit; white-space: nowrap;
   &:hover { border-color: var(--graph); color: var(--graph); }
-  &.primary { background: linear-gradient(135deg, #2563eb, #1d4ed8); border-color: #1d4ed8; color: #f1f5f9;
-    &:hover { opacity: 0.9; color: #f1f5f9; border-color: #1d4ed8; } }
+  &.primary { background: linear-gradient(135deg, #B57A4E, #8A5A3A); border-color: #8A5A3A; color: #f1f5f9;
+    &:hover { opacity: 0.9; color: #f1f5f9; border-color: #8A5A3A; } }
   &.sm { padding: 5px 9px; font-size: 11px; }
   &:disabled { opacity: 0.5; cursor: not-allowed; }
 }
@@ -531,29 +547,31 @@ onMounted(() => {
 .panel-title { font-size: 12px; font-weight: 900; color: var(--ink); }
 .panel-note { font-size: 10px; color: var(--faint); margin-top: 2px; }
 .table-wrap { overflow-x: auto; }
+.table-loading-inline { display: inline-flex; align-items: center; justify-content: center; gap: 10px; color: var(--muted); font-size: 12px; }
+.ap-spinner { width: 18px; height: 18px; border: 2px solid rgba(127, 140, 141, 0.14); border-top-color: var(--graph); border-radius: 50%; animation: spin 0.8s linear infinite; }
 .sched-table { width: 100%; border-collapse: collapse;
   th { text-align: left; padding: 10px 14px; font-size: 10px; font-weight: 900; color: var(--faint); text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid var(--line); background: rgba(255, 255, 255, 0.02); white-space: nowrap; }
-  td { padding: 11px 14px; border-bottom: 1px solid rgba(51, 65, 85, 0.45); font-size: 12px; vertical-align: middle; }
+  td { padding: 11px 14px; border-bottom: 1px solid rgba(216, 225, 220, 0.45); font-size: 12px; vertical-align: middle; }
   tbody tr:last-child td { border-bottom: none; }
-  tbody tr:hover { background: rgba(96, 165, 250, 0.04); }
+  tbody tr:hover { background: rgba(181, 122, 78, 0.04); }
 }
 .src-cell { display: flex; align-items: center; gap: 8px; }
 .src-ico { font-size: 14px; }
 .src-name { font-weight: 800; color: var(--ink); }
 .src-host { font-size: 10px; color: var(--faint); font-family: 'SF Mono', Menlo, monospace; display: block; margin-top: 2px; }
 .task-name { font-weight: 700; color: var(--ink); }
-.task-type { font-size: 9px; font-weight: 800; font-family: 'SF Mono', Menlo, monospace; color: var(--graph); background: rgba(96, 165, 250, 0.1); padding: 2px 7px; border-radius: 4px; display: inline-block; margin-top: 3px; }
+.task-type { font-size: 9px; font-weight: 800; font-family: 'SF Mono', Menlo, monospace; color: var(--graph); background: rgba(181, 122, 78, 0.1); padding: 2px 7px; border-radius: 4px; display: inline-block; margin-top: 3px; }
 .mode { font-size: 10px; font-weight: 900; border-radius: 999px; padding: 3px 10px; white-space: nowrap;
-  &.cron { background: rgba(74, 222, 128, 0.12); color: var(--good); }
+  &.cron { background: rgba(181, 122, 78, 0.12); color: var(--good); }
   &.event { background: rgba(167, 139, 250, 0.14); color: #a78bfa; }
-  &.manual { background: rgba(251, 191, 36, 0.14); color: var(--gap); }
+  &.manual { background: rgba(166, 106, 46, 0.14); color: var(--gap); }
 }
 .cron-val { font-family: 'SF Mono', Menlo, monospace; font-size: 11px; color: var(--graph); }
 .event-val { font-size: 11px; color: #a78bfa; }
 .dash { color: var(--faint); }
 .incr-tag { font-size: 10px; font-weight: 700; padding: 3px 9px; border-radius: 6px;
-  &.full { background: rgba(148, 163, 184, 0.14); color: var(--muted); }
-  &.inc { background: rgba(96, 165, 250, 0.1); color: var(--graph); }
+  &.full { background: rgba(127, 140, 141, 0.14); color: var(--muted); }
+  &.inc { background: rgba(181, 122, 78, 0.1); color: var(--graph); }
 }
 .status-cell { display: flex; align-items: center; gap: 6px; font-size: 11px; }
 .sdot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0;
@@ -563,7 +581,7 @@ onMounted(() => {
 }
 .next-cell { font-family: 'SF Mono', Menlo, monospace; font-size: 11px; color: var(--ink); }
 .row-acts { display: flex; gap: 5px; justify-content: flex-end; }
-.empty-row td { padding: 48px 14px; text-align: center; color: var(--faint); font-size: 13px; }
+.empty-row { padding: 48px 14px; text-align: center; color: var(--faint); font-size: 13px; }
 
 /* modal body */
 .modal-body { display: flex; flex-direction: column; gap: 0; }
@@ -579,21 +597,21 @@ onMounted(() => {
 .seg { display: flex; gap: 4px; background: var(--paper); border: 1px solid var(--line); border-radius: 9px; padding: 3px; }
 .seg-opt { flex: 1; text-align: center; padding: 8px 4px; font-size: 11px; font-weight: 700; color: var(--faint); border-radius: 6px; cursor: pointer; transition: 0.12s;
   &:hover { color: var(--ink); }
-  &.active { background: rgba(96, 165, 250, 0.14); color: var(--graph); }
+  &.active { background: rgba(181, 122, 78, 0.14); color: var(--graph); }
 }
 .cron-presets { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 6px; }
 .cron-chip { font-size: 10px; font-weight: 700; padding: 4px 9px; border-radius: 6px; border: 1px solid var(--line); background: var(--paper); color: var(--faint); cursor: pointer; transition: 0.12s;
-  &:hover { border-color: rgba(96, 165, 250, 0.3); color: var(--ink); }
-  &.active { border-color: var(--graph); background: rgba(96, 165, 250, 0.1); color: var(--graph); }
+  &:hover { border-color: rgba(181, 122, 78, 0.3); color: var(--ink); }
+  &.active { border-color: var(--graph); background: rgba(181, 122, 78, 0.1); color: var(--graph); }
 }
 .range-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
 .range-item { display: flex; align-items: center; gap: 7px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); cursor: pointer; transition: 0.12s; font-size: 11px;
-  &:hover { border-color: rgba(96, 165, 250, 0.3); }
-  &.checked { border-color: var(--graph); background: rgba(96, 165, 250, 0.08); }
+  &:hover { border-color: rgba(181, 122, 78, 0.3); }
+  &.checked { border-color: var(--graph); background: rgba(181, 122, 78, 0.08); }
   input { accent-color: var(--graph); }
   span { font-family: 'SF Mono', Menlo, monospace; font-size: 10px; color: var(--graph); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
-.toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 9px 0; border-top: 1px solid rgba(51, 65, 85, 0.4);
+.toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 9px 0; border-top: 1px solid rgba(216, 225, 220, 0.4);
   &:first-child { border-top: none; }
 }
 .toggle-label { font-size: 12px; font-weight: 700; color: var(--ink);
@@ -607,6 +625,7 @@ onMounted(() => {
 .manual-hint { font-size: 11px; color: var(--faint); padding: 6px 0; line-height: 1.7; }
 .no-source-hint { font-size: 11px; color: var(--gap); padding: 8px 0; }
 .modal-foot { display: flex; gap: 8px; justify-content: flex-end; }
+@keyframes spin { to { transform: rotate(360deg); } }
 
 /* warning */
 </style>
@@ -615,23 +634,23 @@ onMounted(() => {
 /* 采集调度新建弹窗深色覆盖（modal teleport 到 body，需全局样式） */
 .sched-modal.n-card,
 .sched-modal .n-card {
-  background-color: #1e293b !important;
-  color: #e2e8f0 !important;
-  border: 1px solid #334155 !important;
+  background-color: #FFFFFF !important;
+  color: #2E2E2E !important;
+  border: 1px solid #E5DFD7 !important;
 }
 .sched-modal .n-card-header,
 .sched-modal .n-card-header__main {
-  color: #e2e8f0 !important;
+  color: #2E2E2E !important;
 }
 .sched-modal .n-card-header {
-  border-bottom: 1px solid #334155 !important;
+  border-bottom: 1px solid #E5DFD7 !important;
 }
 .sched-modal .n-card__footer {
-  border-top: 1px solid #334155 !important;
+  border-top: 1px solid #E5DFD7 !important;
 }
 .sched-modal .n-base-selection-label,
 .sched-modal .n-base-selection-input {
-  background-color: #0f172a !important;
-  color: #e2e8f0 !important;
+  background-color: #F3EFEA !important;
+  color: #2E2E2E !important;
 }
 </style>

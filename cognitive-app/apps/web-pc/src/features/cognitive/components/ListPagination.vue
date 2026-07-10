@@ -126,8 +126,8 @@ function changeSize(size: number): void {
   }
 
   &.active {
-    background: rgba(96, 165, 250, 0.16);
-    border-color: rgba(96, 165, 250, 0.5);
+    background: rgba(181, 122, 78, 0.16);
+    border-color: rgba(181, 122, 78, 0.5);
     color: var(--graph);
   }
 

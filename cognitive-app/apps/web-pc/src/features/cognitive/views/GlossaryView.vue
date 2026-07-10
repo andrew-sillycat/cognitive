@@ -353,6 +353,66 @@
       </section>
     </div>
 
+    <!-- ── 分类 (只读 · 消费知识建模 CategoryDef) ── -->
+    <div v-show="activeTab === GlossaryTabEnum.Category" class="pane">
+      <div class="pane-head">
+        <div>
+          <h2 class="pane-title">{{ t('cognitive.glossary.categoryPaneTitle') }}</h2>
+          <p class="pane-sub">{{ t('cognitive.glossary.categoryPaneSubtitle') }}</p>
+        </div>
+      </div>
+      <div class="layout cat-layout">
+        <aside class="panel cat-tree">
+          <div class="panel-head-row">
+            <span>{{ t('cognitive.glossary.catTreeTitle') }}</span>
+            <span class="cat-readonly-tag">{{ t('cognitive.glossary.readonly') }}</span>
+          </div>
+          <div class="panel-body cat-body">
+            <BackendGapState
+              v-if="categoryResult.state === BackendStateEnum.Error"
+              :state="categoryResult.state"
+              :message="categoryResult.message"
+              @retry="loadCategories" />
+            <BackendGapState
+              v-else-if="categoryResult.state === BackendStateEnum.Gap"
+              :state="categoryResult.state"
+              :message="categoryResult.message" />
+            <template v-else-if="categoryResult.data?.nodes">
+              <template v-for="node in categoryResult.data.nodes" :key="node.key">
+                <div
+                  :class="['cat-node', { active: selectedCatKey === node.key }]"
+                  @click="selectedCatKey = node.key">
+                  <span class="cat-node-label">{{ node.label }}</span>
+                  <span class="cnt">{{ node.count }}</span>
+                </div>
+                <div
+                  v-for="child in node.children"
+                  :key="child.key"
+                  :class="['cat-node', 'child', { active: selectedCatKey === child.key }]"
+                  @click="selectedCatKey = child.key">
+                  <span class="cat-node-label">{{ child.label }}</span>
+                  <span class="cnt">{{ child.count }}</span>
+                </div>
+              </template>
+            </template>
+            <div v-else class="empty-hint">{{ t('cognitive.glossary.empty') }}</div>
+          </div>
+        </aside>
+        <section class="panel cat-detail-panel">
+          <div class="cat-detail-body">
+            <BackendGapState
+              v-if="!selectedCatKey"
+              :state="BackendStateEnum.Empty"
+              :message="t('cognitive.glossary.catSelectHint')" />
+            <BackendGapState
+              v-else
+              :state="BackendStateEnum.Gap"
+              :message="t('cognitive.glossary.categoryDetailGap')" />
+          </div>
+        </section>
+      </div>
+    </div>
+
     <!-- ── 新建领域弹窗 ── -->
     <n-modal v-model:show="domainModalVisible" preset="card" :title="t('cognitive.glossary.createDomain')" style="width: 420px">
       <div class="modal-form">
@@ -412,6 +472,7 @@ import {
   createGlossaryDictEntry,
   createGlossaryDomain,
   createGlossaryTerm,
+  getGlossaryCategories,
   getGlossaryDictionaries,
   getGlossaryDictionaryEntries,
   getGlossaryDomains,
@@ -487,6 +548,18 @@ interface DomainsData {
   total: number
 }
 
+interface CategoryNode {
+  key: string
+  label: string
+  count: number
+  children?: CategoryNode[]
+}
+
+interface CategoriesData {
+  total: number
+  nodes: CategoryNode[] | null
+}
+
 // ── 编辑行类型 ───────────────────────────────────────────────────────────────
 
 interface TermRow {
@@ -523,10 +596,12 @@ const synonymsResult = ref<BackendResult<{ items: SynonymItem[] }>>({ state: Bac
 const dictionariesResult = ref<BackendResult<{ items: DictionaryItem[] }>>({ state: BackendStateEnum.Gap, data: null, message: '' })
 const dictEntriesResult = ref<BackendResult<DictEntriesData>>({ state: BackendStateEnum.Empty, data: null, message: '' })
 const domainsResult = ref<BackendResult<DomainsData>>({ state: BackendStateEnum.Gap, data: null, message: '' })
+const categoryResult = ref<BackendResult<CategoriesData>>({ state: BackendStateEnum.Gap, data: null, message: '' })
 
 const activeTab = ref<GlossaryTab>(GlossaryTabEnum.Overview)
 const selectedDictKey = ref('')
 const selectedDomainKey = ref('')
+const selectedCatKey = ref('')
 const termSearch = ref('')
 const synSearch = ref('')
 
@@ -618,7 +693,7 @@ async function submitDomain(): Promise<void> {
     void loadDomains()
     void loadStats()
   } else if (res.state === BackendStateEnum.Gap) {
-    message.warning('后端接口尚未实现（Gap）')
+    message.warning('当前功能暂不可用')
   } else {
     message.error(res.message || '创建失败')
   }
@@ -631,7 +706,8 @@ const tabs: { key: GlossaryTab; label: string }[] = [
   { key: GlossaryTabEnum.Term, label: 'cognitive.glossary.tabTerm' },
   { key: GlossaryTabEnum.Synonym, label: 'cognitive.glossary.tabSynonym' },
   { key: GlossaryTabEnum.Dictionary, label: 'cognitive.glossary.tabDictionary' },
-  { key: GlossaryTabEnum.Domain, label: 'cognitive.glossary.tabDomain' }
+  { key: GlossaryTabEnum.Domain, label: 'cognitive.glossary.tabDomain' },
+  { key: GlossaryTabEnum.Category, label: 'cognitive.glossary.tabCategory' }
 ]
 
 // ── Helpers ──────────────────────────────────────────────────────────────────
@@ -669,7 +745,7 @@ async function commitNewTerm(): Promise<void> {
     termOffset.value = 0
     await loadTerms()
   } else if (res.state === BackendStateEnum.Gap) {
-    message.warning('后端接口尚未实现（Gap）')
+    message.warning('当前功能暂不可用')
   } else {
     message.error(res.message || '创建失败')
   }
@@ -741,7 +817,7 @@ async function commitNewEntry(): Promise<void> {
     entryOffset.value = 0
     await onSelectDict(selectedDictKey.value)
   } else if (res.state === BackendStateEnum.Gap) {
-    message.warning('后端字典值写入接口尚未实现（Gap）')
+    message.warning('当前功能暂不可用')
   } else {
     message.error(res.message || '创建失败')
   }
@@ -776,7 +852,7 @@ async function handleImportDictionary(): Promise<void> {
     void loadDictionaries()
     void loadStats()
   } else if (res.state === BackendStateEnum.Gap) {
-    message.warning('后端接口尚未实现（Gap）')
+    message.warning('当前功能暂不可用')
   } else {
     message.error(res.message || '导入失败')
   }
@@ -823,6 +899,10 @@ async function loadDomains(): Promise<void> {
   domainsResult.value = (await getGlossaryDomains()) as BackendResult<DomainsData>
 }
 
+async function loadCategories(): Promise<void> {
+  categoryResult.value = (await getGlossaryCategories()) as BackendResult<CategoriesData>
+}
+
 async function onSelectDict(key: string): Promise<void> {
   selectedDictKey.value = key
   const res = (await getGlossaryDictionaryEntries(key)) as BackendResult<DictEntriesData>
@@ -850,6 +930,7 @@ onMounted(() => {
   void loadSynonyms()
   void loadDictionaries()
   void loadDomains()
+  void loadCategories()
 })
 </script>
 
@@ -935,8 +1016,8 @@ onMounted(() => {
   }
 
   &.primary {
-    background: linear-gradient(135deg, #2563eb, #1d4ed8);
-    border-color: #1d4ed8;
+    background: linear-gradient(135deg, #B57A4E, #8A5A3A);
+    border-color: #8A5A3A;
     color: #f1f5f9;
 
     &:hover {
@@ -986,8 +1067,8 @@ onMounted(() => {
   transition: border-color 0.12s, background 0.12s;
 
   &:hover {
-    border-color: rgba(96, 165, 250, 0.45);
-    background: rgba(96, 165, 250, 0.05);
+    border-color: rgba(181, 122, 78, 0.45);
+    background: rgba(181, 122, 78, 0.05);
   }
 }
 
@@ -1028,8 +1109,8 @@ onMounted(() => {
   transition: border-color 0.12s, background 0.12s;
 
   &:hover {
-    border-color: rgba(251, 191, 36, 0.45);
-    background: rgba(251, 191, 36, 0.04);
+    border-color: rgba(166, 106, 46, 0.45);
+    background: rgba(166, 106, 46, 0.04);
   }
 }
 
@@ -1052,6 +1133,9 @@ onMounted(() => {
 
 .dict-layout { grid-template-columns: 200px minmax(0, 1fr); }
 .cat-layout { grid-template-columns: 300px minmax(0, 1fr); }
+.cat-detail-panel { padding: 0; }
+.cat-detail-body { padding: 18px 20px; min-height: 300px; }
+.cat-readonly-tag { font-size: 10px; color: var(--faint); font-weight: 600; }
 
 /* ── Panel ── */
 .panel {
@@ -1105,7 +1189,7 @@ onMounted(() => {
   outline: none;
 
   &::placeholder { color: var(--faint); }
-  &:focus { border-color: rgba(96, 165, 250, 0.5); }
+  &:focus { border-color: rgba(181, 122, 78, 0.5); }
 }
 
 /* ── Edit table ── */
@@ -1127,19 +1211,19 @@ onMounted(() => {
 
   td {
     padding: 8px 10px;
-    border-bottom: 1px solid rgba(51, 65, 85, 0.5);
+    border-bottom: 1px solid rgba(216, 225, 220, 0.5);
     vertical-align: middle;
   }
 
   tr.new-row {
-    background: rgba(96, 165, 250, 0.06);
+    background: rgba(181, 122, 78, 0.06);
 
-    td { border-bottom: 2px solid rgba(96, 165, 250, 0.3); }
+    td { border-bottom: 2px solid rgba(181, 122, 78, 0.3); }
   }
 
-  tr.data-row:hover td { background: rgba(96, 165, 250, 0.04); }
+  tr.data-row:hover td { background: rgba(181, 122, 78, 0.04); }
 
-  tr.editing td:not(.ops) { background: rgba(96, 165, 250, 0.06); }
+  tr.editing td:not(.ops) { background: rgba(181, 122, 78, 0.06); }
 }
 
 .cell-text {
@@ -1197,7 +1281,7 @@ onMounted(() => {
   padding: 2px 0;
 
   &::placeholder { color: var(--faint); font-style: italic; }
-  &:focus { background: rgba(96, 165, 250, 0.1); border-radius: 4px; padding: 2px 6px; margin: 0 -6px; }
+  &:focus { background: rgba(181, 122, 78, 0.1); border-radius: 4px; padding: 2px 6px; margin: 0 -6px; }
 
   &.code-input { font-family: 'SF Mono', Menlo, monospace; color: var(--graph); }
 }
@@ -1210,11 +1294,11 @@ onMounted(() => {
   padding: 3px 9px;
   font-size: 10px;
   font-weight: 700;
-  background: rgba(96, 165, 250, 0.12);
+  background: rgba(181, 122, 78, 0.12);
   color: var(--graph);
 
   &.alias {
-    background: rgba(148, 163, 184, 0.14);
+    background: rgba(127, 140, 141, 0.14);
     color: var(--muted);
   }
 }
@@ -1240,13 +1324,13 @@ onMounted(() => {
   &:hover {
     border-color: var(--graph);
     color: var(--graph);
-    background: rgba(96, 165, 250, 0.08);
+    background: rgba(181, 122, 78, 0.08);
   }
 
   &.del:hover {
     border-color: var(--danger);
     color: var(--danger);
-    background: rgba(248, 113, 113, 0.08);
+    background: rgba(199, 107, 91, 0.08);
   }
 }
 
@@ -1273,7 +1357,7 @@ onMounted(() => {
   transition: background 0.1s, color 0.1s;
 
   &:hover, &.active {
-    background: rgba(96, 165, 250, 0.08);
+    background: rgba(181, 122, 78, 0.08);
     color: var(--ink);
   }
 
@@ -1308,8 +1392,8 @@ onMounted(() => {
 }
 
 .d-primary {
-  border-color: rgba(96, 165, 250, 0.4);
-  background: rgba(96, 165, 250, 0.05);
+  border-color: rgba(181, 122, 78, 0.4);
+  background: rgba(181, 122, 78, 0.05);
 }
 
 .d-label {
@@ -1340,10 +1424,10 @@ onMounted(() => {
 /* ── Footer ── */
 .footer-note {
   margin-top: 14px;
-  border: 1px solid rgba(96, 165, 250, 0.25);
+  border: 1px solid rgba(181, 122, 78, 0.25);
   border-radius: 12px;
   padding: 11px 13px;
-  background: rgba(96, 165, 250, 0.07);
+  background: rgba(181, 122, 78, 0.07);
   color: var(--muted);
   font-size: 12px;
   line-height: 1.7;

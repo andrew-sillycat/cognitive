@@ -27,18 +27,16 @@
 
     <!-- Summary bar -->
     <div class="summary-bar">
-      <template v-if="summary">
-        <div class="sum-stat"><strong>{{ summary.total }}</strong> RAW 来源</div>
-        <div class="sum-stat good"><strong>{{ summary.healthy }}</strong> 正常</div>
-        <div v-if="summary.error" class="sum-stat danger"><strong>{{ summary.error }}</strong> 异常</div>
-        <div v-if="summary.pending" class="sum-stat warn"><strong>{{ summary.pending }}</strong> 待接入</div>
-        <div class="sum-sep"></div>
-        <div class="sum-stat"><strong>{{ summary.total_fields }}</strong> 字段</div>
-        <div class="sum-progress">
-          <div class="bar"><div class="bar-fill" :style="{ width: summary.mapped_percent + '%' }"></div></div>
-          <div class="bar-label">已关联 {{ summary.mapped_fields }}/{{ summary.total_fields }} · {{ summary.mapped_percent }}%</div>
-        </div>
-      </template>
+      <div class="sum-stat"><strong>{{ summaryView.total }}</strong> RAW 来源</div>
+      <div class="sum-stat good"><strong>{{ summaryView.healthy }}</strong> 正常</div>
+      <div class="sum-stat danger"><strong>{{ summaryView.error }}</strong> 异常</div>
+      <div class="sum-stat warn"><strong>{{ summaryView.pending }}</strong> 待接入</div>
+      <div class="sum-sep"></div>
+      <div class="sum-stat"><strong>{{ summaryView.total_fields }}</strong> 字段</div>
+      <div class="sum-progress">
+        <div class="bar"><div class="bar-fill" :style="{ width: summaryView.mapped_percent + '%' }"></div></div>
+        <div class="bar-label">已关联 {{ summaryView.mapped_fields }}/{{ summaryView.total_fields }} · {{ summaryView.mapped_percent }}%</div>
+      </div>
     </div>
 
     <!-- Pending draft assets — only shown when drafts exist -->
@@ -124,7 +122,12 @@
             @click="selectSource(src.id)">
             <div class="src-card-head">
               <span class="src-card-name">{{ src.name }}</span>
-              <span :class="['src-type-badge', src.category]">{{ src.type }}</span>
+              <div class="src-card-head-right">
+                <span :class="['src-type-badge', src.category]">{{ src.type }}</span>
+                <n-dropdown trigger="click" placement="bottom-end" :options="srcActionOptions" @select="(key: string) => onSrcAction(key, src)">
+                  <n-button size="tiny" quaternary class="src-more-btn" @click.stop>⋯</n-button>
+                </n-dropdown>
+              </div>
             </div>
             <div v-if="src.host" class="src-card-host">{{ src.host }}</div>
             <div class="src-card-stats">{{ src.object_count }} {{ objectLabel(src.category) }} · {{ src.field_count }} 字段</div>
@@ -132,121 +135,17 @@
               <span :class="['status-dot', src.status === 'ok' ? 'ok' : src.status === 'err' ? 'err' : 'pending']"></span>
               <span class="src-status-text">{{ statusLabel(src.status) }}</span>
               <span class="src-refreshed">{{ src.last_refreshed || '未刷新' }}</span>
-              <div class="src-card-actions">
-                <n-button size="tiny" secondary @click.stop="goGovernance(src.name)">治理</n-button>
-              </div>
             </div>
           </div>
         </div>
       </div>
     </template>
-    <div v-else class="catalog-empty">没有匹配的数据源</div>
-
-    <!-- Detail panel -->
-    <div v-if="detail" class="detail-panel">
-      <div class="dp-header">
-        <h2>{{ detail.name }}</h2>
-        <div class="dp-meta">
-          <span :class="['ds-badge', detail.category]">{{ detail.type }}</span>
-          <span>{{ detail.host }}{{ detail.database ? ' · ' + detail.database : '' }}</span>
-          <span>{{ levelLabel(detail.level) }}</span>
-          <span>刷新: {{ detail.last_refreshed || '未刷新' }}</span>
-        </div>
-        <div class="dp-actions">
-          <n-button size="tiny" secondary @click="handleEditSource">编辑</n-button>
-          <span class="phase2-pill" title="E-06 当前后端为模拟，Phase 2 再开放真实连接测试">测试连接 · Phase 2</span>
-          <span class="phase2-pill" title="E-07 当前后端为固定返回，Phase 2 再开放真实 Schema 扫描">刷新 Schema · Phase 2</span>
-          <n-button size="tiny" secondary @click="handleShowPermissions">权限</n-button>
-          <n-button size="tiny" type="error" secondary :loading="deleting" @click="handleDeleteSource">删除</n-button>
-        </div>
+    <div v-else class="catalog-empty">
+      <div v-if="listLoading" class="catalog-loading">
+        <div class="ap-spinner"></div>
+        <span>数据源加载中...</span>
       </div>
-
-      <!-- MQ topics -->
-      <template v-if="detail.category === 'mq' && detail.topics?.length">
-        <div class="dp-content">
-          <div v-for="topic in detail.topics" :key="topic.name" class="mq-topic">
-            <div class="mq-topic-name">{{ topic.name }}</div>
-            <div class="mq-meta">
-              <span>Schema: {{ topic.schema_format }}</span>
-              <span>{{ topic.fields.length }} 字段</span>
-              <span>映射 {{ topic.fields.filter(f => f.mapped_to).length }}/{{ topic.fields.length }}</span>
-            </div>
-            <div class="mq-cg">
-              <span v-for="cg in topic.consumer_groups" :key="cg.name" :class="['mq-cg-badge', cg.status]">{{ cg.name }}{{ cg.lag > 0 ? ` · lag ${cg.lag}` : ' ✓' }}</span>
-            </div>
-            <table class="field-table">
-              <thead><tr><th>字段</th><th>中文名</th><th>类型</th><th>映射</th></tr></thead>
-              <tbody>
-                <tr v-for="f in topic.fields" :key="f.name">
-                  <td class="f-name">{{ f.name }}</td>
-                  <td>{{ f.label || '-' }}</td>
-                  <td class="f-type">{{ f.type }}</td>
-                  <td>
-                    <span v-if="f.mapped_to" class="f-mapped">→ {{ f.mapped_to }}</span>
-                    <span v-else class="f-unmapped">○ 未映射</span>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </template>
-
-      <!-- File directory -->
-      <template v-else-if="detail.category === 'file' && detail.directory">
-        <div class="dp-content">
-          <div class="dir-strategy">格式: {{ detail.directory.format }} · 编码: {{ detail.directory.encoding }} · 分隔符: "{{ detail.directory.delimiter }}" · 增量策略: {{ detail.directory.strategy }}</div>
-          <pre class="dir-tree">{{ detail.directory.tree }}</pre>
-          <template v-if="detail.objects?.length">
-            <table class="field-table">
-              <thead><tr><th>字段</th><th>中文名</th><th>类型</th><th>映射</th></tr></thead>
-              <tbody>
-                <tr v-for="f in detail.objects[0]?.fields" :key="f.name">
-                  <td class="f-name">{{ f.name }}</td>
-                  <td>{{ f.label || '-' }}</td>
-                  <td class="f-type">{{ f.type }}</td>
-                  <td>
-                    <span v-if="f.mapped_to" class="f-mapped">→ {{ f.mapped_to }}</span>
-                    <span v-else class="f-unmapped">○ 未映射</span>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </template>
-        </div>
-      </template>
-
-      <!-- DB / API objects -->
-      <template v-else-if="detail.objects?.length">
-        <div class="dp-obj-tabs">
-          <span v-for="(obj, idx) in detail.objects" :key="obj.name" :class="['dp-obj-tab', { active: activeObjIdx === idx }]" @click="activeObjIdx = idx">
-            <template v-if="obj.label">{{ obj.label }} <span class="obj-tab-code">{{ obj.name }}</span></template>
-            <template v-else>{{ obj.name }}</template>
-          </span>
-        </div>
-        <div class="dp-content">
-          <div v-if="activeObj?.extract_path" class="extract-path">提取路径: {{ activeObj.extract_path }}</div>
-          <table class="field-table">
-            <thead><tr><th>字段</th><th>中文名</th><th>类型</th><th>映射</th></tr></thead>
-            <tbody>
-              <tr v-for="f in activeObj?.fields" :key="f.name">
-                <td class="f-name">{{ f.name }}</td>
-                <td>{{ f.label || '-' }}</td>
-                <td class="f-type">{{ f.type }}</td>
-                <td>
-                  <span v-if="f.mapped_to" class="f-mapped">→ {{ f.mapped_to }}</span>
-                  <span v-else class="f-unmapped">○ 未映射</span>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-          <div class="field-summary">已映射 {{ activeObj?.fields.filter(f => f.mapped_to).length }}/{{ activeObj?.fields.length }}</div>
-        </div>
-      </template>
-
-      <template v-else>
-        <div class="dp-content dp-empty">尚无 Schema · 实时扫描 Schema 属 Phase 2，请先通过注册/文件导入写入已确认字段元数据。</div>
-      </template>
+      <span v-else>{{ catalogEmptyText }}</span>
     </div>
 
     <!-- Permissions drawer -->
@@ -450,7 +349,7 @@
           <label>Host</label>
           <n-input v-model:value="editForm.host" placeholder="主机地址" />
         </div>
-        <div v-if="detail?.category === 'db'" class="reg-row">
+        <div v-if="editingCategory === 'db'" class="reg-row">
           <div class="reg-field">
             <label>Port</label>
             <n-input-number v-model:value="editForm.port" :min="1" :max="65535" placeholder="端口" />
@@ -458,6 +357,16 @@
           <div class="reg-field">
             <label>Database</label>
             <n-input v-model:value="editForm.database" placeholder="数据库名" />
+          </div>
+        </div>
+        <div v-if="editingCategory === 'db'" class="reg-row">
+          <div class="reg-field">
+            <label>用户名</label>
+            <n-input v-model:value="editForm.user" placeholder="数据库用户名" />
+          </div>
+          <div class="reg-field">
+            <label>密码</label>
+            <n-input v-model:value="editForm.password" type="password" show-password-on="click" placeholder="留空则不修改" />
           </div>
         </div>
       </div>
@@ -472,13 +381,13 @@
 </template>
 <script setup lang="ts">
 import { t } from '@dintal/i18n'
-import { NButton, NInput, NInputNumber, NModal, NSelect, NUpload, useDialog, useMessage } from 'naive-ui'
+import { NButton, NDropdown, NInput, NInputNumber, NModal, NSelect, NUpload, useDialog, useMessage } from 'naive-ui'
 import type { UploadFileInfo } from 'naive-ui'
 import { computed, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { analyzeDatasourceFile, bindDataSupplyDraftSource, confirmDataSupplyDraftImport, createDataSupplyImportJob, createDatasource, deleteDatasource, getDataSupplyDraftAssets, getDatasourceDetail, getDatasourcePermissions, getDatasourcesList, getDatasourcesSummary, updateDatasource } from '../api/businessMap.api'
+import { analyzeDatasourceFile, bindDataSupplyDraftSource, confirmDataSupplyDraftImport, createDataSupplyImportJob, createDatasource, deleteDatasource, getDataSupplyDraftAssets, getDatasourcePermissions, getDatasourcesList, getDatasourcesSummary, testDatasourceConnection, updateDatasource } from '../api/businessMap.api'
 import { BackendStateEnum } from '../types'
-import type { DataSupplyBindSourceResponse, DataSupplyConfirmImportResponse, DataSupplyDraftAsset, DataSupplyImportJobResponse, DatasourceAnalyzeResponse, DatasourceCreateRequest, DatasourceDeleteConflict, DatasourceDetailContract, DatasourceDraftTable, DatasourceItemContract, DatasourcePermissionContract, DatasourcesSummaryContract, DatasourceUpdateRequest } from '../types'
+import type { DataSupplyBindSourceResponse, DataSupplyConfirmImportResponse, DataSupplyDraftAsset, DataSupplyImportJobResponse, DatasourceAnalyzeResponse, DatasourceCreateRequest, DatasourceDeleteConflict, DatasourceDraftTable, DatasourceItemContract, DatasourcePermissionContract, DatasourcesSummaryContract, DatasourceUpdateRequest } from '../types'
 
 const message = useMessage()
 const dialog = useDialog()
@@ -508,11 +417,16 @@ function goCollector() {
 const summary = ref<DatasourcesSummaryContract | null>(null)
 const sourceList = ref<DatasourceItemContract[]>([])
 const categoryCounts = ref<Record<string, number>>({ all: 0, db: 0, api: 0, mq: 0, file: 0, upload: 0 })
+const summaryLoading = ref(true)
+const listLoading = ref(true)
+const listLoadFailed = ref(false)
+let summaryRequestSeq = 0
+let listRequestSeq = 0
 const searchQuery = ref('')
 const filterCat = ref('all')
 const selectedId = ref('')
-const detail = ref<DatasourceDetailContract | null>(null)
-const activeObjIdx = ref(0)
+const editingSourceId = ref('')
+const editingCategory = ref('')
 
 const catFilters = [
   { key: 'all', label: '全部' },
@@ -530,6 +444,23 @@ const CAT_META: Record<string, { label: string; icon: string }> = {
   file: { label: '文件存储', icon: '📁' },
   upload: { label: '本地上传', icon: '📤' },
 }
+
+const emptySummary: DatasourcesSummaryContract = {
+  total: 0,
+  healthy: 0,
+  error: 0,
+  pending: 0,
+  total_fields: 0,
+  mapped_fields: 0,
+  mapped_percent: 0
+}
+
+const summaryView = computed(() => summary.value ?? emptySummary)
+const catalogEmptyText = computed(() => {
+  if (listLoadFailed.value) return '暂时没有拿到数据源数据，可稍后刷新或先注册数据源'
+  if (searchQuery.value || filterCat.value !== 'all') return '没有匹配的数据源'
+  return '暂无数据源，可先注册数据源'
+})
 
 const filteredSources = computed(() => {
   return sourceList.value.filter(s => {
@@ -559,16 +490,34 @@ const groupedSources = computed(() => {
   }))
 })
 
-const activeObj = computed(() => detail.value?.objects?.[activeObjIdx.value] || null)
 const draftAssets = ref<DataSupplyDraftAsset[]>([])
 const selectedDraftId = ref('')
 const draftSourceId = ref<string | null>(null)
 const selectedDraft = computed(() => draftAssets.value.find(draft => draft.id === selectedDraftId.value) || null)
 const schemaSourceOptions = computed(() => sourceList.value.filter(source => source.category === 'db' || source.level === 'schema').map(source => ({ label: `${source.name}（${source.type}）`, value: source.id })))
 
-function levelLabel(level: string) { return { readwrite: '读写', read: '读取', schema: '仅Schema' }[level] || level }
 function statusLabel(status: string) { return { ok: '正常', err: '连接异常', pending: '待接入' }[status] || status }
 function objectLabel(cat: string) { return { api: '端点', file: '对象', mq: 'Topics' }[cat] || '表' }
+
+const srcActionOptions = [
+  { label: '测试连接', key: 'test' },
+  { label: '权限', key: 'permissions' },
+  { label: '编辑', key: 'edit' },
+  { type: 'divider', key: 'd1' },
+  { label: '删除', key: 'delete', props: { style: 'color: var(--danger)' } },
+  { type: 'divider', key: 'd2' },
+  { label: '治理', key: 'governance' }
+]
+
+function onSrcAction(key: string, src: DatasourceItemContract): void {
+  switch (key) {
+    case 'test': void handleTestConnection(src); break
+    case 'permissions': void handleShowPermissions(src); break
+    case 'edit': handleEditSource(src); break
+    case 'delete': handleDeleteSource(src); break
+    case 'governance': goGovernance(src.name); break
+  }
+}
 function draftStatusLabel(status: DataSupplyDraftAsset['status']) { return { pending_source_binding: '待绑定真实源', partial_matched: '部分匹配', ready_to_confirm: '待确认入库', deferred: '暂不绑定' }[status] || status }
 function matchStatusLabel(status: string) { return { auto: '自动匹配', candidate: '需确认', missing: '未匹配' }[status] || status }
 function formatFileSize(size: number) { return size > 1024 * 1024 ? `${(size / 1024 / 1024).toFixed(1)}MB` : `${Math.max(1, Math.round(size / 1024))}KB` }
@@ -580,16 +529,27 @@ function openFileImport() {
 
 // --- Load data ---
 async function loadSummary() {
+  const seq = ++summaryRequestSeq
+  summaryLoading.value = true
   const res = await getDatasourcesSummary()
+  if (seq !== summaryRequestSeq) return
+  summaryLoading.value = false
   if (res.state === BackendStateEnum.Ready && res.data) summary.value = res.data
 }
 
 async function loadList() {
+  const seq = ++listRequestSeq
+  listLoading.value = true
+  listLoadFailed.value = false
   const res = await getDatasourcesList('all')
+  if (seq !== listRequestSeq) return
+  listLoading.value = false
   if (res.state === BackendStateEnum.Ready && res.data) {
     sourceList.value = res.data.sources
     const counts = res.data.category_counts || {}
     categoryCounts.value = { all: res.data.total, db: counts.db || 0, api: counts.api || 0, mq: counts.mq || 0, file: counts.file || 0, upload: counts.upload || 0 }
+  } else {
+    listLoadFailed.value = true
   }
 }
 
@@ -601,23 +561,35 @@ async function loadDraftAssets() {
   }
 }
 
-async function selectSource(id: string) {
-  selectedId.value = id
-  activeObjIdx.value = 0
-  const res = await getDatasourceDetail(id)
-  if (res.state === BackendStateEnum.Ready && res.data) detail.value = res.data
-  else detail.value = null
-}
-
 const permissionsVisible = ref(false)
 const permissions = ref<DatasourcePermissionContract[]>([])
+const testingId = ref('')
 
-async function handleShowPermissions() {
-  if (!selectedId.value) return
-  const res = await getDatasourcePermissions(selectedId.value)
+async function selectSource(id: string) {
+  selectedId.value = id
+}
+
+async function handleTestConnection(src: DatasourceItemContract) {
+  testingId.value = src.id
+  const res = await testDatasourceConnection(src.id)
+  testingId.value = ''
+  if (res.state === BackendStateEnum.Ready && res.data) {
+    if (res.data.success) message.success(res.data.message || '连接成功')
+    else message.error(res.data.message || '连接失败')
+  } else if (res.state === BackendStateEnum.Gap) {
+    message.warning('当前功能暂不可用')
+  } else {
+    message.error(res.message || '测试连接失败')
+  }
+}
+
+async function handleShowPermissions(src: DatasourceItemContract) {
+  const res = await getDatasourcePermissions(src.id)
   if (res.state === BackendStateEnum.Ready && res.data) {
     permissions.value = res.data.permissions
     permissionsVisible.value = true
+  } else if (res.state === BackendStateEnum.Gap) {
+    message.warning('当前功能暂不可用')
   } else {
     message.error(res.message || '获取权限失败')
   }
@@ -804,40 +776,46 @@ function handleAnalyzeClose() {
 // --- Edit Modal (E-08) ---
 const editVisible = ref(false)
 const editing = ref(false)
-const editForm = ref<{ name: string; level: DatasourceCreateRequest['level']; host: string; port: number | null; database: string }>({
-  name: '', level: 'read', host: '', port: null, database: ''
+const editForm = ref<{ name: string; level: DatasourceCreateRequest['level']; host: string; port: number | null; database: string; user: string; password: string }>({
+  name: '', level: 'read', host: '', port: null, database: '', user: '', password: ''
 })
 
-function handleEditSource() {
-  if (!detail.value) return
+function handleEditSource(src: DatasourceItemContract) {
   editForm.value = {
-    name: detail.value.name,
-    level: detail.value.level as DatasourceCreateRequest['level'],
-    host: detail.value.host,
+    name: src.name,
+    level: src.level as DatasourceCreateRequest['level'],
+    host: src.host,
     port: null,
-    database: detail.value.database || ''
+    database: src.database || '',
+    user: '',
+    password: ''
   }
+  editingSourceId.value = src.id
+  editingCategory.value = src.category
   editVisible.value = true
 }
 
 async function handleSaveEdit() {
-  if (!selectedId.value) return
+  if (!editingSourceId.value) return
   editing.value = true
   const body: DatasourceUpdateRequest = {}
-  const d = detail.value
-  if (d && editForm.value.name !== d.name) body.name = editForm.value.name
-  if (d && editForm.value.level !== d.level) body.level = editForm.value.level
+  body.name = editForm.value.name
+  body.level = editForm.value.level
   const connection: Record<string, unknown> = { host: editForm.value.host }
-  if (d?.category === 'db') { connection.port = editForm.value.port; connection.database = editForm.value.database }
+  connection.port = editForm.value.port
+  connection.database = editForm.value.database
+  if (editForm.value.user) connection.user = editForm.value.user
+  if (editForm.value.password) connection.password = editForm.value.password
   body.connection = connection
 
-  const res = await updateDatasource(selectedId.value, body)
+  const res = await updateDatasource(editingSourceId.value, body)
   editing.value = false
   if (res.state === BackendStateEnum.Ready && res.data) {
     message.success(res.data.message || '已更新')
     editVisible.value = false
-    void selectSource(selectedId.value)
     void loadList()
+  } else if (res.state === BackendStateEnum.Gap) {
+    message.warning('当前功能暂不可用')
   } else {
     message.error(res.message || '更新失败')
   }
@@ -846,30 +824,28 @@ async function handleSaveEdit() {
 // --- Delete (E-09) ---
 const deleting = ref(false)
 
-function handleDeleteSource() {
-  if (!detail.value) return
+function handleDeleteSource(src: DatasourceItemContract) {
   dialog.warning({
     title: '确认删除',
-    content: `确定要删除数据源「${detail.value.name}」吗？已映射的字段将变为未映射状态。`,
+    content: `确定要删除数据源「${src.name}」吗？已映射的字段将变为未映射状态。`,
     positiveText: '删除',
     negativeText: '取消',
-    onPositiveClick: () => { void doDelete() }
+    onPositiveClick: () => { void doDelete(src.id) }
   })
 }
 
-async function doDelete() {
-  if (!selectedId.value) return
+async function doDelete(id: string) {
   deleting.value = true
-  const res = await deleteDatasource(selectedId.value)
+  const res = await deleteDatasource(id)
   deleting.value = false
   if (res.state === BackendStateEnum.Ready && res.data) {
     message.success(res.data.message || '已删除')
-    detail.value = null
-    selectedId.value = ''
     void loadSummary(); void loadList()
   } else if (res.status === 409 && res.data) {
     const conflict = res.data as unknown as DatasourceDeleteConflict
     message.error(`${conflict.message}（依赖: ${conflict.dependencies.join(', ')}）`)
+  } else if (res.state === BackendStateEnum.Gap) {
+    message.warning('当前功能暂不可用')
   } else {
     message.error(res.message || '删除失败')
   }
@@ -885,33 +861,33 @@ onMounted(() => { void loadSummary(); void loadList(); void loadDraftAssets() })
 .page-title { h1 { font-family: Georgia, serif; font-size: 26px; line-height: 1.1; margin: 0; } p { font-size: 12px; color: var(--muted); max-width: 600px; line-height: 1.7; margin-top: 6px; margin-bottom: 0; } }
 .header-actions { display: flex; gap: 8px; flex-shrink: 0; }
 
-.sub-tabs { display: flex; gap: 0; border-bottom: 2px solid rgba(148, 163, 184, 0.14); margin-bottom: 18px; }
+.sub-tabs { display: flex; gap: 0; border-bottom: 2px solid rgba(127, 140, 141, 0.14); margin-bottom: 18px; }
 .sub-tab { padding: 10px 18px; border: 0; background: none; color: var(--muted); font-size: 13px; font-weight: 700; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -2px; font-family: inherit; transition: color 0.12s;
   &:hover { color: var(--graph); }
   &.active { color: var(--graph); border-bottom-color: var(--graph); }
 }
 
 /* Summary bar */
-.summary-bar { display: flex; align-items: center; gap: 16px; padding: 14px 20px; border-radius: 12px; background: var(--panel); border: 1px solid rgba(148, 163, 184, 0.1); margin-bottom: 20px; flex-wrap: wrap; }
+.summary-bar { display: flex; align-items: center; gap: 16px; padding: 14px 20px; border-radius: 12px; background: var(--panel); border: 1px solid rgba(127, 140, 141, 0.1); margin-bottom: 20px; flex-wrap: wrap; }
 .sum-stat { font-size: 13px; color: var(--muted); strong { font-size: 18px; font-weight: 800; color: var(--ink); margin-right: 2px; } &.good strong { color: var(--good); } &.danger strong { color: var(--danger); } &.warn strong { color: var(--gap); } }
-.sum-sep { width: 1px; height: 24px; background: rgba(148, 163, 184, 0.1); }
-.sum-progress { flex: 1; min-width: 120px; max-width: 200px; .bar { height: 6px; border-radius: 3px; background: rgba(96, 165, 250, 0.08); overflow: hidden; } .bar-fill { height: 100%; background: var(--graph); border-radius: 3px; transition: width 0.3s; } .bar-label { font-size: 10px; color: var(--faint); margin-top: 3px; } }
+.sum-sep { width: 1px; height: 24px; background: rgba(127, 140, 141, 0.1); }
+.sum-progress { flex: 1; min-width: 120px; max-width: 200px; .bar { height: 6px; border-radius: 3px; background: rgba(181, 122, 78, 0.08); overflow: hidden; } .bar-fill { height: 100%; background: var(--graph); border-radius: 3px; transition: width 0.3s; } .bar-label { font-size: 10px; color: var(--faint); margin-top: 3px; } }
 
 /* Pending drafts */
-.pending-bind { margin-bottom: 20px; border: 1px solid rgba(96, 165, 250, 0.12); border-radius: 14px; background: rgba(96, 165, 250, 0.03); overflow: hidden; }
-.pb-head { display: flex; justify-content: space-between; gap: 12px; padding: 14px 18px; border-bottom: 1px solid rgba(96, 165, 250, 0.1); }
+.pending-bind { margin-bottom: 20px; border: 1px solid rgba(181, 122, 78, 0.12); border-radius: 14px; background: rgba(181, 122, 78, 0.03); overflow: hidden; }
+.pb-head { display: flex; justify-content: space-between; gap: 12px; padding: 14px 18px; border-bottom: 1px solid rgba(181, 122, 78, 0.1); }
 .pb-title { font-size: 15px; font-weight: 800; color: var(--graph); }
 .pb-sub { margin-top: 3px; font-size: 12px; color: var(--faint); }
-.pb-pill { align-self: flex-start; padding: 3px 8px; border-radius: 999px; background: rgba(251, 191, 36, 0.12); color: var(--gap); font-size: 11px; font-weight: 700; }
+.pb-pill { align-self: flex-start; padding: 3px 8px; border-radius: 999px; background: rgba(166, 106, 46, 0.12); color: var(--gap); font-size: 11px; font-weight: 700; }
 .pb-body { display: grid; grid-template-columns: 220px 1fr 230px; gap: 12px; padding: 14px; }
-.pb-queue, .pb-main, .pb-side { border: 1px solid rgba(148, 163, 184, 0.08); border-radius: 10px; background: var(--panel); padding: 12px; }
+.pb-queue, .pb-main, .pb-side { border: 1px solid rgba(127, 140, 141, 0.08); border-radius: 10px; background: var(--panel); padding: 12px; }
 .pb-section-title { margin-bottom: 8px; color: var(--muted); font-size: 11px; font-weight: 800; }
-.pb-card { padding: 10px; border: 1px solid rgba(148, 163, 184, 0.08); border-radius: 8px; cursor: pointer; & + & { margin-top: 8px; } &.active { border-color: var(--graph); background: rgba(96, 165, 250, 0.04); } }
+.pb-card { padding: 10px; border: 1px solid rgba(127, 140, 141, 0.08); border-radius: 8px; cursor: pointer; & + & { margin-top: 8px; } &.active { border-color: var(--graph); background: rgba(181, 122, 78, 0.04); } }
 .pb-card-name { font-size: 13px; font-weight: 800; color: var(--ink); }
 .pb-card-meta, .pb-warning, .pb-empty { margin-top: 4px; color: var(--faint); font-size: 11px; line-height: 1.5; }
-.pb-card-status { display: inline-block; margin-top: 8px; padding: 2px 6px; border-radius: 4px; background: rgba(251, 191, 36, 0.12); color: var(--gap); font-size: 10px; font-weight: 800; }
+.pb-card-status { display: inline-block; margin-top: 8px; padding: 2px 6px; border-radius: 4px; background: rgba(166, 106, 46, 0.12); color: var(--gap); font-size: 10px; font-weight: 800; }
 .pb-route { display: grid; grid-template-columns: 1fr auto 1fr; gap: 10px; align-items: center; }
-.pb-box { border: 1px solid rgba(148, 163, 184, 0.08); border-radius: 8px; padding: 10px; h4 { margin: 0 0 8px; font-size: 12px; color: var(--ink); } }
+.pb-box { border: 1px solid rgba(127, 140, 141, 0.08); border-radius: 8px; padding: 10px; h4 { margin: 0 0 8px; font-size: 12px; color: var(--ink); } }
 .pb-box-row { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; font-size: 11px; span { color: var(--faint); } strong { color: var(--graph); } }
 .pb-arrow { color: var(--graph); font-weight: 900; }
 .pb-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
@@ -920,47 +896,50 @@ onMounted(() => { void loadSummary(); void loadList(); void loadDraftAssets() })
 /* Filter row */
 .filter-row { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
 .filter-search { flex: 1; min-width: 200px; max-width: 320px; }
-.filter-tabs { display: inline-flex; align-items: center; gap: 0; border: 1px solid rgba(148, 163, 184, 0.14); border-radius: 7px; background: var(--panel); overflow: hidden; }
-.filter-tabs-label { display: inline-flex; align-items: center; height: 28px; padding: 0 9px; border-right: 1px solid rgba(148, 163, 184, 0.12); color: var(--faint); font-size: 11px; font-weight: 800; }
-.filter-tab { height: 28px; padding: 0 10px; border: 0; border-right: 1px solid rgba(148, 163, 184, 0.1); background: transparent; color: var(--faint); font-size: 11px; font-weight: 700; cursor: pointer; transition: all 0.12s; white-space: nowrap; &:last-child { border-right: 0; } &:hover { color: var(--graph); background: rgba(96, 165, 250, 0.04); } &.active { color: var(--graph); background: rgba(96, 165, 250, 0.09); box-shadow: inset 0 -2px 0 var(--graph); } }
+.filter-tabs { display: inline-flex; align-items: center; gap: 0; border: 1px solid rgba(127, 140, 141, 0.14); border-radius: 7px; background: var(--panel); overflow: hidden; }
+.filter-tabs-label { display: inline-flex; align-items: center; height: 28px; padding: 0 9px; border-right: 1px solid rgba(127, 140, 141, 0.12); color: var(--faint); font-size: 11px; font-weight: 800; }
+.filter-tab { height: 28px; padding: 0 10px; border: 0; border-right: 1px solid rgba(127, 140, 141, 0.1); background: transparent; color: var(--faint); font-size: 11px; font-weight: 700; cursor: pointer; transition: all 0.12s; white-space: nowrap; &:last-child { border-right: 0; } &:hover { color: var(--graph); background: rgba(181, 122, 78, 0.04); } &.active { color: var(--graph); background: rgba(181, 122, 78, 0.09); box-shadow: inset 0 -2px 0 var(--graph); } }
 .filter-count { font-size: 11px; color: var(--faint); margin-left: auto; }
 
 /* Catalog sections */
 .cat-section { margin-bottom: 28px; }
 .cat-section-head { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
 .cat-label { font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.06em; color: var(--faint); }
-.cat-count { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: rgba(148, 163, 184, 0.1); color: var(--faint); }
-.cat-line { flex: 1; height: 1px; background: rgba(148, 163, 184, 0.08); }
+.cat-count { font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: rgba(127, 140, 141, 0.1); color: var(--faint); }
+.cat-line { flex: 1; height: 1px; background: rgba(127, 140, 141, 0.08); }
 .cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
 .catalog-empty { padding: 40px; text-align: center; color: var(--faint); font-size: 13px; }
+.catalog-loading { display: inline-flex; align-items: center; justify-content: center; gap: 10px; color: var(--muted); }
 
 /* Source cards */
-.src-card { padding: 12px 14px; border-radius: 12px; background: var(--panel); border: 1px solid rgba(148, 163, 184, 0.1); cursor: pointer; transition: all 0.12s; display: flex; flex-direction: column; gap: 6px; &:hover { border-color: rgba(96, 165, 250, 0.3); box-shadow: 0 2px 8px rgba(148, 163, 184, 0.06); } &.selected { border-color: var(--graph); box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.12); } &.err { border-left: 3px solid var(--danger); } }
-.src-card-head { display: flex; align-items: center; gap: 8px; }
+.src-card { padding: 12px 14px; border-radius: 12px; background: var(--panel); border: 1px solid rgba(127, 140, 141, 0.1); cursor: pointer; transition: all 0.12s; display: flex; flex-direction: column; gap: 6px; &:hover { border-color: rgba(181, 122, 78, 0.3); box-shadow: 0 2px 8px rgba(127, 140, 141, 0.06); } &.selected { border-color: var(--graph); box-shadow: 0 0 0 2px rgba(181, 122, 78, 0.12); } &.err { border-left: 3px solid var(--danger); } }
+.src-card-head { display: flex; align-items: center; gap: 8px; justify-content: space-between; }
+.src-card-head-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.src-more-btn { color: var(--faint); font-size: 14px; padding: 0 6px; min-width: 22px;
+  &:hover { color: var(--graph); }
+}
 .src-card-name { font-size: 13px; font-weight: 700; flex: 1; line-height: 1.3; }
-.src-type-badge { font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 4px; flex-shrink: 0; &.db { background: rgba(96, 165, 250, 0.08); color: var(--graph); } &.api { background: rgba(96, 165, 250, 0.08); color: var(--graph); } &.mq { background: rgba(124, 58, 237, 0.08); color: #7c3aed; } &.file { background: rgba(245, 158, 11, 0.08); color: var(--source); } }
+.src-type-badge { font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 4px; flex-shrink: 0; &.db { background: rgba(181, 122, 78, 0.08); color: var(--graph); } &.api { background: rgba(181, 122, 78, 0.08); color: var(--graph); } &.mq { background: rgba(124, 58, 237, 0.08); color: #7c3aed; } &.file { background: rgba(166, 106, 46, 0.08); color: var(--source); } }
 .src-card-host { font-size: 11px; color: var(--faint); font-family: 'SF Mono', Menlo, monospace; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .src-card-stats { font-size: 11px; color: var(--faint); }
 .gov-rows { display: grid; gap: 3px; }
 .gov-row { display: grid; grid-template-columns: 52px 1fr 32px; align-items: center; gap: 6px; }
 .gov-row-label { font-size: 9px; color: var(--faint); font-weight: 600; white-space: nowrap; }
-.gov-bar { height: 3px; border-radius: 2px; background: rgba(96, 165, 250, 0.07); overflow: hidden; }
+.gov-bar { height: 3px; border-radius: 2px; background: rgba(181, 122, 78, 0.07); overflow: hidden; }
 .gov-bar-fill { height: 100%; border-radius: 2px; background: var(--graph); transition: width 0.3s; }
 .gov-row-pct { font-size: 9px; color: var(--faint); text-align: right; }
 .src-card-foot { display: flex; align-items: center; gap: 6px; font-size: 11px; }
 .src-status-text { color: var(--faint); }
 .src-refreshed { margin-left: auto; color: var(--faint); font-size: 10px; }
-.src-card-actions { display: flex; gap: 4px; opacity: 0; transition: opacity 0.12s; }
-.src-card:hover .src-card-actions { opacity: 1; }
 .status-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; &.ok { background: var(--good); } &.err { background: var(--danger); } &.pending { background: var(--missing); } }
 
 /* Detail panel */
-.detail-panel { border: 1px solid rgba(148, 163, 184, 0.1); border-radius: 12px; background: var(--panel); overflow: hidden; }
-.dp-header { padding: 16px 20px; border-bottom: 1px solid rgba(148, 163, 184, 0.1); display: flex; align-items: center; gap: 12px; flex-wrap: wrap; h2 { font-family: Georgia, serif; font-size: 18px; font-weight: 700; } }
+.detail-panel { border: 1px solid rgba(127, 140, 141, 0.1); border-radius: 12px; background: var(--panel); overflow: hidden; }
+.dp-header { padding: 16px 20px; border-bottom: 1px solid rgba(127, 140, 141, 0.1); display: flex; align-items: center; gap: 12px; flex-wrap: wrap; h2 { font-family: Georgia, serif; font-size: 18px; font-weight: 700; } }
 .dp-meta { font-size: 11px; color: var(--faint); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .dp-actions { margin-left: auto; display: flex; gap: 6px; }
-.phase2-pill { display: inline-flex; align-items: center; padding: 3px 7px; border: 1px solid rgba(251, 191, 36, 0.22); border-radius: 6px; background: rgba(251, 191, 36, 0.08); color: var(--gap); font-size: 10px; font-weight: 800; cursor: default; }
-.dp-obj-tabs { display: flex; gap: 0; border-bottom: 1px solid rgba(148, 163, 184, 0.1); padding: 0 20px; flex-wrap: wrap; }
+.phase2-pill { display: inline-flex; align-items: center; padding: 3px 7px; border: 1px solid rgba(166, 106, 46, 0.22); border-radius: 6px; background: rgba(166, 106, 46, 0.08); color: var(--gap); font-size: 10px; font-weight: 800; cursor: default; }
+.dp-obj-tabs { display: flex; gap: 0; border-bottom: 1px solid rgba(127, 140, 141, 0.1); padding: 0 20px; flex-wrap: wrap; }
 .dp-obj-tab { padding: 9px 14px; font-size: 12px; font-weight: 600; color: var(--faint); cursor: pointer; border-bottom: 2px solid transparent; &:hover { color: var(--ink); } &.active { color: var(--graph); border-bottom-color: var(--graph); } }
 .obj-tab-code { font-size: 10px; font-weight: 400; color: var(--faint); margin-left: 2px; }
 .dp-content { padding: 16px 20px; }
@@ -969,22 +948,22 @@ onMounted(() => { void loadSummary(); void loadList(); void loadDraftAssets() })
 .field-summary { padding: 8px 0; font-size: 11px; color: var(--faint); }
 
 /* Field table */
-.field-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; th { text-align: left; padding: 6px 10px; font-size: 10px; font-weight: 700; color: var(--faint); text-transform: uppercase; border-bottom: 1px solid rgba(148, 163, 184, 0.1); background: rgba(148, 163, 184, 0.04); } td { padding: 6px 10px; border-bottom: 1px solid rgba(148, 163, 184, 0.07); } }
+.field-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; th { text-align: left; padding: 6px 10px; font-size: 10px; font-weight: 700; color: var(--faint); text-transform: uppercase; border-bottom: 1px solid rgba(127, 140, 141, 0.1); background: rgba(127, 140, 141, 0.04); } td { padding: 6px 10px; border-bottom: 1px solid rgba(127, 140, 141, 0.07); } }
 .f-name { font-weight: 600; font-family: 'SF Mono', Menlo, monospace; font-size: 11px; }
 .f-type { color: var(--faint); font-family: 'SF Mono', Menlo, monospace; font-size: 10px; }
 .f-mapped { color: var(--graph); font-weight: 600; font-size: 11px; }
 .f-unmapped { color: var(--faint); font-size: 11px; }
 
 /* MQ */
-.mq-topic { padding: 12px 0; border-bottom: 1px solid rgba(148, 163, 184, 0.1); &:last-child { border-bottom: 0; } }
+.mq-topic { padding: 12px 0; border-bottom: 1px solid rgba(127, 140, 141, 0.1); &:last-child { border-bottom: 0; } }
 .mq-topic-name { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
 .mq-meta { font-size: 11px; color: var(--faint); display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; }
 .mq-cg { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
-.mq-cg-badge { font-size: 10px; padding: 3px 8px; border-radius: 5px; font-weight: 600; &.ok { background: rgba(74, 222, 128, 0.08); color: var(--good); } &.lag { background: rgba(251, 191, 36, 0.1); color: var(--gap); } }
+.mq-cg-badge { font-size: 10px; padding: 3px 8px; border-radius: 5px; font-weight: 600; &.ok { background: rgba(181, 122, 78, 0.08); color: var(--good); } &.lag { background: rgba(166, 106, 46, 0.1); color: var(--gap); } }
 
 /* File */
 .dir-strategy { font-size: 11px; color: var(--faint); margin-bottom: 8px; }
-.dir-tree { font-family: 'SF Mono', Menlo, monospace; font-size: 11px; color: var(--muted); line-height: 1.8; padding: 12px 16px; background: rgba(148, 163, 184, 0.05); border-radius: 8px; margin: 8px 0; white-space: pre; }
+.dir-tree { font-family: 'SF Mono', Menlo, monospace; font-size: 11px; color: var(--muted); line-height: 1.8; padding: 12px 16px; background: rgba(127, 140, 141, 0.05); border-radius: 8px; margin: 8px 0; white-space: pre; }
 
 /* Permissions drawer */
 .perm-overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5); z-index: 100; display: flex; justify-content: flex-end; }
@@ -1000,34 +979,34 @@ onMounted(() => { void loadSummary(); void loadList(); void loadDraftAssets() })
 
 /* AI Analyze modal */
 .analyze-body { display: flex; flex-direction: column; gap: 12px; }
-.wizard-note { padding: 12px 14px; border: 1px solid rgba(96, 165, 250, 0.12); border-radius: 10px; background: rgba(96, 165, 250, 0.04); color: var(--muted); font-size: 12px; line-height: 1.6; }
+.wizard-note { padding: 12px 14px; border: 1px solid rgba(181, 122, 78, 0.12); border-radius: 10px; background: rgba(181, 122, 78, 0.04); color: var(--muted); font-size: 12px; line-height: 1.6; }
 .step-indicator { display: flex; gap: 8px; }
-.step-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(148, 163, 184, 0.12); &.active { background: var(--graph); } &.done { background: var(--good); } }
-.file-upload-zone { padding: 24px; border: 2px dashed rgba(96, 165, 250, 0.18); border-radius: 12px; text-align: center; background: rgba(96, 165, 250, 0.02); }
+.step-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(127, 140, 141, 0.12); &.active { background: var(--graph); } &.done { background: var(--good); } }
+.file-upload-zone { padding: 24px; border: 2px dashed rgba(181, 122, 78, 0.18); border-radius: 12px; text-align: center; background: rgba(181, 122, 78, 0.02); }
 .fuz-title { font-size: 15px; font-weight: 800; color: var(--ink); }
 .fuz-desc { margin: 6px 0 14px; color: var(--faint); font-size: 12px; }
 .uploaded-files { display: grid; gap: 8px; }
-.uploaded-file { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid rgba(148, 163, 184, 0.08); border-radius: 8px; background: var(--panel); }
+.uploaded-file { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid rgba(127, 140, 141, 0.08); border-radius: 8px; background: var(--panel); }
 .uf-name { flex: 1; color: var(--ink); font-size: 12px; font-weight: 700; }
 .uf-size { color: var(--faint); font-size: 10px; }
-.ai-parsing { display: flex; align-items: center; gap: 10px; padding: 14px; border-radius: 10px; background: rgba(96, 165, 250, 0.04); }
-.ap-spinner { width: 18px; height: 18px; border: 2px solid rgba(148, 163, 184, 0.12); border-top-color: var(--graph); border-radius: 50%; animation: spin 0.8s linear infinite; }
+.ai-parsing { display: flex; align-items: center; gap: 10px; padding: 14px; border-radius: 10px; background: rgba(181, 122, 78, 0.04); }
+.ap-spinner { width: 18px; height: 18px; border: 2px solid rgba(127, 140, 141, 0.12); border-top-color: var(--graph); border-radius: 50%; animation: spin 0.8s linear infinite; }
 .ap-text { color: var(--muted); font-size: 12px; }
 .ap-model { margin-left: auto; color: var(--faint); font-family: 'SF Mono', Menlo, monospace; font-size: 10px; }
 .parse-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.parse-stat { padding: 12px; border: 1px solid rgba(148, 163, 184, 0.08); border-radius: 10px; background: var(--panel); strong { display: block; color: var(--graph); font-size: 22px; line-height: 1; } span { color: var(--faint); font-size: 11px; } }
-.draft-card { border: 1px solid rgba(148, 163, 184, 0.08); border-radius: 10px; background: var(--panel); overflow: hidden; }
-.draft-head { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid rgba(148, 163, 184, 0.08); background: rgba(96, 165, 250, 0.035); color: var(--ink); font-size: 12px; font-weight: 800; }
-.draft-status { margin-left: auto; padding: 2px 6px; border-radius: 4px; background: rgba(251, 191, 36, 0.12); color: var(--gap); font-size: 10px; font-weight: 800; }
+.parse-stat { padding: 12px; border: 1px solid rgba(127, 140, 141, 0.08); border-radius: 10px; background: var(--panel); strong { display: block; color: var(--graph); font-size: 22px; line-height: 1; } span { color: var(--faint); font-size: 11px; } }
+.draft-card { border: 1px solid rgba(127, 140, 141, 0.08); border-radius: 10px; background: var(--panel); overflow: hidden; }
+.draft-head { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid rgba(127, 140, 141, 0.08); background: rgba(181, 122, 78, 0.035); color: var(--ink); font-size: 12px; font-weight: 800; }
+.draft-status { margin-left: auto; padding: 2px 6px; border-radius: 4px; background: rgba(166, 106, 46, 0.12); color: var(--gap); font-size: 10px; font-weight: 800; }
 .draft-body { padding: 12px; }
 .diff-list { display: grid; gap: 8px; }
-.diff-item { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; padding: 10px 12px; border: 1px solid rgba(148, 163, 184, 0.08); border-radius: 9px; background: var(--panel); }
+.diff-item { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; padding: 10px 12px; border: 1px solid rgba(127, 140, 141, 0.08); border-radius: 9px; background: var(--panel); }
 .diff-main { font-size: 12px; font-weight: 800; color: var(--ink); }
 .diff-sub { margin-top: 2px; color: var(--faint); font-size: 11px; }
-.diff-kind { padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 900; &.auto { background: rgba(74, 222, 128, 0.1); color: var(--good); } &.candidate { background: rgba(251, 191, 36, 0.12); color: var(--gap); } &.missing { background: rgba(248, 113, 113, 0.1); color: var(--danger); } }
-.finish-box { padding: 18px; border: 1px solid rgba(74, 222, 128, 0.22); border-radius: 14px; background: rgba(74, 222, 128, 0.055); h3 { margin: 0 0 8px; font-size: 17px; } p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; } }
+.diff-kind { padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 900; &.auto { background: rgba(181, 122, 78, 0.1); color: var(--good); } &.candidate { background: rgba(166, 106, 46, 0.12); color: var(--gap); } &.missing { background: rgba(199, 107, 91, 0.1); color: var(--danger); } }
+.finish-box { padding: 18px; border: 1px solid rgba(181, 122, 78, 0.22); border-radius: 14px; background: rgba(181, 122, 78, 0.055); h3 { margin: 0 0 8px; font-size: 17px; } p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; } }
 .evidence-list { display: grid; gap: 8px; margin-top: 12px; }
-.evidence-item { padding: 10px 12px; border: 1px solid rgba(148, 163, 184, 0.08); border-radius: 9px; background: var(--panel); color: var(--muted); font-size: 12px; }
+.evidence-item { padding: 10px 12px; border: 1px solid rgba(127, 140, 141, 0.08); border-radius: 9px; background: var(--panel); color: var(--muted); font-size: 12px; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .f-sample { color: var(--faint); font-size: 10px; max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 </style>

@@ -158,7 +158,7 @@ function impLabel(level: FileImportance) {
 
   td {
     padding: 9px 10px;
-    border-bottom: 1px solid rgba(51, 65, 85, 0.4);
+    border-bottom: 1px solid rgba(216, 225, 220, 0.4);
     color: var(--ink);
     vertical-align: middle;
   }
@@ -189,7 +189,7 @@ function impLabel(level: FileImportance) {
   }
 
   &.w {
-    background: #64748b;
+    background: #8A847C;
   }
 }
 
@@ -240,7 +240,7 @@ function impLabel(level: FileImportance) {
 
   &.date {
     color: var(--graph);
-    background: rgba(96, 165, 250, 0.1);
+    background: rgba(181, 122, 78, 0.1);
   }
 
   &.dept {
@@ -250,12 +250,12 @@ function impLabel(level: FileImportance) {
 
   &.dom {
     color: var(--good);
-    background: rgba(74, 222, 128, 0.1);
+    background: rgba(181, 122, 78, 0.1);
   }
 
   &.docno {
     color: var(--gap);
-    background: rgba(251, 191, 36, 0.1);
+    background: rgba(166, 106, 46, 0.1);
   }
 }
 
@@ -267,17 +267,17 @@ function impLabel(level: FileImportance) {
 
   &.h {
     color: var(--danger);
-    background: rgba(248, 113, 113, 0.1);
+    background: rgba(199, 107, 91, 0.1);
   }
 
   &.m {
     color: var(--gap);
-    background: rgba(251, 191, 36, 0.1);
+    background: rgba(166, 106, 46, 0.1);
   }
 
   &.l {
     color: var(--faint);
-    background: rgba(148, 163, 184, 0.1);
+    background: rgba(127, 140, 141, 0.1);
   }
 }
 

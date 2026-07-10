@@ -1,5 +1,7 @@
 <template>
   <nav class="workspace-nav" :aria-label="t('cognitive.workspace.sidebarLabel')">
+    <WorkspaceSwitcher />
+
     <div class="nav-scroll">
       <router-link
         :to="{ name: 'WorkspaceOverview' }"
@@ -36,6 +38,7 @@
 <script setup lang="ts">
 import { t } from '@dintal/i18n'
 import { useRoute } from 'vue-router'
+import WorkspaceSwitcher from './WorkspaceSwitcher.vue'
 
 interface NavItem {
   name: string

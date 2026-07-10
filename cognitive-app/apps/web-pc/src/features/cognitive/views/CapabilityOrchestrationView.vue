@@ -311,8 +311,8 @@ onMounted(() => {
 
   &:hover,
   &.active {
-    border-color: rgba(96, 165, 250, 0.48);
-    background: rgba(96, 165, 250, 0.08);
+    border-color: rgba(181, 122, 78, 0.48);
+    background: rgba(181, 122, 78, 0.08);
   }
 }
 
@@ -349,7 +349,7 @@ onMounted(() => {
 }
 
 .gate {
-  background: rgba(74, 222, 128, 0.1);
+  background: rgba(181, 122, 78, 0.1);
   color: var(--good);
 }
 
@@ -400,11 +400,11 @@ onMounted(() => {
   font-weight: var(--font-weight-bold);
 
   &.input {
-    background: rgba(96, 165, 250, 0.06);
+    background: rgba(181, 122, 78, 0.06);
   }
 
   &.output {
-    background: rgba(74, 222, 128, 0.08);
+    background: rgba(181, 122, 78, 0.08);
     color: var(--good);
   }
 }
@@ -466,12 +466,12 @@ onMounted(() => {
   }
 
   &.llm {
-    background: rgba(96, 165, 250, 0.14);
+    background: rgba(181, 122, 78, 0.14);
     color: var(--graph);
   }
 
   &.validate {
-    background: rgba(74, 222, 128, 0.14);
+    background: rgba(181, 122, 78, 0.14);
     color: var(--good);
   }
 }
@@ -497,10 +497,10 @@ onMounted(() => {
 
 .isolation {
   margin-top: var(--spacing-10);
-  border: 1px dashed rgba(96, 165, 250, 0.38);
+  border: 1px dashed rgba(181, 122, 78, 0.38);
   border-radius: var(--radius-sm);
   padding: var(--spacing-8) var(--spacing-10);
-  background: rgba(96, 165, 250, 0.06);
+  background: rgba(181, 122, 78, 0.06);
   color: var(--muted);
   font-size: var(--font-size-10);
   line-height: 1.55;

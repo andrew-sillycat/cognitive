@@ -13,7 +13,12 @@ const routes: RouteRecordRaw[] = [
     children: [
       {
         path: '',
-        redirect: 'glossary'
+        redirect: 'home'
+      },
+      {
+        path: 'home',
+        name: 'CognitiveHome',
+        component: () => import('@/features/cognitive/views/CognitiveHomeView.vue')
       },
       {
         path: 'glossary',
@@ -71,9 +76,19 @@ const routes: RouteRecordRaw[] = [
         component: () => import('@/features/cognitive/views/KnowledgeIntoGraphView.vue')
       },
       {
+        path: 'graph-formation/:taskId',
+        name: 'CognitiveGraphFormationDetail',
+        component: () => import('@/features/cognitive/views/GraphFormationDetailView.vue')
+      },
+      {
         path: 'lineage',
         name: 'CognitiveLineage',
         component: () => import('@/features/cognitive/views/KnowledgeLineageView.vue')
+      },
+      {
+        path: 'knowledge-pipeline',
+        name: 'CognitiveKnowledgePipeline',
+        component: () => import('@/features/cognitive/views/KnowledgePipelineView.vue')
       },
       {
         path: 'instance-graph',

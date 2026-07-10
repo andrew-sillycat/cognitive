@@ -1,5 +1,11 @@
 <template>
   <section class="kig-page">
+    <nav class="ont-tabs">
+      <router-link :to="{ name: 'CognitiveKnowledgePipeline' }" class="ont-tab">总览</router-link>
+      <span class="ont-tab active">知识入图</span>
+      <router-link :to="{ name: 'CognitiveInstanceGraph' }" class="ont-tab">知识图谱 ↗</router-link>
+    </nav>
+
     <CognitivePageHeader
       :title="t('cognitive.nav.knowledgeIntoGraph')"
       subtitle="把 OBS 文件变成 L1 图事实：内容只能映射到已声明对象/属性/关系，未命中进候审区。" />
@@ -114,6 +120,7 @@
 import { t } from '@dintal/i18n'
 import { NButton, NDrawer, NDrawerContent, NEmpty } from 'naive-ui'
 import { onMounted, ref } from 'vue'
+import { useRouter } from 'vue-router'
 import {
   getKnowledgeIntoGraphInboxFiles,
   getKnowledgeIntoGraphOntologyRelations,
@@ -124,6 +131,8 @@ import {
 import BackendGapState from '../components/BackendGapState.vue'
 import CognitivePageHeader from '../components/CognitivePageHeader.vue'
 import { BackendStateEnum, type BackendResult, type KnowledgeIntoGraphInboxFilesContract, type KnowledgeIntoGraphTaskContract, type KnowledgeIntoGraphTaskListContract } from '../types'
+
+const router = useRouter()
 
 const tasksResult = ref<BackendResult<KnowledgeIntoGraphTaskListContract>>({ state: BackendStateEnum.Gap, data: null, message: '/api/ingest/tasks 未实现' })
 const detailResult = ref<BackendResult<KnowledgeIntoGraphTaskContract>>({ state: BackendStateEnum.Empty, data: null, message: '请选择一个入图任务' })
@@ -143,8 +152,7 @@ async function loadTask(taskId: string) {
 }
 
 async function selectTask(taskId: string) {
-  selectedTaskId.value = taskId
-  await loadTask(taskId)
+  router.push({ name: 'CognitiveGraphFormationDetail', params: { taskId } })
 }
 
 async function loadInbox() {
@@ -173,6 +181,30 @@ onMounted(() => {
 .kig-page {
   padding: var(--spacing-24) var(--spacing-32) var(--spacing-64);
   color: var(--ink);
+}
+
+.ont-tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 2px solid var(--line);
+  margin-bottom: 24px;
+}
+
+.ont-tab {
+  padding: 9px 18px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  cursor: pointer;
+  transition: 0.12s;
+  white-space: nowrap;
+  font-family: inherit;
+
+  &:hover { color: var(--graph); }
+  &.active { color: var(--graph); border-bottom-color: var(--graph); }
 }
 
 .principle,
@@ -259,7 +291,7 @@ onMounted(() => {
 .status-badge {
   border-radius: var(--radius-sm);
   padding: var(--spacing-2) var(--spacing-8);
-  background: rgba(96, 165, 250, 0.12);
+  background: rgba(181, 122, 78, 0.12);
   color: var(--graph);
   font-size: var(--font-size-10);
   font-weight: var(--font-weight-bold);
@@ -277,7 +309,7 @@ onMounted(() => {
   width: var(--spacing-16);
   height: var(--spacing-6);
   border-radius: var(--radius-xs);
-  background: rgba(96, 165, 250, 0.12);
+  background: rgba(181, 122, 78, 0.12);
 
   &.done {
     background: var(--good);

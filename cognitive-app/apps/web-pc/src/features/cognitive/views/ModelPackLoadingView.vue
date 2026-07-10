@@ -457,7 +457,7 @@ async function doImportZip(file: File) {
       message.success(t('cognitive.modelPackLoading.importSuccess'))
       await loadList()
     } else if (res.state === BackendStateEnum.Gap) {
-      message.warning(res.message || t('cognitive.businessTwin.backend.gapDescription'))
+      message.warning(t('cognitive.businessTwin.backend.gapDescription'))
     } else if (res.state === BackendStateEnum.Error) {
       message.error(`${t('cognitive.modelPackLoading.importFail')}: ${res.message}`)
     } else {
@@ -482,7 +482,7 @@ async function onImportPath() {
       importPath.value = ''
       await loadList()
     } else if (res.state === BackendStateEnum.Gap) {
-      message.warning(res.message || t('cognitive.businessTwin.backend.gapDescription'))
+      message.warning(t('cognitive.businessTwin.backend.gapDescription'))
     } else if (res.state === BackendStateEnum.Error) {
       message.error(`${t('cognitive.modelPackLoading.importFail')}: ${res.message}`)
     } else {
@@ -515,7 +515,7 @@ async function onExport() {
       lastExportAt.value = new Date().toLocaleTimeString()
       message.success(t('cognitive.modelPackLoading.exportSuccess'))
     } else if (res.state === BackendStateEnum.Gap) {
-      message.warning(res.message || t('cognitive.businessTwin.backend.gapDescription'))
+      message.warning(t('cognitive.businessTwin.backend.gapDescription'))
     } else if (res.state === BackendStateEnum.Error) {
       message.error(`${t('cognitive.modelPackLoading.exportFail')}: ${res.message}`)
     } else {
@@ -553,7 +553,7 @@ async function confirmSwitch() {
       return true
     }
     if (res.state === BackendStateEnum.Gap) {
-      message.warning(res.message || t('cognitive.businessTwin.backend.gapDescription'))
+      message.warning(t('cognitive.businessTwin.backend.gapDescription'))
     } else if (res.state === BackendStateEnum.Error) {
       message.error(`${t('cognitive.modelPackLoading.verifyFail')}: ${res.message}`)
     } else {
@@ -590,7 +590,7 @@ async function onReset(scope: CacheScope) {
       cacheStatusKey.value = keyMap[scope] ?? 'cacheStatusDefault'
       message.success(t(`cognitive.modelPackLoading.${cacheStatusKey.value}`))
     } else if (res.state === BackendStateEnum.Gap) {
-      message.warning(res.message || t('cognitive.businessTwin.backend.gapDescription'))
+      message.warning(t('cognitive.businessTwin.backend.gapDescription'))
     } else if (res.state === BackendStateEnum.Error) {
       message.error(`${t('cognitive.modelPackLoading.cacheResetFail')}: ${res.message}`)
     } else {

@@ -29,6 +29,14 @@ export default defineConfig(({ command, mode }) => {
         '/api/ai-workbench': {
           target: 'http://127.0.0.1:9902',
           changeOrigin: true
+        },
+        '/api/workspaces': {
+          target: 'http://127.0.0.1:9902',
+          changeOrigin: true
+        },
+        '/api/knowledge-evolution': {
+          target: 'http://127.0.0.1:9902',
+          changeOrigin: true
         }
       }
     },
@@ -63,6 +71,14 @@ export default defineConfig(({ command, mode }) => {
         changeOrigin: true
       },
       '/api/ai-workbench': {
+        target: 'http://127.0.0.1:9902',
+        changeOrigin: true
+      },
+      '/api/workspaces': {
+        target: 'http://127.0.0.1:9902',
+        changeOrigin: true
+      },
+      '/api/knowledge-evolution': {
         target: 'http://127.0.0.1:9902',
         changeOrigin: true
       },
