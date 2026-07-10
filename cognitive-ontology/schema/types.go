@@ -164,6 +164,7 @@ type RuleSetDef struct {
 
 // EntityTypeDef 实体类型定义
 type EntityTypeDef struct {
+	ObjectKind       string                 `yaml:"object_kind,omitempty"`    // entity(默认) / domain / dict — 决定治理重量与推理行为
 	Alias            string                 `yaml:"alias"`
 	NLDefinition     string                 `yaml:"natural_language_definition"`
 	Description      string                 `yaml:"description"`
@@ -181,6 +182,13 @@ type EntityTypeDef struct {
 	LifecycleState   string                 `yaml:"lifecycle_state,omitempty"` // 类型级成熟度: experimental/active/deprecated（实例级 lifecycle 在 registry，二者同名不同层）
 	AnswerView       *AnswerViewDef         `yaml:"answer_view,omitempty"`
 }
+
+// ObjectKind 常量 — 统一对象底座的行为分档（MM-002）。
+const (
+	ObjectKindEntity = "entity" // 业务对象：完整实例治理（默认）
+	ObjectKindDomain = "domain" // 领域/类目：进图、可推理、受控治理
+	ObjectKindDict   = "dict"   // 惰性受控值：纯枚举校验，不进推理图
+)
 
 // EntityType lifecycle_state 常量 — 类型成熟度（管类型可见性/可依赖/可供业务能力）。
 // 注意：与 registry 包的实例级 LifecycleState 同名不同层——本字段描述 EntityType 类型成熟度，

@@ -6,8 +6,9 @@ func entityTypeMetaDef() MetaModelDef {
 		Name:        "entity_type",
 		Alias:       "实体类型",
 		Description: "业务聚合对象的类型定义 — N个技术字段聚合成1个业务对象",
-		Category:    MetaCategoryStructural,
+		Category:    MetaCategoryReasoning,
 		Fields: []MetaFieldDef{
+			{Name: "object_kind", Alias: "对象类别", Type: "enum", Required: false, Description: "统一对象底座行为分档：决定治理重量与推理行为", EnumValues: []string{"entity", "domain", "dict"}, DefaultValue: "entity"},
 			{Name: "alias", Alias: "别名", Type: "string", Required: true, Description: "实体类型的中文名称"},
 			{Name: "natural_language_definition", Alias: "自然语言定义", Type: "string", Required: true, Description: "用自然语言描述这个实体类型是什么"},
 			{Name: "description", Alias: "描述", Type: "string", Required: false, Description: "补充描述"},
@@ -40,7 +41,7 @@ func propertyMetaDef() MetaModelDef {
 		Name:        "property",
 		Alias:       "属性",
 		Description: "实体类型中单个属性的定义 — 四正交轴: type/supply/carrier/shape + scope/semantic/asset_meta",
-		Category:    MetaCategoryStructural,
+		Category:    MetaCategoryInert,
 		Fields: []MetaFieldDef{
 			{Name: "type", Alias: "类型", Type: "string", Required: true, Description: "标量类型: string/integer/float/boolean/date/datetime/enum/object/array/asset_set/file"},
 			{Name: "required", Alias: "必填", Type: "bool", Required: false, Description: "该属性是否必须有值"},
@@ -85,7 +86,7 @@ func relationMetaDef() MetaModelDef {
 		Name:        "relation",
 		Alias:       "关系",
 		Description: "两个实体类型之间的结构性关联 — 有方向、基数、推导方式",
-		Category:    MetaCategoryStructural,
+		Category:    MetaCategoryReasoning,
 		Fields: []MetaFieldDef{
 			{Name: "type", Alias: "关系类型", Type: "string", Required: true, Description: "关系类型标识"},
 			{Name: "alias", Alias: "别名", Type: "string", Required: false, Description: "中文名称"},
@@ -114,7 +115,7 @@ func logicMetaDef() MetaModelDef {
 		Name:        "logic",
 		Alias:       "事理",
 		Description: "本体里做判断的知识单元 — AI-native: Intent是一等真相, Expression是结晶",
-		Category:    MetaCategoryBehavioral,
+		Category:    MetaCategoryReasoning,
 		Fields: []MetaFieldDef{
 			{Name: "id", Alias: "标识", Type: "string", Required: true, Description: "事理唯一ID"},
 			{Name: "name", Alias: "名称", Type: "string", Required: true, Description: "事理名称"},
@@ -149,7 +150,7 @@ func actionMetaDef() MetaModelDef {
 		Name:        "action",
 		Alias:       "行动",
 		Description: "修复意图元模型 — 声明本体语义下的改进意图，由 Workspace 工具层承载执行",
-		Category:    MetaCategoryBehavioral,
+		Category:    MetaCategoryReasoning,
 		Fields: []MetaFieldDef{
 			{Name: "id", Alias: "标识", Type: "string", Required: true, Description: "行动唯一ID"},
 			{Name: "name", Alias: "名称", Type: "string", Required: true, Description: "行动名称"},
@@ -179,7 +180,7 @@ func eventTypeMetaDef() MetaModelDef {
 		Name:        "event_type",
 		Alias:       "事件类型",
 		Description: "无状态声明 — 定义'什么事可以发生'，事件发生可触发 Task 创建",
-		Category:    MetaCategoryBehavioral,
+		Category:    MetaCategoryReasoning,
 		Fields: []MetaFieldDef{
 			{Name: "name", Alias: "名称", Type: "string", Required: true, Description: "事件类型标识"},
 			{Name: "alias", Alias: "别名", Type: "string", Required: false, Description: "中文别名"},
@@ -205,7 +206,7 @@ func interfaceMetaDef() MetaModelDef {
 		Name:        "interface",
 		Alias:       "接口",
 		Description: "跨实体类型的共享属性契约 — 多个实体可实现同一接口",
-		Category:    MetaCategoryStructural,
+		Category:    MetaCategoryInert,
 		Fields: []MetaFieldDef{
 			{Name: "name", Alias: "名称", Type: "string", Required: true, Description: "接口标识"},
 			{Name: "alias", Alias: "别名", Type: "string", Required: false, Description: "中文别名"},
@@ -285,7 +286,7 @@ func capabilityMetaDef() MetaModelDef {
 		Name:        "capability",
 		Alias:       "业务能力",
 		Description: "场景级可执行语义声明 — 把已有本体构件按业务场景组合，声明运行时边界（Router/Projector/Gate/Collector/Trigger）",
-		Category:    MetaCategoryGovernance,
+		Category:    MetaCategoryReasoning,
 		Fields: []MetaFieldDef{
 			{Name: "id", Alias: "标识", Type: "string", Required: true, Description: "能力唯一ID"},
 			{Name: "name", Alias: "名称", Type: "string", Required: true, Description: "能力名称"},
@@ -330,7 +331,7 @@ func sourceMappingMetaDef() MetaModelDef {
 		Name:        "source_mapping",
 		Alias:       "数据源绑定",
 		Description: "技术数据源到业务属性的映射桥梁 — N个技术字段聚合成业务对象的关键机制",
-		Category:    MetaCategoryAuxiliary,
+		Category:    MetaCategoryInert,
 		Fields: []MetaFieldDef{
 			{Name: "key", Alias: "标识", Type: "string", Required: true, Description: "供给者标识(如 crm_api, erp_db)"},
 			{Name: "binds_entity", Alias: "绑定实体", Type: "string", Required: true, Description: "绑定到哪个实体类型", RefTarget: "entity_type"},
@@ -354,7 +355,7 @@ func affordanceMetaDef() MetaModelDef {
 		Name:        "affordance",
 		Alias:       "可行动性",
 		Description: "某个 Action 在什么条件下对某实体可用 — Agent 行为的准入控制",
-		Category:    MetaCategoryAuxiliary,
+		Category:    MetaCategoryInert,
 		Fields: []MetaFieldDef{
 			{Name: "action", Alias: "关联行动", Type: "string", Required: true, Description: "对应的 Action ID", RefTarget: "action"},
 			{Name: "available_when", Alias: "可用条件", Type: "array", Required: true, Description: "满足时 Action 可被触发的条件列表"},
@@ -378,7 +379,7 @@ func evidenceNodeMetaDef() MetaModelDef {
 		Name:        "evidence_node",
 		Alias:       "证据节点",
 		Description: "非结构化原文块作为本体图一等节点 — 知识节点通过 evidence_ref 关联到它实现低成本回溯",
-		Category:    MetaCategoryStructural,
+		Category:    MetaCategoryReasoning,
 		Fields: []MetaFieldDef{
 			{Name: "id", Alias: "标识", Type: "string", Required: true, Description: "证据节点唯一 ID"},
 			{Name: "name", Alias: "名称", Type: "string", Required: true, Description: "人可读名称"},

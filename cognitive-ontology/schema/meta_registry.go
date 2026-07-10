@@ -6,7 +6,7 @@ type MetaModelDef struct {
 	Name        string            `json:"name"`                  // 元模型标识 (如 "entity_type", "relation", "logic")
 	Alias       string            `json:"alias"`                 // 中文别名 (如 "实体类型", "关系", "事理")
 	Description string            `json:"description"`           // 一句话定位
-	Category    MetaModelCategory `json:"category"`              // 分类：structural / behavioral / governance / auxiliary
+	Category    MetaModelCategory `json:"category"`              // 分类：reasoning / governance / inert
 	Fields      []MetaFieldDef    `json:"fields"`                // 字段清单
 	References  []MetaRefDef      `json:"references,omitempty"`  // 对其他元模型的引用关系
 	Lifecycle   *MetaLifecycle    `json:"lifecycle,omitempty"`   // 生命周期定义（可选）
@@ -14,40 +14,40 @@ type MetaModelDef struct {
 }
 
 // MetaModelCategory 元模型分类
+// 划分依据（MM-002）：有推理价值 vs 惰性受控值。
 type MetaModelCategory string
 
 const (
-	MetaCategoryStructural  MetaModelCategory = "structural"  // 结构型：EntityType, Property, Relation, Interface
-	MetaCategoryBehavioral  MetaModelCategory = "behavioral"  // 行为型：Action, EventType, Logic
-	MetaCategoryGovernance  MetaModelCategory = "governance"  // 治理型：Hypothesis, ModelVersion, Capability
-	MetaCategoryAuxiliary   MetaModelCategory = "auxiliary"   // 辅助型：SourceMapping, Affordance, CognitiveRule
+	MetaCategoryReasoning  MetaModelCategory = "reasoning"  // 推理侧：进图、可挂关系、参与运行时推理 — EntityType, Relation, EvidenceNode, Logic, Action, EventType, Capability
+	MetaCategoryGovernance MetaModelCategory = "governance" // 治理型：假设验证、模型版本管理
+	MetaCategoryInert      MetaModelCategory = "inert"      // 惰性辅助：不进推理图、纯声明/映射/门控 — Property, Interface, SourceMapping, Affordance
 )
 
 // MetaFieldDef 元模型中单个字段的自描述
 type MetaFieldDef struct {
-	Name         string `json:"name"`                    // 字段标识
-	Alias        string `json:"alias,omitempty"`         // 中文别名
-	Type         string `json:"type"`                    // 字段类型: string/bool/int/float/enum/object/array/map
-	Required     bool   `json:"required"`                // 是否必填
-	Description  string `json:"description"`             // 语义描述
-	EnumValues   []string `json:"enum_values,omitempty"` // type=enum 时的合法值
-	RefTarget    string `json:"ref_target,omitempty"`    // 引用目标元模型 (如 "entity_type")
-	DefaultValue string `json:"default_value,omitempty"` // 默认值描述
+	Name         string   `json:"name"`                    // 字段标识
+	Alias        string   `json:"alias,omitempty"`         // 中文别名
+	Type         string   `json:"type"`                    // 字段类型: string/bool/int/float/enum/object/array/map
+	Required     bool     `json:"required"`                // 是否必填
+	Description  string   `json:"description"`             // 语义描述
+	EnumValues   []string `json:"enum_values,omitempty"`   // type=enum 时的合法值
+	RefTarget    string   `json:"ref_target,omitempty"`    // 引用目标元模型 (如 "entity_type")
+	DefaultValue string   `json:"default_value,omitempty"` // 默认值描述
 }
 
 // MetaRefDef 元模型间引用关系
 type MetaRefDef struct {
-	Field       string `json:"field"`        // 本模型中的引用字段
-	Target      string `json:"target"`       // 被引用的元模型 name
-	Cardinality string `json:"cardinality"`  // 1:1 / 1:N / N:1 / N:M
-	Description string `json:"description"`  // 引用语义
+	Field       string `json:"field"`       // 本模型中的引用字段
+	Target      string `json:"target"`      // 被引用的元模型 name
+	Cardinality string `json:"cardinality"` // 1:1 / 1:N / N:1 / N:M
+	Description string `json:"description"` // 引用语义
 }
 
 // MetaLifecycle 元模型实例的生命周期
 type MetaLifecycle struct {
-	States      []string `json:"states"`                 // 可能的状态
-	InitState   string   `json:"init_state"`             // 初始状态
-	Transitions []string `json:"transitions,omitempty"`  // 状态转移描述
+	States      []string `json:"states"`                // 可能的状态
+	InitState   string   `json:"init_state"`            // 初始状态
+	Transitions []string `json:"transitions,omitempty"` // 状态转移描述
 }
 
 // MetaModelRegistry 元模型注册表 — 存放所有元模型的自描述信息。
@@ -56,16 +56,16 @@ var MetaModelRegistry = buildRegistry()
 
 func buildRegistry() map[string]MetaModelDef {
 	registry := map[string]MetaModelDef{
-		"entity_type":   entityTypeMetaDef(),
-		"property":      propertyMetaDef(),
-		"relation":      relationMetaDef(),
-		"logic":         logicMetaDef(),
-		"action":        actionMetaDef(),
-		"event_type":    eventTypeMetaDef(),
-		"interface":     interfaceMetaDef(),
-		"hypothesis":    hypothesisMetaDef(),
-		"model_version": modelVersionMetaDef(),
-		"capability":    capabilityMetaDef(),
+		"entity_type":    entityTypeMetaDef(),
+		"property":       propertyMetaDef(),
+		"relation":       relationMetaDef(),
+		"logic":          logicMetaDef(),
+		"action":         actionMetaDef(),
+		"event_type":     eventTypeMetaDef(),
+		"interface":      interfaceMetaDef(),
+		"hypothesis":     hypothesisMetaDef(),
+		"model_version":  modelVersionMetaDef(),
+		"capability":     capabilityMetaDef(),
 		"source_mapping": sourceMappingMetaDef(),
 		"affordance":     affordanceMetaDef(),
 		"evidence_node":  evidenceNodeMetaDef(),
