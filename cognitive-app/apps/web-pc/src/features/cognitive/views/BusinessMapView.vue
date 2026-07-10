@@ -1,6 +1,6 @@
 <template>
   <section class="business-map-page">
-    <nav class="ont-tabs" aria-label="业务版图导航">
+    <nav class="ont-tabs" aria-label="知识建模导航">
       <button
         v-for="tab in businessMapTabs"
         :key="tab.key"
@@ -11,7 +11,248 @@
       </button>
     </nav>
     <main class="business-map-main">
-      <section v-if="activePage === 'entities'" class="subpage">
+      <!-- 总览 -->
+      <section v-if="activePage === 'overview'" class="subpage overview-subpage">
+        <h1 class="ov-page-title">知识建模</h1>
+        <p class="ov-page-sub">先把业务世界拆成几类基本构件——对象是什么、关系怎么连、规则怎么判、行动怎么做、分类怎么归。这些构件就是"底座"，定好了，上面的业务才能照着长。「底座图谱」看构件之间怎么扣，「业务对象实例图谱」看这些构件实例化后连成的真实业务网。</p>
+        <div class="sub-tabs">
+          <button :class="['sub-tab', { active: overviewSub === 'biz' }]" @click="switchOverviewSub('biz')">业务图谱</button>
+          <button :class="['sub-tab', { active: overviewSub === 'base' }]" @click="switchOverviewSub('base')">底座图谱</button>
+        </div>
+
+        <div v-if="overviewSub === 'biz'" class="fg-graph-sec">
+          <BackendGapState
+            v-if="bizGraphResult.state !== BackendStateEnum.Ready"
+            :state="bizGraphResult.state"
+            :message="bizGraphResult.message"
+            @retry="loadBizGraph" />
+          <template v-else>
+            <div class="fg-graph-head">
+              <div>
+                <h2>业务对象实例图谱</h2>
+                <p>实例级视图：已建对象实例按业务关系连成网。蓝实线=关系，橙虚线=数据源供给，红虚线=待补缺口。拖动节点重排、滚轮缩放、悬停高亮邻接。</p>
+              </div>
+            </div>
+            <div ref="bizBoardRef" class="fg-board">
+              <span class="fg-hint">拖动 · 滚轮缩放 · 悬停高亮</span>
+              <svg ref="bizSvgRef" class="fg-svg"></svg>
+              <!-- 节点点击卡片 -->
+              <div v-if="selectedNodeCard" class="node-card" :style="{ left: nodeCardPos.x + 'px', top: nodeCardPos.y + 'px' }">
+                <button class="node-card-close" @click="selectedNodeCard = null">×</button>
+                <div class="node-card-label">{{ selectedNodeCard.label }}</div>
+                <div class="node-card-meta">
+                  <span v-if="selectedNodeCard.domain">{{ selectedNodeCard.domain }}</span>
+                  <span v-if="selectedNodeCard.health" :class="['nc-health', selectedNodeCard.health]">{{ selectedNodeCard.health === 'good' ? '正常' : selectedNodeCard.health === 'gap' ? '待补' : '缺失' }}</span>
+                  <span class="nc-type">{{ selectedNodeCard.type === 'entity' ? '对象' : selectedNodeCard.type === 'source' ? '数据源' : '分类' }}</span>
+                </div>
+                <button v-if="selectedNodeCard.type === 'entity' && selectedNodeCard.entityType" class="node-card-enter" @click="openEntity(selectedNodeCard.entityType!)">进入详情 →</button>
+              </div>
+            </div>
+            <div class="fg-legend">
+              <span class="fg-lg"><span class="fg-lg-box" style="background:rgba(181,122,78,.2);border:1px solid #B57A4E"></span>实体对象（健康）</span>
+              <span class="fg-lg"><span class="fg-lg-box" style="background:rgba(224,148,75,.2);border:1px solid #E0944B"></span>实体对象（待补）</span>
+              <span class="fg-lg"><span class="fg-lg-box" style="background:rgba(127,140,141,.2);border:1px solid #7F8C8D"></span>实体对象（缺失）</span>
+              <span class="fg-lg"><span class="fg-lg-box" style="background:rgba(224,148,75,.2);border:1px solid #f59e0b"></span>数据源</span>
+              <span class="fg-lg"><span class="fg-lg-box" style="background:rgba(168,155,140,.22);border:1px solid #A89B8C;transform:rotate(45deg)"></span>分类对象</span>
+              <span class="fg-lg"><span class="fg-lg-line" style="background:#B57A4E"></span>关系</span>
+              <span class="fg-lg"><span class="fg-lg-line" style="background:#f59e0b"></span>供给</span>
+              <span class="fg-lg"><span class="fg-lg-line" style="background:#A89B8C"></span>归类</span>
+              <span class="fg-lg"><span class="fg-lg-line" style="background:#C76B5B"></span>缺口</span>
+            </div>
+          </template>
+        </div>
+
+        <div v-if="overviewSub === 'base'" class="fg-graph-sec">
+          <div class="fg-graph-head">
+            <div>
+              <h2>元模型骨架 · 底座图谱</h2>
+              <p>知识建模定义的是"类型的类型"——EntityTypeDef/PropertyDef/RelationDef/CategoryDef/LogicDef/ActionDef 这六个 Def 互相怎么扣，决定了业务对象能长成什么样。实线是 contains/links（结构关系），虚线是 references/triggers（引用关系）。拖动节点重排、滚轮缩放、悬停高亮邻接。</p>
+            </div>
+          </div>
+          <div ref="baseBoardRef" class="fg-board">
+            <span class="fg-hint">拖动 · 滚轮缩放 · 悬停高亮</span>
+            <svg ref="baseSvgRef" class="fg-svg"></svg>
+          </div>
+          <div class="fg-legend">
+            <span class="fg-lg"><span class="fg-lg-line" style="background:#B57A4E"></span>骨架三件套 (entity_type/property/relation)</span>
+            <span class="fg-lg"><span class="fg-lg-line" style="background:#A89B8C"></span>可执行 (logic/capability/affordance/action)</span>
+            <span class="fg-lg"><span class="fg-lg-line" style="background:#E0944B"></span>接缝演化 (source_binding/event_type/hypothesis)</span>
+            <span class="fg-lg"><span class="fg-lg-line" style="background:#7F8C8D"></span>治理版本 (interface/model_version)</span>
+            <span class="fg-lg"><span class="fg-lg-line" style="background:repeating-linear-gradient(90deg,#7F8C8D 0,#7F8C8D 4px,transparent 4px,transparent 8px)"></span>实线=结构 · 虚线=引用</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 分类 -->
+      <section v-else-if="activePage === 'category'" class="subpage">
+        <div class="subpage-head">
+          <div class="page-head">
+            <div>
+              <h1 class="page-title">分类</h1>
+              <p class="page-subtitle">分类是 Data 层的受控对象——和 EntityDef/RelationDef 同级，定义"类是什么、边界在哪"。每个分类是知识对象：定义、包含/排除边界、正反例、归类规则。归类规则挂为 LogicDef、挂载回流是 ActionDef，三样一体维护。</p>
+            </div>
+          </div>
+        </div>
+        <BackendGapState
+          v-if="catTreeResult.state !== BackendStateEnum.Ready"
+          :state="catTreeResult.state"
+          :message="catTreeResult.message"
+          @retry="loadCategoryTree" />
+        <div v-else class="cat-layout">
+          <aside class="cat-panel">
+            <div class="cat-panel-head"><span>分类树</span></div>
+            <div class="cat-panel-body">
+              <template v-for="group in catTreeResult.data!.items" :key="group.id">
+                <div class="cat-node" @click="selectCategory(group.id)">
+                  {{ group.name }} <span class="cat-cnt">{{ group.count }}</span>
+                </div>
+                <div
+                  v-for="child in (group.children ?? [])"
+                  :key="child.id"
+                  :class="['cat-node', 'child', { active: selectedCatId === child.id }]"
+                  @click="selectCategory(child.id)">
+                  {{ child.name }} <span class="cat-cnt">{{ child.count }}</span>
+                </div>
+              </template>
+            </div>
+          </aside>
+          <section class="cat-detail">
+            <BackendGapState
+              v-if="catDetailResult.state !== BackendStateEnum.Ready"
+              :state="catDetailResult.state"
+              :message="catDetailResult.message"
+              @retry="loadCategoryDetail" />
+            <template v-else-if="catDetailResult.data">
+              <div class="cd-head">
+                <span class="cd-path">{{ catDetailResult.data.path }}</span>
+                <span class="cd-name">{{ catDetailResult.data.name }}</span>
+                <span class="cd-supply-chip">{{ catDetailResult.data.supply }}</span>
+                <span class="cd-exclusive">{{ catDetailResult.data.exclusive ? '互斥' : '多标签' }}</span>
+              </div>
+              <div class="cd-id">{{ catDetailResult.data.id }}</div>
+
+              <!-- Data · 属性 -->
+              <div class="cd-sec attr">
+                <div class="cd-sec-head">
+                  <span class="cd-sec-tag">Data</span>
+                  <span class="cd-sec-title">对象属性</span>
+                </div>
+                <div class="cd-def">{{ catDetailResult.data.definition || '—' }}</div>
+                <div class="cd-kv">
+                  <div class="cd-kv-item">
+                    <div class="cd-kv-label">包含（命中归入）</div>
+                    <div class="cd-kv-value">
+                      <div class="cd-chips">
+                        <span v-for="w in catDetailResult.data.boundary.includes" :key="w" class="chip">{{ w }}</span>
+                        <span v-if="!catDetailResult.data.boundary.includes.length" class="cd-empty-inline">—</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="cd-kv-item">
+                    <div class="cd-kv-label">排除（不收）</div>
+                    <div class="cd-kv-value">
+                      <div class="cd-chips">
+                        <span v-for="w in catDetailResult.data.boundary.excludes" :key="w" class="chip alias">{{ w }}</span>
+                        <span v-if="!catDetailResult.data.boundary.excludes.length" class="cd-empty-inline">—</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="cd-kv-item">
+                    <div class="cd-kv-label">正例</div>
+                    <div class="cd-kv-value">
+                      <div class="cd-chips">
+                        <span v-for="w in catDetailResult.data.examples.positive" :key="w" class="chip">{{ w }}</span>
+                        <span v-if="!catDetailResult.data.examples.positive.length" class="cd-empty-inline">—</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="cd-kv-item">
+                    <div class="cd-kv-label">反例</div>
+                    <div class="cd-kv-value">
+                      <div class="cd-chips">
+                        <span v-for="w in catDetailResult.data.examples.negative" :key="w" class="chip alias">{{ w }}</span>
+                        <span v-if="!catDetailResult.data.examples.negative.length" class="cd-empty-inline">—</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Relation -->
+              <div class="cd-sec rel">
+                <div class="cd-sec-head">
+                  <span class="cd-sec-tag">Relation</span>
+                  <span class="cd-sec-title">关系</span>
+                  <span class="cd-sec-count">{{ catDetailResult.data.relations.length }} 条</span>
+                </div>
+                <div v-for="rel in catDetailResult.data.relations" :key="`${rel.source}-${rel.arrow}-${rel.target}`" class="cd-rel">
+                  <span class="cd-rel-src">{{ rel.source }}</span>
+                  <span class="cd-rel-arrow">──[{{ rel.arrow }}]──→</span>
+                  <span class="cd-rel-tgt">{{ rel.target }}</span>
+                  <span class="cd-rel-desc">{{ rel.description }}</span>
+                </div>
+                <div v-if="!catDetailResult.data.relations.length" class="cd-empty-box">暂无关系定义</div>
+              </div>
+
+              <!-- Logic · 归类规则 -->
+              <div class="cd-sec logic">
+                <div class="cd-sec-head">
+                  <span class="cd-sec-tag">Logic</span>
+                  <span class="cd-sec-title">归类规则 · LogicDef</span>
+                  <span class="cd-sec-count">{{ catDetailResult.data.membership_logic.resolution === 'reasoning' ? 'AI 判定' : '规则判定' }}</span>
+                </div>
+                <div class="cd-logic-intent">{{ catDetailResult.data.membership_logic.intent || '—' }}</div>
+                <div class="cd-kv">
+                  <div class="cd-kv-item"><div class="cd-kv-label">判定力度</div><div class="cd-kv-value">{{ catDetailResult.data.membership_logic.strength }}</div></div>
+                  <div class="cd-kv-item"><div class="cd-kv-label">优先级</div><div class="cd-kv-value">{{ catDetailResult.data.membership_logic.priority }}</div></div>
+                  <div class="cd-kv-item"><div class="cd-kv-label">证据要求</div><div class="cd-kv-value">{{ catDetailResult.data.membership_logic.evidence_required ? '必留原文片段' : '不要求' }}</div></div>
+                  <div class="cd-kv-item"><div class="cd-kv-label">互斥</div><div class="cd-kv-value">{{ catDetailResult.data.exclusive ? '是（同级只选一个）' : '否（可多标签）' }}</div></div>
+                </div>
+                <div class="cd-kw">
+                  <b>命中</b> 文件名包含 <span class="cd-kw-hit">{{ catDetailResult.data.membership_logic.keyword_hit.join('、') || '—' }}</span><br>
+                  <b>排除</b> 文件名包含 <span class="cd-kw-exc">{{ catDetailResult.data.membership_logic.keyword_exclude.join('、') || '—' }}</span>
+                  <template v-if="catDetailResult.data.membership_logic.doc_no_pattern"><br><b>文号</b> <span class="cd-kw-doc">{{ catDetailResult.data.membership_logic.doc_no_pattern }}</span></template>
+                </div>
+                <div class="cd-classify-status">
+                  <div class="cd-kv-label">归类实况 · 已归类 {{ catDetailResult.data.classified.length }} · 待定 {{ catDetailResult.data.pending.length }}</div>
+                  <div class="cd-chips">
+                    <span v-for="c in catDetailResult.data.classified" :key="c.name" class="chip">{{ c.name }}</span>
+                    <span v-if="!catDetailResult.data.classified.length" class="cd-empty-inline">暂无已归类实例</span>
+                  </div>
+                  <div v-for="p in catDetailResult.data.pending" :key="p.item" class="cd-pending-row">
+                    <span class="cd-pending-item">{{ p.item }}</span>
+                    <span class="cd-pending-reason">{{ p.reason }}</span>
+                    <span class="cd-pending-conf">{{ p.confidence }}</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Action · 挂载行动 -->
+              <div class="cd-sec action">
+                <div class="cd-sec-head">
+                  <span class="cd-sec-tag">Action</span>
+                  <span class="cd-sec-title">挂载行动 · ActionDef</span>
+                  <span class="cd-sec-count">{{ catDetailResult.data.actions.length }} 个</span>
+                </div>
+                <div v-for="a in catDetailResult.data.actions" :key="a.name" class="cd-action">
+                  <span class="cd-action-name">{{ a.name }}</span>
+                  <span class="cd-action-trig">{{ a.mount }} · {{ a.trigger }}</span>
+                  <span :class="['cd-action-st', a.status]">{{ a.status === 'active' ? '已挂载' : '草稿' }}</span>
+                </div>
+                <div v-if="!catDetailResult.data.actions.length" class="cd-empty-box">尚未挂载 ActionDef</div>
+              </div>
+
+              <!-- 飞轮 -->
+              <div v-if="catDetailResult.data.flywheel_hint" class="cd-flywheel">
+                <b>飞轮</b> {{ catDetailResult.data.flywheel_hint }}
+              </div>
+            </template>
+          </section>
+        </div>
+      </section>
+
+      <!-- 对象 -->
+      <section v-else-if="activePage === 'entities'" class="subpage">
         <div class="subpage-head">
           <div class="page-head">
             <div>
@@ -70,6 +311,7 @@
         </template>
       </section>
 
+      <!-- 关系 -->
       <section v-else-if="activePage === 'relations'" class="subpage">
         <div class="subpage-head">
           <div class="page-head">
@@ -180,6 +422,7 @@
         </template>
       </section>
 
+      <!-- 逻辑 -->
       <section v-else-if="activePage === 'logic'" class="subpage logic-subpage">
         <div class="subpage-head">
           <div class="page-head">
@@ -296,6 +539,7 @@
         </template>
       </section>
 
+      <!-- 行动 -->
       <section v-else-if="activePage === 'actions'" class="subpage">
         <div class="subpage-head">
           <div class="page-head">
@@ -332,14 +576,6 @@
         </template>
       </section>
 
-      <section v-else-if="activePage === 'overview'" class="subpage overview-subpage">
-        <BusinessTwinLayeredGraph variant="map" />
-      </section>
-
-      <section v-else class="subpage">
-        <BusinessMapTermPane :total-count="termCount" />
-      </section>
-
     </main>
   </section>
 </template>
@@ -347,18 +583,20 @@
 import { usePagination } from '@dintal/common'
 import type { UsePaginationOffsetReturn } from '@dintal/common'
 import { NButton, NDrawer, NDrawerContent, NInput, NSelect } from 'naive-ui'
-import { computed, ref, watch } from 'vue'
+import { computed, nextTick, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import {
   getBusinessMapActions,
   getBusinessMapEntities,
   getBusinessMapLogics,
-  getBusinessMapRelations
+  getBusinessMapRelations,
+  getCategoryDetail,
+  getCategoryTree,
+  getInstanceGraph
 } from '../api/businessMap.api'
 import BackendGapState from '../components/BackendGapState.vue'
-import BusinessMapTermPane from '../components/BusinessMapTermPane.vue'
-import BusinessTwinLayeredGraph from '../components/BusinessTwinLayeredGraph.vue'
 import ListPagination from '../components/ListPagination.vue'
+import { useForceGraph, type ForceNode, type ForceLink } from '../composables/useForceGraph'
 import {
   BackendStateEnum,
   BusinessMapLogicGroupEnum,
@@ -369,23 +607,194 @@ import {
   type BusinessMapLogicGroup,
   type BusinessMapLogicListContract,
   type BusinessMapRelationContract,
-  type BusinessMapRelationListContract
+  type BusinessMapRelationListContract,
+  type CategoryDetailContract,
+  type CategoryTreeContract,
+  type InstanceGraphContract
 } from '../types'
 import { t } from '@dintal/i18n'
 
-type BusinessMapPage = 'entities' | 'relations' | 'logic' | 'actions' | 'terms' | 'overview'
+type BusinessMapPage = 'overview' | 'category' | 'entities' | 'relations' | 'logic' | 'actions'
 
 const businessMapTabs: { key: BusinessMapPage; label: string }[] = [
+  { key: 'overview', label: t('cognitive.businessMapTabs.overview') },
+  { key: 'category', label: t('cognitive.businessMapTabs.category') },
   { key: 'entities', label: t('cognitive.businessMapTabs.entity') },
   { key: 'relations', label: t('cognitive.businessMapTabs.relation') },
   { key: 'logic', label: t('cognitive.businessMapTabs.logic') },
-  { key: 'actions', label: t('cognitive.businessMapTabs.action') },
-  { key: 'terms', label: t('cognitive.businessMapTabs.term') },
-  { key: 'overview', label: t('cognitive.businessMapTabs.overview') }
+  { key: 'actions', label: t('cognitive.businessMapTabs.action') }
 ]
 
 const router = useRouter()
-const activePage = ref<BusinessMapPage>('entities')
+const activePage = ref<BusinessMapPage>('overview')
+const overviewSub = ref<'biz' | 'base'>('biz')
+
+// ── 总览 Force Graph refs ──
+const bizSvgRef = ref<SVGSVGElement | null>(null)
+const bizBoardRef = ref<HTMLElement | null>(null)
+const baseSvgRef = ref<SVGSVGElement | null>(null)
+const baseBoardRef = ref<HTMLElement | null>(null)
+
+// ── 底座图谱静态数据（元模型骨架定义，非 mock） ──
+const G_SKELETON = '#B57A4E'
+const G_EXEC = '#A89B8C'
+const G_SEAM = '#E0944B'
+const G_GOV = '#7F8C8D'
+const MM_GC: Record<string, string> = { skeleton: G_SKELETON, exec: G_EXEC, seam: G_SEAM, gov: G_GOV }
+
+const MM_NODES_RAW = [
+  { id: 'entity_type', g: 'skeleton', s: '对象 · 枢纽' },
+  { id: 'property', g: 'skeleton', s: '认知/属性 · 属对象' },
+  { id: 'relation', g: 'skeleton', s: '关系 · 连两对象' },
+  { id: 'logic', g: 'exec', s: '规则 · 可执行闸门' },
+  { id: 'capability', g: 'exec', s: '能力 · Agent 边界' },
+  { id: 'affordance', g: 'exec', s: '可供性 · 对象说能怎么操作' },
+  { id: 'action', g: 'exec', s: '行动 · 契约' },
+  { id: 'source_binding', g: 'seam', s: '字段绑定 · 字段→对象' },
+  { id: 'event_type', g: 'seam', s: '事件 · 记住变化' },
+  { id: 'hypothesis', g: 'seam', s: '假设 · 待验证知识' },
+  { id: 'interface', g: 'gov', s: '对外暴露' },
+  { id: 'model_version', g: 'gov', s: '版本 · 可回滚演化' }
+]
+const MM_EDGES_RAW = [
+  { f: 'entity_type', t: 'property', l: 'contains', dash: 0 },
+  { f: 'relation', t: 'entity_type', l: 'links ×2', dash: 0 },
+  { f: 'source_binding', t: 'entity_type', l: 'binds', dash: 0 },
+  { f: 'logic', t: 'entity_type', l: 'applies_to', dash: 6 },
+  { f: 'affordance', t: 'entity_type', l: 'on', dash: 6 },
+  { f: 'action', t: 'affordance', l: 'realizes', dash: 0 },
+  { f: 'action', t: 'logic', l: 'calls', dash: 6 },
+  { f: 'capability', t: 'action', l: 'orchestrates', dash: 6 },
+  { f: 'event_type', t: 'logic', l: 'triggers', dash: 6 },
+  { f: 'event_type', t: 'entity_type', l: 'changes state', dash: 6 },
+  { f: 'hypothesis', t: 'property', l: 'upgrades to', dash: 6 },
+  { f: 'interface', t: 'entity_type', l: 'exposes', dash: 6 },
+  { f: 'model_version', t: 'entity_type', l: 'versions', dash: 6 }
+]
+
+const baseNodes = ref<ForceNode[]>(MM_NODES_RAW.map(n => ({
+  id: n.id, label: n.id, type: 'entity' as const, color: MM_GC[n.g] ?? G_SKELETON, r: 26, s: n.s
+})))
+const baseLinks = ref<ForceLink[]>(MM_EDGES_RAW.map(e => ({
+  s: e.f, t: e.t, label: e.l, kind: e.dash ? 'ref' as const : 'rel' as const
+})))
+
+// ── 业务图谱 API (uses existing getInstanceGraph) ──
+const bizGraphResult = ref<BackendResult<InstanceGraphContract>>({
+  state: BackendStateEnum.Gap, data: null, message: 'GET /api/cognitive/instance-graph 加载中'
+})
+const bizNodes = ref<ForceNode[]>([])
+const bizLinks = ref<ForceLink[]>([])
+
+function mapInstanceGraphToForce(data: InstanceGraphContract) {
+  const domainColorMap = new Map(data.domains.map(d => [d.name, d.color]))
+  const nodes: ForceNode[] = data.nodes.map(n => {
+    const nodeType: ForceNode['type'] = n.type === 'onto' ? 'entity' : n.type === 'asset' ? 'source' : 'entity'
+    const color = n.color || domainColorMap.get(n.domain || '') || '#B57A4E'
+    const health: ForceNode['health'] = n.quality === 'healthy' || (n.health != null && n.health >= 0.8) ? 'good'
+      : n.quality === 'gap' || (n.health != null && n.health < 0.8 && n.health > 0) ? 'gap'
+      : n.quality === 'missing' ? 'missing' : undefined
+    return {
+      id: n.id,
+      label: n.label,
+      type: nodeType,
+      color,
+      r: n.r || (nodeType === 'source' ? 18 : 26),
+      health,
+      domain: n.domain,
+      s: n.description
+    }
+  })
+  const links: ForceLink[] = data.links.map(l => ({
+    s: l.source,
+    t: l.target,
+    label: l.label || '',
+    kind: l.kind === 'relation' ? 'rel' as const
+      : l.kind === 'type_instance' ? 'classify' as const
+      : l.kind === 'has_asset' ? 'source' as const
+      : 'rel' as const
+  }))
+  return { nodes, links }
+}
+
+async function loadBizGraph() {
+  bizGraphResult.value = { state: BackendStateEnum.Loading, data: null, message: '' }
+  const res = await getInstanceGraph({ depth: 2 })
+  bizGraphResult.value = res
+  if (res.state === BackendStateEnum.Ready && res.data) {
+    const mapped = mapInstanceGraphToForce(res.data)
+    bizNodes.value = mapped.nodes
+
+    // instance-graph 可能不返回 links，用 relations 接口补齐
+    if (mapped.links.length === 0) {
+      const relRes = await getBusinessMapRelations({ offset: 0, limit: 200 })
+      if (relRes.state === BackendStateEnum.Ready && relRes.data) {
+        const nodeIds = new Set(mapped.nodes.map(n => n.id))
+        const labelToId = new Map(res.data.nodes.map(n => [n.label, n.id]))
+        const relLinks: ForceLink[] = []
+        for (const rel of relRes.data.items) {
+          const sId = labelToId.get(rel.source)
+          const tId = labelToId.get(rel.target)
+          if (sId && tId && nodeIds.has(sId) && nodeIds.has(tId)) {
+            relLinks.push({ s: sId, t: tId, label: rel.name, kind: 'rel' })
+          }
+        }
+        bizLinks.value = relLinks
+      } else {
+        bizLinks.value = mapped.links
+      }
+    } else {
+      bizLinks.value = mapped.links
+    }
+  }
+}
+
+function switchOverviewSub(sub: 'biz' | 'base') {
+  overviewSub.value = sub
+  if (sub === 'biz' && bizGraphResult.value.state === BackendStateEnum.Gap) {
+    void loadBizGraph()
+  }
+  nextTick(() => {
+    if (sub === 'base' && baseSvgRef.value) baseGraph.init()
+    if (sub === 'biz' && bizSvgRef.value) bizGraph.init()
+  })
+}
+
+// ── 节点点击卡片 ──
+interface NodeCardInfo {
+  id: string
+  label: string
+  type: 'entity' | 'source' | 'category'
+  domain?: string
+  health?: 'good' | 'gap' | 'missing'
+  entityType?: string
+}
+const selectedNodeCard = ref<NodeCardInfo | null>(null)
+const nodeCardPos = ref({ x: 0, y: 0 })
+
+function onBizNodeSelect(nodeId: string) {
+  const node = bizNodes.value.find(n => n.id === nodeId)
+  if (!node) return
+  const graphData = bizGraphResult.value.data
+  const rawNode = graphData?.nodes.find(n => n.id === nodeId)
+  selectedNodeCard.value = {
+    id: node.id,
+    label: node.label,
+    type: node.type,
+    domain: node.domain,
+    health: node.health,
+    entityType: rawNode?.entity_type_key || rawNode?.api_name || (node.type === 'entity' ? node.id : undefined)
+  }
+  const board = bizBoardRef.value
+  if (board) {
+    nodeCardPos.value = { x: board.clientWidth / 2 - 100, y: 60 }
+  }
+}
+
+const bizGraph = useForceGraph(bizSvgRef, bizBoardRef, bizNodes, bizLinks, { marker: 'biz', layered: true, onSelect: onBizNodeSelect })
+const baseGraph = useForceGraph(baseSvgRef, baseBoardRef, baseNodes, baseLinks, { marker: 'base' })
+
+// ── 列表页 state ──
 const entityKeyword = ref('')
 const relationKeyword = ref('')
 const logicKeyword = ref('')
@@ -406,7 +815,6 @@ const selectedRelationKey = ref('')
 const selectedRelation = ref<BusinessMapRelationContract | null>(null)
 const relationDetailVisible = ref(false)
 
-// 四个子页各自的服务端分页(offset/limit)
 const entityPg = usePagination({ mode: 'offset-limit', initialLimit: 10 }) as UsePaginationOffsetReturn
 const relationPg = usePagination({ mode: 'offset-limit', initialLimit: 10 }) as UsePaginationOffsetReturn
 const logicPg = usePagination({ mode: 'offset-limit', initialLimit: 10 }) as UsePaginationOffsetReturn
@@ -421,7 +829,6 @@ const entityCount = computed(() => entitiesResult.value.data?.total ?? 0)
 const relationCount = computed(() => relationsResult.value.data?.total ?? 0)
 const logicCount = computed(() => logicsResult.value.data?.summary.total ?? logicsResult.value.data?.items.length ?? 0)
 const actionCount = computed(() => actionsResult.value.data?.total ?? 0)
-const termCount = ref(0)
 
 const domainOptions = computed(() => {
   const domains = new Map<string, string>()
@@ -455,9 +862,7 @@ const logicStatusOptions = computed(() => buildLogicOptions('状态', 'status', 
 const logicStrengthOptions = computed(() => buildLogicOptions('强度', 'strength', 'strength_label'))
 const actionStatusOptions = [{ label: '状态: 全部', value: 'all' }, { label: '已绑定', value: 'bound' }, { label: '未实现', value: 'missing' }]
 
-// 后端已按筛选条件分页返回,前端不再二次过滤(避免分页语义错乱)
 const displayedEntities = computed(() => entitiesResult.value.data?.items ?? [])
-
 const displayedLogics = computed(() => logicsResult.value.data?.items ?? [])
 
 const groupedLogics = computed(() => {
@@ -548,10 +953,34 @@ async function loadActions() {
 
 function navigateToPage(page: string) {
   activePage.value = page as BusinessMapPage
+  if (page === 'category' && catTreeResult.value.state === BackendStateEnum.Gap) {
+    void loadCategoryTree()
+  }
 }
 
 function openEntity(entityType: string) {
   router.push({ name: 'CognitiveEntityWorkbench', params: { entityType } })
+}
+
+// ── 分类 tab state ──
+const selectedCatId = ref('')
+const catTreeResult = ref<BackendResult<CategoryTreeContract>>({ state: BackendStateEnum.Gap, data: null, message: 'GET /api/cognitive/categories 未实现' })
+const catDetailResult = ref<BackendResult<CategoryDetailContract>>({ state: BackendStateEnum.Gap, data: null, message: '请选择分类节点' })
+
+async function loadCategoryTree() {
+  catTreeResult.value = { state: BackendStateEnum.Loading, data: null, message: '' }
+  catTreeResult.value = await getCategoryTree()
+}
+
+async function loadCategoryDetail() {
+  if (!selectedCatId.value) return
+  catDetailResult.value = { state: BackendStateEnum.Loading, data: null, message: '' }
+  catDetailResult.value = await getCategoryDetail(selectedCatId.value)
+}
+
+function selectCategory(catId: string) {
+  selectedCatId.value = catId
+  void loadCategoryDetail()
 }
 
 function getRelationKey(relation: BusinessMapRelationContract) {
@@ -583,6 +1012,7 @@ void loadEntities()
 void loadRelations()
 void loadLogics()
 void loadActions()
+void loadBizGraph()
 </script>
 <style lang="scss" scoped>
 .business-map-page {
@@ -599,7 +1029,7 @@ void loadActions()
   gap: 0;
   padding: 0 var(--spacing-24);
   border-bottom: 1px solid var(--line-soft);
-  background: rgba(15, 23, 42, 0.55);
+  background: rgba(243, 239, 234, 0.55);
 }
 
 .ont-tab {
@@ -633,6 +1063,137 @@ void loadActions()
   overflow-y: auto;
 }
 
+// ── 总览 ──
+.overview-subpage {
+  padding-top: var(--spacing-8);
+}
+
+.ov-page-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 26px;
+  line-height: 1.1;
+  margin-bottom: 6px;
+  color: var(--ink);
+}
+
+.ov-page-sub {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 760px;
+  margin-bottom: 20px;
+}
+
+.sub-tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 20px;
+}
+
+.sub-tab {
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--faint);
+  cursor: pointer;
+  border: 0;
+  background: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  font-family: inherit;
+  transition: 0.12s;
+
+  &:hover { color: var(--ink); }
+  &.active { color: var(--graph); border-bottom-color: var(--graph); }
+}
+
+.fg-graph-sec {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  padding: 16px;
+}
+
+.fg-graph-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+
+  h2 { font-family: Georgia, serif; font-size: 16px; color: var(--ink); }
+  p { font-size: 11px; color: var(--muted); line-height: 1.6; }
+}
+
+.fg-board {
+  position: relative;
+  width: 100%;
+  height: 720px;
+  background: radial-gradient(circle at 50% 40%, rgba(181, 122, 78, 0.05), transparent 60%), var(--deep, #F3EFEA);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.fg-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+.fg-hint {
+  position: absolute;
+  right: 14px;
+  top: 10px;
+  z-index: 8;
+  color: var(--faint);
+  font-size: 10px;
+  pointer-events: none;
+  letter-spacing: 0.02em;
+}
+
+.fg-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 10px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.fg-lg {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.fg-lg-line {
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+}
+
+.fg-lg-box {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+}
+
+// Force graph node/link interaction styles (global within this scope via deep SVG)
+:deep(.fg-gnode) { cursor: grab; }
+:deep(.fg-gnode.dragging) { cursor: grabbing; }
+:deep(.fg-gnode), :deep(.fg-glink), :deep(.fg-glabel-edge) { transition: opacity 0.22s ease; }
+:deep(.fg-gnode.dim) { opacity: 0.08; }
+:deep(.fg-glink.dim) { opacity: 0.04; }
+:deep(.fg-glabel-edge.dim) { opacity: 0.04; }
+:deep(.fg-glink.lit) { stroke: var(--graph) !important; stroke-width: 2.7 !important; }
+:deep(.fg-core) { transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1); transform-box: fill-box; transform-origin: center; }
+:deep(.fg-gnode.pop .fg-core) { transform: scale(1.32); }
+:deep(.fg-gnode .fg-label) { fill: var(--ink); paint-order: stroke; stroke: #FAF9F6; stroke-width: 4px; stroke-linejoin: round; }
+
+// ── 子页通用 ──
 .subpage-head {
   position: sticky;
   top: 0;
@@ -814,9 +1375,6 @@ void loadActions()
 .logic-code-list { display: grid; gap: var(--spacing-5); }
 .logic-code-list code { width: fit-content; padding: var(--spacing-3) var(--spacing-6); border-radius: var(--radius-sm); background: var(--line-soft); color: var(--graph); font-family: 'SF Mono', Menlo, monospace; font-size: var(--font-size-11); }
 .logic-test-panel { padding: var(--spacing-16) var(--spacing-20); border-top: 1px solid var(--line-soft); background: var(--paper-2); }
-.logic-hint-box { margin: var(--spacing-10) 0; padding: var(--spacing-10) var(--spacing-12); border: 1px dashed var(--gap); border-radius: var(--radius-lg); background: color-mix(in srgb, var(--gap), transparent 90%); }
-.logic-hint-box b { color: var(--gap); font-size: var(--font-size-10); letter-spacing: 0.06em; text-transform: uppercase; }
-.logic-hint-box p { margin: var(--spacing-5) 0 0; color: var(--muted); font-size: var(--font-size-11); line-height: 1.65; }
 .logic-test-actions { align-items: center; margin-top: var(--spacing-8); }
 .logic-test-actions :deep(.n-button) { min-height: var(--spacing-28); }
 .logic-result-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spacing-8); margin-top: var(--spacing-10); }
@@ -827,5 +1385,406 @@ void loadActions()
 @media (max-width: 1100px) {
   .index-table { min-width: 860px; }
   .business-map-main { overflow-x: auto; }
+  .cat-layout { grid-template-columns: 1fr; }
+}
+
+// ── 分类 tab ──
+.cat-layout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.cat-panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.cat-panel-head {
+  padding: 10px 13px;
+  border-bottom: 1px solid var(--line);
+  background: var(--line-soft);
+  font-size: 12px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cat-panel-body {
+  padding: 8px;
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+.cat-node {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  font-size: 12px;
+  color: var(--muted);
+  cursor: pointer;
+  transition: 0.1s;
+
+  &:hover, &.active { background: rgba(181, 122, 78, 0.08); color: var(--ink); }
+  &.child { padding-left: 24px; }
+}
+
+.cat-cnt {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--muted);
+  font-family: 'SF Mono', Menlo, monospace;
+}
+
+.cat-detail {
+  padding: 18px 20px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  min-height: 200px;
+}
+
+.cd-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.cd-name {
+  font-family: Georgia, serif;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.cd-path {
+  font-size: 10px;
+  color: var(--faint);
+  font-family: 'SF Mono', Menlo, monospace;
+}
+
+.cd-id {
+  font-size: 10px;
+  color: var(--faint);
+  font-family: 'SF Mono', Menlo, monospace;
+  margin-bottom: 16px;
+}
+
+.cd-supply-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: rgba(181, 122, 78, 0.1);
+  color: var(--good);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.cd-exclusive {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.cd-sec {
+  margin-top: 18px;
+}
+
+.cd-sec-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--line);
+}
+
+.cd-sec-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.cd-sec-tag {
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 99px;
+}
+
+.cd-sec.attr .cd-sec-tag { background: rgba(181, 122, 78, 0.14); color: var(--graph); }
+.cd-sec.rel .cd-sec-tag { background: rgba(181, 122, 78, 0.14); color: var(--graph); }
+.cd-sec.logic .cd-sec-tag { background: rgba(168, 155, 140, 0.14); color: #A89B8C; }
+.cd-sec.action .cd-sec-tag { background: rgba(181, 122, 78, 0.14); color: var(--good); }
+
+.cd-sec-count {
+  font-size: 11px;
+  color: var(--faint);
+  margin-left: auto;
+}
+
+.cd-def {
+  font-size: 13px;
+  color: var(--ink);
+  line-height: 1.7;
+  padding: 11px 13px;
+  background: var(--line-soft);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.cd-kv {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 8px;
+}
+
+.cd-kv-item {
+  background: var(--line-soft);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 9px 11px;
+}
+
+.cd-kv-label {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--faint);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+
+.cd-kv-value {
+  font-size: 12px;
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.cd-chips {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(181, 122, 78, 0.12);
+  color: var(--graph);
+
+  &.alias { background: rgba(127, 140, 141, 0.14); color: var(--muted); }
+}
+
+.cd-empty-inline {
+  font-size: 11px;
+  color: var(--faint);
+}
+
+.cd-empty-box {
+  padding: 18px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--faint);
+  border: 1px dashed var(--line);
+  border-radius: 9px;
+}
+
+.cd-rel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--line-soft);
+  margin-bottom: 6px;
+  font-size: 12px;
+}
+
+.cd-rel-src { font-weight: 700; color: var(--graph); }
+.cd-rel-arrow { color: var(--faint); font-family: 'SF Mono', Menlo, monospace; font-size: 11px; }
+.cd-rel-tgt { font-weight: 700; color: var(--ink); }
+.cd-rel-desc { color: var(--muted); font-size: 11px; margin-left: auto; }
+
+.cd-logic-intent {
+  font-size: 12px;
+  color: var(--ink);
+  line-height: 1.7;
+  padding: 10px 12px;
+  background: rgba(168, 155, 140, 0.06);
+  border: 1px solid rgba(168, 155, 140, 0.2);
+  border-radius: 9px;
+  margin-bottom: 10px;
+}
+
+.cd-kw {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.8;
+  padding: 9px 12px;
+  background: var(--line-soft);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+
+  b { color: var(--ink); font-weight: 700; }
+}
+
+.cd-kw-hit { color: var(--graph); }
+.cd-kw-exc { color: var(--danger); }
+.cd-kw-doc { color: var(--gap); }
+
+.cd-classify-status {
+  margin-top: 10px;
+
+  .cd-kv-label { margin-bottom: 6px; }
+  .cd-chips { margin-bottom: 8px; }
+}
+
+.cd-pending-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: rgba(224, 148, 75, 0.06);
+  border: 1px solid rgba(224, 148, 75, 0.15);
+  margin-bottom: 4px;
+  font-size: 11px;
+}
+
+.cd-pending-item { flex: 1; color: var(--ink); }
+.cd-pending-reason { color: var(--faint); }
+.cd-pending-conf { color: var(--gap); font-weight: 800; font-family: 'SF Mono', Menlo, monospace; }
+
+.cd-action {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--line-soft);
+  margin-bottom: 6px;
+  font-size: 12px;
+}
+
+.cd-action-name { font-weight: 700; color: var(--good); flex: 1; }
+.cd-action-trig { font-size: 10px; color: var(--muted); font-family: 'SF Mono', Menlo, monospace; }
+.cd-action-st {
+  font-size: 9px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 4px;
+
+  &.active { background: rgba(181, 122, 78, 0.14); color: var(--good); }
+  &.draft { background: rgba(224, 148, 75, 0.14); color: var(--gap); }
+}
+
+.cd-flywheel {
+  margin-top: 14px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  background: rgba(181, 122, 78, 0.05);
+  border: 1px solid rgba(181, 122, 78, 0.15);
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.6;
+
+  b { color: var(--graph); }
+}
+
+// ── 节点点击卡片 ──
+.node-card {
+  position: absolute;
+  z-index: 20;
+  min-width: 180px;
+  max-width: 260px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.node-card-close {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  border: none;
+  background: none;
+  font-size: 16px;
+  color: var(--muted);
+  cursor: pointer;
+  line-height: 1;
+
+  &:hover { color: var(--ink); }
+}
+
+.node-card-label {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 6px;
+  padding-right: 20px;
+}
+
+.node-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+  font-size: 11px;
+  color: var(--muted);
+
+  .nc-health {
+    padding: 1px 6px;
+    border-radius: 99px;
+    font-weight: 700;
+    font-size: 10px;
+
+    &.good { background: rgba(181, 122, 78, 0.12); color: var(--graph); }
+    &.gap { background: rgba(224, 148, 75, 0.12); color: var(--gap); }
+    &.missing { background: rgba(199, 107, 91, 0.12); color: var(--danger); }
+  }
+
+  .nc-type {
+    padding: 1px 6px;
+    border-radius: 99px;
+    background: var(--line-soft);
+    font-weight: 700;
+    font-size: 10px;
+  }
+}
+
+.node-card-enter {
+  display: block;
+  width: 100%;
+  padding: 7px 12px;
+  border: 1px solid var(--graph);
+  border-radius: 8px;
+  background: rgba(181, 122, 78, 0.08);
+  color: var(--graph);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+  transition: 0.12s;
+
+  &:hover { background: rgba(181, 122, 78, 0.16); }
 }
 </style>

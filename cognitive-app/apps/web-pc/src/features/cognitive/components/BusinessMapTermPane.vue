@@ -529,9 +529,9 @@ onMounted(() => {
 
 .term-tab {
   padding: 8px 12px;
-  border: 1px solid rgba(30, 41, 59, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.09);
   border-radius: 12px;
-  background: rgba(15, 23, 42, 0.78);
+  background: rgba(243, 239, 234, 0.78);
   color: var(--muted);
   font-size: 12px;
   font-weight: 800;
@@ -539,7 +539,7 @@ onMounted(() => {
   transition: all 0.12s;
 
   &:hover { border-color: var(--graph); color: var(--graph); }
-  &.active { background: var(--graph); border-color: var(--graph); color: #0a0f18; }
+  &.active { background: var(--graph); border-color: var(--graph); color: #FAF9F6; }
 }
 
 .term-toolbar {
@@ -556,9 +556,9 @@ onMounted(() => {
 .vocab-card {
   position: relative;
   padding: 12px 15px;
-  border: 1px solid rgba(30, 41, 59, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 14px;
-  background: rgba(15, 23, 42, 0.9);
+  background: rgba(243, 239, 234, 0.9);
   overflow: hidden;
 
   &::before {
@@ -588,14 +588,14 @@ onMounted(() => {
   flex-shrink: 0;
   padding: 4px 8px;
   border-radius: 99px;
-  background: rgba(96, 165, 250, 0.06);
+  background: rgba(181, 122, 78, 0.06);
   color: var(--graph);
   font-size: 10px;
   font-weight: 850;
 
-  &.domain { background: rgba(96, 165, 250, 0.06); }
-  &.meta { background: rgba(148, 163, 184, 0.09); color: var(--muted); }
-  &.operation { background: rgba(251, 191, 36, 0.09); color: var(--gap); }
+  &.domain { background: rgba(181, 122, 78, 0.06); }
+  &.meta { background: rgba(127, 140, 141, 0.09); color: var(--muted); }
+  &.operation { background: rgba(166, 106, 46, 0.09); color: var(--gap); }
 }
 
 .card-summary { color: var(--muted); font-size: 12px; line-height: 1.58; margin-bottom: 8px; }
@@ -611,8 +611,8 @@ onMounted(() => {
   code {
     padding: 2px 6px;
     border-radius: 6px;
-    background: rgba(96, 165, 250, 0.05);
-    border: 1px solid rgba(96, 165, 250, 0.08);
+    background: rgba(181, 122, 78, 0.05);
+    border: 1px solid rgba(181, 122, 78, 0.08);
     color: var(--graph);
     font-size: 10px;
   }
@@ -629,9 +629,9 @@ onMounted(() => {
 
 .edit-btn {
   padding: 6px 10px;
-  border: 1px solid rgba(96, 165, 250, 0.16);
+  border: 1px solid rgba(181, 122, 78, 0.16);
   border-radius: 8px;
-  background: rgba(96, 165, 250, 0.04);
+  background: rgba(181, 122, 78, 0.04);
   color: var(--graph);
   font-size: 11px;
   font-weight: 800;
@@ -649,13 +649,13 @@ onMounted(() => {
 
 .domain-card {
   padding: 12px 14px;
-  border: 1px solid rgba(96, 165, 250, 0.1);
+  border: 1px solid rgba(181, 122, 78, 0.1);
   border-radius: 12px;
-  border-left: 4px solid rgba(96, 165, 250, 0.4);
-  background: rgba(15, 23, 42, 0.92);
+  border-left: 4px solid rgba(181, 122, 78, 0.4);
+  background: rgba(243, 239, 234, 0.92);
   transition: box-shadow 0.12s;
 
-  &:hover { box-shadow: 0 4px 14px rgba(96, 165, 250, 0.06); }
+  &:hover { box-shadow: 0 4px 14px rgba(181, 122, 78, 0.06); }
 }
 
 .domain-card-head {
@@ -687,8 +687,8 @@ onMounted(() => {
   code {
     padding: 2px 6px;
     border-radius: 6px;
-    background: rgba(96, 165, 250, 0.05);
-    border: 1px solid rgba(96, 165, 250, 0.08);
+    background: rgba(181, 122, 78, 0.05);
+    border: 1px solid rgba(181, 122, 78, 0.08);
     color: var(--graph);
     font-size: 10px;
   }
@@ -703,13 +703,13 @@ onMounted(() => {
 
 .sys-meta-card {
   padding: 14px 16px;
-  border: 1px solid rgba(148, 163, 184, 0.12);
+  border: 1px solid rgba(127, 140, 141, 0.12);
   border-radius: 14px;
-  border-left: 4px solid rgba(148, 163, 184, 0.45);
-  background: rgba(15, 23, 42, 0.92);
+  border-left: 4px solid rgba(127, 140, 141, 0.45);
+  background: rgba(243, 239, 234, 0.92);
   transition: box-shadow 0.12s;
 
-  &:hover { box-shadow: 0 6px 18px rgba(148, 163, 184, 0.08); }
+  &:hover { box-shadow: 0 6px 18px rgba(127, 140, 141, 0.08); }
 }
 
 .sys-meta-head {
@@ -730,7 +730,7 @@ onMounted(() => {
   flex-shrink: 0;
   padding: 3px 8px;
   border-radius: 99px;
-  background: rgba(148, 163, 184, 0.09);
+  background: rgba(127, 140, 141, 0.09);
   color: var(--muted);
   font-size: 10px;
   font-weight: 850;
@@ -746,7 +746,7 @@ onMounted(() => {
 .sys-meta-alias {
   padding: 3px 8px;
   border-radius: 8px;
-  background: rgba(148, 163, 184, 0.06);
+  background: rgba(127, 140, 141, 0.06);
   color: var(--muted);
   font-size: 11px;
   font-weight: 600;
@@ -779,7 +779,7 @@ onMounted(() => {
 .ops-group-count {
   padding: 2px 7px;
   border-radius: 99px;
-  background: rgba(251, 191, 36, 0.09);
+  background: rgba(166, 106, 46, 0.09);
   color: var(--gap);
   font-size: 10px;
   font-weight: 800;
@@ -797,13 +797,13 @@ onMounted(() => {
   justify-content: space-between;
   gap: 8px;
   padding: 10px 12px;
-  border: 1px solid rgba(30, 41, 59, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 10px;
-  background: rgba(15, 23, 42, 0.9);
-  border-left: 3px solid rgba(251, 191, 36, 0.4);
+  background: rgba(243, 239, 234, 0.9);
+  border-left: 3px solid rgba(166, 106, 46, 0.4);
   transition: box-shadow 0.12s;
 
-  &:hover { box-shadow: 0 4px 12px rgba(96, 165, 250, 0.06); }
+  &:hover { box-shadow: 0 4px 12px rgba(181, 122, 78, 0.06); }
 }
 
 .ops-key {
@@ -821,15 +821,15 @@ onMounted(() => {
 
 .alias-card {
   padding: 14px 16px;
-  border: 1px solid rgba(148, 163, 184, 0.1);
+  border: 1px solid rgba(127, 140, 141, 0.1);
   border-radius: 14px;
-  border-left: 4px solid rgba(148, 163, 184, 0.35);
-  background: rgba(15, 23, 42, 0.92);
+  border-left: 4px solid rgba(127, 140, 141, 0.35);
+  background: rgba(243, 239, 234, 0.92);
   max-height: 260px;
   overflow-y: auto;
   transition: box-shadow 0.12s;
 
-  &:hover { box-shadow: 0 6px 18px rgba(148, 163, 184, 0.08); }
+  &:hover { box-shadow: 0 6px 18px rgba(127, 140, 141, 0.08); }
 }
 
 .alias-card-head {
@@ -878,13 +878,13 @@ onMounted(() => {
 .alias-tag {
   padding: 3px 8px;
   border-radius: 8px;
-  background: rgba(148, 163, 184, 0.07);
+  background: rgba(127, 140, 141, 0.07);
   color: var(--muted);
   font-size: 11px;
   font-weight: 600;
 
   &.prop {
-    background: rgba(96, 165, 250, 0.06);
+    background: rgba(181, 122, 78, 0.06);
     color: var(--graph);
   }
 }
@@ -914,7 +914,7 @@ onMounted(() => {
 
 .tag-box {
   padding: 10px;
-  border: 1px solid rgba(30, 41, 59, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 12px;
   background: var(--panel);
 }
@@ -927,7 +927,7 @@ onMounted(() => {
   gap: 5px;
   padding: 5px 8px;
   border-radius: 99px;
-  background: rgba(96, 165, 250, 0.06);
+  background: rgba(181, 122, 78, 0.06);
   color: var(--graph);
   font-size: 11px;
   font-weight: 800;
@@ -947,9 +947,9 @@ onMounted(() => {
 
 .polish-box {
   padding: 10px;
-  border: 1px dashed rgba(96, 165, 250, 0.2);
+  border: 1px dashed rgba(181, 122, 78, 0.2);
   border-radius: 12px;
-  background: rgba(96, 165, 250, 0.035);
+  background: rgba(181, 122, 78, 0.035);
 
   b { display: block; color: var(--graph); font-size: 12px; margin-bottom: 5px; }
   p { color: var(--muted); font-size: 12px; line-height: 1.55; margin-bottom: 8px; }

@@ -1,5 +1,9 @@
 <template>
-  <n-result class="backend-gap-state" :status="resultStatus" :title="title" :description="description">
+  <div v-if="state === BackendStateEnum.Loading" class="backend-loading-state">
+    <n-spin size="small" />
+    <span class="loading-text">{{ t('cognitive.businessTwin.backend.loadingDescription') }}</span>
+  </div>
+  <n-result v-else class="backend-gap-state" :status="resultStatus" :title="title" :description="description">
     <template v-if="canRetry" #footer>
       <n-button secondary @click="$emit('retry')">{{ t('cognitive.businessTwin.backend.retry') }}</n-button>
     </template>
@@ -8,7 +12,7 @@
 
 <script setup lang="ts">
 import { t } from '@dintal/i18n'
-import { NButton, NResult } from 'naive-ui'
+import { NButton, NResult, NSpin } from 'naive-ui'
 import { computed } from 'vue'
 import { BackendStateEnum, type BackendState } from '../types'
 
@@ -27,8 +31,8 @@ const title = computed(() => {
 })
 
 const description = computed(() => {
-  if (props.message) return props.message
   if (props.state === BackendStateEnum.Gap) return t('cognitive.businessTwin.backend.gapDescription')
+  if (props.message) return props.message
   if (props.state === BackendStateEnum.Empty) return t('cognitive.businessTwin.backend.emptyDescription')
   return ''
 })
@@ -45,5 +49,17 @@ const canRetry = computed(() => props.state === BackendStateEnum.Error)
 <style lang="scss" scoped>
 .backend-gap-state {
   padding: var(--spacing-32) var(--spacing-16);
+}
+.backend-loading-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-8);
+  padding: var(--spacing-32) var(--spacing-16);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-12);
+}
+.loading-text {
+  opacity: 0.8;
 }
 </style>

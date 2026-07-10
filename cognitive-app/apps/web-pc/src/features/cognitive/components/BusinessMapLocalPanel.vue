@@ -101,7 +101,7 @@ onMounted(() => { void loadEntities() })
   min-height: calc(100vh - 36px);
   padding: 20px 0;
   border-right: 1px solid var(--line-soft);
-  background: rgba(15, 23, 42, 0.95);
+  background: rgba(243, 239, 234, 0.95);
   overflow-y: auto;
 }
 
@@ -132,7 +132,7 @@ onMounted(() => { void loadEntities() })
   transition: all 0.1s;
 
   &:hover {
-    background: rgba(96, 165, 250, 0.08);
+    background: rgba(181, 122, 78, 0.08);
     color: var(--graph);
   }
 
@@ -140,7 +140,7 @@ onMounted(() => { void loadEntities() })
     color: var(--graph);
     font-weight: 700;
     border-left-color: var(--graph);
-    background: rgba(96, 165, 250, 0.08);
+    background: rgba(181, 122, 78, 0.08);
   }
 }
 
@@ -177,14 +177,14 @@ onMounted(() => { void loadEntities() })
   transition: all 0.1s;
 
   &:hover {
-    background: rgba(96, 165, 250, 0.08);
+    background: rgba(181, 122, 78, 0.08);
     color: var(--graph);
   }
 
   &.active {
     color: var(--graph);
     font-weight: 700;
-    background: rgba(96, 165, 250, 0.1);
+    background: rgba(181, 122, 78, 0.1);
   }
 }
 </style>

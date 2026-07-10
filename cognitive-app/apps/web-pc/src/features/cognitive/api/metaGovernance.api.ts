@@ -3,7 +3,9 @@ import type {
   MetadataGovernanceEntityDetail,
   MetadataGovernanceObjectsContract,
   PatchCognitionRequest,
-  PatchCognitionResponse
+  PatchCognitionResponse,
+  RecommendBizRequest,
+  RecommendBizResponse
 } from '../types'
 import { requestJson, requestJsonWithMethod } from './businessMap.api'
 
@@ -21,4 +23,9 @@ export function getMetadataGovernanceEntity(id: string): Promise<BackendResult<M
 /** T-021: PATCH /api/cognitive/projections/entity-workbench/{entityType}/cognitions/{key} — 字段级 alias/synonyms overlay */
 export function patchCognition(entityType: string, key: string, body: PatchCognitionRequest): Promise<BackendResult<PatchCognitionResponse>> {
   return requestJsonWithMethod<PatchCognitionResponse>(`/api/cognitive/projections/entity-workbench/${encodeURIComponent(entityType)}/cognitions/${encodeURIComponent(key)}`, 'PATCH', body)
+}
+
+/** T-021: POST /api/cognitive/projections/metadata-governance/entities/{id}/recommend-biz — AI 推荐字段中文名（后端待实现，404/501→Gap） */
+export function recommendBizNames(entityId: string, body: RecommendBizRequest): Promise<BackendResult<RecommendBizResponse>> {
+  return requestJsonWithMethod<RecommendBizResponse>(`/api/cognitive/projections/metadata-governance/entities/${encodeURIComponent(entityId)}/recommend-biz`, 'POST', body)
 }

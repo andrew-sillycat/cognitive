@@ -251,6 +251,7 @@ export interface BusinessTwinHomeViewModel {
 }
 
 export const BackendStateEnum = {
+  Loading: 'loading',
   Ready: 'ready',
   Empty: 'empty',
   Gap: 'gap',
@@ -1254,6 +1255,37 @@ export interface PatchCognitionResponse {
   synonyms?: string[]
 }
 
+/** T-021: AI recommend field biz name — request candidate (待命名字段) */
+export interface RecommendCandidate {
+  name: string
+  type: string
+  top_vals: { v: string; pct: number }[]
+  null_pct: number | null
+  unique_count: number | null
+  mapped_to: string | null
+}
+
+/** T-021: AI recommend field biz name — request body */
+export interface RecommendBizRequest {
+  entity_id: string
+  entity_biz: string
+  named_fields: { name: string; biz: string }[]
+  candidates: RecommendCandidate[]
+}
+
+/** T-021: AI recommend field biz name — single suggestion */
+export interface RecommendSuggestion {
+  name: string
+  biz: string
+  confidence: number
+  reason?: string
+}
+
+/** T-021: AI recommend field biz name — response */
+export interface RecommendBizResponse {
+  suggestions: RecommendSuggestion[]
+}
+
 /** E-03: Field in detail */
 export interface DatasourceFieldContract {
   name: string
@@ -2142,4 +2174,81 @@ export interface CollectorHeaderMeta {
   totalFiles: number
   fileTypes: string
   locked: boolean
+}
+
+// --- Category (分类) Contracts ---
+
+export interface CategoryTreeNode {
+  name: string
+  id: string
+  parent_id?: string
+  children?: CategoryTreeNode[]
+  count: number
+}
+
+export interface CategoryTreeContract {
+  items: CategoryTreeNode[]
+}
+
+export interface CategoryBoundary {
+  includes: string[]
+  excludes: string[]
+}
+
+export interface CategoryExamples {
+  positive: string[]
+  negative: string[]
+}
+
+export interface CategoryMembershipLogic {
+  id: string
+  intent: string
+  resolution: string
+  strength: string
+  priority: number
+  keyword_hit: string[]
+  keyword_exclude: string[]
+  doc_no_pattern?: string
+  evidence_required: boolean
+}
+
+export interface CategoryClassifiedItem {
+  name: string
+}
+
+export interface CategoryPendingItem {
+  item: string
+  reason: string
+  confidence: number
+}
+
+export interface CategoryAction {
+  name: string
+  mount: string
+  trigger: string
+  status: 'active' | 'draft'
+}
+
+export interface CategoryRelation {
+  source: string
+  arrow: string
+  target: string
+  description: string
+}
+
+export interface CategoryDetailContract {
+  id: string
+  name: string
+  path: string
+  definition: string
+  exclusive: boolean
+  supply: string
+  boundary: CategoryBoundary
+  examples: CategoryExamples
+  relations: CategoryRelation[]
+  membership_logic: CategoryMembershipLogic
+  classified: CategoryClassifiedItem[]
+  pending: CategoryPendingItem[]
+  flywheel_hint: string
+  actions: CategoryAction[]
 }
