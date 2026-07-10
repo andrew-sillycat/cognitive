@@ -475,6 +475,7 @@ func main() {
 		ObjectGateway:      objectGateway,
 		Workspace:          workspaceService,
 		KnowledgeEvolution: cognitive.NewKnowledgeEvolutionService(),
+		Evidence:           cognitive.NewEvidenceService(&evidenceStoreAdapter{db: db}),
 		Snapshot:           snap,
 		ModelDomain:        model.Domain,
 		ModelVersion:       model.Version,

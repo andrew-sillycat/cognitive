@@ -54,6 +54,7 @@ type Processor struct {
 	identity     IdentityExtractor
 	fields       FieldPolicyResolver
 	gate         *TrustGate
+	evidence     EvidenceLinker
 	now          func() time.Time
 }
 
@@ -69,6 +70,7 @@ type ProcessorConfig struct {
 	Identity     IdentityExtractor
 	Fields       FieldPolicyResolver
 	TrustGate    *TrustGate
+	Evidence     EvidenceLinker
 	Now          func() time.Time
 }
 
@@ -103,7 +105,7 @@ func NewProcessor(cfg ProcessorConfig) *Processor {
 	if cfg.Now == nil {
 		cfg.Now = time.Now
 	}
-	return &Processor{registry: cfg.Registry, provenance: cfg.Provenance, relations: cfg.Relations, observations: cfg.Observations, ledger: cfg.Ledger, traces: cfg.Traces, reviews: cfg.Reviews, evaluator: cfg.Evaluator, identity: cfg.Identity, fields: cfg.Fields, gate: cfg.TrustGate, now: cfg.Now}
+	return &Processor{registry: cfg.Registry, provenance: cfg.Provenance, relations: cfg.Relations, observations: cfg.Observations, ledger: cfg.Ledger, traces: cfg.Traces, reviews: cfg.Reviews, evaluator: cfg.Evaluator, identity: cfg.Identity, fields: cfg.Fields, gate: cfg.TrustGate, evidence: cfg.Evidence, now: cfg.Now}
 }
 
 func (p *Processor) Handoff(ctx context.Context, req supplyruntime.HandoffRequest) (supplyruntime.HandoffAck, error) {
@@ -198,6 +200,17 @@ func (p *Processor) processEntity(ctx context.Context, handoffID string, req sup
 		}
 		if err := p.provenance.Record(ctx, mapped); err != nil {
 			return "", fmt.Errorf("record provenance: %w", err)
+		}
+	}
+	if p.evidence != nil && entry.CandidateState != CandidateStateSuperseded && prov.Origin.OSSPath != "" {
+		chunkIdx := deriveChunkIndex(prov.Origin.EvidenceLocation.TextSpan)
+		nodeID, err := p.evidence.CreateNode(ctx, &EvidenceNodeInput{
+			DefID:      deriveDefID(prov.Origin.EvidenceLocation.MediaType),
+			SourceURI:  prov.Origin.OSSPath,
+			ChunkIndex: chunkIdx,
+		})
+		if err == nil && nodeID != "" {
+			_ = p.evidence.LinkToEntity(ctx, cand.EntityType, entityID, nodeID, cand.Confidence)
 		}
 	}
 	if gate.Decision == TrustGateDecisionNeedsReview {
