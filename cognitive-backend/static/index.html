@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dintal Harvest - 查询测试</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, sans-serif; background: #f5f5f5; padding: 40px; }
+        .container { max-width: 700px; margin: 0 auto; }
+        h1 { font-size: 1.4em; color: #333; margin-bottom: 24px; }
+        .input-row { display: flex; gap: 8px; margin-bottom: 20px; }
+        input { flex: 1; padding: 12px 16px; border: 1px solid #ddd; border-radius: 8px; font-size: 15px; }
+        input:focus { outline: none; border-color: #4a90d9; }
+        button { padding: 12px 24px; background: #4a90d9; color: #fff; border: none; border-radius: 8px; font-size: 15px; cursor: pointer; }
+        button:hover { background: #357abd; }
+        .result { background: #fff; border-radius: 8px; padding: 20px; white-space: pre-wrap; font-size: 14px; line-height: 1.6; min-height: 100px; border: 1px solid #eee; }
+        .hint { color: #999; font-size: 13px; margin-bottom: 12px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Dintal Harvest 查询测试</h1>
+        <p class="hint">试试: 比亚迪汉多少钱 / 比亚迪汉参数 / 奔驰S级多少钱</p>
+        <div class="input-row">
+            <input id="q" placeholder="输入自然语言查询..." autofocus />
+            <button onclick="query()">查询</button>
+        </div>
+        <div class="result" id="result">等待查询...</div>
+    </div>
+    <script>
+        const input = document.getElementById('q');
+        const result = document.getElementById('result');
+        input.addEventListener('keydown', e => { if (e.key === 'Enter') query(); });
+
+        async function query() {
+            const q = input.value.trim();
+            if (!q) return;
+            result.textContent = '查询中...';
+            try {
+                const resp = await fetch('/query', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ question: q }),
+                });
+                const data = await resp.json();
+                result.textContent = JSON.stringify(data, null, 2);
+            } catch (e) {
+                result.textContent = '请求失败: ' + e.message;
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,393 @@
+relations:
+  contains_process:
+    alias: 包含流程
+    source_entity: ProcessGroup
+    target_entity: Process
+    cardinality: one_to_many
+    direction: outgoing
+    discovery: { mode: explicit }
+    sync: { on_source_delete: block, on_target_delete: orphan }
+
+  contains_activity:
+    alias: 包含活动
+    source_entity: Process
+    target_entity: Activity
+    cardinality: one_to_many
+    direction: outgoing
+    discovery: { mode: explicit }
+    sync: { on_source_delete: block, on_target_delete: orphan }
+
+  belongs_to_process:
+    alias: 属于流程
+    source_entity: Activity
+    target_entity: Process
+    cardinality: many_to_one
+    direction: outgoing
+    discovery: { mode: explicit }
+
+  belongs_to_group:
+    alias: 属于流程组
+    source_entity: Process
+    target_entity: ProcessGroup
+    cardinality: many_to_one
+    direction: outgoing
+    discovery: { mode: explicit }
+
+  next_activity:
+    alias: 后继活动
+    source_entity: Activity
+    target_entity: Activity
+    cardinality: many_to_many
+    direction: outgoing
+    properties:
+      - { name: condition, type: string, description: 流转条件 }
+      - { name: flow_type, type: string, description: sequential、and_split、or_split、and_join }
+    discovery: { mode: explicit }
+
+  branch_to:
+    alias: 分支至
+    source_entity: Gateway
+    target_entity: Activity
+    cardinality: one_to_many
+    direction: outgoing
+    properties:
+      - { name: condition, type: string, description: 分支触发条件 }
+      - { name: priority, type: int, description: XOR 条件优先级 }
+      - { name: is_default, type: bool, description: 是否默认分支 }
+    discovery: { mode: explicit }
+
+  triggers:
+    alias: 触发
+    source_entity: Event
+    target_entity: Process
+    cardinality: many_to_many
+    direction: outgoing
+    properties:
+      - { name: trigger_scope, type: string, description: flow_start 或 activity_restart }
+    discovery: { mode: explicit }
+
+  on_exception:
+    alias: 异常流转
+    source_entity: Activity
+    target_entity: Activity
+    cardinality: many_to_many
+    direction: outgoing
+    properties:
+      - { name: exception_type, type: string, description: 异常类型 }
+    discovery: { mode: explicit }
+
+  requires_knowledge:
+    alias: 依赖知识
+    source_entity: Activity
+    target_entity: Rule
+    cardinality: many_to_many
+    direction: outgoing
+    discovery: { mode: explicit }
+
+  derived_from:
+    alias: 溯源自
+    source_entity: Rule
+    target_entity: Clause
+    cardinality: many_to_many
+    direction: outgoing
+    natural_language_definition: 知识实体的内容来源于文档条款或业务执行记录，是事实可信度和证据回钻的核心链路。
+    discovery: { mode: explicit }
+
+  depends_on:
+    alias: 依赖规则
+    source_entity: Rule
+    target_entity: Rule
+    cardinality: many_to_many
+    direction: outgoing
+    discovery: { mode: explicit }
+
+  broader_than:
+    alias: 上位概念
+    source_entity: Concept
+    target_entity: Concept
+    cardinality: many_to_many
+    direction: outgoing
+    discovery: { mode: explicit }
+
+  granted_to:
+    alias: 授予
+    source_entity: Authority
+    target_entity: Position
+    cardinality: many_to_many
+    direction: outgoing
+    discovery: { mode: explicit }
+
+  authorizes:
+    alias: 授权范围
+    source_entity: Authority
+    target_entity: Activity
+    cardinality: many_to_many
+    direction: outgoing
+    discovery: { mode: explicit }
+
+  applies_to:
+    alias: 适用于
+    source_entity: Rule
+    target_entity: Activity
+    cardinality: many_to_many
+    direction: outgoing
+    properties:
+      - { name: include_descendants, type: bool, description: 适用地理位置时是否包含下级区域 }
+    discovery: { mode: explicit }
+
+  row_of:
+    alias: 属于决策表行
+    source_entity: Rule
+    target_entity: DecisionTable
+    cardinality: many_to_one
+    direction: outgoing
+    properties:
+      - { name: row_index, type: int, description: 决策表行序号 }
+    discovery: { mode: explicit }
+
+  superseded_by:
+    alias: 被替代
+    source_entity: Rule
+    target_entity: Rule
+    cardinality: many_to_one
+    direction: outgoing
+    properties:
+      - { name: effective_date, type: date, description: 替代生效日期 }
+      - { name: reason, type: string, description: 替代原因 }
+    discovery: { mode: explicit }
+
+  conflicts_with:
+    alias: 冲突
+    source_entity: Rule
+    target_entity: Rule
+    cardinality: many_to_many
+    direction: bidirectional
+    properties:
+      - { name: conflict_type, type: string, description: contradiction、overlap 或 priority_conflict }
+      - { name: description, type: string, description: 冲突说明 }
+    discovery: { mode: explicit }
+
+  executed_by:
+    alias: 执行角色
+    source_entity: Activity
+    target_entity: Role
+    cardinality: many_to_many
+    direction: outgoing
+    properties:
+      - { name: role_type, type: string, description: executor、approver、reviewer }
+    discovery: { mode: explicit }
+
+  filled_by:
+    alias: 岗位承担
+    source_entity: Role
+    target_entity: Position
+    cardinality: many_to_many
+    direction: outgoing
+    discovery: { mode: explicit }
+
+  held_by:
+    alias: 在岗人员
+    source_entity: Position
+    target_entity: Employee
+    cardinality: one_to_many
+    direction: outgoing
+    properties:
+      - { name: valid_from, type: date, description: 开始日期 }
+      - { name: valid_to, type: date, description: 结束日期 }
+    discovery: { mode: explicit }
+
+  belongs_to:
+    alias: 归属部门
+    source_entity: Position
+    target_entity: Department
+    cardinality: many_to_one
+    direction: outgoing
+    properties:
+      - { name: valid_from, type: date, description: 开始日期 }
+      - { name: valid_to, type: date, description: 结束日期 }
+    discovery: { mode: explicit }
+
+  member_of:
+    alias: 所属部门
+    source_entity: Employee
+    target_entity: Department
+    cardinality: many_to_one
+    direction: outgoing
+    properties:
+      - { name: is_primary, type: bool, description: 是否主归属 }
+    discovery: { mode: explicit }
+
+  processes:
+    alias: 处理对象
+    source_entity: Activity
+    target_entity: BusinessItem
+    cardinality: many_to_many
+    direction: outgoing
+    properties:
+      - { name: io_type, type: string, description: input、output 或 both }
+      - { name: data_state, type: string, description: 处理后的数据状态 }
+    discovery: { mode: explicit }
+
+  composed_of:
+    alias: 数据构成
+    source_entity: BusinessItem
+    target_entity: DataField
+    cardinality: one_to_many
+    direction: outgoing
+    discovery: { mode: explicit }
+
+  hosted_in:
+    alias: 数据宿主
+    source_entity: BusinessItem
+    target_entity: Application
+    cardinality: many_to_many
+    direction: outgoing
+    properties:
+      - { name: is_master, type: bool, description: 是否主数据源 }
+    discovery: { mode: explicit }
+
+  data_flow_to:
+    alias: 数据传递至
+    source_entity: BusinessItem
+    target_entity: Activity
+    cardinality: many_to_many
+    direction: outgoing
+    properties:
+      - { name: state_before, type: string, description: 流入前状态 }
+      - { name: state_after, type: string, description: 活动处理后状态 }
+      - { name: is_required, type: bool, description: 是否必要输入 }
+    discovery: { mode: explicit }
+
+  has_section:
+    alias: 含章节
+    source_entity: RegulationDoc
+    target_entity: Section
+    cardinality: one_to_many
+    direction: outgoing
+    discovery: { mode: explicit }
+
+  has_clause:
+    alias: 含条款
+    source_entity: Section
+    target_entity: Clause
+    cardinality: one_to_many
+    direction: outgoing
+    discovery: { mode: explicit }
+
+  governed_by:
+    alias: 受制度约束
+    source_entity: Process
+    target_entity: RegulationDoc
+    cardinality: many_to_many
+    direction: outgoing
+    discovery: { mode: explicit }
+
+  defined_in:
+    alias: 定义于
+    source_entity: Activity
+    target_entity: Clause
+    cardinality: many_to_many
+    direction: outgoing
+    discovery: { mode: explicit }
+
+  uses:
+    alias: 使用工具或应用
+    source_entity: Activity
+    target_entity: Application
+    cardinality: many_to_many
+    direction: outgoing
+    properties:
+      - { name: action_in_app, type: string, description: 在应用中的操作 }
+    discovery: { mode: explicit }
+
+  dept_belongs_to:
+    alias: 部门归属公司
+    source_entity: Department
+    target_entity: Company
+    cardinality: many_to_one
+    direction: outgoing
+    discovery: { mode: explicit }
+
+  sub_dept_of:
+    alias: 上下级部门
+    source_entity: Department
+    target_entity: Department
+    cardinality: many_to_one
+    direction: outgoing
+    discovery: { mode: explicit }
+
+  process_owner:
+    alias: 流程责任部门
+    source_entity: Process
+    target_entity: Department
+    cardinality: many_to_one
+    direction: outgoing
+    properties:
+      - { name: ownership_type, type: string, description: 主责、协办或审核 }
+    discovery: { mode: explicit }
+
+  located_in:
+    alias: 位于
+    source_entity: Company
+    target_entity: GeoLocation
+    cardinality: many_to_many
+    direction: outgoing
+    properties:
+      - { name: valid_from, type: date, description: 开始日期 }
+      - { name: valid_to, type: date, description: 结束日期 }
+    discovery: { mode: explicit }
+
+  registered_in:
+    alias: 注册于
+    source_entity: Company
+    target_entity: GeoLocation
+    cardinality: many_to_one
+    direction: outgoing
+    discovery: { mode: explicit }
+
+  sending_message_to:
+    alias: 消息通知
+    source_entity: Activity
+    target_entity: Role
+    cardinality: many_to_many
+    direction: outgoing
+    properties:
+      - { name: message_type, type: string, description: 通知、审批请求、驳回或确认 }
+      - { name: channel, type: string, description: 通知渠道 }
+      - { name: trigger, type: string, description: 触发时机 }
+    discovery: { mode: explicit }
+
+  sends_to_external:
+    alias: 发送至外部
+    source_entity: Activity
+    target_entity: ExternalParty
+    cardinality: many_to_many
+    direction: outgoing
+    properties:
+      - { name: doc_type, type: string, description: 发送文件类型 }
+      - { name: channel, type: string, description: 发送渠道 }
+      - { name: is_binding, type: bool, description: 是否有法律约束力 }
+    discovery: { mode: explicit }
+
+  receives_from_external:
+    alias: 接收自外部
+    source_entity: Activity
+    target_entity: ExternalParty
+    cardinality: many_to_many
+    direction: outgoing
+    properties:
+      - { name: doc_type, type: string, description: 接收文件类型 }
+      - { name: channel, type: string, description: 接收渠道 }
+      - { name: is_required, type: bool, description: 是否前置必要输入 }
+    discovery: { mode: explicit }
+
+  submits_to_regulator:
+    alias: 申报至监管
+    source_entity: Activity
+    target_entity: ExternalParty
+    cardinality: many_to_many
+    direction: outgoing
+    properties:
+      - { name: regulation_ref, type: string, description: 法规条款编号 }
+      - { name: deadline, type: date, description: 申报截止日期 }
+    discovery: { mode: explicit }

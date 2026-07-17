@@ -1,0 +1,13 @@
+# 意图识别模型配置
+# 支持所有 OpenAI 兼容协议（OpenAI、Anthropic 兼容层、Ollama、vLLM 等）
+
+embedding:
+  base_url: http://113.46.155.29:3001/v1
+  api_key: NjJujIbdjgftfBUJKQ51CbHlxw5JhUizr9pxc46VUsnU611M
+  model: text-embedding-v4
+
+llm:
+  base_url: http://113.46.155.29:3001/v1
+  api_key: NjJujIbdjgftfBUJKQ51CbHlxw5JhUizr9pxc46VUsnU611M
+  model: gpt-5.5
+  max_tokens: 1024
