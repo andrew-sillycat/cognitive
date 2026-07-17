@@ -1,0 +1,338 @@
+package schema
+
+// RelationDef §6.3 关系元模型
+type RelationDef struct {
+	Type         string                `yaml:"type"`
+	Alias        string                `yaml:"alias"`
+	Description  string                `yaml:"description,omitempty"`
+	SourceEntity string                `yaml:"source_entity"`
+	TargetEntity string                `yaml:"target_entity"`
+	Cardinality  string                `yaml:"cardinality"`
+	Direction    string                `yaml:"direction,omitempty"`
+	Timeline     bool                  `yaml:"timeline,omitempty"`
+	Discovery    RelationDiscovery     `yaml:"discovery,omitempty"`
+	Derivation   RelationDerivationDef `yaml:"derivation,omitempty"`
+	Properties   []RelationPropDef     `yaml:"properties,omitempty"`
+	AnswerView   *RelationAnswerView   `yaml:"answer_view,omitempty"`
+}
+
+// RelationAnswerView 关系的答案输出契约
+type RelationAnswerView struct {
+	Verbalize             string   `yaml:"verbalize"`                         // 模板："{target.unit_name}以{role}身份承办{source.task_name}"
+	MustIncludeProperties []string `yaml:"must_include_properties,omitempty"` // 必须输出的关系属性
+	RoleProperty          string   `yaml:"role_property,omitempty"`           // 哪个属性表示角色
+}
+
+type RelationDerivationDef struct {
+	Mode           string `yaml:"mode"`
+	SourceProperty string `yaml:"source_property,omitempty"`
+	TargetProperty string `yaml:"target_property,omitempty"`
+	Rule           string `yaml:"rule,omitempty"`
+}
+
+type RelationDiscovery struct {
+	Mode                string  `yaml:"mode"`
+	Rule                string  `yaml:"rule,omitempty"`
+	ConfidenceThreshold float64 `yaml:"confidence_threshold,omitempty"`
+}
+
+type RelationPropDef struct {
+	Name        string   `yaml:"name"`
+	Type        string   `yaml:"type"`
+	Description string   `yaml:"description,omitempty"`
+	Required    bool     `yaml:"required,omitempty"`
+	Enum        []string `yaml:"enum,omitempty"`
+}
+
+// LogicDef 事理元模型 — 本体里"做判断"的知识单元。
+// AI-native 命名(见 principle-ai-native-design):不叫 rule;reasoning 是裁决基线,
+// deterministic 是事理稳定后可结晶出的廉价子集。每条事理先声明 Intent(判断意图,一等真相),
+// Expression 仅是 Intent 稳定后的确定性结晶。
+type LogicDef struct {
+	ID          string        `yaml:"id"`
+	Name        string        `yaml:"name"`
+	Description string        `yaml:"description,omitempty"`
+	Intent      string        `yaml:"intent"`                 // [必填] 自然语言判断意图 — 一等真相
+	LogicType   string        `yaml:"logic_type"`             // validation/calculation/inference/risk/trigger/constraint
+	Supply      SupplyDef     `yaml:"supply"`                 // 来历轴: declared/expert/learned/sourced
+	Resolution  ResolutionDef `yaml:"resolution"`             // 裁决方式: reasoning(基线)/deterministic/hybrid/model/orchestrated
+	Expression  string        `yaml:"expression,omitempty"`   // Intent 结晶后的确定性表达式
+	ModelRef    string        `yaml:"model_ref,omitempty"`    // resolution.kind=model → ModelVersionDef
+	WorkflowRef string        `yaml:"workflow_ref,omitempty"` // resolution.kind=orchestrated → 运行时 Workflow(A5 接缝)
+	AppliesTo   string        `yaml:"applies_to"`
+	TriggerOn   string        `yaml:"trigger_on,omitempty"`
+	OnConflict  string        `yaml:"on_conflict,omitempty"`
+	Anomaly     *AnomalyDef   `yaml:"anomaly,omitempty"` // logic_type=risk 时可选
+	ActionRef   string        `yaml:"action_ref,omitempty"`
+
+	// ── 以下为 PLM 评审采纳的治理增强字段 ──
+
+	Scope     *LogicScopeDef     `yaml:"scope,omitempty"`     // 适用边界: domain/unit_ref/scenario
+	Reads     []string           `yaml:"reads,omitempty"`     // 读取声明: EntityType.Property 或 RelationType
+	Writes    []string           `yaml:"writes,omitempty"`    // 写入声明: EntityType.Property 或 RelationType
+	Condition *LogicConditionDef `yaml:"condition,omitempty"` // [可选] 结晶态条件 — 仅 deterministic/hybrid 时有意义
+	Priority  int                `yaml:"priority,omitempty"`  // 冲突裁决优先级, 0=未设置
+	Strength  string             `yaml:"strength,omitempty"`  // hard/firm/soft/advisory
+	Evidence  *LogicEvidenceDef  `yaml:"evidence,omitempty"`  // 单条事理证据要求
+	Trace     *LogicTraceDef     `yaml:"trace,omitempty"`     // 运行留痕声明
+}
+
+// ResolutionDef 裁决方式 — 智能是基线,确定性是结晶。
+type ResolutionDef struct {
+	Kind string `yaml:"kind"` // reasoning/deterministic/hybrid/model/orchestrated, 默认 reasoning
+}
+
+// AnomalyDef 异常检测专用(logic_type=risk)
+type AnomalyDef struct {
+	Threshold    float64 `yaml:"threshold,omitempty"`
+	ThresholdAbs float64 `yaml:"threshold_abs,omitempty"`
+	MinBase      float64 `yaml:"min_base,omitempty"`
+	Action       string  `yaml:"action,omitempty"`
+}
+
+// ── LogicDef 治理增强辅助结构 ──
+
+// LogicScopeDef 事理适用边界 — 控制规则在哪些域/单位/场景下生效。
+type LogicScopeDef struct {
+	Domain   string `yaml:"domain,omitempty"`   // 认知域 key
+	UnitRef  string `yaml:"unit_ref,omitempty"` // Unit 实例 ID（不硬编码中文名）
+	Scenario string `yaml:"scenario,omitempty"` // 场景标识
+}
+
+// LogicConditionDef 事理结晶态条件 — 只在 resolution.kind=deterministic/hybrid 时有意义。
+// Intent 是一等真相；condition 是 Intent 稳定后可自动评估的结晶产物。
+type LogicConditionDef struct {
+	All []LogicPredicateDef `yaml:"all,omitempty"` // 全部满足
+	Any []LogicPredicateDef `yaml:"any,omitempty"` // 任一满足
+	Not []LogicPredicateDef `yaml:"not,omitempty"` // 全部不满足
+}
+
+// LogicPredicateDef 单条谓词
+type LogicPredicateDef struct {
+	Fact     string      `yaml:"fact"`            // EntityType.Property 或 RelationType
+	Operator string      `yaml:"operator"`        // contains_any/equals/gt/lt/has_explicit_calendar_date/...
+	Value    interface{} `yaml:"value,omitempty"` // 比较值（string/[]string/number/bool）
+}
+
+// LogicEvidenceDef 单条事理证据要求
+type LogicEvidenceDef struct {
+	Required           bool     `yaml:"required"`                       // 命中后是否必须产出证据
+	SourceSpanRequired bool     `yaml:"source_span_required,omitempty"` // 是否必须有原文片段
+	Fields             []string `yaml:"fields,omitempty"`               // 证据来源字段
+}
+
+// LogicTraceDef 事理运行留痕声明
+type LogicTraceDef struct {
+	EmitEvent        string `yaml:"emit_event,omitempty"`         // 命中后发射的事件类型（如 rule_matched）
+	ExposeToTimeline bool   `yaml:"expose_to_timeline,omitempty"` // 是否进入对象 timeline
+}
+
+// Strength 常量 — 控制事理的约束刚性
+const (
+	StrengthHard     = "hard"     // 不可突破（法规/流程底线）
+	StrengthFirm     = "firm"     // 默认遵守，人工审批可覆盖
+	StrengthSoft     = "soft"     // 建议遵守，可被更高优先级规则覆盖
+	StrengthAdvisory = "advisory" // 仅作为模型建议或人工参考
+)
+
+// OnConflict 常量
+const (
+	ConflictHigherPriorityWins = "higher_priority_wins"
+	ConflictMergeOutputs       = "merge_outputs"
+	ConflictRequireHumanReview = "require_human_review"
+	ConflictBlockOutput        = "block_output"
+)
+
+// Resolution.kind 常量
+const (
+	ResolutionReasoning     = "reasoning"     // 智能裁决: AI-native 基线
+	ResolutionDeterministic = "deterministic" // 确定性裁决: 已稳定到可固化为 expression
+	ResolutionHybrid        = "hybrid"        // 智能为主 + expression 兜底
+	ResolutionModel         = "model"         // foundation model 裁决
+	ResolutionOrchestrated  = "orchestrated"  // 多步编排裁决
+)
+
+// ActionDef §6.7 修复意图元模型
+// Action 只表达本体语义下的改进意图；Skill 运行时、prompt、tool chain、model routing 归外部 runtime 管理。
+type ActionDef struct {
+	ID            string            `yaml:"id"`
+	Name          string            `yaml:"name"`
+	Alias         string            `yaml:"alias"`
+	Description   string            `yaml:"description,omitempty"`
+	SkillRef      SkillRefDef       `yaml:"skill_ref"`
+	TargetEntity  string            `yaml:"target_entity"`
+	Parameters    []ActionParamDef  `yaml:"parameters,omitempty"`
+	Preconditions []string          `yaml:"preconditions,omitempty"`
+	Effects       []ActionEffectDef `yaml:"effects,omitempty"`
+	Governance    ActionGovernance  `yaml:"governance,omitempty"`
+	Instruction   string            `yaml:"instruction,omitempty"` // [可选] llm block 的 markdown 方法论正文 — 执行态由 dsl2skill 渲进 skill 指令
+	IO            *ActionIODef      `yaml:"io,omitempty"`          // block I/O 契约 — 供编排串接（output→input）；nil 表示非编排 block
+}
+
+// ActionIODef block 的输入/输出契约 + 执行定性 — 仿 Palantir AIP block。
+// 编排引擎据此串接（前一 block 的 output_schema 喂下一 block 的 input_schema），
+// 并据 eval_kind 决定是否允许 LLM（防幻觉的结构闸）。
+type ActionIODef struct {
+	Input    *ActionIOPort `yaml:"input,omitempty"`  // 吃什么
+	Output   *ActionIOPort `yaml:"output,omitempty"` // 吐什么
+	EvalKind string        `yaml:"eval_kind,omitempty"`
+}
+
+// ActionIOPort 一个 I/O 端口的类型声明（轻量命名引用 + 运行时 duck-typing，不引入完整 JSON Schema）。
+type ActionIOPort struct {
+	Type      string `yaml:"type,omitempty"`       // object/array/string（默认 object）
+	SchemaRef string `yaml:"schema_ref,omitempty"` // pack 内类型命名引用
+}
+
+// eval_kind 常量 — block 执行定性，决定是否允许 LLM。
+const (
+	ActionEvalDeterministic = "deterministic" // 确定性（规则/统计）— 引擎拒绝注入 LLM（默认）
+	ActionEvalLLM           = "llm"           // 归因判断 — 仅此类允许 LLM，且上下文隔离
+	ActionEvalValidate      = "validate"      // 输出校验（schema/证据）— 确定性，不碰 LLM
+)
+
+// NormalizeEvalKind 归一 eval_kind。空或非法值一律归 deterministic（最保守：
+// 漏标的 block 不许碰 LLM，防止幻觉从未声明的步骤泄漏进来）。
+func (io *ActionIODef) NormalizeEvalKind() {
+	if io == nil {
+		return
+	}
+	switch io.EvalKind {
+	case ActionEvalLLM, ActionEvalValidate, ActionEvalDeterministic:
+		// 合法值保留
+	default:
+		io.EvalKind = ActionEvalDeterministic
+	}
+}
+
+// IsLLM 该 block 是否被显式声明为 LLM 执行（唯一允许碰 LLM 的定性）。
+func (a ActionDef) IsLLM() bool {
+	return a.IO != nil && a.IO.EvalKind == ActionEvalLLM
+}
+
+type SkillRefDef struct {
+	SkillID      string   `yaml:"skill_id"`
+	RuntimeOwner string   `yaml:"runtime_owner"`
+	Reads        []string `yaml:"reads,omitempty"`
+	Writes       []string `yaml:"writes,omitempty"`
+	ClosesGaps   []string `yaml:"closes_gaps,omitempty"`
+}
+
+type ActionParamDef struct {
+	Name     string `yaml:"name"`
+	Type     string `yaml:"type"`
+	Required bool   `yaml:"required"`
+	Source   string `yaml:"source,omitempty"`
+}
+
+type ActionEffectDef struct {
+	EffectType string `yaml:"effect_type"`
+	Target     string `yaml:"target"`
+	Expression string `yaml:"expression,omitempty"`
+}
+
+type ActionGovernance struct {
+	RequiresApproval bool   `yaml:"requires_approval"`
+	AuditLevel       string `yaml:"audit_level,omitempty"`
+}
+
+// EventTypeDef §6.8 事件元模型
+type EventTypeDef struct {
+	Name            string           `yaml:"name"`
+	Alias           string           `yaml:"alias"`
+	Description     string           `yaml:"description,omitempty"`
+	Category        string           `yaml:"category"`
+	RelatedEntities []EventEntityRef `yaml:"related_entities,omitempty"`
+	Properties      []EventPropDef   `yaml:"properties,omitempty"`
+	Triggers        []string         `yaml:"triggers,omitempty"`
+}
+
+type EventEntityRef struct {
+	Role       string `yaml:"role"`
+	EntityType string `yaml:"entity_type"`
+	Required   bool   `yaml:"required"`
+}
+
+type EventPropDef struct {
+	Name        string `yaml:"name"`
+	Type        string `yaml:"type"`
+	Required    bool   `yaml:"required"`
+	Description string `yaml:"description,omitempty"`
+}
+
+// InterfaceDef §6.9 接口元模型
+type InterfaceDef struct {
+	Name             string             `yaml:"name"`
+	Alias            string             `yaml:"alias"`
+	Description      string             `yaml:"description,omitempty"`
+	SharedProperties []InterfacePropDef `yaml:"shared_properties,omitempty"`
+	Implementations  []InterfaceImplDef `yaml:"implementations,omitempty"`
+}
+
+type InterfacePropDef struct {
+	Name         string `yaml:"name"`
+	Type         string `yaml:"type"`
+	SemanticRole string `yaml:"semantic_role,omitempty"`
+	Required     bool   `yaml:"required"`
+}
+
+type InterfaceImplDef struct {
+	EntityType       string            `yaml:"entity_type"`
+	PropertyBindings map[string]string `yaml:"property_bindings"`
+}
+
+// HypothesisDef §6.10 假设与验证元模型
+type HypothesisDef struct {
+	ID                 string `yaml:"id"`
+	Statement          string `yaml:"statement"`
+	Status             string `yaml:"status"`
+	VerificationMethod string `yaml:"verification_method,omitempty"`
+	ActionID           string `yaml:"action_id,omitempty"`
+}
+
+// ModelVersionDef §6.11 模型版本登记
+// 只登记外部训练/评测平台产出的 artifact 与证据引用，不管理 API key、endpoint、retry、routing 或价格策略。
+type ModelVersionDef struct {
+	ID                 string                      `yaml:"id"`
+	Name               string                      `yaml:"name"`
+	Alias              string                      `yaml:"alias,omitempty"`
+	Provider           string                      `yaml:"provider"`
+	ModelType          string                      `yaml:"model_type"`
+	Version            string                      `yaml:"version,omitempty"`
+	ArtifactURI        string                      `yaml:"artifact_uri,omitempty"`
+	ExternalPlatform   string                      `yaml:"external_platform,omitempty"`
+	CapabilityProfiles []ModelCapabilityProfileDef `yaml:"capability_profiles,omitempty"`
+	EvaluationEvidence []EvaluationEvidenceDef     `yaml:"evaluation_evidence,omitempty"`
+	Status             string                      `yaml:"status"`
+}
+
+type ModelCapabilityProfileDef struct {
+	ID           string   `yaml:"id"`
+	Status       string   `yaml:"status"`
+	TaskType     string   `yaml:"task_type"`
+	EntityTypes  []string `yaml:"entity_types,omitempty"`
+	Properties   []string `yaml:"properties,omitempty"`
+	Scenarios    []string `yaml:"scenarios,omitempty"`
+	EvidenceRefs []string `yaml:"evidence_refs,omitempty"`
+	Confidence   float64  `yaml:"confidence,omitempty"`
+	Boundary     string   `yaml:"boundary,omitempty"`
+}
+
+type EvaluationEvidenceDef struct {
+	ID           string             `yaml:"id"`
+	EvidenceType string             `yaml:"evidence_type"`
+	Source       string             `yaml:"source"`
+	Metrics      map[string]float64 `yaml:"metrics,omitempty"`
+	Verdict      string             `yaml:"verdict"`
+	ReportURI    string             `yaml:"report_uri,omitempty"`
+}
+
+// EvidenceNodeDef 原文证据节点类型 — 非结构化内容块作为本体图一等节点。
+// 知识节点通过 evidence_ref 关联到它，实现低成本回溯。
+type EvidenceNodeDef struct {
+	ID          string `yaml:"id" json:"id"`
+	Name        string `yaml:"name" json:"name"`
+	Alias       string `yaml:"alias,omitempty" json:"alias,omitempty"`
+	Description string `yaml:"description,omitempty" json:"description,omitempty"`
+	ContentType string `yaml:"content_type" json:"content_type"` // text | table | title | image_desc
+}
