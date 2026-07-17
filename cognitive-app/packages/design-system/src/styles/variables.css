@@ -1,0 +1,676 @@
+/**
+ * 设计系统 - CSS 变量定义
+ *
+ * 基于 Figma 设计令牌生成
+ * 数据源：docs/design/figma-variables-manual.md
+ *
+ * 支持主题：
+ * - 亮色模式（默认）
+ * - 暗色模式（data-theme="dark"）
+ */
+
+/* ============================================
+   基础色板 - 梯度色（亮色模式）
+   ============================================ */
+:root {
+	/* Red 红色 */
+	--red-1: #ffece8;
+	--red-2: #fdcac0;
+	--red-3: #fca998;
+	--red-4: #fa8871;
+	--red-5: #f9674a;
+	--red-6: #f74724;
+	--red-7: #cc3416;
+	--red-8: #a2250c;
+	--red-9: #771704;
+	--red-10: #4d0d00;
+	--red-11: rgba(77, 13, 0, 0.8);
+	--red-12: rgba(77, 13, 0, 0.16);
+	--red-13: rgba(119, 23, 4, 0.08);
+	--red-14: rgba(119, 23, 4, 0.04);
+
+	/* Orange 橙色 */
+	--orange-1: #fff3e8;
+	--orange-2: #ffddba;
+	--orange-3: #ffc58b;
+	--orange-4: #ffae5d;
+	--orange-5: #ff962e;
+	--orange-6: #ff8000;
+	--orange-7: #d26900;
+	--orange-8: #a65300;
+	--orange-9: #793d00;
+	--orange-10: #4d2700;
+
+	/* Yellow 黄色 */
+	--yellow-1: #fff8e8;
+	--yellow-2: #fdebbf;
+	--yellow-3: #fcdf96;
+	--yellow-4: #fad26d;
+	--yellow-5: #f9c645;
+	--yellow-6: #fab70b;
+	--yellow-7: #cc9813;
+	--yellow-8: #a2770a;
+	--yellow-9: #775604;
+	--yellow-10: #4d3700;
+	--yellow-11: rgba(77, 55, 0, 0.8);
+	--yellow-12: rgba(77, 55, 0, 0.16);
+	--yellow-13: rgba(119, 86, 4, 0.08);
+	--yellow-14: rgba(119, 86, 4, 0.04);
+
+	/* Green 绿色 */
+	--green-1: #e8fff2;
+	--green-2: #b0f2ce;
+	--green-3: #7de5ac;
+	--green-4: #4ed78c;
+	--green-5: #25ca6f;
+	--green-6: #00bd55;
+	--green-7: #00a148;
+	--green-8: #00853c;
+	--green-9: #00692f;
+	--green-10: #004d23;
+
+	/* Teal 青色 */
+	--teal-1: #e8fffe;
+	--teal-2: #b0f2f0;
+	--teal-3: #7de6e2;
+	--teal-4: #4fd9d4;
+	--teal-5: #25cdc7;
+	--teal-6: #00c0b9;
+	--teal-7: #00a39e;
+	--teal-8: #008682;
+	--teal-9: #006966;
+	--teal-10: #004d4a;
+
+	/* Cyan 青蓝色 */
+	--cyan-1: #e8faff;
+	--cyan-2: #b4e8f7;
+	--cyan-3: #83d8f0;
+	--cyan-4: #55c8e8;
+	--cyan-5: #29b9e1;
+	--cyan-6: #00aad9;
+	--cyan-7: #008fb6;
+	--cyan-8: #007393;
+	--cyan-9: #005870;
+	--cyan-10: #003c4d;
+
+	/* Light Blue 浅蓝色（交付用） */
+	--light-blue-1: #e8f3ff;
+	--light-blue-2: #baddff;
+	--light-blue-3: #8bc5ff;
+	--light-blue-4: #5daeff;
+	--light-blue-5: #2e96ff;
+	--light-blue-6: #0080ff;
+	--light-blue-7: #0069d2;
+	--light-blue-8: #0053a6;
+	--light-blue-9: #003d79;
+	--light-blue-10: #00274d;
+
+	/* Blue 蓝色（主题色） */
+	--blue-1: #e8f0ff;
+	--blue-2: #bad1ff;
+	--blue-3: #8bb2ff;
+	--blue-4: #5d93ff;
+	--blue-5: #2e74ff;
+	--blue-6: #0057ff;
+	--blue-7: #0046d2;
+	--blue-8: #0037a6;
+	--blue-9: #002879;
+	--blue-10: #001a4d;
+	--blue-11: rgba(0, 26, 77, 0.8);
+	--blue-12: rgba(0, 26, 77, 0.16);
+	--blue-13: rgba(0, 40, 121, 0.08);
+	--blue-14: rgba(0, 40, 121, 0.04);
+
+	/* Deep Blue 深蓝色 */
+	--deepblue-1: #eae8ff;
+	--deepblue-2: #cbc5fe;
+	--deepblue-3: #aaa1fd;
+	--deepblue-4: #8b7efd;
+	--deepblue-5: #6c5cfc;
+	--deepblue-6: #4c39fb;
+	--deepblue-7: #3423cf;
+	--deepblue-8: #2213a4;
+	--deepblue-9: #120778;
+	--deepblue-10: #08004d;
+
+	/* Purple 紫色 */
+	--purple-1: #f6e8ff;
+	--purple-2: #e4befb;
+	--purple-3: #d195f7;
+	--purple-4: #c06df4;
+	--purple-5: #af46f0;
+	--purple-6: #9f21ec;
+	--purple-7: #8115c4;
+	--purple-8: #640b9c;
+	--purple-9: #490474;
+	--purple-10: #2f004d;
+
+	/* Grey 灰色 */
+	--grey-1: #f7f8fa;
+	--grey-2: #f0f2f5;
+	--grey-3: #e4e7ed;
+	--grey-4: #d7dbe3;
+	--grey-5: #cdd1da;
+	--grey-6: #adb3be;
+	--grey-7: #768093;
+	--grey-8: #464c59;
+	--grey-9: #272e3b;
+	--grey-10: #17191d;
+
+	/* Warm Grey 暖灰色 */
+	--warm-grey-1: #faf9f7;
+	--warm-grey-2: #f3f2f1;
+	--warm-grey-3: #eae8e5;
+	--warm-grey-4: #dedbd7;
+	--warm-grey-5: #ccc7c2;
+	--warm-grey-6: #a9a6a2;
+	--warm-grey-7: #7e7b77;
+	--warm-grey-8: #4f4c49;
+	--warm-grey-9: #2c2a26;
+	--warm-grey-10: #171614;
+
+	/* White 白色及透明度 */
+	--white: #ffffff;
+	--white-80: rgba(255, 255, 255, 0.8);
+	--white-60: rgba(255, 255, 255, 0.6);
+	--white-40: rgba(255, 255, 255, 0.4);
+	--white-24: rgba(255, 255, 255, 0.24);
+	--white-12: rgba(255, 255, 255, 0.12);
+	--white-8: rgba(255, 255, 255, 0.08);
+	--white-0: rgba(255, 255, 255, 0);
+
+	/* -------------------- 语义化颜色 -------------------- */
+
+	/* 主题色 */
+	--color-primary: var(--blue-6);
+	--color-primary-light: var(--blue-1);
+	--color-primary-light-hover: var(--blue-2);
+	--color-primary-disabled: var(--blue-3);
+	--color-primary-hover: var(--blue-5);
+	--color-primary-active: var(--blue-7);
+	--color-primary-gradient-start: #4d29ff;
+	--color-primary-gradient-end: #78c0ff;
+	--theme: var(--blue-6);
+	--theme-1: var(--blue-1);
+	--theme-2: var(--blue-2);
+	--theme-3: var(--blue-3);
+	--theme-4: var(--blue-4);
+	--theme-5: var(--blue-5);
+	--theme-7: var(--blue-7);
+	--grad-theme-1: #4d29ff;
+	--grad-theme-2: #78c0ff;
+
+	/* 文字色 */
+	--color-text-primary: var(--grey-10); /* Level 1 主文字 */
+	--color-text-secondary: var(--grey-8); /* Level 2 主次文字 */
+	--color-text-tertiary: var(--grey-7); /* Level 3 辅助文字 */
+	--color-text-quaternary: var(--grey-6); /* Level 4 次要文字 */
+	--color-text-disabled: var(--grey-5); /* Level 5 置灰 */
+	--color-text-inverse: var(--white); /* 反色文字（深色背景） */
+	--color-text-1: var(--grey-10);
+	--color-text-2: var(--grey-8);
+	--color-text-3: var(--grey-7);
+	--color-text-4: var(--grey-6);
+	--color-text-5: var(--grey-5);
+	--color-text-white: var(--white);
+
+	/* 背景色 */
+	--color-bg-base: var(--white); /* 基础背景 */
+	--color-bg-container: var(--white); /* 容器背景 */
+	--color-bg-layout: var(--grey-1); /* 页面布局背景 */
+	--color-bg-elevated: var(--grey-2); /* 浮层背景 */
+	--color-bg-subtle: var(--grey-3); /* 微妙背景 */
+	--bg-white: var(--white);
+	--color-bg-1: var(--grey-1);
+	--color-bg-2: var(--grey-2);
+	--color-bg-3: var(--grey-3);
+
+	/* 分割线/边框 */
+	--color-border-light: var(--grey-3); /* 浅色边框 */
+	--color-border-default: var(--grey-4); /* 默认边框 */
+	--color-border-strong: var(--grey-6); /* 强调边框 */
+	--line-light: var(--grey-3);
+	--line-hard: var(--grey-4);
+
+	/* 叠加色/遮罩 */
+	--color-overlay-mask: var(--blue-11); /* 遮罩层 80% */
+	--color-overlay-default: var(--blue-12); /* 默认遮罩 16% */
+	--color-overlay-press: var(--blue-13); /* 按下态 8% */
+	--color-overlay-hover: var(--blue-14); /* 悬浮态 4% */
+	--mask: var(--blue-11);
+	--overlay: var(--blue-12);
+	--press: var(--blue-13);
+	--hover: var(--blue-14);
+
+	/* 功能色 - 危险/错误 */
+	--color-danger: var(--red-6);
+	--color-danger-light: var(--red-1);
+	--color-danger-light-hover: var(--red-2);
+	--color-danger-disabled: var(--red-3);
+	--color-danger-hover: var(--red-5);
+	--color-danger-active: var(--red-7);
+
+	/* 功能色 - 警告 */
+	--color-warning: var(--yellow-6);
+	--color-warning-light: var(--yellow-1);
+	--color-warning-light-hover: var(--yellow-2);
+	--color-warning-disabled: var(--yellow-3);
+	--color-warning-hover: var(--yellow-5);
+	--color-warning-active: var(--yellow-7);
+
+	/* 功能色 - 成功 */
+	--color-success: var(--green-6);
+	--color-success-light: var(--green-1);
+	--color-success-light-hover: var(--green-2);
+	--color-success-disabled: var(--green-3);
+	--color-success-hover: var(--green-5);
+	--color-success-active: var(--green-7);
+
+	/* 功能色 - 信息 */
+	--color-info: var(--blue-6);
+	--color-info-light: var(--blue-1);
+	--color-info-light-hover: var(--blue-2);
+	--color-info-disabled: var(--blue-3);
+	--color-info-hover: var(--blue-5);
+	--color-info-active: var(--blue-7);
+
+	/* 功能色 - 链接 */
+	--color-link: var(--blue-7);
+	--color-link-hover: var(--blue-5);
+	--color-link-active: var(--blue-7);
+
+	/* -------------------- 字体系统 -------------------- */
+
+	/* 字体家族 */
+	--font-family-base: 'PingFang SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto',
+		'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+
+	/* 字体大小 */
+	--font-size-10: 10px;
+	--font-size-11: 11px;
+	--font-size-12: 12px;
+	--font-size-14: 14px;
+	--font-size-16: 16px;
+	--font-size-18: 18px;
+	--font-size-20: 20px;
+	--font-size-22: 22px;
+	--font-size-24: 24px;
+	--font-size-26: 26px;
+	--font-size-28: 28px;
+	--font-size-30: 30px;
+
+	/* 行高 - 常规文本 */
+	--line-height-10: 14px;
+	--line-height-11: 16px;
+	--line-height-12: 16px;
+	--line-height-14: 20px;
+	--line-height-16: 22px;
+	--line-height-18: 26px;
+	--line-height-20: 28px;
+	--line-height-22: 32px;
+	--line-height-24: 34px;
+	--line-height-26: 36px;
+	--line-height-28: 40px;
+	--line-height-30: 42px;
+
+	/* 行高 - 展示文本（用于标题、文档编辑器等） */
+	--line-height-show-14: 24px;
+	--line-height-show-16: 28px;
+	--line-height-show-18: 32px;
+	--line-height-show-20: 36px;
+	--line-height-show-24: 44px;
+
+	/* 字重 */
+	--font-weight-regular: 400;
+	--font-weight-medium: 500;
+	--font-weight-semibold: 600;
+	--font-weight-bold: 700;
+
+	/* -------------------- 圆角系统 -------------------- */
+
+	--radius-xs: 4px; /* h ≤ 14（图片、标签） */
+	--radius-sm: 6px; /* 14 < h ≤ 22（图片、标签、按钮） */
+	--radius-md: 8px; /* 22 < h ≤ 30（图片、标签、按钮） */
+	--radius-lg: 12px; /* 30 < h ≤ 64（卡片、按钮、输入框） */
+	--radius-dropdown: 16px; /* 下拉菜单 */
+	--radius-xl: 20px; /* h > 64（卡片、弹窗） */
+	--radius-2xl: 24px; /* 页面分区 */
+	--radius-full: 9999px; /* 全圆角（胶囊按钮） */
+	--h14: 4px;
+	---14h22: 6px;
+	---22h30: 8px;
+	---30h64: 12px;
+	--h64: 20px;
+
+	/* -------------------- 间距系统 -------------------- */
+
+	/* 基础间距（2px 递增，支持精细间距控制） */
+	--spacing-0: 0;
+	--spacing-2: 2px;
+	--spacing-4: 4px;
+	--spacing-6: 6px;
+	--spacing-8: 8px;
+	--spacing-10: 10px;
+	--spacing-12: 12px;
+	--spacing-14: 14px;
+	--spacing-16: 16px;
+	--spacing-18: 18px;
+	--spacing-20: 20px;
+	--spacing-22: 22px;
+	--spacing-24: 24px;
+	--spacing-26: 26px;
+	--spacing-28: 28px;
+	--spacing-30: 30px;
+	--spacing-32: 32px;
+	--spacing-34: 34px;
+	--spacing-36: 36px;
+	--spacing-38: 38px;
+	--spacing-40: 40px;
+	--spacing-42: 42px;
+	--spacing-44: 44px;
+	--spacing-46: 46px;
+	--spacing-48: 48px;
+	--spacing-64: 64px;
+	--spacing-80: 80px;
+
+	/* 语义化间距（引用基础数值变量，自动适配响应式） */
+	--spacing-xs: var(--spacing-4);
+	--spacing-sm: var(--spacing-8);
+	--spacing-md: var(--spacing-16);
+	--spacing-lg: var(--spacing-24);
+	--spacing-xl: var(--spacing-32);
+	--spacing-2xl: var(--spacing-48);
+
+	/* -------------------- 阴影系统 -------------------- */
+
+	--shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
+	--shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.08);
+	--shadow-md: 0 4px 8px rgba(0, 0, 0, 0.1);
+	--shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.12);
+	--shadow-xl: 0 12px 24px rgba(0, 0, 0, 0.15);
+	--shadow-2xl: 0 16px 32px rgba(0, 0, 0, 0.18);
+
+	/* -------------------- 动画系统 -------------------- */
+
+	/* 缓动函数 */
+	--ease-in: cubic-bezier(0.4, 0, 1, 1);
+	--ease-out: cubic-bezier(0, 0, 0.2, 1);
+	--ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+	/* 动画时长 */
+	--duration-instant: 100ms;
+	--duration-fast: 150ms;
+	--duration-normal: 250ms;
+	--duration-slow: 350ms;
+
+	/* -------------------- Z-index 层级 -------------------- */
+
+	--z-dropdown: 1000;
+	--z-sticky: 1020;
+	--z-modal-backdrop: 1040;
+	--z-modal: 1050;
+	--z-popover: 1060;
+	--z-tooltip: 1070;
+	--z-toast: 1080;
+}
+
+/* ============================================
+   暗色模式（Dark Mode）
+   ============================================ */
+:root[data-theme='dark'],
+.dark {
+	/* 基础色板 - 暗色版本（颜色反转） */
+	--red-1: #4d0d00;
+	--red-2: #771a07;
+	--red-3: #a22b13;
+	--red-4: #cc4024;
+	--red-5: #f75a3a;
+	--red-6: #f9674a;
+	--red-7: #fa8972;
+	--red-8: #fcab9b;
+	--red-9: #fdcdc4;
+	--red-10: #fff2ef;
+	--red-11: rgba(255, 242, 239, 0.8);
+	--red-12: rgba(255, 242, 239, 0.16);
+	--red-13: rgba(253, 205, 196, 0.08);
+	--red-14: rgba(253, 205, 196, 0.04);
+
+	--orange-1: #4d2700;
+	--orange-2: #793f04;
+	--orange-3: #a6580a;
+	--orange-4: #d27313;
+	--orange-5: #ff8f1f;
+	--orange-6: #ff9226;
+	--orange-7: #ffab57;
+	--orange-8: #ffc387;
+	--orange-9: #ffdbb8;
+	--orange-10: #fff3e8;
+
+	--yellow-1: #4d3700;
+	--yellow-2: #775604;
+	--yellow-3: #a2780f;
+	--yellow-4: #cc9b1f;
+	--yellow-5: #f7c034;
+	--yellow-6: #f9c644;
+	--yellow-7: #fad26c;
+	--yellow-8: #fcdf95;
+	--yellow-9: #fdebbe;
+	--yellow-10: #fff8e8;
+	--yellow-11: rgba(255, 248, 232, 0.8);
+	--yellow-12: rgba(255, 248, 232, 0.16);
+	--yellow-13: rgba(253, 235, 190, 0.08);
+	--yellow-14: rgba(253, 235, 190, 0.04);
+
+	--green-1: #004d23;
+	--green-2: #046931;
+	--green-3: #0b8542;
+	--green-4: #13a153;
+	--green-5: #1ebd66;
+	--green-6: #28ca71;
+	--green-7: #52d78e;
+	--green-8: #80e5ad;
+	--green-9: #b3f2cf;
+	--green-10: #ebfff4;
+
+	--teal-1: #004d4a;
+	--teal-2: #046966;
+	--teal-3: #0b8682;
+	--teal-4: #14a39e;
+	--teal-5: #1fc0ba;
+	--teal-6: #29cdc8;
+	--teal-7: #52d9d4;
+	--teal-8: #81e6e3;
+	--teal-9: #b3f2f0;
+	--teal-10: #ebfffe;
+
+	--cyan-1: #003c4d;
+	--cyan-2: #035870;
+	--cyan-3: #097593;
+	--cyan-4: #1092b6;
+	--cyan-5: #1ab0d9;
+	--cyan-6: #22b8e1;
+	--cyan-7: #4fc7e8;
+	--cyan-8: #7fd8f0;
+	--cyan-9: #b2e8f7;
+	--cyan-10: #e8faff;
+
+	--light-blue-1: #00274d;
+	--light-blue-2: #043f79;
+	--light-blue-3: #0a58a6;
+	--light-blue-4: #1373d2;
+	--light-blue-5: #1f8fff;
+	--light-blue-6: #2692ff;
+	--light-blue-7: #57abff;
+	--light-blue-8: #87c3ff;
+	--light-blue-9: #b8dbff;
+	--light-blue-10: #e8f3ff;
+
+	--blue-1: #001a4d;
+	--blue-2: #042b79;
+	--blue-3: #0a3ea6;
+	--blue-4: #1353d2;
+	--blue-5: #1f6bff;
+	--blue-6: #266eff;
+	--blue-7: #578fff;
+	--blue-8: #87afff;
+	--blue-9: #b8d0ff;
+	--blue-10: #e8f0ff;
+	--blue-11: rgba(232, 240, 255, 0.8);
+	--blue-12: rgba(232, 240, 255, 0.16);
+	--blue-13: rgba(184, 208, 255, 0.08);
+	--blue-14: rgba(184, 208, 255, 0.04);
+
+	--deepblue-1: #08004d;
+	--deepblue-2: #120778;
+	--deepblue-3: #2416a4;
+	--deepblue-4: #3d2dcf;
+	--deepblue-5: #5c4bfb;
+	--deepblue-6: #6f5ffc;
+	--deepblue-7: #8f83fd;
+	--deepblue-8: #afa6fd;
+	--deepblue-9: #cfcafe;
+	--deepblue-10: #f1efff;
+
+	--purple-1: #2f004d;
+	--purple-2: #4a0674;
+	--purple-3: #67119c;
+	--purple-4: #8621c4;
+	--purple-5: #a736ec;
+	--purple-6: #af46f0;
+	--purple-7: #c16ef4;
+	--purple-8: #d297f7;
+	--purple-9: #e5c1fb;
+	--purple-10: #f8edff;
+
+	--grey-1: #17191d;
+	--grey-2: #272e3b;
+	--grey-3: #464c59;
+	--grey-4: #5f5f60;
+	--grey-5: #768093;
+	--grey-6: #929293;
+	--grey-7: #adb3be;
+	--grey-8: #cdd1da;
+	--grey-9: #e4e7ed;
+	--grey-10: #f7f8fa;
+
+	--warm-grey-1: #171614;
+	--warm-grey-2: #2c2a26;
+	--warm-grey-3: #4f4c49;
+	--warm-grey-4: #60605f;
+	--warm-grey-5: #7e7b77;
+	--warm-grey-6: #939392;
+	--warm-grey-7: #a9a6a2;
+	--warm-grey-8: #ccc7c2;
+	--warm-grey-9: #eae8e5;
+	--warm-grey-10: #faf9f7;
+
+	--white: #000000;
+	--white-80: rgba(0, 0, 0, 0.8);
+	--white-60: rgba(0, 0, 0, 0.6);
+	--white-40: rgba(0, 0, 0, 0.4);
+	--white-24: rgba(0, 0, 0, 0.24);
+	--white-12: rgba(0, 0, 0, 0.12);
+	--white-8: rgba(0, 0, 0, 0.08);
+	--white-0: rgba(0, 0, 0, 0);
+
+	/* 阴影系统 - 暗色模式需要更深的阴影 */
+	--shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+	--shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.4);
+	--shadow-md: 0 4px 8px rgba(0, 0, 0, 0.5);
+	--shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.6);
+	--shadow-xl: 0 12px 24px rgba(0, 0, 0, 0.7);
+	--shadow-2xl: 0 16px 32px rgba(0, 0, 0, 0.8);
+
+	/* 语义化颜色自动继承基础色板反转,无需额外覆盖 */
+	/* 如果未来需要微调特定语义色,可以在此添加 */
+}
+
+/* ============================================
+   大屏适配（宽度 ≥ 3000px）
+   ============================================ */
+@media (min-width: 3000px) {
+	:root {
+		--font-size-10: 12px;
+		--font-size-11: 13px;
+		--font-size-12: 14px;
+		--font-size-14: 16px;
+		--font-size-16: 18px;
+		--font-size-18: 20px;
+		--font-size-20: 22px;
+		--font-size-22: 24px;
+		--font-size-24: 26px;
+		--font-size-26: 28px;
+		--font-size-28: 30px;
+		--font-size-30: 32px;
+
+		--line-height-10: 16px;
+		--line-height-11: 18px;
+		--line-height-12: 20px;
+		--line-height-14: 22px;
+		--line-height-16: 26px;
+		--line-height-18: 28px;
+		--line-height-20: 32px;
+		--line-height-22: 34px;
+		--line-height-24: 36px;
+		--line-height-26: 40px;
+		--line-height-28: 42px;
+		--line-height-30: 44px;
+
+		--line-height-show-16: 30px;
+		--line-height-show-18: 34px;
+		--line-height-show-20: 38px;
+		--line-height-show-24: 46px;
+	}
+}
+
+/* ============================================
+   移动端适配（使用 rem 单位）
+   ============================================ */
+@media (max-width: 768px) {
+	:root {
+		/* 字体大小（基于 16px = 1rem） */
+		--font-size-10: 0.625rem; /* 10px / 16 */
+		--font-size-11: 0.6875rem; /* 11px / 16 */
+		--font-size-12: 0.75rem; /* 12px / 16 */
+		--font-size-14: 0.875rem; /* 14px / 16 */
+		--font-size-16: 1rem; /* 16px / 16 */
+		--font-size-18: 1.125rem; /* 18px / 16 */
+		--font-size-20: 1.25rem; /* 20px / 16 */
+		--font-size-22: 1.375rem; /* 22px / 16 */
+		--font-size-24: 1.5rem; /* 24px / 16 */
+		--font-size-26: 1.625rem; /* 26px / 16 */
+		--font-size-28: 1.75rem; /* 28px / 16 */
+		--font-size-30: 1.875rem; /* 30px / 16 */
+
+		/* 基础间距（基于 16px = 1rem） */
+		--spacing-0: 0;
+		--spacing-2: 0.125rem; /* 2px / 16 */
+		--spacing-4: 0.25rem; /* 4px / 16 */
+		--spacing-6: 0.375rem; /* 6px / 16 */
+		--spacing-8: 0.5rem; /* 8px / 16 */
+		--spacing-10: 0.625rem; /* 10px / 16 */
+		--spacing-12: 0.75rem; /* 12px / 16 */
+		--spacing-14: 0.875rem; /* 14px / 16 */
+		--spacing-16: 1rem; /* 16px / 16 */
+		--spacing-18: 1.125rem; /* 18px / 16 */
+		--spacing-20: 1.25rem; /* 20px / 16 */
+		--spacing-22: 1.375rem; /* 22px / 16 */
+		--spacing-24: 1.5rem; /* 24px / 16 */
+		--spacing-26: 1.625rem; /* 26px / 16 */
+		--spacing-28: 1.75rem; /* 28px / 16 */
+		--spacing-30: 1.875rem; /* 30px / 16 */
+		--spacing-32: 2rem; /* 32px / 16 */
+		--spacing-34: 2.125rem; /* 34px / 16 */
+		--spacing-36: 2.25rem; /* 36px / 16 */
+		--spacing-38: 2.375rem; /* 38px / 16 */
+		--spacing-40: 2.5rem; /* 40px / 16 */
+		--spacing-42: 2.625rem; /* 42px / 16 */
+		--spacing-44: 2.75rem; /* 44px / 16 */
+		--spacing-46: 2.875rem; /* 46px / 16 */
+		--spacing-48: 3rem; /* 48px / 16 */
+		--spacing-64: 4rem; /* 64px / 16 */
+		--spacing-80: 5rem; /* 80px / 16 */
+
+		/* 注意: 语义化间距 --spacing-xs/sm/md/lg/xl/2xl 会自动引用上面的基础变量 */
+	}
+}

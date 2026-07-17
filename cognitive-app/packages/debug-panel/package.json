@@ -1,0 +1,43 @@
+{
+  "name": "@dintal/debug-panel",
+  "version": "0.1.0",
+  "description": "Environment-configurable debug panel for DinTal AI Enterprise Client",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "build": "vue-tsc --build",
+    "rebuild": "rm -rf dist *.tsbuildinfo && vue-tsc --build",
+    "type-check": "vue-tsc --noEmit",
+    "clean": "rm -rf dist *.tsbuildinfo"
+  },
+  "dependencies": {
+    "vue": "^3.5.13",
+    "@vueuse/core": "^14.1.0",
+    "@dintal/common": "workspace:*",
+    "@dintal/platform": "workspace:*",
+    "@dintal/shared": "workspace:*",
+    "@dintal/i18n": "workspace:*",
+    "@dintal/design-system": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2",
+    "vue-tsc": "^2.2.0"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0",
+    "naive-ui": "^2.43.2",
+    "vant": "^4.9.14"
+  },
+  "peerDependenciesMeta": {
+    "naive-ui": {
+      "optional": true
+    },
+    "vant": {
+      "optional": true
+    }
+  }
+}

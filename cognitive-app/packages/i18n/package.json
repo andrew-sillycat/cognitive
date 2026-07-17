@@ -1,0 +1,47 @@
+{
+  "name": "@dintal/i18n",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Internationalization (i18n) support with vue-i18n",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./composables": "./src/composables/index.ts",
+    "./plugins": "./src/plugins/index.ts",
+    "./ui-adapters": "./src/ui-adapters/index.ts",
+    "./locales/*": "./src/locales/*"
+  },
+  "scripts": {
+    "build": "tsc --build",
+    "rebuild": "rm -rf dist *.tsbuildinfo && tsc --build",
+    "type-check": "tsc --noEmit",
+    "clean": "rm -rf dist *.tsbuildinfo"
+  },
+  "dependencies": {
+    "@dintal/common": "workspace:*",
+    "@dintal/platform": "workspace:*",
+    "@vueuse/core": "^14.1.0",
+    "vue-i18n": "^10.0.0"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0",
+    "pinia": "^3.0.0",
+    "naive-ui": "^2.43.2",
+    "vant": "^4.9.14"
+  },
+  "peerDependenciesMeta": {
+    "naive-ui": {
+      "optional": true
+    },
+    "vant": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2",
+    "vue": "^3.5.13",
+    "pinia": "^3.0.1"
+  }
+}

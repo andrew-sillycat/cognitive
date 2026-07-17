@@ -1,0 +1,425 @@
+/**
+ * 全局样式
+ *
+ * 包含:
+ * - CSS Reset
+ * - 字体平滑和文本渲染优化
+ * - 移动端 Viewport 配置
+ * - 滚动条样式定制
+ * - 移动端安全区域工具类
+ * - 通用工具类
+ */
+
+/* ============================================
+   引入依赖
+   ============================================ */
+@import './variables.css';
+@import './utilities.css';
+
+/* ============================================
+   CSS Reset
+   ============================================ */
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+html {
+	/* 字体平滑 */
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	/* 文本渲染优化 */
+	text-rendering: optimizeLegibility;
+}
+
+body {
+	font-family: var(--font-family-base);
+	font-size: var(--font-size-14);
+	line-height: var(--line-height-14);
+	color: var(--color-text-primary);
+	background-color: var(--color-bg-base);
+	/* 平滑过渡 */
+	transition: background-color var(--duration-normal) var(--ease-in-out),
+		color var(--duration-normal) var(--ease-in-out);
+	word-wrap: break-word;
+	overflow-wrap: break-word;
+}
+
+/* ============================================
+   清除浏览器自动填充样式
+   ============================================ */
+
+/* 清除 Chrome/Safari/Edge 自动填充的背景色和文字颜色 */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+textarea:-webkit-autofill:active,
+select:-webkit-autofill,
+select:-webkit-autofill:hover,
+select:-webkit-autofill:focus,
+select:-webkit-autofill:active {
+	/* 使用极长的过渡时间来"禁用"自动填充样式 */
+	-webkit-transition: background-color 5000s ease-in-out 0s, color 5000s ease-in-out 0s;
+	transition: background-color 5000s ease-in-out 0s, color 5000s ease-in-out 0s;
+	/* 使用 box-shadow 覆盖背景色（兼容方案） */
+	-webkit-box-shadow: 0 0 0 1000px var(--color-bg-base, #ffffff) inset !important;
+	box-shadow: 0 0 0 1000px var(--color-bg-base, #ffffff) inset !important;
+	/* 保持文字颜色 */
+	-webkit-text-fill-color: var(--color-text-primary, #17191d) !important;
+}
+
+/* Firefox 自动填充样式清除 */
+input:-moz-autofill,
+textarea:-moz-autofill {
+	filter: none !important;
+	background-color: var(--color-bg-base, #ffffff) !important;
+	color: var(--color-text-primary, #17191d) !important;
+}
+
+/* ============================================
+   修复 OnlyOffice iframe 定位问题
+   ============================================ */
+/**
+ * OnlyOffice 生成的 iframe 默认使用 position: fixed
+ * 这会导致 iframe 脱离文档流,无法被父容器的宽度限制
+ * 强制改为 static 定位,使其受父容器约束
+ */
+iframe {
+	position: static !important;
+}
+
+/* ============================================
+   移动端 Viewport 配置
+   ============================================ */
+@media (max-width: 768px) {
+	html {
+		/* 禁止文本自动调整大小（iOS Safari） */
+		-webkit-text-size-adjust: 100%;
+		/* 禁止双击缩放 */
+		touch-action: manipulation;
+	}
+
+	body {
+		/* 禁止下拉刷新（Chrome Android） */
+		overscroll-behavior: contain;
+		/* 禁用长按菜单（iOS Safari） */
+		-webkit-touch-callout: none;
+	}
+}
+
+/* ============================================
+   移动端安全区域工具类
+   支持 CSS 变量回退,兼容 Capacitor 和 Web 环境
+   ============================================ */
+.safe-area-top {
+	padding-top: var(--safe-area-inset-top, env(safe-area-inset-top));
+}
+
+.safe-area-bottom {
+	padding-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom));
+}
+
+.safe-area-left {
+	padding-left: var(--safe-area-inset-left, env(safe-area-inset-left));
+}
+
+.safe-area-right {
+	padding-right: var(--safe-area-inset-right, env(safe-area-inset-right));
+}
+
+/* 组合使用 */
+.safe-area-all {
+	padding-top: var(--safe-area-inset-top, env(safe-area-inset-top));
+	padding-right: var(--safe-area-inset-right, env(safe-area-inset-right));
+	padding-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom));
+	padding-left: var(--safe-area-inset-left, env(safe-area-inset-left));
+}
+
+.safe-area-x {
+	padding-left: var(--safe-area-inset-left, env(safe-area-inset-left));
+	padding-right: var(--safe-area-inset-right, env(safe-area-inset-right));
+}
+
+.safe-area-y {
+	padding-top: var(--safe-area-inset-top, env(safe-area-inset-top));
+	padding-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom));
+}
+
+/* ============================================
+   移动端交互优化
+   ============================================ */
+@media (max-width: 768px) {
+	/* 移除点击高亮（iOS Safari） */
+	* {
+		-webkit-tap-highlight-color: transparent;
+	}
+
+	/* 按钮点击反馈 */
+	button,
+	a,
+	[role='button'],
+	[role='link'] {
+		-webkit-tap-highlight-color: transparent;
+		/* 添加触摸反馈 */
+		touch-action: manipulation;
+	}
+}
+
+/* ============================================
+   NProgress 进度条样式定制
+   ============================================ */
+#nprogress .bar {
+	background: var(--color-primary) !important;
+}
+
+#nprogress .peg {
+	box-shadow: 0 0 10px var(--color-primary), 0 0 5px var(--color-primary) !important;
+}
+
+/* 如果启用了 spinner (默认禁用) */
+#nprogress .spinner-icon {
+	border-top-color: var(--color-primary) !important;
+	border-left-color: var(--color-primary) !important;
+}
+
+/* ============================================
+   mutual 交互样式 (统一的交互反馈)
+   ============================================ */
+
+/**
+ * mutual 属性说明:
+ * - 为元素添加 mutual 属性可提供统一的 hover/active 交互效果
+ * - 支持 mutual="primary" 以使用主题色反馈
+ * - 支持 disabled 属性禁用交互
+ *
+ * 使用示例:
+ * <div mutual>普通交互</div>
+ * <div mutual="primary">主题色交互</div>
+ * <div mutual disabled>禁用状态</div>
+ */
+
+/* 普通元素的 mutual 样式 (排除文本和图标) */
+[mutual]:not(.text):not(.icon):not(.svg-icon):not([class^='van-icon']):not(
+		[class*=' van-icon']
+	):not([class^='n-icon']):not([class*=' n-icon']) {
+	cursor: pointer;
+	position: relative;
+	user-select: none;
+	-webkit-user-drag: none;
+	border-radius: var(--radius-lg, 12px);
+}
+
+[mutual]:not(.text):not(.icon):not(.svg-icon):not([class^='van-icon']):not(
+		[class*=' van-icon']
+	):not([class^='n-icon']):not([class*=' n-icon'])::after {
+	content: '';
+	border-radius: inherit;
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	z-index: 1;
+	background-color: transparent;
+	pointer-events: none;
+	transition: background-color var(--duration-fast, 0.15s) var(--ease-in-out, ease-in-out);
+}
+
+/* PC 端: 仅在支持真正悬停的设备上启用 :hover */
+@media (hover: hover) and (pointer: fine) {
+	[mutual]:not(.text):not(.icon):not(.svg-icon):not([class^='van-icon']):not(
+			[class*=' van-icon']
+		):not([class^='n-icon']):not([class*=' n-icon']):hover::after {
+		background-color: var(--hover);
+	}
+
+	[mutual='primary']:not(.text):not(.icon):not(.svg-icon):not([class^='van-icon']):not(
+			[class*=' van-icon']
+		):not([class^='n-icon']):not([class*=' n-icon']):hover::after {
+		background-color: color-mix(in srgb, var(--color-primary) 10%, transparent) !important;
+	}
+}
+
+/* 移动端 + PC 端: :active 按下状态 */
+[mutual]:not(.text):not(.icon):not(.svg-icon):not([class^='van-icon']):not(
+		[class*=' van-icon']
+	):not([class^='n-icon']):not([class*=' n-icon']):active::after {
+	background-color: var(--press);
+}
+
+/* primary 主题色变体 (active) */
+[mutual='primary']:not(.text):not(.icon):not(.svg-icon):not([class^='van-icon']):not(
+		[class*=' van-icon']
+	):not([class^='n-icon']):not([class*=' n-icon']):active::after {
+	background-color: color-mix(in srgb, var(--color-primary) 20%, transparent) !important;
+}
+
+/* 禁用状态 */
+[mutual][disabled]:not([disabled='false']),
+[mutual][disabled='true'] {
+	cursor: not-allowed;
+	pointer-events: none;
+	opacity: 0.4;
+}
+
+/* 文本和图标的 mutual 样式 */
+.text[mutual],
+.icon[mutual],
+.svg-icon[mutual],
+[class^='van-icon'][mutual],
+[class*=' van-icon'][mutual],
+[class^='n-icon'][mutual],
+[class*=' n-icon'][mutual] {
+	cursor: pointer;
+	position: relative;
+	user-select: none;
+	-webkit-user-drag: none;
+	box-sizing: content-box;
+	padding: var(--spacing-4, 4px);
+	color: var(--color-text-tertiary, rgba(0, 0, 0, 0.45));
+	border-radius: var(--radius-md, 8px);
+	transition: background-color var(--duration-fast, 0.15s) var(--ease-in-out, ease-in-out),
+		color var(--duration-fast, 0.15s) var(--ease-in-out, ease-in-out);
+}
+
+/* PC 端: 仅在支持真正悬停的设备上启用 :hover */
+@media (hover: hover) and (pointer: fine) {
+	.text[mutual]:hover,
+	.icon[mutual]:hover,
+	.svg-icon[mutual]:hover,
+	[class^='van-icon'][mutual]:hover,
+	[class*=' van-icon'][mutual]:hover,
+	[class^='n-icon'][mutual]:hover,
+	[class*=' n-icon'][mutual]:hover {
+		background-color: var(--hover) !important;
+	}
+}
+
+/* 移动端 + PC 端: :active 按下状态 */
+.text[mutual]:active,
+.icon[mutual]:active,
+.svg-icon[mutual]:active,
+[class^='van-icon'][mutual]:active,
+[class*=' van-icon'][mutual]:active,
+[class^='n-icon'][mutual]:active,
+[class*=' n-icon'][mutual]:active {
+	background-color: var(--press) !important;
+}
+
+/* primary 主题色变体 (图标) */
+.text[mutual='primary'],
+.icon[mutual='primary'],
+.svg-icon[mutual='primary'],
+[class^='van-icon'][mutual='primary'],
+[class*=' van-icon'][mutual='primary'],
+[class^='n-icon'][mutual='primary'],
+[class*=' n-icon'][mutual='primary'] {
+	color: var(--color-text-tertiary);
+}
+
+/* PC 端: 仅在支持真正悬停的设备上启用 :hover */
+@media (hover: hover) and (pointer: fine) {
+	.text[mutual='primary']:hover,
+	.icon[mutual='primary']:hover,
+	.svg-icon[mutual='primary']:hover,
+	[class^='van-icon'][mutual='primary']:hover,
+	[class*=' van-icon'][mutual='primary']:hover,
+	[class^='n-icon'][mutual='primary']:hover,
+	[class*=' n-icon'][mutual='primary']:hover {
+		background-color: color-mix(in srgb, var(--color-primary) 10%, transparent) !important;
+	}
+}
+
+/* 移动端 + PC 端: :active 按下状态 */
+.text[mutual='primary']:active,
+.icon[mutual='primary']:active,
+.svg-icon[mutual='primary']:active,
+[class^='van-icon'][mutual='primary']:active,
+[class*=' van-icon'][mutual='primary']:active,
+[class^='n-icon'][mutual='primary']:active,
+[class*=' n-icon'][mutual='primary']:active {
+	background-color: color-mix(in srgb, var(--color-primary) 20%, transparent) !important;
+}
+
+/* 禁用状态 (图标) */
+.text[mutual][disabled]:not([disabled='false']),
+.icon[mutual][disabled]:not([disabled='false']),
+.svg-icon[mutual][disabled]:not([disabled='false']),
+[class^='van-icon'][mutual][disabled]:not([disabled='false']),
+[class*=' van-icon'][mutual][disabled]:not([disabled='false']),
+[class^='n-icon'][mutual][disabled]:not([disabled='false']),
+[class*=' n-icon'][mutual][disabled]:not([disabled='false']),
+.text[mutual][disabled='true'],
+.icon[mutual][disabled='true'],
+.svg-icon[mutual][disabled='true'],
+[class^='van-icon'][mutual][disabled='true'],
+[class*=' van-icon'][mutual][disabled='true'],
+[class^='n-icon'][mutual][disabled='true'],
+[class*=' n-icon'][mutual][disabled='true'] {
+	cursor: not-allowed;
+	pointer-events: none;
+	opacity: 0.4;
+}
+
+/* ============================================
+   打印样式优化 (全局基础样式)
+   ============================================ */
+@media print {
+	body {
+		background: white;
+		color: black;
+	}
+
+	/* 隐藏常见的非打印元素 */
+	nav,
+	aside,
+	footer,
+	.sidebar,
+	.header {
+		display: none !important;
+	}
+
+	/* 打印时移除阴影和背景 */
+	* {
+		box-shadow: none !important;
+		text-shadow: none !important;
+	}
+
+	/* 确保链接可见 */
+	a,
+	a:visited {
+		text-decoration: underline;
+	}
+
+	/* 打印时显示链接 URL (可选) */
+	a[href]:after {
+		content: ' (' attr(href) ')';
+		font-size: 0.8em;
+		color: var(--grey-7);
+	}
+
+	/* 分页控制 */
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6 {
+		page-break-after: avoid;
+		page-break-inside: avoid;
+	}
+
+	img,
+	figure,
+	table,
+	pre {
+		page-break-inside: avoid;
+	}
+}
