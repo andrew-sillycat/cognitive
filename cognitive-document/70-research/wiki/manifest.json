@@ -1,0 +1,18 @@
+{
+  "chunk_count": 956,
+  "concept_count": 14,
+  "doc_count": 37,
+  "edge_count": 10,
+  "name": "Dintal Research LLM Wiki",
+  "note": "Generated with Python stdlib only. Embeddings can be added later.",
+  "outputs": [
+    "documents.jsonl",
+    "chunks.jsonl",
+    "concepts.jsonl",
+    "concepts.md",
+    "timeline.md",
+    "categories.md",
+    "graph_edges.jsonl"
+  ],
+  "source_root": "/Users/andredw/workspace/dintal-document/architecture/70-research"
+}

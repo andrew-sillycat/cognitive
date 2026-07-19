@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>供应商合规审查报告 2026-Q1.pdf — 入图详情 — Cognitive</title>
+<style>
+:root{--ink:#2E2E2E;--muted:#6E6862;--faint:#8A847C;--bg:#FAF9F6;--card:#FFFFFF;--deep:#FAF9F6;--line:#E5DFD7;--graph:#B57A4E;--good:#B57A4E;--gap:#A66A2E;--danger:#C76B5B;--purple:#a78bfa;--radius:12px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB",sans-serif;font-size:13px;min-height:100vh;display:flex}
+a{color:inherit;text-decoration:none}
+
+/* SIDEBAR */
+.sidebar{width:180px;min-width:180px;background:var(--deep);border-right:1px solid var(--line);display:flex;flex-direction:column;overflow-y:auto;padding:12px 0 20px;position:fixed;top:0;left:0;bottom:0;z-index:100}
+.sidebar-brand{padding:8px 14px 10px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.sidebar-brand-d{width:26px;height:26px;background:var(--graph);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;color:var(--deep);flex-shrink:0}
+.sidebar-brand-name{font-size:12px;font-weight:700;color:var(--ink)}
+.sidebar-back{display:flex;align-items:center;gap:5px;padding:6px 14px 8px;font-size:11px;color:var(--faint);border-bottom:1px solid var(--line);margin-bottom:4px;transition:color .15s}
+.sidebar-back:hover{color:var(--muted)}
+.sidebar-section{padding:8px 14px 2px;font-size:10px;color:var(--faint);text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.sidebar-item{display:flex;align-items:center;padding:6px 14px;color:var(--muted);font-size:12px;transition:color .15s,background .15s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;gap:7px}
+.sidebar-item:hover{color:var(--ink);background:rgba(255,255,255,.04)}
+.sidebar-item.active{color:var(--graph);background:rgba(181,122,78,.1);border-right:2px solid var(--graph)}
+
+/* MAIN */
+.main{margin-left:180px;flex:1;padding:28px 40px 80px;min-height:100vh}
+
+/* DOC HEADER */
+.doc-header{display:flex;align-items:flex-start;gap:18px;margin-bottom:24px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.pdf-icon{width:48px;height:56px;background:rgba(199,107,91,.12);border:1px solid rgba(199,107,91,.25);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;flex-shrink:0}
+.pdf-icon-ext{font-size:10px;font-weight:900;color:var(--danger);letter-spacing:.05em}
+.pdf-icon-lines{display:flex;flex-direction:column;gap:2px;align-items:center}
+.pdf-icon-lines span{display:block;background:rgba(199,107,91,.4);border-radius:1px;height:2px}
+.doc-meta{flex:1;min-width:0}
+.doc-name{font-family:Georgia,"Times New Roman",serif;font-size:22px;color:var(--ink);font-weight:700;margin-bottom:6px;line-height:1.3}
+.doc-source{font-size:12px;color:var(--muted);margin-bottom:10px}
+.doc-strip{display:flex;flex-wrap:wrap;gap:0;font-size:11px;color:var(--faint);background:var(--deep);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.doc-strip-item{padding:7px 14px;border-right:1px solid var(--line);display:flex;gap:5px;align-items:center}
+.doc-strip-item:last-child{border-right:none}
+.doc-strip-label{color:var(--faint)}
+.doc-strip-val{color:var(--muted);font-weight:500}
+.doc-strip-chip{background:rgba(181,122,78,.12);color:var(--graph);border-radius:3px;padding:1px 5px;font-size:10px;font-weight:700}
+.doc-actions{flex-shrink:0;padding-top:4px}
+
+/* BUTTONS */
+.btn{padding:5px 12px;border-radius:6px;font-size:12px;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--muted);transition:all .15s;font-family:inherit;white-space:nowrap}
+.btn:hover{color:var(--ink);border-color:var(--faint)}
+.btn-primary{background:var(--graph);color:#FAF9F6;border-color:var(--graph);font-weight:700}
+.btn-primary:hover{background:#B57A4E;border-color:#B57A4E;color:#fff}
+.btn-sm{padding:4px 10px;font-size:11px}
+
+/* STAGE TABS */
+.stage-tabs-wrap{border-bottom:1px solid var(--line);margin-bottom:0}
+.stage-tabs{display:flex;align-items:center;gap:0}
+.stage-tab{display:flex;align-items:center;gap:6px;padding:11px 16px;font-size:12px;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;cursor:pointer;transition:color .15s,border-color .15s;white-space:nowrap;user-select:none}
+.stage-tab:hover{color:var(--ink)}
+.stage-tab.active{color:var(--graph);border-bottom-color:var(--graph)}
+.stage-arrow{color:var(--faint);font-size:11px;padding:0 2px;pointer-events:none;user-select:none}
+.stage-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.stage-dot.done{background:var(--good)}
+.stage-dot.active-pulse{background:var(--graph);animation:pulse-dot 1.6s ease-in-out infinite}
+@keyframes pulse-dot{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(181,122,78,.5)}50%{opacity:.8;box-shadow:0 0 0 4px rgba(181,122,78,.0)}}
+.stage-badge{font-size:9px;font-weight:700;padding:1px 5px;border-radius:3px;letter-spacing:.04em}
+.stage-badge.done{background:rgba(181,122,78,.12);color:var(--good)}
+.stage-badge.arbitrating{background:rgba(166,106,46,.12);color:var(--gap)}
+
+/* STAGE PANELS */
+.stage-panel{display:none;padding-top:22px}
+.stage-panel.active{display:block}
+
+/* STATUS BAR */
+.status-bar{display:flex;align-items:center;gap:12px;padding:8px 14px;background:var(--deep);border:1px solid var(--line);border-radius:8px;margin-bottom:18px;font-size:11px}
+.status-bar-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.status-bar-dot.done{background:var(--good)}
+.status-bar-dot.active{background:var(--graph);animation:pulse-dot 1.6s ease-in-out infinite}
+.status-bar-text{color:var(--ink);font-weight:600}
+.status-bar-sep{color:var(--line);font-size:14px}
+.status-bar-meta{color:var(--faint)}
+.status-bar-right{margin-left:auto}
+
+/* PARSE METHOD ROW */
+.parse-row{display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.parse-label{font-size:12px;color:var(--muted);font-weight:600;margin-right:4px}
+.parse-option{display:flex;align-items:center;gap:5px;padding:5px 11px;border-radius:6px;font-size:11px;border:1px solid var(--line);background:var(--card);color:var(--faint)}
+.parse-option.selected{border-color:var(--graph);background:rgba(181,122,78,.08);color:var(--graph)}
+.parse-option .check{font-size:10px;font-weight:700}
+.parse-note{font-size:11px;color:var(--faint);padding:6px 12px;background:rgba(166,106,46,.04);border-left:2px solid var(--gap);border-radius:3px;margin-bottom:14px;line-height:1.5}
+
+/* CONTENT PREVIEW */
+.content-preview{background:var(--deep);border:1px solid var(--line);border-radius:var(--radius);min-height:320px;padding:20px 24px;font-family:"SF Mono","Fira Code","Menlo","Consolas",monospace;font-size:12px;line-height:1.8;color:var(--ink);overflow-y:auto;max-height:460px}
+.content-preview .md-h1{font-size:14px;font-weight:700;color:var(--graph);margin-top:16px;margin-bottom:6px}
+.content-preview .md-h1:first-child{margin-top:0}
+.content-preview .md-h2{font-size:12px;font-weight:700;color:var(--ink);margin-top:10px;margin-bottom:4px;padding-left:12px}
+.content-preview .md-body{color:var(--muted);padding-left:12px;margin-bottom:4px}
+.content-preview .md-rule{border:none;border-top:1px solid var(--line);margin:14px 0}
+.preview-footer{display:flex;gap:16px;margin-top:10px;padding:8px 14px;background:var(--deep);border:1px solid var(--line);border-radius:8px;font-size:11px;color:var(--faint)}
+.preview-footer span{display:flex;align-items:center;gap:4px}
+.preview-footer span b{color:var(--muted)}
+
+/* TWO-COL */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:14px}
+.panel-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.panel-card-title{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:12px}
+
+/* CHAPTER TREE */
+.tree-item{display:flex;align-items:center;gap:6px;padding:5px 0;font-size:12px;color:var(--ink);cursor:pointer}
+.tree-item .arrow{color:var(--faint);font-size:10px;width:12px;flex-shrink:0}
+.tree-item .chapter-num{color:var(--graph);font-weight:700;font-size:11px;min-width:18px}
+.tree-children{padding-left:18px}
+.tree-child{display:flex;align-items:center;gap:6px;padding:3px 0;font-size:11px;color:var(--muted)}
+.tree-child-num{color:var(--faint);min-width:24px;font-size:11px}
+
+/* PARA TABLE */
+.para-table{width:100%;border-collapse:collapse;font-size:12px}
+.para-table th{text-align:left;padding:6px 10px;font-size:10px;color:var(--faint);font-weight:700;text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid var(--line)}
+.para-table td{padding:7px 10px;border-bottom:1px solid rgba(229,223,215,.4);vertical-align:middle}
+.para-table tr:last-child td{border-bottom:none}
+.para-loc{font-family:"SF Mono","Menlo",monospace;font-size:10px;color:var(--graph);background:rgba(181,122,78,.1);padding:2px 5px;border-radius:3px;white-space:nowrap}
+.para-type-badge{display:inline-block;padding:2px 6px;border-radius:3px;font-size:9px;font-weight:700;white-space:nowrap}
+.para-type-badge.rule{background:rgba(199,107,91,.12);color:var(--danger)}
+.para-type-badge.process{background:rgba(181,122,78,.12);color:var(--graph)}
+.para-type-badge.constraint{background:rgba(166,106,46,.12);color:var(--gap)}
+.para-type-badge.decision{background:rgba(167,139,250,.12);color:var(--purple)}
+.para-summary{color:var(--muted);font-size:11px}
+
+/* METHOD ROW */
+.method-row{display:flex;align-items:center;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.method-label{font-size:12px;color:var(--muted);font-weight:600;margin-right:4px}
+.method-chip{display:flex;align-items:center;gap:5px;padding:5px 11px;border-radius:6px;font-size:11px;border:1px solid rgba(181,122,78,.3);background:rgba(181,122,78,.06);color:var(--good)}
+.method-chip .check{font-size:10px;font-weight:700}
+
+/* ENTITY TABLE */
+.entity-table-wrap{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-bottom:10px}
+.entity-table{width:100%;border-collapse:collapse;font-size:12px}
+.entity-table th{background:var(--deep);padding:9px 14px;text-align:left;font-size:10px;color:var(--faint);font-weight:700;text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid var(--line)}
+.entity-table td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+.entity-table tr:last-child td{border-bottom:none}
+.entity-table tr:hover td{background:rgba(255,255,255,.015)}
+.entity-name{font-weight:600;color:var(--ink)}
+.entity-type{font-size:10px;padding:2px 6px;border-radius:3px;font-weight:700;background:rgba(181,122,78,.12);color:var(--graph)}
+.entity-type.constraint{background:rgba(166,106,46,.12);color:var(--gap)}
+.entity-type.rule{background:rgba(199,107,91,.12);color:var(--danger)}
+.entity-type.concept{background:rgba(167,139,250,.12);color:var(--purple)}
+.entity-type.role{background:rgba(181,122,78,.12);color:var(--good)}
+.conf-val{font-weight:700;font-size:12px}
+.conf-val.high{color:var(--good)}
+.conf-val.mid{color:var(--gap)}
+.source-tag{font-size:10px;padding:2px 6px;border-radius:3px;background:var(--deep);color:var(--faint);border:1px solid var(--line)}
+.excerpt{font-size:11px;color:var(--faint);font-style:italic;max-width:220px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tbl-footer{font-size:11px;color:var(--faint);margin-top:8px;display:flex;gap:16px}
+.tbl-footer span b{color:var(--muted)}
+
+/* CLAIM CARDS */
+.claim-card-full{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin-bottom:14px;display:flex;gap:18px;align-items:flex-start}
+.claim-card-full:last-child{margin-bottom:0}
+.claim-body{flex:1;min-width:0}
+.claim-badge-num{display:inline-flex;align-items:center;font-size:10px;font-weight:700;color:var(--faint);background:var(--deep);border:1px solid var(--line);border-radius:4px;padding:2px 7px;margin-bottom:10px;letter-spacing:.04em}
+.claim-quote{font-size:14px;color:var(--ink);line-height:1.65;margin-bottom:12px;border-left:2px solid var(--graph);padding-left:12px;font-style:normal}
+.claim-tags-row{display:flex;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap}
+.claim-tags-label{font-size:10px;color:var(--faint);min-width:48px;font-weight:600}
+.chip{display:inline-block;padding:2px 7px;border-radius:4px;font-size:10px;font-weight:700}
+.chip-blue{background:rgba(181,122,78,.15);color:var(--graph);border:1px solid rgba(181,122,78,.2)}
+.chip-purple{background:rgba(167,139,250,.15);color:var(--purple);border:1px solid rgba(167,139,250,.2)}
+.chip-red{background:rgba(199,107,91,.15);color:var(--danger);border:1px solid rgba(199,107,91,.2)}
+.claim-side{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex-shrink:0;min-width:120px}
+.claim-conf-block{text-align:right}
+.claim-conf-num{font-size:18px;font-weight:700;color:var(--purple)}
+.claim-conf-label{font-size:10px;color:var(--faint)}
+.claim-src{font-size:10px;color:var(--faint);text-align:right;font-family:"SF Mono","Menlo",monospace}
+.claim-verdict-badge{display:inline-block;padding:3px 8px;border-radius:5px;font-size:10px;font-weight:700;letter-spacing:.04em}
+.claim-verdict-badge.submitted{background:rgba(181,122,78,.12);color:var(--graph)}
+.claim-verdict-badge.no-schema{background:rgba(199,107,91,.12);color:var(--danger)}
+
+/* S5 ARBITRATION */
+.arb-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin-bottom:12px;border-left:3px solid var(--line);display:flex;gap:16px;align-items:flex-start}
+.arb-card:last-child{margin-bottom:0}
+.arb-card.pending{border-left-color:var(--gap)}
+.arb-card.reviewing{border-left-color:var(--graph)}
+.arb-card.no-schema{border-left-color:var(--danger)}
+.arb-body{flex:1;min-width:0}
+.arb-status-row{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.arb-badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:700;letter-spacing:.04em}
+.arb-badge.pending{background:rgba(166,106,46,.12);color:var(--gap)}
+.arb-badge.reviewing{background:rgba(181,122,78,.12);color:var(--graph)}
+.arb-badge.no-schema{background:rgba(199,107,91,.12);color:var(--danger)}
+.arb-text{font-size:13px;color:var(--ink);line-height:1.65;margin-bottom:10px}
+.arb-warning{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--danger);margin-bottom:8px;padding:6px 10px;background:rgba(199,107,91,.06);border-radius:6px;border:1px solid rgba(199,107,91,.15)}
+.arb-action-link{font-size:11px;font-weight:700;color:var(--graph);white-space:nowrap;padding-top:4px;flex-shrink:0}
+.arb-action-link:hover{text-decoration:underline}
+.arb-action-link.warn{color:var(--danger)}
+.arb-action-link.warn:hover{text-decoration:underline}
+.s5-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.s5-bottom-note{margin-top:18px;padding:10px 14px;background:rgba(181,122,78,.05);border:1px solid rgba(181,122,78,.15);border-radius:8px;font-size:12px;color:var(--muted)}
+
+/* S6 GRAPH PREVIEW */
+.preview-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin-bottom:12px}
+.preview-card.ready{border-color:rgba(181,122,78,.3)}
+.preview-card.pending-g{border-color:var(--line);border-style:dashed;opacity:.6}
+.preview-card-header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.preview-entity-badge{font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;background:rgba(181,122,78,.12);color:var(--graph)}
+.preview-status-badge{font-size:10px;font-weight:700;padding:2px 8px;border-radius:4px;margin-left:auto}
+.preview-status-badge.ready{background:rgba(181,122,78,.12);color:var(--good)}
+.preview-status-badge.pending-v{background:rgba(166,106,46,.12);color:var(--gap)}
+.preview-status-badge.blocked{background:rgba(199,107,91,.12);color:var(--danger)}
+.preview-data{background:var(--deep);border-radius:8px;padding:12px 14px;font-family:"SF Mono","Fira Code","Menlo",monospace;font-size:11px;line-height:1.8}
+.preview-data .prop{color:var(--faint)}
+.preview-data .val{color:var(--ink)}
+.preview-data .val.blue{color:var(--graph)}
+.preview-data .val.purple{color:var(--purple)}
+.s6-footer{margin-top:18px;font-size:12px;color:var(--muted)}
+.s6-footer a{color:var(--graph);font-weight:600}
+.s6-footer a:hover{text-decoration:underline}
+
+/* SECTION FOOTER STATS */
+.section-stat-row{display:flex;gap:16px;margin-top:12px;font-size:11px;color:var(--faint);padding:8px 14px;background:var(--deep);border:1px solid var(--line);border-radius:8px}
+.section-stat-row b{color:var(--muted)}
+
+/* INTRO TEXT */
+.panel-intro{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:16px;padding:10px 14px;background:rgba(181,122,78,.04);border-radius:8px;border:1px solid rgba(181,122,78,.1)}
+
+
+.g-people{margin:6px 8px 4px;padding:8px 10px;border-radius:9px;background:#F3EFEA;border:1px solid #FFFFFF;display:flex;align-items:center;gap:8px;font-size:11px;color:#6E6862;flex-shrink:0}
+.g-people .gp-av{width:22px;height:22px;border-radius:50%;background:rgba(181,122,78,.18);color:#B57A4E;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0}
+.g-people .gp-name{color:#2E2E2E;font-weight:700}
+.g-people .gp-org{margin-left:auto;color:#8A847C;font-size:10px}
+
+.ws-exit{margin:6px 8px 12px;padding:8px 10px;border-radius:9px;background:rgba(181,122,78,.08);border:1px solid rgba(181,122,78,.25);display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;color:#B57A4E;text-decoration:none;flex-shrink:0;transition:.12s}
+.ws-exit:hover{background:rgba(181,122,78,.16)}
+.ws-exit .ws-exit-ico{font-size:13px}
+.ws-exit .ws-exit-txt{flex:1;line-height:1.3}
+.ws-exit .ws-exit-sub{display:block;font-size:9px;color:#8A847C;font-weight:600;margin-top:1px}
+
+/* RUN CONTEXT — 运行详情绝不使用预装载结果兜底 */
+body.run-context-pending>.sidebar,
+body.run-context-pending>.main{visibility:hidden}
+body.context-missing>.sidebar,
+body.context-missing>.main{display:none}
+.run-context-gate{display:none;position:fixed;inset:0;z-index:1000;place-items:center;padding:32px;background:var(--bg)}
+body.context-missing>.run-context-gate{display:grid}
+.run-context-card{width:min(620px,100%);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px;box-shadow:0 18px 50px rgba(46,46,46,.08)}
+.run-context-kicker{font-size:10px;font-weight:800;letter-spacing:.12em;color:var(--graph);text-transform:uppercase;margin-bottom:10px}
+.run-context-card h1{font-family:Georgia,"Times New Roman",serif;font-size:24px;line-height:1.3;margin-bottom:10px}
+.run-context-card p{font-size:13px;line-height:1.75;color:var(--muted);margin-bottom:18px}
+.run-context-keys{display:grid;gap:6px;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--deep);font:11px/1.6 "SF Mono","Menlo",monospace;color:var(--faint);margin-bottom:20px}
+.run-context-actions{display:flex;gap:8px;flex-wrap:wrap}
+.fixture-banner{display:none;align-items:center;gap:8px;margin:-10px 0 18px;padding:8px 12px;border:1px solid rgba(166,106,46,.25);border-radius:8px;background:rgba(166,106,46,.06);font-size:11px;color:var(--gap)}
+body.context-fixture .fixture-banner{display:flex}
+.fixture-banner strong{font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+</style>
+<link rel="stylesheet" href="cognitive-nav.css">
+<script src="cognitive-nav.js" defer></script>
+</head>
+<body class="run-context-pending">
+
+<section class="run-context-gate" id="runContextGate" aria-live="polite">
+  <div class="run-context-card">
+    <div class="run-context-kicker">Document pipeline run</div>
+    <h1 id="runContextTitle">正在解析运行上下文</h1>
+    <p id="runContextMessage">运行详情必须由运行记录与媒体证据共同定位。</p>
+    <div class="run-context-keys" id="runContextKeys">
+      <span>run_id: —</span>
+      <span>media_id: —</span>
+    </div>
+    <div class="run-context-actions">
+      <a class="btn btn-primary" href="knowledge-into-graph.html">返回知识工程</a>
+      <a class="btn" href="knowledge-graph-design-doc.html">查看 Pipeline 设计</a>
+    </div>
+  </div>
+</section>
+
+<aside class="sidebar">
+  <div class="sidebar-brand">
+    <div class="sidebar-brand-d">N</div>
+    <span class="sidebar-brand-name">Cognitive<span style="display:block;font-size:9px;color:#8A847C;font-weight:500;margin-top:1px">知识工作台</span></span>
+  </div>
+  <a class="sidebar-back" href="knowledge-into-graph.html">← 知识入图</a>
+  <a class="sidebar-item" href="index.html">⌂ 治理总览</a>
+  <div class="sidebar-section">知识准备</div>
+  <a class="sidebar-item" href="metadata-base.html">⛁ 数据注册</a>
+
+  <a class="sidebar-item" href="glossary.html">📖 数据术语</a>
+  <a class="sidebar-item" href="metadata-catalog.html">📋 元数据中心</a>
+  <a class="sidebar-item" href="assembly-canvas.html">⚞ 数据草图</a>
+  <div class="sidebar-section">知识加工</div>
+  <a class="sidebar-item" href="knowledge-modeling.html">◈ 知识建模</a>
+  <a class="sidebar-item active" href="knowledge-into-graph.html">⋈ 知识工程</a>
+  <a class="sidebar-item" href="knowledge-governance.html">⬡ 知识工程</a>
+  <div class="sidebar-section">知识应用</div>
+  <a class="sidebar-item" href="ai-exhibition-hall.html">💬 AI 洞察</a>
+  <a class="sidebar-item" href="ai-workbench.html">✦ AI 建模</a>
+  <a class="sidebar-item" href="capability-orchestration.html">🔗 行动设计</a>
+    <div class="g-people"><span class="gp-av">用</span><span class="gp-name">业务用户</span><span class="gp-org">福田区</span></div>
+  <a class="ws-exit" href="task-workspace.html"><span class="ws-exit-ico">⇄</span><span class="ws-exit-txt">切换到 Workspace<span class="ws-exit-sub">终端用户工作台</span></span></a>
+</aside>
+
+<div class="main">
+
+  <div class="fixture-banner" id="fixtureBanner">
+    <strong>UX fixture</strong>
+    <span>这是用于设计评审的固定运行样例，不代表已连接生产运行仓。</span>
+  </div>
+
+  <!-- DOC HEADER -->
+  <div class="doc-header">
+    <div class="pdf-icon">
+      <div class="pdf-icon-ext">PDF</div>
+      <div class="pdf-icon-lines">
+        <span style="width:22px"></span>
+        <span style="width:18px"></span>
+        <span style="width:22px"></span>
+        <span style="width:14px"></span>
+      </div>
+    </div>
+    <div class="doc-meta">
+      <div class="doc-name">供应商合规审查报告 2026-Q1.pdf</div>
+      <div class="doc-source">来自 SharePoint · 合规文档库 · 合规报告库入图任务</div>
+      <div class="doc-strip">
+        <div class="doc-strip-item">
+          <span class="doc-strip-label">触发方式</span>
+          <span class="doc-strip-val">新文件触发</span>
+        </div>
+        <div class="doc-strip-item">
+          <span class="doc-strip-label">处理时间</span>
+          <span class="doc-strip-val">2026-06-29 14:28</span>
+        </div>
+        <div class="doc-strip-item">
+          <span class="doc-strip-label">文件大小</span>
+          <span class="doc-strip-val">2.4 MB · 12 页</span>
+        </div>
+        <div class="doc-strip-item">
+          <span class="doc-strip-label">绑定实体</span>
+          <span class="doc-strip-chip">供应商</span>
+          <span class="doc-strip-chip">控制点</span>
+        </div>
+      </div>
+    </div>
+    <div class="doc-actions">
+      <a class="btn" href="knowledge-graph-design-doc.html">查看策略设计</a>
+      <button class="btn" onclick="alert('重新处理将清除当前所有阶段结果并重新执行，确认操作？')">重新处理</button>
+    </div>
+  </div>
+
+  <!-- STAGE TABS -->
+  <div class="stage-tabs-wrap">
+    <div class="stage-tabs">
+      <div class="stage-tab" onclick="switchStage('s1', this)" id="tab-s1">
+        <span class="stage-dot done"></span>
+        S1 格式转换
+        <span class="stage-badge done">已完成</span>
+      </div>
+      <span class="stage-arrow">›</span>
+      <div class="stage-tab" onclick="switchStage('s2', this)" id="tab-s2">
+        <span class="stage-dot done"></span>
+        S2 内容提取
+        <span class="stage-badge done">已完成</span>
+      </div>
+      <span class="stage-arrow">›</span>
+      <div class="stage-tab" onclick="switchStage('s3', this)" id="tab-s3">
+        <span class="stage-dot done"></span>
+        S3 实体识别
+        <span class="stage-badge done">已完成</span>
+      </div>
+      <span class="stage-arrow">›</span>
+      <div class="stage-tab" onclick="switchStage('s4', this)" id="tab-s4">
+        <span class="stage-dot done"></span>
+        S4 Claim 候选
+        <span class="stage-badge done">已完成</span>
+      </div>
+      <span class="stage-arrow">›</span>
+      <div class="stage-tab active" onclick="switchStage('s5', this)" id="tab-s5">
+        <span class="stage-dot active-pulse"></span>
+        S5 裁决
+        <span class="stage-badge arbitrating">裁决中</span>
+      </div>
+      <span class="stage-arrow">›</span>
+      <div class="stage-tab" onclick="switchStage('s6', this)" id="tab-s6">
+        <span class="stage-dot" style="background:var(--faint)"></span>
+        S6 入图预览
+      </div>
+    </div>
+  </div>
+
+
+  <!-- S1: 格式转换 -->
+  <div class="stage-panel" id="panel-s1" data-contract="GET /api/cognitive/graph-formation/tasks/{id}/stages/format" data-phase="format">
+    <div class="status-bar">
+      <span class="status-bar-dot done"></span>
+      <span class="status-bar-text">已完成</span>
+      <span class="status-bar-sep">·</span>
+      <span class="status-bar-meta">耗时 4.2s</span>
+      <span class="status-bar-sep">·</span>
+      <span class="status-bar-meta">2026-06-29 14:28:05</span>
+    </div>
+
+    <div class="parse-row">
+      <span class="parse-label">解析方式</span>
+      <div class="parse-option selected"><span class="check">✓</span> PDF 直接提取</div>
+      <div class="parse-option">OCR 识别</div>
+      <div class="parse-option">视觉模型解析</div>
+    </div>
+    <div class="parse-note">本次使用 PDF 直接提取，文本层完整，无需 OCR</div>
+
+    <div class="content-preview">
+      <div class="md-h1"># 供应商合规审查报告 2026-Q1</div>
+      <div class="md-body">版本：v1.0 &nbsp;|&nbsp; 归档部门：合规管理部 &nbsp;|&nbsp; 生效日期：2026-04-01</div>
+      <hr class="md-rule">
+      <div class="md-h1">## 第一章 资质审查标准</div>
+      <div class="md-h2">### 1.1 资质提交要求</div>
+      <div class="md-body">供应商须每季度提交资质证明及变更说明。未按时提交视为资质失效，系统将自动触发资质预警流程。资质证明包括但不限于：营业执照、行业认证证书、合规承诺函。</div>
+      <div class="md-h2">### 1.2 资质核验周期</div>
+      <div class="md-body">资质证明须由法务部门在收到后 5 个工作日内完成核验。核验通过后更新供应商资质状态，核验不通过须在 3 个工作日内通知供应商整改。</div>
+      <div class="md-h2">### 1.3 资质评级体系</div>
+      <div class="md-body">依据历史合规情况及当前资质评分，将供应商分为 A/B/C 三级。A 级供应商享有优先续约权，C 级供应商须纳入重点监察名单。</div>
+      <hr class="md-rule">
+      <div class="md-h1">## 第二章 控制点绑定要求</div>
+      <div class="md-h2">### 2.1 控制点与合同条款绑定</div>
+      <div class="md-body">各控制点执行状态须与对应合同条款直接挂钩，不得单独变更。控制点状态变更须同步触发合同条款核查，确保一致性。</div>
+      <div class="md-h2">### 2.2 控制点状态同步机制</div>
+      <div class="md-body">控制点执行状态每月同步一次至合规台账。异常状态须在 48 小时内触发预警，并指定责任专员跟进。</div>
+      <div class="md-h2">### 2.3 变更审批流程</div>
+      <div class="md-body">任何控制点绑定关系的变更须经合规委员会审批通过，审批记录归档至合规台账，保存期限不少于 5 年。</div>
+      <hr class="md-rule">
+      <div class="md-h1">## 第三章 整改管理</div>
+      <div class="md-h2">### 3.1 整改时限与升级规则</div>
+      <div class="md-body">整改措施须在 30 日内完成并上报合规部门。逾期未完成的，自动升级至合规委员会并暂停对应供应商的新订单审批。</div>
+      <div class="md-h2">### 3.2 整改验收标准</div>
+      <div class="md-body">整改完成后须由合规专员进行现场或文件核验，验收通过方可关闭整改工单。未通过验收的须继续整改，直至达标。</div>
+      <div class="md-h2">### 3.3 整改记录归档</div>
+      <div class="md-body">所有整改记录须实时写入合规台账，包括整改事由、措施详情、责任人、完成时间及验收结论，供后续审计使用。</div>
+    </div>
+    <div class="preview-footer">
+      <span>共 <b>12 页</b></span>
+      <span>Markdown <b>完整转换</b></span>
+      <span>原始文件路径 <b>/files/compliance/2026/Q1/vendor-compliance-review-2026-Q1.pdf</b></span>
+    </div>
+  </div>
+
+
+  <!-- S2: 内容提取 -->
+  <div class="stage-panel" id="panel-s2" data-contract="GET /api/cognitive/graph-formation/tasks/{id}/stages/extract" data-phase="extract">
+    <div class="status-bar">
+      <span class="status-bar-dot done"></span>
+      <span class="status-bar-text">已完成</span>
+      <span class="status-bar-sep">·</span>
+      <span class="status-bar-meta">耗时 2.3s</span>
+      <span class="status-bar-sep">·</span>
+      <span class="status-bar-meta">置信度 <b style="color:var(--good)">0.94</b></span>
+    </div>
+
+    <div class="two-col">
+      <div class="panel-card">
+        <div class="panel-card-title">章节结构</div>
+        <div class="tree-item">
+          <span class="arrow">▾</span>
+          <span class="chapter-num">第一章</span>
+          <span>资质审查标准</span>
+        </div>
+        <div class="tree-children">
+          <div class="tree-child"><span class="tree-child-num">1.1</span> 资质提交要求</div>
+          <div class="tree-child"><span class="tree-child-num">1.2</span> 资质核验周期</div>
+          <div class="tree-child"><span class="tree-child-num">1.3</span> 资质评级体系</div>
+        </div>
+        <div class="tree-item" style="margin-top:6px">
+          <span class="arrow">▾</span>
+          <span class="chapter-num">第二章</span>
+          <span>控制点绑定要求</span>
+        </div>
+        <div class="tree-children">
+          <div class="tree-child"><span class="tree-child-num">2.1</span> 控制点与合同条款绑定</div>
+          <div class="tree-child"><span class="tree-child-num">2.2</span> 控制点状态同步机制</div>
+          <div class="tree-child"><span class="tree-child-num">2.3</span> 变更审批流程</div>
+        </div>
+        <div class="tree-item" style="margin-top:6px">
+          <span class="arrow">▾</span>
+          <span class="chapter-num">第三章</span>
+          <span>整改管理</span>
+        </div>
+        <div class="tree-children">
+          <div class="tree-child"><span class="tree-child-num">3.1</span> 整改时限与升级规则</div>
+          <div class="tree-child"><span class="tree-child-num">3.2</span> 整改验收标准</div>
+          <div class="tree-child"><span class="tree-child-num">3.3</span> 整改记录归档</div>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-card-title">关键段落索引</div>
+        <table class="para-table">
+          <thead>
+            <tr>
+              <th>位置</th>
+              <th>类型</th>
+              <th>摘要</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="para-loc">L4-8</span></td>
+              <td><span class="para-type-badge rule">规则段</span></td>
+              <td class="para-summary">供应商资质提交频率</td>
+            </tr>
+            <tr>
+              <td><span class="para-loc">L14-17</span></td>
+              <td><span class="para-type-badge process">流程段</span></td>
+              <td class="para-summary">资质核验周期</td>
+            </tr>
+            <tr>
+              <td><span class="para-loc">L22-26</span></td>
+              <td><span class="para-type-badge constraint">约束段</span></td>
+              <td class="para-summary">控制点与合同绑定</td>
+            </tr>
+            <tr>
+              <td><span class="para-loc">L38-42</span></td>
+              <td><span class="para-type-badge decision">决议段</span></td>
+              <td class="para-summary">整改时限与升级规则</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="section-stat-row">
+      <span>章节层级 <b>2 层</b></span>
+      <span>识别段落 <b>4 个</b></span>
+    </div>
+  </div>
+
+
+  <!-- S3: 实体识别 -->
+  <div class="stage-panel" id="panel-s3" data-contract="GET /api/cognitive/graph-formation/tasks/{id}/stages/entities" data-phase="entities">
+    <div class="status-bar">
+      <span class="status-bar-dot done"></span>
+      <span class="status-bar-text">已完成</span>
+      <span class="status-bar-sep">·</span>
+      <span class="status-bar-meta">耗时 6.1s</span>
+      <span class="status-bar-sep">·</span>
+      <span class="status-bar-meta">置信度 <b style="color:var(--good)">0.89</b></span>
+    </div>
+
+    <div class="method-row">
+      <span class="method-label">识别方法</span>
+      <div class="method-chip"><span class="check">✓</span> 元数据字典增强</div>
+      <div class="method-chip"><span class="check">✓</span> NER 模型</div>
+      <div class="method-chip"><span class="check">✓</span> LLM 推理</div>
+    </div>
+
+    <div class="entity-table-wrap">
+      <table class="entity-table">
+        <thead>
+          <tr>
+            <th>实体名称</th>
+            <th>类型</th>
+            <th>置信度</th>
+            <th>识别来源</th>
+            <th>原文摘录</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="entity-name">供应商</span></td>
+            <td><span class="entity-type">EntityType</span></td>
+            <td><span class="conf-val high">0.97</span></td>
+            <td><span class="source-tag">元数据字典</span></td>
+            <td class="excerpt">"供应商须每季度..."</td>
+          </tr>
+          <tr>
+            <td><span class="entity-name">控制点</span></td>
+            <td><span class="entity-type">EntityType</span></td>
+            <td><span class="conf-val high">0.95</span></td>
+            <td><span class="source-tag">元数据字典</span></td>
+            <td class="excerpt">"控制点执行状态须..."</td>
+          </tr>
+          <tr>
+            <td><span class="entity-name">季度资质证明</span></td>
+            <td><span class="entity-type constraint">Constraint</span></td>
+            <td><span class="conf-val high">0.91</span></td>
+            <td><span class="source-tag">NER + 字典</span></td>
+            <td class="excerpt">"每季度提交资质证明"</td>
+          </tr>
+          <tr>
+            <td><span class="entity-name">30日整改时限</span></td>
+            <td><span class="entity-type rule">Rule</span></td>
+            <td><span class="conf-val high">0.88</span></td>
+            <td><span class="source-tag">NER</span></td>
+            <td class="excerpt">"须在 30 日内完成"</td>
+          </tr>
+          <tr>
+            <td><span class="entity-name">整改措施</span></td>
+            <td><span class="entity-type concept">Concept</span></td>
+            <td><span class="conf-val mid">0.76</span></td>
+            <td><span class="source-tag">LLM 推理</span></td>
+            <td class="excerpt">"整改措施须在..."</td>
+          </tr>
+          <tr>
+            <td><span class="entity-name">合规专员</span></td>
+            <td><span class="entity-type role">Role</span></td>
+            <td><span class="conf-val mid">0.79</span></td>
+            <td><span class="source-tag">NER</span></td>
+            <td class="excerpt">"经合规专员确认"</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tbl-footer">
+      <span>实体总数 <b>6</b></span>
+      <span>字典命中 <b>3</b></span>
+      <span>LLM 推理 <b>2</b></span>
+      <span>NER <b>1</b></span>
+    </div>
+  </div>
+
+
+  <!-- S4: Claim 候选 -->
+  <div class="stage-panel" id="panel-s4" data-contract="GET /api/cognitive/graph-formation/tasks/{id}/stages/claims" data-phase="claims">
+    <div class="status-bar">
+      <span class="status-bar-dot done"></span>
+      <span class="status-bar-text">已完成</span>
+      <span class="status-bar-sep">·</span>
+      <span class="status-bar-meta">耗时 3.7s</span>
+      <span class="status-bar-sep">·</span>
+      <span class="status-bar-meta">生成 <b style="color:var(--ink)">3</b> 条候选</span>
+    </div>
+
+    <div class="panel-intro">以下为系统从文档中推断的知识候选，将逐条提交冲突中心裁决</div>
+
+    <!-- Claim 1 -->
+    <div class="claim-card-full">
+      <div class="claim-body">
+        <div class="claim-badge-num">候选 #1</div>
+        <div class="claim-quote">供应商须每季度提交资质证明及变更说明，未按时提交视为资质失效</div>
+        <div class="claim-tags-row">
+          <span class="claim-tags-label">涉及实体</span>
+          <span class="chip chip-blue">供应商</span>
+          <span class="chip chip-blue">季度资质证明</span>
+        </div>
+        <div class="claim-tags-row">
+          <span class="claim-tags-label">涉及属性</span>
+          <span class="chip chip-purple">submission_frequency</span>
+        </div>
+      </div>
+      <div class="claim-side">
+        <div class="claim-conf-block">
+          <div class="claim-conf-num">0.91</div>
+          <div class="claim-conf-label">置信度</div>
+        </div>
+        <div class="claim-src">第一章 §1.1 L4-6</div>
+        <span class="claim-verdict-badge submitted">已提交裁决</span>
+      </div>
+    </div>
+
+    <!-- Claim 2 -->
+    <div class="claim-card-full">
+      <div class="claim-body">
+        <div class="claim-badge-num">候选 #2</div>
+        <div class="claim-quote">各控制点执行状态须与对应合同条款直接挂钩，不得单独变更</div>
+        <div class="claim-tags-row">
+          <span class="claim-tags-label">涉及实体</span>
+          <span class="chip chip-blue">控制点</span>
+        </div>
+        <div class="claim-tags-row">
+          <span class="claim-tags-label">涉及关系</span>
+          <span class="chip chip-purple">绑定合同条款</span>
+        </div>
+      </div>
+      <div class="claim-side">
+        <div class="claim-conf-block">
+          <div class="claim-conf-num">0.88</div>
+          <div class="claim-conf-label">置信度</div>
+        </div>
+        <div class="claim-src">第二章 §2.1 L22-24</div>
+        <span class="claim-verdict-badge submitted">已提交裁决</span>
+      </div>
+    </div>
+
+    <!-- Claim 3 -->
+    <div class="claim-card-full">
+      <div class="claim-body">
+        <div class="claim-badge-num">候选 #3</div>
+        <div class="claim-quote">整改措施须在 30 日内完成并上报合规部门，逾期自动升级</div>
+        <div class="claim-tags-row">
+          <span class="claim-tags-label">涉及实体</span>
+          <span class="chip chip-red">⚠ 整改措施 · 未声明</span>
+        </div>
+        <div class="claim-tags-row">
+          <span class="claim-tags-label">涉及属性</span>
+          <span class="chip chip-purple">completion_deadline</span>
+        </div>
+      </div>
+      <div class="claim-side">
+        <div class="claim-conf-block">
+          <div class="claim-conf-num" style="color:var(--gap)">0.85</div>
+          <div class="claim-conf-label">置信度</div>
+        </div>
+        <div class="claim-src">第三章 §3.1 L38-40</div>
+        <span class="claim-verdict-badge no-schema">缺谱暂存</span>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- S5: 裁决 (default active) -->
+  <div class="stage-panel active" id="panel-s5" data-contract="GET /api/cognitive/graph-formation/tasks/{id}/stages/arbitration" data-phase="arbitration">
+    <div class="s5-header">
+      <div class="status-bar" style="flex:1;margin-bottom:0;margin-right:14px">
+        <span class="status-bar-dot active"></span>
+        <span class="status-bar-text">裁决中</span>
+        <span class="status-bar-sep">·</span>
+        <span class="status-bar-meta">1/3 <span style="color:var(--gap);font-weight:600">待裁决</span></span>
+        <span class="status-bar-sep">·</span>
+        <span class="status-bar-meta">1/3 <span style="color:var(--good);font-weight:600">已接受</span></span>
+        <span class="status-bar-sep">·</span>
+        <span class="status-bar-meta">1/3 <span style="color:var(--graph);font-weight:600">审核中</span></span>
+      </div>
+      <a href="conflict-center.html" class="btn btn-primary btn-sm">前往冲突中心 →</a>
+    </div>
+
+    <div style="height:16px"></div>
+
+    <!-- Claim 1: 待裁决 -->
+    <div class="arb-card pending">
+      <div class="arb-body">
+        <div class="arb-status-row">
+          <span class="arb-badge pending">待裁决</span>
+          <span style="font-size:10px;color:var(--faint)">候选 #1 · 第一章 §1.1 L4-6</span>
+        </div>
+        <div class="arb-text">供应商须每季度提交资质证明及变更说明，未按时提交视为资质失效</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <span class="chip chip-blue">供应商</span>
+          <span class="chip chip-blue">季度资质证明</span>
+          <span class="chip chip-purple">submission_frequency</span>
+        </div>
+      </div>
+      <a href="conflict-center.html" class="arb-action-link">去裁决 →</a>
+    </div>
+
+    <!-- Claim 2: 审核中 -->
+    <div class="arb-card reviewing">
+      <div class="arb-body">
+        <div class="arb-status-row">
+          <span class="arb-badge reviewing">审核中</span>
+          <span style="font-size:10px;color:var(--faint)">候选 #2 · 第二章 §2.1 L22-24</span>
+        </div>
+        <div class="arb-text">各控制点执行状态须与对应合同条款直接挂钩，不得单独变更</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <span class="chip chip-blue">控制点</span>
+          <span class="chip chip-purple">绑定合同条款</span>
+        </div>
+      </div>
+      <a href="conflict-center.html" class="arb-action-link">查看进度 →</a>
+    </div>
+
+    <!-- Claim 3: 缺谱 -->
+    <div class="arb-card no-schema">
+      <div class="arb-body">
+        <div class="arb-status-row">
+          <span class="arb-badge no-schema">缺谱 · 无法裁决</span>
+          <span style="font-size:10px;color:var(--faint)">候选 #3 · 第三章 §3.1 L38-40</span>
+        </div>
+        <div class="arb-text">整改措施须在 30 日内完成并上报合规部门，逾期自动升级</div>
+        <div class="arb-warning">
+          <span>⚠</span>
+          <span>整改措施概念未声明，无法映射至本体</span>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <span class="chip chip-red">⚠ 整改措施 · 未声明</span>
+          <span class="chip chip-purple">completion_deadline</span>
+        </div>
+      </div>
+      <a href="knowledge-pipeline.html#gaps" class="arb-action-link warn">查看知识盲区 →</a>
+    </div>
+
+    <div class="s5-bottom-note">全部 Claim 裁决通过后将自动触发 S6 入图</div>
+  </div>
+
+
+  <!-- S6: 入图预览 -->
+  <div class="stage-panel" id="panel-s6" data-contract="GET /api/cognitive/graph-formation/tasks/{id}/stages/preview" data-phase="preview">
+    <div class="status-bar">
+      <span class="status-bar-dot" style="background:var(--faint)"></span>
+      <span class="status-bar-text" style="color:var(--muted)">等待裁决完成</span>
+      <span class="status-bar-sep">·</span>
+      <span class="status-bar-meta">1/3 <span style="color:var(--good);font-weight:600">就绪</span></span>
+    </div>
+
+    <div class="panel-intro">以下为已裁决通过的 Claim 对应的本体实例预览，全部通过后写入图谱</div>
+
+    <!-- Claim 2 ready -->
+    <div class="preview-card ready">
+      <div class="preview-card-header">
+        <span class="preview-entity-badge">EntityType · 控制点</span>
+        <span style="font-size:11px;color:var(--muted)">候选 #2 来源</span>
+        <span class="preview-status-badge ready">就绪 · 等待写入</span>
+      </div>
+      <div class="preview-data">
+        <div><span class="prop">entity_id : </span><span class="val blue">ctrl-001</span></div>
+        <div><span class="prop">name     : </span><span class="val">"控制点执行状态绑定"</span></div>
+        <div><span class="prop">type     : </span><span class="val blue">EntityType</span></div>
+        <div><span class="prop">relation : </span><span class="val purple">绑定合同条款</span></div>
+        <div><span class="prop">source   : </span><span class="val" style="color:var(--faint)">供应商合规审查报告 2026-Q1.pdf · §2.1 L22-24</span></div>
+        <div><span class="prop">confidence: </span><span class="val" style="color:var(--good)">0.88</span></div>
+      </div>
+    </div>
+
+    <!-- Claim 1 pending -->
+    <div class="preview-card pending-g">
+      <div class="preview-card-header">
+        <span class="preview-entity-badge" style="opacity:.6">EntityType · 供应商</span>
+        <span style="font-size:11px;color:var(--faint)">候选 #1 来源</span>
+        <span class="preview-status-badge pending-v">供应商实例 · 待裁决</span>
+      </div>
+      <div class="preview-data" style="opacity:.45">
+        <div><span class="prop">entity_id : </span><span class="val" style="color:var(--faint)">—</span></div>
+        <div><span class="prop">name     : </span><span class="val" style="color:var(--faint)">"供应商资质提交规则" (待定)</span></div>
+        <div><span class="prop">confidence: </span><span class="val" style="color:var(--gap)">0.91</span></div>
+      </div>
+    </div>
+
+    <!-- Claim 3 blocked -->
+    <div class="preview-card pending-g">
+      <div class="preview-card-header">
+        <span class="preview-entity-badge" style="opacity:.6;background:rgba(199,107,91,.1);color:var(--danger)">Concept · 整改措施</span>
+        <span style="font-size:11px;color:var(--faint)">候选 #3 来源</span>
+        <span class="preview-status-badge blocked">整改措施 · 缺谱阻塞</span>
+      </div>
+      <div class="preview-data" style="opacity:.45">
+        <div><span class="prop">entity_id : </span><span class="val" style="color:var(--danger)">— (概念未声明)</span></div>
+        <div><span class="prop">name     : </span><span class="val" style="color:var(--faint)">"整改措施30日时限" (待定)</span></div>
+        <div><span class="prop">confidence: </span><span class="val" style="color:var(--gap)">0.85</span></div>
+      </div>
+    </div>
+
+    <div class="s6-footer">写入图谱后可在 <a href="knowledge-governance.html">知识工程</a> 查看 →</div>
+  </div>
+
+</div><!-- end .main -->
+
+<script>
+function resolveRunContext() {
+  var params = new URLSearchParams(window.location.search);
+  var fixture = params.get('fixture') || '';
+  var runId = params.get('run_id') || '';
+  var mediaId = params.get('media_id') || '';
+  var title = document.getElementById('runContextTitle');
+  var message = document.getElementById('runContextMessage');
+  var keys = document.getElementById('runContextKeys');
+
+  if (fixture === 'supplier-compliance-q1') {
+    document.body.className = 'context-fixture';
+    document.title = '[UX 样例] 供应商合规审查报告 2026-Q1 — Cognitive';
+    return;
+  }
+
+  document.body.className = 'context-missing';
+  keys.innerHTML = '<span>run_id: ' + escapeContextValue(runId) + '</span>' +
+    '<span>media_id: ' + escapeContextValue(mediaId) + '</span>';
+
+  if (fixture) {
+    title.textContent = '未知的 UX 样例';
+    message.textContent = 'fixture 未在本页样例目录中注册。页面已停止渲染，避免把其他样例误认为本次运行结果。';
+  } else if (runId && mediaId) {
+    title.textContent = '未找到对应运行产物';
+    message.textContent = '运行标识已接收，但当前静态原型没有解析到该运行的阶段结果与媒体证据，因此不会用预装载报告替代。';
+  } else if (runId || mediaId) {
+    title.textContent = '运行上下文不完整';
+    message.textContent = '文档运行详情需要同时提供 run_id 与 media_id，分别定位处理运行和原始媒体证据。';
+  } else {
+    title.textContent = '缺少运行上下文';
+    message.textContent = '请从运行记录进入详情。直接打开详情页时没有可验证的运行产物，页面不会展示预装载业务数据。';
+  }
+}
+
+function escapeContextValue(value) {
+  return String(value || '—').replace(/[&<>"']/g, function(char) {
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char];
+  });
+}
+
+function switchStage(id, btn) {
+  // Hide all panels
+  document.querySelectorAll('.stage-panel').forEach(function(p) {
+    p.classList.remove('active');
+  });
+  // Deactivate all tabs
+  document.querySelectorAll('.stage-tab').forEach(function(t) {
+    t.classList.remove('active');
+  });
+  // Show target panel
+  var panel = document.getElementById('panel-' + id);
+  if (panel) panel.classList.add('active');
+  // Activate clicked tab
+  if (btn) btn.classList.add('active');
+}
+
+resolveRunContext();
+</script>
+</body>
+</html>

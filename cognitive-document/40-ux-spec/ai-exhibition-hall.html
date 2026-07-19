@@ -1,0 +1,1651 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 洞察 — Cognitive</title>
+<style>
+:root{
+  --green:#B57A4E; --green2:rgba(181,122,78,.12);
+  --ink:#2E2E2E; --muted:#6E6862; --faint:#8A847C;
+  --paper:#FFFFFF; --bg:#FAF9F6; --line:#E5DFD7;
+  --gold:#A66A2E; --gold-soft:rgba(166,106,46,.12);
+  --blue:#B57A4E; --blue-soft:rgba(181,122,78,.1);
+  --purple:#a78bfa; --purple-soft:rgba(167,139,250,.1);
+  --red:#C76B5B; --red-soft:rgba(199,107,91,.08);
+  --shadow:none;
+  --shadow-sm:none;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{height:100vh;overflow:hidden;background:radial-gradient(circle at 14% 8%,rgba(181,122,78,.10),transparent 30%),radial-gradient(circle at 82% 2%,rgba(166,106,46,.08),transparent 32%),#FAF9F6;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;display:flex}
+
+/* Sidebar */
+.sidebar{width:200px;background:#FAF9F6;color:#2E2E2E;display:flex;flex-direction:column;flex:none;z-index:10;border-right:1px solid #FFFFFF}
+.brand{height:56px;display:flex;align-items:center;padding:0 16px;border-bottom:1px solid #E5DFD7;font-family:Georgia,"Times New Roman",serif;font-size:16px;letter-spacing:.04em;gap:8px;color:#2E2E2E}
+.brand-gem{width:18px;height:18px;border:1.5px solid rgba(181,122,78,.35);border-radius:3px;transform:rotate(45deg);flex:none;background:rgba(181,122,78,.18)}
+.nav{padding:10px 7px;overflow:auto;flex:1}
+.nav-sec{font-size:9px;letter-spacing:.14em;color:#8A847C;padding:10px 11px 4px;text-transform:uppercase;font-weight:900}
+.nav a{display:flex;align-items:center;gap:10px;color:#6E6862;text-decoration:none;font-size:12px;font-weight:700;border-radius:10px;padding:9px 11px;margin:2px 0;transition:.12s;border-left:2px solid transparent}
+.nav a:hover{background:#FFFFFF;color:#2E2E2E}
+.nav a.active{background:#FFFFFF;color:#B57A4E;border-left:2px solid #B57A4E}
+.nav-icon{width:16px;text-align:center;font-size:12px}
+
+/* Base g-sidebar (standard structure) */
+.g-sidebar{position:fixed;top:0;left:0;bottom:0;width:180px;background:#FAF9F6;border-right:1px solid #FFFFFF;color:#2E2E2E;display:flex;flex-direction:column;z-index:50}
+.g-sidebar .brand{height:56px;display:flex;align-items:center;gap:12px;padding:0 16px;border-bottom:1px solid #E5DFD7}
+.g-sidebar .brand-icon{width:24px;height:24px;border-radius:6px;background:rgba(181,122,78,.18);display:flex;align-items:center;justify-content:center;font-size:14px;color:#B57A4E}
+.g-sidebar .brand-text{font-size:13px;font-weight:700;color:#2E2E2E}
+.g-sidebar .brand-sub{font-size:11px;color:#8A847C;font-weight:400;margin-top:2px;white-space:nowrap}
+.g-sidebar nav{flex:1;padding:12px 0;display:flex;flex-direction:column;gap:2px;overflow:auto}
+.g-item{display:flex;align-items:center;gap:12px;margin:2px 8px;padding:10px 12px;border-radius:10px;color:#6E6862;text-decoration:none;font-size:13px;font-weight:650;line-height:1.25}
+.g-item:hover{background:#FFFFFF;color:#2E2E2E}
+.g-item.active{background:#FFFFFF;color:#B57A4E;border-left:2px solid #B57A4E}
+.g-icon{width:24px;min-width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:16px}
+.g-section{padding:12px 16px 4px}
+.g-section-label{font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:#8A847C}
+
+/* Shell */
+.shell{flex:1;display:grid;grid-template-rows:auto 1fr;overflow:hidden;min-width:0}
+.topbar{padding:14px 24px 10px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);background:#FAF9F6}
+.topbar h1{font-family:Georgia,"Times New Roman",serif;font-size:24px;color:#B57A4E;line-height:1}
+.topbar .byline{font-size:11px;color:var(--muted);margin-top:2px}
+.pills{display:flex;gap:6px;align-items:center}
+.pill{border-radius:999px;background:#FFFFFF;border:1px solid var(--line);padding:5px 10px;font-size:11px;font-weight:900;color:#6E6862}
+.pill.active{background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#FFFFFF;border-color:#2563eb}
+.pill.gold{background:var(--gold-soft);border-color:rgba(166,106,46,.25);color:var(--gold)}
+
+/* Workspace 3-col */
+.workspace{flex:1;display:grid;grid-template-columns:220px 1fr 280px;overflow:hidden;min-height:0}
+
+/* Left: knowledge selector */
+.left-col{border-right:1px solid var(--line);display:flex;flex-direction:column;background:#FAF9F6;overflow:hidden}
+.left-col-head{padding:12px 14px 8px;border-bottom:1px solid var(--line);font-size:11px;font-weight:900;color:var(--green)}
+.left-col-body{flex:1;overflow-y:auto;padding:8px 10px;display:grid;gap:6px;align-content:start}
+
+.ks-section{margin-top:4px}
+.ks-label{font-size:9px;font-weight:900;color:var(--faint);text-transform:uppercase;letter-spacing:.07em;padding:2px 4px 5px}
+.ks-item{display:flex;align-items:center;gap:7px;padding:7px 9px;border-radius:9px;border:1.5px solid #E5DFD7;background:#FFFFFF;font-size:11px;cursor:pointer;transition:.12s;user-select:none}
+.ks-item:hover{border-color:rgba(181,122,78,.4);background:rgba(181,122,78,.06)}
+.ks-item.on{border-color:rgba(181,122,78,.45);background:rgba(181,122,78,.1)}
+.ks-item .ki-icon{font-size:14px;flex:none}
+.ks-item .ki-name{font-weight:700;color:var(--ink);flex:1;font-size:11px}
+.ks-item .ki-toggle{width:28px;height:16px;border-radius:999px;background:#E5DFD7;flex:none;position:relative;transition:.15s}
+.ks-item.on .ki-toggle{background:var(--green)}
+.ks-item .ki-toggle::after{content:'';position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#2E2E2E;transition:.15s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.ks-item.on .ki-toggle::after{left:14px}
+
+.ks-session{display:flex;flex-direction:column;gap:2px}
+.ks-session-item{padding:7px 10px;border-radius:9px;font-size:11px;cursor:pointer;transition:.1s;color:var(--muted);font-weight:700;border:1px solid transparent}
+.ks-session-item:hover{background:#FFFFFF;color:var(--ink)}
+.ks-session-item.active{background:rgba(181,122,78,.1);color:var(--green);border-color:rgba(181,122,78,.2)}
+.ks-session-meta{font-size:9px;font-weight:400;color:var(--faint);margin-top:1px}
+
+/* Main chat */
+.main-col{display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.card-stream{flex:1;overflow:auto;padding:18px 20px 24px;display:grid;gap:14px;align-content:start}
+
+/* Sender */
+.sender{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:900;color:var(--green);margin-bottom:-8px}
+.sender.user{justify-content:flex-end;color:var(--muted)}
+.sender .avatar{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;background:var(--green);color:#FAF9F6}
+.sender.user .avatar{background:#8A847C;color:#2E2E2E}
+.ai-msg{max-width:760px;font-size:13px;color:var(--ink);line-height:1.7}
+
+/* Cards */
+.card{border:1px solid var(--line);border-radius:18px;background:var(--paper);box-shadow:var(--shadow-sm);overflow:hidden;max-width:720px;animation:cardIn .35s ease}
+@keyframes cardIn{from{opacity:0;transform:translateY(12px)}}
+.card.confirmed{opacity:.78;border-color:rgba(181,122,78,.2)}
+.c-head{display:flex;justify-content:space-between;gap:12px;padding:13px 16px 9px;align-items:flex-start}
+.c-kicker{font-size:9px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:3px}
+.c-title{font-family:Georgia,"Times New Roman",serif;font-size:18px;color:var(--green);line-height:1.2}
+.c-type{font-size:9px;font-weight:900;padding:2px 7px;border-radius:999px;background:var(--green2);color:var(--green)}
+.c-type.gold{background:var(--gold-soft);color:var(--gold)}
+.c-type.blue{background:var(--blue-soft);color:var(--blue)}
+.c-type.purple{background:var(--purple-soft);color:var(--purple)}
+.c-body{padding:4px 16px 12px;display:grid;gap:8px}
+.c-actions{display:flex;gap:6px;padding:9px 16px;border-top:1px solid var(--line);background:#FAF9F6}
+.btn{border:1px solid var(--line);border-radius:9px;background:#FFFFFF;color:#6E6862;font-size:11px;font-weight:900;padding:6px 11px;cursor:pointer;font-family:inherit;transition:.12s}
+.btn:hover{transform:translateY(-1px);border-color:#8A847C;color:#2E2E2E}
+.btn.primary{background:linear-gradient(135deg,#2563eb,#1d4ed8);border-color:#2563eb;color:#FFFFFF}
+.btn.gold{background:var(--gold-soft);border-color:rgba(166,106,46,.3);color:var(--gold)}
+
+/* Data preview card */
+.data-table{width:100%;border-collapse:collapse;font-size:11px}
+.data-table th{text-align:left;padding:5px 10px;border-bottom:1.5px solid var(--line);font-size:9px;font-weight:900;color:var(--faint);text-transform:uppercase;letter-spacing:.06em}
+.data-table td{padding:5px 10px;border-bottom:1px solid rgba(229,223,215,.5);color:var(--ink);font-weight:500}
+.data-table tr:last-child td{border-bottom:none}
+.data-table td.num{font-family:'SF Mono',Menlo,monospace;font-weight:700;text-align:right}
+.data-table td.hi{color:var(--red);font-weight:900}
+.data-table td.ok{color:#B57A4E;font-weight:900}
+
+.data-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:4px 0}
+.dm-item{padding:10px 12px;border-radius:10px;background:#FAF9F6;border:1px solid #E5DFD7}
+.dm-val{font-family:Georgia,"Times New Roman",serif;font-size:22px;color:var(--green);line-height:1}
+.dm-label{font-size:10px;color:var(--muted);margin-top:3px}
+.dm-delta{font-size:10px;font-weight:900;margin-top:2px}
+.dm-delta.up{color:var(--red)}
+.dm-delta.dn{color:#B57A4E}
+
+/* Insight card */
+.insight-body{font-size:13px;color:var(--ink);line-height:1.75}
+.insight-cite{display:inline-flex;align-items:center;gap:3px;font-size:9px;font-weight:900;padding:1px 5px;border-radius:4px;background:var(--blue-soft);color:var(--blue);cursor:pointer;vertical-align:middle;margin:0 2px}
+.insight-cite.ont{background:var(--green2);color:var(--green)}
+.insight-cite.rag{background:var(--purple-soft);color:var(--purple)}
+.insight-sources{margin-top:8px;padding:8px 10px;border-radius:9px;background:#FAF9F6;display:grid;gap:4px}
+.insight-src-label{font-size:9px;font-weight:900;color:var(--faint);text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+.insight-src-item{display:flex;align-items:center;gap:6px;font-size:10px;color:var(--muted)}
+.insight-src-item .src-badge{font-size:8px;font-weight:900;padding:1px 5px;border-radius:3px;flex:none}
+.insight-src-item .src-badge.ont{background:var(--green2);color:var(--green)}
+.insight-src-item .src-badge.rag{background:var(--purple-soft);color:var(--purple)}
+.insight-src-item .src-badge.data{background:var(--blue-soft);color:var(--blue)}
+
+/* Report card */
+.report-section{padding:8px 0;border-bottom:1px solid var(--line)}
+.report-section:last-child{border-bottom:none}
+.report-sec-title{font-size:11px;font-weight:900;color:var(--green);margin-bottom:4px}
+.report-sec-body{font-size:12px;color:var(--ink);line-height:1.7}
+.report-footer{display:flex;align-items:center;gap:8px;padding:8px 0 0;font-size:10px;color:var(--faint)}
+.report-badge{font-size:9px;font-weight:900;padding:2px 7px;border-radius:5px}
+
+/* Full-screen report reader */
+.report-reader{position:fixed;inset:0;z-index:90;background:radial-gradient(circle at 14% 8%,rgba(181,122,78,.10),transparent 30%),radial-gradient(circle at 82% 2%,rgba(166,106,46,.08),transparent 32%),#FAF9F6;display:grid;grid-template-rows:52px 1fr;animation:reportReaderIn .28s ease}
+@keyframes reportReaderIn{from{opacity:0;transform:translateY(8px)}}
+.report-reader-bar{display:flex;align-items:center;gap:14px;padding:0 24px;border-bottom:1px solid var(--line);background:#FAF9F6;backdrop-filter:blur(12px)}
+.report-reader-back{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:900;color:var(--muted);padding:5px 12px;border-radius:8px;cursor:pointer;border:1.5px solid var(--line);background:#FFFFFF;transition:.12s;white-space:nowrap;flex:none}
+.report-reader-back:hover{background:rgba(181,122,78,.1);color:var(--green);border-color:rgba(181,122,78,.4)}
+.report-reader-title{font-family:Georgia,"Times New Roman",serif;font-size:15px;color:var(--green);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.report-reader-badges{display:flex;gap:5px;align-items:center;flex:none}
+.report-reader-body{display:grid;grid-template-columns:200px 1fr 220px;overflow:hidden}
+
+/* TOC */
+.report-toc{border-right:1px solid var(--line);padding:20px 10px;overflow-y:auto;background:#FAF9F6}
+.toc-label{font-size:9px;font-weight:900;color:var(--faint);letter-spacing:.1em;text-transform:uppercase;padding:0 8px;margin-bottom:10px}
+.toc-item{display:block;padding:5px 10px;border-radius:7px;font-size:11px;color:var(--muted);font-weight:700;cursor:pointer;transition:.12s;text-decoration:none;border-left:2px solid transparent;line-height:1.4}
+.toc-item:hover{background:#FFFFFF;color:var(--green)}
+.toc-item.active{color:var(--green);border-left-color:var(--green);background:rgba(181,122,78,.1)}
+.toc-divider{border:none;border-top:1px solid var(--line);margin:10px 8px}
+
+/* Report doc body */
+.report-doc{overflow-y:auto;padding:36px 48px 56px;scroll-behavior:smooth;flex:1}
+.report-doc-inner{max-width:700px;margin:0 auto}
+.report-doc h1{font-family:Georgia,"Times New Roman",serif;font-size:28px;color:var(--green);line-height:1.2;margin-bottom:8px}
+.report-doc .doc-sub{font-size:12px;color:var(--faint);margin-bottom:30px;display:flex;gap:14px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.report-doc h2{font-family:Georgia,"Times New Roman",serif;font-size:18px;color:var(--ink);margin:30px 0 12px;scroll-margin-top:24px}
+.report-doc h3{font-size:13px;font-weight:900;color:var(--green);margin:18px 0 7px}
+.report-doc p{font-size:13.5px;color:var(--ink);line-height:1.85;margin-bottom:12px}
+.report-doc ul{padding-left:22px;margin-bottom:14px}
+.report-doc li{font-size:13.5px;color:var(--ink);line-height:1.8;margin-bottom:5px}
+.report-doc table{width:100%;border-collapse:collapse;font-size:12px;margin:14px 0 20px;border-radius:10px;overflow:hidden}
+.report-doc th{text-align:left;padding:8px 12px;border-bottom:2px solid rgba(181,122,78,.25);font-weight:900;font-size:11px;color:var(--green);text-transform:uppercase;letter-spacing:.04em;background:#FAF9F6}
+.report-doc td{padding:8px 12px;border-bottom:1px solid var(--line);color:var(--ink);font-size:12.5px}
+.report-doc tr:last-child td{border-bottom:none}
+.report-doc .highlight-row td{background:rgba(199,107,91,.08);font-weight:700;color:var(--red)}
+.doc-kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 22px}
+.doc-kpi-item{background:#FFFFFF;border:1.5px solid var(--line);border-radius:12px;padding:16px 18px;transition:.12s}
+.doc-kpi-item.warn{border-color:rgba(199,107,91,.35);background:rgba(199,107,91,.08)}
+.doc-kpi-val{font-family:Georgia,"Times New Roman",serif;font-size:30px;color:var(--green);line-height:1}
+.doc-kpi-item.warn .doc-kpi-val{color:var(--red)}
+.doc-kpi-label{font-size:11px;color:var(--muted);font-weight:700;margin-top:5px}
+.doc-kpi-delta{font-size:10px;font-weight:900;margin-top:3px}
+.doc-kpi-delta.up{color:var(--red)}
+.doc-kpi-delta.down{color:#B57A4E}
+.doc-callout{background:rgba(166,106,46,.08);border:1.5px solid rgba(166,106,46,.3);border-radius:12px;padding:14px 16px;margin:14px 0;font-size:13px;color:var(--ink);line-height:1.7}
+.doc-callout b{color:var(--gold)}
+.doc-divider{border:none;border-top:1px solid var(--line);margin:26px 0}
+
+/* Right: sources + export */
+.report-sources{border-left:1px solid var(--line);padding:20px 12px;overflow-y:auto;background:#FAF9F6;display:flex;flex-direction:column;gap:10px}
+.rs-label{font-size:9px;font-weight:900;color:var(--faint);letter-spacing:.1em;text-transform:uppercase;padding:0 2px;margin-bottom:2px}
+.rs-item{padding:9px 11px;border-radius:9px;background:#FFFFFF;border:1.5px solid var(--line);font-size:11px;cursor:pointer;transition:.12s}
+.rs-item:hover{border-color:rgba(181,122,78,.4);background:rgba(181,122,78,.06)}
+.rs-item-badge{font-size:8px;font-weight:900;padding:1px 5px;border-radius:3px;margin-bottom:5px;display:inline-block}
+.rs-item-name{font-weight:700;color:var(--ink);margin-bottom:2px;font-size:11px;line-height:1.4}
+.rs-item-meta{font-size:10px;color:var(--faint);line-height:1.5}
+.rs-item-link{font-size:10px;font-weight:900;color:var(--green);margin-top:5px;display:inline-block}
+.rs-export-group{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+
+/* Card detail modal (for collapsed card expand) */
+.card-modal-overlay{position:fixed;inset:0;background:rgba(229,223,215,.35);z-index:80;backdrop-filter:blur(2px);align-items:center;justify-content:center;display:none}
+.card-modal-overlay.open{display:flex;animation:fadeIn .18s ease}
+@keyframes fadeIn{from{opacity:0}}
+.card-modal{background:var(--paper);border-radius:20px;box-shadow:0 24px 60px rgba(181,122,78,.18);max-width:740px;width:90%;max-height:82vh;overflow-y:auto;animation:modalIn .22s ease}
+@keyframes modalIn{from{opacity:0;transform:scale(.96) translateY(10px)}}
+.card-modal-head{display:flex;align-items:center;gap:10px;padding:14px 18px 10px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--paper);z-index:1}
+.card-modal-title{font-family:Georgia,serif;font-size:18px;color:var(--green);flex:1}
+.card-modal-close{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:#FAF9F6;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--faint);transition:.1s}
+.card-modal-close:hover{background:rgba(199,107,91,.08);color:var(--red)}
+.intent-bar{padding:10px 16px 12px;border-top:1px solid var(--line);background:rgba(255,255,255,.5)}
+.intent-chips{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:7px}
+.intent-chip{display:flex;align-items:center;gap:4px;padding:3px 9px;border:1px solid var(--line);border-radius:999px;background:#FAF9F6;font-size:10px;font-weight:800;color:var(--muted);cursor:pointer;transition:.1s}
+.intent-chip:hover{border-color:rgba(181,122,78,.25);color:var(--green)}
+.intent-chip.adv{border-color:rgba(166,106,46,.2);color:var(--gold);background:var(--gold-soft)}
+.intent-chip.adv:hover{border-color:var(--gold)}
+.intent-row{display:flex;gap:8px}
+.intent-input{flex:1;border:2px solid rgba(229,223,215,.08);border-radius:12px;padding:9px 13px;font-size:13px;background:#FAF9F6;color:var(--ink);outline:none;font-family:inherit;resize:none;min-height:42px;max-height:80px;line-height:1.5;transition:.15s}
+.intent-input:focus{border-color:rgba(181,122,78,.28);box-shadow:0 0 0 3px rgba(181,122,78,.06)}
+.intent-input::placeholder{color:var(--faint)}
+.intent-send{flex:none;width:42px;height:42px;border-radius:12px;border:none;background:var(--green);color:#FFFFFF;font-size:17px;cursor:pointer;transition:.12s;display:flex;align-items:center;justify-content:center}
+.intent-send:hover{box-shadow:0 4px 14px rgba(181,122,78,.22)}
+
+/* Transparent loading — SQL preview */
+.loading-sql{max-width:680px;border-radius:14px;background:rgba(255,255,255,.7);border:1px solid var(--line);overflow:hidden;animation:cardIn .3s ease}
+.loading-sql-head{display:flex;align-items:center;gap:8px;padding:9px 14px;border-bottom:1px solid var(--line)}
+.loading-sql-head .spinner{width:14px;height:14px;border-width:2px;flex:none}
+.loading-sql-status{font-size:11px;color:var(--muted);font-weight:700;flex:1}
+.loading-sql-body{padding:8px 14px 10px;font-family:'SF Mono',Menlo,monospace;font-size:10px;color:#6E6862;line-height:1.8;white-space:pre}
+.sql-kw{color:var(--green);font-weight:900}
+.sql-comment{color:var(--faint)}
+
+/* Follow-up chips after card */
+.followup-chips{display:flex;gap:6px;flex-wrap:wrap;max-width:720px;animation:cardIn .3s ease .1s backwards}
+.followup-chip{display:flex;align-items:center;gap:5px;padding:5px 11px;border:1.5px solid rgba(229,223,215,.1);border-radius:999px;background:#FAF9F6;font-size:11px;font-weight:800;color:var(--muted);cursor:pointer;transition:.12s}
+.followup-chip:hover{border-color:rgba(181,122,78,.25);color:var(--green);background:rgba(181,122,78,.03)}
+.followup-chip.adv{border-color:rgba(166,106,46,.18);color:var(--gold);background:rgba(166,106,46,.04)}
+.followup-chip.adv:hover{border-color:var(--gold);background:rgba(166,106,46,.08)}
+
+/* Drilldown card */
+.drill-badge{display:inline-block;font-size:9px;font-weight:900;padding:2px 6px;border-radius:5px;background:rgba(181,122,78,.07);color:var(--green);margin-bottom:4px}
+
+/* Card collapse */
+.card-collapse-bar{display:none;align-items:center;gap:8px;padding:9px 16px;cursor:pointer;transition:.1s;background:rgba(255,255,255,.5);border-top:1px solid var(--line)}
+.card-collapse-bar:hover{background:rgba(181,122,78,.04)}
+.card-collapse-label{font-size:11px;font-weight:800;color:var(--muted);flex:1}
+.card-collapse-hint{font-size:10px;color:var(--faint)}
+.card.collapsed .c-body{display:none}
+.card.collapsed .view-tabs{display:none}
+.card.collapsed .c-actions{display:none}
+.card.collapsed .card-collapse-bar{display:flex}
+.card:not(.collapsed) .card-collapse-bar{display:none}
+
+/* Reasoning trace */
+.reasoning-trace{max-width:680px;border-radius:14px;background:rgba(255,255,255,.6);border:1px solid var(--line);overflow:hidden;animation:cardIn .3s ease}
+.rt-head{display:flex;align-items:center;gap:8px;padding:9px 14px;cursor:pointer;transition:.1s;user-select:none}
+.rt-head:hover{background:rgba(181,122,78,.03)}
+.rt-spinner{width:14px;height:14px;border:2px solid rgba(229,223,215,.06);border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite;flex:none}
+.rt-spinner.done{animation:none;border-color:rgba(229,223,215,.15);border-top-color:var(--green)}
+.rt-title{font-size:11px;font-weight:800;color:var(--muted);flex:1}
+.rt-toggle{font-size:10px;color:var(--faint);font-weight:700;transition:.1s}
+.rt-toggle:hover{color:var(--green)}
+.rt-body{display:none;padding:0 14px 10px;border-top:1px solid var(--line)}
+.rt-body.open{display:block}
+.rt-step{display:flex;gap:10px;padding:6px 0;font-size:11px;border-bottom:1px solid rgba(229,223,215,.04)}
+.rt-step:last-child{border-bottom:none}
+.rt-step-icon{font-size:13px;flex:none;width:18px;text-align:center}
+.rt-step-content{flex:1}
+.rt-step-label{font-weight:800;color:var(--ink);margin-bottom:1px}
+.rt-step-detail{font-size:10px;color:var(--faint);line-height:1.5}
+.rt-step-badge{display:inline-block;font-size:8px;font-weight:900;padding:1px 5px;border-radius:3px;margin-left:4px}
+.rt-step-badge.hit{background:var(--green2);color:var(--green)}
+.rt-step-badge.miss{background:rgba(229,223,215,.06);color:var(--faint)}
+.rt-step-badge.rag{background:var(--purple-soft);color:var(--purple)}
+
+/* Report citations with links */
+.report-cite-row{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:7px;background:rgba(181,122,78,.03);font-size:11px;margin-bottom:3px}
+.report-cite-badge{font-size:8px;font-weight:900;padding:1px 5px;border-radius:3px;flex:none}
+.report-cite-name{flex:1;color:var(--muted)}
+.report-cite-link{font-size:10px;font-weight:900;color:var(--green);cursor:pointer;white-space:nowrap;text-decoration:none}
+.report-cite-link:hover{text-decoration:underline}
+
+/* Data card view switcher */
+.view-tabs{display:flex;gap:2px;padding:0 16px 8px}
+.view-tab{font-size:9px;font-weight:900;padding:3px 8px;border-radius:6px;cursor:pointer;color:var(--faint);border:1px solid transparent;transition:.1s}
+.view-tab:hover{color:var(--ink)}
+.view-tab.active{background:rgba(181,122,78,.08);color:var(--green);border-color:rgba(181,122,78,.12)}
+.view-pane{display:none}
+.view-pane.active{display:block}
+
+/* Bar chart */
+.bar-chart{display:grid;gap:5px;padding:4px 0}
+.bc-row{display:grid;grid-template-columns:80px 1fr 48px;align-items:center;gap:8px;font-size:11px}
+.bc-label{color:var(--muted);font-weight:700;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bc-track{height:20px;border-radius:5px;background:rgba(229,223,215,.05);overflow:hidden}
+.bc-bar{height:100%;border-radius:5px;background:var(--green);width:0}
+.bc-bar.hi{background:var(--red)}
+.bc-val{font-size:10px;font-weight:900;color:var(--muted);text-align:right}
+
+/* View animations */
+@keyframes barGrow{from{width:0}}
+.view-pane.active .bc-bar{animation:barGrow .55s cubic-bezier(.22,1,.36,1) forwards}
+.view-pane.active .bc-row:nth-child(1) .bc-bar{animation-delay:.0s}
+.view-pane.active .bc-row:nth-child(2) .bc-bar{animation-delay:.07s}
+.view-pane.active .bc-row:nth-child(3) .bc-bar{animation-delay:.14s}
+.view-pane.active .bc-row:nth-child(4) .bc-bar{animation-delay:.21s}
+.view-pane.active .bc-row:nth-child(5) .bc-bar{animation-delay:.28s}
+
+@keyframes dmIn{from{opacity:0;transform:translateY(10px)}}
+.view-pane.active .dm-item{animation:dmIn .35s ease backwards}
+.view-pane.active .dm-item:nth-child(1){animation-delay:.04s}
+.view-pane.active .dm-item:nth-child(2){animation-delay:.12s}
+.view-pane.active .dm-item:nth-child(3){animation-delay:.20s}
+
+@keyframes tableRowIn{from{opacity:0;transform:translateX(-6px)}}
+.view-pane.active tbody tr{animation:tableRowIn .25s ease backwards}
+.view-pane.active tbody tr:nth-child(1){animation-delay:.05s}
+.view-pane.active tbody tr:nth-child(2){animation-delay:.10s}
+.view-pane.active tbody tr:nth-child(3){animation-delay:.15s}
+.view-pane.active tbody tr:nth-child(4){animation-delay:.20s}
+.view-pane.active tbody tr:nth-child(5){animation-delay:.25s}
+
+/* Right panel */
+.right-col{border-left:1px solid var(--line);display:flex;flex-direction:column;overflow:hidden;background:rgba(255,255,255,.4)}
+.right-col-head{padding:12px 14px 8px;border-bottom:1px solid var(--line);font-size:11px;font-weight:900;color:var(--green)}
+.right-col-body{flex:1;overflow-y:auto;padding:10px 12px;display:grid;gap:8px;align-content:start}
+
+.ctx-block{border-radius:12px;background:#FAF9F6;border:1px solid rgba(229,223,215,.06);padding:10px 12px;animation:blockIn .25s ease}
+@keyframes blockIn{from{opacity:0;transform:translateY(6px)}}
+.ctx-block-label{font-size:9px;font-weight:900;color:var(--faint);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+.cite-item{display:flex;align-items:flex-start;gap:6px;padding:5px 7px;border-radius:7px;font-size:10px;background:rgba(181,122,78,.03);margin-bottom:3px}
+.cite-badge{font-size:8px;font-weight:900;padding:1px 5px;border-radius:3px;flex:none;margin-top:1px}
+.cite-badge.ont{background:var(--green2);color:var(--green)}
+.cite-badge.rag{background:var(--purple-soft);color:var(--purple)}
+.cite-badge.data{background:var(--blue-soft);color:var(--blue)}
+.cite-text{color:var(--muted);line-height:1.5}
+
+.report-builder{border-radius:12px;background:rgba(181,122,78,.04);border:1.5px dashed rgba(181,122,78,.15);padding:12px;text-align:center}
+.rb-title{font-size:11px;font-weight:900;color:var(--green);margin-bottom:4px}
+.rb-sub{font-size:10px;color:var(--faint);margin-bottom:10px;line-height:1.5}
+
+/* Left col app items */
+.app-item{padding:10px 11px;border-radius:11px;cursor:pointer;transition:.12s;border:1.5px solid transparent;margin-bottom:3px}
+.app-item:hover{background:rgba(181,122,78,.04);border-color:rgba(181,122,78,.08)}
+.app-item.active{background:rgba(181,122,78,.07);border-color:rgba(181,122,78,.15)}
+.app-item-head{display:flex;align-items:center;gap:7px;margin-bottom:3px}
+.app-item-icon{font-size:15px;flex:none}
+.app-item-name{font-size:12px;font-weight:900;color:var(--ink);flex:1}
+.app-item-badge{font-size:9px;font-weight:900;padding:1px 5px;border-radius:4px;background:var(--gold-soft);color:var(--gold);flex:none}
+.app-item-desc{font-size:10px;color:var(--faint);line-height:1.5;padding-left:22px}
+.loading-bar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.7);border:1px solid var(--line);max-width:680px}
+.spinner{width:20px;height:20px;border:2.5px solid rgba(229,223,215,.06);border-top-color:var(--green);border-radius:50%;animation:spin .7s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.toast{position:fixed;right:22px;bottom:22px;background:var(--green);color:#FFFFFF;border-radius:12px;padding:10px 14px;font-size:12px;font-weight:800;box-shadow:0 12px 30px rgba(181,122,78,.2);opacity:0;transform:translateY(8px);transition:.2s;z-index:60}
+.toast.show{opacity:1;transform:translateY(0)}
+
+/* Welcome */
+.welcome-state{padding:32px 20px;display:grid;gap:20px;animation:cardIn .5s ease}
+.ws-title{font-family:Georgia,serif;font-size:26px;color:var(--green)}
+.ws-sub{font-size:12px;color:var(--muted);line-height:1.6;max-width:480px}
+.ws-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;max-width:560px}
+.ws-card{padding:14px;border:1.5px solid rgba(229,223,215,.09);border-radius:14px;background:rgba(255,255,255,.7);cursor:pointer;transition:.14s}
+.ws-card:hover{border-color:rgba(181,122,78,.25);background:#FFFFFF;transform:translateY(-2px);box-shadow:0 6px 18px rgba(181,122,78,.07)}
+.ws-card.adv{border-color:rgba(166,106,46,.15);background:rgba(166,106,46,.04)}
+.ws-card.adv:hover{border-color:var(--gold);background:rgba(166,106,46,.07)}
+.wsc-icon{font-size:20px;margin-bottom:6px}
+.wsc-label{font-weight:900;font-size:12px;color:var(--ink)}
+.wsc-desc{font-size:10px;color:var(--faint);line-height:1.4;margin-top:3px}
+
+
+/* Unified left navigation geometry */
+.g-sidebar,.sidebar,.global-nav{width:180px!important;box-sizing:border-box}
+.g-sidebar .brand,.sidebar .brand,.global-nav .brand{min-height:56px;box-sizing:border-box}
+.g-sidebar nav,.sidebar .nav,.global-nav{box-sizing:border-box}
+.g-item,.nav a,.nav-item{font-size:13px!important;font-weight:650!important;padding:10px 12px!important;margin:2px 8px!important;border-radius:10px!important;gap:12px!important;line-height:1.25!important;box-sizing:border-box}
+.g-icon,.nav-icon{width:24px!important;min-width:24px!important;height:24px!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:16px!important;line-height:1!important;flex-shrink:0!important}
+.g-section,.nav-sec,.nav-section{padding:12px 16px 4px!important}
+.g-section-label,.nav-sec,.nav-section{font-size:9px!important;font-weight:800!important;letter-spacing:1px!important;text-transform:uppercase!important}
+.main,#main,main{margin-left:180px}
+@media(max-width:860px){.main,#main,main{margin-left:0}}
+
+
+
+/* Unified left navigation placement */
+.g-sidebar,.sidebar,.global-nav{position:fixed!important;top:0!important;left:0!important;bottom:0!important;height:100vh!important;z-index:50!important;display:flex!important;flex-direction:column!important;background:#FAF9F6!important;border-right:1px solid #FFFFFF!important;color:#2E2E2E!important}
+.g-sidebar nav,.sidebar .nav{flex:1!important;padding:12px 0!important;display:flex!important;flex-direction:column!important;gap:2px!important;overflow:auto!important}
+.main,#main,main,.shell{margin-left:180px!important}
+@media(max-width:860px){.g-sidebar,.sidebar,.global-nav{display:none!important}.main,#main,main,.shell{margin-left:0!important}}
+
+
+
+/* Unified left navigation typography */
+.g-sidebar .brand,.sidebar .brand,.global-nav .brand{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif!important;font-size:18px!important;font-weight:700!important;letter-spacing:1px!important;color:#2E2E2E!important;line-height:1!important}
+.g-sidebar .brand-text,.sidebar .brand-text,.global-nav .brand-text{font-size:18px!important;font-weight:700!important;color:#2E2E2E!important}
+
+
+
+/* Compact left navigation */
+.g-sidebar,.sidebar,.global-nav{width:180px!important;min-width:180px!important}
+.g-item,.nav a,.nav-item{gap:10px!important;padding:9px 18px!important;margin:0!important;font-size:13px!important;border-left:2px solid transparent!important}
+.g-icon,.nav-icon{width:20px!important;min-width:20px!important;height:20px!important;font-size:16px!important;text-align:center!important}
+.g-section,.nav-sec,.nav-section{padding:8px 18px 4px!important}
+.main,#main,main,.shell{margin-left:180px!important}
+.local-nav{left:180px!important;inset:0 auto 0 180px!important}
+body:has(.local-nav) main{margin-left:300px!important}
+@media(max-width:860px){.main,#main,main,.shell{margin-left:0!important}body:has(.local-nav) main{margin-left:0!important}}
+
+
+
+/* Larger group labels */
+.g-section-label,.nav-sec,.nav-section{font-size:10px!important;font-weight:800!important;letter-spacing:.04em!important;color:#8A847C!important}
+
+
+
+.g-people{margin:6px 8px 4px;padding:8px 10px;border-radius:9px;background:#F3EFEA;border:1px solid #FFFFFF;display:flex;align-items:center;gap:8px;font-size:11px;color:#6E6862;flex-shrink:0}
+.g-people .gp-av{width:22px;height:22px;border-radius:50%;background:rgba(181,122,78,.18);color:#B57A4E;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0}
+.g-people .gp-name{color:#2E2E2E;font-weight:700}
+.g-people .gp-org{margin-left:auto;color:#8A847C;font-size:10px}
+
+.ws-exit{margin:6px 8px 12px;padding:8px 10px;border-radius:9px;background:rgba(181,122,78,.08);border:1px solid rgba(181,122,78,.25);display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;color:#B57A4E;text-decoration:none;flex-shrink:0;transition:.12s}
+.ws-exit:hover{background:rgba(181,122,78,.16)}
+.ws-exit .ws-exit-ico{font-size:13px}
+.ws-exit .ws-exit-txt{flex:1;line-height:1.3}
+.ws-exit .ws-exit-sub{display:block;font-size:9px;color:#8A847C;font-weight:600;margin-top:1px}
+.insight-context-gate{display:none;position:fixed;inset:0;z-index:1000;place-items:center;padding:28px;background:#F7F4EF}.insight-context-pending .insight-context-gate{display:grid}.insight-context-pending>.g-sidebar,.insight-context-pending>.shell,.insight-context-pending>#cardModal,.insight-context-pending>.toast{display:none!important}.insight-context-card{width:min(660px,100%);padding:30px;border:1px solid #DDD5CC;border-radius:18px;background:#FFFEFC;box-shadow:0 24px 70px rgba(58,45,35,.12)}.insight-context-card small{display:block;color:#9B6A43;font-size:10px;font-weight:900;letter-spacing:.12em}.insight-context-card h1{margin:9px 0 7px;color:#2E2E2E;font:800 24px/1.2 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}.insight-context-card p{color:#746D66;font-size:12px;line-height:1.7}.insight-context-contract{display:grid;grid-template-columns:142px 1fr;margin:20px 0;border:1px solid #E6DFD7;border-radius:10px;overflow:hidden}.insight-context-contract span,.insight-context-contract code{padding:9px 11px;border-top:1px solid #EEE8E1;font-size:10px}.insight-context-contract span:nth-child(1),.insight-context-contract code:nth-child(2){border-top:0}.insight-context-contract span{color:#8A827A;background:#F5F1EC}.insight-context-contract code{background:#FFF;color:#39332E;font-family:"SFMono-Regular",Consolas,monospace;word-break:break-all}.insight-context-actions{display:flex;gap:8px}.insight-context-actions a{padding:8px 11px;border:1px solid #D8C4B2;border-radius:8px;background:#FFF9F3;color:#9B6238;text-decoration:none;font-size:10px;font-weight:850}.insight-context-actions a.secondary{border-color:#DED7D0;background:#FFF;color:#706961}.insight-fixture-banner{display:flex;align-items:center;gap:8px;margin:10px 14px 0;padding:8px 10px;border:1px solid #E1C8AE;border-radius:9px;background:#FFF6EA;color:#8C5B31;font-size:10px;font-weight:800}.insight-fixture-banner[hidden]{display:none}.insight-fixture-banner code{margin-left:auto;color:#6D6259;font:9px "SFMono-Regular",Consolas,monospace}
+</style>
+<link rel="stylesheet" href="cognitive-nav.css">
+<script src="cognitive-nav.js" defer></script>
+</head>
+<body class="insight-context-pending">
+<section class="insight-context-gate" aria-live="polite"><div class="insight-context-card">
+  <small>EVIDENCE-BOUND INSIGHT SESSION</small><h1 id="insightContextTitle">缺少洞察会话上下文</h1>
+  <p id="insightContextMessage">AI 洞察必须绑定工作空间与不可变 Evidence Snapshot。直接打开页面时不会预装历史会话、数据结果、引用、洞察结论或报告。</p>
+  <div class="insight-context-contract"><span>Workspace</span><code id="insightWorkspaceValue">workspace_id 未提供</code><span>Evidence Snapshot</span><code id="insightSnapshotValue">evidence_snapshot_id 未提供</code></div>
+  <div class="insight-context-actions"><a class="secondary" href="knowledge-center.html">返回知识中心</a></div>
+</div></section>
+
+<aside class="g-sidebar">
+  <div class="brand"><div class="brand-icon">N</div><div class="brand-text">Cognitive<div class="brand-sub">知识工作台</div></div></div>
+  <nav>
+    <a class="g-item" href="index.html"><span class="g-icon">⌂</span>治理总览</a>
+    <div class="g-section"><span class="g-section-label">知识准备</span></div>
+    <a class="g-item" href="metadata-base.html"><span class="g-icon">⛁</span>数据注册</a>
+    <a class="g-item" href="glossary.html"><span class="g-icon">📖</span>数据术语</a>
+    <a class="g-item" href="metadata-catalog.html"><span class="g-icon">📋</span>元数据中心</a>
+    <a class="g-item" href="assembly-canvas.html"><span class="g-icon">⋞</span>数据草图</a>
+    <div class="g-section"><span class="g-section-label">知识加工</span></div>
+    <a class="g-item" href="knowledge-modeling.html"><span class="g-icon">◈</span>知识建模</a>
+    <a class="g-item" href="knowledge-pipeline.html"><span class="g-icon">⋈</span>知识工程</a>
+    <a class="g-item" href="knowledge-governance.html"><span class="g-icon">⬡</span>知识工程</a>
+    <div class="g-section"><span class="g-section-label">知识应用</span></div>
+    <a class="g-item" href="object-view.html"><span class="g-icon">▤</span>对象视图</a>
+    <a class="g-item active" href="ai-exhibition-hall.html"><span class="g-icon">💬</span>AI 洞察</a>
+    <a class="g-item" href="ai-workbench.html"><span class="g-icon">✦</span>AI 建模</a>
+    <a class="g-item" href="capability-orchestration.html"><span class="g-icon">🔗</span>行动设计</a>
+  
+  </nav>
+    <div class="g-people"><span class="gp-av">用</span><span class="gp-name">业务用户</span><span class="gp-org">当前空间</span></div>
+  <a class="ws-exit" href="task-workspace.html"><span class="ws-exit-ico">⇄</span><span class="ws-exit-txt">切换到 Workspace<span class="ws-exit-sub">终端用户工作台</span></span></a>
+</aside>
+
+<section class="shell">
+  <div class="insight-fixture-banner" id="insightFixtureBanner" hidden><b>UX FIXTURE</b><span>历史会话、查询结果、引用、洞察和报告均为合成交互样例；导出、分享、邮件等动作仅显示本地反馈。</span><code>fixture://ai-insight-overdue-demo</code></div>
+
+  <header class="topbar">
+    <div>
+      <h1>AI 洞察</h1>
+      <p class="byline">问数 · 洞察 · 报告——自然语言驱动，知识增强分析</p>
+    </div>
+    <div class="pills">
+      <span class="pill active">福田拟办 v0.1</span>
+      <span class="pill gold" id="insightCount" style="display:none">0 条洞察</span>
+    </div>
+  </header>
+
+  <div class="workspace">
+
+    <!-- Left: knowledge sources + sessions -->
+    <div class="left-col">
+      <div class="left-col-head" style="display:flex;align-items:center;justify-content:space-between">
+        <span>AI 洞察</span>
+        <button class="btn" style="padding:3px 9px;font-size:10px;border-radius:8px" onclick="newSession()">+ 新建</button>
+      </div>
+      <div class="left-col-body">
+
+        <!-- 认知对话 -->
+        <div class="ks-section">
+          <div class="ks-label">认知对话</div>
+          <div class="app-item active" onclick="switchToCognitive()">
+            <div class="app-item-head">
+              <span class="app-item-icon">💬</span>
+              <span class="app-item-name">认知对话</span>
+            </div>
+            <div class="app-item-desc">问业务问题、探索知识图谱、触发推理、下达指令</div>
+          </div>
+        </div>
+
+        <!-- 已发布应用 -->
+        <div class="ks-section">
+          <div class="ks-label">已发布应用</div>
+          <div class="app-item" onclick="switchApp('draft')">
+            <div class="app-item-head">
+              <span class="app-item-icon">📄</span>
+              <span class="app-item-name">公文拟办</span>
+              <span class="app-item-badge">3 待操作</span>
+            </div>
+            <div class="app-item-desc">上传公文，生成拟办意见草稿，确认后输出正式文</div>
+          </div>
+          <div class="app-item" onclick="switchApp('supervision')">
+            <div class="app-item-head">
+              <span class="app-item-icon">📋</span>
+              <span class="app-item-name">督办看板</span>
+            </div>
+            <div class="app-item-desc">查看任务督办状态，催办逾期任务</div>
+          </div>
+        </div>
+
+        <!-- 会话历史 -->
+        <div class="ks-section">
+          <div class="ks-label">最近会话</div>
+          <div class="ks-session">
+            <div class="ks-session-item active">
+              当前会话
+              <div class="ks-session-meta">刚刚开始</div>
+            </div>
+            <div class="ks-session-item" onclick="toast('加载历史会话')">
+              Task 逾期分析
+              <div class="ks-session-meta">昨天 · 3 条洞察</div>
+            </div>
+            <div class="ks-session-item" onclick="toast('加载历史会话')">
+              合同履约概况
+              <div class="ks-session-meta">3天前 · 1 份报告</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 知识源：移至右列，此处删除 -->
+
+      </div>
+    </div>
+
+    <!-- Main chat -->
+    <div class="main-col">
+      <div class="card-stream" id="stream">
+        <!-- Welcome -->
+        <div class="welcome-state" id="welcomeState">
+          <div>
+            <div class="ws-title">你好，今天想了解什么？</div>
+            <div class="ws-sub">在下方输入业务问题，或选择常用问题直接开始。AI 会结合本体知识和 RAG 知识库为你查数、分析、出报告。</div>
+          </div>
+          <div class="ws-grid">
+            <div class="ws-card" onclick="fireQuery('overdue')">
+              <div class="wsc-icon">⛁</div>
+              <div class="wsc-label">Task 逾期情况</div>
+              <div class="wsc-desc">近 30 天逾期分布、责任单位、平均时长</div>
+            </div>
+            <div class="ws-card" onclick="fireQuery('contract')">
+              <div class="wsc-icon">◇</div>
+              <div class="wsc-label">合同履约进度</div>
+              <div class="wsc-desc">执行中合同、里程碑达成、逾期未完成</div>
+            </div>
+            <div class="ws-card" onclick="fireQuery('customer')">
+              <div class="wsc-icon">◆</div>
+              <div class="wsc-label">客户活跃度</div>
+              <div class="wsc-desc">近 30 天活跃客户数与交互频次分布</div>
+            </div>
+            <div class="ws-card" onclick="fireQuery('report')">
+              <div class="wsc-icon">▤</div>
+              <div class="wsc-label">生成分析报告</div>
+              <div class="wsc-desc">将本次会话的数据与洞察编译为完整报告</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Intent bar — always visible -->
+      <div class="intent-bar" id="intentBar">
+        <div class="intent-chips">
+          <span class="intent-chip" onclick="fireQuery('overdue')">⛁ Task 逾期</span>
+          <span class="intent-chip" onclick="fireQuery('contract')">◇ 合同履约</span>
+          <span class="intent-chip" onclick="fireQuery('customer')">◆ 客户活跃度</span>
+          <span class="intent-chip" onclick="fireQuery('report')">▤ 生成报告</span>
+        </div>
+        <div class="intent-row">
+          <textarea class="intent-input" id="intentInput" placeholder="问数据、请求洞察分析、或「生成报告」…" rows="1"></textarea>
+          <button class="intent-send" onclick="sendQuery()" title="发送">↑</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: context config + citations + report -->
+    <div class="right-col">
+      <div class="right-col-head">◈ 上下文</div>
+      <div class="right-col-body" id="rightPanel">
+
+        <!-- 上下文配置（认知对话专属） -->
+        <div id="ctxConfig">
+          <div class="ctx-block" style="animation:none">
+            <div class="ctx-block-label">本体知识</div>
+            <div class="ks-item on" onclick="toggleKS(this,'本体：福田拟办')">
+              <span class="ki-icon">◎</span>
+              <span class="ki-name">福田拟办本体</span>
+              <div class="ki-toggle"></div>
+            </div>
+            <div class="ks-item" style="margin-top:3px" onclick="toggleKS(this,'本体：督办管理')">
+              <span class="ki-icon">◎</span>
+              <span class="ki-name">督办管理本体</span>
+              <div class="ki-toggle"></div>
+            </div>
+          </div>
+          <div class="ctx-block" style="animation:none">
+            <div class="ctx-block-label">RAG 知识库</div>
+            <div class="ks-item on" onclick="toggleKS(this,'RAG：业务规则手册')">
+              <span class="ki-icon">▤</span>
+              <span class="ki-name">业务规则手册</span>
+              <div class="ki-toggle"></div>
+            </div>
+            <div class="ks-item" style="margin-top:3px" onclick="toggleKS(this,'RAG：指标口径说明')">
+              <span class="ki-icon">▤</span>
+              <span class="ki-name">指标口径说明</span>
+              <div class="ki-toggle"></div>
+            </div>
+            <div class="ks-item" style="margin-top:3px" onclick="toggleKS(this,'RAG：历史分析报告')">
+              <span class="ki-icon">▤</span>
+              <span class="ki-name">历史分析报告</span>
+              <div class="ki-toggle"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 引用来源（动态） -->
+        <div style="padding:4px 2px;font-size:9px;font-weight:900;color:var(--faint);text-transform:uppercase;letter-spacing:.06em">引用来源</div>
+        <div id="citePlaceholder" style="font-size:11px;color:var(--faint);padding:6px 4px;line-height:1.6">对话产生引用后<br>会在这里汇总</div>
+
+        <!-- 报告构建 -->
+        <div class="report-builder" id="reportBuilder" style="margin-top:4px">
+          <div class="rb-title">◈ 洞察报告</div>
+          <div class="rb-sub" id="rbSub">完成数据查询和洞察分析后，点击生成完整报告</div>
+          <button class="btn primary" style="width:100%;font-size:11px;margin-top:8px" onclick="fireQuery('report')" id="genReportBtn" disabled>生成报告</button>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Card detail modal (collapsed card expand) -->
+<div class="card-modal-overlay" id="cardModal" onclick="closeCardModal(event)">
+  <div class="card-modal" id="cardModalInner">
+    <div class="card-modal-head">
+      <span class="card-modal-title" id="cardModalTitle">数据详情</span>
+      <button class="card-modal-close" onclick="closeCardModal()">✕</button>
+    </div>
+    <div id="cardModalBody" style="padding:0 0 8px"></div>
+  </div>
+</div>
+
+<!-- Report panel is inside right-col, added dynamically -->
+
+<div class="toast" id="toast"></div>
+
+<script>
+const insightContextQuery=new URLSearchParams(location.search);
+const insightFixture=insightContextQuery.get('fixture');
+const insightWorkspace=insightContextQuery.get('workspace_id');
+const insightSnapshot=insightContextQuery.get('evidence_snapshot_id');
+document.getElementById('insightWorkspaceValue').textContent=insightWorkspace||'workspace_id 未提供';
+document.getElementById('insightSnapshotValue').textContent=insightSnapshot||'evidence_snapshot_id 未提供';
+if(insightFixture==='ai-insight-overdue-demo'){
+  document.body.classList.remove('insight-context-pending');
+  document.getElementById('insightFixtureBanner').hidden=false;
+  document.title='[UX 样例] AI 洞察 — Cognitive';
+}else if(insightFixture){
+  document.getElementById('insightContextTitle').textContent='无法识别洞察样例';
+  document.getElementById('insightContextMessage').textContent=`fixture=${insightFixture} 未注册，页面不会回退到逾期分析样例。`;
+}else if(insightWorkspace&&insightSnapshot){
+  document.getElementById('insightContextTitle').textContent='等待 Insight Session Repository';
+  document.getElementById('insightContextMessage').textContent='已收到 Workspace 与 Evidence Snapshot，但静态 UX 页面无法解析会话、工具权限和引用投影，因此不会生成预置答案。';
+}else if(insightWorkspace||insightSnapshot){
+  document.getElementById('insightContextTitle').textContent='洞察会话上下文不完整';
+  document.getElementById('insightContextMessage').textContent='必须同时提供 workspace_id 与 evidence_snapshot_id；没有证据快照时不得生成数字、结论或报告。';
+}
+const S = { insights:[], citations:[], queryCount:0 };
+const stream = document.getElementById('stream');
+
+function switchToCognitive(){
+  document.querySelectorAll('.app-item').forEach(el => el.classList.remove('active'));
+  document.querySelector('.app-item').classList.add('active');
+  document.getElementById('ctxConfig').style.display = '';
+  document.getElementById('reportBuilder').style.display = '';
+  toast('切换到：认知对话');
+}
+
+function switchApp(type){
+  document.querySelectorAll('.app-item').forEach(el => el.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  // 已发布应用不暴露上下文配置
+  document.getElementById('ctxConfig').style.display = 'none';
+  document.getElementById('reportBuilder').style.display = 'none';
+  document.getElementById('intentBar').style.display = '';
+  if(type === 'draft'){
+    toast('切换到：公文拟办');
+    dismissWelcome();
+    stream.innerHTML = '';
+    addSender('ai');
+    addText('已进入 <b>公文拟办</b> 应用。请选择文件目录或上传公文，系统将自动生成拟办意见草稿。');
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.style.maxWidth = '560px';
+    card.innerHTML = `
+      <div class="c-head">
+        <div><div class="c-kicker">待操作 · Pending</div><div class="c-title">3 份公文待拟办</div></div>
+        <span class="c-type gold">draft_app</span>
+      </div>
+      <div class="c-body">
+        <table class="data-table">
+          <thead><tr><th>公文标题</th><th>来文单位</th><th>收文日期</th><th>状态</th></tr></thead>
+          <tbody>
+            <tr><td>关于推进城市更新工作的请示</td><td>城管局</td><td>06-18</td><td style="color:var(--red);font-weight:900">待拟办</td></tr>
+            <tr><td>关于加强交通安全管理的报告</td><td>交通局</td><td>06-17</td><td style="color:var(--red);font-weight:900">待拟办</td></tr>
+            <tr><td>关于老旧小区改造专项资金的函</td><td>住建局</td><td>06-15</td><td style="color:var(--gold);font-weight:900">草稿中</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="c-actions">
+        <button class="btn primary" onclick="toast('开始拟办：城市更新请示')">开始拟办</button>
+        <button class="btn" onclick="toast('批量处理')">批量处理</button>
+      </div>`;
+    stream.appendChild(card);
+    scrollDown();
+  } else {
+    toast('切换到：' + event.currentTarget.querySelector('.app-item-name').textContent);
+  }
+}
+
+function newSession(){
+  // Reset state
+  S.insights = []; S.citations = []; S.queryCount = 0;
+  stream.innerHTML = '';
+  document.getElementById('insightCount').style.display = 'none';
+  document.getElementById('genReportBtn').disabled = true;
+  document.getElementById('rbSub').textContent = '完成数据查询和洞察分析后，点击生成完整报告';
+  const cb = document.getElementById('citationBlock');
+  if(cb) cb.remove();
+  location.reload();
+}
+
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+function dismissWelcome(){
+  const ws = document.getElementById('welcomeState');
+  if(ws){ ws.style.animation='wsOut .2s ease forwards'; setTimeout(()=>ws.remove(),200); }
+}
+
+function addSender(who){
+  const d = document.createElement('div');
+  d.className = 'sender' + (who==='user'?' user':'');
+  d.innerHTML = `<span class="avatar">${who==='user'?'U':'A'}</span>${who==='user'?'用户':'AI Agent'}`;
+  stream.appendChild(d);
+}
+
+function addText(html){
+  const d = document.createElement('div');
+  d.className = 'ai-msg'; d.innerHTML = html;
+  stream.appendChild(d);
+}
+
+function addLoading(text){
+  const d = document.createElement('div');
+  d.className = 'loading-bar';
+  d.innerHTML = `<div class="spinner"></div><span style="font-size:12px;color:var(--muted)">${text}</span>`;
+  stream.appendChild(d);
+  return d;
+}
+
+function addCard(html){
+  const d = document.createElement('div');
+  d.innerHTML = html;
+  const card = d.firstElementChild;
+  // Inject collapse bar
+  if(card.querySelector('.c-kicker')?.textContent.includes('数据预览') ||
+     card.querySelector('.c-kicker')?.textContent.includes('趋势对比')){
+    const title = card.querySelector('.c-title')?.textContent || '数据结果';
+    const bar = document.createElement('div');
+    bar.className = 'card-collapse-bar';
+    bar.setAttribute('onclick','event.stopPropagation();openCardModal(this.closest(\'.card\'))');
+    bar.innerHTML = `<span class="card-collapse-label">▸ ${title}</span><span class="card-collapse-hint">点击查看</span>`;
+    card.appendChild(bar);
+  }
+  stream.appendChild(card);
+}
+
+function scrollDown(){ stream.scrollTop = stream.scrollHeight; }
+
+function userBubble(text){
+  addSender('user');
+  const d = document.createElement('div');
+  d.style.cssText = 'max-width:560px;margin-left:auto;background:var(--green);color:#FFFFFF;border-radius:14px;padding:9px 13px;font-size:13px;line-height:1.6';
+  d.textContent = text; stream.appendChild(d);
+}
+
+// ── Knowledge source toggle ──
+function toggleKS(el, label){
+  el.classList.toggle('on');
+  toast(el.classList.contains('on') ? '已启用：'+label : '已关闭：'+label);
+}
+
+// ── Data card view switch ──
+function switchView(cardId, view, tabEl){
+  const card = document.getElementById(cardId);
+  card.querySelectorAll('.view-tab').forEach(t => t.classList.remove('active'));
+  tabEl.classList.add('active');
+  card.querySelectorAll('.view-pane').forEach(p => {
+    if(p.dataset.view === view){
+      const clone = p.cloneNode(true);
+      clone.classList.add('active');
+      p.parentNode.replaceChild(clone, p);
+      // Count-up for metric values
+      if(view === 'metrics'){
+        clone.querySelectorAll('.dm-val[data-target]').forEach(el => {
+          countUp(el, parseFloat(el.dataset.target), el.dataset.suffix || '');
+        });
+      }
+    } else {
+      p.classList.remove('active');
+    }
+  });
+}
+
+function countUp(el, target, suffix){
+  const dur = 700, steps = 30, inc = target / steps;
+  let cur = 0, i = 0;
+  const timer = setInterval(() => {
+    i++;
+    cur = i >= steps ? target : cur + inc;
+    el.textContent = (Number.isInteger(target) ? Math.round(cur) : cur.toFixed(1)) + suffix;
+    if(i >= steps) clearInterval(timer);
+  }, dur / steps);
+}
+
+// ── Collapse old data cards when new one arrives ──
+function collapseOldCards(){
+  stream.querySelectorAll('.card:not(.collapsed)').forEach(card => {
+    if(card.querySelector('.c-kicker')?.textContent.includes('数据预览') ||
+       card.querySelector('.c-kicker')?.textContent.includes('趋势对比')){
+      card.classList.add('collapsed');
+    }
+  });
+}
+
+function openCardModal(card){
+  if(!card) return;
+  // Clone the card body + view-tabs + c-actions into modal
+  const title = card.querySelector('.c-title')?.textContent || '数据详情';
+  document.getElementById('cardModalTitle').textContent = title;
+  const body = document.getElementById('cardModalBody');
+  body.innerHTML = '';
+  // Copy view-tabs if present
+  const viewTabs = card.querySelector('.view-tabs');
+  if(viewTabs) body.appendChild(viewTabs.cloneNode(true));
+  // Copy c-body
+  const cBody = card.querySelector('.c-body');
+  if(cBody) body.appendChild(cBody.cloneNode(true));
+  // Copy c-actions
+  const cActions = card.querySelector('.c-actions');
+  if(cActions) body.appendChild(cActions.cloneNode(true));
+  // Re-bind view switch events on modal tabs
+  body.querySelectorAll('.view-tab').forEach(tab => {
+    tab.onclick = function(){
+      const pane = body.querySelectorAll('.view-pane');
+      body.querySelectorAll('.view-tab').forEach(t=>t.classList.remove('active'));
+      this.classList.add('active');
+      pane.forEach(p => p.classList.toggle('active', p.dataset.view === this.textContent.trim() === '指标' ? 'metrics' : this.textContent.trim() === '表格' ? 'table' : 'chart'));
+    };
+  });
+  document.getElementById('cardModal').classList.add('open');
+  document.getElementById('cardModal').style.display = '';
+}
+
+function closeCardModal(e){
+  if(e && e.target !== document.getElementById('cardModal')) return;
+  document.getElementById('cardModal').style.display = 'none';
+}
+
+function toggleCardCollapse(el){
+  const card = el.closest ? el.closest('.card') : el;
+  if(!card) return;
+  openCardModal(card);
+}
+
+// ── Reasoning trace ──
+function addReasoningTrace(steps, onDone){
+  const trace = document.createElement('div');
+  trace.className = 'reasoning-trace';
+  trace.innerHTML = `
+    <div class="rt-head" onclick="toggleTrace(this)">
+      <div class="rt-spinner" id="rtSpinner"></div>
+      <span class="rt-title">AI 正在推理…</span>
+      <span class="rt-toggle">展开过程 ▾</span>
+    </div>
+    <div class="rt-body" id="rtBody"></div>`;
+  stream.appendChild(trace);
+  scrollDown();
+
+  const body = trace.querySelector('#rtBody');
+  const spinner = trace.querySelector('#rtSpinner');
+  const title = trace.querySelector('.rt-title');
+  let i = 0;
+
+  function nextStep(){
+    if(i >= steps.length){
+      spinner.classList.add('done');
+      title.textContent = '推理完成 · ' + steps.length + ' 步';
+      onDone();
+      return;
+    }
+    const s = steps[i++];
+    const div = document.createElement('div');
+    div.className = 'rt-step';
+    div.style.animation = 'cardIn .2s ease';
+    const badges = (s.badges||[]).map(b =>
+      `<span class="rt-step-badge ${b.cls}">${b.text}</span>`).join('');
+    div.innerHTML = `
+      <span class="rt-step-icon">${s.icon}</span>
+      <div class="rt-step-content">
+        <div class="rt-step-label">${s.label}${badges}</div>
+        <div class="rt-step-detail">${s.detail}</div>
+      </div>`;
+    body.appendChild(div);
+    scrollDown();
+    setTimeout(nextStep, s.delay || 600);
+  }
+  setTimeout(nextStep, 400);
+  return trace;
+}
+
+function toggleTrace(head){
+  const body = head.nextElementSibling;
+  const isOpen = body.classList.toggle('open');
+  head.querySelector('.rt-toggle').textContent = isOpen ? '收起 ▴' : '展开过程 ▾';
+}
+
+// ── Add citation to right panel ──
+function addCitation(badge, cls, text){
+  const placeholder = document.getElementById('citePlaceholder');
+  if(placeholder) placeholder.remove();
+
+  let block = document.getElementById('citationBlock');
+  if(!block){
+    block = document.createElement('div');
+    block.id = 'citationBlock';
+    block.className = 'ctx-block';
+    block.style.animation = 'none';
+    block.innerHTML = '<div class="ctx-block-label">本次引用</div><div id="citeList"></div>';
+    const placeholder2 = document.getElementById('citePlaceholder');
+    const rb = document.getElementById('reportBuilder');
+    document.getElementById('rightPanel').insertBefore(block, rb);
+  }
+  const item = document.createElement('div');
+  item.className = 'cite-item';
+  item.innerHTML = `<span class="cite-badge ${cls}">${badge}</span><span class="cite-text">${text}</span>`;
+  document.getElementById('citeList').appendChild(item);
+}
+
+function enableReport(){
+  document.getElementById('genReportBtn').disabled = false;
+  document.getElementById('rbSub').textContent = S.insights.length + ' 条洞察已就绪，可生成报告';
+}
+
+// ── Intent routing ──
+function fireQuery(type){
+  dismissWelcome();
+  const queryMap = {
+    overdue:        'Task 近 30 天逾期情况是怎样的？',
+    contract:       '当前合同履约进度如何？',
+    customer:       '最近 30 天客户活跃度分布',
+    insight_overdue:'帮我分析一下 Task 逾期的主要成因',
+    report:         '根据本次分析生成完整洞察报告'
+  };
+  const text = queryMap[type] || type;
+  userBubble(text);
+  scrollDown();
+  setTimeout(() => {
+    if(type==='overdue')        handleOverdueQuery();
+    else if(type==='contract')  handleContractQuery();
+    else if(type==='customer')  handleCustomerQuery();
+    else if(type==='insight_overdue') handleInsightOverdue();
+    else if(type==='report')    handleReport();  }, 100);
+}
+
+function sendQuery(){
+  const inp = document.getElementById('intentInput');
+  const text = inp.value.trim(); if(!text) return;
+  inp.value = '';
+  dismissWelcome();
+  userBubble(text);
+  scrollDown();
+  setTimeout(() => {
+    if(text.includes('逾期') || text.includes('Task')) handleOverdueQuery();
+    else if(text.includes('合同')) handleContractQuery();
+    else if(text.includes('洞察') || text.includes('分析') || text.includes('成因')) handleInsightOverdue();
+    else if(text.includes('报告')) handleReport();
+    else {
+      addSender('ai');
+      const load = addLoading('正在查询数据…'); scrollDown();
+      setTimeout(()=>{ load.remove(); addText('暂未识别到对应数据，试试左侧快捷问题。'); scrollDown(); }, 1000);
+    }
+  }, 100);
+}
+
+document.getElementById('intentInput').addEventListener('keydown', e => {
+  if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); sendQuery(); }
+});
+
+// ── Query helpers ──
+function addLoadingSQL(status, sql){
+  const d = document.createElement('div');
+  d.className = 'loading-sql';
+  d.innerHTML = `
+    <div class="loading-sql-head">
+      <div class="spinner"></div>
+      <span class="loading-sql-status">${status}</span>
+    </div>
+    <div class="loading-sql-body">${sql}</div>`;
+  stream.appendChild(d);
+  return d;
+}
+
+function addFollowups(chips){
+  const wrap = document.createElement('div');
+  wrap.className = 'followup-chips';
+  wrap.innerHTML = chips.map(c =>
+    `<span class="followup-chip${c.adv?' adv':''}" onclick="${c.action}">${c.label}</span>`
+  ).join('');
+  stream.appendChild(wrap);
+}
+
+// ── Query handlers ──
+function handleOverdueQuery(){
+  collapseOldCards();
+  addSender('ai');
+  const load = addLoadingSQL(
+    '正在查询 pg_prod.tasks…',
+    `<span class="sql-comment">-- Task 近 30 天逾期分布</span>
+<span class="sql-kw">SELECT</span> responsible_unit,
+       <span class="sql-kw">COUNT</span>(*) <span class="sql-kw">AS</span> overdue_count,
+       <span class="sql-kw">ROUND</span>(COUNT(*) * 100.0 / total, 1) <span class="sql-kw">AS</span> rate
+<span class="sql-kw">FROM</span>   pg_prod.tasks
+<span class="sql-kw">WHERE</span>  is_overdue = <span class="sql-kw">true</span>
+  <span class="sql-kw">AND</span>  created_at > NOW() - INTERVAL <span class="sql-kw">'30 days'</span>
+<span class="sql-kw">GROUP BY</span> responsible_unit
+<span class="sql-kw">ORDER BY</span> overdue_count <span class="sql-kw">DESC</span>`
+  );
+  scrollDown();
+  setTimeout(()=>{
+    load.remove();
+    addText('已查询近 30 天数据。共 <b>1,284 条</b> Task 记录，其中 <b>247 条</b>（19.2%）存在逾期，较上月上升 2.1pp。<b>城管局</b>逾期率最高，达 28.3%。');
+    scrollDown();
+    setTimeout(()=>{
+      addCard(`
+        <div class="card" id="overdueCard">
+          <div class="c-head">
+            <div><div class="c-kicker">数据预览 · Data Preview</div><div class="c-title">Task 逾期分布</div></div>
+            <span class="c-type blue">data_preview</span>
+          </div>
+          <div class="view-tabs">
+            <span class="view-tab active" onclick="switchView('overdueCard','metrics',this)">指标</span>
+            <span class="view-tab" onclick="switchView('overdueCard','table',this)">表格</span>
+            <span class="view-tab" onclick="switchView('overdueCard','chart',this)">图表</span>
+          </div>
+          <div class="c-body">
+            <div class="view-pane active" data-view="metrics">
+              <div class="data-metrics">
+                <div class="dm-item"><div class="dm-val" data-target="247" data-suffix="">247</div><div class="dm-label">逾期任务数</div><div class="dm-delta up">↑ 12% vs 上月</div></div>
+                <div class="dm-item"><div class="dm-val" data-target="19.2" data-suffix="%">19.2%</div><div class="dm-label">逾期率</div><div class="dm-delta up">↑ 2.1pp</div></div>
+                <div class="dm-item"><div class="dm-val" data-target="4.7" data-suffix="天">4.7天</div><div class="dm-label">平均逾期时长</div><div class="dm-delta up">↑ 0.8天</div></div>
+              </div>
+            </div>
+            <div class="view-pane" data-view="table">
+              <table class="data-table">
+                <thead><tr><th>责任单位</th><th>逾期数</th><th>逾期率</th><th>平均逾期天数</th></tr></thead>
+                <tbody>
+                  <tr><td>城管局</td><td class="num hi">68</td><td class="num hi">28.3%</td><td class="num">6.2</td></tr>
+                  <tr><td>住建局</td><td class="num">52</td><td class="num">22.1%</td><td class="num">4.8</td></tr>
+                  <tr><td>交通局</td><td class="num">44</td><td class="num">18.7%</td><td class="num">4.1</td></tr>
+                  <tr><td>市政局</td><td class="num ok">31</td><td class="num ok">11.2%</td><td class="num">3.3</td></tr>
+                  <tr><td>其他</td><td class="num">52</td><td class="num">15.4%</td><td class="num">4.0</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="view-pane" data-view="chart">
+              <div class="bar-chart">
+                <div class="bc-row"><span class="bc-label">城管局</span><div class="bc-track"><div class="bc-bar hi" style="width:100%"></div></div><span class="bc-val" style="color:var(--red)">68</span></div>
+                <div class="bc-row"><span class="bc-label">住建局</span><div class="bc-track"><div class="bc-bar" style="width:76%"></div></div><span class="bc-val">52</span></div>
+                <div class="bc-row"><span class="bc-label">交通局</span><div class="bc-track"><div class="bc-bar" style="width:65%"></div></div><span class="bc-val">44</span></div>
+                <div class="bc-row"><span class="bc-label">市政局</span><div class="bc-track"><div class="bc-bar" style="width:46%;background:var(--green)"></div></div><span class="bc-val" style="color:var(--green)">31</span></div>
+                <div class="bc-row"><span class="bc-label">其他</span><div class="bc-track"><div class="bc-bar" style="width:76%"></div></div><span class="bc-val">52</span></div>
+              </div>
+              <div style="font-size:9px;color:var(--faint);padding:4px 4px 0">单位：逾期任务数</div>
+            </div>
+          </div>
+          <div class="c-actions">
+            <button class="btn primary" onclick="handleInsightOverdue()">◈ 洞察分析</button>
+            <button class="btn" onclick="handleDrilldown()">↳ 下钻城管局</button>
+            <button class="btn" onclick="handleCompare()">↔ 对比上月</button>
+            <button class="btn" onclick="toast('已导出 CSV')">导出</button>
+          </div>
+        </div>`);
+      S.queryCount++;
+      addCitation('数据', 'data', 'pg_prod.tasks · 近 30 天 · 1,284 条');
+      setTimeout(()=>{
+        addFollowups([
+          {label:'↳ 下钻城管局', action:'handleDrilldown()'},
+          {label:'↔ 对比上月趋势', action:'handleCompare()'},
+          {label:'◆ 看客户影响', action:"fireQuery('customer')"},
+          {label:'◈ 洞察分析', action:'handleInsightOverdue()', adv:true},
+        ]);
+        scrollDown();
+      }, 200);
+    }, 300);
+  }, 1800);
+}
+
+function handleDrilldown(){
+  collapseOldCards();
+  userBubble('下钻城管局——看具体是哪些任务逾期');
+  scrollDown();
+  addSender('ai');
+  const load = addLoadingSQL(
+    '正在下钻 城管局 · pg_prod.tasks…',
+    `<span class="sql-kw">SELECT</span> task_name, deadline, completed_at,
+       DATEDIFF(completed_at, deadline) <span class="sql-kw">AS</span> overdue_days
+<span class="sql-kw">FROM</span>   pg_prod.tasks
+<span class="sql-kw">WHERE</span>  responsible_unit = <span class="sql-kw">'城管局'</span>
+  <span class="sql-kw">AND</span>  is_overdue = <span class="sql-kw">true</span>
+<span class="sql-kw">ORDER BY</span> overdue_days <span class="sql-kw">DESC</span>
+<span class="sql-kw">LIMIT</span>  10`
+  );
+  scrollDown();
+  setTimeout(()=>{
+    load.remove();
+    addText('城管局共 <b>68 条</b>逾期任务，平均逾期 <b>6.2 天</b>，集中在"城市更新"和"市政设施"两类。');
+    scrollDown();
+    setTimeout(()=>{
+      addCard(`
+        <div class="card" id="drillCard">
+          <div class="c-head">
+            <div>
+              <div class="drill-badge">↳ 下钻 · 城管局</div>
+              <div class="c-kicker">数据预览 · Data Preview</div>
+              <div class="c-title">城管局逾期任务明细</div>
+            </div>
+            <span class="c-type blue">data_preview</span>
+          </div>
+          <div class="view-tabs">
+            <span class="view-tab active" onclick="switchView('drillCard','table',this)">表格</span>
+            <span class="view-tab" onclick="switchView('drillCard','chart',this)">图表</span>
+          </div>
+          <div class="c-body">
+            <div class="view-pane active" data-view="table">
+              <table class="data-table">
+                <thead><tr><th>任务名称</th><th>类型</th><th>截止日</th><th>逾期天数</th></tr></thead>
+                <tbody>
+                  <tr><td>城市更新片区方案审批</td><td>城市更新</td><td>06-10</td><td class="num hi">12</td></tr>
+                  <tr><td>老旧管网改造巡检</td><td>市政设施</td><td>06-12</td><td class="num hi">9</td></tr>
+                  <tr><td>违建拆除专项督查</td><td>城市更新</td><td>06-14</td><td class="num">7</td></tr>
+                  <tr><td>绿化带修缮验收</td><td>市政设施</td><td>06-15</td><td class="num">5</td></tr>
+                  <tr><td>路灯故障处理</td><td>市政设施</td><td>06-16</td><td class="num ok">3</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="view-pane" data-view="chart">
+              <div class="bar-chart">
+                <div class="bc-row"><span class="bc-label" style="font-size:9px">城市更新</span><div class="bc-track"><div class="bc-bar hi" style="width:100%"></div></div><span class="bc-val" style="color:var(--red)">31</span></div>
+                <div class="bc-row"><span class="bc-label" style="font-size:9px">市政设施</span><div class="bc-track"><div class="bc-bar" style="width:77%"></div></div><span class="bc-val">24</span></div>
+                <div class="bc-row"><span class="bc-label" style="font-size:9px">其他</span><div class="bc-track"><div class="bc-bar" style="width:42%"></div></div><span class="bc-val">13</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="c-actions">
+            <button class="btn primary" onclick="handleInsightOverdue()">◈ 洞察分析</button>
+            <button class="btn" onclick="toast('已导出城管局明细')">导出</button>
+          </div>
+        </div>`);
+      addFollowups([
+        {label:'◈ 洞察：城管局为什么逾期', action:'handleInsightOverdue()', adv:true},
+        {label:'↔ 对比住建局', action:"toast('对比住建局 · 即将开放')"},
+        {label:'▤ 生成报告', action:"fireQuery('report')"},
+      ]);
+      scrollDown();
+    }, 300);
+  }, 1600);
+}
+
+function handleCompare(){
+  collapseOldCards();
+  userBubble('和上月对比一下趋势');
+  scrollDown();
+  addSender('ai');
+  const load = addLoadingSQL(
+    '正在查询近 8 周环比数据…',
+    `<span class="sql-kw">SELECT</span> DATE_TRUNC(<span class="sql-kw">'week'</span>, created_at) <span class="sql-kw">AS</span> week,
+       <span class="sql-kw">COUNT</span>(*) <span class="sql-kw">AS</span> overdue_count
+<span class="sql-kw">FROM</span>   pg_prod.tasks
+<span class="sql-kw">WHERE</span>  is_overdue = <span class="sql-kw">true</span>
+  <span class="sql-kw">AND</span>  created_at > NOW() - INTERVAL <span class="sql-kw">'60 days'</span>
+<span class="sql-kw">GROUP BY</span> week <span class="sql-kw">ORDER BY</span> week`
+  );
+  scrollDown();
+  setTimeout(()=>{
+    load.remove();
+    addText('近 8 周趋势：逾期数整体上行，第 6 周起加速，与城管局专项任务集中下达时间吻合。');
+    scrollDown();
+    setTimeout(()=>{
+      addCard(`
+        <div class="card" id="compareCard">
+          <div class="c-head">
+            <div><div class="c-kicker">趋势对比 · Trend</div><div class="c-title">逾期任务周趋势（近 8 周）</div></div>
+            <span class="c-type blue">data_preview</span>
+          </div>
+          <div class="c-body">
+            <div class="bar-chart">
+              <div class="bc-row"><span class="bc-label">W1 上月</span><div class="bc-track"><div class="bc-bar" style="width:49%"></div></div><span class="bc-val">38</span></div>
+              <div class="bc-row"><span class="bc-label">W2 上月</span><div class="bc-track"><div class="bc-bar" style="width:44%"></div></div><span class="bc-val">34</span></div>
+              <div class="bc-row"><span class="bc-label">W3 上月</span><div class="bc-track"><div class="bc-bar" style="width:53%"></div></div><span class="bc-val">41</span></div>
+              <div class="bc-row"><span class="bc-label">W4 上月</span><div class="bc-track"><div class="bc-bar" style="width:51%"></div></div><span class="bc-val">39</span></div>
+              <div class="bc-row"><span class="bc-label">W5 本月</span><div class="bc-track"><div class="bc-bar" style="width:62%"></div></div><span class="bc-val">48</span></div>
+              <div class="bc-row"><span class="bc-label">W6 本月</span><div class="bc-track"><div class="bc-bar hi" style="width:79%"></div></div><span class="bc-val" style="color:var(--red)">61</span></div>
+              <div class="bc-row"><span class="bc-label">W7 本月</span><div class="bc-track"><div class="bc-bar hi" style="width:100%"></div></div><span class="bc-val" style="color:var(--red)">77</span></div>
+              <div class="bc-row"><span class="bc-label">W8 本月</span><div class="bc-track"><div class="bc-bar hi" style="width:79%"></div></div><span class="bc-val" style="color:var(--red)">61</span></div>
+            </div>
+            <div style="font-size:9px;color:var(--faint);padding:4px 4px 0">单位：逾期任务数 / 周</div>
+          </div>
+          <div class="c-actions">
+            <button class="btn primary" onclick="handleInsightOverdue()">◈ 洞察分析</button>
+            <button class="btn" onclick="toast('已导出趋势数据')">导出</button>
+          </div>
+        </div>`);
+      addFollowups([
+        {label:'◈ 为什么第 6 周开始上升', action:'handleInsightOverdue()', adv:true},
+        {label:'▤ 生成报告', action:"fireQuery('report')"},
+      ]);
+      scrollDown();
+    }, 300);
+  }, 1600);
+}
+
+function handleContractQuery(){
+  addSender('ai');
+  const load = addLoading('正在查询 Contract 数据集…'); scrollDown();
+  setTimeout(()=>{
+    load.remove();
+    addText('查询到 <b>386 份</b>合同，在执行中 <b>198 份</b>，逾期未完成 <b>43 份</b>。');
+    scrollDown();
+    setTimeout(()=>{
+      addCard(`
+        <div class="card">
+          <div class="c-head">
+            <div><div class="c-kicker">数据预览 · Data Preview</div><div class="c-title">合同履约概况</div></div>
+            <span class="c-type blue">data_preview</span>
+          </div>
+          <div class="c-body">
+            <div class="data-metrics">
+              <div class="dm-item"><div class="dm-val">198</div><div class="dm-label">执行中合同</div><div class="dm-delta dn">正常</div></div>
+              <div class="dm-item"><div class="dm-val">43</div><div class="dm-label">逾期未完成</div><div class="dm-delta up">↑ 8 vs 上月</div></div>
+              <div class="dm-item"><div class="dm-val">88.9%</div><div class="dm-label">里程碑达成率</div><div class="dm-delta dn">↑ 1.2pp</div></div>
+            </div>
+            <table class="data-table">
+              <thead><tr><th>合同状态</th><th>数量</th><th>占比</th></tr></thead>
+              <tbody>
+                <tr><td>执行中</td><td class="num">198</td><td class="num ok">51.3%</td></tr>
+                <tr><td>已完成</td><td class="num ok">145</td><td class="num ok">37.6%</td></tr>
+                <tr><td>逾期未完成</td><td class="num hi">43</td><td class="num hi">11.1%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="c-actions">
+            <button class="btn" onclick="fireQuery('insight_overdue')">◈ 洞察分析</button>
+            <button class="btn" onclick="toast('导出数据')">导出</button>
+          </div>
+        </div>`);
+      S.queryCount++;
+      addCitation('数据', 'data', 'mysql_crm.contracts · 全量 · 386 条');
+      scrollDown();
+    }, 300);
+  }, 1600);
+}
+
+function handleCustomerQuery(){
+  addSender('ai');
+  const load = addLoading('正在查询 Customer 活跃度数据…'); scrollDown();
+  setTimeout(()=>{
+    load.remove();
+    addText('近 30 天共 <b>312 位</b>客户有交互记录，活跃率 <b>64.2%</b>。');
+    scrollDown();
+    setTimeout(()=>{
+      addCard(`
+        <div class="card">
+          <div class="c-head">
+            <div><div class="c-kicker">数据预览 · Data Preview</div><div class="c-title">客户活跃度分布</div></div>
+            <span class="c-type blue">data_preview</span>
+          </div>
+          <div class="c-body">
+            <div class="data-metrics">
+              <div class="dm-item"><div class="dm-val">312</div><div class="dm-label">活跃客户数</div><div class="dm-delta dn">↑ 5% vs 上月</div></div>
+              <div class="dm-item"><div class="dm-val">64.2%</div><div class="dm-label">活跃率</div><div class="dm-delta dn">正常范围</div></div>
+              <div class="dm-item"><div class="dm-val">8.3次</div><div class="dm-label">月均交互</div><div class="dm-delta up">↓ 1.2次</div></div>
+            </div>
+          </div>
+          <div class="c-actions">
+            <button class="btn" onclick="toast('下钻客户明细')">↳ 下钻明细</button>
+            <button class="btn" onclick="toast('导出数据')">导出</button>
+          </div>
+        </div>`);
+      S.queryCount++;
+      addCitation('数据', 'data', 'pg_prod.customers · 近 30 天 · 486 条');
+      scrollDown();
+    }, 300);
+  }, 1600);
+}
+
+function handleInsightOverdue(){
+  addSender('ai');
+  addText('好的，开始深度分析 Task 逾期成因。');
+  scrollDown();
+
+  const STEPS = [
+    {icon:'◎', label:'检索本体知识', delay:700,
+     detail:'Task · 逾期判定规则 · 催办动作链路',
+     badges:[{cls:'hit',text:'命中 2 条'}]},
+    {icon:'▤', label:'检索 RAG · 业务规则手册', delay:800,
+     detail:'P.12「催办触发时机」· P.8「多单位协同规范」',
+     badges:[{cls:'rag',text:'命中 P.12 / P.8'}]},
+    {icon:'▤', label:'检索 RAG · 指标口径说明', delay:700,
+     detail:'P.3「逾期率基准 15%」· P.7「平均时长基准」',
+     badges:[{cls:'rag',text:'命中 P.3'}]},
+    {icon:'⛁', label:'交叉验证数据', delay:600,
+     detail:'城管局催办触发率 41%，低于规则要求；逾期率 28.3%，超基准 13.3pp',
+     badges:[{cls:'hit',text:'数据吻合'}]},
+    {icon:'◈', label:'形成结论', delay:500,
+     detail:'主因：催办流程缺失（触发率不足）；次因：多单位协同任务比例高',
+     badges:[{cls:'hit',text:'高置信'}]},
+  ];
+
+  addReasoningTrace(STEPS, () => {
+    // Auto-expand trace body when done
+    setTimeout(()=>{
+      stream.querySelector('.rt-body')?.classList.add('open');
+      stream.querySelector('.rt-toggle') && (stream.querySelector('.rt-toggle').textContent = '收起 ▴');
+    }, 200);
+
+    setTimeout(()=>{
+      addCard(`
+        <div class="card">
+          <div class="c-head">
+            <div><div class="c-kicker">洞察分析 · Insight</div><div class="c-title">Task 逾期成因分析</div></div>
+            <span class="c-type purple">insight</span>
+          </div>
+          <div class="c-body">
+            <div class="insight-body">
+              城管局逾期率（28.3%）显著高于均值，结合
+              <span class="insight-cite ont">本体</span>
+              <code style="font-size:10px;background:rgba(181,122,78,.05);padding:1px 4px;border-radius:3px">逾期判定规则</code>——
+              当 <code style="font-size:10px;background:rgba(181,122,78,.05);padding:1px 4px;border-radius:3px">is_overdue=true</code>
+              且未完成催办动作——推断主要成因为<b>催办流程缺失</b>。
+              <br><br>
+              <span class="insight-cite rag">RAG</span> 《业务规则手册 P.12》：
+              「多单位协同任务，催办应在截止前 3 个工作日触发」，
+              而城管局催办触发率仅 <b>41%</b>，远低于标准。
+              <br><br>
+              <span class="insight-cite rag">RAG</span> 《指标口径说明 P.3》逾期率基准为 <b>15%</b>，
+              城管局超出 <b>13.3pp</b>，属需干预的异常区间。
+            </div>
+            <div class="insight-sources">
+              <div class="insight-src-label">引用来源</div>
+              <div class="insight-src-item"><span class="src-badge ont">本体</span>逾期判定规则 · Task.is_overdue + 催办动作</div>
+              <div class="insight-src-item"><span class="src-badge rag">RAG</span>业务规则手册 P.12 · 催办触发时机</div>
+              <div class="insight-src-item"><span class="src-badge rag">RAG</span>指标口径说明 P.3 · 逾期率基准</div>
+              <div class="insight-src-item"><span class="src-badge data">数据</span>pg_prod.tasks · 近 30 天 · 城管局 68 条</div>
+            </div>
+          </div>
+          <div class="c-actions">
+            <button class="btn primary" onclick="saveInsight(this)">保存洞察</button>
+            <button class="btn" onclick="fireQuery('report')">▤ 生成报告</button>
+            <button class="btn" onclick="toast('继续追问…')">继续追问</button>
+          </div>
+        </div>`);
+      addCitation('本体', 'ont', '逾期判定规则 · 催办动作链路');
+      addCitation('RAG', 'rag', '业务规则手册 P.12');
+      addCitation('RAG', 'rag', '指标口径说明 P.3');
+      scrollDown();
+    }, 400);
+  });
+}
+
+function saveInsight(btn){
+  btn.textContent = '已保存 ✓'; btn.disabled = true;
+  S.insights.push('Task 逾期成因分析');
+  const ic = document.getElementById('insightCount');
+  ic.style.display = 'inline-block';
+  ic.textContent = S.insights.length + ' 条洞察';
+  enableReport();
+  toast('洞察已保存，可生成报告');
+}
+
+function handleReport(){
+  addSender('ai');
+  const msgDiv = document.createElement('div');
+  msgDiv.className = 'ai-msg';
+  msgDiv.innerHTML = `报告已生成，包含数据分析、根因推断与建议行动。<br>
+    <button class="btn primary" style="margin-top:10px;font-size:12px" onclick="openReportReader()">查看完整报告 →</button>`;
+  document.querySelector('.card-stream').appendChild(msgDiv);
+  scrollDown();
+}
+
+function openReportReader(){
+  document.getElementById('reportReader')?.remove();
+  const reader = document.createElement('div');
+  reader.className = 'report-reader';
+  reader.id = 'reportReader';
+  reader.innerHTML = `
+    <div class="report-reader-bar">
+      <button class="report-reader-back" onclick="closeReportReader()">← 返回对话</button>
+      <span class="report-reader-title">Task 管理逾期专题分析报告</span>
+      <div class="report-reader-badges">
+        <span style="font-size:9px;font-weight:900;padding:2px 8px;border-radius:5px;background:var(--green2);color:var(--green)">本体 ×1</span>
+        <span style="font-size:9px;font-weight:900;padding:2px 8px;border-radius:5px;background:var(--purple-soft);color:var(--purple)">RAG ×2</span>
+        <span style="font-size:9px;font-weight:900;padding:2px 8px;border-radius:5px;background:var(--blue-soft);color:var(--blue)">数据 ×1</span>
+        <button class="btn" style="font-size:11px;padding:4px 12px" onclick="toast('报告已导出为 PDF')">导出 PDF</button>
+        <button class="btn" style="font-size:11px;padding:4px 12px" onclick="toast('分享链接已复制')">分享</button>
+      </div>
+    </div>
+    <div class="report-reader-body">
+      <nav class="report-toc" id="reportToc">
+        <div class="toc-label">目录</div>
+        <a class="toc-item active" onclick="scrollToSection('s-exec')">执行摘要</a>
+        <a class="toc-item" onclick="scrollToSection('s-problem')">问题描述</a>
+        <a class="toc-item" onclick="scrollToSection('s-data')">数据分析</a>
+        <a class="toc-item" onclick="scrollToSection('s-drilldown')">下钻分析 · 城管局</a>
+        <a class="toc-item" onclick="scrollToSection('s-root')">根因推断</a>
+        <a class="toc-item" onclick="scrollToSection('s-rec')">建议行动</a>
+        <hr class="toc-divider">
+        <a class="toc-item" onclick="scrollToSection('s-cite')">引用说明</a>
+      </nav>
+
+      <div class="report-doc" id="reportDocScroll" onscroll="updateToc()">
+        <div class="report-doc-inner">
+          <h1>Task 管理逾期专题分析报告</h1>
+          <div class="doc-sub">
+            <span>生成时间：2026-06-20 14:32</span>
+            <span>来源：AI 洞察 · 认知对话</span>
+            <span>版本：v0.1 · 福田政务督办</span>
+          </div>
+
+          <h2 id="s-exec">执行摘要</h2>
+          <div class="doc-kpi">
+            <div class="doc-kpi-item warn">
+              <div class="doc-kpi-val">19.2%</div>
+              <div class="doc-kpi-label">近 30 天逾期率</div>
+              <div class="doc-kpi-delta up">↑ +2.1pp 较上月</div>
+            </div>
+            <div class="doc-kpi-item">
+              <div class="doc-kpi-val">247</div>
+              <div class="doc-kpi-label">逾期 Task 总数</div>
+              <div class="doc-kpi-delta up">共 1,284 条</div>
+            </div>
+            <div class="doc-kpi-item warn">
+              <div class="doc-kpi-val">4.7天</div>
+              <div class="doc-kpi-label">平均逾期时长</div>
+              <div class="doc-kpi-delta up">城管局 6.2 天最高</div>
+            </div>
+          </div>
+          <div class="doc-callout">
+            <b>核心判断：</b>逾期率已超 15% 警戒线，持续 3 周上升趋势。首因为催办触发机制失效——城管局催办触发率仅 41%，远低于规则要求的 3 工作日前触发标准。建议立即触发存量催办并启动规则修复。
+          </div>
+
+          <hr class="doc-divider">
+          <h2 id="s-problem">问题描述</h2>
+          <p>本次分析来源于业务团队提问："<b>近期 Task 逾期情况如何？主要集中在哪些单位？</b>"。系统通过本体 Task.is_overdue 逾期判定规则，结合 pg_prod.tasks 数据库近 30 天记录，产出本报告。</p>
+          <p>分析目标：</p>
+          <ul>
+            <li>量化近 30 天总体逾期率及趋势</li>
+            <li>识别高逾期异常单位</li>
+            <li>定位根因（流程缺失 / 规则未执行 / 资源不足）</li>
+            <li>提出可落地的行动建议</li>
+          </ul>
+
+          <hr class="doc-divider">
+          <h2 id="s-data">数据分析</h2>
+          <h3>1. 整体逾期率趋势（近 6 周）</h3>
+          <table>
+            <thead><tr><th>周次</th><th>Task 总数</th><th>逾期数</th><th>逾期率</th><th>环比变化</th></tr></thead>
+            <tbody>
+              <tr><td>W1</td><td>198</td><td>31</td><td>15.7%</td><td>—</td></tr>
+              <tr><td>W2</td><td>210</td><td>34</td><td>16.2%</td><td class="doc-kpi-delta up" style="color:var(--red)">+0.5pp</td></tr>
+              <tr><td>W3</td><td>215</td><td>36</td><td>16.7%</td><td style="color:var(--red)">+0.5pp</td></tr>
+              <tr><td>W4</td><td>222</td><td>40</td><td>18.0%</td><td style="color:var(--red)">+1.3pp</td></tr>
+              <tr><td>W5</td><td>218</td><td>42</td><td>19.3%</td><td style="color:var(--red)">+1.3pp</td></tr>
+              <tr class="highlight-row"><td>W6（本周）</td><td>221</td><td>64</td><td>29.0%</td><td>+9.7pp ⚠</td></tr>
+            </tbody>
+          </table>
+          <p>W6 逾期率出现突跳，主要由城管局集中逾期推动。</p>
+
+          <h3>2. 各单位逾期率对比</h3>
+          <table>
+            <thead><tr><th>单位</th><th>Task 数</th><th>逾期数</th><th>逾期率</th><th>催办触发率</th></tr></thead>
+            <tbody>
+              <tr class="highlight-row"><td>城管局</td><td>127</td><td>36</td><td>28.3%</td><td>41%</td></tr>
+              <tr><td>民政局</td><td>98</td><td>14</td><td>14.3%</td><td>72%</td></tr>
+              <tr><td>交通局</td><td>112</td><td>19</td><td>17.0%</td><td>68%</td></tr>
+              <tr><td>卫健委</td><td>89</td><td>11</td><td>12.4%</td><td>81%</td></tr>
+              <tr><td>教育局</td><td>76</td><td>9</td><td>11.8%</td><td>79%</td></tr>
+            </tbody>
+          </table>
+          <p>催办触发率与逾期率呈显著负相关：触发率低的单位逾期率更高。城管局催办触发率仅 41% 为最低值，与其 28.3% 逾期率直接关联。</p>
+
+          <hr class="doc-divider">
+          <h2 id="s-drilldown">下钻分析 · 城管局</h2>
+          <p>对城管局 36 条逾期 Task 进行细化分析：</p>
+          <ul>
+            <li>无催办记录的逾期任务：<b>21 条</b>（58%）—— 系统未触发，也未手动催办</li>
+            <li>有催办但响应超时：<b>9 条</b>（25%）—— 催办已发出，承办方未响应</li>
+            <li>任务本身超期分配（立项时截止日已过）：<b>6 条</b>（17%）</li>
+          </ul>
+          <div class="doc-callout">
+            <b>本体规则核对：</b>根据"业务规则手册 P.12"，催办应在截止日前 3 个工作日触发。城管局 21 条无催办任务中，19 条满足触发条件但系统未执行——属于<b>规则执行缺口</b>，非规则本身设计问题。
+          </div>
+
+          <hr class="doc-divider">
+          <h2 id="s-root">根因推断</h2>
+          <p>基于数据分析与本体规则比对，推断以下根因（置信度由高到低）：</p>
+          <ul>
+            <li><b>根因 1（置信 0.91）：催办触发逻辑存在条件漏洞。</b>城管局任务存在大量"多单位协同"类型，该类任务截止日计算逻辑与单位任务不同，导致 3 工作日前触发条件计算错误，系统未调用催办 Action。</li>
+            <li><b>根因 2（置信 0.74）：城管局承办方响应 SLA 未绑定到任务流。</b>9 条催办已发出但无响应的任务，均无自动升级规则，催办后无追踪节点，形成盲区。</li>
+            <li><b>根因 3（置信 0.62）：立项环节截止日校验缺失。</b>6 条超期分配任务，立项时未做截止日有效性校验，直接创建了不可达任务。</li>
+          </ul>
+
+          <hr class="doc-divider">
+          <h2 id="s-rec">建议行动</h2>
+          <table>
+            <thead><tr><th>#</th><th>行动</th><th>本体操作</th><th>优先级</th><th>负责方</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>对城管局 21 条无催办逾期任务立即手动触发催办</td><td>执行本体 Action: 催办</td><td style="color:var(--red);font-weight:900">P0</td><td>城管局督办员</td></tr>
+              <tr><td>2</td><td>修复多单位协同任务截止日计算规则</td><td>更新逾期判定规则 scope</td><td style="color:var(--red);font-weight:900">P0</td><td>FDE + 开发</td></tr>
+              <tr><td>3</td><td>为催办后无响应 Task 增加 48h 自动升级节点</td><td>新增 Action: 升级督办</td><td style="color:var(--gold);font-weight:900">P1</td><td>FDE</td></tr>
+              <tr><td>4</td><td>立项时校验截止日 ≥ 今日 + 1 工作日</td><td>新增创建前置约束</td><td style="color:var(--gold);font-weight:900">P1</td><td>FDE + 开发</td></tr>
+              <tr><td>5</td><td>下月复查城管局逾期率，目标降至 20% 以下</td><td>—</td><td style="color:var(--muted);font-weight:700">P2</td><td>督办团队</td></tr>
+            </tbody>
+          </table>
+
+          <hr class="doc-divider">
+          <h2 id="s-cite">引用说明</h2>
+          <p>本报告基于以下数据与知识来源：</p>
+          <ul>
+            <li>【本体】逾期判定规则 · Task.is_overdue（v1.3）+ 催办 Action 链路定义</li>
+            <li>【RAG】业务规则手册 P.12 · 催办触发时机（福田政务督办规范 v2024）</li>
+            <li>【RAG】指标口径说明 P.3 · 逾期率基准定义（15% 警戒线出处）</li>
+            <li>【数据】pg_prod.tasks · 2026-05-21 至 2026-06-20 · 查询时间 2026-06-20 14:30</li>
+          </ul>
+        </div>
+      </div>
+
+      <aside class="report-sources">
+        <div class="rs-label">知识来源</div>
+        <div class="rs-item" onclick="toast('跳转本体中枢 · 逾期判定规则')">
+          <div class="rs-item-badge" style="background:var(--green2);color:var(--green)">本体</div>
+          <div class="rs-item-name">逾期判定规则 v1.3</div>
+          <div class="rs-item-meta">Task.is_overdue · 催办 Action 链路</div>
+          <div class="rs-item-link">查看本体 ↗</div>
+        </div>
+        <div class="rs-item" onclick="toast('打开 业务规则手册.pdf · P.12')">
+          <div class="rs-item-badge" style="background:var(--purple-soft);color:var(--purple)">RAG</div>
+          <div class="rs-item-name">业务规则手册 P.12</div>
+          <div class="rs-item-meta">催办触发时机 · 3 工作日前</div>
+          <div class="rs-item-link">打开文档 ↗</div>
+        </div>
+        <div class="rs-item" onclick="toast('打开 指标口径说明.docx · P.3')">
+          <div class="rs-item-badge" style="background:var(--purple-soft);color:var(--purple)">RAG</div>
+          <div class="rs-item-name">指标口径说明 P.3</div>
+          <div class="rs-item-meta">逾期率基准 15% 警戒线</div>
+          <div class="rs-item-link">打开文档 ↗</div>
+        </div>
+        <div class="rs-item" onclick="handleOverdueQuery()">
+          <div class="rs-item-badge" style="background:var(--blue-soft);color:var(--blue)">数据</div>
+          <div class="rs-item-name">pg_prod.tasks</div>
+          <div class="rs-item-meta">近 30 天 · 1,284 条 · 逾期 247</div>
+          <div class="rs-item-link">重新查询 ↗</div>
+        </div>
+        <div class="rs-export-group">
+          <button class="btn primary" style="font-size:11px" onclick="toast('报告已导出为 PDF')">导出 PDF</button>
+          <button class="btn" style="font-size:11px" onclick="toast('分享链接已复制')">复制分享链接</button>
+          <button class="btn" style="font-size:11px" onclick="toast('已发送至邮箱')">发送邮件</button>
+        </div>
+      </aside>
+    </div>`;
+
+  document.body.appendChild(reader);
+
+  // TOC scroll tracking
+  const sections = ['s-exec','s-problem','s-data','s-drilldown','s-root','s-rec','s-cite'];
+  window._tocSections = sections;
+}
+
+function scrollToSection(id){
+  const doc = document.getElementById('reportDocScroll');
+  const el = document.getElementById(id);
+  if(doc && el) doc.scrollTop = el.offsetTop - 20;
+  updateToc(id);
+}
+
+function updateToc(forcedId){
+  const doc = document.getElementById('reportDocScroll');
+  const toc = document.getElementById('reportToc');
+  if(!doc || !toc) return;
+  const sections = window._tocSections || [];
+  let activeId = forcedId;
+  if(!activeId){
+    let closest = 0;
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if(el && el.offsetTop - 40 <= doc.scrollTop) closest = id;
+    });
+    activeId = closest || sections[0];
+  }
+  toc.querySelectorAll('.toc-item').forEach(a => {
+    const matches = a.getAttribute('onclick')?.includes(activeId);
+    a.classList.toggle('active', !!matches);
+  });
+}
+
+function closeReportReader(){
+  document.getElementById('reportReader')?.remove();
+}
+
+// Initial ks-item state (on = enabled)
+document.querySelectorAll('.ks-item.on').forEach(el => {});
+</script>
+</body>
+</html>

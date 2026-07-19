@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>记住这条判断 — Cognitive</title>
+<style>
+:root{--green:#B57A4E;--ink:#2E2E2E;--muted:#6E6862;--faint:#8A847C;--paper:#FFFFFF;--sand:#FAF9F6;--line:#E5DFD7;--red:#C76B5B;--good:#4E8C6A}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:radial-gradient(circle at 14% 8%,rgba(181,122,78,.10),transparent 30%),radial-gradient(circle at 82% 2%,rgba(166,106,46,.08),transparent 32%),var(--sand);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;display:flex;align-items:center;justify-content:center;padding:40px 20px}
+.wrap{width:100%;max-width:560px}
+.kicker{text-align:center;font-size:12px;color:var(--muted);margin-bottom:14px}
+.kicker b{color:var(--green)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 42px rgba(0,0,0,.14);padding:30px 30px 26px}
+.q{font-size:13px;color:var(--muted);margin-bottom:16px}
+.change{background:var(--sand);border:1px solid var(--line);border-radius:16px;padding:20px;text-align:center;margin-bottom:22px}
+.matter{font-size:17px;font-weight:800;color:var(--ink);margin-bottom:14px}
+.flow{display:flex;align-items:center;justify-content:center;gap:16px;font-size:15px;font-weight:800}
+.from{color:var(--red);text-decoration:line-through;text-decoration-thickness:2px}
+.arrow{color:var(--green);font-size:20px}
+.to{color:var(--good)}
+.ask{font-size:15px;font-weight:800;margin-bottom:10px}
+.rule-label{font-size:11px;color:var(--faint);margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.rule-label .ai{background:rgba(181,122,78,.14);color:var(--green);font-size:10px;font-weight:800;border-radius:6px;padding:2px 7px}
+.rule{width:100%;border:1px solid var(--line);border-radius:14px;background:var(--sand);color:var(--ink);font-size:15px;line-height:1.7;padding:14px 16px;resize:none;font-family:inherit;min-height:80px}
+.rule:focus{outline:0;border-color:var(--green);background:#fff}
+.hint{font-size:11px;color:var(--faint);margin-top:7px}
+.actions{display:flex;gap:12px;margin-top:22px}
+.btn{flex:1;border-radius:14px;font-weight:850;font-size:15px;padding:15px;cursor:pointer;border:1px solid var(--line);transition:.12s}
+.btn.yes{background:linear-gradient(135deg,#B57A4E,#A66A2E);border-color:transparent;color:#fff}
+.btn.yes:hover{filter:brightness(1.06)}
+.btn.once{background:#fff;color:var(--muted)}
+.btn.once:hover{background:var(--sand)}
+.done{display:none;text-align:center;padding:20px 0}
+.done .tick{font-size:40px;color:var(--good);margin-bottom:10px}
+.done .dtitle{font-size:17px;font-weight:800;margin-bottom:8px}
+.done .dsub{font-size:13px;color:var(--muted);line-height:1.7}
+.foot{text-align:center;font-size:11px;color:var(--faint);margin-top:16px;line-height:1.7}
+.foot a{color:var(--green);font-weight:700}
+</style><link rel="stylesheet" href="cognitive-nav.css">
+<script src="cognitive-nav.js" defer></script>
+<link rel="stylesheet" href="ux-authenticity-guard.css">
+</head>
+<body class="ux-context-pending" data-ux-label="Logic Candidate Confirmation" data-ux-required="logic_candidate_id,evidence_snapshot_id" data-ux-fixture="logic-confirmation-demo" data-ux-direct-copy="确认逻辑必须绑定 Logic Candidate 与 Evidence Snapshot。直接打开页面时不会预装判断、证据、适用边界或确认结果。" data-ux-fixture-copy="判断候选、证据、适用边界和确认结果均为合成交互样例；确认不写入 Repository。" data-ux-return-href="business-map-logic.html" data-ux-return-label="返回 Logic / Policy">
+<div class="wrap">
+  <div class="kicker">福田两办 · 拟办 &nbsp;·&nbsp; <b>第 (五) 条 · 市体育中心片区</b></div>
+
+  <div class="card" id="card">
+    <div class="q">你刚改了这件的分派——</div>
+
+    <div class="change">
+      <div class="matter">“改建为临时停车场”</div>
+      <div class="flow">
+        <span class="from">交通局</span>
+        <span class="arrow">→</span>
+        <span class="to">文体局</span>
+      </div>
+    </div>
+
+    <div class="ask">要不要让平台记住，以后自动这么分？</div>
+    <div class="rule-label"><span class="ai">AI 替你拟</span> 不对就改两个字：</div>
+    <textarea class="rule" id="rule">以后“配套建设、为场馆服务的停车场”，都归文体局；只有“道路停车秩序、停车场审批”才归交通局。</textarea>
+    <div class="hint">依据这次来文那句“改建为临时停车场，为市体育中心体育场和体育馆同时开放运营提供必要条件”。</div>
+
+    <div class="actions">
+      <button class="btn yes" onclick="confirmYes()">对，以后都这样</button>
+      <button class="btn once" onclick="confirmOnce()">就这一件，别记</button>
+    </div>
+  </div>
+
+  <div class="card done" id="done">
+    <div class="tick">✓</div>
+    <div class="dtitle" id="dtitle">记住了</div>
+    <div class="dsub" id="dsub">下次再遇到“配套服务场馆的停车场”，平台会自动归文体局，先出候选给你过一眼，不用再手改。<br><br>这条现在是<b>「待验证」</b>——跑对几件后，你可以把它升成「已固化」。</div>
+  </div>
+
+  <div class="foot">
+    你只填了一句话、点了一下。<br>
+    背后那 15 项设置（怎么裁、优先级、证据、留痕…）平台自动填好了 —— <a href="create-logic.html">看后台底座 ↗</a>
+  </div>
+</div>
+
+<script>
+function confirmYes(){
+  document.getElementById('card').style.display='none';
+  var d=document.getElementById('done');d.style.display='block';
+}
+function confirmOnce(){
+  document.getElementById('card').style.display='none';
+  var d=document.getElementById('done');d.style.display='block';
+  document.getElementById('dtitle').textContent='好，只改这一件';
+  document.getElementById('dsub').innerHTML='这次按你改的归文体局，但<b>不记成规则</b>。下次同类的还会来问你。';
+}
+</script>
+<script src="ux-authenticity-guard.js"></script></body></html>

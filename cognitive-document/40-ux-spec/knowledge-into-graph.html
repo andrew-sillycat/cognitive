@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>知识加工 — Cognitive</title>
+<link rel="stylesheet" href="cognitive-nav.css">
+<style>
+:root{--ink:#2f2b27;--muted:#756e67;--faint:#9a9289;--bg:#f8f6f2;--card:#fff;--line:#e4ded6;--brand:#b57649;--brand2:#925b35;--green:#46715a;--amber:#a66a2e;--red:#b95f54;--violet:#7966a7;--blue:#536f91;--shadow:0 12px 34px rgba(69,49,34,.08)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;color:var(--ink);background:var(--bg)}
+button,input,select{font:inherit}.page{min-height:100vh;padding:14px 22px 42px}.topbar{display:flex;align-items:center;gap:18px;height:48px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(248,246,242,.96);backdrop-filter:blur(14px);z-index:10}.title{font:700 19px Georgia,serif;white-space:nowrap}.tabs{display:flex;align-self:stretch}.tab{border:0;background:none;padding:0 14px;color:var(--muted);font-weight:750;font-size:13px;cursor:pointer;border-bottom:2px solid transparent}.tab:hover,.tab.active{color:var(--brand2);border-bottom-color:var(--brand)}.top-actions{margin-left:auto;display:flex;gap:8px}.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:7px 11px;border-radius:7px;font-size:12px;font-weight:750;cursor:pointer}.btn:hover{border-color:var(--brand);color:var(--brand2)}.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}.btn.primary:hover{background:var(--brand2);color:#fff}.btn.ghost{background:transparent}.btn.small{padding:5px 8px;font-size:11px}
+.view{display:none}.view.active{display:block}.toolbar{display:flex;align-items:center;gap:8px;padding:12px 0 10px}.search{width:280px;border:1px solid var(--line);background:#fff;border-radius:7px;padding:8px 10px;font-size:12px;outline:none}.search:focus,select:focus{border-color:var(--brand)}select{border:1px solid var(--line);background:#fff;border-radius:7px;padding:7px 9px;color:var(--muted);font-size:12px}.hint{margin-left:auto;color:var(--faint);font-size:11px}
+.summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:4px 0 12px}.metric{border:1px solid var(--line);background:rgba(255,255,255,.55);padding:10px 12px;border-radius:9px}.metric b{font:700 21px Georgia,serif}.metric span{display:block;color:var(--faint);font-size:10px;margin-top:2px}
+.table-wrap{border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}table{width:100%;border-collapse:collapse}th{text-align:left;padding:9px 12px;background:#f2eee8;color:var(--faint);font-size:10px;letter-spacing:.04em}td{padding:11px 12px;border-top:1px solid #eee9e3;font-size:12px;vertical-align:middle}tbody tr{cursor:pointer}tbody tr:hover{background:#fcfaf7}.name{font-weight:800}.sub{color:var(--faint);font-size:10px;margin-top:3px}.badge,.product{display:inline-flex;align-items:center;border-radius:4px;padding:3px 6px;font-size:9px;font-weight:800;margin:1px 2px 1px 0}.badge.structured{color:var(--blue);background:#edf2f7}.badge.document{color:var(--violet);background:#f1eef8}.badge.active{color:var(--green);background:#edf5f0}.badge.draft{color:var(--amber);background:#faf1e7}.badge.error{color:var(--red);background:#faecea}.product{color:var(--brand2);background:#f6eee8}.product.fact{color:var(--green);background:#edf5f0}.product.semantic{color:var(--violet);background:#f1eef8}.product.evidence{color:#6e675f;background:#f0eeeb}.row-actions{display:flex;justify-content:flex-end;gap:4px}.pagination{display:flex;align-items:center;justify-content:flex-end;gap:6px;padding:10px 2px;color:var(--faint);font-size:11px}.pagebtn{border:1px solid var(--line);background:#fff;border-radius:5px;padding:4px 8px;color:var(--muted)}
+.drawer-mask{display:none;position:fixed;inset:0;background:rgba(42,35,29,.25);z-index:110}.drawer-mask.open{display:block}.drawer{position:fixed;right:0;top:0;bottom:0;width:640px;max-width:94vw;background:#fff;z-index:111;box-shadow:-14px 0 40px rgba(44,31,22,.15);transform:translateX(101%);transition:.2s;overflow:auto}.drawer.open{transform:none}.drawer-head{position:sticky;top:0;background:#fff;z-index:2;display:flex;align-items:flex-start;padding:18px 20px;border-bottom:1px solid var(--line)}.drawer-head h2{font:700 20px Georgia,serif;margin:0}.drawer-head p{margin:4px 0 0;color:var(--muted);font-size:11px}.close{margin-left:auto;border:0;background:none;font-size:24px;color:var(--faint);cursor:pointer}.drawer-body{padding:18px 20px}.section{margin-bottom:20px}.section-title{font-size:11px;font-weight:900;color:var(--faint);letter-spacing:.06em;margin-bottom:9px}.kv{display:grid;grid-template-columns:88px 1fr;gap:8px 12px;font-size:12px}.kv span{color:var(--faint)}
+.pipeline{border:1px solid var(--line);border-radius:10px;padding:14px;background:#fbfaf8;overflow:auto}.flow{display:flex;align-items:center;gap:7px;min-width:870px}.node{width:112px;min-height:68px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:9px}.node b{display:block;font-size:11px}.node small{display:block;font-size:9px;color:var(--faint);line-height:1.45;margin-top:4px}.node.shared{border-top:3px solid var(--brand)}.node.fact{border-top:3px solid var(--green)}.node.semantic{border-top:3px solid var(--violet)}.arrow{color:#b9b0a7}.branch{display:flex;flex-direction:column;gap:8px}.branch-row{display:flex;align-items:center;gap:7px}.gate{border:1px dashed var(--amber);background:#fffaf4}.legend{display:flex;gap:14px;margin-top:10px;color:var(--faint);font-size:10px}.dot{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:4px}.stage-list{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stage{border:1px solid var(--line);border-radius:8px;padding:10px;background:#fff}.stage-top{display:flex;align-items:center;gap:7px}.stage-num{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:#f2e8df;color:var(--brand2);font-size:9px;font-weight:900}.stage b{font-size:11px}.stage p{margin:6px 0 0;font-size:10px;color:var(--muted);line-height:1.55}.stage .ok{float:right;color:var(--green)}
+.project-contract{border:1px solid #d8c8b9;border-radius:10px;background:linear-gradient(135deg,#fcf8f3,#fff);padding:13px 14px}.contract-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}.contract-item small{display:block;color:var(--faint);font-size:9px;font-weight:850;letter-spacing:.04em;margin-bottom:4px}.contract-item b{font-size:11px;line-height:1.5}.ontology-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}.ontology-tags i{font-style:normal;font-size:9px;padding:3px 6px;border-radius:4px;background:#f1ece6;color:var(--brand2);font-weight:800}.scope-alert{margin-top:10px;padding:7px 9px;border-left:3px solid var(--red);background:#fcf2f0;color:var(--muted);font-size:10px}.corpus-layout{display:grid;grid-template-columns:1fr 1.15fr;gap:10px}.corpus-funnel{border:1px solid var(--line);border-radius:9px;padding:11px;background:#fbfaf8}.funnel-row{display:grid;grid-template-columns:1fr 52px;gap:8px;align-items:center;padding:6px 0;border-top:1px solid #eee9e3;font-size:10px}.funnel-row:first-child{border-top:0}.funnel-row span{color:var(--muted)}.funnel-row b{text-align:right;font:700 15px Georgia,serif}.funnel-row.final{color:var(--green);font-weight:800}.corpus-rules{border:1px solid var(--line);border-radius:9px;padding:11px;background:#fff}.rule-row{display:grid;grid-template-columns:76px 1fr;gap:8px;padding:6px 0;border-top:1px solid #eee9e3;font-size:10px}.rule-row:first-child{border-top:0}.rule-row span{color:var(--faint)}.rule-row b{line-height:1.5}.strategy-table{width:100%;border-collapse:collapse}.strategy-table th{background:#f4f0eb}.strategy-table td,.strategy-table th{padding:7px 8px;font-size:9px;line-height:1.45}.strategy-table td{vertical-align:top}.strategy-table tbody tr{cursor:default}.strategy-table tbody tr:hover{background:transparent}.stage-workbench{display:flex;flex-direction:column;gap:8px}.stage-detail{display:grid;grid-template-columns:42px 132px 1fr 150px 74px;gap:10px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:9px 10px;background:#fff}.stage-detail .no{width:29px;height:29px;border-radius:50%;background:#f3e9e0;color:var(--brand2);display:grid;place-items:center;font-size:10px;font-weight:900}.stage-detail h4{font-size:11px;margin:0}.stage-detail h4 small{display:block;font-size:9px;color:var(--faint);font-weight:500;margin-top:3px}.stage-io{font-size:9px;color:var(--muted);line-height:1.55}.stage-io b{color:var(--ink)}.stage-gate{font-size:9px;padding:6px 7px;border-left:2px solid var(--green);background:#f3f8f5;color:var(--muted);line-height:1.45}.stage-gate.warn{border-color:var(--amber);background:#fff8ef}.stage-action{text-align:right}.stage-action button{border:0;background:none;color:var(--brand2);font-size:9px;font-weight:850;cursor:pointer}.corpus-principle{display:flex;gap:8px;align-items:flex-start;padding:9px 11px;border-radius:8px;background:#f6f1eb;color:var(--muted);font-size:10px;line-height:1.6}.corpus-principle b{color:var(--ink)}
+.runs{display:grid;grid-template-columns:1.3fr .7fr;gap:12px;margin-top:12px}.panel{border:1px solid var(--line);border-radius:10px;background:#fff;padding:14px}.panel h3{font-size:12px;margin:0 0 10px}.run-item{display:grid;grid-template-columns:100px 1fr 76px;gap:10px;padding:9px 0;border-top:1px solid #eee9e3;font-size:11px}.run-item:first-of-type{border-top:0}.bar{height:5px;background:#eee9e3;border-radius:5px;overflow:hidden;margin-top:5px}.bar i{display:block;height:100%;background:var(--green)}.review-grid{display:grid;grid-template-columns:1fr 330px;gap:12px;padding-top:12px}.candidate{border:1px solid var(--line);border-radius:8px;background:#fff;padding:12px;margin-bottom:8px}.candidate-head{display:flex;gap:8px;align-items:center}.candidate-head b{font-size:12px}.confidence{margin-left:auto;color:var(--amber);font-weight:800;font-size:11px}.evidence{margin-top:8px;border-left:3px solid var(--brand);background:#faf7f3;padding:8px 10px;font-size:10px;color:var(--muted);line-height:1.6}.candidate-actions{display:flex;gap:6px;margin-top:9px}.view-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding-top:12px}.view-card{border:1px solid var(--line);border-radius:10px;background:#fff;padding:18px;min-height:170px}.view-card .icon{font-size:25px;color:var(--brand)}.view-card h3{font:700 17px Georgia,serif;margin:12px 0 6px}.view-card p{color:var(--muted);font-size:11px;line-height:1.7}.view-card ul{padding-left:16px;color:var(--muted);font-size:10px;line-height:1.8}
+.modal-mask{display:none;position:fixed;inset:0;background:rgba(42,35,29,.35);z-index:120;align-items:center;justify-content:center}.modal-mask.open{display:flex}.modal{width:760px;max-width:94vw;max-height:90vh;overflow:auto;background:#fff;border-radius:13px;box-shadow:var(--shadow)}.modal-head{display:flex;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line)}.modal-head h2{font:700 19px Georgia,serif;margin:0}.modal-body{padding:18px}.steps{display:flex;gap:5px;margin-bottom:16px}.step{flex:1;background:#eee9e3;height:3px}.step.active{background:var(--brand)}.choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.choice{border:2px solid var(--line);border-radius:10px;padding:16px;cursor:pointer;background:#fff}.choice:hover,.choice.selected{border-color:var(--brand);background:#fcf7f2}.choice h3{margin:0 0 5px;font-size:14px}.choice p{margin:0;color:var(--muted);font-size:11px;line-height:1.6}.field{margin:13px 0}.field label{display:block;font-size:11px;font-weight:800;margin-bottom:6px}.field input,.field select{width:100%;border:1px solid var(--line);border-radius:7px;padding:8px}.outputs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.output{display:flex;align-items:flex-start;gap:8px;border:1px solid var(--line);border-radius:8px;padding:10px}.output input{width:auto;margin-top:2px;accent-color:var(--brand)}.output b{display:block;font-size:11px}.output small{display:block;color:var(--faint);font-size:9px;line-height:1.45;margin-top:3px}.callout{padding:10px 12px;background:#f7f1eb;border-left:3px solid var(--brand);font-size:10px;color:var(--muted);line-height:1.6;margin-top:12px}.modal-foot{display:flex;justify-content:flex-end;gap:8px;padding:13px 18px;border-top:1px solid var(--line)}
+.compact-pipeline-modal{width:620px;max-width:calc(100vw - 32px);max-height:min(76vh,650px);overflow:hidden;display:flex;flex-direction:column;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif}.compact-pipeline-modal .modal-head{min-height:52px;padding:9px 14px;align-items:center}.modal-head-copy{min-width:0;display:flex;flex-direction:column;justify-content:center}.modal-head-copy h2{font-family:inherit;font-size:15px;font-weight:800;line-height:1.3}.modal-head-copy small{display:block;margin-top:2px;color:var(--faint);font-size:9px;line-height:1.35}.compact-pipeline-modal .close{width:30px;height:30px;display:grid;place-items:center;flex:none;margin-left:auto;padding:0;font-size:18px;line-height:1}.compact-pipeline-modal .modal-body{padding:11px 14px;overflow:auto}.quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px 12px;align-items:start}.quick-grid .field{margin:0}.quick-grid .field.full{grid-column:1/-1}.quick-grid .field label{margin-bottom:4px;font-size:10px;line-height:1.3}.quick-grid .field input,.quick-grid .field select{height:31px;padding:6px 8px;font-size:10px;line-height:1.2}.compact-choice-grid{gap:7px;align-items:stretch}.compact-choice-grid .choice{min-height:62px;display:flex;flex-direction:column;justify-content:center;border-width:1px;border-radius:8px;padding:7px 10px}.compact-choice-grid .choice h3{margin:0 0 2px;font-family:inherit;font-size:11px;font-weight:800;line-height:1.3}.compact-choice-grid .choice p{font-size:9px;line-height:1.4}.compact-choice-grid .choice.selected{box-shadow:inset 0 0 0 1px var(--brand)}.compact-scope{min-height:31px;padding:5px 7px;border:1px solid var(--line);border-radius:7px;background:#fbfaf8}.compact-scope .ontology-tags{margin:0}.compact-scope .ontology-tags i{font-size:8px;padding:2px 5px}.build-next{grid-column:1/-1;min-height:34px;display:flex;align-items:center;gap:8px;padding:6px 9px;border-radius:7px;background:#f6f1eb;color:var(--muted);font-size:9px;line-height:1.4}.build-next b{color:var(--ink);white-space:nowrap}.compact-pipeline-modal .modal-foot{min-height:47px;align-items:center;padding:8px 14px}.compact-pipeline-modal .modal-foot .btn{min-height:30px;padding:5px 10px;font-size:10px;line-height:1.2}
+@media(max-width:1100px){.summary{grid-template-columns:repeat(2,1fr)}.stage-list{grid-template-columns:repeat(2,1fr)}.review-grid,.runs,.corpus-layout{grid-template-columns:1fr}.stage-detail{grid-template-columns:36px 120px 1fr}.stage-gate{grid-column:3}.stage-action{grid-column:3;text-align:left}}@media(max-width:760px){.page{padding:10px}.tabs{overflow:auto}.tab{padding:0 9px}.summary,.choice-grid,.outputs,.view-cards,.contract-grid,.quick-grid{grid-template-columns:1fr}.quick-grid .field.full,.build-next{grid-column:1}.hint{display:none}.compact-pipeline-modal{max-height:84vh}}
+.fixture-ribbon{display:flex;align-items:center;gap:8px;margin:12px 0 2px;padding:8px 11px;border:1px solid rgba(166,106,46,.24);border-radius:8px;background:#fff8ef;color:var(--amber);font-size:10px}.fixture-ribbon b{font-size:9px;letter-spacing:.08em}
+</style>
+<script src="cognitive-nav.js" defer></script>
+</head>
+<body>
+<main class="page">
+  <div class="fixture-ribbon"><b>可编辑样例</b><span>以下管线用于体验真实操作；可以打开、拖拽算子、编辑配置、试跑和继续保存为新草稿。</span></div>
+  <header class="topbar">
+    <div class="title">知识加工</div>
+    <nav class="tabs" aria-label="知识加工视图">
+      <button class="tab active" data-view="pipelines">构建管线</button>
+      <button class="tab" data-view="runs">运行批次</button>
+      <button class="tab" data-view="review">结果审查 <span class="badge draft">26</span></button>
+      <button class="tab" data-view="views">知识视图</button>
+    </nav>
+    <div class="top-actions"><button class="btn primary" id="newPipeline">+ 新建构建管线</button></div>
+  </header>
+
+  <section class="view active" id="pipelines">
+    <div class="toolbar">
+      <input class="search" id="pipelineSearch" placeholder="搜索管线、业务资源或目标本体…">
+      <select id="typeFilter"><option value="all">全部来源</option><option value="structured">结构化映射</option><option value="document">文档加工</option></select>
+      <select><option>全部状态</option><option>运行中</option><option>草稿</option><option>异常</option></select>
+      <span class="hint">管线是可复用定义；一次执行称为运行批次</span>
+    </div>
+    <div class="summary">
+      <div class="metric"><b>6</b><span>构建管线</span></div><div class="metric"><b>3</b><span>结构化映射</span></div><div class="metric"><b>3</b><span>文档知识加工</span></div><div class="metric"><b>26</b><span>待审实体 / 关系</span></div>
+    </div>
+    <div class="table-wrap">
+      <table><thead><tr><th>构建管线</th><th>来源方式</th><th>知识产物</th><th>版本 / 触发</th><th>最近运行</th><th>状态</th><th></th></tr></thead>
+      <tbody id="pipelineRows">
+        <tr data-type="structured" data-name="福田 OA 公文实例映射" onclick="openStructuredPipeline('oa')"><td><div class="name">福田 OA 公文实例映射</div><div class="sub">福田 OA 公文库 → 公文、组织、事项及确定性关系</div></td><td><span class="badge structured">结构化映射</span></td><td><span class="product fact">正式实例</span><span class="product fact">正式关系</span><span class="product evidence">记录血缘</span></td><td>v1.6 · 每小时增量</td><td>10:26 · 8,214 条</td><td><span class="badge active">运行中</span></td><td><div class="row-actions"><button class="btn small">查看</button></div></td></tr>
+        <tr data-type="document" data-name="福田智库文档知识加工" onclick="openDocumentPipeline('thinktank')"><td><div class="name">福田智库文档知识加工</div><div class="sub">OBS 文档目录 → 候选知识 + GraphRAG 语义网络</div></td><td><span class="badge document">文档加工</span></td><td><span class="product evidence">Chunk</span><span class="product">实体/关系候选</span><span class="product semantic">语义社区</span></td><td>v2.3 · 新文件触发</td><td>09:12 · 10,428 篇</td><td><span class="badge draft">待审查</span></td><td><div class="row-actions"><button class="btn small">查看</button></div></td></tr>
+        <tr data-type="document" data-name="政策法规语义检索" onclick="openDocumentPipeline('policy')"><td><div class="name">政策法规语义检索</div><div class="sub">法规库 → Chunk、实体提及、主题网络</div></td><td><span class="badge document">文档加工</span></td><td><span class="product evidence">Chunk</span><span class="product semantic">语义网络</span></td><td>v1.2 · 每日增量</td><td>昨天 22:10</td><td><span class="badge active">已启用</span></td><td><div class="row-actions"><button class="btn small">查看</button></div></td></tr>
+        <tr data-type="structured" data-name="职责清单关系映射" onclick="openStructuredPipeline('duty')"><td><div class="name">职责清单关系映射</div><div class="sub">职责清单库 → 组织—职责—事项关系</div></td><td><span class="badge structured">结构化映射</span></td><td><span class="product fact">正式关系</span><span class="product evidence">记录血缘</span></td><td>v1.4 · 每日</td><td>失败 · 08:41</td><td><span class="badge error">映射异常</span></td><td><div class="row-actions"><button class="btn small">查看</button></div></td></tr>
+        <tr data-type="document" data-name="联合发文样本抽取" onclick="openDocumentPipeline('joint')"><td><div class="name">联合发文样本抽取</div><div class="sub">历史拟办材料 → 组织提及、主题断言、责任候选</div></td><td><span class="badge document">文档加工</span></td><td><span class="product evidence">Chunk</span><span class="product">关系候选</span></td><td>草稿 v0.8 · 手动</td><td>7 月 14 日</td><td><span class="badge draft">草稿</span></td><td><div class="row-actions"><button class="btn small">查看</button></div></td></tr>
+        <tr data-type="structured" data-name="组织主数据映射" onclick="openStructuredPipeline('org')"><td><div class="name">组织主数据映射</div><div class="sub">统一组织库 → 组织实例、上下级关系、别名</div></td><td><span class="badge structured">结构化映射</span></td><td><span class="product fact">正式实例</span><span class="product fact">层级关系</span></td><td>v2.0 · 每日</td><td>今天 06:00</td><td><span class="badge active">已启用</span></td><td><div class="row-actions"><button class="btn small">查看</button></div></td></tr>
+      </tbody></table>
+    </div>
+    <div class="pagination"><span>共 6 条</span><select><option>10 条/页</option><option>20 条/页</option><option>30 条/页</option></select><button class="pagebtn">‹</button><button class="pagebtn">1</button><button class="pagebtn">›</button></div>
+  </section>
+
+  <section class="view" id="runs">
+    <div class="toolbar"><input class="search" placeholder="搜索 run_id 或管线…"><select><option>全部状态</option><option>运行中</option><option>成功</option><option>失败</option></select><button class="btn">重新运行失败批次</button><span class="hint">每个批次固定来源快照、管线版本和模型版本，可重放</span></div>
+    <div class="runs">
+      <div class="panel"><h3>运行批次</h3>
+        <div class="run-item"><b>run-0716-042</b><span>福田智库文档知识加工<div class="bar"><i style="width:74%"></i></div></span><span class="badge active">运行中 74%</span></div>
+        <div class="run-item"><b>run-0716-041</b><span>福田 OA 公文实例映射<div class="sub">新增 86 · 更新 12 · 跳过 2,103</div></span><span class="badge active">成功</span></div>
+        <div class="run-item"><b>run-0716-040</b><span>职责清单关系映射<div class="sub">字段 duty_scope 无对应本体属性</div></span><span class="badge error">阶段 6 失败</span></div>
+        <div class="run-item"><b>run-0715-119</b><span>政策法规语义检索<div class="sub">新增 1,228 Chunk · 更新 3 个社区</div></span><span class="badge active">成功</span></div>
+      </div>
+      <div class="panel"><h3>当前批次质量</h3><div class="kv"><span>解析成功率</span><b>99.2%</b><span>本体对齐率</span><b>87.4%</b><span>实体消歧冲突</span><b>18</b><span>缺失证据</span><b style="color:var(--red)">0</b><span>待审候选</span><b>26</b><span>正式写入</span><b>尚未执行</b></div><div class="callout">正式实体和关系必须经过质量门禁；Chunk、实体提及和社区可以先进入语义检索层，但仍保留权限与来源约束。</div></div>
+    </div>
+  </section>
+
+  <section class="view" id="review">
+    <div class="toolbar"><select><option>福田智库文档知识加工</option></select><select><option>全部候选</option><option>实体候选</option><option>关系候选</option><option>消歧冲突</option></select><button class="btn">批量通过高置信度项</button><span class="hint">审查的是“能否成为正式知识”，不是 Chunk 是否存在</span></div>
+    <div class="review-grid">
+      <div>
+        <article class="candidate"><div class="candidate-head"><span class="badge document">关系候选</span><b>区住房建设局 — 负责 → 配套设施移交</b><span class="confidence">0.91</span></div><div class="sub">目标本体：组织 — 负责 — 事项 · 与现有关系无冲突</div><div class="evidence">“区住房建设局负责统筹协调公共配套设施建设及移交工作……”<br>来源：福田区部门职责文件.pdf · chunk_0182 · 第 6 页第 12–13 行</div><div class="candidate-actions"><button class="btn primary small">通过并入图</button><button class="btn small">修正</button><button class="btn small">拒绝</button><button class="btn ghost small">查看上下文</button></div></article>
+        <article class="candidate"><div class="candidate-head"><span class="badge document">实体消歧</span><b>“住建局” → 区住房建设局</b><span class="confidence">0.83</span></div><div class="sub">依据：术语别名 + 同文档组织全称 + 辖区约束</div><div class="evidence">候选 1：区住房建设局（0.83） · 候选 2：市住房建设局（0.31）<br>来源：拟办样本 2026-0412.docx · chunk_0007</div><div class="candidate-actions"><button class="btn primary small">确认候选 1</button><button class="btn small">选择其他对象</button><button class="btn small">新增对象</button></div></article>
+      </div>
+      <aside class="panel"><h3>发布门禁</h3><div class="kv"><span>本体类型</span><b>必须匹配</b><span>来源证据</span><b>必须有 chunk + span</b><span>关系两端</span><b>必须已确认</b><span>权限继承</span><b>沿用来源 ACL</b><span>重复检测</span><b>开启</b><span>冲突策略</span><b>人工裁决</b></div><div class="callout">GraphRAG 的实体提及和关系断言属于语义层；只有这里通过的候选才升级为正式 EntityInstance / RelationFact。</div></aside>
+    </div>
+  </section>
+
+  <section class="view" id="views">
+    <div class="view-cards">
+      <article class="view-card"><div class="icon">⬡</div><h3>实体与关系</h3><p>查看已经通过治理门禁的正式业务事实，供 Logic、业务技能和运行系统使用。</p><ul><li>实体实例与正式关系</li><li>生效时间与版本</li><li>来源记录与变更历史</li></ul><a class="btn small" href="instance-graph.html?view=facts">打开正式知识图谱</a></article>
+      <article class="view-card"><div class="icon">◎</div><h3>语义网络</h3><p>查看主题、社区、实体提及和关系断言，用于 GraphRAG 图扩展与跨文档发现。</p><ul><li>主题与语义社区</li><li>实体—Chunk 双向关联</li><li>社区摘要及来源覆盖</li></ul><a class="btn small" href="instance-graph.html?view=semantic">打开语义网络</a></article>
+      <article class="view-card"><div class="icon">▤</div><h3>Chunk 与证据</h3><p>查看文档切片、原文跨度、向量索引、访问权限，以及所有候选和事实的证据链。</p><ul><li>DocumentVersion / Chunk / Span</li><li>全文与向量索引状态</li><li>抽取、裁决和发布溯源</li></ul><a class="btn small" href="instance-graph.html?view=evidence">打开证据片段</a></article>
+    </div>
+  </section>
+</main>
+
+<div class="drawer-mask" id="drawerMask" onclick="closeDrawer()"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-head"><div><h2 id="drawerTitle">福田智库文档知识加工</h2><p id="drawerSub">文档加工 · v2.3 · 新文件触发</p></div><button class="close" onclick="closeDrawer()">×</button></div>
+  <div class="drawer-body">
+    <div class="section"><div class="section-title">管线身份</div><div class="kv"><span>资源候选池</span><b id="sourceText">福田智库 / OBS 文档目录</b><span>真正输入</span><b>经准入审查的语料快照 corpus-ft-duty-v4</b><span>目标本体</span><b>政务公文模型 v2.3</b><span>权限策略</span><b>继承文档 ACL，禁止越权扩散</b></div></div>
+    <div id="docPath">
+    <div class="section"><div class="section-title">知识构建契约：不先回答这些问题，不允许启动加工</div><div class="project-contract">
+      <div class="contract-grid">
+        <div class="contract-item"><small>管线类型</small><b>文档知识加工 · 从受控语料形成带证据的候选知识</b></div>
+        <div class="contract-item"><small>要形成什么知识</small><b>组织职责事实、事项归属关系、适用条件、例外和证据</b></div>
+        <div class="contract-item"><small>本体切片</small><div class="ontology-tags"><i>组织</i><i>职责</i><i>事项</i><i>政策依据</i><i>负责</i><i>协办</i><i>适用于</i></div></div>
+        <div class="contract-item"><small>质量门禁</small><b>候选必须满足证据完整、目标类型有效、关系端点可解析和来源版本可追溯</b></div>
+        <div class="contract-item"><small>证据要求</small><b>每条候选必须回溯 DocumentVersion + Chunk + Span；职责事实必须来自现行有效文件</b></div>
+        <div class="contract-item"><small>边界与未知</small><b>只覆盖区级部门职责；街道、临时议事机构和已失效文件暂不形成正式事实</b></div>
+      </div><div class="scope-alert"><b>明确不做：</b>不会把福田智库全部 10,428 篇材料都用于责任归属；新闻、简报、重复版本和无效文件不能进入本语料集。</div>
+    </div></div>
+    <div class="section"><div class="section-title">语料工程：从资源家底形成有边界的证据集合</div><div class="corpus-layout">
+      <div class="corpus-funnel">
+        <div class="funnel-row"><span>业务资源候选池</span><b>10,428</b></div>
+        <div class="funnel-row"><span>按知识目标初筛</span><b>1,864</b></div>
+        <div class="funnel-row"><span>文档类型与时效准入</span><b>912</b></div>
+        <div class="funnel-row"><span>版本族归并、主附件关联</span><b>684</b></div>
+        <div class="funnel-row"><span>去重、质量和权限门禁</span><b>621</b></div>
+        <div class="funnel-row final"><span>已批准语料快照 corpus-ft-duty-v4</span><b>621</b></div>
+      </div>
+      <div class="corpus-rules">
+        <div class="rule-row"><span>准入文档</span><b>部门职责、三定方案、权责清单、现行政策及正式拟办样本</b></div>
+        <div class="rule-row"><span>排除文档</span><b>新闻稿、活动简报、无正文占位文件、重复扫描件、已失效且无历史用途版本</b></div>
+        <div class="rule-row"><span>版本规则</span><b>按发文号 + 标题 + 生效时间形成文档族；现行版用于事实，历史版只用于时态追溯</b></div>
+        <div class="rule-row"><span>附件规则</span><b>责任清单附件继承主文上下文，不作为孤立文档切分</b></div>
+        <div class="rule-row"><span>样本结构</span><b>正样本 180 · 反例 64 · 边界样本 42 · UNKNOWN 37</b></div>
+        <div class="rule-row"><span>责任人</span><b>知识工程师：李敏 · 业务专家：区府办拟办组</b></div>
+      </div>
+    </div><div class="corpus-principle"><span>!</span><span><b>语料快照才是运行输入。</b>资源目录只是候选池；分类结果、版本族、主附件关系、准入理由和排除理由都必须被版本化，才能解释“知识为什么这样构建”。</span></div></div>
+    <div class="section"><div class="section-title">分类型加工策略：不同文档不能使用同一套切分和抽取规则</div><div class="table-wrap"><table class="strategy-table"><thead><tr><th>文档族</th><th>角色</th><th>结构识别</th><th>语义单元</th><th>主要抽取</th><th>发布等级</th></tr></thead><tbody>
+      <tr><td><b>部门职责 / 三定方案</b><br>126 篇</td><td>权威事实源</td><td>章—条—款；职责列表；生效时间</td><td>以完整职责条款为单元，禁止固定长度截断</td><td>组织、职责、事项、负责、适用范围</td><td><span class="badge active">可形成正式事实</span></td></tr>
+      <tr><td><b>权责清单及附件</b><br>214 篇</td><td>结构化佐证</td><td>主文 + 表格附件联合解析</td><td>表格行与主文条款双向关联</td><td>事项编码、实施主体、法定依据</td><td><span class="badge active">需交叉验证</span></td></tr>
+      <tr><td><b>政策法规</b><br>173 篇</td><td>适用条件证据</td><td>条款、适用对象、时效、引用链</td><td>法条级语义单元，保留上下位法上下文</td><td>适用于、约束、例外、依据</td><td><span class="badge draft">候选依据</span></td></tr>
+      <tr><td><b>历史拟办样本</b><br>108 篇</td><td>经验与反例</td><td>来文—意见—人工修改成对</td><td>以一次裁决及其上下文为单元</td><td>归属案例、反例、歧义、人工修正</td><td><span class="badge document">只作学习证据</span></td></tr>
+    </tbody></table></div></div>
+    <div class="section"><div class="section-title">加工路径：共享预处理后分成两类知识产物</div>
+      <div class="pipeline"><div class="flow">
+        <div class="node shared"><b>① 语料快照</b><small>目标、准入、版本族</small></div><span class="arrow">→</span>
+        <div class="node shared"><b>② 类型策略</b><small>职责/法规/样本分流</small></div><span class="arrow">→</span>
+        <div class="node shared"><b>③ 解析规整</b><small>结构、表格、主附件</small></div><span class="arrow">→</span>
+        <div class="node shared"><b>④ 语义单元</b><small>条款/表格行/案例</small></div><span class="arrow">→</span>
+        <div class="node shared"><b>⑤ 语义抽取</b><small>提及、断言、证据</small></div><span class="arrow">→</span>
+        <div class="branch">
+          <div class="branch-row"><span class="arrow">↗</span><div class="node fact"><b>⑥ 本体对齐</b><small>实体消歧、关系映射</small></div><span class="arrow">→</span><div class="node gate"><b>⑦ 审查门禁</b><small>候选 → 正式事实</small></div></div>
+          <div class="branch-row"><span class="arrow">↘</span><div class="node semantic"><b>⑥ 检索索引</b><small>向量、全文、权限</small></div><span class="arrow">→</span><div class="node semantic"><b>⑦ 语义网络</b><small>社区、摘要、图扩展</small></div></div>
+        </div>
+      </div><div class="legend"><span><i class="dot" style="background:var(--brand)"></i>共享阶段</span><span><i class="dot" style="background:var(--green)"></i>正式知识分支</span><span><i class="dot" style="background:var(--violet)"></i>GraphRAG 语义分支</span></div></div>
+    </div>
+    <div class="section"><div class="section-title">阶段工作台：每一步都有输入、配置、产物与阻断门禁</div><div class="stage-workbench">
+      <div class="stage-detail"><span class="no">01</span><h4>范围与契约<small>定义构建边界</small></h4><div class="stage-io"><b>输入：</b>目标 KOS 范围、本体版本、证据标准<br><b>输出：</b>KnowledgeBuildContract v4</div><div class="stage-gate">目标类型、关系范围、证据标准和不做范围完整</div><div class="stage-action"><button>配置 / 评审 →</button></div></div>
+      <div class="stage-detail"><span class="no">02</span><h4>资源发现<small>从家底找候选</small></h4><div class="stage-io"><b>输入：</b>业务资源目录、权限、目标术语<br><b>输出：</b>1,864 项候选材料 + 命中理由</div><div class="stage-gate">每个候选有明确选择规则，不允许仅凭向量相似度入选</div><div class="stage-action"><button>查看候选 →</button></div></div>
+      <div class="stage-detail"><span class="no">03</span><h4>语料组织<small>准入、版本族与样本</small></h4><div class="stage-io"><b>输入：</b>候选材料、文档元数据、分类体系<br><b>输出：</b>621 篇语料快照 + 排除清单</div><div class="stage-gate warn">还有 18 个版本族待确认现行版本，阻断正式发布</div><div class="stage-action"><button>治理语料 →</button></div></div>
+      <div class="stage-detail"><span class="no">04</span><h4>解析与规整<small>按文档族选择解析器</small></h4><div class="stage-io"><b>输入：</b>语料快照、主附件关系、MIME<br><b>输出：</b>DocumentStructure、表格、页码、Span</div><div class="stage-gate">抽样解析成功率 ≥ 98%；标题层级和表格定位可回溯</div><div class="stage-action"><button>抽样检查 →</button></div></div>
+      <div class="stage-detail"><span class="no">05</span><h4>语义单元<small>不是统一固定 Chunk</small></h4><div class="stage-io"><b>输入：</b>文档结构、类型策略<br><b>输出：</b>职责条款、法条、表格行、裁决案例单元</div><div class="stage-gate">关键关系所需上下文不得跨单元丢失；保留原文 Span</div><div class="stage-action"><button>预览单元 →</button></div></div>
+      <div class="stage-detail"><span class="no">06</span><h4>抽取与对齐<small>本体约束下发现候选</small></h4><div class="stage-io"><b>输入：</b>语义单元、本体切片、术语、Logic<br><b>输出：</b>EntityMention、RelationAssertion、候选映射</div><div class="stage-gate warn">消歧准确率 92.1%；低于正式事实门槛 95%</div><div class="stage-action"><button>调试抽取 →</button></div></div>
+      <div class="stage-detail"><span class="no">07</span><h4>语义网络<small>GraphRAG 派生投影</small></h4><div class="stage-io"><b>输入：</b>Chunk、提及、断言、候选实体<br><b>输出：</b>索引、主题、社区、带引用摘要</div><div class="stage-gate">社区摘要必须覆盖来源且继承最严格 ACL</div><div class="stage-action"><button>查看网络 →</button></div></div>
+      <div class="stage-detail"><span class="no">08</span><h4>验证与发布<small>从候选升级为知识</small></h4><div class="stage-io"><b>输入：</b>候选、反例集、质量门禁、现有事实<br><b>输出：</b>ChangeSet、评测报告、正式实例/关系</div><div class="stage-gate warn">26 项待审 · 3 个冲突 · 18 个版本问题未关闭</div><div class="stage-action"><button>进入审查 →</button></div></div>
+    </div></div></div>
+    <div id="structuredPath" style="display:none">
+      <div class="section"><div class="section-title">加工路径：确定性字段与关系映射</div><div class="pipeline"><div class="flow" style="min-width:760px">
+        <div class="node shared"><b>① 来源快照</b><small>增量游标、Schema、权限</small></div><span class="arrow">→</span>
+        <div class="node shared"><b>② 主键对齐</b><small>业务主键、身份合并</small></div><span class="arrow">→</span>
+        <div class="node shared"><b>③ 字段映射</b><small>字段 → 对象属性</small></div><span class="arrow">→</span>
+        <div class="node fact"><b>④ 关系映射</b><small>外键/连接表 → 关系</small></div><span class="arrow">→</span>
+        <div class="node gate"><b>⑤ 质量门禁</b><small>完整性、唯一性、引用</small></div><span class="arrow">→</span>
+        <div class="node fact"><b>⑥ 原子写入</b><small>实例、关系、记录血缘</small></div>
+      </div><div class="legend"><span><i class="dot" style="background:var(--brand)"></i>来源与映射</span><span><i class="dot" style="background:var(--green)"></i>正式知识</span><span>结构化映射不生成 GraphRAG 社区</span></div></div></div>
+      <div class="section"><div class="section-title">阶段配置与质量门禁</div><div class="stage-list">
+        <div class="stage"><div class="stage-top"><span class="stage-num">1</span><b>来源快照</b><span class="ok">✓</span></div><p>Schema 指纹 · 增量游标 · 访问凭据引用</p></div>
+        <div class="stage"><div class="stage-top"><span class="stage-num">2</span><b>主键对齐</b><span class="ok">✓</span></div><p>doc_id → 公文 identity · org_code → 组织 identity</p></div>
+        <div class="stage"><div class="stage-top"><span class="stage-num">3</span><b>字段映射</b><span class="ok">✓</span></div><p>28 个字段已映射 · 2 个转换表达式</p></div>
+        <div class="stage"><div class="stage-top"><span class="stage-num">4</span><b>关系映射</b><span class="ok">✓</span></div><p>主办、协办、来文单位、关联事项</p></div>
+        <div class="stage"><div class="stage-top"><span class="stage-num">5</span><b>质量门禁</b><span class="ok">✓</span></div><p>主键唯一 · 必填完整 · 引用对象存在</p></div>
+        <div class="stage"><div class="stage-top"><span class="stage-num">6</span><b>原子写入</b><span class="ok">✓</span></div><p>置信度 1 · 记录级血缘 · 可回滚</p></div>
+      </div></div>
+    </div>
+    <div class="section"><div class="section-title">操作</div><div style="display:flex;gap:7px"><button class="btn primary">运行新批次</button><button class="btn">编辑管线</button><button class="btn">样本试跑</button><button class="btn">查看最近批次</button><button class="btn">版本比较</button></div></div>
+  </div>
+</aside>
+
+<div class="modal-mask" id="modalMask" onclick="if(event.target===this)closeModal()"><div class="modal compact-pipeline-modal">
+  <div class="modal-head"><div class="modal-head-copy"><h2>新建构建管线</h2><small>先创建草稿，复杂配置在全页设计器完成</small></div><button class="close" onclick="closeModal()">×</button></div>
+  <div class="modal-body"><div class="quick-grid">
+    <div class="field full"><label>管线名称</label><input id="pipelineName" placeholder="例如：政策法规文档知识加工" autocomplete="off"></div>
+    <div class="field full"><label>来源方式</label><div class="choice-grid compact-choice-grid">
+      <article class="choice" data-kind="structured"><h3>结构化映射</h3><p>在管道画布配置数据源、字段映射与关系映射</p></article>
+      <article class="choice selected" data-kind="document"><h3>文档知识加工</h3><p>文档、Markdown、RAG → Chunk 与候选知识</p></article>
+    </div></div>
+    <div class="build-next"><b>创建后进入画布</b><span id="pipelineNextConfig">业务资源 · 语料规则 · 目标 KOS 范围 · 抽取策略 · GraphRAG · 质量门禁</span></div>
+  </div></div>
+  <div class="modal-foot"><button class="btn" onclick="closeModal()">取消</button><button class="btn primary" onclick="finishNewPipeline()">创建并设计</button></div>
+</div></div>
+
+<script>
+const tabs=[...document.querySelectorAll('.tab')],views=[...document.querySelectorAll('.view')];
+function setView(name,updateUrl){if(!views.some(v=>v.id===name))name='pipelines';tabs.forEach(x=>x.classList.toggle('active',x.dataset.view===name));views.forEach(v=>v.classList.toggle('active',v.id===name));if(updateUrl){const u=new URL(location.href);u.searchParams.set('view',name);history.replaceState(null,'',u)}}
+tabs.forEach(tab=>tab.addEventListener('click',()=>setView(tab.dataset.view,true)));
+setView(new URL(location.href).searchParams.get('view')||'pipelines',false);
+const drawer=document.getElementById('drawer'),drawerMask=document.getElementById('drawerMask');
+const pipelineData={oa:['福田 OA 公文实例映射','结构化映射 · v1.6 · 每小时增量','福田 OA 公文库 / MySQL','structured'],thinktank:['福田智库文档知识加工','文档加工 · v2.3 · 新文件触发','福田智库 / OBS 文档目录','document'],policy:['政策法规语义检索','文档加工 · v1.2 · 每日增量','政策法规库 / RAG API','document'],duty:['职责清单关系映射','结构化映射 · v1.4 · 映射异常','职责清单库 / PostgreSQL','structured'],joint:['联合发文样本抽取','文档加工 · 草稿 v0.8 · 手动','历史拟办材料库','document'],org:['组织主数据映射','结构化映射 · v2.0 · 每日','统一组织库 / API','structured']};
+function openDrawer(key){const d=pipelineData[key]||pipelineData.thinktank;document.getElementById('drawerTitle').textContent=d[0];document.getElementById('drawerSub').textContent=d[1];document.getElementById('sourceText').textContent=d[2];document.getElementById('docPath').style.display=d[3]==='document'?'block':'none';document.getElementById('structuredPath').style.display=d[3]==='structured'?'block':'none';drawer.classList.add('open');drawerMask.classList.add('open')}
+function openStructuredPipeline(preset){
+  location.href='knowledge-graph-detail-struct.html?preset='+encodeURIComponent(preset)
+}
+function openDocumentPipeline(preset){location.href='knowledge-graph-design-doc.html?preset='+encodeURIComponent(preset)}
+function closeDrawer(){drawer.classList.remove('open');drawerMask.classList.remove('open')}
+const modal=document.getElementById('modalMask');
+function openNewPipelineFromGate(){updatePipelineKind('document');modal.classList.add('open')}
+const pipelineNextCopy={structured:'数据源 · Schema · 字段/关系映射 · 目标 KOS 范围 · 质量门禁 · 发布策略',document:'业务资源 · 语料规则 · 目标 KOS 范围 · 抽取策略 · GraphRAG · 质量门禁'};
+function updatePipelineKind(kind){document.getElementById('pipelineNextConfig').textContent=pipelineNextCopy[kind]||pipelineNextCopy.document}
+document.getElementById('newPipeline').onclick=()=>{updatePipelineKind(document.querySelector('.choice.selected')?.dataset.kind||'document');modal.classList.add('open')};function closeModal(){modal.classList.remove('open')}
+document.querySelectorAll('.choice').forEach(x=>x.onclick=()=>{document.querySelectorAll('.choice').forEach(y=>y.classList.toggle('selected',x===y));updatePipelineKind(x.dataset.kind)});
+function finishNewPipeline(){const kind=document.querySelector('.choice.selected')?.dataset.kind||'document',input=document.getElementById('pipelineName'),name=input.value.trim();if(!name){input.style.borderColor='var(--red)';input.placeholder='请输入管线名称后再创建';input.focus();return}input.style.borderColor='';closeModal();const q=new URLSearchParams({new:'1',name,kind});location.href=(kind==='structured'?'knowledge-graph-detail-struct.html?':'knowledge-graph-design-doc.html?')+q}
+const search=document.getElementById('pipelineSearch'),typeFilter=document.getElementById('typeFilter');function filterRows(){const q=search.value.toLowerCase(),type=typeFilter.value;document.querySelectorAll('#pipelineRows tr').forEach(r=>r.hidden=!(r.dataset.name.toLowerCase().includes(q)&&(type==='all'||r.dataset.type===type)))}search.oninput=filterRows;typeFilter.onchange=filterRows;
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDrawer();closeModal()}});
+</script>
+</body>
+</html>

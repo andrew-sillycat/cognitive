@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>知识建模 × 三中心 · 协同模型（政务样例）</title>
+<style>
+  :root{
+    --bg:#FAF9F6; --ink:#2E2E2E; --mut:#6E6862; --dim:#8A847C;
+    --line:#E5DFD7; --panel:#FFFFFF; --panel2:#FFFFFF;
+    --obj:#B57A4E; --know:#B57A4E; --rule:#B57A4E; --exp:#a78bfa;
+    --model:#A66A2E; /* 建模活动色 — 偏暖白金，区别于本体的纯金 */
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#FAF9F6;color:var(--ink);
+    font:15px/1.6 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    display:flex;justify-content:center;padding:26px 16px;}
+  .slide{width:1040px;background:var(--bg);border:1px solid var(--line);
+    border-radius:14px;padding:32px 40px 28px;}
+  .title{font-size:24px;font-weight:700;}
+  .rule-line{height:3px;width:64px;background:var(--model);border-radius:2px;margin:11px 0 12px;}
+  .sub{color:var(--mut);font-size:13.5px;margin-bottom:24px;line-height:1.65;}
+  .sub b{color:var(--ink)}
+
+  /* ── 协同环：业务范围→知识中心→本体中心→经验中心→业务演进 ── */
+  .cycle{position:relative;margin-bottom:8px;}
+
+  /* 管线行 */
+  .pipeline{display:flex;align-items:stretch;gap:0;}
+
+  /* 节点（本体 + 三中心） */
+  .node{flex:1;min-width:0;border:1.5px solid;border-radius:10px;
+    padding:14px 10px 12px;text-align:center;display:flex;flex-direction:column;
+    justify-content:center;min-height:96px;}
+  .node .nm{font-size:15px;font-weight:700;}
+  .node .role{font-size:11.5px;color:var(--mut);margin-top:3px;}
+  .node .ex{font-size:11.5px;color:var(--dim);margin-top:7px;line-height:1.4;}
+
+  .n-onto{border-color:var(--obj);background:rgba(166,106,46,.06);}
+  .n-onto .nm{color:var(--obj);}
+  .n-onto .tag{font-size:10px;color:var(--obj);letter-spacing:1px;
+    text-transform:uppercase;margin-bottom:2px;opacity:.8;}
+
+  .n-know{border-color:var(--know)} .n-know .nm{color:var(--know)}
+  .n-rule{border-color:var(--rule)} .n-rule .nm{color:var(--rule)}
+  .n-exp{border-color:var(--exp)}  .n-exp .nm{color:var(--exp)}
+
+  /* 建模活动连接器 */
+  .conn{width:92px;flex:none;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;position:relative;padding:0 2px;}
+  .conn .m-name{font-size:12.5px;font-weight:700;color:var(--model);
+    white-space:nowrap;margin-bottom:4px;}
+  .conn .m-arrow{font-size:20px;color:var(--dim);line-height:1;}
+  .conn .m-mech{font-size:10.5px;color:var(--mut);text-align:center;
+    line-height:1.4;margin-top:4px;min-height:28px;}
+  .conn .m-mech b{color:var(--ink)}
+  /* 连接线 */
+  .conn::before{content:'';position:absolute;top:50%;left:0;right:0;height:1px;
+    background:var(--line);z-index:-1;}
+
+  /* 反馈回路 */
+  .feedback{margin-top:0;position:relative;height:52px;}
+  .fb-path{position:absolute;left:8%;right:8%;top:0;bottom:0;
+    border:2px solid var(--obj);border-top:none;
+    border-radius:0 0 14px 14px;opacity:.5;}
+  .fb-arrow{position:absolute;left:8%;top:-2px;transform:translateX(-50%);
+    color:var(--obj);font-size:18px;line-height:1;background:var(--bg);
+    padding:0 4px;}
+  .fb-label{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    background:var(--bg);padding:2px 16px;text-align:center;}
+  .fb-label .nm{font-size:13px;font-weight:700;color:var(--obj);}
+  .fb-label .mech{font-size:11.5px;color:var(--mut);margin-top:2px;}
+  .fb-label .mech b{color:var(--ink)}
+
+  /* ── 四次建模活动详解 ── */
+  .section-label{font-size:12px;font-weight:700;color:var(--model);
+    letter-spacing:2px;margin:24px 0 10px;border-top:1px solid var(--line);padding-top:16px;}
+  .acts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 16px;}
+  .act{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;line-height:1.5;}
+  .act .badge{flex:none;width:24px;height:24px;border-radius:6px;
+    background:rgba(166,106,46,.12);color:var(--model);font-size:12px;
+    font-weight:700;display:flex;align-items:center;justify-content:center;}
+  .act .body{color:var(--mut);}
+  .act .body b{color:var(--ink)}
+  .act .body .from-to{color:var(--model);font-weight:600;font-size:11.5px;
+    display:block;margin-bottom:1px;}
+
+  /* ── 三层协同 ── */
+  .dims{margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+  .dim{background:var(--panel);border:1px solid var(--line);border-radius:8px;
+    padding:12px 14px;}
+  .dim .dh{font-size:12px;font-weight:700;margin-bottom:4px;}
+  .dim .dt{font-size:11.5px;color:var(--mut);line-height:1.5;}
+  .dim .dt b{color:var(--ink)}
+  .dim-d .dh{color:var(--obj)} .dim-d{border-left:3px solid var(--obj)}
+  .dim-x .dh{color:var(--know)} .dim-x{border-left:3px solid var(--know)}
+  .dim-f .dh{color:var(--exp)}  .dim-f{border-left:3px solid var(--exp)}
+
+  /* ── 底部 ── */
+  .foot{margin-top:16px;background:var(--panel2);border:1px solid var(--line);
+    border-left:3px solid var(--model);border-radius:6px;padding:10px 14px;
+    font-size:12.5px;color:var(--mut);line-height:1.6;}
+  .foot b{color:var(--ink)}
+
+  /* ── 执行边界提示 ── */
+  .boundary{margin-top:12px;display:flex;align-items:center;gap:8px;
+    font-size:11.5px;color:var(--dim);}
+  .boundary .dot{width:6px;height:6px;border-radius:50%;flex:none;}
+  .boundary .d-know{background:var(--know)} .boundary .d-rule{background:var(--rule)}
+  .boundary b{color:var(--mut)}
+</style>
+<link rel="stylesheet" href="cognitive-nav.css">
+<script src="cognitive-nav.js" defer></script>
+<link rel="stylesheet" href="ux-authenticity-guard.css">
+</head>
+<body class="ux-context-pending" data-ux-label="KOS Collaboration Projection" data-ux-required="kos_id,release_id" data-ux-fixture="kos-collaboration-demo" data-ux-direct-copy="协同模型必须绑定 KOS Release。直接打开页面时不会预装三中心、政务对象、规则数量或协作状态。" data-ux-fixture-copy="三中心、对象、规则数量和协作状态均为合成交互样例；页面仅用于说明协同关系。" data-ux-return-href="knowledge-modeling.html" data-ux-return-label="返回企业 KOS">
+<div class="slide">
+  <div class="title">知识建模 × 三中心 · 协同模型（政务·福田督办）</div>
+  <div class="rule-line"></div>
+  <div class="sub">知识建模不是第四个中心——是<b>流过三中心的四次建模活动</b>，每次连接两端、产出一种产物。四次首尾相接成环，<b>环转一圈，系统进化一次</b>。</div>
+
+  <!-- 协同环 -->
+  <div class="cycle">
+    <div class="pipeline">
+      <!-- 业务范围 -->
+      <div class="node n-onto">
+        <div class="tag">业务范围 · 目标对象</div>
+        <div class="nm" style="font-size:13px;">来文→拟办→督办→部门</div>
+        <div class="ex">定义：要解决什么问题、关心哪些对象、适用哪些场景</div>
+      </div>
+
+      <!-- 收录建模 -->
+      <div class="conn">
+        <div class="m-name">①收录建模</div>
+        <div class="m-arrow">→</div>
+        <div class="m-mech">业务目标 + 现有本体 → <b>决定哪些外规相关</b> → 收录</div>
+      </div>
+
+      <!-- 知识中心 -->
+      <div class="node n-know">
+        <div class="nm">知识中心</div>
+        <div class="role">只引用 · 不可执行</div>
+        <div class="ex">外部发文 / 上级政策<br>（粤办发·深府办）</div>
+      </div>
+
+      <!-- 内化建模 -->
+      <div class="conn">
+        <div class="m-name">②内化建模</div>
+        <div class="m-arrow">→</div>
+        <div class="m-mech">外规 → <b>翻译成可执行内规</b></div>
+      </div>
+
+      <!-- 本体中心 -->
+      <div class="node n-rule">
+        <div class="nm">本体中心</div>
+        <div class="role">结构化 · 可执行 · 当前生效</div>
+        <div class="ex">术语 / 对象关系 / Logic / Action<br>（超期预警·退回重办）</div>
+      </div>
+
+      <!-- 提炼建模 -->
+      <div class="conn">
+        <div class="m-name">③提炼建模</div>
+        <div class="m-arrow">→</div>
+        <div class="m-mech">执行留痕 × 场景 → <b>聚合成模式</b></div>
+      </div>
+
+      <!-- 经验中心 -->
+      <div class="node n-exp">
+        <div class="nm">经验中心</div>
+        <div class="role">数据 + 场景聚合</div>
+        <div class="ex">督办经验<br>（这类督办通常这么催）</div>
+      </div>
+    </div>
+
+    <!-- 反馈回路：经验中心 → 本体 -->
+    <div class="feedback">
+      <div class="fb-path"></div>
+      <div class="fb-arrow">↑</div>
+      <div class="fb-label">
+        <div class="nm">④ 演进建模</div>
+        <div class="mech">三中心运行反馈 → <b>业务范围与本体增加对象 / 操作 / 场景</b> → 驱动新一轮</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 执行边界提示 -->
+  <div class="boundary">
+    <span class="dot d-know"></span><b>知识中心</b>只引用不可执行 ·
+    <span class="dot d-rule"></span><b>本体中心</b>提供当前生效的结构与规则 ·
+    Agent 上下文从本体版本按任务范围装填，知识中心只提供带证据的外规引用
+  </div>
+
+  <!-- 四次建模活动详解 -->
+  <div class="section-label">四次建模活动 · 各做什么</div>
+  <div class="acts">
+    <div class="act">
+      <div class="badge">①</div>
+      <div class="body">
+        <span class="from-to">业务范围 + 现有本体 → 知识中心</span>
+        <b>收录建模</b>：业务目标与现有本体共同定义关心的对象 → 哪些外部发文“相关”有了判据 → 驱动相关政策收进来。<b>业务范围 + 本体 = 相关性判据</b>。
+      </div>
+    </div>
+    <div class="act">
+      <div class="badge">②</div>
+      <div class="body">
+        <span class="from-to">知识中心 → 本体中心</span>
+        <b>内化建模</b>：知识中心的外规是“引用”不可执行 → 把外规翻译成术语、对象关系、Logic、Action 与 Policy（超期几天预警、退回后怎么重办）。<b>执行边界 = 内化的分界线</b>。
+      </div>
+    </div>
+    <div class="act">
+      <div class="badge">③</div>
+      <div class="body">
+        <span class="from-to">本体中心 → 经验中心</span>
+        <b>提炼建模</b>：本体能力执行产生行为留痕（这任务催了3次才办、退回后2天重办）× 场景 → 聚合成“这类督办通常这么催”的经验模式。<b>真实执行 = 经验的原料</b>。
+      </div>
+    </div>
+    <div class="act">
+      <div class="badge">④</div>
+      <div class="body">
+        <span class="from-to">经验中心 → 本体中心</span>
+        <b>演进建模</b>：运行中发现新对象类型（如"跨部门协办"）、新操作（如"自动催办"）、新场景 → 本体补充定义 → 下一轮收录/内化/提炼有了新着力点。<b>三中心 = 本体的传感器</b>。
+      </div>
+    </div>
+  </div>
+
+  <!-- 三层协同 -->
+  <div class="dims">
+    <div class="dim dim-d">
+      <div class="dh">① 驱动层 · 业务范围与本体</div>
+      <div class="dt">业务目标确定范围，本体提供相关性判据 → 三中心各自产出（收录引用 / 内化结构 / 提炼经验）。<b>目标定方向，本体定结构</b>。</div>
+    </div>
+    <div class="dim dim-x">
+      <div class="dh">② 互联层 · 中心 ↔ 中心</div>
+      <div class="dt">知识→本体→经验，<b>前一个的产物是后一个的原料</b>。外规收进来才能内化，本体能力执行后才有留痕可提炼。</div>
+    </div>
+    <div class="dim dim-f">
+      <div class="dh">③ 反馈层 · 三中心 → 本体</div>
+      <div class="dt">三中心运行中发现的缺口（新对象/操作/场景）<b>反馈给本体</b>，本体演进后驱动新一轮建模。<b>环转一圈，系统进化一次</b>。</div>
+    </div>
+  </div>
+
+  <!-- 底部 -->
+  <div class="foot">
+    <b>一句话：</b>知识工程 = 收录外规 + 内化本体 + 提炼经验 + 反馈演进。业务范围先定方向，知识中心保留依据，本体中心形成可执行结构，经验中心沉淀可复用做法；运行反馈再推动业务范围与本体演进。
+  </div>
+</div>
+<script src="ux-authenticity-guard.js"></script>
+</body>
+</html>

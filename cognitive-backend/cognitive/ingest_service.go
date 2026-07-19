@@ -8,6 +8,9 @@ import (
 	"sort"
 	"strings"
 	"time"
+
+	"dintal.io/harvest/pipeline"
+	"dintal.io/ontology/schema"
 )
 
 // --- T-023 知识入图 IngestService ---
@@ -19,14 +22,32 @@ import (
 
 // IngestService 知识入图服务。
 type IngestService struct {
-	snapshot  SnapshotProvider
-	tasks     IngestTaskStore
-	proposals CognitionProposalStore // modeling 模式产 ChangeProposal
-	inboxDir  string                 // OBS inbox 本地目录（Phase 1；真实 OBS 待 adapter）
+	snapshot                      SnapshotProvider
+	tasks                         IngestTaskStore
+	proposals                     CognitionProposalStore // modeling 模式产 ChangeProposal
+	inboxDir                      string                 // OBS inbox 本地目录（Phase 1；真实 OBS 待 adapter）
+	pipelines                     PipelineDefinitionStore
+	versions                      PipelineVersionStore
+	sampleRuns                    PipelineSampleRunStore
+	operators                     pipeline.OperatorRegistry
+	executors                     pipeline.SampleExecutorRegistry
+	runtime                       pipeline.RuntimeAdapterRegistry
+	runs                          PipelineProductionRunStore
+	backfills                     PipelineBackfillStore
+	artifacts                     PipelineRowArtifactStore
+	operatorAvailabilityOverrides map[string]PipelineOperatorAvailability
+	pipelineDefinitionTemplates   []pipeline.DefinitionTemplate
 }
 
 func NewIngestService(snapshot SnapshotProvider, tasks IngestTaskStore, proposals CognitionProposalStore, inboxDir string) *IngestService {
-	return &IngestService{snapshot: snapshot, tasks: tasks, proposals: proposals, inboxDir: inboxDir}
+	return &IngestService{
+		snapshot: snapshot, tasks: tasks, proposals: proposals, inboxDir: inboxDir,
+		pipelines: NewMemPipelineDefinitionStore(), versions: NewMemPipelineVersionStore(), sampleRuns: NewMemPipelineSampleRunStore(),
+		operators:                     pipeline.BuiltinOperatorRegistry(),
+		runs:                          NewMemPipelineProductionRunStore(),
+		backfills:                     NewMemPipelineBackfillStore(),
+		operatorAvailabilityOverrides: map[string]PipelineOperatorAvailability{},
+	}
 }
 
 // --- DTO ---
@@ -39,6 +60,7 @@ type InboxFile struct {
 	Size     int64  `json:"size"`
 	MTime    string `json:"mtime"`
 	Readable bool   `json:"readable"`
+	Reason   string `json:"reason,omitempty"`
 }
 
 type InboxFilesResponse struct {
@@ -71,7 +93,16 @@ type IngestCreateTaskRequest struct {
 	TargetRelations   []string `json:"target_relations,omitempty"`
 	AdoptedCandidates []string `json:"adopted_candidates,omitempty"`
 	Owner             string   `json:"owner,omitempty"`
+	DesignOnly        bool     `json:"design_only,omitempty"` // 仅创建任务与 Definition，不抢跑旧 S1-S4 流程
+	OntologyDomain    string   `json:"ontology_domain,omitempty"`
+	OntologyVersion   string   `json:"ontology_version,omitempty"`
+	TenantID          string   `json:"-"`
 }
+
+// IngestRequestError 表示调用方可修正的请求错误，transport 映射为 HTTP 400。
+type IngestRequestError struct{ Message string }
+
+func (e *IngestRequestError) Error() string { return e.Message }
 
 type CommitRequest struct {
 	ConfirmedHits  []string `json:"confirmed_hits"`  // 确认入图的实体 name
@@ -100,16 +131,29 @@ func (s *IngestService) ListInboxFiles(_ context.Context) (*InboxFilesResponse, 
 		if e.IsDir() {
 			continue
 		}
-		info, ierr := e.Info()
+		path := filepath.Join(s.inboxDir, e.Name())
+		// DirEntry.IsDir does not follow directory symlinks. Resolve the target
+		// here so linked directories and empty placeholders cannot masquerade as
+		// selectable source files.
+		info, ierr := os.Stat(path)
+		if ierr == nil && (!info.Mode().IsRegular() || info.Size() == 0) {
+			continue
+		}
 		f := InboxFile{
 			Name:     e.Name(),
-			Path:     filepath.Join(s.inboxDir, e.Name()),
+			Path:     path,
 			Type:     strings.TrimPrefix(filepath.Ext(e.Name()), "."),
-			Readable: ierr == nil,
+			Readable: ierr == nil && info.Mode().IsRegular() && info.Size() > 0,
 		}
 		if ierr == nil {
 			f.Size = info.Size()
 			f.MTime = info.ModTime().UTC().Format(time.RFC3339)
+			if info.Mode().IsRegular() && info.Size() == 0 {
+				f.Type = "empty"
+				f.Reason = "source file is empty"
+			}
+		} else {
+			f.Reason = "source file is not readable"
 		}
 		files = append(files, f)
 	}
@@ -120,7 +164,7 @@ func (s *IngestService) ListInboxFiles(_ context.Context) (*InboxFilesResponse, 
 // ProposeModels 建模路径：源结构→候选对象模型。Phase 1 LLM 能力未就绪 → 降级（建模路径灰置）。
 func (s *IngestService) ProposeModels(_ context.Context, sourcePath string) (*ProposeModelsResponse, error) {
 	if sourcePath == "" {
-		return nil, fmt.Errorf("propose-models: source_path required")
+		return nil, &IngestRequestError{Message: "propose-models: source_path required"}
 	}
 	// 本期不接 LLM「源结构→对象模型」能力 → 降级（spec 允许：建模路径灰置，简单路径不受影响）
 	return &ProposeModelsResponse{
@@ -130,37 +174,114 @@ func (s *IngestService) ProposeModels(_ context.Context, sourcePath string) (*Pr
 	}, nil
 }
 
-// CreateTask 创建入图任务并异步跑 S1-S5（S3 含 LLM，异步避免卡请求）。
+// CreateTask 创建入图任务。普通任务异步推进旧 S1-S4 兼容流程；Pipeline
+// 设计入口使用 design_only，只创建可持久化任务与 Definition 上下文，待版本发布后
+// 再由 ProductionRun 执行，避免用户尚未完成编排就抢跑数据处理。
 func (s *IngestService) CreateTask(ctx context.Context, req IngestCreateTaskRequest) (*IngestTask, error) {
 	if req.SourcePath == "" {
-		return nil, fmt.Errorf("create task: source_path required")
+		return nil, &IngestRequestError{Message: "create task: source_path required"}
+	}
+	if strings.TrimSpace(req.TenantID) == "" {
+		return nil, &IngestRequestError{Message: "create task: organization identity required"}
 	}
 	mode := req.Mode
 	if mode == "" {
 		mode = IngestModeSimple
 	}
+	if len(req.TargetTypes) > 0 && len(req.TargetRelations) > 0 {
+		return nil, &IngestRequestError{Message: "create task: target_types and target_relations cannot both be set"}
+	}
+	if len(req.TargetTypes)+len(req.TargetRelations) > pipeline.MaxDefinitionTargets {
+		return nil, &IngestRequestError{Message: fmt.Sprintf("create task: at most %d ontology targets are allowed", pipeline.MaxDefinitionTargets)}
+	}
+	var model *schema.OntologyModel
+	if s.snapshot != nil {
+		model = s.snapshot.CurrentModel()
+	}
+	if model == nil && (len(req.TargetTypes) > 0 || len(req.TargetRelations) > 0) {
+		return nil, &IngestRequestError{Message: "create task: ontology snapshot unavailable"}
+	}
+	if model != nil {
+		if req.OntologyDomain != "" && req.OntologyDomain != model.Domain {
+			return nil, &IngestRequestError{Message: fmt.Sprintf("create task: ontology domain changed from %q to %q", req.OntologyDomain, model.Domain)}
+		}
+		if req.OntologyVersion != "" && req.OntologyVersion != model.Version {
+			return nil, &IngestRequestError{Message: fmt.Sprintf("create task: ontology version changed from %q to %q", req.OntologyVersion, model.Version)}
+		}
+		req.OntologyDomain = model.Domain
+		req.OntologyVersion = model.Version
+	}
+	for index, ref := range req.TargetTypes {
+		normalized, ok := schema.ResolveTargetRef(model, schema.TargetKindEntity, ref)
+		if !ok {
+			return nil, &IngestRequestError{Message: fmt.Sprintf("create task: unknown ontology entity target %q", ref)}
+		}
+		req.TargetTypes[index] = normalized
+	}
+	for index, ref := range req.TargetRelations {
+		normalized, ok := schema.ResolveTargetRef(model, schema.TargetKindRelation, ref)
+		if !ok {
+			return nil, &IngestRequestError{Message: fmt.Sprintf("create task: unknown ontology relation target %q", ref)}
+		}
+		req.TargetRelations[index] = normalized
+	}
+	if duplicate := duplicateIngestTarget(req.TargetTypes); duplicate != "" {
+		return nil, &IngestRequestError{Message: fmt.Sprintf("create task: duplicate ontology entity target %q", duplicate)}
+	}
+	if duplicate := duplicateIngestTarget(req.TargetRelations); duplicate != "" {
+		return nil, &IngestRequestError{Message: fmt.Sprintf("create task: duplicate ontology relation target %q", duplicate)}
+	}
+	sourceInfo, sourceErr := os.Stat(req.SourcePath)
+	if sourceErr != nil || !sourceInfo.Mode().IsRegular() {
+		return nil, &IngestRequestError{Message: "create task: source_path must be a readable regular file"}
+	}
+	if sourceInfo.Size() == 0 {
+		return nil, &IngestRequestError{Message: "create task: source file must not be empty"}
+	}
 	name := req.Name
 	if name == "" {
 		name = filepath.Base(req.SourcePath)
 	}
+	status := IngestStatusParsing
+	currentStep := "S1"
+	if req.DesignOnly {
+		status = IngestStatusDraft
+		currentStep = "S0"
+	}
 	t := &IngestTask{
+		TenantID:          strings.TrimSpace(req.TenantID),
 		Name:              name,
 		SourcePath:        req.SourcePath,
 		Mode:              mode,
-		Status:            IngestStatusParsing,
-		CurrentStep:       "S1",
+		Status:            status,
+		CurrentStep:       currentStep,
 		TargetTypes:       req.TargetTypes,
 		TargetRelations:   req.TargetRelations,
 		AdoptedCandidates: req.AdoptedCandidates,
 		Owner:             req.Owner,
+		OntologyDomain:    req.OntologyDomain,
+		OntologyVersion:   req.OntologyVersion,
 		Steps:             initialSteps(),
 	}
 	if err := s.tasks.Create(ctx, t); err != nil {
 		return nil, err
 	}
-	// 异步跑流水线（前端轮询 GetTask）。用独立 context，不随请求取消。
-	go s.runPipeline(context.Background(), t.ID)
+	if !req.DesignOnly {
+		// 兼容旧直接入图入口：异步跑流水线（前端轮询 GetTask）。用独立 context，不随请求取消。
+		go s.runPipeline(context.Background(), t.ID)
+	}
 	return t, nil
+}
+
+func duplicateIngestTarget(items []string) string {
+	seen := map[string]bool{}
+	for _, item := range items {
+		if seen[item] {
+			return item
+		}
+		seen[item] = true
+	}
+	return ""
 }
 
 // runPipeline 跑 S1-S4（推进到待确认入图；S5 由 Commit 触发）。
@@ -292,13 +413,34 @@ func (s *IngestService) Commit(ctx context.Context, taskID string, req CommitReq
 
 // ListTasks / GetTask / GetRecognition / GetMappingPreview
 
-func (s *IngestService) ListTasks(ctx context.Context) ([]*IngestTask, error) {
-	tasks, err := s.tasks.List(ctx)
+func (s *IngestService) ListTasks(ctx context.Context, tenantID string) ([]*IngestTask, error) {
+	tenantID = strings.TrimSpace(tenantID)
+	if tenantID == "" {
+		return nil, &IngestRequestError{Message: "list tasks: organization identity required"}
+	}
+	tasks, err := s.tasks.List(ctx, tenantID)
 	if err != nil {
 		return nil, err
 	}
 	sort.Slice(tasks, func(i, j int) bool { return tasks[i].CreatedAt > tasks[j].CreatedAt })
 	return tasks, nil
+}
+
+// RequireTaskTenant 是所有 task 子资源的统一授权门。Transport 在路由到详情、
+// Pipeline、Run、Commit 前调用，Runtime Source 仍会再做一次深层校验。
+func (s *IngestService) RequireTaskTenant(ctx context.Context, taskID, tenantID string) (*IngestTask, error) {
+	tenantID = strings.TrimSpace(tenantID)
+	if tenantID == "" {
+		return nil, &IngestRequestError{Message: "organization identity required"}
+	}
+	task, err := s.tasks.Get(ctx, taskID)
+	if err != nil {
+		return nil, err
+	}
+	if task == nil || task.TenantID != tenantID {
+		return nil, fmt.Errorf("ingest task %q not found", taskID)
+	}
+	return task, nil
 }
 
 func (s *IngestService) GetTask(ctx context.Context, id string) (*IngestTask, error) {

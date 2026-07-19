@@ -1,7 +1,7 @@
 {
-  "name": "DinTal AI",
-  "short_name": "DinTal",
-  "description": "DinTal AI Enterprise Client - Multi-platform (Desktop/Mobile/Web)",
+  "name": "Cognitive",
+  "short_name": "Cognitive",
+  "description": "Cognitive 知识工作台",
   "start_url": "/",
   "display": "standalone",
   "icons": [

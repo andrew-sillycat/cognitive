@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>知识工作台 — FDE 治理总览</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;background:#FAF9F6;background-image:radial-gradient(circle at 14% 8%,rgba(181,122,78,.10),transparent 30%),radial-gradient(circle at 82% 2%,rgba(166,106,46,.08),transparent 32%);color:#2E2E2E;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+
+/* Sidebar */
+.g-sidebar{position:fixed;top:0;left:0;bottom:0;width:180px;min-width:180px;background:#FAF9F6;border-right:1px solid #FFFFFF;display:flex;flex-direction:column;z-index:50}
+.brand{padding:20px 16px 16px;font-size:18px;font-weight:700;color:#2E2E2E;border-bottom:1px solid #E5DFD7;letter-spacing:1px}
+.brand-sub{font-size:11px;color:#8A847C;font-weight:400;margin-top:2px}
+nav{flex:1;overflow-y:auto;padding:10px 0}
+.g-section{padding:8px 14px 2px}
+.g-section-label{font-size:11px;font-weight:800;letter-spacing:.04em;color:#8A847C;text-transform:uppercase}
+.g-item{display:flex;align-items:center;gap:8px;margin:1px 6px;padding:6px 10px;border-radius:10px;color:#6E6862;text-decoration:none;font-size:12px;font-weight:650;transition:.12s}
+.g-item:hover{color:#2E2E2E;background:#FFFFFF}
+.g-item.active{background:#FFFFFF;color:#B57A4E;border-left:2px solid #B57A4E}
+.g-icon{width:22px;min-width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+
+.g-people{margin:6px 8px 4px;padding:8px 10px;border-radius:9px;background:#F3EFEA;border:1px solid #FFFFFF;display:flex;align-items:center;gap:8px;font-size:11px;color:#6E6862;flex-shrink:0}
+.g-people .gp-av{width:22px;height:22px;border-radius:50%;background:rgba(181,122,78,.18);color:#B57A4E;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0}
+.g-people .gp-name{color:#2E2E2E;font-weight:700}
+.g-people .gp-org{margin-left:auto;color:#8A847C;font-size:10px}
+
+.ws-exit{margin:6px 8px 12px;padding:8px 10px;border-radius:9px;background:rgba(181,122,78,.08);border:1px solid rgba(181,122,78,.25);display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;color:#B57A4E;text-decoration:none;flex-shrink:0;transition:.12s}
+.ws-exit:hover{background:rgba(181,122,78,.16)}
+.ws-exit .ws-exit-ico{font-size:13px}
+.ws-exit .ws-exit-txt{flex:1;line-height:1.3}
+.ws-exit .ws-exit-sub{display:block;font-size:9px;color:#8A847C;font-weight:600;margin-top:1px}
+
+/* Main */
+.main{margin-left:180px;padding:24px 28px 60px;min-height:100vh}
+@media(max-width:860px){.g-sidebar{display:none}.main{margin-left:0}}
+
+/* Header */
+.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-bottom:24px}
+h1{font-family:Georgia,serif;font-size:28px;color:#B57A4E}
+.page-sub{font-size:13px;color:#6E6862;margin-top:4px;line-height:1.6;max-width:700px}
+
+/* Metrics row */
+.metrics{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:28px}
+.metric{background:#FFFFFF;border:1px solid #E5DFD7;border-radius:12px;padding:16px 14px}
+.metric-num{font-family:Georgia,serif;font-size:26px;font-weight:700;margin-bottom:2px}
+.metric-num.blue{color:#B57A4E}
+.metric-num.green{color:#B57A4E}
+.metric-num.amber{color:#A66A2E}
+.metric-num.purple{color:#a78bfa}
+.metric-num.red{color:#C76B5B}
+.metric-label{font-size:11px;color:#6E6862}
+@media(max-width:1100px){.metrics{grid-template-columns:repeat(3,1fr)}}
+
+/* Section */
+.sec-title{font-size:13px;font-weight:700;color:#6E6862;margin:24px 0 12px;display:flex;align-items:center;gap:8px}
+.sec-title::after{content:'';flex:1;height:1px;background:#E5DFD7}
+
+/* Domain grid */
+.domain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:28px}
+@media(max-width:1000px){.domain-grid{grid-template-columns:1fr}}
+.domain-card{background:#FFFFFF;border:1px solid #E5DFD7;border-radius:14px;padding:18px;transition:.15s}
+.domain-card:hover{border-color:rgba(181,122,78,.4)}
+.dc-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.dc-icon{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.dc-icon.src{background:rgba(166,106,46,.12);color:#A66A2E}
+.dc-icon.know{background:rgba(181,122,78,.12);color:#B57A4E}
+.dc-icon.field{background:rgba(167,139,250,.12);color:#a78bfa}
+.dc-name{font-size:15px;font-weight:700}
+.dc-desc{font-size:11px;color:#6E6862;line-height:1.6;margin-bottom:12px}
+.dc-stats{display:flex;gap:14px;font-size:11px;color:#8A847C}
+.dc-stats b{color:#2E2E2E;font-size:14px;display:block}
+.dc-links{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+.dc-link{font-size:11px;padding:4px 10px;border-radius:6px;background:rgba(181,122,78,.08);border:1px solid rgba(181,122,78,.2);color:#B57A4E;text-decoration:none;font-weight:600;transition:.12s}
+.dc-link:hover{background:rgba(181,122,78,.16)}
+
+/* Activity feed */
+.feed{display:grid;gap:8px}
+.feed-item{display:flex;align-items:center;gap:12px;padding:10px 14px;background:#FFFFFF;border:1px solid #E5DFD7;border-radius:10px;font-size:12px}
+.feed-time{color:#8A847C;min-width:56px;font-size:11px}
+.feed-actor{color:#B57A4E;min-width:60px;font-weight:600}
+.feed-msg{color:#6E6862;flex:1}
+.feed-tag{padding:2px 8px;border-radius:99px;font-size:10px;font-weight:700}
+.feed-tag.ingest{background:rgba(181,122,78,.12);color:#B57A4E}
+.feed-tag.conflict{background:rgba(166,106,46,.12);color:#A66A2E}
+.feed-tag.model{background:rgba(181,122,78,.12);color:#B57A4E}
+.feed-tag.govern{background:rgba(167,139,250,.12);color:#a78bfa}
+
+/* Quick actions */
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.act-btn{padding:9px 16px;border-radius:8px;border:1px solid #E5DFD7;background:#FFFFFF;color:#2E2E2E;font-size:12px;font-weight:600;cursor:pointer;text-decoration:none;transition:.12s}
+.act-btn:hover{border-color:#B57A4E;background:rgba(181,122,78,.08)}
+.act-btn.primary{background:#2563eb;border-color:#2563eb;color:#fff}
+.act-btn.primary:hover{background:#1d4ed8}
+</style>
+<link rel="stylesheet" href="cognitive-nav.css">
+<script src="cognitive-nav.js" defer></script>
+<link rel="stylesheet" href="ux-authenticity-guard.css">
+</head>
+<body class="ux-context-pending" data-ux-label="Governance Workspace Snapshot" data-ux-required="workspace_id,governance_snapshot_id" data-ux-fixture="governance-overview-demo" data-ux-direct-copy="治理总览必须绑定工作空间与治理快照。直接打开页面时不会预装资产统计、待办、质量指标或最近活动。" data-ux-fixture-copy="资产统计、待办、质量指标和最近活动均为合成交互样例；页面动作不写入治理系统。" data-ux-return-href="domain-modeling.html" data-ux-return-label="进入企业 KOS">
+
+<aside class="g-sidebar">
+  <div class="brand">Cognitive<div class="brand-sub">知识工作台</div></div>
+  <nav>
+    <a class="g-item active" href="index.html"><span class="g-icon">⌂</span>治理总览</a>
+    <div class="g-section"><span class="g-section-label">知识准备</span></div>
+    <a class="g-item" href="metadata-base.html"><span class="g-icon">⛁</span>数据注册</a>
+    <a class="g-item" href="glossary.html"><span class="g-icon">📖</span>数据术语</a>
+    <a class="g-item" href="metadata-catalog.html"><span class="g-icon">📋</span>元数据中心</a>
+    <a class="g-item" href="assembly-canvas.html"><span class="g-icon">⋞</span>数据草图</a>
+    <div class="g-section"><span class="g-section-label">知识加工</span></div>
+    <a class="g-item" href="knowledge-modeling.html"><span class="g-icon">◈</span>知识建模</a>
+    <a class="g-item" href="knowledge-pipeline.html"><span class="g-icon">⋈</span>知识工程</a>
+    <a class="g-item" href="knowledge-governance.html"><span class="g-icon">⬡</span>知识工程</a>
+    <div class="g-section"><span class="g-section-label">知识应用</span></div>
+    <a class="g-item" href="object-view.html"><span class="g-icon">▤</span>对象视图</a>
+    <a class="g-item" href="ai-exhibition-hall.html"><span class="g-icon">💬</span>AI 洞察</a>
+    <a class="g-item" href="ai-workbench.html"><span class="g-icon">✦</span>AI 建模</a>
+    <a class="g-item" href="capability-orchestration.html"><span class="g-icon">🔗</span>行动设计</a>
+  </nav>
+  <div class="g-people"><span class="gp-av">F</span><span class="gp-name">FDE 专家</span><span class="gp-org">福田区</span></div>
+  <a class="ws-exit" href="task-workspace.html"><span class="ws-exit-ico">⇄</span><span class="ws-exit-txt">切换到 Workspace<span class="ws-exit-sub">终端用户工作台</span></span></a>
+</aside>
+
+<main class="main">
+  <div class="page-head">
+    <div>
+      <h1>治理总览</h1>
+      <p class="page-sub">FDE 视角的知识工作台全景：数据供给健康度、知识建模进展、入图确认待办、冲突裁决队列。从这里进入各域工作台。</p>
+    </div>
+  </div>
+
+  <!-- Metrics -->
+  <div class="metrics">
+    <div class="metric"><div class="metric-num blue">286</div><div class="metric-label">本体对象</div></div>
+    <div class="metric"><div class="metric-num green">94%</div><div class="metric-label">数据源接入率</div></div>
+    <div class="metric"><div class="metric-num amber">17</div><div class="metric-label">待确认入图</div></div>
+    <div class="metric"><div class="metric-num purple">5</div><div class="metric-label">冲突待裁决</div></div>
+    <div class="metric"><div class="metric-num red">3</div><div class="metric-label">采集异常</div></div>
+  </div>
+
+  <!-- Domain cards -->
+  <div class="sec-title">治理域</div>
+  <div class="domain-grid">
+    <div class="domain-card">
+      <div class="dc-head"><div class="dc-icon src">⛁</div><div class="dc-name">知识准备</div></div>
+      <div class="dc-desc">数据注册、术语、元数据分类、数据草图。保障业务本体有充足、规范的数据供给。</div>
+      <div class="dc-stats">
+        <div><b>11</b>数据源</div>
+        <div><b>326</b>字段已映射</div>
+        <div><b>4</b>分类待审</div>
+      </div>
+      <div class="dc-links">
+        <a class="dc-link" href="metadata-base.html">数据注册</a>
+        <a class="dc-link" href="glossary.html">术语</a>
+        <a class="dc-link" href="metadata-catalog.html">元数据中心</a>
+        <a class="dc-link" href="assembly-canvas.html">数据草图</a>
+      </div>
+    </div>
+    <div class="domain-card">
+      <div class="dc-head"><div class="dc-icon know">◈</div><div class="dc-name">知识加工</div></div>
+      <div class="dc-desc">领域建模定义语义骨架，知识加工处理来源，知识工程完成审查、验证与发布。</div>
+      <div class="dc-stats">
+        <div><b>286</b>对象</div>
+        <div><b>142</b>关系</div>
+        <div><b>58</b>逻辑规则</div>
+      </div>
+      <div class="dc-links">
+        <a class="dc-link" href="knowledge-modeling.html">知识建模</a>
+        <a class="dc-link" href="knowledge-into-graph.html">知识加工</a>
+        <a class="dc-link" href="knowledge-governance.html">工程待办</a>
+      </div>
+    </div>
+    <div class="domain-card">
+      <div class="dc-head"><div class="dc-icon field">✦</div><div class="dc-name">知识应用</div></div>
+      <div class="dc-desc">AI 三坊：展览坊面向业务、熔炉坊生产能力、行动坊编排技能。</div>
+      <div class="dc-stats">
+        <div><b>12</b>能力包</div>
+        <div><b>8</b>已发布技能</div>
+        <div><b>3</b>展览坊场景</div>
+      </div>
+      <div class="dc-links">
+        <a class="dc-link" href="ai-exhibition-hall.html">展览坊</a>
+        <a class="dc-link" href="ai-workbench.html">熔炉坊</a>
+        <a class="dc-link" href="capability-orchestration.html">行动坊</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 声明式解决方案目录 -->
+  <div class="sec-title">解决方案管理</div>
+  <a href="model-pack-loading.html" class="domain-card" style="text-decoration:none;display:flex;align-items:center;gap:16px;max-width:520px;margin-bottom:28px">
+    <div class="dc-icon src" style="width:40px;height:40px;font-size:20px">📦</div>
+    <div style="flex:1">
+      <div class="dc-name">解决方案目录</div>
+      <div class="dc-desc" style="margin:4px 0 0">声明发现 / 依赖解析 / 环境启用 / 版本回退</div>
+    </div>
+    <span style="font-size:20px;color:#8A847C">›</span>
+  </a>
+
+  <!-- Activity -->
+  <div class="sec-title">最近治理动态</div>
+  <div class="feed">
+    <div class="feed-item">
+      <span class="feed-time">今天 09:12</span>
+      <span class="feed-actor">系统</span>
+      <span class="feed-msg">知识工程：6 个实体候选、4 条关系候选待确认入图</span>
+      <span class="feed-tag ingest">入图</span>
+    </div>
+    <div class="feed-item">
+      <span class="feed-time">今天 08:45</span>
+      <span class="feed-actor">系统</span>
+      <span class="feed-msg">元数据中心：新增 12 个文件分类推荐，2 个高置信自动入库</span>
+      <span class="feed-tag model">分类</span>
+    </div>
+    <div class="feed-item">
+      <span class="feed-time">昨天 16:30</span>
+      <span class="feed-actor">张XX</span>
+      <span class="feed-msg">冲突中心：裁决"办结"定义冲突，采纳版本 B</span>
+      <span class="feed-tag conflict">冲突</span>
+    </div>
+    <div class="feed-item">
+      <span class="feed-time">昨天 14:20</span>
+      <span class="feed-actor">FDE</span>
+      <span class="feed-msg">知识建模：新增"批示"对象 26 个认知属性，关联 2 条逻辑</span>
+      <span class="feed-tag govern">建模</span>
+    </div>
+    <div class="feed-item">
+      <span class="feed-time">昨天 10:05</span>
+      <span class="feed-actor">系统</span>
+      <span class="feed-msg">数据注册：OA 系统采集任务失败 3 次，已暂停并通知</span>
+      <span class="feed-tag conflict">异常</span>
+    </div>
+    <div class="feed-item">
+      <span class="feed-time">6/30</span>
+      <span class="feed-actor">王XX</span>
+      <span class="feed-msg">术语库：提交"资金执行率"标准化提案，进入审批</span>
+      <span class="feed-tag govern">术语</span>
+    </div>
+  </div>
+
+  <!-- Quick actions -->
+  <div class="actions">
+    <a class="act-btn primary" href="knowledge-pipeline.html">处理入图确认</a>
+    <a class="act-btn" href="metadata-catalog.html">审核分类推荐</a>
+    <a class="act-btn" href="knowledge-governance.html">查看冲突队列</a>
+    <a class="act-btn" href="cognitive.html">打开孪生图谱</a>
+  </div>
+</main>
+
+<script src="ux-authenticity-guard.js"></script>
+</body>
+</html>

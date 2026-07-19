@@ -127,7 +127,7 @@ export default {
     emptyDescription: '待相关任务包供给后展示知识溯源图谱。'
   },
   businessTwin: {
-    titlePrefix: 'Dintal',
+    titlePrefix: 'Cognitive',
     titleEmphasis: '业务孪生图谱',
     subtitle:
       '企业业务孪生首页：顶层按业务场景筛选，中间展示小节点本体图谱和关系线，底层展示真实数据源对本体节点的供给关系。节点可临时拖拽，刷新后恢复默认布局。',

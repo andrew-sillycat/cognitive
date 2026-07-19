@@ -3,6 +3,7 @@ package mcp
 import (
 	"context"
 	"encoding/json"
+	"sort"
 )
 
 // Tool 是一个 MCP tool 定义。
@@ -121,6 +122,14 @@ func (reg *Registry) listTools() []Tool {
 	for _, r := range reg.dynamic {
 		out = append(out, r.tool)
 	}
+	return out
+}
+
+// Tools 返回当前通用 + 动态工具的稳定只读快照，供宿主做显式适配校验。
+// 返回值不暴露 handler，调用方不能借此绕过 MCP 认证与 tools/call 门禁。
+func (reg *Registry) Tools() []Tool {
+	out := reg.listTools()
+	sort.Slice(out, func(i, j int) bool { return out[i].Name < out[j].Name })
 	return out
 }
 

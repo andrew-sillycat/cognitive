@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>孪生推演 — Cognitive</title>
+<style>
+:root{
+  --bg:#A66A2E;--paper:#FFFFFF;
+  --ink:#B57A4E;--muted:#6E6862;--faint:#8A847C;
+  --green:#B57A4E;--green2:rgba(181,122,78,.08);
+  --gold:#A66A2E;--gold2:rgba(166,106,46,.12);
+  --red:#C76B5B;--red2:rgba(199,107,91,.1);
+  --blue:#B57A4E;--blue2:rgba(181,122,78,.1);
+  --purple:#a78bfa;--purple2:rgba(107,63,158,.1);
+  --line:rgba(46,46,46,.1);
+  --shadow:0 18px 48px rgba(181,122,78,.11);
+  --soft:0 6px 20px rgba(181,122,78,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:
+  radial-gradient(ellipse at 10% 5%,rgba(166,106,46,.15),transparent 30%),
+  radial-gradient(ellipse at 90% 15%,rgba(181,122,78,.13),transparent 35%),
+  linear-gradient(150deg,#A66A2E,var(--bg) 55%,#A66A2E);
+  color:var(--ink);font-family:"Avenir Next","PingFang SC",system-ui,sans-serif;
+  display:flex;overflow:hidden;height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.2;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E")}
+
+/* Sidebar */
+.sidebar{width:190px;background:#B57A4E;color:#FFFFFF;display:flex;flex-direction:column;flex:none;z-index:5;box-shadow:6px 0 24px rgba(181,122,78,.22)}
+.brand{height:62px;display:flex;align-items:center;padding:0 16px;border-bottom:1px solid rgba(255,248,232,.1);font-family:Georgia,serif;font-size:17px;letter-spacing:.05em;gap:9px}
+.brand-gem{width:20px;height:20px;border:1.5px solid rgba(255,248,232,.4);border-radius:4px;transform:rotate(45deg);flex:none;background:rgba(255,248,232,.07)}
+.nav{padding:12px 7px;overflow:auto;flex:1}
+.nav-sec{font-size:9px;letter-spacing:.16em;color:rgba(255,248,232,.28);padding:12px 11px 4px;text-transform:uppercase;font-weight:900}
+.nav a{display:flex;align-items:center;gap:10px;color:rgba(255,248,232,.56);text-decoration:none;font-size:12px;font-weight:700;border-radius:10px;padding:9px 11px;margin:2px 0;transition:.15s ease}
+.nav a:hover{background:rgba(255,248,232,.08);color:#FFFFFF;transform:translateX(2px)}
+.nav a.active{background:rgba(255,248,232,.13);color:#FFFFFF}
+.nav-icon{width:18px;text-align:center;font-size:13px;flex:none}
+
+/* Main */
+.main{flex:1;min-width:0;display:grid;grid-template-rows:62px 1fr;overflow:hidden}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:0 24px;border-bottom:1px solid var(--line);background:rgba(243,239,234,.72);backdrop-filter:blur(10px)}
+.topbar h1{font-family:Georgia,serif;font-size:22px;color:var(--green)}
+.topbar p{font-size:11px;color:var(--muted);margin-top:2px}
+.topbar-right{display:flex;gap:7px;align-items:center}
+.btn{height:32px;padding:0 13px;border-radius:999px;font-size:11.5px;font-weight:800;cursor:pointer;border:1px solid var(--line);background:rgba(255,252,242,.75);color:var(--ink);transition:.14s ease;font-family:inherit}
+.btn:hover{transform:translateY(-1px);box-shadow:var(--soft)}
+.btn.primary{background:var(--green);color:#FFFFFF;border-color:var(--green)}
+.btn.sm{height:26px;padding:0 9px;font-size:11px}
+.pill{font-size:10.5px;padding:3px 10px;border-radius:999px;font-weight:900}
+
+/* Three-col workspace */
+.workspace{display:grid;grid-template-columns:220px 1fr 340px;gap:12px;padding:12px 16px;overflow:hidden;min-height:0}
+.panel{background:rgba(255,252,242,.84);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;position:relative}
+.panel:after{content:"";position:absolute;inset:0;border-radius:20px;pointer-events:none;box-shadow:inset 0 1px rgba(255,255,255,.7)}
+.ph{padding:12px 14px 9px;border-bottom:1px solid var(--line);background:linear-gradient(135deg,rgba(255,252,242,.95),rgba(243,239,234,.7));flex:none}
+.ph-k{font-size:9px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:3px}
+.ph-t{font-family:Georgia,serif;font-size:15px;color:var(--green)}
+.ph-s{font-size:10.5px;color:var(--muted);margin-top:2px}
+.pb{padding:11px 12px;overflow:auto;flex:1;display:grid;gap:9px;align-content:start}
+.sec{font-size:9.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:5px}
+
+/* Node library (left panel) */
+.node-lib-item{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:11px;border:1px solid var(--line);background:#fff;cursor:grab;transition:.13s ease;user-select:none}
+.node-lib-item:hover{border-color:rgba(181,122,78,.22);transform:translateX(2px);box-shadow:var(--soft)}
+.node-lib-item:active{cursor:grabbing}
+.nli-dot{width:10px;height:10px;border-radius:50%;flex:none}
+.nli-name{font-size:12px;font-weight:900;color:var(--ink);flex:1}
+.nli-type{font-size:9px;font-weight:900;padding:1px 6px;border-radius:999px}
+
+/* Upload compact */
+.upload-mini{border:1.5px dashed rgba(181,122,78,.28);border-radius:12px;padding:12px;text-align:center;cursor:pointer;background:var(--green2);transition:.13s ease}
+.upload-mini:hover{border-color:rgba(181,122,78,.5);background:rgba(181,122,78,.12)}
+.upload-mini.done{border-style:solid;border-color:rgba(181,122,78,.2);background:#fff;text-align:left;padding:9px 11px}
+
+/* Canvas */
+.canvas-wrap{flex:1;overflow:hidden;position:relative}
+canvas{position:absolute;inset:0;pointer-events:none}
+.nodes-layer{position:absolute;inset:0}
+
+/* Nodes on canvas */
+.cnode{position:absolute;min-width:130px;border-radius:14px;box-shadow:0 6px 18px rgba(181,122,78,.12);cursor:pointer;transition:box-shadow .15s,transform .15s;user-select:none}
+.cnode:hover{box-shadow:0 10px 28px rgba(181,122,78,.2);transform:translateY(-1px)}
+.cnode.selected{outline:2.5px solid var(--green);outline-offset:2px}
+.cnode.running{animation:nodeRun .6s ease infinite alternate}
+@keyframes nodeRun{from{box-shadow:0 6px 18px rgba(181,122,78,.12)}to{box-shadow:0 0 0 4px rgba(181,122,78,.2),0 6px 18px rgba(181,122,78,.18)}}
+.cnode.done-hit{outline:2.5px solid rgba(181,122,78,.7);outline-offset:2px}
+.cnode.done-miss{outline:2.5px solid rgba(199,107,91,.6);outline-offset:2px}
+.cnode-head{display:flex;align-items:center;gap:7px;padding:9px 11px 6px}
+.cnode-icon{font-size:15px;flex:none}
+.cnode-name{font-size:12px;font-weight:900;color:#fff;flex:1;line-height:1.2}
+.cnode-body{padding:0 11px 9px;font-size:10px;color:rgba(255,255,255,.75);line-height:1.5}
+.cnode-port{position:absolute;width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid rgba(181,122,78,.3);cursor:crosshair}
+.port-in{left:-5px;top:50%;transform:translateY(-50%)}
+.port-out{right:-5px;top:50%;transform:translateY(-50%)}
+.port-yes{right:50%;bottom:-5px;transform:translateX(50%)}
+
+/* Node colors */
+.cn-input   {background:linear-gradient(135deg,#B57A4E,#B57A4E)}
+.cn-condition{background:linear-gradient(135deg,#A66A2E,#A66A2E)}
+.cn-logic   {background:linear-gradient(135deg,#B57A4E,#B57A4E)}
+.cn-action  {background:linear-gradient(135deg,#a78bfa,#a78bfa)}
+.cn-merge   {background:linear-gradient(135deg,#B57A4E,#B57A4E)}
+.cn-output  {background:linear-gradient(135deg,#C76B5B,#C76B5B)}
+
+/* Config panel */
+.config-panel{padding:12px 14px;border-top:1px solid var(--line);background:rgba(243,239,234,.6);display:none}
+.config-panel.show{display:block}
+.config-row{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center;padding:5px 0;border-bottom:1px solid rgba(0,0,0,.04);font-size:11px}
+.config-input{border:1px solid var(--line);border-radius:6px;padding:4px 7px;font-size:11px;background:#fff;width:90px;text-align:right;font-family:inherit;outline:none}
+.config-input:focus{border-color:rgba(181,122,78,.4)}
+
+/* Results */
+.tabs{display:flex;border-bottom:1px solid var(--line);flex:none}
+.tab{padding:9px 13px;font-size:11.5px;font-weight:900;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;transition:.13s}
+.tab.active{color:var(--green);border-bottom-color:var(--green)}
+.r-item{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.r-head{display:flex;align-items:center;justify-content:space-between;padding:8px 11px;border-bottom:1px solid rgba(0,0,0,.05)}
+.r-id{font-size:11.5px;font-weight:900;color:var(--ink);font-family:"SF Mono",Menlo,monospace}
+.r-badge{font-size:9px;font-weight:900;padding:2px 7px;border-radius:999px}
+.b-hit{background:rgba(181,122,78,.12);color:#B57A4E}
+.b-miss{background:var(--red2);color:var(--red)}
+.b-part{background:var(--gold2);color:#A66A2E}
+.r-body{padding:8px 11px;font-size:11px;color:var(--muted);line-height:1.65}
+.path{display:flex;align-items:center;gap:3px;flex-wrap:wrap;margin:4px 0}
+.pn{background:var(--green2);color:var(--green);font-size:9.5px;font-weight:900;padding:2px 6px;border-radius:4px;border:1px solid rgba(181,122,78,.15)}
+.pa{color:var(--faint);font-size:11px}
+.conc{background:rgba(181,122,78,.04);border:1px solid rgba(181,122,78,.1);border-radius:8px;padding:6px 9px;font-size:11px;color:var(--ink);margin-top:5px;line-height:1.6}
+
+/* Stats */
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.sc{border-radius:12px;padding:12px;background:#fff;border:1px solid var(--line)}
+.sn{font-family:Georgia,serif;font-size:28px;color:var(--green)}
+.sl{font-size:10px;color:var(--muted);margin-top:2px}
+.bc{display:grid;gap:5px}
+.br{display:grid;grid-template-columns:100px 1fr 26px;align-items:center;gap:5px;font-size:10.5px}
+.bt{height:6px;border-radius:999px;background:rgba(181,122,78,.07);overflow:hidden}
+.bf{height:100%;border-radius:999px;transition:width .6s ease}
+.bf.hit{background:rgba(181,122,78,.65)}.bf.miss{background:rgba(199,107,91,.6)}.bf.part{background:rgba(166,106,46,.6)}
+
+.ev{border:1px solid var(--line);border-radius:11px;background:#fff;padding:10px 12px;display:grid;gap:4px}
+.ev-name{font-size:11px;font-weight:900;color:var(--blue)}
+.ev-trace{font-size:9.5px;font-family:"SF Mono",Menlo,monospace;background:rgba(229,223,215,.03);border:1px solid rgba(229,223,215,.06);border-radius:6px;padding:6px 8px;color:#B57A4E;line-height:1.6}
+
+.spinner{width:30px;height:30px;border:3px solid var(--line);border-top-color:var(--green);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading{position:absolute;inset:0;background:rgba(255,252,242,.92);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;flex-direction:column;gap:9px;border-radius:20px;z-index:10}
+.loading.show{display:flex}
+.empty{padding:22px;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.7}
+.toast{position:fixed;right:18px;bottom:18px;background:var(--green);color:#FFFFFF;border-radius:12px;padding:9px 14px;font-size:11.5px;font-weight:800;box-shadow:var(--shadow);opacity:0;transform:translateY(8px);transition:.2s ease;z-index:50}
+.toast.show{opacity:1;transform:translateY(0)}
+
+
+/* Unified left navigation geometry */
+.g-sidebar,.sidebar,.global-nav{width:180px!important;box-sizing:border-box}
+.g-sidebar .brand,.sidebar .brand,.global-nav .brand{min-height:56px;box-sizing:border-box}
+.g-sidebar nav,.sidebar .nav,.global-nav{box-sizing:border-box}
+.g-item,.nav a,.nav-item{font-size:13px!important;font-weight:650!important;padding:10px 12px!important;margin:2px 8px!important;border-radius:10px!important;gap:12px!important;line-height:1.25!important;box-sizing:border-box}
+.g-icon,.nav-icon{width:24px!important;min-width:24px!important;height:24px!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:16px!important;line-height:1!important;flex-shrink:0!important}
+.g-section,.nav-sec,.nav-section{padding:12px 16px 4px!important}
+.g-section-label,.nav-sec,.nav-section{font-size:9px!important;font-weight:800!important;letter-spacing:1px!important;text-transform:uppercase!important}
+.main,#main,main{margin-left:180px}
+@media(max-width:860px){.main,#main,main{margin-left:0}}
+
+
+
+/* Unified left navigation placement */
+.g-sidebar,.sidebar,.global-nav{position:fixed!important;top:0!important;left:0!important;bottom:0!important;height:100vh!important;z-index:50!important;display:flex!important;flex-direction:column!important;background:#FAF9F6!important;border-right:1px solid #FFFFFF!important;color:#2E2E2E!important}
+.g-sidebar nav,.sidebar .nav{flex:1!important;padding:12px 0!important;display:flex!important;flex-direction:column!important;gap:2px!important;overflow:auto!important}
+.main,#main,main,.shell{margin-left:180px!important}
+@media(max-width:860px){.g-sidebar,.sidebar,.global-nav{display:none!important}.main,#main,main,.shell{margin-left:0!important}}
+
+
+
+/* Unified left navigation typography */
+.g-sidebar .brand,.sidebar .brand,.global-nav .brand{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif!important;font-size:18px!important;font-weight:700!important;letter-spacing:1px!important;color:#2E2E2E!important;line-height:1!important}
+.g-sidebar .brand-text,.sidebar .brand-text,.global-nav .brand-text{font-size:18px!important;font-weight:700!important;color:#2E2E2E!important}
+
+
+
+/* Compact left navigation */
+.g-sidebar,.sidebar,.global-nav{width:180px!important;min-width:180px!important}
+.g-item,.nav a,.nav-item{gap:10px!important;padding:9px 18px!important;margin:0!important;font-size:13px!important;border-left:2px solid transparent!important}
+.g-icon,.nav-icon{width:20px!important;min-width:20px!important;height:20px!important;font-size:16px!important;text-align:center!important}
+.g-section,.nav-sec,.nav-section{padding:8px 18px 4px!important}
+.main,#main,main,.shell{margin-left:180px!important}
+.local-nav{left:180px!important;inset:0 auto 0 180px!important}
+body:has(.local-nav) main{margin-left:300px!important}
+@media(max-width:860px){.main,#main,main,.shell{margin-left:0!important}body:has(.local-nav) main{margin-left:0!important}}
+
+
+
+/* Larger group labels */
+.g-section-label,.nav-sec,.nav-section{font-size:10px!important;font-weight:800!important;letter-spacing:.04em!important;color:#8A847C!important}
+
+
+
+.g-people{margin:6px 8px 4px;padding:8px 10px;border-radius:9px;background:#F3EFEA;border:1px solid #FFFFFF;display:flex;align-items:center;gap:8px;font-size:11px;color:#6E6862;flex-shrink:0}
+.g-people .gp-av{width:22px;height:22px;border-radius:50%;background:rgba(181,122,78,.18);color:#B57A4E;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0}
+.g-people .gp-name{color:#2E2E2E;font-weight:700}
+.g-people .gp-org{margin-left:auto;color:#8A847C;font-size:10px}
+
+.ws-exit{margin:6px 8px 12px;padding:8px 10px;border-radius:9px;background:rgba(181,122,78,.08);border:1px solid rgba(181,122,78,.25);display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;color:#B57A4E;text-decoration:none;flex-shrink:0;transition:.12s}
+.ws-exit:hover{background:rgba(181,122,78,.16)}
+.ws-exit .ws-exit-ico{font-size:13px}
+.ws-exit .ws-exit-txt{flex:1;line-height:1.3}
+.ws-exit .ws-exit-sub{display:block;font-size:9px;color:#8A847C;font-weight:600;margin-top:1px}
+</style>
+<link rel="stylesheet" href="cognitive-nav.css">
+<script src="cognitive-nav.js" defer></script>
+<link rel="stylesheet" href="ux-authenticity-guard.css">
+</head>
+<body class="ux-context-pending" data-ux-label="Twin Simulation Definition" data-ux-required="simulation_id,simulation_revision" data-ux-fixture="twin-simulation-demo" data-ux-direct-copy="孪生推演必须绑定仿真定义与不可变修订。直接打开页面时不会预装场景、参数、分支、运行状态或推演结果。" data-ux-fixture-copy="场景、参数、分支、运行状态和推演结果均为合成交互样例；运行不调用仿真引擎。" data-ux-return-href="task-workspace.html" data-ux-return-label="返回数字推演">
+
+<aside class="sidebar">
+  <div class="brand"><span class="brand-gem"></span><span>Cognitive<span style="display:block;font-size:9px;color:#8A847C;font-weight:500;margin-top:1px">知识工作台</span></span></div>
+  <nav class="nav">
+    <a href="index.html"><span class="nav-icon">⌂</span>治理总览</a>
+    <div class="nav-sec">知识准备</div>
+    
+    <a href="metadata-base.html"><span class="nav-icon">⛁</span>数据注册</a>
+    <a href="glossary.html"><span class="nav-icon">📖</span>数据术语</a>
+    <a href="metadata-catalog.html"><span class="nav-icon">📋</span>元数据中心</a>
+    <a href="assembly-canvas.html"><span class="nav-icon">⚞</span>数据草图</a>
+    <div class="nav-sec">知识加工</div>
+    <a href="knowledge-modeling.html"><span class="nav-icon">◈</span>知识建模</a>
+    <a href="knowledge-into-graph.html"><span class="nav-icon">⊕</span>知识入图</a>
+    <a href="knowledge-lineage.html"><span class="nav-icon">⟠</span>知识溯源</a>
+    <a href="instance-graph.html"><span class="nav-icon">⬢</span>实例图谱</a>
+    <div class="nav-sec">知识应用</div>
+    <a href="ai-exhibition-hall.html"><span class="nav-icon">💬</span>AI 洞察</a>
+    <a href="ai-workbench.html"><span class="nav-icon">✦</span>AI 建模</a>
+    <a href="capability-orchestration.html"><span class="nav-icon">🔗</span>行动设计</a>
+  </nav>
+    <div class="g-people"><span class="gp-av">用</span><span class="gp-name">业务用户</span><span class="gp-org">福田区</span></div>
+  <a class="ws-exit" href="task-workspace.html"><span class="ws-exit-ico">⇄</span><span class="ws-exit-txt">切换到 Workspace<span class="ws-exit-sub">终端用户工作台</span></span></a>
+</aside>
+
+<div class="main">
+  <header class="topbar">
+    <div>
+      <h1>孪生推演</h1>
+      <p>What-if 模拟 · 图形化编排业务判断节点 · 用真实事件数据验证规则假设</p>
+    </div>
+    <div class="topbar-right">
+      <span class="pill" id="statusPill" style="background:rgba(181,122,78,.08);color:var(--green)">待配置</span>
+      <button class="btn" onclick="resetAll()">重置</button>
+      <button class="btn" onclick="addNodeFromLib(null)">+ 节点</button>
+      <button class="btn primary" onclick="runSimulation()">▶ 运行推演</button>
+    </div>
+  </header>
+
+  <section class="workspace">
+
+    <!-- Left: Node Library + Data Input -->
+    <div class="panel">
+      <div class="ph"><div class="ph-k">节点库 · 数据输入</div><div class="ph-t">构建推演流</div><div class="ph-s">从节点库拖入画布，上传事件数据</div></div>
+      <div class="pb">
+
+        <div>
+          <div class="sec">事件数据</div>
+          <div id="uploadZone" class="upload-mini" onclick="simulateUpload()">
+            <div style="font-size:18px;margin-bottom:4px">📂</div>
+            <div style="font-size:12px;font-weight:900;color:var(--green)">上传事件数据</div>
+            <div style="font-size:10px;color:var(--muted);margin-top:2px">CSV · Excel · 任意字段</div>
+          </div>
+        </div>
+
+        <div>
+          <div class="sec">节点库</div>
+          <div style="display:grid;gap:5px" id="nodeLib"></div>
+        </div>
+
+        <div id="selectedNodeConfig" style="display:none">
+          <div class="sec">节点配置</div>
+          <div id="configContent"></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Center: Canvas -->
+    <div class="panel" style="overflow:hidden">
+      <div class="ph" style="display:flex;align-items:center;justify-content:space-between">
+        <div><div class="ph-k">推演流编排</div><div class="ph-t">业务判断节点图</div></div>
+        <div style="display:flex;gap:6px">
+          <button class="btn sm" onclick="loadSampleFlow()">载入示例流</button>
+          <button class="btn sm" onclick="clearCanvas()">清空画布</button>
+        </div>
+      </div>
+      <div class="canvas-wrap" id="canvasWrap">
+        <canvas id="edgeCanvas"></canvas>
+        <div class="nodes-layer" id="nodesLayer"></div>
+        <div style="position:absolute;bottom:10px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--faint);pointer-events:none" id="canvasHint">点击左侧节点库添加节点 · 点击节点选中并配置</div>
+      </div>
+      <div class="loading" id="loadingOverlay">
+        <div class="spinner"></div>
+        <div style="font-size:12px;font-weight:900;color:var(--green)" id="loadingText">初始化推演引擎…</div>
+      </div>
+    </div>
+
+    <!-- Right: Results -->
+    <div class="panel">
+      <div class="ph"><div class="ph-k">推演结果</div><div class="ph-t">结论与证据</div><div class="ph-s">逐条结论 · 汇总统计 · 节点证据链</div></div>
+      <div class="tabs">
+        <div class="tab active" id="tab-rows" onclick="showTab('rows')">逐条</div>
+        <div class="tab" id="tab-stats" onclick="showTab('stats')">统计</div>
+        <div class="tab" id="tab-ev" onclick="showTab('ev')">证据链</div>
+      </div>
+      <div style="overflow:auto;flex:1;padding:10px 12px;display:grid;gap:7px;align-content:start" id="resultsBody">
+        <div class="empty"><div style="font-size:24px;margin-bottom:7px">⚗</div>编排推演流，上传事件数据，运行后结果显示在此。</div>
+      </div>
+    </div>
+
+  </section>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ── Node type definitions ─────────────────────────────────────────────────────
+const NODE_TYPES = [
+  {type:'input',     label:'事件输入',   icon:'📥', color:'cn-input',    desc:'事件数据流入口，绑定上传的数据集'},
+  {type:'condition', label:'条件判断',   icon:'◆',  color:'cn-condition', desc:'if/else 分支，根据字段值走不同路径'},
+  {type:'classify',  label:'分类规则',   icon:'⊞',  color:'cn-logic',     desc:'将输入分配到预定义类别'},
+  {type:'route',     label:'路由规则',   icon:'⬢',  color:'cn-logic',     desc:'根据属性匹配目标实体'},
+  {type:'threshold', label:'阈值判断',   icon:'◎',  color:'cn-logic',     desc:'数值超出/低于阈值触发分支'},
+  {type:'constraint',label:'约束检查',   icon:'⊠',  color:'cn-logic',     desc:'验证数据完整性与合规性'},
+  {type:'derive',    label:'派生计算',   icon:'ƒ',  color:'cn-logic',     desc:'从已有属性推导出新值'},
+  {type:'generate',  label:'生成输出',   icon:'◈',  color:'cn-action',    desc:'输出结构化推演结论'},
+  {type:'notify',    label:'触发通知',   icon:'🔔', color:'cn-action',    desc:'向目标实体发送通知信号'},
+  {type:'trace',     label:'记录溯源',   icon:'⟠',  color:'cn-action',    desc:'将推演过程写入溯源日志'},
+  {type:'merge',     label:'合并汇聚',   icon:'⇒',  color:'cn-merge',     desc:'将多条路径合并为单一流'},
+  {type:'output',    label:'推演输出',   icon:'📤', color:'cn-output',    desc:'推演结论出口，汇总最终判断'},
+];
+
+// ── Canvas state ──────────────────────────────────────────────────────────────
+let nodes = [];
+let edges = [];
+let selectedNodeId = null;
+let nodeIdCounter = 0;
+let uploaded = false;
+let simDone = false;
+
+const SAMPLE_FLOW = [
+  {id:'n0',type:'input',     label:'事件输入',    x:40,  y:100},
+  {id:'n1',type:'classify',  label:'分类规则',    x:230, y:60},
+  {id:'n2',type:'condition', label:'是否 TYPE_A?',x:230, y:160},
+  {id:'n3',type:'route',     label:'路由规则',    x:420, y:40},
+  {id:'n4',type:'constraint',label:'约束检查',    x:420, y:140},
+  {id:'n5',type:'threshold', label:'置信度阈值',  x:420, y:240},
+  {id:'n6',type:'generate',  label:'生成输出',    x:610, y:80},
+  {id:'n7',type:'trace',     label:'记录溯源',    x:610, y:180},
+  {id:'n8',type:'merge',     label:'合并结果',    x:800, y:130},
+  {id:'n9',type:'output',    label:'推演输出',    x:980, y:130},
+];
+const SAMPLE_EDGES = [
+  ['n0','n1'],['n0','n2'],
+  ['n1','n3'],['n2','n4'],['n2','n5'],
+  ['n3','n6'],['n4','n7'],['n5','n7'],
+  ['n6','n8'],['n7','n8'],
+  ['n8','n9'],
+];
+
+// ── Mock data / results ────────────────────────────────────────────────────────
+const MOCK_EVENTS = 10;
+const SIM_RESULTS = [
+  {id:'EVT-001',status:'hit',   path:['事件输入','分类规则','路由规则','生成输出','推演输出'], conf:0.94,conclusion:'TYPE_A → 路由命中 Target-Alpha (0.94) → 已生成结论并记录溯源'},
+  {id:'EVT-002',status:'hit',   path:['事件输入','分类规则','路由规则','生成输出','推演输出'], conf:0.88,conclusion:'TYPE_B → 路由命中 Target-Beta (0.88) → 已生成结论'},
+  {id:'EVT-003',status:'hit',   path:['事件输入','分类规则','路由规则','生成输出','推演输出'], conf:0.91,conclusion:'TYPE_A → 路由命中 Target-Gamma (0.91)'},
+  {id:'EVT-004',status:'part',  path:['事件输入','条件判断','约束检查','记录溯源','推演输出'], conf:0.72,conclusion:'TYPE_C → 约束检查通过，置信度 0.72 接近阈值，标记待复核'},
+  {id:'EVT-005',status:'hit',   path:['事件输入','分类规则','路由规则','生成输出','推演输出'], conf:0.85,conclusion:'TYPE_B → 路由命中 Target-Beta (0.85)'},
+  {id:'EVT-006',status:'hit',   path:['事件输入','分类规则','路由规则','生成输出','推演输出'], conf:0.93,conclusion:'TYPE_A → 路由命中 Target-Alpha (0.93)'},
+  {id:'EVT-007',status:'hit',   path:['事件输入','分类规则','路由规则','生成输出','推演输出'], conf:0.87,conclusion:'TYPE_C → 路由命中 Target-Gamma (0.87)'},
+  {id:'EVT-008',status:'hit',   path:['事件输入','分类规则','路由规则','生成输出','推演输出'], conf:0.96,conclusion:'TYPE_A → 路由命中 Target-Alpha (0.96)'},
+  {id:'EVT-009',status:'miss',  path:['事件输入','条件判断','置信度阈值','记录溯源','推演输出'], conf:0.41,conclusion:'TYPE_B → KEYWORD_V 未命中任何路由目标 (0.41 < 0.70) → 需补充路由声明'},
+  {id:'EVT-010',status:'hit',   path:['事件输入','分类规则','路由规则','生成输出','推演输出'], conf:0.89,conclusion:'TYPE_A → 路由命中 Target-Beta (0.89)'},
+];
+
+// ── Init ───────────────────────────────────────────────────────────────────────
+function init(){
+  renderNodeLib();
+  resizeCanvas();
+  window.addEventListener('resize', ()=>{ resizeCanvas(); drawEdges(); });
+}
+
+function renderNodeLib(){
+  document.getElementById('nodeLib').innerHTML = NODE_TYPES.map(nt=>`
+    <div class="node-lib-item" onclick="addNodeFromLib('${nt.type}')" title="${nt.desc}">
+      <span style="font-size:13px">${nt.icon}</span>
+      <div style="flex:1;min-width:0">
+        <div class="nli-name">${nt.label}</div>
+        <div style="font-size:9.5px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${nt.desc}</div>
+      </div>
+    </div>`).join('');
+}
+
+// ── Canvas ─────────────────────────────────────────────────────────────────────
+function resizeCanvas(){
+  const wrap = document.getElementById('canvasWrap');
+  const cv = document.getElementById('edgeCanvas');
+  cv.width = wrap.offsetWidth;
+  cv.height = wrap.offsetHeight;
+}
+
+function getNodeCenter(node){
+  const el = document.getElementById('nd_'+node.id);
+  if(!el) return {x:node.x+70,y:node.y+30};
+  return {x: node.x + el.offsetWidth/2, y: node.y + el.offsetHeight/2};
+}
+
+function drawEdges(){
+  const cv = document.getElementById('edgeCanvas');
+  const ctx = cv.getContext('2d');
+  ctx.clearRect(0,0,cv.width,cv.height);
+
+  edges.forEach(([fromId, toId, status])=>{
+    const fromNode = nodes.find(n=>n.id===fromId);
+    const toNode   = nodes.find(n=>n.id===toId);
+    if(!fromNode||!toNode) return;
+    const from = getNodeCenter(fromNode);
+    const to   = getNodeCenter(toNode);
+
+    // Arrow line
+    ctx.beginPath();
+    const dx = to.x-from.x, dy = to.y-from.y;
+    const cpx = from.x + dx*0.5, cpy1 = from.y, cpy2 = to.y;
+    ctx.moveTo(from.x, from.y);
+    ctx.bezierCurveTo(cpx, cpy1, cpx, cpy2, to.x, to.y);
+
+    if(status==='active'){
+      ctx.strokeStyle='rgba(181,122,78,.8)'; ctx.lineWidth=2.5;
+      ctx.setLineDash([]);
+    } else if(status==='miss'){
+      ctx.strokeStyle='rgba(199,107,91,.6)'; ctx.lineWidth=1.5;
+      ctx.setLineDash([4,3]);
+    } else {
+      ctx.strokeStyle='rgba(46,46,46,.18)'; ctx.lineWidth=1.5;
+      ctx.setLineDash([]);
+    }
+    ctx.stroke();
+
+    // Arrowhead
+    const angle = Math.atan2(to.y-cpy2, to.x-cpx);
+    const al=8, aw=4;
+    ctx.beginPath();
+    ctx.moveTo(to.x, to.y);
+    ctx.lineTo(to.x-al*Math.cos(angle-aw),to.y-al*Math.sin(angle-aw));
+    ctx.lineTo(to.x-al*Math.cos(angle+aw),to.y-al*Math.sin(angle+aw));
+    ctx.closePath();
+    ctx.fillStyle = status==='active'?'rgba(181,122,78,.8)':status==='miss'?'rgba(199,107,91,.6)':'rgba(46,46,46,.22)';
+    ctx.fill();
+    ctx.setLineDash([]);
+  });
+}
+
+// ── Node rendering ─────────────────────────────────────────────────────────────
+function renderNodes(){
+  const layer = document.getElementById('nodesLayer');
+  layer.innerHTML = '';
+  nodes.forEach(node=>{
+    const nt = NODE_TYPES.find(t=>t.type===node.type)||NODE_TYPES[0];
+    const el = document.createElement('div');
+    el.className = `cnode ${nt.color} ${selectedNodeId===node.id?'selected':''}`;
+    el.id = 'nd_'+node.id;
+    el.style.left = node.x+'px';
+    el.style.top  = node.y+'px';
+    el.innerHTML = `
+      <div class="cnode-head">
+        <span class="cnode-icon">${nt.icon}</span>
+        <span class="cnode-name">${node.label||nt.label}</span>
+      </div>
+      <div class="cnode-body">${nt.desc}</div>
+      <div class="cnode-port port-in"></div>
+      <div class="cnode-port port-out"></div>`;
+    el.addEventListener('click', e=>{ e.stopPropagation(); selectNode(node.id); });
+    el.addEventListener('mousedown', e=>startDrag(e, node));
+    layer.appendChild(el);
+  });
+  setTimeout(()=>drawEdges(), 50);
+}
+
+function selectNode(id){
+  selectedNodeId = id;
+  const node = nodes.find(n=>n.id===id);
+  const nt = NODE_TYPES.find(t=>t.type===node.type);
+  renderNodes();
+  // Show config
+  document.getElementById('selectedNodeConfig').style.display='block';
+  document.getElementById('configContent').innerHTML = `
+    <div style="font-size:11.5px;font-weight:900;color:var(--green);margin-bottom:8px">${nt.icon} ${nt.label}</div>
+    ${nodeConfigHTML(node)}
+    <button class="btn sm" style="color:var(--red);border-color:rgba(199,107,91,.3);margin-top:8px" onclick="removeNode('${id}')">删除节点</button>`;
+  document.getElementById('canvasHint').style.display='none';
+}
+
+function nodeConfigHTML(node){
+  if(node.type==='condition') return `
+    <div class="config-row"><span>判断字段</span><input class="config-input" value="field_a" style="width:100px"></div>
+    <div class="config-row"><span>运算符</span><select class="config-input" style="width:100px"><option>==</option><option>!=</option><option>&gt;</option><option>&lt;</option></select></div>
+    <div class="config-row"><span>比较值</span><input class="config-input" value="TYPE_A" style="width:100px"></div>`;
+  if(node.type==='threshold') return `
+    <div class="config-row"><span>判断字段</span><input class="config-input" value="confidence" style="width:100px"></div>
+    <div class="config-row"><span>阈值</span><input class="config-input" type="number" step="0.05" value="0.70" style="width:100px"></div>`;
+  if(node.type==='classify') return `
+    <div class="config-row"><span>分类字段</span><input class="config-input" value="field_a" style="width:100px"></div>
+    <div class="config-row"><span>类别数</span><input class="config-input" type="number" value="3" style="width:100px"></div>`;
+  if(node.type==='route') return `
+    <div class="config-row"><span>路由字段</span><input class="config-input" value="field_b" style="width:100px"></div>
+    <div class="config-row"><span>最多命中</span><input class="config-input" type="number" value="3" style="width:100px"></div>`;
+  if(node.type==='derive') return `
+    <div class="config-row"><span>输入字段</span><input class="config-input" value="field_a,field_b" style="width:100px"></div>
+    <div class="config-row"><span>输出属性</span><input class="config-input" value="derived_value" style="width:100px"></div>`;
+  return `<div style="font-size:10.5px;color:var(--muted);line-height:1.6">${NODE_TYPES.find(t=>t.type===node.type)?.desc||''}</div>`;
+}
+
+function removeNode(id){
+  nodes = nodes.filter(n=>n.id!==id);
+  edges = edges.filter(([a,b])=>a!==id&&b!==id);
+  selectedNodeId = null;
+  document.getElementById('selectedNodeConfig').style.display='none';
+  renderNodes();
+  toast('节点已删除');
+}
+
+document.addEventListener('click', ()=>{
+  if(selectedNodeId){ selectedNodeId=null; renderNodes(); document.getElementById('selectedNodeConfig').style.display='none'; }
+});
+
+// ── Drag ───────────────────────────────────────────────────────────────────────
+let dragging = null, dragOx=0, dragOy=0;
+
+function startDrag(e, node){
+  dragging = node;
+  const wrap = document.getElementById('canvasWrap');
+  const wr = wrap.getBoundingClientRect();
+  dragOx = e.clientX - wr.left - node.x;
+  dragOy = e.clientY - wr.top  - node.y;
+  e.preventDefault();
+}
+
+document.addEventListener('mousemove', e=>{
+  if(!dragging) return;
+  const wrap = document.getElementById('canvasWrap');
+  const wr = wrap.getBoundingClientRect();
+  dragging.x = Math.max(0, e.clientX - wr.left - dragOx);
+  dragging.y = Math.max(0, e.clientY - wr.top  - dragOy);
+  const el = document.getElementById('nd_'+dragging.id);
+  if(el){ el.style.left=dragging.x+'px'; el.style.top=dragging.y+'px'; }
+  drawEdges();
+});
+document.addEventListener('mouseup', ()=>{ dragging=null; });
+
+// ── Add node ───────────────────────────────────────────────────────────────────
+function addNodeFromLib(type){
+  if(!type){
+    toast('点击左侧节点库中的节点添加到画布');
+    return;
+  }
+  const wrap = document.getElementById('canvasWrap');
+  const nt = NODE_TYPES.find(t=>t.type===type)||NODE_TYPES[0];
+  const id = 'n'+(nodeIdCounter++);
+  const x = 60 + (nodes.length%5)*140;
+  const y = 60 + Math.floor(nodes.length/5)*100;
+  nodes.push({id, type, label:nt.label, x, y});
+  if(nodes.length>1){
+    edges.push([nodes[nodes.length-2].id, id, '']);
+  }
+  renderNodes();
+  document.getElementById('canvasHint').style.display='none';
+  toast('已添加节点：'+nt.label);
+}
+
+// ── Sample flow ────────────────────────────────────────────────────────────────
+function loadSampleFlow(){
+  nodes = SAMPLE_FLOW.map(n=>({...n}));
+  edges = SAMPLE_EDGES.map(([a,b])=>[a,b,'']);
+  nodeIdCounter = nodes.length;
+  renderNodes();
+  document.getElementById('canvasHint').style.display='none';
+  toast('已载入示例推演流（分类→路由→条件→输出）');
+}
+
+function clearCanvas(){
+  nodes=[]; edges=[]; selectedNodeId=null; nodeIdCounter=0;
+  renderNodes();
+  document.getElementById('nodesLayer').innerHTML='';
+  document.getElementById('edgeCanvas').getContext('2d').clearRect(0,0,9999,9999);
+  document.getElementById('selectedNodeConfig').style.display='none';
+  document.getElementById('canvasHint').style.display='';
+  toast('画布已清空');
+}
+
+// ── Upload ─────────────────────────────────────────────────────────────────────
+function simulateUpload(){
+  if(uploaded) return;
+  uploaded=true;
+  const z=document.getElementById('uploadZone');
+  z.className='upload-mini done';
+  z.innerHTML=`<div style="display:flex;align-items:center;gap:8px">
+    <span style="font-size:16px">📊</span>
+    <div><div style="font-size:11.5px;font-weight:900;color:var(--green)">events_sample.csv</div>
+    <div style="font-size:10px;color:var(--muted)">10 条事件 · 5 字段 · 已加载</div></div>
+    <button class="btn sm" style="margin-left:auto" onclick="event.stopPropagation();resetUpload()">更换</button></div>`;
+  updateStatus(); toast('事件数据已加载（10 条），可运行推演');
+}
+
+function resetUpload(){
+  uploaded=false;
+  document.getElementById('uploadZone').className='upload-mini';
+  document.getElementById('uploadZone').innerHTML='<div style="font-size:18px;margin-bottom:4px">📂</div><div style="font-size:12px;font-weight:900;color:var(--green)">上传事件数据</div><div style="font-size:10px;color:var(--muted);margin-top:2px">CSV · Excel · 任意字段</div>';
+  updateStatus();
+}
+
+// ── Run ────────────────────────────────────────────────────────────────────────
+function runSimulation(){
+  if(!uploaded){ toast('请先上传事件数据'); return; }
+  if(!nodes.length){ toast('请先在画布上编排推演节点'); return; }
+  const ol=document.getElementById('loadingOverlay');
+  ol.classList.add('show');
+  const steps=['加载本体快照…','解析事件数据…','初始化节点引擎…','执行判断节点…','运行 Action 节点…','汇总证据链…'];
+  let i=0;
+  const iv=setInterval(()=>{
+    document.getElementById('loadingText').textContent=steps[i]||'完成';
+    i++;
+    if(i>=steps.length){
+      clearInterval(iv);
+      setTimeout(()=>{
+        ol.classList.remove('show');
+        simDone=true;
+        // Animate edges
+        edges.forEach((e,idx)=>{ e[2]=idx%3===0?'miss':'active'; });
+        nodes.forEach(n=>{
+          const el=document.getElementById('nd_'+n.id);
+          if(el){ el.classList.add(n.type==='output'?'done-hit':Math.random()>0.15?'done-hit':'done-miss'); }
+        });
+        drawEdges();
+        updateStatus();
+        showTab('rows');
+        toast(`推演完成：${MOCK_EVENTS} 条事件，8 命中，1 待复核，1 未命中`);
+      },400);
+    }
+  },480);
+}
+
+// ── Tabs ───────────────────────────────────────────────────────────────────────
+function showTab(tab){
+  ['rows','stats','ev'].forEach(t=>document.getElementById('tab-'+t).classList.toggle('active',t===tab));
+  if(!simDone){
+    document.getElementById('resultsBody').innerHTML='<div class="empty"><div style="font-size:24px;margin-bottom:7px">⚗</div>编排推演流，上传事件数据，运行后结果显示在此。</div>';
+    return;
+  }
+  if(tab==='rows') renderRows();
+  else if(tab==='stats') renderStats();
+  else renderEv();
+}
+
+function renderRows(){
+  document.getElementById('resultsBody').innerHTML = SIM_RESULTS.map(r=>{
+    const bc=r.status==='hit'?'b-hit':r.status==='miss'?'b-miss':'b-part';
+    const bl=r.status==='hit'?'命中':r.status==='miss'?'未命中':'部分命中';
+    const ph=r.path.map((n,i)=>i===0?`<span class="pn">${n}</span>`:i%2===1?`<span class="pa">→</span><span class="pn">${n}</span>`:'').join('');
+    return `<div class="r-item">
+      <div class="r-head">
+        <div><span class="r-id">${r.id}</span><div style="font-size:9.5px;color:var(--muted);margin-top:1px">conf:${r.conf} · ${r.path.length} 节点</div></div>
+        <span class="r-badge ${bc}">${bl}</span>
+      </div>
+      <div class="r-body"><div class="path">${ph}</div><div class="conc">${r.conclusion}</div></div>
+    </div>`;
+  }).join('');
+}
+
+function renderStats(){
+  const hit=SIM_RESULTS.filter(r=>r.status==='hit').length;
+  const miss=SIM_RESULTS.filter(r=>r.status==='miss').length;
+  const part=SIM_RESULTS.filter(r=>r.status==='part').length;
+  const total=SIM_RESULTS.length;
+  document.getElementById('resultsBody').innerHTML=`
+    <div class="sg">
+      <div class="sc"><div class="sn" style="color:var(--green)">${hit}</div><div class="sl">命中</div></div>
+      <div class="sc"><div class="sn" style="color:var(--red)">${miss}</div><div class="sl">未命中</div></div>
+      <div class="sc" style="grid-column:1/-1"><div class="sn">${Math.round(hit/total*100)}%</div><div class="sl">总命中率</div></div>
+    </div>
+    <div style="border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px">
+      <div class="sec" style="margin-bottom:7px">分布</div>
+      <div class="bc">
+        <div class="br"><span>命中</span><div class="bt"><div class="bf hit" style="width:${hit/total*100}%"></div></div><span style="font-weight:900;color:var(--green)">${hit}</span></div>
+        <div class="br"><span>部分命中</span><div class="bt"><div class="bf part" style="width:${part/total*100}%"></div></div><span style="font-weight:900;color:var(--gold)">${part}</span></div>
+        <div class="br"><span>未命中</span><div class="bt"><div class="bf miss" style="width:${miss/total*100}%"></div></div><span style="font-weight:900;color:var(--red)">${miss}</span></div>
+      </div>
+    </div>
+    <div style="border:1px solid var(--line);border-radius:12px;background:#fff;padding:12px">
+      <div class="sec" style="margin-bottom:6px">未命中分析</div>
+      <div style="font-size:11px;color:var(--muted);line-height:1.75">· EVT-009：KEYWORD_V 未在路由规则 target_map 中声明<br>· 建议：在 AI 建模中补充对应路由映射</div>
+    </div>`;
+}
+
+function renderEv(){
+  const nodesInFlow = nodes.length ? nodes.map(n=>{
+    const nt=NODE_TYPES.find(t=>t.type===n.type);
+    return `<div class="ev"><div class="ev-name">${nt.icon} ${n.label||nt.label}</div><div style="font-size:9.5px;color:var(--muted)">${nt.type} · ${nt.desc}</div><div class="ev-trace">executed: ${MOCK_EVENTS} events\nresult: see per-event conclusions</div></div>`;
+  }).join('') : '<div class="empty">画布上没有节点</div>';
+  document.getElementById('resultsBody').innerHTML=nodesInFlow;
+}
+
+function updateStatus(){
+  const p=document.getElementById('statusPill');
+  if(simDone){p.textContent='推演完成';p.style.background='rgba(181,122,78,.12)';p.style.color='#B57A4E';}
+  else if(uploaded&&nodes.length){p.textContent='就绪';p.style.background='rgba(181,122,78,.1)';p.style.color='var(--green)';}
+  else if(uploaded){p.textContent='待编排';p.style.background='rgba(166,106,46,.12)';p.style.color='var(--gold)';}
+  else if(nodes.length){p.textContent='待上传数据';p.style.background='rgba(166,106,46,.12)';p.style.color='var(--gold)';}
+  else{p.textContent='待配置';p.style.background='rgba(181,122,78,.08)';p.style.color='var(--green)';}
+}
+
+function resetAll(){
+  clearCanvas(); resetUpload(); simDone=false;
+  document.getElementById('resultsBody').innerHTML='<div class="empty"><div style="font-size:24px;margin-bottom:7px">⚗</div>编排推演流，上传事件数据，运行后结果显示在此。</div>';
+  ['rows','stats','ev'].forEach(t=>document.getElementById('tab-'+t).classList.toggle('active',t==='rows'));
+  updateStatus(); toast('已重置');
+}
+
+function toast(text){
+  const t=document.getElementById('toast');
+  t.textContent=text;t.classList.add('show');
+  clearTimeout(window.__tt);window.__tt=setTimeout(()=>t.classList.remove('show'),2200);
+}
+
+init();
+</script>
+<script src="ux-authenticity-guard.js"></script>
+</body>
+</html>

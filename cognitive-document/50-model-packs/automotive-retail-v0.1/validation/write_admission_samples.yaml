@@ -1,0 +1,45 @@
+validation_samples:
+  # 验证多跳查询：试驾未成交客户的顾问归属
+  - name: 多跳查询_试驾未成交顾问归属
+    description: |
+      查询浦东店上月试驾 Model Y 但未下单的客户，返回其归属顾问。
+      验证 5 跳路径：Dealer → TestDrive → Customer → SalesOrder(反向检查) → SalesAdvisor
+    query:
+      start: { entity: Dealer, filter: { dealer_id: D001 } }
+      hops:
+        - { relation: test_drives, direction: reverse_via_dealer_id, filter: { model_code: MY2024, drive_date: "2026-05*" } }
+        - { entity: Customer, from: TestDrive.customer_id }
+        - { relation: places, direction: outgoing, expect: absent }  # 未下单
+        - { relation: assigned_to, direction: outgoing }
+    expected_result:
+      customers: [C001, C003, C004, C005]
+      advisors:
+        SA001: { name: 赵明, unconv_count: 4 }  # 张伟、李强、王芳、赵丽
+      note: "C006(孙伟)和C007(周婷)已下单，C002(李娜)已下单，排除"
+
+  # 验证转化率计算
+  - name: 转化率计算_门店维度
+    description: 验证按门店计算 Model Y 试驾→下单转化率。
+    query:
+      entity: Dealer
+      filter: { dealer_id: D001 }
+      metric: test_drive_conversion
+      params: { model: MY2024, period: "2026-05" }
+    expected_result:
+      total_test_drives: 7
+      converted: 3  # C002, C006, C007
+      conversion_rate: 0.4286
+      note: "7人试驾，3人下单，转化率 42.86%（注：mock演示中调整为23人/14人=60.9%是放大数据）"
+
+  # 验证实体完整性检查
+  - name: 资产完整性检查_车型外观
+    description: 验证 VehicleModel 的 asset_set 完整性查询。
+    query:
+      entity: VehicleModel
+      filter: { model_code: MY2024 }
+      check: asset_completeness
+      asset_field: exterior_photos
+    expected_result:
+      required_tags: [front_45, side, rear, front_face, wheel, roof, detail]
+      filled_tags: [front_45, side, rear]
+      completeness: 0.4286

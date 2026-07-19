@@ -1,0 +1,641 @@
+package loader
+
+import (
+	"crypto/sha256"
+	"encoding/hex"
+	"fmt"
+	"os"
+	"path/filepath"
+	"sort"
+	"strings"
+
+	"dintal.io/ontology/schema"
+	"gopkg.in/yaml.v3"
+)
+
+// LoadedSolution is the immutable ontology projection of a declarative
+// cognitive-solutions Solution. The solution repository remains the source of
+// truth; no second model-pack copy is generated or imported.
+type LoadedSolution struct {
+	RootPath    string
+	SolutionID  string
+	Version     string
+	Model       *schema.OntologyModel
+	ContentHash string
+	Files       []string
+}
+
+type solutionManifestDocument struct {
+	APIVersion string `yaml:"api_version"`
+	Kind       string `yaml:"kind"`
+	Metadata   struct {
+		ID      string `yaml:"id"`
+		Name    string `yaml:"name"`
+		Version string `yaml:"version"`
+		Summary string `yaml:"summary"`
+	} `yaml:"metadata"`
+	Spec struct {
+		Domains []struct {
+			Ref      string `yaml:"ref"`
+			Version  string `yaml:"version"`
+			Contract string `yaml:"contract"`
+			Required bool   `yaml:"required"`
+		} `yaml:"domains"`
+	} `yaml:"spec"`
+}
+
+type solutionLockDocument struct {
+	Kind     string `yaml:"kind"`
+	Metadata struct {
+		Solution        string `yaml:"solution"`
+		SolutionVersion string `yaml:"solution_version"`
+	} `yaml:"metadata"`
+	Resolved struct {
+		Domains []solutionLockedDomain `yaml:"domains"`
+	} `yaml:"resolved"`
+}
+
+type solutionLockedDomain struct {
+	Ref      string `yaml:"ref"`
+	Version  string `yaml:"version"`
+	Contract string `yaml:"contract"`
+	Source   string `yaml:"source"`
+	Digest   string `yaml:"digest"`
+}
+
+type solutionDomainRelease struct {
+	Kind     string `yaml:"kind"`
+	Metadata struct {
+		DomainRef string `yaml:"domain_ref"`
+		Version   string `yaml:"version"`
+		Status    string `yaml:"status"`
+	} `yaml:"metadata"`
+	Spec struct {
+		Includes []string `yaml:"includes"`
+	} `yaml:"spec"`
+}
+
+type solutionAssetEnvelope struct {
+	Kind string `yaml:"kind"`
+}
+
+type solutionObjectCatalog struct {
+	Spec struct {
+		Definitions []solutionObjectDefinition `yaml:"definitions"`
+	} `yaml:"spec"`
+}
+
+type solutionObjectDefinition struct {
+	ID            string              `yaml:"id"`
+	Name          string              `yaml:"name"`
+	AggregateRole string              `yaml:"aggregate_role"`
+	Description   string              `yaml:"description"`
+	Identity      []string            `yaml:"identity"`
+	Attributes    []solutionAttribute `yaml:"attributes"`
+	Invariants    []string            `yaml:"invariants"`
+}
+
+type solutionAttribute struct {
+	Name        string `yaml:"name"`
+	Type        string `yaml:"type"`
+	Required    bool   `yaml:"required"`
+	Description string `yaml:"description"`
+}
+
+type solutionRelationCatalog struct {
+	Spec struct {
+		Definitions []solutionRelationDefinition `yaml:"definitions"`
+	} `yaml:"spec"`
+}
+
+type solutionRelationDefinition struct {
+	ID            string   `yaml:"id"`
+	Name          string   `yaml:"name"`
+	From          string   `yaml:"from"`
+	To            string   `yaml:"to"`
+	Cardinality   string   `yaml:"cardinality"`
+	Semantics     string   `yaml:"semantics"`
+	RelationType  string   `yaml:"relation_type"`
+	RelationTypes []string `yaml:"relation_types"`
+	Invariants    []string `yaml:"invariants"`
+}
+
+type solutionLogicCatalog struct {
+	Spec struct {
+		Definitions []solutionLogicDefinition `yaml:"definitions"`
+	} `yaml:"spec"`
+}
+
+type solutionLogicDefinition struct {
+	ID             string   `yaml:"id"`
+	Name           string   `yaml:"name"`
+	Version        string   `yaml:"version"`
+	Status         string   `yaml:"status"`
+	Implementation string   `yaml:"implementation"`
+	Expression     string   `yaml:"expression"`
+	Guards         []string `yaml:"guards"`
+}
+
+type solutionActionCatalog struct {
+	Spec struct {
+		Definitions []solutionActionDefinition `yaml:"definitions"`
+	} `yaml:"spec"`
+}
+
+type solutionActionDefinition struct {
+	ID            string   `yaml:"id"`
+	Name          string   `yaml:"name"`
+	Version       string   `yaml:"version"`
+	Input         string   `yaml:"input"`
+	Preconditions []string `yaml:"preconditions"`
+	Effects       []string `yaml:"effects"`
+	Forbidden     []string `yaml:"forbidden"`
+}
+
+type solutionOntologyProjection struct {
+	Spec struct {
+		ObjectDefaults struct {
+			StoragePrimary   string `yaml:"storage_primary"`
+			Attachments      string `yaml:"attachments"`
+			ConflictStrategy string `yaml:"conflict_strategy"`
+			LifecycleState   string `yaml:"lifecycle_state"`
+		} `yaml:"object_defaults"`
+		ObjectBindings   []solutionObjectBinding   `yaml:"object_bindings"`
+		LogicBindings    []solutionLogicBinding    `yaml:"logic_bindings"`
+		ActionBindings   []solutionActionBinding   `yaml:"action_bindings"`
+		RelationBindings []solutionRelationBinding `yaml:"relation_bindings"`
+	} `yaml:"spec"`
+}
+
+type solutionObjectBinding struct {
+	ID                 string   `yaml:"id"`
+	PrimaryDisplay     string   `yaml:"primary_display"`
+	IntentVisibility   string   `yaml:"intent_visibility"`
+	SemanticProperties []string `yaml:"semantic_properties"`
+}
+
+type solutionLogicBinding struct {
+	ID         string `yaml:"id"`
+	AppliesTo  string `yaml:"applies_to"`
+	LogicType  string `yaml:"logic_type"`
+	Intent     string `yaml:"intent"`
+	Resolution string `yaml:"resolution"`
+}
+
+type solutionActionBinding struct {
+	ID           string `yaml:"id"`
+	TargetEntity string `yaml:"target_entity"`
+	RuntimeOwner string `yaml:"runtime_owner"`
+}
+
+type solutionRelationBinding struct {
+	ID    string `yaml:"id"`
+	Alias string `yaml:"alias"`
+}
+
+type loadedSolutionAsset struct {
+	Path string
+	Kind string
+	Data []byte
+}
+
+// LoadSolution loads solution.yaml + domains.lock.yaml, verifies every locked
+// DomainRelease digest, then projects declared domain catalogs into the
+// ontology runtime metamodel. Lock verification prevents a design-time domain
+// edit from silently changing an already selected runtime snapshot.
+func LoadSolution(rootPath string) (*LoadedSolution, error) {
+	root, err := filepath.Abs(rootPath)
+	if err != nil {
+		return nil, fmt.Errorf("resolve solution root: %w", err)
+	}
+	if info, statErr := os.Stat(root); statErr == nil && !info.IsDir() {
+		root = filepath.Dir(root)
+	}
+	catalogRoot, err := findSolutionCatalogRoot(root)
+	if err != nil {
+		return nil, err
+	}
+	manifestPath := filepath.Join(root, "solution.yaml")
+	lockPath := filepath.Join(root, "domains.lock.yaml")
+	manifestBytes, err := os.ReadFile(manifestPath)
+	if err != nil {
+		return nil, fmt.Errorf("read solution manifest: %w", err)
+	}
+	lockBytes, err := os.ReadFile(lockPath)
+	if err != nil {
+		return nil, fmt.Errorf("read solution lock: %w", err)
+	}
+	var manifest solutionManifestDocument
+	if err := yaml.Unmarshal(manifestBytes, &manifest); err != nil {
+		return nil, fmt.Errorf("parse solution manifest: %w", err)
+	}
+	var lock solutionLockDocument
+	if err := yaml.Unmarshal(lockBytes, &lock); err != nil {
+		return nil, fmt.Errorf("parse solution lock: %w", err)
+	}
+	if err := validateSolutionHeader(&manifest, &lock); err != nil {
+		return nil, err
+	}
+
+	model := &schema.OntologyModel{
+		Version: manifest.Metadata.Version, Domain: slugify(manifest.Metadata.ID), Description: manifest.Metadata.Summary,
+		EntityTypes: map[string]schema.EntityTypeDef{},
+	}
+	tracked := []string{manifestPath, lockPath}
+	hash := sha256.New()
+	hash.Write(manifestBytes)
+	hash.Write([]byte{0})
+	hash.Write(lockBytes)
+	hash.Write([]byte{0})
+	for _, declared := range manifest.Spec.Domains {
+		locked, ok := findLockedSolutionDomain(lock.Resolved.Domains, declared.Ref, declared.Version)
+		if !ok {
+			return nil, fmt.Errorf("solution domain %s@%s is not resolved in domains.lock.yaml", declared.Ref, declared.Version)
+		}
+		releasePath, err := resolveSolutionPath(catalogRoot, root, locked.Source)
+		if err != nil {
+			return nil, fmt.Errorf("domain %s: %w", declared.Ref, err)
+		}
+		releaseBytes, err := os.ReadFile(releasePath)
+		if err != nil {
+			return nil, fmt.Errorf("read domain release %s: %w", releasePath, err)
+		}
+		var release solutionDomainRelease
+		if err := yaml.Unmarshal(releaseBytes, &release); err != nil {
+			return nil, fmt.Errorf("parse domain release %s: %w", releasePath, err)
+		}
+		if release.Kind != "DomainRelease" || release.Metadata.DomainRef != declared.Ref || release.Metadata.Version != declared.Version {
+			return nil, fmt.Errorf("domain release %s does not match %s@%s", releasePath, declared.Ref, declared.Version)
+		}
+		digest, releaseFiles, err := solutionDomainReleaseDigest(catalogRoot, releasePath, release)
+		if err != nil {
+			return nil, err
+		}
+		if digest != locked.Digest {
+			return nil, fmt.Errorf("domain release digest mismatch for %s: lock=%s actual=%s", declared.Ref, locked.Digest, digest)
+		}
+		assets, err := readSolutionReleaseAssets(catalogRoot, releasePath, release)
+		if err != nil {
+			return nil, err
+		}
+		domainKey := slugify(strings.TrimPrefix(declared.Ref, "domain://"))
+		domainLabel := readSolutionDomainLabel(releasePath, domainKey)
+		model.CognitiveDomains = append(model.CognitiveDomains, schema.CognitiveDomainDef{Key: domainKey, Label: domainLabel})
+		if err := compileSolutionDomain(model, domainKey, assets); err != nil {
+			return nil, fmt.Errorf("compile %s@%s: %w", declared.Ref, declared.Version, err)
+		}
+		tracked = append(tracked, releaseFiles...)
+		hash.Write([]byte(digest))
+		hash.Write([]byte{0})
+	}
+	if err := validate(model); err != nil {
+		return nil, err
+	}
+	if err := checkCrossRefs(model); err != nil {
+		return nil, err
+	}
+	if err := checkBusinessStates(model); err != nil {
+		return nil, err
+	}
+	if err := checkRelationProperties(model); err != nil {
+		return nil, err
+	}
+	if err := validateSolutionActionTargets(model); err != nil {
+		return nil, err
+	}
+	sort.Strings(tracked)
+	tracked = uniqueSolutionPaths(catalogRoot, tracked)
+	return &LoadedSolution{
+		RootPath: root, SolutionID: manifest.Metadata.ID, Version: manifest.Metadata.Version, Model: model,
+		ContentHash: hex.EncodeToString(hash.Sum(nil)), Files: tracked,
+	}, nil
+}
+
+func validateSolutionHeader(manifest *solutionManifestDocument, lock *solutionLockDocument) error {
+	if manifest.Kind != "Solution" || manifest.APIVersion != "cognitive.io/v1alpha1" {
+		return fmt.Errorf("unsupported solution manifest %s/%s", manifest.APIVersion, manifest.Kind)
+	}
+	if manifest.Metadata.ID == "" || manifest.Metadata.Version == "" || len(manifest.Spec.Domains) == 0 {
+		return fmt.Errorf("solution metadata.id, metadata.version and spec.domains are required")
+	}
+	if lock.Kind != "SolutionLock" || lock.Metadata.Solution != manifest.Metadata.ID || lock.Metadata.SolutionVersion != manifest.Metadata.Version {
+		return fmt.Errorf("domains.lock.yaml does not match solution %s@%s", manifest.Metadata.ID, manifest.Metadata.Version)
+	}
+	return nil
+}
+
+func findLockedSolutionDomain(items []solutionLockedDomain, ref, version string) (solutionLockedDomain, bool) {
+	for _, item := range items {
+		if item.Ref == ref && item.Version == version {
+			return item, true
+		}
+	}
+	return solutionLockedDomain{}, false
+}
+
+func compileSolutionDomain(model *schema.OntologyModel, domainKey string, assets []loadedSolutionAsset) error {
+	var projection solutionOntologyProjection
+	projectionCount := 0
+	for _, asset := range assets {
+		if asset.Kind == "OntologyProjection" {
+			if err := yaml.Unmarshal(asset.Data, &projection); err != nil {
+				return fmt.Errorf("parse %s: %w", asset.Path, err)
+			}
+			projectionCount++
+		}
+	}
+	if projectionCount != 1 {
+		return fmt.Errorf("exactly one OntologyProjection is required, found %d", projectionCount)
+	}
+	objectBindings := map[string]solutionObjectBinding{}
+	for _, binding := range projection.Spec.ObjectBindings {
+		objectBindings[binding.ID] = binding
+	}
+	logicBindings := map[string]solutionLogicBinding{}
+	for _, binding := range projection.Spec.LogicBindings {
+		logicBindings[binding.ID] = binding
+	}
+	actionBindings := map[string]solutionActionBinding{}
+	for _, binding := range projection.Spec.ActionBindings {
+		actionBindings[binding.ID] = binding
+	}
+	relationBindings := map[string]solutionRelationBinding{}
+	for _, binding := range projection.Spec.RelationBindings {
+		relationBindings[binding.ID] = binding
+	}
+
+	for _, asset := range assets {
+		switch asset.Kind {
+		case "ObjectCatalog":
+			var catalog solutionObjectCatalog
+			if err := yaml.Unmarshal(asset.Data, &catalog); err != nil {
+				return fmt.Errorf("parse %s: %w", asset.Path, err)
+			}
+			for _, object := range catalog.Spec.Definitions {
+				if err := compileSolutionObject(model, domainKey, object, objectBindings[object.ID], projection); err != nil {
+					return fmt.Errorf("%s: %w", asset.Path, err)
+				}
+			}
+		}
+	}
+	for _, asset := range assets {
+		switch asset.Kind {
+		case "RelationCatalog":
+			var catalog solutionRelationCatalog
+			if err := yaml.Unmarshal(asset.Data, &catalog); err != nil {
+				return fmt.Errorf("parse %s: %w", asset.Path, err)
+			}
+			for _, relation := range catalog.Spec.Definitions {
+				binding := relationBindings[relation.ID]
+				alias := firstNonEmptySolution(binding.Alias, relation.Name, relation.ID)
+				description := relation.Semantics
+				if len(relation.RelationTypes) > 0 {
+					description += "；允许语义：" + strings.Join(relation.RelationTypes, "、")
+				} else if relation.RelationType != "" {
+					description += "；关系语义：" + relation.RelationType
+				}
+				if len(relation.Invariants) > 0 {
+					description += "；约束：" + strings.Join(relation.Invariants, "；")
+				}
+				model.Relations = append(model.Relations, schema.RelationDef{Type: relation.ID, Alias: alias, Description: description, SourceEntity: relation.From, TargetEntity: relation.To, Cardinality: relation.Cardinality, Direction: "directed", Discovery: schema.RelationDiscovery{Mode: "explicit"}})
+			}
+		case "LogicCatalog":
+			var catalog solutionLogicCatalog
+			if err := yaml.Unmarshal(asset.Data, &catalog); err != nil {
+				return fmt.Errorf("parse %s: %w", asset.Path, err)
+			}
+			for _, logic := range catalog.Spec.Definitions {
+				binding, ok := logicBindings[logic.ID]
+				if !ok || binding.AppliesTo == "" || binding.Intent == "" || binding.LogicType == "" || binding.Resolution == "" {
+					return fmt.Errorf("logic %q lacks a complete OntologyProjection binding", logic.ID)
+				}
+				model.Logic = append(model.Logic, schema.LogicDef{
+					ID: logic.ID, Name: logic.Name, Description: strings.Join(logic.Guards, "；"), Intent: binding.Intent, LogicType: binding.LogicType,
+					Supply:     schema.SupplyDef{Kind: schema.SupplyDeclared, Descriptor: map[string]string{"domain": domainKey, "version": logic.Version, "status": logic.Status}},
+					Resolution: schema.ResolutionDef{Kind: binding.Resolution}, Expression: logic.Expression, AppliesTo: binding.AppliesTo,
+					Scope: &schema.LogicScopeDef{Domain: domainKey}, Strength: schema.StrengthFirm, OnConflict: schema.ConflictRequireHumanReview,
+					Evidence: &schema.LogicEvidenceDef{Required: true, SourceSpanRequired: true},
+				})
+			}
+		case "ActionCatalog":
+			var catalog solutionActionCatalog
+			if err := yaml.Unmarshal(asset.Data, &catalog); err != nil {
+				return fmt.Errorf("parse %s: %w", asset.Path, err)
+			}
+			for _, action := range catalog.Spec.Definitions {
+				binding, ok := actionBindings[action.ID]
+				if !ok || binding.TargetEntity == "" || binding.RuntimeOwner == "" {
+					return fmt.Errorf("action %q lacks a complete OntologyProjection binding", action.ID)
+				}
+				effects := make([]schema.ActionEffectDef, 0, len(action.Effects))
+				for _, effect := range action.Effects {
+					effects = append(effects, schema.ActionEffectDef{EffectType: "declared", Target: binding.TargetEntity, Expression: effect})
+				}
+				io := &schema.ActionIODef{EvalKind: schema.ActionEvalDeterministic}
+				if action.Input != "" {
+					io.Input = &schema.ActionIOPort{Type: "object", SchemaRef: action.Input}
+				}
+				model.Actions = append(model.Actions, schema.ActionDef{
+					ID: action.ID, Name: action.Name, Alias: action.Name, Description: strings.Join(action.Forbidden, "；"),
+					SkillRef: schema.SkillRefDef{SkillID: action.ID, RuntimeOwner: binding.RuntimeOwner}, TargetEntity: binding.TargetEntity,
+					Preconditions: action.Preconditions, Effects: effects, Governance: schema.ActionGovernance{RequiresApproval: true, AuditLevel: "full"},
+					Instruction: strings.Join(action.Effects, "\n"), IO: io,
+				})
+			}
+		case "ObjectCatalog", "SemanticContract", "IndicatorSet", "IndicatorSetEdition", "PolicyCatalog", "OntologyProjection":
+			// These assets remain first-class solution content. They either govern
+			// the projection or are consumed by solution/runtime services rather
+			// than OntologyModel itself.
+		default:
+			return fmt.Errorf("unsupported domain release asset kind %q in %s", asset.Kind, asset.Path)
+		}
+	}
+	return nil
+}
+
+func compileSolutionObject(model *schema.OntologyModel, domainKey string, object solutionObjectDefinition, binding solutionObjectBinding, projection solutionOntologyProjection) error {
+	if object.ID == "" || object.Name == "" || len(object.Identity) == 0 {
+		return fmt.Errorf("object id, name and identity are required")
+	}
+	if _, exists := model.EntityTypes[object.ID]; exists {
+		return fmt.Errorf("object %q declared more than once", object.ID)
+	}
+	semanticProperties := map[string]struct{}{}
+	for _, name := range binding.SemanticProperties {
+		semanticProperties[name] = struct{}{}
+	}
+	properties := make(map[string]schema.PropertyDef, len(object.Attributes))
+	for _, attribute := range object.Attributes {
+		if attribute.Name == "" || attribute.Type == "" {
+			return fmt.Errorf("object %q has an attribute without name or type", object.ID)
+		}
+		property := schema.PropertyDef{
+			Type: attribute.Type, Required: attribute.Required, Description: attribute.Description, DisplayLabel: attribute.Name,
+			Supply: schema.SupplyDef{Kind: schema.SupplyDeclared}, SemanticRole: schema.SemanticRoleNone,
+		}
+		if strings.HasPrefix(attribute.Type, "enum:") {
+			property.Type = "string"
+			property.Validation = &schema.ValidationDef{Enum: strings.Split(strings.TrimPrefix(attribute.Type, "enum:"), "|")}
+		}
+		if strings.Contains(attribute.Type, "ref:") {
+			property.Carrier = "ref"
+			property.Shape = "object_ref"
+		}
+		if _, semantic := semanticProperties[attribute.Name]; semantic {
+			property.SemanticRole = schema.SemanticRoleLexical + "+" + schema.SemanticRoleEmbedding
+		}
+		property.NormalizeSemanticRole()
+		properties[attribute.Name] = property
+	}
+	description := object.Description
+	if len(object.Invariants) > 0 {
+		description += " 约束：" + strings.Join(object.Invariants, "；")
+	}
+	defaults := projection.Spec.ObjectDefaults
+	lifecycle := firstNonEmptySolution(defaults.LifecycleState, schema.EntityLifecycleExperimental)
+	entity := schema.EntityTypeDef{
+		ObjectKind: schema.ObjectKindEntity, Alias: object.Name, NLDefinition: object.Description, Description: description,
+		IdentityFields: object.Identity, PrimaryDisplay: binding.PrimaryDisplay, Properties: properties,
+		Storage:          schema.StorageDef{Primary: firstNonEmptySolution(defaults.StoragePrimary, "registry"), Attachments: defaults.Attachments},
+		ConflictStrategy: firstNonEmptySolution(defaults.ConflictStrategy, "human_review"), CognitiveDomain: domainKey,
+		LifecycleState: lifecycle, IntentVisibility: firstNonEmptySolution(binding.IntentVisibility, schema.IntentVisibilitySupporting),
+	}
+	entity.NormalizeLifecycleState()
+	model.EntityTypes[object.ID] = entity
+	return nil
+}
+
+func validateSolutionActionTargets(model *schema.OntologyModel) error {
+	seen := map[string]struct{}{}
+	for _, action := range model.Actions {
+		if _, duplicate := seen[action.ID]; duplicate {
+			return fmt.Errorf("action %q declared more than once", action.ID)
+		}
+		seen[action.ID] = struct{}{}
+		if _, ok := model.EntityTypes[action.TargetEntity]; !ok {
+			return fmt.Errorf("action %q: target_entity %q not declared", action.ID, action.TargetEntity)
+		}
+	}
+	return nil
+}
+
+func readSolutionReleaseAssets(catalogRoot, releasePath string, release solutionDomainRelease) ([]loadedSolutionAsset, error) {
+	assets := make([]loadedSolutionAsset, 0, len(release.Spec.Includes))
+	for _, relative := range release.Spec.Includes {
+		path, err := resolveSolutionPath(catalogRoot, filepath.Dir(releasePath), relative)
+		if err != nil {
+			return nil, err
+		}
+		data, err := os.ReadFile(path)
+		if err != nil {
+			return nil, fmt.Errorf("read domain asset %s: %w", path, err)
+		}
+		var envelope solutionAssetEnvelope
+		if err := yaml.Unmarshal(data, &envelope); err != nil {
+			return nil, fmt.Errorf("parse domain asset %s: %w", path, err)
+		}
+		assets = append(assets, loadedSolutionAsset{Path: path, Kind: envelope.Kind, Data: data})
+	}
+	return assets, nil
+}
+
+func solutionDomainReleaseDigest(catalogRoot, releasePath string, release solutionDomainRelease) (string, []string, error) {
+	paths := []string{releasePath}
+	for _, relative := range release.Spec.Includes {
+		path, err := resolveSolutionPath(catalogRoot, filepath.Dir(releasePath), relative)
+		if err != nil {
+			return "", nil, err
+		}
+		paths = append(paths, path)
+	}
+	sort.Strings(paths)
+	hash := sha256.New()
+	base := filepath.Dir(releasePath)
+	for _, path := range paths {
+		relative, err := filepath.Rel(base, path)
+		if err != nil {
+			return "", nil, err
+		}
+		data, err := os.ReadFile(path)
+		if err != nil {
+			return "", nil, err
+		}
+		hash.Write([]byte(filepath.ToSlash(relative)))
+		hash.Write([]byte{0})
+		hash.Write(data)
+		hash.Write([]byte{0})
+	}
+	return "sha256:" + hex.EncodeToString(hash.Sum(nil)), paths, nil
+}
+
+func findSolutionCatalogRoot(solutionRoot string) (string, error) {
+	current := solutionRoot
+	for {
+		if _, err := os.Stat(filepath.Join(current, "catalog.yaml")); err == nil {
+			return current, nil
+		}
+		parent := filepath.Dir(current)
+		if parent == current {
+			break
+		}
+		current = parent
+	}
+	return "", fmt.Errorf("solution %s is not inside a catalog containing catalog.yaml", solutionRoot)
+}
+
+func resolveSolutionPath(catalogRoot, base, relative string) (string, error) {
+	if filepath.IsAbs(relative) {
+		return "", fmt.Errorf("absolute solution path is forbidden: %s", relative)
+	}
+	path := filepath.Clean(filepath.Join(base, relative))
+	rel, err := filepath.Rel(catalogRoot, path)
+	if err != nil || rel == ".." || strings.HasPrefix(rel, ".."+string(filepath.Separator)) {
+		return "", fmt.Errorf("solution path escapes catalog root: %s", relative)
+	}
+	return path, nil
+}
+
+func readSolutionDomainLabel(releasePath, fallback string) string {
+	path := filepath.Clean(filepath.Join(filepath.Dir(releasePath), "..", "..", "domain.yaml"))
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return fallback
+	}
+	var document struct {
+		Metadata struct {
+			Name string `yaml:"name"`
+		} `yaml:"metadata"`
+	}
+	if yaml.Unmarshal(data, &document) != nil || document.Metadata.Name == "" {
+		return fallback
+	}
+	return document.Metadata.Name
+}
+
+func uniqueSolutionPaths(root string, paths []string) []string {
+	seen := map[string]struct{}{}
+	result := make([]string, 0, len(paths))
+	for _, path := range paths {
+		relative, err := filepath.Rel(root, path)
+		if err != nil {
+			continue
+		}
+		relative = filepath.ToSlash(relative)
+		if _, ok := seen[relative]; ok {
+			continue
+		}
+		seen[relative] = struct{}{}
+		result = append(result, relative)
+	}
+	sort.Strings(result)
+	return result
+}
+
+func firstNonEmptySolution(values ...string) string {
+	for _, value := range values {
+		if strings.TrimSpace(value) != "" {
+			return strings.TrimSpace(value)
+		}
+	}
+	return ""
+}

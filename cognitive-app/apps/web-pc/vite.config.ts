@@ -5,6 +5,15 @@ import { defineConfig, mergeConfig } from 'vite'
 export default defineConfig(({ command, mode }) => {
   // 获取基础配置 + 性能优化配置
   const baseConfig = createViteConfig({ command, mode })
+  // 生产身份由已鉴权的 nexus bridge 注入，浏览器代码不持有这些 Header。
+  // 本地 dev 没有 bridge，因此仅在 Vite 代理侧模拟一个稳定的租户身份。
+  const localBackendProxy = {
+    target: process.env.COGNITIVE_LOCAL_BACKEND || 'http://127.0.0.1:9902',
+    changeOrigin: true,
+    ...(mode === 'dev'
+      ? { headers: { 'X-User-Id': 'local-fde', 'X-Org-Id': 'local-organization' } }
+      : {})
+  }
 
   // Web PC 专属配置
   const webPcConfig = {
@@ -22,22 +31,10 @@ export default defineConfig(({ command, mode }) => {
       port: 5175,
       proxy: {
         ...baseConfig.server?.proxy,
-        '/api/cognitive': {
-          target: 'http://127.0.0.1:9902',
-          changeOrigin: true
-        },
-        '/api/ai-workbench': {
-          target: 'http://127.0.0.1:9902',
-          changeOrigin: true
-        },
-        '/api/workspaces': {
-          target: 'http://127.0.0.1:9902',
-          changeOrigin: true
-        },
-        '/api/knowledge-evolution': {
-          target: 'http://127.0.0.1:9902',
-          changeOrigin: true
-        }
+        '/api/cognitive': localBackendProxy,
+        '/api/ai-workbench': localBackendProxy,
+        '/api/workspaces': localBackendProxy,
+        '/api/knowledge-evolution': localBackendProxy
       }
     },
 
@@ -58,42 +55,15 @@ export default defineConfig(({ command, mode }) => {
   mergedConfig.server = {
     ...mergedConfig.server,
     proxy: {
-      '/api/cognitive': {
-        target: 'http://127.0.0.1:9902',
-        changeOrigin: true
-      },
-      '/api/source': {
-        target: 'http://127.0.0.1:9902',
-        changeOrigin: true
-      },
-      '/api/harvest': {
-        target: 'http://127.0.0.1:9902',
-        changeOrigin: true
-      },
-      '/api/ai-workbench': {
-        target: 'http://127.0.0.1:9902',
-        changeOrigin: true
-      },
-      '/api/workspaces': {
-        target: 'http://127.0.0.1:9902',
-        changeOrigin: true
-      },
-      '/api/knowledge-evolution': {
-        target: 'http://127.0.0.1:9902',
-        changeOrigin: true
-      },
-      '/api/ask': {
-        target: 'http://127.0.0.1:9902',
-        changeOrigin: true
-      },
-      '/api/ingest': {
-        target: 'http://127.0.0.1:9902',
-        changeOrigin: true
-      },
-      '/api/ontology': {
-        target: 'http://127.0.0.1:9902',
-        changeOrigin: true
-      },
+      '/api/cognitive': localBackendProxy,
+      '/api/source': localBackendProxy,
+      '/api/harvest': localBackendProxy,
+      '/api/ai-workbench': localBackendProxy,
+      '/api/workspaces': localBackendProxy,
+      '/api/knowledge-evolution': localBackendProxy,
+      '/api/ask': localBackendProxy,
+      '/api/ingest': localBackendProxy,
+      '/api/ontology': localBackendProxy,
       ...baseConfig.server?.proxy
     }
   }

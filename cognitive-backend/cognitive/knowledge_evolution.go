@@ -3,157 +3,203 @@ package cognitive
 import (
 	"context"
 	"fmt"
-	"sync"
+	"sort"
+	"strings"
 )
 
-// 知识演进 —— 入图候选人裁（GET pending-stats / GET candidates / POST candidates/{id}/decide）。
-//
-// 入图候选 = 从文档抽取出的待入图声明（实体/关系/属性/事理），带置信度 + 证据 + 裁决态。
-// 边界与红线：
-//   - 真实候选应由知识入图抽取管线（T-023/T-032）产出；管线未接前，本服务**播种演示候选**
-//     （福田真实样本，标注为 demo），让页面可渲染；接入抽取管线后替换 seed 为真实产出。
-//   - 统计从候选集**派生**（不写死）：verdict=confirmed/rejected 各计一档；未裁决按置信度分流——
-//     ≥0.9 进 auto_accept（建议自动入图），<0.9 进 pending（待人裁）。四档互斥、和为 total。
-//   - decide 记录人工裁决（本轮内存，非持久；随入图管线落库再替换）。
+// KnowledgeEvolution is a tenant-scoped projection over persisted document
+// Pipeline runs. It does not own a second candidate store: decisions are written
+// back to PipelineProductionRun so the global queue and run write gate always
+// observe the same state.
+type knowledgeEvolutionReviewSource interface {
+	ListTasks(ctx context.Context, tenantID string) ([]*IngestTask, error)
+	ListPipelineProductionRuns(ctx context.Context, taskID string) ([]PipelineProductionRun, error)
+	GetPipelineRunReview(ctx context.Context, taskID, runID, tenantID string) (*PipelineRunReview, error)
+	DecidePipelineRunCandidate(ctx context.Context, taskID, runID, candidateID, tenantID, actor string, request DecidePipelineCandidateRequest) (*PipelineRunReview, error)
+}
 
-// IntoGraphCandidate 入图候选（多态：字段随 claim_type 取用）。
 type IntoGraphCandidate struct {
 	ID            string  `json:"id"`
-	ClaimType     string  `json:"claim_type"` // entity | relation | attribute | logic
+	TaskID        string  `json:"task_id"`
+	RunID         string  `json:"run_id"`
+	CandidateID   string  `json:"candidate_id"`
+	ClaimType     string  `json:"claim_type"` // entity | relation
 	Name          string  `json:"name,omitempty"`
 	TypeLabel     string  `json:"type_label,omitempty"`
 	FromLabel     string  `json:"from_label,omitempty"`
 	RelationLabel string  `json:"relation_label,omitempty"`
 	ToLabel       string  `json:"to_label,omitempty"`
-	SubjectLabel  string  `json:"subject_label,omitempty"`
-	AttrName      string  `json:"attr_name,omitempty"`
-	AttrValue     string  `json:"attr_value,omitempty"`
 	SourceRef     string  `json:"source_ref"`
 	Confidence    float64 `json:"confidence"`
 	EvidenceSpan  string  `json:"evidence_span,omitempty"`
-	DetailURL     *string `json:"detail_url"` // null 时显式输出
-	Verdict       *string `json:"verdict"`    // confirmed | rejected | null(待裁)
+	QualityIssue  string  `json:"quality_issue,omitempty"`
+	DetailURL     *string `json:"detail_url"`
+	Verdict       *string `json:"verdict"` // confirmed | rejected | null
 }
 
-// IntoGraphPendingStats 统计面板（四档互斥，和为 total）。
 type IntoGraphPendingStats struct {
 	Total      int `json:"total"`
-	AutoAccept int `json:"auto_accept"` // 未裁决且置信度≥0.9
-	Pending    int `json:"pending"`     // 未裁决且置信度<0.9
+	AutoAccept int `json:"auto_accept"` // 保留前端兼容；正式管线不自动裁决，恒为 0
+	Pending    int `json:"pending"`
 	Confirmed  int `json:"confirmed"`
 	Rejected   int `json:"rejected"`
 }
 
-// IntoGraphCandidatesResponse 候选列表。
 type IntoGraphCandidatesResponse struct {
 	Items []*IntoGraphCandidate `json:"items"`
 }
 
-// IntoGraphDecideRequest 裁决请求。
 type IntoGraphDecideRequest struct {
-	Verdict string `json:"verdict"` // confirmed | rejected（必填）
+	Verdict string `json:"verdict"`
 	Reason  string `json:"reason,omitempty"`
 }
 
-// autoAcceptThreshold 建议自动入图的置信度阈值。
-const autoAcceptThreshold = 0.9
-
-// KnowledgeEvolutionService 入图候选人裁服务（内存存，演示种子）。
 type KnowledgeEvolutionService struct {
-	mu     sync.Mutex
-	order  []string
-	byID   map[string]*IntoGraphCandidate
-	reason map[string]string // id → 裁决原因
+	source knowledgeEvolutionReviewSource
 }
 
-// NewKnowledgeEvolutionService 构造并播种演示候选。
-func NewKnowledgeEvolutionService() *KnowledgeEvolutionService {
-	s := &KnowledgeEvolutionService{byID: map[string]*IntoGraphCandidate{}, reason: map[string]string{}}
-	s.seedDemo()
-	return s
+func NewKnowledgeEvolutionService(source knowledgeEvolutionReviewSource) *KnowledgeEvolutionService {
+	return &KnowledgeEvolutionService{source: source}
 }
 
-func strptr(s string) *string { return &s }
-
-// seedDemo 播种福田真实样本候选（demo，待抽取管线接入后替换）。
-func (s *KnowledgeEvolutionService) seedDemo() {
-	seed := []*IntoGraphCandidate{
-		{
-			ID: "e1", ClaimType: "entity", Name: "华强北智能硬件创新高地", TypeLabel: "专项/Project",
-			SourceRef: "华强北智能硬件创新高地方案.docx", Confidence: 0.93,
-			EvidenceSpan: "第2页：\"建设华强北智能硬件创新高地，打造硬件产业化基地\"",
-			DetailURL:    strptr("/cognitive/lineage?claim=e1"), Verdict: nil,
-		},
-		{
-			ID: "r1", ClaimType: "relation", FromLabel: "华强北智能硬件创新高地", RelationLabel: "牵头单位", ToLabel: "福田区发改委",
-			SourceRef: "华强北智能硬件创新高地方案.docx", Confidence: 0.87,
-			EvidenceSpan: "第1页：\"由区发改委牵头推进\"", DetailURL: nil, Verdict: nil,
-		},
-		{
-			ID: "a1", ClaimType: "attribute", SubjectLabel: "聚龙计划", AttrName: "责任单位", AttrValue: "区科创局",
-			SourceRef: "聚龙计划招引实施方案.docx", Confidence: 0.91,
-			EvidenceSpan: "表格：\"责任单位：区科技创新局\"", DetailURL: nil, Verdict: nil,
-		},
-		{
-			ID: "l1", ClaimType: "logic", Name: "政策更新触发重归类",
-			SourceRef: "\"强街放权2.0\"改革方案.docx", Confidence: 0.64,
-			EvidenceSpan: "正文：\"政策调整后需动态调整事项归属\"", DetailURL: nil, Verdict: strptr("rejected"),
-		},
+func (s *KnowledgeEvolutionService) PendingStats(ctx context.Context, tenantID string) (*IntoGraphPendingStats, error) {
+	candidates, err := s.ListCandidates(ctx, tenantID)
+	if err != nil {
+		return nil, err
 	}
-	for _, c := range seed {
-		s.order = append(s.order, c.ID)
-		s.byID[c.ID] = c
-	}
-}
-
-// PendingStats 从候选集派生统计（不写死）。
-func (s *KnowledgeEvolutionService) PendingStats(_ context.Context) (*IntoGraphPendingStats, error) {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	st := &IntoGraphPendingStats{}
-	for _, id := range s.order {
-		c := s.byID[id]
-		st.Total++
+	stats := &IntoGraphPendingStats{Total: len(candidates.Items)}
+	for _, candidate := range candidates.Items {
 		switch {
-		case c.Verdict != nil && *c.Verdict == "confirmed":
-			st.Confirmed++
-		case c.Verdict != nil && *c.Verdict == "rejected":
-			st.Rejected++
-		case c.Confidence >= autoAcceptThreshold:
-			st.AutoAccept++
+		case candidate.Verdict == nil:
+			stats.Pending++
+		case *candidate.Verdict == "confirmed":
+			stats.Confirmed++
 		default:
-			st.Pending++
+			stats.Rejected++
 		}
 	}
-	return st, nil
+	return stats, nil
 }
 
-// ListCandidates 返回候选列表（保序）。
-func (s *KnowledgeEvolutionService) ListCandidates(_ context.Context) (*IntoGraphCandidatesResponse, error) {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	items := make([]*IntoGraphCandidate, 0, len(s.order))
-	for _, id := range s.order {
-		items = append(items, s.byID[id])
+func (s *KnowledgeEvolutionService) ListCandidates(ctx context.Context, tenantID string) (*IntoGraphCandidatesResponse, error) {
+	tenantID = strings.TrimSpace(tenantID)
+	if tenantID == "" {
+		return nil, &IngestRequestError{Message: "knowledge evolution requires organization identity"}
 	}
+	if s == nil || s.source == nil {
+		return nil, fmt.Errorf("knowledge evolution review source is not configured")
+	}
+	tasks, err := s.source.ListTasks(ctx, tenantID)
+	if err != nil {
+		return nil, err
+	}
+	items := make([]*IntoGraphCandidate, 0)
+	for _, task := range tasks {
+		runs, err := s.source.ListPipelineProductionRuns(ctx, task.ID)
+		if err != nil {
+			return nil, err
+		}
+		for _, run := range runs {
+			if run.Status != "awaiting_write_grant" && run.Status != "succeeded" {
+				continue
+			}
+			review, err := s.source.GetPipelineRunReview(ctx, task.ID, run.ID, tenantID)
+			if err != nil {
+				return nil, err
+			}
+			if !review.RequiresReview {
+				continue
+			}
+			for _, candidate := range review.Items {
+				items = append(items, projectEvolutionCandidate(task.ID, run.ID, candidate))
+			}
+		}
+	}
+	sort.SliceStable(items, func(i, j int) bool {
+		if items[i].Verdict == nil && items[j].Verdict != nil {
+			return true
+		}
+		if items[i].Verdict != nil && items[j].Verdict == nil {
+			return false
+		}
+		return items[i].ID < items[j].ID
+	})
 	return &IntoGraphCandidatesResponse{Items: items}, nil
 }
 
-// Decide 对单条候选裁决（confirmed/rejected），返回更新后的候选。
-func (s *KnowledgeEvolutionService) Decide(_ context.Context, id string, req IntoGraphDecideRequest) (*IntoGraphCandidate, error) {
-	if req.Verdict != "confirmed" && req.Verdict != "rejected" {
-		return nil, fmt.Errorf("knowledge-evolution: invalid verdict %q (want confirmed|rejected)", req.Verdict)
+func (s *KnowledgeEvolutionService) Decide(ctx context.Context, tenantID, actor, id string, request IntoGraphDecideRequest) (*IntoGraphCandidate, error) {
+	if request.Verdict != "confirmed" && request.Verdict != "rejected" {
+		return nil, &IngestRequestError{Message: "knowledge evolution verdict must be confirmed or rejected"}
 	}
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	c, ok := s.byID[id]
+	runID, candidateID, ok := splitEvolutionCandidateID(id)
 	if !ok {
 		return nil, fmt.Errorf("knowledge-evolution: candidate %q not found", id)
 	}
-	v := req.Verdict
-	c.Verdict = &v
-	if req.Reason != "" {
-		s.reason[id] = req.Reason
+	items, err := s.ListCandidates(ctx, tenantID)
+	if err != nil {
+		return nil, err
 	}
-	return c, nil
+	var current *IntoGraphCandidate
+	for _, candidate := range items.Items {
+		if candidate.RunID == runID && candidate.CandidateID == candidateID {
+			current = candidate
+			break
+		}
+	}
+	if current == nil || current.QualityIssue != "" {
+		return nil, fmt.Errorf("knowledge-evolution: candidate %q not found", id)
+	}
+	review, err := s.source.DecidePipelineRunCandidate(ctx, current.TaskID, runID, candidateID, tenantID, actor, DecidePipelineCandidateRequest{Verdict: request.Verdict, Reason: request.Reason})
+	if err != nil {
+		return nil, err
+	}
+	for _, candidate := range review.Items {
+		if candidate.ID == candidateID {
+			return projectEvolutionCandidate(current.TaskID, runID, candidate), nil
+		}
+	}
+	return nil, fmt.Errorf("knowledge-evolution: candidate %q disappeared after decision", id)
+}
+
+func projectEvolutionCandidate(taskID, runID string, candidate PipelineReviewCandidate) *IntoGraphCandidate {
+	verdict := (*string)(nil)
+	if candidate.Decision != nil {
+		value := candidate.Decision.Verdict
+		verdict = &value
+	} else if candidate.QualityIssue != "" {
+		value := "rejected"
+		verdict = &value
+	}
+	name := firstReviewProperty(candidate.Properties, "name", "title", "code", "id")
+	if name == "" {
+		name = candidate.TargetRef
+	}
+	detailURL := fmt.Sprintf("/cognitive/graph-formation/%s?tab=production&run=%s&candidate=%s", taskID, runID, candidate.ID)
+	return &IntoGraphCandidate{
+		ID: evolutionCandidateID(runID, candidate.ID), TaskID: taskID, RunID: runID, CandidateID: candidate.ID,
+		ClaimType: candidate.TargetKind, Name: name, TypeLabel: candidate.TargetRef,
+		FromLabel: candidate.FromEntityID, RelationLabel: candidate.TargetRef, ToLabel: candidate.ToEntityID,
+		SourceRef: candidate.SourceRef, Confidence: candidate.Confidence, EvidenceSpan: candidate.EvidenceSpan,
+		QualityIssue: candidate.QualityIssue, DetailURL: &detailURL, Verdict: verdict,
+	}
+}
+
+func firstReviewProperty(properties map[string]any, keys ...string) string {
+	for _, key := range keys {
+		value := strings.TrimSpace(fmt.Sprint(properties[key]))
+		if value != "" && value != "<nil>" {
+			return value
+		}
+	}
+	return ""
+}
+
+func evolutionCandidateID(runID, candidateID string) string { return runID + "~" + candidateID }
+
+func splitEvolutionCandidateID(id string) (string, string, bool) {
+	parts := strings.SplitN(id, "~", 2)
+	if len(parts) != 2 || parts[0] == "" || parts[1] == "" {
+		return "", "", false
+	}
+	return parts[0], parts[1], true
 }

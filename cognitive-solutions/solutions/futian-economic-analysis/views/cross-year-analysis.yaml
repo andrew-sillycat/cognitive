@@ -1,0 +1,39 @@
+api_version: cognitive.io/v1alpha1
+kind: ViewDefinition
+
+metadata:
+  id: futian-cross-year-economic-analysis
+  solution_ref: solution://futian-economic-analysis
+  version: 0.1.0
+  status: preview
+  name: 跨年度经济运行分析
+
+spec:
+  primary_object: economic-monitoring-series
+  perspectives:
+    - id: as-published
+      name: 历史发布
+      description: 还原当年报告实际采用的事实、指标和方法版本
+    - id: latest-facts
+      name: 最新修订
+      description: 使用当前最新有效事实，不改变历史发布
+    - id: comparable-series
+      name: 可比趋势
+      description: 只连接 direct、bridged 或 restated 的趋势段
+    - id: methodology-timeline
+      name: 口径变化
+      description: 展示 40、41、39 项指标体系及分析逻辑变化
+  drill_paths:
+    - 经济分析序列 > 年度版本 > 期次发布
+    - GDP > 十大行业 > 核算指标 > 企业
+    - 趋势点 > 指标事实 > 文档页与表格单元格
+    - 评价 > 原因主张 > 证据 > 建议方案
+  controls:
+    - year_range
+    - period_type
+    - fact_view
+    - comparability_state
+    - statistic_state
+    - industry
+    - indicator_concept
+

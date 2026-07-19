@@ -127,7 +127,7 @@ export default {
     emptyDescription: 'Will display the knowledge lineage graph once related task packs are supplied.'
   },
   businessTwin: {
-    titlePrefix: 'Dintal',
+    titlePrefix: 'Cognitive',
     titleEmphasis: 'Business Twin Graph',
     subtitle:
       'The Business Twin homepage uses the simplest three layers: business scenario filters on top, a compact draggable ontology graph in the middle, and real datasource supply at the bottom. Dragging is temporary and resets on refresh.',

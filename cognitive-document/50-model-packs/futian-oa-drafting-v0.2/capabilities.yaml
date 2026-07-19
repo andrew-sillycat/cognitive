@@ -1,0 +1,102 @@
+capabilities:
+  - id: capability_oa_drafting
+    name: 拟办意见生成
+    alias: 政务公文拟办
+    natural_language_definition: >
+      从来文事件出发，理解文档内容，分类任务类型，匹配职责和科室，规划路由顺序，
+      计算办理时限，生成拟办意见，校验输出真实性，并记录全链路证据。
+    activation:
+      trigger: work_event_received
+      conditions:
+        - condition: "WorkEvent.event_type in [来文事件, 督查转办, 征求意见, 会议交办, 领导批示]"
+    participants:
+      entities:
+        - entity_type: IncomingDocument
+          role: input
+        - entity_type: Unit
+          role: context
+        - entity_type: Department
+          role: context
+        - entity_type: Person
+          role: context
+        - entity_type: ResponsibilityItem
+          role: context
+        - entity_type: Task
+          role: intermediate
+        - entity_type: RoutingPlan
+          role: intermediate
+        - entity_type: DraftingOpinion
+          role: output
+        - entity_type: Evidence
+          role: output
+        - entity_type: RoutingDecision
+          role: output
+    context_view:
+      fields:
+        - IncomingDocument.title
+        - IncomingDocument.sender
+        - IncomingDocument.body
+        - Unit.name
+        - Department.name
+        - Department.keywords
+        - Person.name
+        - Person.status
+        - ResponsibilityItem.keywords
+    action_contracts:
+      - action_id: action_understand_document
+        preconditions:
+          - condition: "IncomingDocument.body is not empty"
+      - action_id: action_classify_document_type
+        preconditions:
+          - condition: "IncomingDocument.body is not empty"
+      - action_id: action_match_responsibility
+        preconditions:
+          - condition: "Task.task_type is set"
+      - action_id: action_plan_route
+        preconditions:
+          - condition: "RoutingPlan.departments is not empty"
+      - action_id: action_calculate_deadline
+        preconditions:
+          - condition: "Task.requires_feedback is true"
+      - action_id: action_generate_opinion
+        preconditions:
+          - condition: "RoutingPlan is complete"
+      - action_id: action_validate_output
+        preconditions:
+          - condition: "DraftingOpinion.opinion is not empty"
+    evidence_spec:
+      required: true
+      capture_fields:
+        - IncomingDocument.body
+        - Task.source_span
+        - ResponsibilityItem.business_content
+    learning:
+      enabled: true
+      triggers:
+        - type: human_correction
+          event: opinion_edited
+        - type: pattern
+          conditions:
+            - condition: "review_flags is not empty"
+    rule_set:
+      version: "2026-06-16"
+      rules:
+        - rule_sender_must_from_original_document
+        - rule_leader_display_name_format
+        - rule_department_order_fixed
+        - rule_output_json_format
+        - rule_feedback_deadline_calendar_date
+        - rule_deadline_advance_half_day
+        - rule_document_type_classification
+        - rule_responsibility_matching
+        - rule_keyword_to_department
+        - rule_global_work_route_all_departments
+        - rule_specific_business_to_department
+        - rule_consultation_no_task_split
+        - rule_no_deadline_without_calendar_date
+        - rule_evidence_source_span_required
+        - rule_no_invented_task_content
+        - rule_exclude_vague_relevance
+        - rule_route_sequence
+        - rule_person_status_logic
+        - rule_content_truthfulness

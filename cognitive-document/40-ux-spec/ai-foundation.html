@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 模型管理 — Cognitive</title>
+<style>
+:root {
+  --ink:#2E2E2E; --ink-2:#6E6862; --ink-3:#8A847C;
+  --bg:#FAF9F6; --card:#FFFFFF; --line:rgba(229,223,215,.1);
+  --graph:#B57A4E; --good:#B57A4E; --gap:#A66A2E; --danger:#C76B5B; --missing:#8A847C;
+  --blue:#B57A4E; --purple:#a78bfa;
+  --shadow:0 2px 8px rgba(229,223,215,.06);
+  --radius:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:var(--bg);color:var(--ink);font-family:"Avenir Next","Gill Sans",system-ui,sans-serif;display:flex}
+
+/* Sidebar */
+.g-sidebar{position:fixed;top:0;left:0;bottom:0;width:180px;z-index:50;background:rgba(181,122,78,.97);display:flex;flex-direction:column}
+.g-sidebar .brand{height:56px;display:flex;align-items:center;gap:12px;padding:0 16px;border-bottom:1px solid rgba(255,248,233,.1)}
+.g-sidebar .brand-icon{width:24px;height:24px;border-radius:6px;background:rgba(255,248,233,.15);display:flex;align-items:center;justify-content:center;font-size:14px}
+.g-sidebar .brand-text{font-size:13px;font-weight:700;color:#FFFFFF}
+.g-sidebar nav{flex:1;padding:12px 0;display:flex;flex-direction:column;gap:2px}
+.g-item{display:flex;align-items:center;gap:12px;padding:10px 16px;margin:0 8px;border-radius:10px;color:rgba(255,248,233,.55);text-decoration:none;white-space:nowrap;transition:all .12s;font-size:13px;font-weight:600}
+.g-item:hover{background:rgba(255,248,233,.08);color:rgba(255,248,233,.9)}
+.g-item.active{background:rgba(255,248,233,.12);color:#FFFFFF}
+.g-item .g-icon{width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:16px}
+.g-section{padding:12px 16px 4px}
+.g-section-label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:rgba(255,248,233,.25)}
+
+/* Main */
+.main{margin-left:180px;flex:1;min-height:100vh;padding:24px 32px 60px;overflow-y:auto}
+
+/* Summary bar */
+.summary-bar{display:flex;align-items:center;gap:16px;padding:14px 20px;border-radius:var(--radius);background:var(--card);border:1px solid var(--line);margin-bottom:20px;flex-wrap:wrap}
+.sum-stat{font-size:13px;color:var(--ink-2)}
+.sum-stat b{font-size:18px;font-weight:800;color:var(--ink);margin-right:2px}
+.sum-stat.good b{color:var(--good)}
+.sum-stat.warn b{color:var(--gap)}
+.sum-stat.danger b{color:var(--danger)}
+.sum-sep{width:1px;height:24px;background:var(--line)}
+
+/* Model grid */
+.model-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-bottom:24px}
+.model-card{padding:16px;border-radius:var(--radius);background:var(--card);border:1px solid var(--line);cursor:pointer;transition:all .12s}
+.model-card:hover{border-color:rgba(181,122,78,.3);box-shadow:var(--shadow)}
+.model-card.selected{border-color:var(--graph);box-shadow:0 0 0 2px rgba(181,122,78,.12)}
+.model-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.model-name{font-size:14px;font-weight:700;flex:1}
+.model-provider{font-size:10px;font-weight:600;padding:2px 6px;border-radius:4px;background:rgba(167,139,250,.08);color:var(--purple)}
+.model-status{width:8px;height:8px;border-radius:50%}
+.model-status.online{background:var(--good)}
+.model-status.offline{background:var(--danger)}
+.model-status.standby{background:var(--gap)}
+.model-caps{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}
+.cap-tag{font-size:10px;padding:2px 7px;border-radius:4px;background:rgba(181,122,78,.06);color:var(--graph);font-weight:600}
+.model-stats{display:flex;gap:16px;font-size:11px;color:var(--ink-3)}
+.model-stats .val{font-weight:700;color:var(--ink)}
+.model-sync{font-size:10px;color:var(--ink-3);margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+
+/* Binding section */
+.section-title{font-family:Georgia,serif;font-size:16px;font-weight:700;margin:28px 0 14px}
+.binding-table{width:100%;border-collapse:collapse;background:var(--card);border-radius:var(--radius);overflow:hidden;border:1px solid var(--line)}
+.binding-table th{text-align:left;padding:10px 14px;font-size:10px;font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid var(--line);background:rgba(0,0,0,.015)}
+.binding-table td{padding:10px 14px;font-size:12px;border-bottom:1px solid rgba(0,0,0,.03)}
+.binding-cap{font-weight:600;color:var(--ink)}
+.binding-model{font-family:'SF Mono',Menlo,monospace;font-size:11px;color:var(--graph)}
+.binding-scene{font-size:11px;color:var(--ink-2)}
+.binding-status{font-size:10px;font-weight:600;padding:2px 6px;border-radius:4px}
+.binding-status.active{background:rgba(181,122,78,.08);color:var(--good)}
+.binding-status.fallback{background:rgba(166,106,46,.08);color:var(--gap)}
+
+/* Trace section */
+.trace-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-bottom:24px}
+.trace-card{padding:14px;border-radius:var(--radius);background:var(--card);border:1px solid var(--line)}
+.trace-label{font-size:10px;color:var(--ink-3);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.trace-val{font-size:22px;font-weight:800;color:var(--ink)}
+.trace-sub{font-size:10px;color:var(--ink-3);margin-top:3px}
+.trace-bar{height:4px;border-radius:2px;background:rgba(181,122,78,.06);overflow:hidden;margin-top:8px}
+.trace-bar-fill{height:100%;border-radius:2px;background:var(--graph)}
+
+/* Detail panel */
+.detail-panel{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);overflow:hidden;display:none;margin-top:14px}
+.detail-panel.show{display:block}
+.dp-header{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.dp-header h2{font-family:Georgia,serif;font-size:18px;font-weight:700}
+.dp-meta{font-size:11px;color:var(--ink-3);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.dp-content{padding:16px 20px}
+.dp-tabs{display:flex;gap:0;border-bottom:1px solid var(--line);padding:0 20px}
+.dp-tab{padding:9px 14px;font-size:12px;font-weight:600;color:var(--ink-3);cursor:pointer;border-bottom:2px solid transparent}
+.dp-tab:hover{color:var(--ink)}
+.dp-tab.active{color:var(--graph);border-bottom-color:var(--graph)}
+.params-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-bottom:14px}
+.param-item{font-size:11px}
+.param-item .label{color:var(--ink-3);font-weight:600;margin-bottom:2px}
+.param-item .value{font-weight:700;font-family:'SF Mono',Menlo,monospace;font-size:11px}
+
+/* Page title */
+.page-title{font-family:Georgia,serif;font-size:22px;font-weight:700;margin-bottom:4px}
+.page-desc{font-size:12px;color:var(--ink-3);margin-bottom:20px}
+
+
+/* Unified left navigation geometry */
+.g-sidebar,.sidebar,.global-nav{width:180px!important;box-sizing:border-box}
+.g-sidebar .brand,.sidebar .brand,.global-nav .brand{min-height:56px;box-sizing:border-box}
+.g-sidebar nav,.sidebar .nav,.global-nav{box-sizing:border-box}
+.g-item,.nav a,.nav-item{font-size:13px!important;font-weight:650!important;padding:10px 12px!important;margin:2px 8px!important;border-radius:10px!important;gap:12px!important;line-height:1.25!important;box-sizing:border-box}
+.g-icon,.nav-icon{width:24px!important;min-width:24px!important;height:24px!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:16px!important;line-height:1!important;flex-shrink:0!important}
+.g-section,.nav-sec,.nav-section{padding:12px 16px 4px!important}
+.g-section-label,.nav-sec,.nav-section{font-size:9px!important;font-weight:800!important;letter-spacing:1px!important;text-transform:uppercase!important}
+.main,#main,main{margin-left:180px}
+@media(max-width:860px){.main,#main,main{margin-left:0}}
+
+
+
+/* Unified left navigation placement */
+.g-sidebar,.sidebar,.global-nav{position:fixed!important;top:0!important;left:0!important;bottom:0!important;height:100vh!important;z-index:50!important;display:flex!important;flex-direction:column!important;background:#FAF9F6!important;border-right:1px solid #FFFFFF!important;color:#2E2E2E!important}
+.g-sidebar nav,.sidebar .nav{flex:1!important;padding:12px 0!important;display:flex!important;flex-direction:column!important;gap:2px!important;overflow:auto!important}
+.main,#main,main,.shell{margin-left:180px!important}
+@media(max-width:860px){.g-sidebar,.sidebar,.global-nav{display:none!important}.main,#main,main,.shell{margin-left:0!important}}
+
+
+
+/* Unified left navigation typography */
+.g-sidebar .brand,.sidebar .brand,.global-nav .brand{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif!important;font-size:18px!important;font-weight:700!important;letter-spacing:1px!important;color:#2E2E2E!important;line-height:1!important}
+.g-sidebar .brand-text,.sidebar .brand-text,.global-nav .brand-text{font-size:18px!important;font-weight:700!important;color:#2E2E2E!important}
+
+
+
+/* Compact left navigation */
+.g-sidebar,.sidebar,.global-nav{width:180px!important;min-width:180px!important}
+.g-item,.nav a,.nav-item{gap:10px!important;padding:9px 18px!important;margin:0!important;font-size:13px!important;border-left:2px solid transparent!important}
+.g-icon,.nav-icon{width:20px!important;min-width:20px!important;height:20px!important;font-size:16px!important;text-align:center!important}
+.g-section,.nav-sec,.nav-section{padding:8px 18px 4px!important}
+.main,#main,main,.shell{margin-left:180px!important}
+.local-nav{left:180px!important;inset:0 auto 0 180px!important}
+body:has(.local-nav) main{margin-left:300px!important}
+@media(max-width:860px){.main,#main,main,.shell{margin-left:0!important}body:has(.local-nav) main{margin-left:0!important}}
+
+
+
+/* Larger group labels */
+.g-section-label,.nav-sec,.nav-section{font-size:10px!important;font-weight:800!important;letter-spacing:.04em!important;color:#8A847C!important}
+
+
+
+.g-people{margin:6px 8px 4px;padding:8px 10px;border-radius:9px;background:#F3EFEA;border:1px solid #FFFFFF;display:flex;align-items:center;gap:8px;font-size:11px;color:#6E6862;flex-shrink:0}
+.g-people .gp-av{width:22px;height:22px;border-radius:50%;background:rgba(181,122,78,.18);color:#B57A4E;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0}
+.g-people .gp-name{color:#2E2E2E;font-weight:700}
+.g-people .gp-org{margin-left:auto;color:#8A847C;font-size:10px}
+
+.ws-exit{margin:6px 8px 12px;padding:8px 10px;border-radius:9px;background:rgba(181,122,78,.08);border:1px solid rgba(181,122,78,.25);display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;color:#B57A4E;text-decoration:none;flex-shrink:0;transition:.12s}
+.ws-exit:hover{background:rgba(181,122,78,.16)}
+.ws-exit .ws-exit-ico{font-size:13px}
+.ws-exit .ws-exit-txt{flex:1;line-height:1.3}
+.ws-exit .ws-exit-sub{display:block;font-size:9px;color:#8A847C;font-weight:600;margin-top:1px}
+</style>
+<link rel="stylesheet" href="cognitive-nav.css">
+<script src="cognitive-nav.js" defer></script>
+<link rel="stylesheet" href="ux-authenticity-guard.css">
+</head>
+<body class="ux-context-pending" data-ux-label="Model Registry Runtime" data-ux-required="model_registry_snapshot_id,runtime_snapshot_id" data-ux-fixture="ai-foundation-demo" data-ux-direct-copy="AI 模型管理必须绑定 Model Registry Snapshot 与 Runtime Snapshot。直接打开页面时不会预装模型、调用量、延迟、成功率或 Token 消耗。" data-ux-fixture-copy="模型、绑定、调用量、延迟、成功率和 Token 消耗均为合成交互样例；页面动作不修改模型平台。" data-ux-return-href="index.html" data-ux-return-label="返回工作台">
+
+<aside class="g-sidebar">
+  <div class="brand"><div class="brand-icon">N</div><div class="brand-text">Cognitive<div class="brand-sub">知识工作台</div></div></div>
+  <nav>
+    <a class="g-item" href="index.html"><span class="g-icon">⌂</span>治理总览</a>
+    <div class="g-section"><span class="g-section-label">知识准备</span></div>
+    <a class="g-item" href="metadata-base.html"><span class="g-icon">⛁</span>数据注册</a>
+    <a class="g-item" href="glossary.html"><span class="g-icon">📖</span>数据术语</a>
+    <a class="g-item" href="metadata-catalog.html"><span class="g-icon">📋</span>元数据中心</a>
+    <a class="g-item" href="assembly-canvas.html"><span class="g-icon">⋞</span>数据草图</a>
+    <div class="g-section"><span class="g-section-label">知识加工</span></div>
+    <a class="g-item" href="knowledge-modeling.html"><span class="g-icon">◈</span>知识建模</a>
+    <a class="g-item" href="knowledge-pipeline.html"><span class="g-icon">⋈</span>知识工程</a>
+    <a class="g-item" href="knowledge-governance.html"><span class="g-icon">⬡</span>知识工程</a>
+    <div class="g-section"><span class="g-section-label">知识应用</span></div>
+    <a class="g-item" href="object-view.html"><span class="g-icon">▤</span>对象视图</a>
+    <a class="g-item" href="ai-exhibition-hall.html"><span class="g-icon">💬</span>AI 洞察</a>
+    <a class="g-item" href="ai-workbench.html"><span class="g-icon">✦</span>AI 建模</a>
+    <a class="g-item" href="capability-orchestration.html"><span class="g-icon">🔗</span>行动设计</a>
+  
+  </nav>
+    <div class="g-people"><span class="gp-av">用</span><span class="gp-name">业务用户</span><span class="gp-org">福田区</span></div>
+  <a class="ws-exit" href="task-workspace.html"><span class="ws-exit-ico">⇄</span><span class="ws-exit-txt">切换到 Workspace<span class="ws-exit-sub">终端用户工作台</span></span></a>
+</aside>
+
+<div class="main">
+  <div class="page-title">AI 模型管理</div>
+  <div class="page-desc">AI 模型注册与推理能力管理 · 模型从 Claw 平台自动同步</div>
+
+  <!-- Summary Bar -->
+  <div class="summary-bar" data-contract="GET /api/cognitive/ai-foundation/summary" data-phase="1">
+    <div class="sum-stat"><b>5</b> 已注册模型</div>
+    <div class="sum-stat good"><b>4</b> 在线</div>
+    <div class="sum-stat danger"><b>1</b> 离线</div>
+    <div class="sum-sep"></div>
+    <div class="sum-stat"><b>8</b> 能力绑定</div>
+    <div class="sum-stat"><b>12.4k</b> 今日调用</div>
+    <div class="sum-stat good"><b>99.2%</b> 成功率</div>
+  </div>
+
+  <!-- Inference Trace -->
+  <div class="section-title">推理追踪（今日）</div>
+  <div class="trace-grid" data-contract="GET /api/cognitive/ai-foundation/traces/today" data-phase="1">
+    <div class="trace-card">
+      <div class="trace-label">总调用量</div>
+      <div class="trace-val">12,438</div>
+      <div class="trace-sub">较昨日 +8.2%</div>
+      <div class="trace-bar"><div class="trace-bar-fill" style="width:82%"></div></div>
+    </div>
+    <div class="trace-card">
+      <div class="trace-label">平均延迟</div>
+      <div class="trace-val">1.8s</div>
+      <div class="trace-sub">P99: 4.2s</div>
+      <div class="trace-bar"><div class="trace-bar-fill" style="width:36%"></div></div>
+    </div>
+    <div class="trace-card">
+      <div class="trace-label">成功率</div>
+      <div class="trace-val">99.2%</div>
+      <div class="trace-sub">失败 102 次</div>
+      <div class="trace-bar"><div class="trace-bar-fill" style="width:99%"></div></div>
+    </div>
+    <div class="trace-card">
+      <div class="trace-label">Token 消耗</div>
+      <div class="trace-val">3.2M</div>
+      <div class="trace-sub">月度预算 60% 已用</div>
+      <div class="trace-bar"><div class="trace-bar-fill" style="width:60%"></div></div>
+    </div>
+  </div>
+
+  <!-- Model Grid -->
+  <div class="section-title">模型注册表</div>
+  <div class="model-grid" id="modelGrid"></div>
+
+  <!-- Detail Panel -->
+  <div class="detail-panel" id="detailPanel"></div>
+
+  <!-- Capability Binding -->
+  <div class="section-title">能力 × 模型绑定</div>
+  <table class="binding-table" data-contract="GET /api/cognitive/ai-foundation/bindings" data-phase="1">
+    <thead><tr><th>认知能力</th><th>主模型</th><th>备选模型</th><th>场景</th><th>状态</th></tr></thead>
+    <tbody>
+      <tr>
+        <td class="binding-cap">反馈预审</td>
+        <td class="binding-model">claude-sonnet-4-6</td>
+        <td class="binding-model">deepseek-v3</td>
+        <td class="binding-scene">单位提交反馈 → AI 判断达标</td>
+        <td><span class="binding-status active">运行中</span></td>
+      </tr>
+      <tr>
+        <td class="binding-cap">进度研判</td>
+        <td class="binding-model">claude-opus-4-8</td>
+        <td class="binding-model">claude-sonnet-4-6</td>
+        <td class="binding-scene">判断任务+单位总进度</td>
+        <td><span class="binding-status active">运行中</span></td>
+      </tr>
+      <tr>
+        <td class="binding-cap">销号评估</td>
+        <td class="binding-model">claude-opus-4-8</td>
+        <td class="binding-model">—</td>
+        <td class="binding-scene">判断是否满足销号条件</td>
+        <td><span class="binding-status active">运行中</span></td>
+      </tr>
+      <tr>
+        <td class="binding-cap">预警识别</td>
+        <td class="binding-model">qwen-2.5-72b</td>
+        <td class="binding-model">deepseek-v3</td>
+        <td class="binding-scene">逾期风险 · 滞后任务告警</td>
+        <td><span class="binding-status fallback">备选中</span></td>
+      </tr>
+      <tr>
+        <td class="binding-cap">措施摘要</td>
+        <td class="binding-model">claude-sonnet-4-6</td>
+        <td class="binding-model">deepseek-v3</td>
+        <td class="binding-scene">自动总结措施/落实清单</td>
+        <td><span class="binding-status active">运行中</span></td>
+      </tr>
+      <tr>
+        <td class="binding-cap">报告生成</td>
+        <td class="binding-model">claude-opus-4-8</td>
+        <td class="binding-model">—</td>
+        <td class="binding-scene">四张清单 · 督查报告</td>
+        <td><span class="binding-status active">运行中</span></td>
+      </tr>
+      <tr>
+        <td class="binding-cap">文档解析</td>
+        <td class="binding-model">qwen-vl-max</td>
+        <td class="binding-model">claude-sonnet-4-6</td>
+        <td class="binding-scene">批示件OCR · 附件解析</td>
+        <td><span class="binding-status active">运行中</span></td>
+      </tr>
+      <tr>
+        <td class="binding-cap">编码生成</td>
+        <td class="binding-model">deepseek-v3</td>
+        <td class="binding-model">claude-sonnet-4-6</td>
+        <td class="binding-scene">自动编排统一编码</td>
+        <td><span class="binding-status active">运行中</span></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<script>
+const MODELS = [
+  {
+    id:'m1', name:'Claude Sonnet 4.6', provider:'Anthropic', status:'online',
+    type:'LLM', params:'Mid-size', context:'200K tokens',
+    caps:['反馈预审','措施摘要','编码备选'],
+    calls_today: 5820, latency:'1.4s', success:'99.5%', tokens:'1.4M',
+    synced:'10 分钟前', version:'claude-sonnet-4-6-20250611'
+  },
+  {
+    id:'m2', name:'Claude Opus 4.8', provider:'Anthropic', status:'online',
+    type:'LLM', params:'Large', context:'1M tokens',
+    caps:['进度研判','销号评估','报告生成'],
+    calls_today: 1280, latency:'3.8s', success:'99.1%', tokens:'980K',
+    synced:'10 分钟前', version:'claude-opus-4-8-20250610'
+  },
+  {
+    id:'m3', name:'DeepSeek V3', provider:'DeepSeek', status:'online',
+    type:'LLM', params:'671B MoE', context:'128K tokens',
+    caps:['编码生成','预审备选','预警备选'],
+    calls_today: 3120, latency:'1.1s', success:'99.4%', tokens:'620K',
+    synced:'30 分钟前', version:'deepseek-chat-v3-0601'
+  },
+  {
+    id:'m4', name:'Qwen VL Max', provider:'Alibaba', status:'online',
+    type:'多模态', params:'Large', context:'32K tokens',
+    caps:['文档解析','OCR','图片理解'],
+    calls_today: 1890, latency:'2.1s', success:'98.8%', tokens:'180K',
+    synced:'1 小时前', version:'qwen-vl-max-20250601'
+  },
+  {
+    id:'m5', name:'Qwen 2.5 72B', provider:'Alibaba', status:'offline',
+    type:'LLM', params:'72B', context:'128K tokens',
+    caps:['预警识别','数值推理'],
+    calls_today: 0, latency:'—', success:'—', tokens:'0',
+    synced:'2 天前', version:'qwen-2.5-72b-instruct',
+    offline_reason:'实例缩容 · 等待 Claw 重新调度'
+  }
+];
+
+function renderModels() {
+  const grid = document.getElementById('modelGrid');
+  grid.innerHTML = MODELS.map(m => `
+    <div class="model-card" data-id="${m.id}" onclick="selectModel('${m.id}')">
+      <div class="model-head">
+        <div class="model-status ${m.status}"></div>
+        <div class="model-name">${m.name}</div>
+        <span class="model-provider">${m.provider}</span>
+      </div>
+      <div class="model-caps">${m.caps.map(c => `<span class="cap-tag">${c}</span>`).join('')}</div>
+      <div class="model-stats">
+        <span><span class="val">${m.calls_today.toLocaleString()}</span> 调用</span>
+        <span><span class="val">${m.latency}</span> 延迟</span>
+        <span><span class="val">${m.success}</span> 成功率</span>
+      </div>
+      <div class="model-sync">Claw 同步 · ${m.synced} · ${m.type} · ${m.params}</div>
+    </div>
+  `).join('');
+}
+
+function selectModel(id) {
+  const m = MODELS.find(x => x.id === id);
+  if (!m) return;
+  document.querySelectorAll('.model-card').forEach(c => c.classList.remove('selected'));
+  document.querySelector(`.model-card[data-id="${id}"]`).classList.add('selected');
+
+  const panel = document.getElementById('detailPanel');
+  panel.classList.add('show');
+  panel.innerHTML = `
+    <div class="dp-header">
+      <div class="model-status ${m.status}" style="width:10px;height:10px"></div>
+      <h2>${m.name}</h2>
+      <div class="dp-meta">
+        <span>${m.provider}</span>
+        <span>·</span>
+        <span>${m.type}</span>
+        <span>·</span>
+        <span>${m.version}</span>
+        <span>·</span>
+        <span>${m.status === 'online' ? '在线' : '离线'}</span>
+      </div>
+    </div>
+    <div class="dp-tabs">
+      <span class="dp-tab active">参数</span>
+      <span class="dp-tab">调用趋势</span>
+      <span class="dp-tab">绑定能力</span>
+    </div>
+    <div class="dp-content">
+      <div class="params-grid">
+        <div class="param-item"><div class="label">模型版本</div><div class="value">${m.version}</div></div>
+        <div class="param-item"><div class="label">参数规模</div><div class="value">${m.params}</div></div>
+        <div class="param-item"><div class="label">上下文窗口</div><div class="value">${m.context}</div></div>
+        <div class="param-item"><div class="label">能力标签</div><div class="value">${m.caps.join(', ')}</div></div>
+        <div class="param-item"><div class="label">今日调用</div><div class="value">${m.calls_today.toLocaleString()}</div></div>
+        <div class="param-item"><div class="label">平均延迟</div><div class="value">${m.latency}</div></div>
+        <div class="param-item"><div class="label">成功率</div><div class="value">${m.success}</div></div>
+        <div class="param-item"><div class="label">Token 消耗</div><div class="value">${m.tokens}</div></div>
+      </div>
+      ${m.offline_reason ? `<div style="padding:10px 14px;border-radius:8px;background:rgba(199,107,91,.06);border:1px solid rgba(199,107,91,.15);font-size:12px;color:var(--danger);font-weight:600">⚠ ${m.offline_reason}</div>` : ''}
+      <div style="margin-top:14px;font-size:11px;color:var(--ink-3)">数据来源：Claw 平台自动同步 · 最近同步 ${m.synced}</div>
+    </div>
+  `;
+}
+
+renderModels();
+</script>
+
+<script src="ux-authenticity-guard.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+version: 1.0.0
+model_pack: futian-document-routing-solution-pack
+note: V1.0 only defines instance shape. Extracted production instances should be generated into data/*.csv by pipeline.
+instances:
+  organizations: []
+  departments: []
+  responsibility_items: []
+  routing_rules: []
+  source_documents: []

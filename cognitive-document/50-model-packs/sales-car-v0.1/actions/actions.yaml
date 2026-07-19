@@ -1,0 +1,55 @@
+actions:
+  - id: ACT-SALES-VOICE-REMINDER
+    name: 发送销售语音纠偏提醒
+    action_type: notify
+    owner_module: reasoning_engine
+    description: |
+      当语音纠偏规则判定必做动作未达成时，生成现场短语音提醒，提示销售顾问补齐当前 SOP 动作。
+    input_schema:
+      required: [activity_id, rule_id, voice_prompt]
+    output_schema:
+      fields: [notification_id, operational_signal_id]
+
+  - id: ACT-SALES-REQUIRE-REVIEW
+    name: 要求销售主管复核
+    action_type: require_review
+    owner_module: fact_ingestion
+    description: |
+      当录音证据不足、转写质量不稳定或规则判断存在争议时，要求销售主管或质检人员复核 SOP 达成状态。
+    input_schema:
+      required: [candidate_id, evidence_refs, reason]
+    output_schema:
+      fields: [review_task_id, quality_state]
+
+  - id: ACT-SALES-REQUEST-SUPPLEMENT
+    name: 要求补充销售证据
+    action_type: request_supplement
+    owner_module: cognitive_workbench
+    description: |
+      当缺少录音、转写、客户留资记录或试驾协议等关键证据时，向门店或采集侧请求补充材料。
+    input_schema:
+      required: [target_entity_id, missing_items]
+    output_schema:
+      fields: [action_request_id, status]
+
+  - id: ACT-SALES-BLOCK-WITH-REASON
+    name: 阻断销售 SOP 事实写入并返回原因
+    action_type: block_write
+    owner_module: fact_ingestion
+    description: |
+      当销售 SOP 候选事实违反本体契约、缺少必填字段或关系类型非法时，拒绝写入并返回字段、规则和原因。
+    input_schema:
+      required: [candidate_id, rule_id, reason]
+    output_schema:
+      fields: [routing, violation]
+
+  - id: ACT-SALES-GENERATE-GAP-SIGNAL
+    name: 生成销售 SOP 缺口信号
+    action_type: emit_gap_signal
+    owner_module: cognitive_workbench
+    description: |
+      当认知中心无法解释某个客户接待片段、SOP 动作缺少规则或纠偏结果无法回钻证据时，生成 GapSignal 进入飞轮治理。
+    input_schema:
+      required: [scenario_id, gap_type, evidence_refs]
+    output_schema:
+      fields: [gap_signal_id]

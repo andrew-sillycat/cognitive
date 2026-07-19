@@ -15,6 +15,7 @@ import (
 // IngestTask 入图任务。
 type IngestTask struct {
 	ID                string       `json:"id"`
+	TenantID          string       `json:"tenant_id"`
 	Name              string       `json:"name"`
 	SourcePath        string       `json:"source_path"`
 	Mode              string       `json:"mode"`   // simple / modeling
@@ -22,6 +23,8 @@ type IngestTask struct {
 	CurrentStep       string       `json:"current_step"`
 	Progress          int          `json:"progress"` // 0-100
 	Owner             string       `json:"owner,omitempty"`
+	OntologyDomain    string       `json:"ontology_domain,omitempty"`
+	OntologyVersion   string       `json:"ontology_version,omitempty"`
 	TargetTypes       []string     `json:"target_types,omitempty"`       // S0 简单模式目标对象范围
 	TargetRelations   []string     `json:"target_relations,omitempty"`   // S0 目标关系范围
 	AdoptedCandidates []string     `json:"adopted_candidates,omitempty"` // modeling 模式采纳的候选模型
@@ -71,6 +74,7 @@ type IngestMapping struct {
 
 // status 常量 — spec 卡片徽标据此渲染。
 const (
+	IngestStatusDraft          = "draft"           // 已创建任务，等待 PipelineDefinition 设计/发布
 	IngestStatusParsing        = "parsing"         // S1 解析中
 	IngestStatusExtracting     = "extracting"      // S2 结构抽取中
 	IngestStatusRecognizing    = "recognizing"     // S3 识别中
@@ -105,7 +109,7 @@ const (
 type IngestTaskStore interface {
 	Create(ctx context.Context, t *IngestTask) error
 	Get(ctx context.Context, id string) (*IngestTask, error)
-	List(ctx context.Context) ([]*IngestTask, error)
+	List(ctx context.Context, tenantID string) ([]*IngestTask, error)
 	Save(ctx context.Context, t *IngestTask) error
 }
 
@@ -127,6 +131,9 @@ func (m *MemIngestTaskStore) Create(_ context.Context, t *IngestTask) error {
 		m.seq++
 		t.ID = fmt.Sprintf("ingest-%03d", m.seq)
 	}
+	if t.TenantID == "" {
+		return fmt.Errorf("ingest task tenant_id is required")
+	}
 	now := time.Now().UTC().Format(time.RFC3339)
 	t.CreatedAt = now
 	t.UpdatedAt = now
@@ -140,12 +147,14 @@ func (m *MemIngestTaskStore) Get(_ context.Context, id string) (*IngestTask, err
 	return m.data[id], nil
 }
 
-func (m *MemIngestTaskStore) List(_ context.Context) ([]*IngestTask, error) {
+func (m *MemIngestTaskStore) List(_ context.Context, tenantID string) ([]*IngestTask, error) {
 	m.mu.RLock()
 	defer m.mu.RUnlock()
 	out := make([]*IngestTask, 0, len(m.data))
 	for _, t := range m.data {
-		out = append(out, t)
+		if t.TenantID == tenantID {
+			out = append(out, t)
+		}
 	}
 	return out, nil
 }
@@ -153,6 +162,9 @@ func (m *MemIngestTaskStore) List(_ context.Context) ([]*IngestTask, error) {
 func (m *MemIngestTaskStore) Save(_ context.Context, t *IngestTask) error {
 	m.mu.Lock()
 	defer m.mu.Unlock()
+	if current := m.data[t.ID]; current != nil && current.TenantID != t.TenantID {
+		return fmt.Errorf("ingest task tenant cannot change")
+	}
 	t.UpdatedAt = time.Now().UTC().Format(time.RFC3339)
 	m.data[t.ID] = t
 	return nil

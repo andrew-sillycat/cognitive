@@ -1,0 +1,201 @@
+api_version: cognitive.io/v1alpha1
+kind: ToolContractCatalog
+
+metadata:
+  id: futian-economic-analysis-runtime-tools
+  solution_ref: solution://futian-economic-analysis
+  version: 0.1.0
+  status: preview
+
+spec:
+  definitions:
+    - id: document-evidence-extractor
+      ref: tool://document-evidence-extractor
+      version: 1.0.0
+      role: 将 PDF/DOCX 转为保留定位信息的段落、表格和版面块
+      execution: platform_tool
+      input: source-artifact
+      output:
+        - document-profile
+        - document-block[]
+        - extraction-diagnostic[]
+      required_features:
+        - native-pdf-text
+        - scanned-pdf-ocr
+        - outlined-text-layout
+        - rotated-table-layout
+        - docx-paragraph-and-table
+        - page-table-row-cell-lineage
+      security:
+        network: disabled_by_default
+        preserve_source_classification: true
+        arbitrary_code: forbidden
+      development_adapter:
+        entrypoint: ../../../scripts/extract_solution_samples.py
+        version: 0.1.1
+        scope: sample-regression-only
+        limitations:
+          - 不执行 OCR
+          - 不恢复轮廓字和复杂表格坐标
+          - 只接受证据样例目录
+
+    - id: economic-candidate-validator
+      ref: tool://economic-candidate-validator
+      version: 1.0.0
+      role: 映射年度口径并执行确定性完整性、单位、期间、重复和冲突校验
+      execution: deterministic
+      input: indicator-candidate[]
+      output:
+        - mapped-candidate[]
+        - validation-result[]
+        - methodology-change-candidate[]
+      uses:
+        - logic://comparability-gate@1.0.0
+        - policy://cross-edition-comparability@1.0.0
+      security:
+        authoritative_write: forbidden
+        arbitrary_expression: forbidden
+
+    - id: schema-bound-economic-extractor
+      ref: tool://schema-bound-economic-extractor
+      version: 1.1.0
+      role: 将版面证据块按已发布对象 Schema 投影为指标事实、行业运行事实、分析主张和证据候选
+      execution: platform_tool
+      input:
+        - published-target-schema
+        - document-context
+        - evidence-chunk[]
+      output:
+        - schema-bound-candidate[]
+        - extraction-diagnostic[]
+      profiles:
+        - economic-monitoring/indicator-fact-v1
+        - economic-monitoring/industry-performance-v1
+        - economic-monitoring/analysis-claim-v1
+        - economic-monitoring/evidence-v1
+        - economic-monitoring/source-artifact-v1
+        - economic-monitoring/region-v1
+        - economic-monitoring/period-v1
+        - economic-monitoring/industry-definition-v1
+        - economic-monitoring/business-subject-v1
+        - economic-monitoring/indicator-concept-v1
+        - economic-monitoring/indicator-definition-v1
+        - economic-monitoring/indicator-set-v1
+        - economic-monitoring/series-v1
+        - economic-monitoring/year-edition-v1
+        - economic-monitoring/methodology-v1
+        - economic-monitoring/release-v1
+      guarantees:
+        - 候选只能引用请求中的 chunk_id
+        - 候选属性不得超出目标 Schema
+        - tenant_id 只能取自运行上下文
+        - 事实、主张与证据使用同一稳定 evidence_id
+        - 只生成 candidate，不获得写入权限
+      security:
+        network: disabled_by_default
+        authoritative_write: forbidden
+        arbitrary_code: forbidden
+      local_adapter:
+        entrypoint: ../../../../doc-providers/schema-extractor/run
+        version: 1.1.0
+        scope: local-evidence-regression-and-private-deployment
+
+    - id: controlled-fact-writer
+      ref: tool://controlled-fact-writer
+      version: 1.0.0
+      role: 将人工批准的 write set 以幂等追加方式写入权威事实存储
+      execution: platform_tool
+      input: approved-write-set
+      output: fact-commit-receipt
+      uses: action://confirm-indicator-facts@1.0.0
+      requirements:
+        - tenant-scoped-transaction
+        - idempotency-key
+        - optimistic-version-check
+        - field-level-lineage
+        - immutable-audit-log
+      security:
+        model_direct_call: forbidden
+        human_approval_token: required
+
+    - id: economic-analysis-query
+      ref: tool://economic-analysis-query
+      version: 1.0.0
+      role: 查询同口径跨期事实、构建发布快照并执行可复算的趋势、贡献和对标计算
+      execution: deterministic
+      input:
+        - tenant_id
+        - region_id
+        - period_range
+        - methodology_revision
+      output:
+        - fact-projection
+        - monitoring-release-draft
+        - trend-segment[]
+        - contribution-result[]
+        - benchmark-result[]
+      uses:
+        - logic://period-growth-delta@1.0.0
+        - logic://indicator-contribution-score@0.1.0
+        - logic://trend-segment-builder@1.0.0
+        - logic://contributor-ranking@1.0.0
+      development_adapter:
+        entrypoint: ../../../scripts/build_sample_analysis_store.py
+        version: 0.1.1
+        scope: restricted-sample-analysis-only
+        output: samples/extracted/analysis/economic-analysis.sqlite
+
+    - id: evidence-bound-report-composer
+      ref: tool://evidence-bound-report-composer
+      version: 1.0.0
+      role: 把已确认事实、主张和模板组装为待审核报告版本
+      execution: llm_guarded
+      input:
+        - verified-fact-projection
+        - confirmed-analysis-claim[]
+        - approved-report-template
+      output: report-version-draft
+      context_policy:
+        allow: [verified-fact-projection, confirmed-analysis-claim, approved-report-template]
+        deny: [unreviewed-candidate, unrelated-source, unrelated-tenant-data]
+      guards:
+        - 数字只能复制自输入投影
+        - 判断必须携带证据引用
+        - 缺失信息明确标为待补充
+        - 只生成草稿，不执行发布
+
+    - id: pipeline-backfill-coordinator
+      ref: tool://pipeline-backfill-coordinator
+      version: 1.0.0
+      role: 将显式期间清单物化为独立 Pipeline Task，按期间顺序协调运行、人工门禁、失败重试和断点续跑
+      execution: platform_tool
+      input:
+        - tenant_id
+        - published-ontology-snapshot
+        - period-source-item[]
+        - failure-policy
+      output:
+        - pipeline-backfill
+        - period-task[]
+        - derived-period-pipeline-draft
+        - period-run-state[]
+        - backfill-audit
+      guarantees:
+        - period_code 和 source_path 分别唯一
+        - 每个期间使用独立 Task、Pipeline Version、Run 和审核记录
+        - 默认按期间升序且同一批次最多一个运行中或待审核期次
+        - 服务重启后从持久化子运行和检查点重建状态
+        - advance 是幂等协调，不复制抽取、审核或写入实现
+        - 可从已发布基准期版本复制设计到未发布目标期草稿，并自动重绑目标 Task 的文档资源
+        - 设计复用保留 immutable version 引用，不复制样例、发布、运行、审核或写入授权
+      security:
+        authoritative_write: forbidden
+        bypass_sample_publish_gate: forbidden
+        bypass_human_review: forbidden
+        cross_tenant_task_access: forbidden
+
+  governance:
+    production_binding_owner: cognitive-platform-runtime
+    solution_owner_controls: [version-constraint, input-output-contract, policy, tests]
+    credentials_in_solution: forbidden
+    production_tool_implementation_in_solution: forbidden

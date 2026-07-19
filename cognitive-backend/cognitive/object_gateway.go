@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"time"
 
+	"dintal.io/ontology/provenance"
 	"dintal.io/ontology/registry"
 	"dintal.io/ontology/schema"
 )
@@ -17,13 +18,14 @@ import (
 
 // ObjectWriteRequest 通用写入请求
 type ObjectWriteRequest struct {
-	EntityType     string         `json:"entity_type"`
-	ID             string         `json:"id,omitempty"` // 更新时必填，创建时可空（自动生成）
-	TenantID       string         `json:"tenant_id"`
-	IdentityFields map[string]any `json:"identity_fields"`
-	Props          map[string]any `json:"props"`
-	SourceID       string         `json:"source_id,omitempty"` // 数据来源标识
-	BusinessState  string         `json:"business_state,omitempty"`
+	EntityType     string                 `json:"entity_type"`
+	ID             string                 `json:"id,omitempty"` // 更新时必填，创建时可空（自动生成）
+	TenantID       string                 `json:"tenant_id"`
+	IdentityFields map[string]any         `json:"identity_fields"`
+	Props          map[string]any         `json:"props"`
+	SourceID       string                 `json:"source_id,omitempty"` // 数据来源标识
+	BusinessState  string                 `json:"business_state,omitempty"`
+	Provenance     *provenance.Provenance `json:"-"`
 }
 
 // ObjectWriteResponse 通用写入响应
@@ -37,13 +39,18 @@ type ObjectWriteResponse struct {
 
 // RelationWriteRequest 关系写入请求
 type RelationWriteRequest struct {
-	RelationType  string         `json:"relation_type"`
-	TenantID      string         `json:"tenant_id"`
-	FromEntityID  string         `json:"from_entity_id"`
-	ToEntityID    string         `json:"to_entity_id"`
-	Properties    map[string]any `json:"properties,omitempty"`
-	DiscoveryMode string         `json:"discovery_mode"` // explicit/rule_based/llm_inferred
-	Confidence    float64        `json:"confidence"`
+	RelationType  string                 `json:"relation_type"`
+	TenantID      string                 `json:"tenant_id"`
+	FromEntityID  string                 `json:"from_entity_id"`
+	ToEntityID    string                 `json:"to_entity_id"`
+	Properties    map[string]any         `json:"properties,omitempty"`
+	DiscoveryMode string                 `json:"discovery_mode"` // explicit/rule_based/llm_inferred
+	Confidence    float64                `json:"confidence"`
+	SourceID      string                 `json:"source_id,omitempty"`
+	RunID         string                 `json:"run_id,omitempty"`
+	ReviewState   string                 `json:"review_state,omitempty"`
+	ReviewedAt    *time.Time             `json:"reviewed_at,omitempty"`
+	Provenance    *provenance.Provenance `json:"-"`
 }
 
 // RelationWriteResponse 关系写入响应
@@ -86,12 +93,17 @@ type TimelineStore interface {
 	Append(ctx context.Context, entityID, prop string, value any, sourceID string, observedAt time.Time) error
 }
 
+type GatewayProvenanceRecorder interface {
+	Record(ctx context.Context, item *provenance.Provenance) error
+}
+
 // ObjectGateway 通用 CRUD 网关
 type ObjectGateway struct {
-	snapshot  SnapshotProvider
-	store     GatewayStore
-	timeline  TimelineStore // 可选，nil 则不记 timeline
-	listeners []ChangeListener
+	snapshot   SnapshotProvider
+	store      GatewayStore
+	timeline   TimelineStore // 可选，nil 则不记 timeline
+	provenance GatewayProvenanceRecorder
+	listeners  []ChangeListener
 }
 
 func NewObjectGateway(snapshot SnapshotProvider, store GatewayStore) *ObjectGateway {
@@ -101,6 +113,10 @@ func NewObjectGateway(snapshot SnapshotProvider, store GatewayStore) *ObjectGate
 // SetTimeline 注入时序存储（可选）
 func (g *ObjectGateway) SetTimeline(ts TimelineStore) {
 	g.timeline = ts
+}
+
+func (g *ObjectGateway) SetProvenanceRecorder(recorder GatewayProvenanceRecorder) {
+	g.provenance = recorder
 }
 
 // AddListener 注册变更事件监听
@@ -164,6 +180,9 @@ func (g *ObjectGateway) CreateObject(ctx context.Context, req ObjectWriteRequest
 	}
 	if err := g.store.UpsertEntity(ctx, entity); err != nil {
 		return nil, fmt.Errorf("gateway: write entity: %w", err)
+	}
+	if err := g.recordProvenance(ctx, id, req.Provenance); err != nil {
+		return nil, err
 	}
 
 	// 8. 变更事件
@@ -250,6 +269,9 @@ func (g *ObjectGateway) UpdateObject(ctx context.Context, req ObjectWriteRequest
 	if err := g.store.UpsertEntity(ctx, entity); err != nil {
 		return nil, fmt.Errorf("gateway: write entity: %w", err)
 	}
+	if err := g.recordProvenance(ctx, req.ID, req.Provenance); err != nil {
+		return nil, err
+	}
 
 	// Timeline: 对 shape=series_ref/windowed 的属性，只在值变化时追加观测
 	g.recordTimeline(ctx, req.ID, req.Props, existing, etDef, req.SourceID)
@@ -307,9 +329,21 @@ func (g *ObjectGateway) CreateRelation(ctx context.Context, req RelationWriteReq
 		LifecycleState: registry.LifecycleActive,
 		Confidence:     req.Confidence,
 		SchemaVersion:  model.Version,
+		RunID:          req.RunID,
+		ReviewState:    req.ReviewState,
+		ReviewedAt:     req.ReviewedAt,
 	}
 	if err := g.store.UpsertRelation(ctx, rel); err != nil {
 		return nil, fmt.Errorf("gateway: write relation: %w", err)
+	}
+	if req.Provenance != nil && g.provenance != nil {
+		if err := g.recordProvenance(ctx, relID, req.Provenance); err != nil {
+			return nil, err
+		}
+		rel.ProvenanceRefs = append(rel.ProvenanceRefs, req.Provenance.ID)
+		if err := g.store.UpsertRelation(ctx, rel); err != nil {
+			return nil, fmt.Errorf("gateway: attach relation provenance: %w", err)
+		}
 	}
 
 	// 5. 变更事件
@@ -319,10 +353,25 @@ func (g *ObjectGateway) CreateRelation(ctx context.Context, req RelationWriteReq
 		EntityID:   relID,
 		TenantID:   req.TenantID,
 		NewHash:    relID,
+		SourceID:   req.SourceID,
 		Timestamp:  time.Now(),
 	})
 
 	return &RelationWriteResponse{RelationID: relID, IsNew: true}, nil
+}
+
+func (g *ObjectGateway) recordProvenance(ctx context.Context, entityID string, item *provenance.Provenance) error {
+	if item == nil || g.provenance == nil {
+		return nil
+	}
+	item.EntityID = entityID
+	if item.Derivation.DerivedAt.IsZero() {
+		item.Derivation.DerivedAt = time.Now().UTC()
+	}
+	if err := g.provenance.Record(ctx, item); err != nil {
+		return fmt.Errorf("gateway: record provenance: %w", err)
+	}
+	return nil
 }
 
 // --- 内部方法 ---

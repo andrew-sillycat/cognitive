@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>知识工程 — Cognitive</title>
+<style>
+:root{--ink:#2E2E2E;--muted:#6E6862;--faint:#8A847C;--bg:#FAF9F6;--card:#FFFFFF;--deep:#FAF9F6;--line:#E5DFD7;--graph:#B57A4E;--good:#B57A4E;--gap:#A66A2E;--danger:#C76B5B;--purple:#a78bfa;--radius:12px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:radial-gradient(circle at 14% 8%,rgba(181,122,78,.10),transparent 30%),radial-gradient(circle at 82% 2%,rgba(166,106,46,.08),transparent 32%),var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+a{color:inherit;text-decoration:none}
+.g-sidebar{position:fixed;top:0;left:0;bottom:0;width:180px;background:#FAF9F6;border-right:1px solid #FFFFFF;color:#2E2E2E;display:flex;flex-direction:column;z-index:50}
+.brand{height:56px;display:flex;align-items:center;gap:12px;padding:0 16px;border-bottom:1px solid #E5DFD7}
+.brand-icon{width:24px;height:24px;border-radius:6px;background:rgba(181,122,78,.18);display:flex;align-items:center;justify-content:center;font-size:14px;color:#B57A4E}
+.brand-text{font-size:18px;font-weight:700;letter-spacing:1px}
+.brand-sub{font-size:11px;color:#8A847C;font-weight:400;margin-top:2px;white-space:nowrap}
+.g-sidebar nav{flex:1;padding:12px 0;display:flex;flex-direction:column;gap:2px;overflow:auto}
+.g-item{display:flex;align-items:center;gap:12px;margin:2px 8px;padding:10px 12px;border-radius:10px;color:#6E6862;text-decoration:none;font-size:13px;font-weight:650;line-height:1.25}
+.g-item:hover{background:#FFFFFF;color:#2E2E2E}
+.g-item.active{background:#FFFFFF;color:#B57A4E;border-left:2px solid #B57A4E}
+.g-icon{width:24px;min-width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:16px}
+.g-section{padding:12px 16px 4px}
+.g-section-label{font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:#8A847C}
+.main{margin-left:180px;min-height:100vh;padding:24px 32px 60px}
+/* Tab nav */
+.ont-tabs{display:flex;gap:0;border-bottom:2px solid var(--line);margin-bottom:24px}
+.ont-tab{padding:9px 18px;font-size:13px;font-weight:700;color:var(--muted);text-decoration:none;border-bottom:2px solid transparent;margin-bottom:-2px;transition:.12s;white-space:nowrap}
+.ont-tab:hover{color:var(--graph)}
+.ont-tab.active{color:var(--graph);border-bottom-color:var(--graph)}
+/* Page title */
+.page-title{font-family:Georgia,serif;font-size:28px;color:var(--graph);margin-bottom:6px}
+.page-sub{font-size:13px;color:var(--muted);line-height:1.7;max-width:760px;margin-bottom:22px}
+/* Signal stats */
+.sig-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
+.sig-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.sig-label{font-size:10px;font-weight:900;color:var(--faint);text-transform:uppercase;letter-spacing:.05em}
+.sig-val{font-family:Georgia,serif;font-size:30px;line-height:1.1;margin:6px 0 3px}
+.sig-val.warn{color:var(--gap)}
+.sig-val.danger{color:var(--danger)}
+.sig-val.good{color:var(--good)}
+.sig-val.normal{color:var(--graph)}
+.sig-note{font-size:11px;color:var(--faint);line-height:1.5}
+
+/* ── 图谱构建总览 ── */
+.build-sec{margin-bottom:24px}
+.build-sec-title{font-size:12px;font-weight:900;color:var(--faint);text-transform:uppercase;letter-spacing:.05em;margin-bottom:12px}
+.source-split{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px}
+.src-pane{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+.src-pane.struct{border-color:rgba(181,122,78,.3)} .src-pane.unstruct{border-color:rgba(167,139,250,.3)}
+.src-pane-head{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.src-dot{width:10px;height:10px;border-radius:50%}
+.src-dot.s{background:var(--graph)} .src-dot.u{background:var(--purple)}
+.src-pane-title{font-size:14px;font-weight:800;color:var(--ink)}
+.src-pane-sub{font-size:11px;color:var(--faint);margin-left:auto}
+.src-pane-num{font-family:Georgia,serif;font-size:24px;color:var(--graph);line-height:1;margin-bottom:2px}
+.src-pane.unstruct .src-pane-num{color:var(--purple)}
+.src-pane-meta{font-size:11px;color:var(--faint);line-height:1.6}
+.src-pane-meta b{color:var(--ink-2);font-weight:700}
+.pipe-flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:0;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+.pipe-node{padding:10px 12px;background:var(--deep);border:1px solid var(--line);border-radius:10px;text-align:center}
+.pipe-node-title{font-size:12px;font-weight:800;color:var(--ink)}
+.pipe-node-sub{font-size:10px;color:var(--faint);margin-top:3px;line-height:1.5}
+.pipe-arrow{text-align:center;color:var(--graph);font-size:18px;padding:0 8px;font-weight:900}
+.entry-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.entry-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;text-decoration:none;color:inherit;transition:.15s;display:flex;flex-direction:column;gap:8px}
+.entry-card:hover{border-color:rgba(181,122,78,.5);box-shadow:0 8px 24px rgba(181,122,78,.08)}
+.entry-head{display:flex;align-items:center;gap:9px}
+.entry-title{font-family:Georgia,serif;font-size:16px;color:var(--graph)}
+.entry-arrow{margin-left:auto;color:var(--faint)}
+.entry-desc{font-size:12px;color:var(--muted);line-height:1.6}
+.entry-metrics{display:flex;gap:14px;margin-top:2px}
+.entry-metric{font-size:11px;color:var(--faint)}
+.entry-metric b{color:var(--ink);font-weight:800}
+@media(max-width:900px){.source-split,.pipe-flow,.entry-grid{grid-template-columns:1fr}.pipe-arrow{transform:rotate(90deg);padding:4px 0}}
+/* Workspace cards */
+.ws-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:28px}
+.ws-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;cursor:pointer;transition:.15s;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:8px}
+.ws-card:hover{border-color:rgba(181,122,78,.5);box-shadow:0 8px 24px rgba(181,122,78,.08)}
+.ws-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ws-name{font-family:Georgia,serif;font-size:17px;color:var(--graph)}
+.ws-arrow{font-size:13px;color:var(--faint)}
+.ws-desc{font-size:12px;color:var(--muted);line-height:1.6}
+.ws-metrics{display:flex;gap:14px;margin-top:4px}
+.ws-metric{font-size:11px;color:var(--faint)}
+.ws-metric b{color:var(--ink);font-size:13px;font-family:Georgia,serif;display:block;line-height:1.2}
+.ws-metric.alert b{color:var(--gap)}
+.ws-metric.ok b{color:var(--good)}
+/* Trend section */
+.trend-head{font-size:12px;font-weight:900;color:var(--faint);text-transform:uppercase;letter-spacing:.05em;margin-bottom:12px}
+.trend-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+.trend-legend{display:flex;gap:20px;margin-bottom:14px}
+.legend-item{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted)}
+.legend-dot{width:10px;height:10px;border-radius:99px}
+.trend-bars{display:flex;align-items:flex-end;gap:6px;height:80px}
+.trend-col{display:flex;flex-direction:column;align-items:center;gap:3px;flex:1}
+.bar-wrap{display:flex;align-items:flex-end;gap:2px;height:64px;width:100%}
+.bar{border-radius:4px 4px 0 0;flex:1;min-width:6px;transition:.2s}
+.bar.gap-bar{background:rgba(166,106,46,.55)}
+.bar.res-bar{background:rgba(181,122,78,.5)}
+.bar-label{font-size:9px;color:var(--faint);white-space:nowrap}
+.trend-note{font-size:11px;color:var(--faint);margin-top:12px;line-height:1.6;border-top:1px solid var(--line);padding-top:10px}
+
+.btn{border:1px solid var(--line);border-radius:10px;background:#FFFFFF;color:#6E6862;font-size:13px;font-weight:800;padding:8px 13px;cursor:pointer;font-family:inherit}
+.btn:hover{border-color:var(--graph);color:var(--graph)}
+.btn.primary{background:linear-gradient(135deg,#2563eb,#1d4ed8);border-color:#1d4ed8;color:#FFFFFF}
+.pane-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:18px}
+.pane-head>div:first-child{flex:1;min-width:0}
+.head-actions{flex-shrink:0;display:flex;gap:8px}
+/* Compact left navigation */
+.g-sidebar,.sidebar,.global-nav{width:180px!important;min-width:180px!important;position:fixed!important;top:0!important;left:0!important;bottom:0!important;height:100vh!important;z-index:50!important;display:flex!important;flex-direction:column!important;background:#FAF9F6!important;border-right:1px solid #FFFFFF!important}
+.g-item,.nav a,.nav-item{gap:8px!important;padding:6px 10px!important;margin:1px 6px!important;font-size:13px!important}
+.g-icon,.nav-icon{width:20px!important;min-width:20px!important;height:20px!important;font-size:16px!important;text-align:center!important}
+.g-section,.nav-sec,.nav-section{padding:8px 18px 4px!important}
+.main,#main,main,.shell{margin-left:180px!important}
+@media(max-width:860px){.g-sidebar{display:none!important}.main,#main,main,.shell{margin-left:0!important}}
+@media(max-width:1100px){.sig-row{grid-template-columns:repeat(2,1fr)}.ws-grid{grid-template-columns:1fr 1fr}}
+
+/* Larger group labels */
+.g-section-label,.nav-sec,.nav-section{font-size:12px!important;font-weight:800!important;letter-spacing:.04em!important;color:#8A847C!important}
+
+/* ── 入图确认日报 ── */
+.cfm-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.cfm-head h2{font-family:Georgia,serif;font-size:18px;color:var(--ink)}
+.cfm-date{font-size:11px;color:var(--faint);font-family:'SF Mono',Menlo,monospace}
+.cfm-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+.cfm-stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+.cfm-stat-k{font-size:10px;font-weight:800;color:var(--faint);text-transform:uppercase;letter-spacing:.04em}
+.cfm-stat-v{font-family:Georgia,serif;font-size:26px;line-height:1.1;margin-top:3px}
+.cfm-stat-v.purple{color:var(--purple)} .cfm-stat-v.good{color:var(--good)} .cfm-stat-v.gap{color:var(--gap)} .cfm-stat-v.normal{color:var(--graph)}
+.cfm-grp{margin-bottom:20px}
+.cfm-grp-title{font-size:13px;font-weight:800;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.cfm-grp-title .cnt{font-size:11px;color:var(--faint);font-weight:600}
+.cfm-card{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:12px 14px;margin-bottom:8px;display:flex;align-items:flex-start;gap:12px}
+.cfm-card.decided{opacity:.55}
+.cfm-ico{width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.cfm-ico.ent{background:rgba(181,122,78,.14);color:var(--graph)}
+.cfm-ico.rel{background:rgba(167,139,250,.14);color:var(--purple)}
+.cfm-ico.attr{background:rgba(181,122,78,.14);color:var(--good)}
+.cfm-ico.logic{background:rgba(166,106,46,.14);color:var(--gap)}
+.cfm-cbody{flex:1;min-width:0}
+.cfm-claim{font-size:13px;color:var(--ink);font-weight:600;margin-bottom:4px}
+.cfm-claim .rel-arrow{color:var(--purple);font-family:'SF Mono',Menlo,monospace;font-size:11px;margin:0 5px}
+.cfm-claim .tp{font-size:10px;color:var(--faint);font-weight:600;margin-left:6px;font-family:'SF Mono',Menlo,monospace}
+.cfm-meta{font-size:11px;color:var(--faint);line-height:1.6}
+.cfm-meta .src{color:var(--muted)}
+.cfm-ev{font-size:10px;color:var(--muted);margin-top:5px;padding:6px 9px;background:var(--deep);border-radius:6px;line-height:1.5;border-left:2px solid rgba(167,139,250,.4)}
+.cfm-ev b{color:var(--ink)}
+.cfm-side{display:flex;flex-direction:column;align-items:flex-end;gap:7px;flex-shrink:0}
+.cfm-conf{font-size:11px;font-weight:800;font-family:'SF Mono',Menlo,monospace}
+.cfm-conf.hi{color:var(--good)} .cfm-conf.mid{color:var(--gap)} .cfm-conf.lo{color:var(--danger)}
+.cfm-verdict{font-size:11px;font-weight:800}
+.cfm-verdict.ok{color:var(--good)} .cfm-verdict.no{color:var(--danger)}
+.cfm-acts{display:flex;gap:6px}
+.cfm-btn{font-size:11px;font-weight:700;padding:4px 11px;border-radius:7px;border:1px solid var(--line);background:var(--deep);color:var(--muted);cursor:pointer;font-family:inherit}
+.cfm-btn.ok{border-color:rgba(181,122,78,.4);color:var(--good)} .cfm-btn.ok:hover{background:rgba(181,122,78,.12)}
+.cfm-btn.no{border-color:rgba(199,107,91,.4);color:var(--danger)} .cfm-btn.no:hover{background:rgba(199,107,91,.1)}
+.cfm-btn.fix{border-color:rgba(167,139,250,.4);color:var(--purple)} .cfm-btn.fix:hover{background:rgba(167,139,250,.1)}
+.cfm-link{font-size:10px;color:var(--graph);text-decoration:none} .cfm-link:hover{text-decoration:underline}
+.cfm-page{font-size:10px;color:var(--faint);margin-top:6px;display:flex;gap:4px;align-items:center}
+.cfm-page .pg{padding:2px 8px;border-radius:5px;border:1px solid var(--line);cursor:pointer;color:var(--muted)}
+.cfm-page .pg.active{background:var(--graph);color:#fff;border-color:var(--graph)}
+.cfm-tip{margin-top:14px;padding:9px 12px;border-radius:9px;background:rgba(181,122,78,.05);border:1px solid rgba(181,122,78,.15);font-size:11px;color:var(--muted);line-height:1.6}
+/* fix modal */
+.kgfix-mask{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(3px);z-index:400;align-items:center;justify-content:center;padding:20px}
+.kgfix-mask.open{display:flex}
+.kgfix-box{background:var(--card);border:1px solid var(--line);border-radius:14px;width:500px;max-width:96vw;padding:22px 24px}
+.kgfix-title{font-family:Georgia,serif;font-size:17px;color:var(--ink);margin-bottom:6px}
+.kgfix-ai{font-size:12px;color:var(--purple);background:rgba(167,139,250,.06);border:1px solid rgba(167,139,250,.2);border-radius:9px;padding:9px 12px;margin-bottom:6px;line-height:1.6}
+.kgfix-q{font-size:12px;font-weight:800;color:var(--ink);margin:14px 0 8px}
+.kgfix-reason{display:flex;flex-direction:column;gap:4px}
+.kgfix-reason label{display:flex;align-items:flex-start;gap:7px;font-size:12px;color:var(--muted);cursor:pointer;padding:6px 8px;border-radius:7px}
+.kgfix-reason label:hover{background:rgba(181,122,78,.05)}
+.kgfix-reason .rt{color:var(--ink);font-weight:600}
+.kgfix-reason .rd{color:var(--faint);font-size:11px;margin-left:18px;line-height:1.5}
+.kgfix-other{width:100%;background:var(--deep);border:1px solid var(--line);border-radius:7px;color:var(--ink);font-size:12px;padding:7px 10px;font-family:inherit;margin-top:8px;outline:none}
+.kgfix-other:focus{border-color:var(--graph)}
+.kgfix-foot{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+
+
+.g-people{margin:6px 8px 4px;padding:8px 10px;border-radius:9px;background:#F3EFEA;border:1px solid #FFFFFF;display:flex;align-items:center;gap:8px;font-size:11px;color:#6E6862;flex-shrink:0}
+.g-people .gp-av{width:22px;height:22px;border-radius:50%;background:rgba(181,122,78,.18);color:#B57A4E;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0}
+.g-people .gp-name{color:#2E2E2E;font-weight:700}
+.g-people .gp-org{margin-left:auto;color:#8A847C;font-size:10px}
+
+.ws-exit{margin:6px 8px 12px;padding:8px 10px;border-radius:9px;background:rgba(181,122,78,.08);border:1px solid rgba(181,122,78,.25);display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;color:#B57A4E;text-decoration:none;flex-shrink:0;transition:.12s}
+.ws-exit:hover{background:rgba(181,122,78,.16)}
+.ws-exit .ws-exit-ico{font-size:13px}
+.ws-exit .ws-exit-txt{flex:1;line-height:1.3}
+.ws-exit .ws-exit-sub{display:block;font-size:9px;color:#8A847C;font-weight:600;margin-top:1px}
+.review-context-pending>.g-sidebar,.review-context-pending>.main{visibility:hidden}.review-context-missing>.g-sidebar,.review-context-missing>.main{display:none}.review-context-gate{display:none;position:fixed;inset:0;z-index:500;place-items:center;padding:32px;background:var(--bg)}.review-context-missing>.review-context-gate{display:grid}.review-context-card{width:min(650px,100%);padding:30px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 18px 50px rgba(46,46,46,.09)}.review-context-card small{display:block;margin-bottom:9px;color:var(--purple);font-size:10px;font-weight:900;letter-spacing:.1em}.review-context-card h1{margin:0 0 9px;font:700 24px Georgia,serif}.review-context-card p{margin:0 0 17px;color:var(--muted);font-size:12px;line-height:1.75}.review-context-keys{display:grid;gap:5px;margin-bottom:18px;padding:11px 13px;border:1px solid var(--line);border-radius:8px;background:var(--deep);color:var(--faint);font:10px/1.55 "SFMono-Regular",Consolas,monospace}.review-context-actions{display:flex;flex-wrap:wrap;gap:8px}.review-fixture-ribbon{display:none;align-items:center;gap:8px;margin-bottom:15px;padding:8px 11px;border:1px solid rgba(166,106,46,.24);border-radius:8px;background:#fff8ef;color:var(--gap);font-size:10px}.review-context-fixture .review-fixture-ribbon{display:flex}.review-fixture-ribbon b{font-size:9px;letter-spacing:.08em}
+</style>
+<link rel="stylesheet" href="cognitive-nav.css">
+<script src="cognitive-nav.js" defer></script>
+</head>
+<body class="review-context-pending">
+<section class="review-context-gate" id="reviewContextGate" aria-live="polite">
+  <div class="review-context-card">
+    <small>REVIEW QUEUE</small>
+    <h1 id="reviewContextTitle">正在解析审查队列</h1>
+    <p id="reviewContextMessage">候选、证据与裁决状态必须由 Review Repository 的不可变队列快照提供。</p>
+    <div class="review-context-keys" id="reviewContextKeys"><span>queue_id: —</span><span>queue_revision: —</span></div>
+    <div class="review-context-actions"><a class="btn primary" href="knowledge-into-graph.html">返回知识加工</a><a class="btn" href="knowledge-governance.html?view=todo">查看工程待办</a></div>
+  </div>
+</section>
+<aside class="g-sidebar">
+  <div class="brand"><div class="brand-icon">N</div><div class="brand-text">Cognitive<div class="brand-sub">知识工作台</div></div></div>
+  <nav>
+    <a class="g-item" href="index.html"><span class="g-icon">⌂</span>治理总览</a>
+    <div class="g-section"><span class="g-section-label">知识准备</span></div>
+    <a class="g-item" href="metadata-base.html"><span class="g-icon">⛁</span>数据注册</a>
+    <a class="g-item" href="glossary.html"><span class="g-icon">📖</span>数据术语</a>
+    <a class="g-item" href="metadata-catalog.html"><span class="g-icon">📋</span>元数据中心</a>
+    <a class="g-item" href="assembly-canvas.html"><span class="g-icon">⋞</span>数据草图</a>
+    <div class="g-section"><span class="g-section-label">知识加工</span></div>
+    <a class="g-item" href="knowledge-modeling.html"><span class="g-icon">◈</span>知识建模</a>
+    <a class="g-item active" href="knowledge-pipeline.html"><span class="g-icon">⋈</span>知识工程</a>
+    <a class="g-item" href="knowledge-governance.html"><span class="g-icon">⬡</span>知识工程</a>
+    <div class="g-section"><span class="g-section-label">知识应用</span></div>
+    <a class="g-item" href="object-view.html"><span class="g-icon">▤</span>对象视图</a>
+    <a class="g-item" href="ai-exhibition-hall.html"><span class="g-icon">💬</span>AI 洞察</a>
+    <a class="g-item" href="ai-workbench.html"><span class="g-icon">✦</span>AI 建模</a>
+    <a class="g-item" href="capability-orchestration.html"><span class="g-icon">🔗</span>行动设计</a>
+  </nav>
+    <div class="g-people"><span class="gp-av">用</span><span class="gp-name">业务用户</span><span class="gp-org">福田区</span></div>
+  <a class="ws-exit" href="task-workspace.html"><span class="ws-exit-ico">⇄</span><span class="ws-exit-txt">切换到 Workspace<span class="ws-exit-sub">终端用户工作台</span></span></a>
+</aside>
+
+<main class="main">
+  <div class="review-fixture-ribbon"><b>UX FIXTURE</b><span>候选、证据及裁决仅保存在当前页面内存，用于评审交互，不会写入图谱或 changelog。</span></div>
+  <nav class="ont-tabs">
+    <a class="ont-tab active" href="knowledge-pipeline.html">总览</a>
+    <a class="ont-tab" href="knowledge-into-graph.html">知识入图 ↗</a>
+    <a class="ont-tab" href="instance-graph.html">知识图谱 ↗</a>
+  </nav>
+
+  <div id="pane-overview">
+    <div class="page-title" id="knowledgeEngineeringTitle">知识工程</div>
+    <p class="page-sub" id="knowledgeEngineeringSub">各种入图候选的人工确认——LLM 从文档抽出的候选实体 / 关系 / 属性 / 事理，经你确认后才落入图谱。结构化源 field_map 映射是确定性直接入图，不在此裁决（去<a href="knowledge-into-graph.html?view=mapping" style="color:var(--graph)">数据映射</a>看映射任务）。</p>
+
+    <div class="cfm-head"><h2>入图确认日报</h2><span class="cfm-date">由入图流水抽取生成 · 待人裁</span></div>
+    <div class="cfm-stats" id="cfmStats" data-contract="GET /api/knowledge-evolution/into-graph/pending-stats" data-phase="1"></div>
+    <div id="cfmPane" data-contract="GET /api/knowledge-evolution/into-graph/candidates" data-phase="1"></div>
+
+    <div class="cfm-tip">推荐来自入图流水的 LLM 抽取，结构化映射已确定性入图不在此列。确认 = 落图谱 L3 节点/边并挂 provenance；驳回/修正记 changelog，回流校正抽取。每条可「查看详情」进入图 lineage。</div>
+  </div>
+
+  <!-- 修正弹窗 -->
+  <div class="kgfix-mask" id="kgFixMask" onclick="if(event.target===this)closeKgFix()">
+    <div class="kgfix-box">
+      <div class="kgfix-title">修正入图候选 · 问答</div>
+      <div class="kgfix-ai" id="kgFixAi"></div>
+      <div class="kgfix-q">这条为什么不能直接入图？(选一项或手填)</div>
+      <div class="kgfix-reason" id="kgFixReason">
+        <label><input type="radio" name="kgreason" value="抽取错误 — 实体/关系抽错了"><span><span class="rt">抽取错误</span><br><span class="rd">LLM 抽出的实体或关系本身不对</span></span></label>
+        <label><input type="radio" name="kgreason" value="重复 — 图谱中已存在"><span><span class="rt">重复</span><br><span class="rd">该节点/边已在图谱里，无需重复入图</span></span></label>
+        <label><input type="radio" name="kgreason" value="类型归属错 — 应归其他对象类型"><span><span class="rt">类型归属错</span><br><span class="rd">类型判定错（如把单位判成人员）</span></span></label>
+        <label><input type="radio" name="kgreason" value="证据不足 — source_span 不支撑该结论"><span><span class="rt">证据不足</span><br><span class="rd">来源片段不足以支撑这条抽取</span></span></label>
+      </div>
+      <input class="kgfix-other" id="kgFixOther" placeholder="其他原因(手填)">
+      <div class="kgfix-foot"><button class="btn" onclick="closeKgFix()">取消</button><button class="btn primary" onclick="submitKgFix()">提交修正</button></div>
+    </div>
+  </div>
+
+</main>
+
+<script>
+function escapeReviewContext(value){return String(value||'—').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]))}
+function resolveReviewContext(){const params=new URLSearchParams(location.search),fixture=params.get('fixture')||'',queueId=params.get('queue_id')||'',revision=params.get('queue_revision')||'',title=document.getElementById('reviewContextTitle'),message=document.getElementById('reviewContextMessage'),keys=document.getElementById('reviewContextKeys');if(fixture==='candidate-review-demo'){document.body.className='review-context-fixture';document.title='[UX 样例] 入图候选审查 — Cognitive';return}document.body.className='review-context-missing';keys.innerHTML=`<span>queue_id: ${escapeReviewContext(queueId)}</span><span>queue_revision: ${escapeReviewContext(revision)}</span>`;if(fixture){title.textContent='未知的 UX 样例';message.textContent='fixture 未在候选审查页注册，页面不会加载其他演示候选。'}else if(queueId){title.textContent='未找到审查队列快照';message.textContent='队列标识已接收，但当前静态原型未解析到候选和证据。页面不会使用内置候选替代真实队列。'}else{title.textContent='缺少审查队列上下文';message.textContent='请从运行批次或工程待办进入；候选审查必须携带 queue_id 和 queue_revision，才能保证裁决对象没有漂移。'}}
+resolveReviewContext();
+// ── 入图候选数据（各种入图种类）──
+// claim_type: entity | relation | attribute | logic
+// srcType: doc(文档源,LLM抽取) — 结构化确定性入图不在此列
+const KG_CAND = {
+  entity: [
+    {id:'e1', name:'华强北智能硬件创新高地', type:'专项/Project', src:'华强北智能硬件创新高地方案.docx', conf:0.93, ev:'第2页："建设华强北智能硬件创新高地，打造硬件产业化基地"', detail:'knowledge-graph-detail-doc.html'},
+    {id:'e2', name:'福田区发改委', type:'单位/Unit', src:'福改委〔2021〕1号', conf:0.96, ev:'红头："福田区发展和改革委员会"', detail:'knowledge-graph-detail-doc.html'},
+    {id:'e3', name:'聚龙计划', type:'专项/Project', src:'聚龙计划招引实施方案.docx', conf:0.88, ev:'标题+正文多处："聚龙计划"头部创新主体招引', detail:'knowledge-graph-detail-doc.html'},
+    {id:'e4', name:'张伟(区领导)', type:'人员/Person', src:'关于做好季度重点工作的通知.docx', conf:0.62, ev:'落款："分管领导 张伟"（同名较多，需核实）', detail:'knowledge-graph-detail-doc.html'},
+    {id:'e5', name:'物业城市治理', type:'事项/Matter', src:'"三化七有"网格化治理体系.docx', conf:0.71, ev:'正文："推进物业城市治理，落实三化七有"', detail:'knowledge-graph-detail-doc.html'},
+    {id:'e6', name:'登峰计划', type:'专项/Project', src:'登峰计划攻关项目清单.pdf', conf:0.9, ev:'标题："登峰计划"前沿科技攻关', detail:'knowledge-graph-detail-doc.html'}
+  ],
+  relation: [
+    {id:'r1', from:'华强北智能硬件创新高地', rel:'牵头单位', to:'福田区发改委', src:'华强北智能硬件创新高地方案.docx', conf:0.87, ev:'第1页："由区发改委牵头推进"', detail:'knowledge-graph-detail-doc.html'},
+    {id:'r2', from:'聚龙计划', rel:'隶属', to:'科创四大计划', src:'聚龙计划招引实施方案.docx', conf:0.94, ev:'正文："聚龙计划是科创四大计划之一"', detail:'knowledge-graph-detail-doc.html'},
+    {id:'r3', from:'张伟', rel:'分管', to:'季度重点工作', src:'关于做好季度重点工作的通知.docx', conf:0.55, ev:'落款推断，关系较弱', detail:'knowledge-graph-detail-doc.html'},
+    {id:'r4', from:'登峰计划', rel:'关联', to:'科创四年行动', src:'登峰计划攻关项目清单.pdf', conf:0.79, ev:'附注："落实《科创四年行动》"', detail:'knowledge-graph-detail-doc.html'}
+  ],
+  attribute: [
+    {id:'a1', subject:'聚龙计划', attr:'责任单位', value:'区科创局', src:'聚龙计划招引实施方案.docx', conf:0.91, ev:'表格："责任单位：区科技创新局"', detail:'knowledge-graph-detail-doc.html'},
+    {id:'a2', subject:'华强北智能硬件创新高地', attr:'时限', value:'2026-2028', src:'华强北智能硬件创新高地方案.docx', conf:0.85, ev:'第3页："三年建设期(2026-2028)"', detail:'knowledge-graph-detail-doc.html'},
+    {id:'a3', subject:'登峰计划', attr:'项目数', value:'12', src:'登峰计划攻关项目清单.pdf', conf:0.68, ev:'清单行数推断，可能含小计行', detail:'knowledge-graph-detail-doc.html'}
+  ],
+  logic: [
+    {id:'l1', name:'政策更新触发重归类', intent:'当"强街放权"相关政策更新时，触发关联事项重新归类', src:'"强街放权2.0"改革方案.docx', conf:0.64, ev:'正文："政策调整后需动态调整事项归属"（事理候选，建议人工确认为 LogicDef）', detail:'knowledge-graph-detail-doc.html'}
+  ]
+};
+const KG_GRP = [
+  {key:'entity',   ico:'ent',   icon:'●', label:'候选实体入图'},
+  {key:'relation', ico:'rel',   icon:'◆', label:'候选关系入图'},
+  {key:'attribute',ico:'attr',  icon:'▨', label:'候选属性入图'},
+  {key:'logic',    ico:'logic', icon:'⬡', label:'候选事理入图'}
+];
+const KG_DECIDED = {};   // id -> 'ok' | {verdict:'no',reason}
+const KG_LOG = [];       // changelog（内存 mock）
+const KG_PAGE = {};      // key -> page
+const KG_SIZE = 5;
+
+function kgEsc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function kgAllIds(){var a=[];KG_GRP.forEach(g=>KG_CAND[g.key].forEach(c=>a.push(c.id)));return a;}
+function kgConfCls(c){return c>=0.9?'hi':c>=0.7?'mid':'lo';}
+function kgClaimText(g,c){
+  if(g.key==='relation')return kgEsc(c.from)+'<span class="rel-arrow">─['+kgEsc(c.rel)+']→</span>'+kgEsc(c.to);
+  if(g.key==='attribute')return kgEsc(c.subject)+' . '+kgEsc(c.attr)+' = <b style="color:var(--good)">'+kgEsc(c.value)+'</b>';
+  if(g.key==='logic')return kgEsc(c.name);
+  return kgEsc(c.name)+'<span class="tp">'+kgEsc(c.type)+'</span>';
+}
+
+function renderCfmStats(){
+  var all=kgAllIds();
+  var auto=0,pending=0,ok=0,no=0;
+  KG_GRP.forEach(g=>KG_CAND[g.key].forEach(c=>{
+    var d=KG_DECIDED[c.id];
+    if(d==='ok')ok++; else if(d&&d.verdict==='no')no++;
+    else if(c.conf>=0.9)auto++; else pending++;
+  }));
+  var el=document.getElementById('cfmStats');
+  el.innerHTML=''
+    +'<div class="cfm-stat"><div class="cfm-stat-k">入图候选</div><div class="cfm-stat-v purple">'+all.length+'</div></div>'
+    +'<div class="cfm-stat"><div class="cfm-stat-k">≥0.9 建议自动入图</div><div class="cfm-stat-v good">'+auto+'</div></div>'
+    +'<div class="cfm-stat"><div class="cfm-stat-k">待人裁</div><div class="cfm-stat-v gap">'+pending+'</div></div>'
+    +'<div class="cfm-stat"><div class="cfm-stat-k">已确认 / 已驳回</div><div class="cfm-stat-v" style="font-size:18px"><b style="color:var(--good)">'+ok+'</b> / <b style="color:var(--danger)">'+no+'</b></div></div>';
+}
+
+function renderCfmActs(id){
+  var d=KG_DECIDED[id];
+  if(d==='ok')return '<span class="cfm-verdict ok">✓ 已入图</span>';
+  if(d&&d.verdict==='no')return '<span class="cfm-verdict no">✕ 已驳回</span>';
+  return '<div class="cfm-acts">'
+    +'<button class="cfm-btn no" onclick="decideKg(\''+id+'\',\'no\')">驳回</button>'
+    +'<button class="cfm-btn fix" onclick="openKgFix(\''+id+'\')">修正</button>'
+    +'<button class="cfm-btn ok" onclick="decideKg(\''+id+'\',\'ok\')">确认入图</button>'
+    +'</div>';
+}
+
+function renderCfmCard(g,c){
+  var decided=KG_DECIDED[c.id];
+  return '<div class="cfm-card'+(decided?' decided':'')+'">'
+    +'<div class="cfm-ico '+g.ico+'">'+g.icon+'</div>'
+    +'<div class="cfm-cbody">'
+      +'<div class="cfm-claim">'+kgClaimText(g,c)+'</div>'
+      +'<div class="cfm-meta"><span class="src">来源：'+kgEsc(c.src)+'</span> · <a class="cfm-link" href="'+c.detail+'">查看详情 ↗</a></div>'
+      +'<div class="cfm-ev"><b>证据</b> '+kgEsc(c.ev)+'</div>'
+    +'</div>'
+    +'<div class="cfm-side"><span class="cfm-conf '+kgConfCls(c.conf)+'">'+c.conf+'</span>'+renderCfmActs(c.id)+'</div>'
+  +'</div>';
+}
+
+function renderCfm(){
+  renderCfmStats();
+  var html='';
+  KG_GRP.forEach(function(g){
+    var list=KG_CAND[g.key]; if(!list.length)return;
+    var pending=list.filter(c=>!KG_DECIDED[c.id]).length;
+    var pages=Math.max(1,Math.ceil(list.length/KG_SIZE));
+    var page=KG_PAGE[g.key]||1; if(page>pages)page=pages;
+    var start=(page-1)*KG_SIZE;
+    html+='<div class="cfm-grp"><div class="cfm-grp-title">'+g.icon+' '+g.label+' <span class="cnt">'+list.length+' 条 · 待人裁 '+pending+'</span></div>';
+    list.slice(start,start+KG_SIZE).forEach(function(c){html+=renderCfmCard(g,c);});
+    if(pages>1){
+      var pgs='';for(var i=1;i<=pages;i++)pgs+='<span class="pg'+(i===page?' active':'')+'" onclick="goCfmPage(\''+g.key+'\','+i+')">'+i+'</span>';
+      html+='<div class="cfm-page">'+pgs+' <span>'+KG_SIZE+'/页</span></div>';
+    }
+    html+='</div>';
+  });
+  document.getElementById('cfmPane').innerHTML=html;
+}
+function goCfmPage(key,p){KG_PAGE[key]=p;renderCfm();}
+
+function decideKg(id,verdict){
+  KG_DECIDED[id]=verdict;
+  KG_LOG.push({claim_id:id,verdict:verdict,ts:new Date().toISOString()});
+  renderCfm();
+}
+
+// 修正弹窗
+var KG_FIX_ID=null;
+function kgFindClaim(id){for(var k in KG_CAND){var f=KG_CAND[k].find(c=>c.id===id);if(f)return {g:KG_GRP.find(x=>x.key===k),c:f};}return null;}
+function openKgFix(id){
+  KG_FIX_ID=id;var m=document.getElementById('kgFixMask');if(!m)return;
+  var f=kgFindClaim(id);
+  document.getElementById('kgFixAi').innerHTML=f?('抽取候选：「'+kgClaimText(f.g,f.c)+'」，来自 '+kgEsc(f.c.src)+'，置信 '+f.c.conf+'。'):'';
+  document.querySelectorAll('#kgFixReason input').forEach(r=>r.checked=false);
+  document.getElementById('kgFixOther').value='';
+  m.classList.add('open');
+}
+function closeKgFix(){document.getElementById('kgFixMask').classList.remove('open');KG_FIX_ID=null;}
+function submitKgFix(){
+  var el=document.querySelector('#kgFixReason input:checked');
+  var reason=el?el.value:'';var other=document.getElementById('kgFixOther').value.trim();if(other)reason=other;
+  if(!reason){alert('请选择或填写修正原因');return;}
+  KG_DECIDED[KG_FIX_ID]={verdict:'no',reason:reason};
+  KG_LOG.push({claim_id:KG_FIX_ID,verdict:'no',reason:reason,ts:new Date().toISOString()});
+  closeKgFix();renderCfm();
+}
+
+renderCfm();
+const knowledgeEngineeringView=new URL(location.href).searchParams.get('view')||'overview';
+if(knowledgeEngineeringView==='confirmation'){
+  document.getElementById('knowledgeEngineeringTitle').textContent='入图确认';
+  document.getElementById('knowledgeEngineeringSub').innerHTML='裁决由文档抽取产生的实体、关系、属性与事理候选；确认后携带来源证据进入实例图谱，驳回和修正完整留痕。';
+}else{
+  document.getElementById('knowledgeEngineeringSub').innerHTML='从数据映射、构建任务、候选确认到实例图谱与知识溯源的生产总览。当前待处理主体为入图候选；结构化映射和任务运行分别进入对应工作区。';
+}
+</script>
+</body>
+</html>

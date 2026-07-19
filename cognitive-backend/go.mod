@@ -28,4 +28,4 @@ require (
 	gopkg.in/yaml.v3 v3.0.1
 )
 
-replace dintal.io/ontology => ../dintal-ontology
+replace dintal.io/ontology => ../cognitive-ontology

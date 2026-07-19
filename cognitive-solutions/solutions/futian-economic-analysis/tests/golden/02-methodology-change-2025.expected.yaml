@@ -1,0 +1,17 @@
+api_version: cognitive.io/v1alpha1
+kind: ExpectedResult
+
+metadata:
+  id: expected-methodology-change-2025
+
+spec:
+  create_revision: "2025.2"
+  transitions:
+    - {from: resident-services-wage-growth, relation: retired, comparability: broken}
+    - {to: water-environment-revenue-growth, relation: added, comparability: broken}
+    - {from: real-estate-wage-growth, to: other-real-estate-revenue-growth, relation: replaced_by, comparability: broken}
+    - {from: water-environment-public-management-wage, to: water-environment-public-facilities-wage, relation: renamed_from, comparability: bridged, review_required: true}
+  prohibit:
+    - overwrite_revision_2025_1
+    - silently_reuse_old_mapping
+

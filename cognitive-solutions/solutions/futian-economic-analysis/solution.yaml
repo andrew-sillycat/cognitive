@@ -1,0 +1,94 @@
+api_version: cognitive.io/v1alpha1
+kind: Solution
+
+metadata:
+  id: futian-economic-analysis
+  name: 福田经济运行分析
+  version: 0.6.1
+  status: preview
+  summary: 将历年统计内参沉淀为可版本化的指标、趋势、归因、风险和建议对象
+  industry: government-economic-monitoring
+  scenarios:
+    - 月度经济运行监测
+    - 季度经济分析
+    - 年度经济分析
+    - 跨年度趋势与口径变化
+  owners:
+    - economic-analysis-solution
+  tags:
+    - economic-monitoring
+    - indicator-governance
+    - cross-year-analysis
+
+spec:
+  compatibility:
+    platform: ">=0.1.0"
+    metamodel_epoch: cognitive-center-v0.2
+  domains:
+    - ref: domain://economic-monitoring
+      version: 0.2.0
+      contract: public
+      required: true
+  components:
+    capabilities:
+      - ref: capability://discover-sop-from-evidence
+        version: 0.1.0
+        required: false
+    procedures:
+      - procedures/monthly-economic-analysis.yaml
+      - procedures/annual-economic-analysis.yaml
+      - procedures/methodology-evolution.yaml
+    orchestrations:
+      - orchestrations/monthly-monitoring-cycle.yaml
+      - orchestrations/historical-backfill-cycle.yaml
+    pipelines:
+      - pipelines/report-to-facts.yaml
+    mappings:
+      - mappings/year-editions.yaml
+      - mappings/historical-indicator-sets.yaml
+      - mappings/indicator-lineage.yaml
+    policies:
+      - policies/comparability.yaml
+      - policies/release-governance.yaml
+    views:
+      - views/cross-year-analysis.yaml
+    tool_contracts:
+      - tools/runtime-tool-contracts.yaml
+    skills:
+      - ref: skill://discover-sop-from-evidence
+        version: "0.1"
+        required: false
+    mcps: []
+    tools:
+      - ref: tool://document-evidence-extractor
+        version: 1.0.0
+        required: true
+      - ref: tool://schema-bound-economic-extractor
+        version: 1.1.0
+        required: true
+      - ref: tool://economic-candidate-validator
+        version: 1.0.0
+        required: true
+      - ref: tool://controlled-fact-writer
+        version: 1.0.0
+        required: true
+      - ref: tool://economic-analysis-query
+        version: 1.0.0
+        required: true
+      - ref: tool://evidence-bound-report-composer
+        version: 1.0.0
+        required: true
+      - ref: tool://pipeline-backfill-coordinator
+        version: 1.0.0
+        required: true
+  activation:
+    mode: reference
+    required_inputs:
+      - tenant_id
+      - region_id
+      - source_root
+      - storage_profile
+    health_checks:
+      - tests/manifest-references.yaml
+  tests:
+    - tests/suite.yaml

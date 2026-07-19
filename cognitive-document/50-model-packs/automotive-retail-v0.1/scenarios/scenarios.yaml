@@ -1,0 +1,77 @@
+scenarios:
+  new_car_sales:
+    alias: 新车销售
+    description: 从线索到成交的全链路：客户进店/试驾/下单/签约/交付，追踪转化率与顾问绩效。
+    entities: [Customer, SalesOrder, VehicleModel, Dealer, SalesAdvisor, Contract]
+    relations: [places, contains, assigned_to, signed_at, belongs_to]
+    kpi:
+      answer_rate: 0.91
+      entity_coverage: 0.88
+      evidence_coverage: 0.85
+    question_count: 268
+    health: green
+    example_questions:
+      - 上海浦东店上月 Model Y 试驾转化率是多少？
+      - 哪个顾问的成交率最高？
+      - 上月签约金额 Top 5 门店是哪些？
+
+  after_sales:
+    alias: 售后服务
+    description: 维修保养工单、配件领用、客户投诉处理、保修政策匹配和满意度追踪。
+    entities: [Customer, ServiceOrder, Part, VehicleModel]
+    relations: [for_vehicle, uses]
+    kpi:
+      answer_rate: 0.72
+      entity_coverage: 0.68
+      evidence_coverage: 0.65
+    question_count: 156
+    health: yellow
+    gaps:
+      - { entity: ServiceOrder, reason: 数据源待接入（DMS 售后模块） }
+      - { relation: "Part→ServiceOrder uses", reason: 覆盖率 55% }
+
+  customer_ops:
+    alias: 客户运营
+    description: 潜客线索分配、试驾转化跟踪、客户分层运营、顾问回访提醒。
+    entities: [Customer, LeadClue, TestDrive, SalesAdvisor]
+    relations: [test_drives, assigned_to, converts_to]
+    kpi:
+      answer_rate: 0.70
+      entity_coverage: 0.72
+      evidence_coverage: 0.58
+    question_count: 98
+    health: yellow
+    gaps:
+      - { entity: TestDrive, reason: 已定义，0 实例 }
+      - { field: "LeadClue.channel", reason: 来源标签未映射 }
+
+  inventory_mgmt:
+    alias: 库存管理
+    description: 各门店在库车辆分布、滞销预警、调拨建议、配件库存与补货。
+    entities: [VehicleModel, Dealer, Part]
+    relations: [sells]
+    kpi:
+      answer_rate: 0.65
+      entity_coverage: 0.60
+      evidence_coverage: 0.62
+    question_count: 54
+    health: yellow
+    gaps:
+      - { field: "VehicleModel.inventory_count", reason: 实时性不足（日刷新） }
+      - { relation: "Dealer→VehicleModel sells", reason: 覆盖率 60% }
+
+  finance:
+    alias: 金融方案
+    description: 购车贷款/分期方案匹配、合同条款与还款计划、逾期预警。
+    entities: [Contract, SalesOrder, Customer]
+    relations: [belongs_to, places]
+    kpi:
+      answer_rate: 0.48
+      entity_coverage: 0.45
+      evidence_coverage: 0.35
+    question_count: 36
+    health: red
+    gaps:
+      - { entity: Contract, reason: 0 实例，财务系统未接入 }
+      - { field: "Contract.payment_terms", reason: "supply: none" }
+      - { relation: belongs_to, reason: 未定义 }

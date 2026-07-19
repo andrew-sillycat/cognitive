@@ -1,0 +1,68 @@
+api_version: cognitive.io/v1alpha1
+kind: SolutionAcceptanceRecord
+
+metadata:
+  id: economic-report-real-pdf-pipeline-2026-07-19
+  solution_ref: solution://futian-economic-analysis
+  solution_version: 0.4.0
+  process_version: 1.0.0
+  executed_at: 2026-07-19T20:51:54+08:00
+  status: passed
+
+spec:
+  purpose: 验证真实受限 PDF 从版面证据到多对象候选、批量人工审核、选择摘要和受控写入的完整闭环
+  source:
+    classification: restricted_local
+    media_type: pdf
+    page_count: 25
+    content_digest: sha256:e8e23562f52081306e949eeae7a0dffc7a8e897f690b39fd0c72a072aec85418
+    source_path_persisted: false
+  runtime:
+    ontology: futian_economic_analysis@0.4.0
+    pipeline_revision: 1
+    pipeline_version_digest: sha256:b7a184e74c8b8f3e497982c1ed86a008b86076203beaf9c178811b7ac4654d6a
+    parser: mineru@3.4.4
+    ocr: paddleocr@3.7.0
+    extractor: cognitive-local-schema-extractor@1.0.0
+    network_extraction: disabled
+  observations:
+    parsed_blocks: 88
+    semantic_chunks: 27
+    candidates:
+      indicator-fact: 50
+      industry-performance: 10
+      analysis-claim: 13
+      evidence: 27
+      total: 100
+    quality_issues: 0
+  review:
+    mode: atomic_batch
+    confirmed: 5
+    rejected: 95
+    pending: 0
+    confirmed_targets:
+      indicator-fact: 1
+      industry-performance: 1
+      analysis-claim: 1
+      evidence: 2
+    selection_digest: sha256:03124e38e7f3cc89aeedc9ddb89a96a45483974d70a000f1b2110db61807b981
+  write_result:
+    status: succeeded
+    receipt_count: 5
+    persisted_by_target:
+      indicator-fact: 1
+      industry-performance: 1
+      analysis-claim: 1
+      evidence: 2
+    every_receipt_binds_review_event: true
+    every_receipt_binds_selection_digest: true
+  evolution_notes:
+    - reason: MinerU 表格行列在 document.layout 中曾被压成空格，导致两个表格目标产生 0 条候选
+      change: table_row 在 layout 与 chunk 阶段保留换行和 Tab 单元格边界
+      verification: 修复后同一源产生 50 条指标候选和 10 条行业候选
+    - reason: 百条候选逐项 HTTP 裁决会重复构建完整 Review，不能支撑真实 FDE 审核
+      change: 增加最多 1000 条、先全量校验后单次持久化的原子批量审核接口
+      verification: 一次请求完成 5 条确认和 95 条驳回，无部分提交
+    - reason: RegistryStore.Get 对首次写入返回 sql.ErrNoRows，Gateway 误判为预检失败
+      change: RegistryGatewayAdapter 将 sql.ErrNoRows 归一为 nil entity
+      verification: 从同一 Checkpoint 重试，仅执行 upsert 节点并写入 5 条对象

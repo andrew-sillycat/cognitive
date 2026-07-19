@@ -1,0 +1,85 @@
+version: 1.0.0
+model_pack: futian-document-routing-solution-pack
+mappings:
+  - data_file: data/organization.csv
+    ontology_entity: Organization
+    key: organization_id
+    fields:
+      organization_name: name
+      organization_type: type
+      parent_organization_id: parent_id
+      source_document_id: provenance.source_document_id
+      source_ref: provenance.source_ref
+      review_status: governance.review_status
+  - data_file: data/department.csv
+    ontology_entity: Department
+    key: department_id
+    fields:
+      organization_id: organization_id
+      department_name: name
+      parent_department_id: parent_id
+      source_document_id: provenance.source_document_id
+      source_ref: provenance.source_ref
+      review_status: governance.review_status
+  - data_file: data/responsibility_item.csv
+    ontology_entity: ResponsibilityItem
+    key: responsibility_id
+    fields:
+      organization_id: organization_id
+      department_id: department_id
+      responsibility_text: text
+      responsibility_category: category
+      keywords: keywords
+      source_document_id: provenance.source_document_id
+      source_ref: provenance.source_ref
+      review_status: governance.review_status
+  - data_file: data/routing_rule.csv
+    ontology_entity: DocumentRoutingRule
+    key: rule_id
+    fields:
+      organization_id: organization_id
+      department_id: department_id
+      trigger_text: trigger_text
+      route_to: route_to
+      route_type: route_type
+      confidence: confidence
+      source_document_id: provenance.source_document_id
+      source_ref: provenance.source_ref
+      review_status: governance.review_status
+  - data_file: data/source_document.csv
+    ontology_entity: SourceDocument
+    key: document_id
+    fields:
+      file_path: path
+      file_name: name
+      file_ext: format
+      sha256: sha256
+      organization_hint: organization_hint
+      document_kind: kind
+      ingest_status: ingest_status
+relationships:
+  - from: Department
+    to: Organization
+    type: BELONGS_TO
+    by:
+      Department.organization_id: Organization.organization_id
+  - from: ResponsibilityItem
+    to: Organization
+    type: ASSIGNED_TO
+    by:
+      ResponsibilityItem.organization_id: Organization.organization_id
+  - from: ResponsibilityItem
+    to: Department
+    type: OWNED_BY_DEPARTMENT
+    by:
+      ResponsibilityItem.department_id: Department.department_id
+  - from: DocumentRoutingRule
+    to: ResponsibilityItem
+    type: DERIVED_FROM
+    by:
+      DocumentRoutingRule.source_ref: ResponsibilityItem.source_ref
+  - from: ResponsibilityItem
+    to: SourceDocument
+    type: EVIDENCED_BY
+    by:
+      ResponsibilityItem.source_document_id: SourceDocument.document_id

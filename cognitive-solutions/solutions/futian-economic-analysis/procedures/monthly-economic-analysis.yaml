@@ -1,0 +1,86 @@
+api_version: cognitive.io/v1alpha1
+kind: ProcedureDefinition
+
+metadata:
+  id: futian-monthly-economic-analysis
+  solution_ref: solution://futian-economic-analysis
+  version: 0.2.0
+  status: preview
+  name: 月度经济运行分析
+
+spec:
+  input: monitoring-release-draft
+  output: reviewed-analysis-bundle
+  roles:
+    owner: economic-analyst
+    data_reviewer: statistical-data-steward
+    methodology_reviewer: economic-methodology-owner
+    final_approver: report-approver
+  preconditions:
+    - 期次、地区、年度版本和方法修订已锁定
+    - 输入事实均为 verified，且保留来源证据
+    - 发现方法变化时已完成方法修订审核或明确阻断
+  steps:
+    - id: resolve-year-edition
+      name: 解析年度版本和当期方法修订
+      uses: relation://release-uses-methodology-revision
+      failure: block
+
+    - id: verify-data-readiness
+      name: 检查 GDP、十大行业和核算指标事实完整性
+      uses: policy://analysis-evidence-required@1.0.0
+      failure: create_review_task
+
+    - id: analyze-overall-and-industries
+      name: 分析总体增速、行业结构和相对上期变化
+      tool: tool://economic-analysis-query@1.0.0
+      uses:
+        - logic://period-growth-delta@1.0.0
+        - logic://movement-assessment@1.0.0
+
+    - id: calculate-contributions
+      name: 计算并排序主要拉动和拖累项
+      tool: tool://economic-analysis-query@1.0.0
+      uses:
+        - logic://indicator-contribution-score@0.1.0
+        - logic://contributor-ranking@1.0.0
+      governance: 贡献公式未正式确认前只生成 candidate result
+
+    - id: build-attribution
+      name: 连接行业、指标、企业和事件原因
+      tool: tool://economic-analysis-query@1.0.0
+      output: analysis-claim[]
+      governance: 模型补充内容必须标记 model_hypothesis
+
+    - id: compare-regions
+      name: 执行全市、各区和中心城区对标
+      tool: tool://economic-analysis-query@1.0.0
+      uses: policy://cross-edition-comparability@1.0.0
+      failure: emit_comparability_issue
+
+    - id: identify-risks-and-recommendations
+      name: 从已确认评价和原因形成风险信号与建议候选
+      output:
+        - risk-signal[]
+        - recommendation[]
+
+    - id: human-review
+      name: 人工确认事实、结论和建议
+      kind: human_gate
+      required: true
+      decisions:
+        - approve
+        - return_for_data_correction
+        - return_for_claim_correction
+        - reject
+
+    - id: assemble-report
+      name: 将分析对象投影为月度报告草稿
+      uses: tool://evidence-bound-report-composer@1.0.0
+      output: report-version
+
+  invariants:
+    - 模型只能读取审核通过的事实投影，不得直接读取未裁决候选
+    - 每个判断必须带事实或外部证据引用
+    - 数据缺失输出 unknown 或待补充，不得按 0 处理
+    - 本 Procedure 生成 reviewed bundle，不自行发布事实或报告

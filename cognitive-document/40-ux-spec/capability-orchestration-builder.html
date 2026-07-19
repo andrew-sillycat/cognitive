@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>业务编排设计器 — Cognitive</title>
+<style>
+:root{
+  --ink:#2E2E2E;--ink-2:#6E6862;--ink-3:#8A847C;
+  --bg:#FAF9F6;--card:#FFFFFF;
+  --line:rgba(229,223,215,.1);--line-2:rgba(229,223,215,.06);
+  --graph:#B57A4E;--good:#B57A4E;--gap:#A66A2E;--danger:#C76B5B;
+  --det:#8A847C;--llm:#B57A4E;--val-color:#B57A4E;
+  --shadow:0 2px 8px rgba(229,223,215,.06);
+  --shadow-lg:0 8px 24px rgba(229,223,215,.10);
+  --radius:12px;--radius-sm:8px;
+  --font:"Avenir Next","Gill Sans",system-ui,sans-serif;
+  --mono:"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:var(--bg);color:var(--ink);font-family:var(--font);display:flex}
+.g-sidebar{position:fixed;top:0;left:0;bottom:0;width:180px;z-index:50;background:rgba(181,122,78,.97);display:flex;flex-direction:column}
+.g-sidebar .brand{height:56px;display:flex;align-items:center;gap:12px;padding:0 16px;border-bottom:1px solid rgba(255,248,233,.1)}
+.g-sidebar .brand-icon{width:24px;height:24px;border-radius:6px;background:rgba(255,248,233,.15);display:flex;align-items:center;justify-content:center;font-size:14px;color:#FFFFFF}
+.g-sidebar .brand-text{font-size:13px;font-weight:700;color:#FFFFFF}
+.g-sidebar nav{flex:1;padding:12px 0;display:flex;flex-direction:column;gap:2px;overflow-y:auto}
+.g-item{display:flex;align-items:center;gap:12px;padding:10px 16px;margin:0 8px;border-radius:10px;color:rgba(255,248,233,.55);text-decoration:none;white-space:nowrap;transition:all .12s;font-size:13px;font-weight:600}
+.g-item:hover{background:rgba(255,248,233,.08);color:rgba(255,248,233,.9)}
+.g-item.active{background:rgba(255,248,233,.12);color:#FFFFFF}
+.g-icon{width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
+.g-section{padding:12px 16px 4px}.g-section-label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:rgba(255,248,233,.25)}
+.main-wrap{margin-left:180px;flex:1;display:flex;flex-direction:column;min-height:100vh}
+.topbar{display:flex;align-items:center;gap:16px;padding:12px 24px;background:var(--card);border-bottom:1px solid var(--line);flex-shrink:0}
+.topbar .logo{font-family:Georgia,serif;font-size:17px;font-weight:700;color:var(--graph)}
+.topbar .sep{width:1px;height:20px;background:var(--line)}
+.topbar .crumb{font-size:12px;font-weight:700;color:var(--ink-3)}
+.topbar .crumb.here{color:var(--ink)}
+.topbar .spacer{flex:1}
+.topbar .phase-badge{font-size:10px;font-weight:800;padding:3px 10px;border-radius:6px;background:rgba(166,106,46,.1);color:var(--gap);border:1px solid rgba(166,106,46,.25)}
+.toolbar{display:flex;align-items:center;gap:12px;padding:12px 24px;border-bottom:1px solid var(--line);background:var(--card);flex-shrink:0}
+.toolbar .field{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800}
+.toolbar input{padding:7px 11px;border:1px solid var(--line);border-radius:8px;font-size:12px;font-weight:700;color:var(--ink);background:var(--bg);min-width:180px}
+.toolbar input:focus{outline:none;border-color:var(--graph);box-shadow:0 0 0 2px rgba(181,122,78,.1)}
+.toolbar .spacer{flex:1}
+.canvas-wrap{flex:1;overflow-y:auto;padding:24px 40px;display:flex;flex-direction:column;align-items:center}
+.pipe-wrap{width:560px;max-width:100%}
+
+.io-chip{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:10px;border:1.5px dashed var(--line);background:rgba(181,122,78,.02);font-size:11px;font-family:var(--mono)}
+.io-chip .io-tag{font-size:9px;font-weight:900;color:#fff;padding:3px 9px;border-radius:5px;letter-spacing:.5px}
+.io-chip.input .io-tag{background:var(--ink-3)}
+.io-chip.input .io-val{font-weight:700;color:var(--ink);flex:1}
+.io-chip.input .io-hint{font-size:9px;color:var(--ink-3)}
+.io-chip.output{border-color:rgba(181,122,78,.35);background:rgba(181,122,78,.04)}
+.io-chip.output .io-tag{background:var(--val-color)}
+.io-chip.output .io-val{font-weight:700;color:var(--val-color);flex:1}
+.io-chip.output .io-hint{font-size:9px;color:var(--ink-3)}
+
+.b-block{border-radius:var(--radius);background:var(--card);border:1.5px solid var(--line);box-shadow:var(--shadow);overflow:hidden;transition:box-shadow .15s}
+.b-block:hover{box-shadow:var(--shadow-lg)}
+.b-block.llm{border-left:4px solid var(--llm)}
+.b-block.det{border-left:4px solid var(--det)}
+.b-block.val{border-left:4px solid var(--val-color)}
+.b-block-head{display:flex;align-items:center;gap:12px;padding:11px 15px;border-bottom:1px solid var(--line-2);cursor:pointer}
+.b-block-head:hover{background:rgba(181,122,78,.02)}
+.b-step{font-size:11px;font-weight:900;color:var(--graph);background:rgba(181,122,78,.07);padding:3px 9px;border-radius:6px;font-family:var(--mono)}
+.b-name-input{border:none;font-size:14px;font-weight:800;color:var(--ink);background:transparent;flex:1;font-family:var(--font);min-width:80px}
+.b-name-input:focus{outline:none}
+.b-name-input::placeholder{color:var(--ink-3);font-weight:600}
+.b-eval-select{font-size:10px;font-weight:800;padding:4px 8px;border-radius:5px;border:1px solid var(--line);background:var(--card);color:var(--ink-2);cursor:pointer;font-family:var(--font)}
+.b-eval-select:focus{outline:none;border-color:var(--graph)}
+.b-eval-select.det{color:var(--det);border-color:rgba(138,132,124,.3);background:rgba(138,132,124,.06)}
+.b-eval-select.llm{color:var(--llm);border-color:rgba(181,122,78,.3);background:rgba(181,122,78,.06)}
+.b-eval-select.val{color:var(--val-color);border-color:rgba(181,122,78,.3);background:rgba(181,122,78,.06)}
+.b-ctrls{display:flex;gap:4px}
+.b-ctrl{width:26px;height:26px;border-radius:6px;border:1px solid var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:12px;font-weight:800;color:var(--ink-3);transition:all .1s}
+.b-ctrl:hover{border-color:var(--graph);color:var(--graph);background:rgba(181,122,78,.04)}
+.b-ctrl:disabled{opacity:.25;cursor:not-allowed}
+.b-ctrl.rm:hover{border-color:var(--danger);color:var(--danger);background:rgba(199,107,91,.06)}
+.b-expand{font-size:9px;color:var(--ink-3);margin-left:4px;transition:transform .15s}
+.b-block.expanded .b-expand{transform:rotate(180deg)}
+.b-config{display:none;padding:0 15px 14px}
+.b-block.expanded .b-config{display:block}
+.b-config-section{margin-top:12px}
+.b-config-label{font-size:10px;font-weight:900;color:var(--ink);margin-bottom:5px;display:flex;align-items:center;gap:6px}
+.b-config-label .num{font-size:9px;color:var(--graph);background:rgba(181,122,78,.08);padding:1px 6px;border-radius:4px}
+.b-config-label .tag{font-size:8px;font-weight:800;padding:1px 5px;border-radius:3px;margin-left:auto}
+.b-config-label .tag.ro{background:rgba(138,132,124,.15);color:var(--det)}
+.b-config-label .tag.edit{background:rgba(166,106,46,.14);color:var(--gap)}
+.b-config input[type=text],.b-config textarea,.b-config select{width:100%;border:1px solid var(--line);border-radius:7px;padding:7px 10px;font-size:11px;color:var(--ink);background:var(--bg);font-family:var(--mono)}
+.b-config input[type=text]:focus,.b-config textarea:focus,.b-config select:focus{outline:none;border-color:var(--graph);box-shadow:0 0 0 2px rgba(181,122,78,.08)}
+.b-config textarea{min-height:54px;resize:vertical}
+.b-config .os-name{margin-bottom:6px;font-weight:700}
+.b-config .os-json{min-height:120px;line-height:1.55;background:rgba(181,122,78,.03)}
+.os-status{font-size:9px;font-weight:800;margin-top:4px;min-height:12px}
+.os-status.ok{color:var(--val-color)}
+.os-status.bad{color:var(--danger)}
+.os-status.empty{color:var(--ink-3);font-weight:600}
+.check-row{display:flex;gap:8px;flex-wrap:wrap}
+.check-chip{font-size:10px;font-weight:700;padding:4px 9px;border-radius:6px;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink-2);transition:all .1s}
+.check-chip.on{color:var(--graph);border-color:rgba(181,122,78,.3);background:rgba(181,122,78,.06)}
+.check-chip:hover{border-color:var(--graph)}
+
+.b-ports{padding:8px 15px;display:flex;gap:16px;align-items:center;font-family:var(--mono);border-top:1px solid var(--line-2)}
+.b-port{display:inline-flex;align-items:center;gap:5px;font-size:9.5px;font-weight:800}
+.b-port .pt{font-size:7.5px;font-weight:900;color:#fff;background:var(--ink-3);padding:1px 5px;border-radius:3px;letter-spacing:.5px}
+.b-port .pv{color:var(--ink);min-width:40px}
+.b-port.out .pt{background:var(--val-color)}
+.b-port-hint{font-size:8.5px;color:var(--ink-3);font-family:var(--font);font-weight:700;flex:1}
+
+.b-ctx{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 12px;margin:10px 0 0;border-radius:8px;background:rgba(181,122,78,.05);border:1px dashed rgba(181,122,78,.3);font-size:9.5px;line-height:1.6}
+.b-ctx .ctx-tag{font-size:8.5px;font-weight:900;color:#fff;background:var(--llm);padding:2px 8px;border-radius:4px;white-space:nowrap}
+.b-ctx .ctx-vis{color:var(--good);font-weight:700}
+.b-ctx .ctx-iso{color:var(--danger);font-weight:700}
+.b-ctx .ctx-sep{color:var(--ink-3);opacity:.5}
+.b-gate{margin-top:8px;font-size:9px;font-weight:800;color:var(--val-color);background:rgba(181,122,78,.07);padding:4px 9px;border-radius:5px;border:1px solid rgba(181,122,78,.2)}
+.na-hint{font-size:9px;color:var(--ink-3);font-style:italic;padding:7px 0}
+
+.b-conn{display:flex;flex-direction:column;align-items:center;padding:1px 0}
+.b-conn-pipe{width:5px;height:22px;border-radius:3px;background:var(--line)}
+.b-conn.ok .b-conn-pipe{background:var(--good)}
+.b-conn.bad .b-conn-pipe{background:var(--gap)}
+.b-conn-chip{font-size:10px;font-weight:800;font-family:var(--mono);padding:6px 14px;border-radius:9px;display:inline-flex;align-items:center;gap:8px;margin:2px 0;box-shadow:0 1px 3px rgba(229,223,215,.08)}
+.b-conn-chip.ok{color:var(--good);background:rgba(181,122,78,.08);border:1px solid rgba(181,122,78,.28)}
+.b-conn-chip.bad{color:var(--gap);background:rgba(166,106,46,.1);border:1px solid rgba(166,106,46,.3)}
+.b-conn-chip .arr{opacity:.5;font-size:11px}
+.b-conn-chip .hf{font-weight:900}
+
+.add-block-area{text-align:center;padding:8px 0}
+.btn-add{display:inline-flex;align-items:center;gap:6px;padding:10px 20px;border-radius:10px;border:1.5px dashed var(--line);background:transparent;color:var(--ink-3);font-size:12px;font-weight:800;cursor:pointer;transition:all .12s}
+.btn-add:hover{border-color:var(--graph);color:var(--graph);background:rgba(181,122,78,.03)}
+.pipe-empty{text-align:center;padding:64px 24px;color:var(--ink-3);font-size:13px;line-height:2.2}
+.pipe-empty b{color:var(--ink);font-weight:800}
+
+.status-bar{display:flex;align-items:center;gap:12px;padding:12px 24px;border-top:1px solid var(--line);background:var(--card);flex-shrink:0}
+.status-msg{font-size:11px;font-weight:700;flex:1}
+.status-msg.block{color:var(--gap)}
+.status-msg.go{color:var(--good)}
+.status-hint{font-size:10px;color:var(--ink-3)}
+
+.btn{padding:9px 16px;border-radius:8px;font-size:12px;font-weight:800;border:1px solid var(--line);background:var(--card);color:var(--ink-2);cursor:pointer;transition:all .12s;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--graph);color:var(--graph)}
+.btn.primary{background:var(--graph);color:#fff;border-color:var(--graph)}
+.btn.primary:hover{background:rgba(181,122,78,.88)}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+
+.modal-overlay{position:fixed;inset:0;background:rgba(229,223,215,.35);z-index:200;display:none;align-items:center;justify-content:center}
+.modal-overlay.show{display:flex}
+.modal{width:480px;max-width:92vw;background:var(--card);border-radius:14px;border:1px solid var(--line);box-shadow:0 12px 40px rgba(229,223,215,.2);overflow:hidden}
+.modal-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.modal-head h3{font-size:14px;font-weight:800;flex:1}
+.modal-body{padding:16px 18px;font-size:12px;color:var(--ink-2);line-height:1.8;max-height:50vh;overflow-y:auto}
+.modal-body b{color:var(--ink)}
+.modal-body pre{background:rgba(181,122,78,.03);border:1px solid var(--line);border-radius:8px;padding:10px;margin:8px 0;font-size:10px;font-family:var(--mono);line-height:1.6;white-space:pre-wrap}
+.os-divider{height:1px;background:var(--line);margin:14px 0}
+.os-preview-title{font-size:11px;font-weight:900;color:var(--ink);margin-bottom:8px}
+.os-preview{margin-bottom:10px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.os-preview-head{display:flex;align-items:center;gap:8px;padding:6px 10px;background:rgba(181,122,78,.05);border-bottom:1px solid var(--line)}
+.os-preview-step{font-size:9px;font-weight:900;color:#fff;background:var(--graph);padding:2px 7px;border-radius:5px;font-family:var(--mono)}
+.os-preview-name{font-size:11px;font-weight:800;color:var(--ink)}
+.os-preview-ref{margin-left:auto;font-size:9px;font-weight:700;color:var(--ink-3);font-family:var(--mono)}
+.os-preview pre{margin:0;border:0;border-radius:0;background:rgba(181,122,78,.02);font-size:10px}
+.os-preview-empty{font-size:11px;color:var(--ink-3);font-style:italic;padding:8px 0}
+.os-foot{font-size:10px;color:var(--ink-3);line-height:1.7;margin-top:6px}
+.modal-foot{padding:12px 18px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end}
+.modal-close{width:26px;height:26px;border-radius:6px;border:1px solid var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;color:var(--ink-3)}
+
+.dag-teaser{margin-top:24px;padding:14px 18px;border-radius:var(--radius);border:1.5px dashed rgba(166,106,46,.3);background:rgba(166,106,46,.03);text-align:center;font-size:11px;color:var(--gap);line-height:1.8}
+
+/* ②a object→property selector */
+.ds-summary{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.ds-obj-tag{display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:7px;font-size:10px;font-weight:700;border:1px solid var(--line);background:rgba(181,122,78,.03)}
+.ds-obj-tag .obj-name{color:var(--ink)}
+.ds-obj-tag .obj-props{color:var(--ink-3);font-size:9px;font-weight:600;margin-left:2px}
+.ds-obj-tag .obj-remove{color:var(--ink-3);cursor:pointer;font-size:12px;font-weight:800;margin-left:2px;line-height:1}
+.ds-obj-tag .obj-remove:hover{color:var(--danger)}
+.ds-add-obj{position:relative;display:inline-block}
+.ds-add-btn{padding:5px 10px;border-radius:7px;font-size:10px;font-weight:700;border:1px dashed var(--line);background:transparent;color:var(--ink-3);cursor:pointer;transition:all .12s}
+.ds-add-btn:hover{border-color:var(--graph);color:var(--graph);background:rgba(181,122,78,.03)}
+.ds-pick-dropdown{display:none;position:absolute;top:100%;left:0;z-index:50;margin-top:4px;width:260px;max-height:240px;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow-lg);padding:6px}
+.ds-pick-dropdown.show{display:block}
+.ds-pick-obj{padding:8px 10px;border-radius:7px;cursor:pointer;font-size:11px;font-weight:700;color:var(--ink);transition:background .1s}
+.ds-pick-obj:hover{background:rgba(181,122,78,.05)}
+.ds-pick-obj .pick-name{color:var(--ink)}
+.ds-pick-obj .pick-props{display:block;font-size:9px;color:var(--ink-3);font-weight:600;margin-top:2px}
+.ds-pick-obj.used{opacity:.4;pointer-events:none}
+.ds-props-row{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+.ds-prop-chip{font-size:9px;font-weight:700;padding:2px 7px;border-radius:5px;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink-3);transition:all .1s}
+.ds-prop-chip.on{color:var(--graph);border-color:rgba(181,122,78,.3);background:rgba(181,122,78,.06)}
+.ds-prop-chip:hover{border-color:var(--graph)}
+.ds-rel-hint{font-size:8.5px;color:var(--ink-3);margin-top:4px;font-weight:600}
+
+/* system prompt */
+.sys-prompt-section{margin-top:12px;padding:10px 12px;border-radius:10px;background:rgba(181,122,78,.04);border:1px solid rgba(181,122,78,.15)}
+.sys-prompt-label{font-size:10px;font-weight:900;color:var(--llm);margin-bottom:5px;display:flex;align-items:center;gap:6px}
+.sys-prompt-label .hint{font-size:9px;color:var(--ink-3);font-weight:600}
+
+/* ── orchestration list ── */
+.orch-list{display:flex;flex-direction:column;gap:12px;margin:0}
+.orch-row{padding:16px 18px;border-radius:var(--radius);background:var(--card);border:1px solid var(--line);cursor:pointer;transition:all .12s}
+.orch-row:hover{border-color:rgba(181,122,78,.3);box-shadow:var(--shadow)}
+.orch-row-head{display:flex;align-items:center;gap:12px;margin-bottom:8px;flex-wrap:wrap}
+.orch-name{font-size:15px;font-weight:800}
+.orch-meta{font-size:11px;color:var(--ink-3);font-family:var(--mono)}
+.orch-stat{font-size:11px;font-weight:700;color:var(--ink-2);background:rgba(181,122,78,.05);padding:3px 9px;border-radius:6px}
+.orch-chain{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0 10px}
+.mini-cap{font-size:10px;font-weight:700;padding:3px 8px;border-radius:6px;background:rgba(181,122,78,.05);color:var(--ink-2);border:1px solid var(--line);white-space:nowrap}
+.mini-cap.det{background:rgba(138,132,124,.1);color:var(--det);border-color:rgba(138,132,124,.25)}
+.mini-cap.llm{background:rgba(181,122,78,.08);color:var(--llm);border-color:rgba(181,122,78,.25)}
+.mini-cap.val{background:rgba(181,122,78,.08);color:var(--val-color);border-color:rgba(181,122,78,.25)}
+.arrow{color:var(--ink-3);font-size:10px}
+.orch-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.orch-last{font-size:11px;color:var(--ink-3)}
+.orch-last .ok{color:var(--good);font-weight:800}.orch-last .run{color:var(--gap);font-weight:800}.orch-last .new{color:var(--ink-3);font-weight:800}
+.summary-bar{display:flex;align-items:center;gap:16px;padding:14px 20px;border-radius:var(--radius);background:var(--card);border:1px solid var(--line);margin-bottom:18px;flex-wrap:wrap}
+.sum-stat{font-size:12px;color:var(--ink-2)}.sum-stat b{font-size:18px;font-weight:800;color:var(--ink);margin-right:2px}
+.sum-sep{width:1px;height:24px;background:var(--line)}
+
+
+/* Unified left navigation geometry */
+.g-sidebar,.sidebar,.global-nav{width:180px!important;box-sizing:border-box}
+.g-sidebar .brand,.sidebar .brand,.global-nav .brand{min-height:56px;box-sizing:border-box}
+.g-sidebar nav,.sidebar .nav,.global-nav{box-sizing:border-box}
+.g-item,.nav a,.nav-item{font-size:13px!important;font-weight:650!important;padding:10px 12px!important;margin:2px 8px!important;border-radius:10px!important;gap:12px!important;line-height:1.25!important;box-sizing:border-box}
+.g-icon,.nav-icon{width:24px!important;min-width:24px!important;height:24px!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:16px!important;line-height:1!important;flex-shrink:0!important}
+.g-section,.nav-sec,.nav-section{padding:12px 16px 4px!important}
+.g-section-label,.nav-sec,.nav-section{font-size:9px!important;font-weight:800!important;letter-spacing:1px!important;text-transform:uppercase!important}
+.main,#main,main{margin-left:180px}
+@media(max-width:860px){.main,#main,main{margin-left:0}}
+
+
+
+/* Unified left navigation placement */
+.g-sidebar,.sidebar,.global-nav{position:fixed!important;top:0!important;left:0!important;bottom:0!important;height:100vh!important;z-index:50!important;display:flex!important;flex-direction:column!important;background:#FAF9F6!important;border-right:1px solid #FFFFFF!important;color:#2E2E2E!important}
+.g-sidebar nav,.sidebar .nav{flex:1!important;padding:12px 0!important;display:flex!important;flex-direction:column!important;gap:2px!important;overflow:auto!important}
+.main,#main,main,.shell{margin-left:180px!important}
+@media(max-width:860px){.g-sidebar,.sidebar,.global-nav{display:none!important}.main,#main,main,.shell{margin-left:0!important}}
+
+
+
+/* Unified left navigation typography */
+.g-sidebar .brand,.sidebar .brand,.global-nav .brand{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif!important;font-size:18px!important;font-weight:700!important;letter-spacing:1px!important;color:#2E2E2E!important;line-height:1!important}
+.g-sidebar .brand-text,.sidebar .brand-text,.global-nav .brand-text{font-size:18px!important;font-weight:700!important;color:#2E2E2E!important}
+
+
+
+/* Compact left navigation */
+.g-sidebar,.sidebar,.global-nav{width:180px!important;min-width:180px!important}
+.g-item,.nav a,.nav-item{gap:10px!important;padding:9px 18px!important;margin:0!important;font-size:13px!important;border-left:2px solid transparent!important}
+.g-icon,.nav-icon{width:20px!important;min-width:20px!important;height:20px!important;font-size:16px!important;text-align:center!important}
+.g-section,.nav-sec,.nav-section{padding:8px 18px 4px!important}
+.main,#main,main,.shell{margin-left:180px!important}
+.local-nav{left:180px!important;inset:0 auto 0 180px!important}
+body:has(.local-nav) main{margin-left:300px!important}
+@media(max-width:860px){.main,#main,main,.shell{margin-left:0!important}body:has(.local-nav) main{margin-left:0!important}}
+
+
+
+/* Larger group labels */
+.g-section-label,.nav-sec,.nav-section{font-size:10px!important;font-weight:800!important;letter-spacing:.04em!important;color:#8A847C!important}
+
+
+
+.g-people{margin:6px 8px 4px;padding:8px 10px;border-radius:9px;background:#F3EFEA;border:1px solid #FFFFFF;display:flex;align-items:center;gap:8px;font-size:11px;color:#6E6862;flex-shrink:0}
+.g-people .gp-av{width:22px;height:22px;border-radius:50%;background:rgba(181,122,78,.18);color:#B57A4E;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0}
+.g-people .gp-name{color:#2E2E2E;font-weight:700}
+.g-people .gp-org{margin-left:auto;color:#8A847C;font-size:10px}
+
+.ws-exit{margin:6px 8px 12px;padding:8px 10px;border-radius:9px;background:rgba(181,122,78,.08);border:1px solid rgba(181,122,78,.25);display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;color:#B57A4E;text-decoration:none;flex-shrink:0;transition:.12s}
+.ws-exit:hover{background:rgba(181,122,78,.16)}
+.ws-exit .ws-exit-ico{font-size:13px}
+.ws-exit .ws-exit-txt{flex:1;line-height:1.3}
+.ws-exit .ws-exit-sub{display:block;font-size:9px;color:#8A847C;font-weight:600;margin-top:1px}
+.builder-context-gate{display:none;position:fixed;inset:0;z-index:1000;place-items:center;padding:28px;background:#F7F4EF}.builder-context-pending .builder-context-gate{display:grid}.builder-context-pending>.main-wrap{display:none!important}.builder-context-card{width:min(660px,100%);padding:30px;border:1px solid #DDD5CC;border-radius:18px;background:#FFFEFC;box-shadow:0 24px 70px rgba(58,45,35,.12)}.builder-context-card small{color:#9B6A43;font-size:10px;font-weight:900;letter-spacing:.12em}.builder-context-card h1{margin:9px 0 7px;font-size:24px}.builder-context-card p{color:#746D66;font-size:12px;line-height:1.7}.builder-context-contract{display:grid;grid-template-columns:156px 1fr;margin:20px 0;border:1px solid #E6DFD7;border-radius:10px;overflow:hidden}.builder-context-contract span,.builder-context-contract code{padding:9px 11px;border-top:1px solid #EEE8E1;font-size:10px}.builder-context-contract span:nth-child(1),.builder-context-contract code:nth-child(2){border-top:0}.builder-context-contract span{color:#8A827A;background:#F5F1EC}.builder-context-contract code{background:#FFF;font-family:"SFMono-Regular",Consolas,monospace;word-break:break-all}.builder-context-actions{display:flex;gap:8px}.builder-context-actions a{padding:8px 11px;border:1px solid #D8C4B2;border-radius:8px;background:#FFF9F3;color:#9B6238;text-decoration:none;font-size:10px;font-weight:850}.builder-context-actions a.secondary{border-color:#DED7D0;background:#FFF;color:#706961}
+</style>
+<link rel="stylesheet" href="cognitive-nav.css">
+<script src="cognitive-nav.js" defer></script>
+</head>
+<body class="builder-context-pending">
+<section class="builder-context-gate" aria-live="polite"><div class="builder-context-card">
+  <small>ORCHESTRATION DEFINITION BUILDER</small><h1 id="builderContextTitle">缺少编排资产上下文</h1>
+  <p id="builderContextMessage">编排设计器只能消费已发布 Domain Release 和不可变 Capability Registry Snapshot。直接打开页面时不会预装本体对象、工具、模型或业务步骤。</p>
+  <div class="builder-context-contract"><span>Domain Release</span><code id="builderDomainValue">domain_release_id 未提供</code><span>Capability Registry</span><code id="builderRegistryValue">registry_snapshot_id 未提供</code></div>
+  <div class="builder-context-actions"><a class="secondary" href="capability-orchestration.html">返回业务编排</a></div>
+</div></section>
+
+<div class="main-wrap">
+
+<div class="topbar">
+  <span class="crumb">业务编排</span><span class="sep"></span>
+  <span class="crumb here">业务编排设计器</span>
+  <span class="spacer"></span>
+  <span class="phase-badge" id="builderFixtureBadge">UX fixture · 本地草稿</span>
+</div>
+
+<div class="toolbar">
+  <div class="field">编排名 <input id="buildName" value="" oninput="updateReady()" placeholder="给编排起个名字…" autofocus></div>
+  <div class="field">入口 input schema <input id="buildInput" value="" oninput="renderPipe()" placeholder="从首能力 input_schema 选择或填写引用"></div>
+  <span class="spacer"></span>
+  <button class="btn" onclick="demoKG()">示例：知识入图</button>
+  <button class="btn" onclick="demoDucha()">示例：来文拟办</button>
+  <button class="btn" onclick="resetAll()">清空重来</button>
+  <span class="sep"></span>
+  <button class="btn" onclick="foldAllBuilder()">全部折叠</button>
+  <button class="btn" onclick="unfoldAllBuilder()">全部展开</button>
+</div>
+
+<div class="canvas-wrap">
+  <div class="pipe-wrap" id="pipeWrap"></div>
+</div>
+
+<div class="status-bar">
+  <span class="status-msg block" id="buildReady"></span>
+  <span class="status-hint" id="buildHint"></span>
+  <span class="spacer" style="flex:1"></span>
+  <button class="btn primary" id="saveBtn" disabled onclick="openSave()">保存 · 产出 YAML</button>
+</div>
+
+<div class="modal-overlay" id="saveModal">
+  <div class="modal">
+    <div class="modal-head"><h3>保存编排 · 产出 YAML</h3><button class="modal-close" onclick="closeSave()">×</button></div>
+    <div class="modal-body" id="saveBody"></div>
+    <div class="modal-foot">
+      <button class="btn" onclick="closeSave()">取消</button>
+      <button class="btn primary" onclick="confirmSave()">确认保存</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const builderContextQuery=new URLSearchParams(location.search);
+const builderFixture=builderContextQuery.get('fixture')==='orchestration-builder-demo';
+const builderFixtureKey=builderContextQuery.get('fixture');
+const builderDomainRelease=builderContextQuery.get('domain_release_id');
+const builderRegistrySnapshot=builderContextQuery.get('registry_snapshot_id');
+document.getElementById('builderDomainValue').textContent=builderDomainRelease||'domain_release_id 未提供';
+document.getElementById('builderRegistryValue').textContent=builderRegistrySnapshot||'registry_snapshot_id 未提供';
+if(builderFixture){document.body.classList.remove('builder-context-pending');document.title='[UX 样例] 业务编排设计器 — Cognitive'}
+else if(builderFixtureKey){document.getElementById('builderContextTitle').textContent='无法识别编排构建样例';document.getElementById('builderContextMessage').textContent=`fixture=${builderFixtureKey} 未注册，页面不会回退到政务编排模板。`}
+else if(builderDomainRelease&&builderRegistrySnapshot){document.getElementById('builderContextTitle').textContent='等待资产 Repository';document.getElementById('builderContextMessage').textContent='已收到 Domain Release 与 Registry Snapshot，但静态 UX 页面无法解析对象、Logic、Action、工具和 Skill，因此不会用内置目录替代。'}
+else if(builderDomainRelease||builderRegistrySnapshot){document.getElementById('builderContextTitle').textContent='编排资产上下文不完整';document.getElementById('builderContextMessage').textContent='必须同时提供 domain_release_id 与 registry_snapshot_id，避免把不同发布版本的能力装配在一起。'}
+// ── Ontology catalog ──
+const ONTOLOGY = {
+  Task:       {props:['name','status','owner','deadline','description','created_at','priority'], rels:['分配给','属于','包含','引用']},
+  Project:    {props:['name','status','owner','description','members','start_date'], rels:['包含','属于','分配给']},
+  Feedback:   {props:['content','date','source','reviewer','status','result'], rels:['引用','属于']},
+  Unit:       {props:['name','type','parent_unit','manager'], rels:['属于','包含']},
+  Department: {props:['name','keywords','members','manager'], rels:['属于','包含','分配给']},
+  IncomingDocument: {props:['title','sender','body','document_date','doc_type'], rels:['引用','分配给']},
+  Person:     {props:['name','status','department','title'], rels:['属于','分配给','负责']},
+  RoutingPlan:{props:['departments','route_sequence','created_at'], rels:['引用']},
+  DraftingOpinion:{props:['opinion','deadline','generated_at','review_flags'], rels:['引用','属于']},
+  Evidence:   {props:['source_span','confidence','matched_rule'], rels:['引用']}
+};
+const TOOL_CATALOG = ['OAG','字典匹配','NER','知识库检索','正则','文档解析','术语归一'];
+
+var blocks = [];
+var nextId = 1;
+
+function newBlock(){
+  var id = 'b'+(nextId++);
+  return {id:id, name:'', eval:'llm', inS:'', outS:'',
+    outSchema:'',
+    dataScope:{selections:[]},
+    prompt:'', tools:[], steps:'', model:'GLM-4', writeGate:false};
+}
+
+function linkOk(prev, cur){
+  if(!prev||!cur) return true;
+  if(!cur.inS||cur.inS==='*'||cur.inS==='any') return true;
+  if(prev.outS===cur.inS) return true;
+  if(prev.outS&&cur.inS&&prev.outS.includes(cur.inS)) return true;
+  return false;
+}
+
+function renderPipe(){
+  var el = document.getElementById('pipeWrap');
+  var inputVal = document.getElementById('buildInput').value||'未声明';
+  if(!blocks.length){
+    el.innerHTML = '<div class="pipe-empty">每个块当场定义它的 6 部分：input/output schema、eval_kind、数据范围、提示词…<br>保存时能力块内联在编排 pipeline 里产出 YAML</div><div class="add-block-area"><button class="btn-add" onclick="addBlock()">＋ 加能力块</button></div>';
+    updateReady(); return;
+  }
+  var h = [];
+  h.push('<div class="io-chip input"><span class="io-tag">INPUT</span><span class="io-val">'+inputVal+'</span><span class="io-hint">编排入口 · 首能力 input</span></div>');
+  blocks.forEach(function(b,i){
+    var prev = i===0?null:blocks[i-1];
+    var ok = linkOk(prev,b);
+    if(i===0){
+      h.push('<div class="b-conn ok"><div class="b-conn-pipe"></div><div class="b-conn-chip ok"><span class="arr">▼</span><span class="hf">入口</span> '+inputVal+' <span class="arr">▶</span> in:<span class="hf">'+(b.inS||'(未填)')+'</span></div><div class="b-conn-pipe"></div></div>');
+    } else {
+      h.push('<div class="b-conn '+(ok?'ok':'bad')+'"><div class="b-conn-pipe"></div><div class="b-conn-chip '+(ok?'ok':'bad')+'"><span class="arr">▼</span><span class="hf">out:'+(prev.outS||'(未填)')+'</span> <span class="arr">──▶</span> <span class="hf">in:'+(b.inS||'(未填)')+'</span> '+(ok?'⊇ 衔接成立':'⊉ 断链')+'</div><div class="b-conn-pipe"></div></div>');
+    }
+    var up=i>0, down=i<blocks.length-1;
+    h.push('<div class="b-block '+b.eval+' expanded" id="block-'+b.id+'">'+
+      '<div class="b-block-head" onclick="toggleBlock(\''+b.id+'\')">'+
+        '<span class="b-step">S'+(i+1)+'</span>'+
+        '<input class="b-name-input" value="'+esc(b.name)+'" placeholder="输入能力名…" onclick="event.stopPropagation()" oninput="updateBlock(\''+b.id+'\',\'name\',this.value)">'+
+        '<select class="b-eval-select '+b.eval+'" onclick="event.stopPropagation()" onchange="updateBlockEval(\''+b.id+'\',this.value)">'+
+          '<option value="det" '+(b.eval==='det'?'selected':'')+'>deterministic · 零 LLM</option>'+
+          '<option value="llm" '+(b.eval==='llm'?'selected':'')+'>llm · 调 LLM</option>'+
+          '<option value="val" '+(b.eval==='val'?'selected':'')+'>validate · 写闸</option>'+
+        '</select><span class="b-expand">▼</span>'+
+        '<div class="b-ctrls">'+
+          '<button class="b-ctrl" '+(up?'':'disabled')+' title="上移" onclick="event.stopPropagation();moveBlock('+i+',-1)">↑</button>'+
+          '<button class="b-ctrl" '+(down?'':'disabled')+' title="下移" onclick="event.stopPropagation();moveBlock('+i+',1)">↓</button>'+
+          '<button class="b-ctrl rm" title="移除" onclick="event.stopPropagation();removeBlock('+i+')">×</button>'+
+        '</div>'+
+      '</div>'+
+      '<div class="b-ports">'+
+        '<span class="b-port"><span class="pt">in</span><span class="pv">'+(b.inS||'(未填)')+'</span></span>'+
+        '<span class="b-port-hint">'+(i===0?'← 编排入口':'')+'</span>'+
+        '<span class="b-port out"><span class="pt">out</span><span class="pv">'+(b.outS||'(未填)')+'</span></span>'+
+        '<span class="b-port-hint">'+(down?'→ S'+(i+2)+' input':'')+'</span>'+
+      '</div>'+
+      renderConfig(b,i)+
+    '</div>');
+  });
+  var last = blocks[blocks.length-1];
+  h.push('<div class="b-conn ok"><div class="b-conn-pipe"></div><div class="b-conn-chip ok"><span class="arr">▼</span><span class="hf">末块 out:'+(last.outS||'(未填)')+'</span> <span class="arr">▶</span> 编排产出</div><div class="b-conn-pipe"></div></div>');
+  h.push('<div class="io-chip output"><span class="io-tag">OUTPUT</span><span class="io-val">'+(last.outS||'(未填)')+'</span><span class="io-hint">'+(last.eval==='val'?'写闸产出 · 经确认入库':'编排产出')+'</span></div>');
+  h.push('<div class="add-block-area"><button class="btn-add" onclick="addBlock()">＋ 加能力块</button></div>');
+  h.push('<div class="dag-teaser"><b>Phase 2</b> · DAG 分支汇聚 / 条件跳转（守"判断不上连线"）</div>');
+  el.innerHTML = h.join('');
+  updateReady();
+}
+
+function renderConfig(b,i){
+  var isDet = b.eval==='det';
+  var isLlm = b.eval==='llm';
+  var prevBlock = i>0?blocks[i-1]:null;
+  var inHint = i===0 ? ('管道入口: '+(document.getElementById('buildInput').value||'未声明')) : ('上一步 out: '+(prevBlock.outS||'(未填)'));
+
+  // selected objects summary tags
+  var summaryTags = b.dataScope.selections.map(function(s){
+    var props = s.properties.length ? s.properties.join(', ') : '全部属性';
+    return '<span class="ds-obj-tag"><span class="obj-name">'+s.object+'</span><span class="obj-props">: '+props+'</span><span class="obj-remove" onclick="event.stopPropagation();removeDSObj(\''+b.id+'\',\''+s.object+'\')">×</span></span>';
+  }).join('') || '<span style="font-size:10px;color:var(--ink-3)">未选对象</span>';
+
+  // expanded property selectors
+  var expandedHtml = b.dataScope.selections.map(function(s){
+    var objDef = ONTOLOGY[s.object]; if(!objDef) return '';
+    var pc = objDef.props.map(function(p){
+      var on = s.properties.includes(p);
+      return '<span class="ds-prop-chip '+(on?'on':'')+'" onclick="event.stopPropagation();toggleDSProp(\''+b.id+'\',\''+s.object+'\',\''+p+'\')">'+(on?'☑':'☐')+' '+p+'</span>';
+    }).join('');
+    return '<div style="padding:6px 0;border-top:1px solid var(--line-2)"><div style="font-size:10px;font-weight:800;color:var(--ink);margin-bottom:3px">'+s.object+'</div><div class="ds-props-row">'+pc+'</div><div class="ds-rel-hint">关系自动带入: '+objDef.rels.join(', ')+'</div></div>';
+  }).join('');
+
+  // available objects
+  var usedObjects = b.dataScope.selections.map(function(s){return s.object;});
+  var availObjects = Object.keys(ONTOLOGY).filter(function(o){return !usedObjects.includes(o);});
+  var dropdownHtml = availObjects.map(function(o){
+    return '<div class="ds-pick-obj" onclick="event.stopPropagation();addDSObj(\''+b.id+'\',\''+o+'\')"><span class="pick-name">'+o+'</span><span class="pick-props">'+ONTOLOGY[o].props.join(', ')+'</span></div>';
+  }).join('') || '<div style="padding:8px;font-size:10px;color:var(--ink-3)">全部对象已选</div>';
+
+  var addObjBtn = availObjects.length ? '<div class="ds-add-obj"><button class="ds-add-btn" onclick="event.stopPropagation();var dd=this.nextElementSibling;dd.classList.toggle(\'show\');if(dd.classList.contains(\'show\')){dd.querySelector(\'input\').focus()}">+ 添加对象</button><div class="ds-pick-dropdown" onclick="event.stopPropagation()"><input class="pool-search" style="width:100%;margin-bottom:4px" placeholder="搜索对象…" oninput="var q=this.value.toLowerCase();var items=this.parentElement.querySelectorAll(\'.ds-pick-obj\');items.forEach(function(el){el.style.display=!q||el.textContent.toLowerCase().includes(q)?\'\':\'none\'})">'+dropdownHtml+'</div></div>' : '';
+
+  // auto relations
+  var allRels = [...new Set(b.dataScope.selections.flatMap(function(s){return ONTOLOGY[s.object]?ONTOLOGY[s.object].rels:[];}))];
+  var relHint = allRels.length ? '<div class="ds-rel-hint" style="margin-top:6px">关系自动带入: '+allRels.join(', ')+'</div>' : '';
+
+  // tools
+  var toolChips = TOOL_CATALOG.map(function(t){
+    var on = b.tools.includes(t);
+    return '<span class="check-chip '+(on?'on':'')+'" onclick="event.stopPropagation();toggleTool(\''+b.id+'\',\''+t+'\')">'+(on?'☑':'☐')+' '+t+'</span>';
+  }).join('');
+
+  var llmConfig = isDet ? '<div class="na-hint">deterministic 零 LLM · 任务描述/④/⑤ 不适用（声明期校验必空）</div>' : (
+    '<div class="b-config-section"><div class="b-config-label">任务描述 <span class="tag edit">可改</span></div>'+
+    '<textarea placeholder="定义本步的身份、任务和输出格式…" oninput="updateBlock(\''+b.id+'\',\'prompt\',this.value)">'+esc(b.prompt)+'</textarea></div>'+
+    '<div class="b-config-section"><div class="b-config-label"><span class="num">②a</span> 数据范围 <span class="tag edit">选对象→属性·减少上下文</span></div>'+
+    '<div class="ds-summary">'+summaryTags+'</div>'+expandedHtml+addObjBtn+relHint+'</div>'+
+    '<div class="b-config-section"><div class="b-config-label"><span class="num">③</span> 工具 <span class="tag edit">可改</span>'+(b.dataScope.selections.length?' <span style="font-size:8px;color:var(--llm);font-weight:700">· 选了对象,OAG 已自动带入</span>':'')+'</div>'+
+    '<div class="check-row">'+toolChips+'</div></div>'+
+    '<div class="b-config-section"><div class="b-config-label"><span class="num">④</span> 语义步骤 <span class="tag edit">可改</span></div>'+
+    '<textarea placeholder="step-by-step 推理步骤…" oninput="updateBlock(\''+b.id+'\',\'steps\',this.value)">'+esc(b.steps)+'</textarea></div>'+
+    '<div class="b-config-section"><div class="b-config-label"><span class="num">⑤</span> 执行模型 <span class="tag edit">可改</span></div>'+
+    '<select onchange="updateBlock(\''+b.id+'\',\'model\',this.value)">'+
+    '<option '+(b.model==='GLM-4'?'selected':'')+'>GLM-4</option><option '+(b.model==='Claude 4'?'selected':'')+'>Claude 4</option><option '+(b.model==='GPT-5'?'selected':'')+'>GPT-5</option></select></div>'
+  );
+
+  var ctxStrip = isLlm ? '<div class="b-ctx"><span class="ctx-tag">切上下文 · 防幻觉</span><span class="ctx-vis">✓ 仅见: input + ②a 所选属性投影</span><span class="ctx-sep">|</span><span class="ctx-iso">✕ 隔离: 原始文件 · 别步中间态 · 对话历史</span></div>' : '';
+  var gate = b.eval==='val' ? '<div class="b-gate">▲ 写闸 · 本步产出经 ChangeProposal 确认才入库</div>' : '';
+
+  return '<div class="b-config">'+
+    // ① input: auto from pipeline, display only
+    '<div class="b-config-section"><div class="b-config-label"><span class="num">①</span> input <span class="tag ro">上一步 output 自动注入</span></div>'+
+    '<div style="padding:7px 10px;border:1px solid var(--line);border-radius:7px;font-size:11px;color:var(--ink);font-family:var(--mono);background:rgba(181,122,78,.02)">'+(b.inS|| inHint)+'</div></div>'+
+    llmConfig+
+    '<div class="b-config-section"><div class="b-config-label"><span class="num">⑥</span> output schema <span class="tag ro">声明期定</span></div>'+
+    '<input type="text" class="os-name" value="'+esc(b.outS)+'" placeholder="产出命名引用(管道衔接用)，如: matter_analysis" oninput="updateBlock(\''+b.id+'\',\'outS\',this.value)">'+
+    '<textarea class="os-json" rows="6" placeholder=\'{\n  "matter_summary": "string · 事由概述",\n  "domain": "enum · 业务领域",\n  "related_tasks": ["ref · 关联任务+关系类型"],\n  "conflicts": [{"task":"ref","reason":"string","severity":"enum"}],\n  "priority": "enum · 高/中/低",\n  "deadline_suggest": "date · 建议时限",\n  "dept_suggest": ["ref · 建议参与部门+理由"]\n}\' oninput="updateBlock(\''+b.id+'\',\'outSchema\',this.value);validateOutSchema(this,\''+b.id+'\')">'+esc(b.outSchema)+'</textarea>'+
+    '<div class="os-status" id="os-status-'+b.id+'"></div></div>'+
+    ctxStrip+gate+'</div>';
+}
+
+// ── block ops ──
+function addBlock(){ blocks.push(newBlock()); renderPipe(); }
+function removeBlock(i){ blocks.splice(i,1); renderPipe(); }
+function moveBlock(i,dir){ var j=i+dir; if(j<0||j>=blocks.length) return; var t=blocks[i];blocks[i]=blocks[j];blocks[j]=t; renderPipe(); }
+function toggleBlock(id){ document.getElementById('block-'+id).classList.toggle('expanded'); }
+function foldAllBuilder(){ document.querySelectorAll('#pipeWrap .b-block').forEach(function(el){ el.classList.remove('expanded'); }); }
+function unfoldAllBuilder(){ document.querySelectorAll('#pipeWrap .b-block').forEach(function(el){ el.classList.add('expanded'); }); }
+function updateBlock(id,key,val){ var b=blocks.find(function(x){return x.id===id;}); if(!b) return; b[key]=val; if(key==='inS'||key==='outS') renderPipe(); }
+function validateOutSchema(ta,id){
+  var st=document.getElementById('os-status-'+id); if(!st) return;
+  var v=(ta.value||'').trim();
+  if(!v){ st.className='os-status empty'; st.textContent='未声明字段结构(可选，但建议填)'; return; }
+  try{ JSON.parse(v); st.className='os-status ok'; st.textContent='✓ JSON 合法'; }
+  catch(e){ st.className='os-status bad'; st.textContent='✕ JSON 解析失败: '+e.message; }
+}
+function updateBlockEval(id,val){
+  var b=blocks.find(function(x){return x.id===id;}); if(!b) return;
+  b.eval=val;
+  if(val==='det'){ b.prompt=''; b.steps=''; b.tools=[]; }
+  if(val==='val'){ b.writeGate=true; }
+  if(val==='llm'){ b.writeGate=false; }
+  renderPipe();
+}
+function addDSObj(blockId, objName){
+  var b=blocks.find(function(x){return x.id===blockId;}); if(!b) return;
+  if(b.dataScope.selections.find(function(s){return s.object===objName;})) return;
+  b.dataScope.selections.push({object:objName, properties:[], rels:[]});
+  if(!b.tools.includes('OAG')) b.tools.push('OAG');
+  renderPipe();
+}
+function removeDSObj(blockId, objName){
+  var b=blocks.find(function(x){return x.id===blockId;}); if(!b) return;
+  b.dataScope.selections = b.dataScope.selections.filter(function(s){return s.object!==objName;});
+  renderPipe();
+}
+function toggleDSProp(blockId, objName, prop){
+  var b=blocks.find(function(x){return x.id===blockId;}); if(!b) return;
+  var sel = b.dataScope.selections.find(function(s){return s.object===objName;}); if(!sel) return;
+  var idx = sel.properties.indexOf(prop);
+  if(idx>=0) sel.properties.splice(idx,1); else sel.properties.push(prop);
+  renderPipe();
+}
+function toggleTool(id,item){
+  var b=blocks.find(function(x){return x.id===id;}); if(!b) return;
+  var idx = b.tools.indexOf(item);
+  if(idx>=0) b.tools.splice(idx,1); else b.tools.push(item);
+  renderPipe();
+}
+function resetAll(){ blocks=[]; renderPipe(); }
+
+// ── ready ──
+function updateReady(){
+  var name = document.getElementById('buildName').value.trim();
+  var el = document.getElementById('buildReady');
+  var hint = document.getElementById('buildHint');
+  var btn = document.getElementById('saveBtn');
+  var blockers = [];
+  if(blocks.length<2) blockers.push('至少定义 2 个能力块');
+  if(blocks.length>=2){
+    for(var i=1;i<blocks.length;i++){ if(!linkOk(blocks[i-1],blocks[i])){ blockers.push('衔接断链'); break; } }
+  }
+  if(blocks.some(function(b){return !b.name.trim();})) blockers.push('有未命名能力块');
+  if(blocks.some(function(b){return !b.outS.trim();})) blockers.push('有未填 output schema 的能力块');
+  if(!name) blockers.push('编排名为空');
+  if(blockers.length){
+    el.className='status-msg block'; el.textContent='⚠ '+blockers.join(' · ');
+    hint.textContent = blocks.length+' 个能力块 · 未就绪'; btn.disabled=true;
+  } else {
+    el.className='status-msg go'; el.textContent='✓ 就绪 · '+blocks.length+' 个能力块 · 衔接全通过';
+    hint.textContent='可保存'; btn.disabled=false;
+  }
+}
+
+// ── save → YAML ──
+function openSave(){
+  if(document.getElementById('saveBtn').disabled) return;
+  var name = document.getElementById('buildName').value.trim();
+  var input = document.getElementById('buildInput').value.trim();
+  var pipelineYaml = blocks.map(function(b,i){
+    var dsObjs = b.dataScope.selections.map(function(s){
+      return '          - '+s.object+': ['+(s.properties.length?s.properties.join(', '):'*')+']';
+    }).join('\n');
+    var blk = '      - step: '+(i+1)+'\n        block:\n          name: '+(b.name||'(未命名)')+'\n          eval_kind: '+b.eval+'\n          io:\n            input: { '+(b.inS||'(未填)')+' }\n            output: { '+(b.outS||'(未填)')+' }';
+    if(b.eval==='llm'){
+      blk += '\n          prompt: |\n            '+(b.prompt||'(未填)')+'\n          tools: ['+b.tools.join(', ')+']\n          semantic_steps: |\n            '+(b.steps||'(未填)')+'\n          model: '+b.model;
+    }
+    if(b.dataScope.selections.length){ blk += '\n          data_scope:\n'+dsObjs; }
+    if(b.eval==='det') blk += '\n          # ②b/④/⑤ 必空（零 LLM，声明期静态校验）';
+    if(b.eval==='val') blk += '\n          write_gate: change_proposal';
+    return blk;
+  }).join('\n\n');
+  var orchId = 'orch_'+name.replace(/\\s/g,'_').toLowerCase()+'_v0.1';
+  var orchYaml = 'orchestrations:\n  - id: '+orchId+'\n    name: '+name+'\n    initial_input_schema: { '+input+' }\n    on_block_fail: halt\n    governance:\n      write_gate: change_proposal\n    pipeline:\n'+pipelineYaml;
+
+  // output schema JSON 预览：每个声明了字段结构的 block 单独成段，pretty-print
+  var schemaHtml = '';
+  blocks.forEach(function(b,i){
+    if(!b.outSchema || !b.outSchema.trim()) return;
+    var pretty;
+    try{ pretty = JSON.stringify(JSON.parse(b.outSchema), null, 2); }
+    catch(e){ pretty = b.outSchema; }
+    schemaHtml += '<div class="os-preview">'
+      +'<div class="os-preview-head"><span class="os-preview-step">S'+(i+1)+'</span><span class="os-preview-name">'+esc(b.name||'(未命名)')+'</span><span class="os-preview-ref">output: '+esc(b.outS||'(未填)')+'</span></div>'
+      +'<pre>'+esc(pretty)+'</pre>'
+      +'</div>';
+  });
+  var schemaSection = schemaHtml
+    ? '<div class="os-preview-title">⑥ output schema · 各能力产出字段结构（JSON）</div>'+schemaHtml
+    : '<div class="os-preview-empty">未声明任何 output schema 字段结构</div>';
+
+  document.getElementById('saveBody').innerHTML = '保存后将产出编排 YAML——block 内联在 pipeline 里，无独立 capability 引用：<pre>'+orchYaml+'</pre><div class="os-divider"></div>'+schemaSection+'<div class="os-foot">编排号 <b>'+orchId+'</b> · YAML 可 git diff、PR 评审、CI 校验。block 不是独立实体，是编排的组成部分。output schema 以独立 JSON 文件随 YAML 一并入库。</div>';
+  document.getElementById('saveModal').classList.add('show');
+}
+function closeSave(){ document.getElementById('saveModal').classList.remove('show'); }
+function confirmSave(){
+  closeSave();
+  var name = document.getElementById('buildName').value.trim();
+  var input = document.getElementById('buildInput').value.trim();
+  var orchId = 'orch_'+name.replace(/\s/g,'_').toLowerCase()+'_v0.1';
+  var entry = {
+    id: orchId, name: name, capCount: blocks.length, runCount: 0,
+    last: {status:'new', text:'刚创建 · 未跑过'},
+    pipeView: true,
+    blocks: blocks.map(function(b,i){
+      var ds = b.dataScope.selections.map(function(s){
+        return s.object+':'+(s.properties.length?s.properties.join(','):'*');
+      }).join('·');
+      return {
+        step: 'S'+(i+1), name: b.name||'(未命名)',
+        eval: b.eval, inS: b.inS, outS: b.outS,
+        desc: b.desc||'', dataScope: ds,
+        prompt: b.prompt||'', tools: b.tools.join(', '),
+        model: b.model||'', writeGate: b.writeGate||false,
+        outSchema: b.outSchema||''
+      };
+    })
+  };
+  var orchList = JSON.parse(localStorage.getItem('cognitive-orchestration-fixture-v1')||'[]');
+  var idx = orchList.findIndex(function(o){return o.id===entry.id;});
+  if(idx>=0) orchList[idx] = entry; else orchList.push(entry);
+  localStorage.setItem('cognitive-orchestration-fixture-v1', JSON.stringify(orchList));
+  alert('已保存编排「'+name+'」\n编排号: '+orchId+'\n'+blocks.length+' 能力块内联在 pipeline\n可在 行动设计列表查看');
+}
+function esc(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+// ── demo ──
+function demoKG(){
+  document.getElementById('buildName').value = '知识入图';
+  document.getElementById('buildInput').value = 'raw_document';
+  blocks = [
+    {id:'b1',name:'解析',eval:'det',inS:'raw_document',outS:'parsed_doc',dataScope:{selections:[]},prompt:'',tools:[],steps:'',model:'',writeGate:false},
+    {id:'b2',name:'结构抽取',eval:'det',inS:'parsed_doc',outS:'doc_structure',dataScope:{selections:[]},prompt:'',tools:[],steps:'',model:'',writeGate:false},
+    {id:'b3',name:'实体识别',eval:'llm',inS:'doc_structure',outS:'entities[]',dataScope:{selections:[{object:'Task',properties:['name','status','owner'],rels:[]},{object:'Feedback',properties:['content','date'],rels:[]}]},prompt:'你是一位资深的政务公文分析师，擅长从非结构化文档中抽取结构化业务事实。请从来文段落中识别业务实体：任务、专项、反馈节点。输出结构化 JSON。',tools:['OAG','NER'],steps:'1. 逐段扫描\n2. 字典匹配候选实体\n3. NER 补充识别\n4. 去重合并',model:'GLM-4',writeGate:false},
+    {id:'b4',name:'映射预览',eval:'det',inS:'entities[]',outS:'mapping_preview',dataScope:{selections:[]},prompt:'',tools:[],steps:'',model:'',writeGate:false},
+    {id:'b5',name:'确认入图',eval:'val',inS:'mapping_preview',outS:'ingest_batch',dataScope:{selections:[]},prompt:'',tools:[],steps:'',model:'',writeGate:true}
+  ];
+  renderPipe();
+}
+function demoDucha(){
+  document.getElementById('buildName').value = '来文拟办';
+  document.getElementById('buildInput').value = 'raw_document';
+  blocks = [
+    {id:'b1',name:'来文解析',eval:'det',inS:'raw_document',outS:'parsed_doc',dataScope:{selections:[{object:'IncomingDocument',properties:['title','sender','body','document_date','doc_type'],rels:[]}]},prompt:'',tools:['文档解析','正则'],steps:'',model:'',writeGate:false},
+    {id:'b2',name:'要素抽取',eval:'det',inS:'parsed_doc',outS:'doc_elements',dataScope:{selections:[{object:'Task',properties:['name','status','owner','deadline'],rels:[]},{object:'Project',properties:['name','owner'],rels:[]},{object:'Unit',properties:['name','type'],rels:[]},{object:'Person',properties:['name','department'],rels:[]}]},prompt:'',tools:['NER','字典匹配','OAG'],steps:'',model:'',writeGate:false},
+    {id:'b3',name:'事理分析',eval:'llm',inS:'doc_elements',outS:'matter_analysis',dataScope:{selections:[{object:'Task',properties:['name','status','owner','deadline','priority'],rels:[]},{object:'Project',properties:['name','status','owner'],rels:[]},{object:'Feedback',properties:['content','date','source'],rels:[]},{object:'IncomingDocument',properties:['title','sender','body'],rels:[]}]},prompt:'你是政府机关的资深办文秘书。请根据来文要素和当前业务上下文,分析:\n1. 来文事由与涉及的业务领域\n2. 与现有任务/专项的关联与冲突\n3. 建议的办理优先级和时限要求\n4. 需要参与办理的部门及理由\n输出结构化分析结果。',tools:['OAG','知识库检索'],steps:'1. 识别来文事由与业务领域\n2. 检索关联任务与专项\n3. 分析冲突与依赖\n4. 评估优先级与时限\n5. 推荐办理部门',model:'GLM-4',writeGate:false,outSchema:'{\n  "matter_summary": "string · 事由概述",\n  "domain": "enum · 业务领域",\n  "related_tasks": ["ref · 关联任务+关系类型"],\n  "conflicts": [{"task":"ref","reason":"string","severity":"enum"}],\n  "priority": "enum · 高/中/低",\n  "deadline_suggest": "date · 建议时限",\n  "dept_suggest": ["ref · 建议参与部门+理由"]\n}'},
+    {id:'b4',name:'拟办生成',eval:'llm',inS:'matter_analysis',outS:'draft_opinions',dataScope:{selections:[{object:'DraftingOpinion',properties:['opinion','deadline'],rels:[]},{object:'RoutingPlan',properties:['departments','route_sequence'],rels:[]},{object:'Unit',properties:['name','type','parent_unit'],rels:[]},{object:'Department',properties:['name','keywords'],rels:[]},{object:'Person',properties:['name','department','title'],rels:[]}]},prompt:'你是政府机关的资深拟办秘书。请根据事理分析结果,草拟办理意见:\n1. 拟办意见正文(含办理建议、依据)\n2. 牵头部门及理由\n3. 协办部门及分工\n4. 办理时限建议\n5. 需要关注的风险点\n输出结构化拟办意见。',tools:['OAG','知识库检索','术语归一'],steps:'1. 确定办理方向与依据\n2. 选定牵头部门\n3. 分配协办部门与分工\n4. 设定办理时限\n5. 标注风险点与注意事项',model:'Claude 4',writeGate:false},
+    {id:'b5',name:'路径编排',eval:'det',inS:'draft_opinions',outS:'routing_plan',dataScope:{selections:[{object:'RoutingPlan',properties:['departments','route_sequence'],rels:[]},{object:'Unit',properties:['name','parent_unit'],rels:[]},{object:'Department',properties:['name'],rels:[]}]},prompt:'',tools:['OAG'],steps:'',model:'',writeGate:false},
+    {id:'b6',name:'审核定稿',eval:'val',inS:'routing_plan',outS:'finalized_batch',dataScope:{selections:[{object:'DraftingOpinion',properties:['opinion','deadline','review_flags'],rels:[]},{object:'RoutingPlan',properties:['departments','route_sequence'],rels:[]},{object:'Evidence',properties:['source_span','confidence','matched_rule'],rels:[]}]},prompt:'',tools:[],steps:'',model:'',writeGate:true}
+  ];
+  renderPipe();
+}
+renderPipe();
+</script>
+
+</div><!-- /main-wrap -->
+</body>
+</html>

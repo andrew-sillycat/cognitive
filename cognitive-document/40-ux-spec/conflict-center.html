@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>冲突中心 — Cognitive</title>
+<style>
+:root{
+  --ink:#2E2E2E;--muted:#6E6862;--faint:#8A847C;
+  --bg:#FAF9F6;--card:#FFFFFF;--deep:#FAF9F6;--line:#E5DFD7;
+  --graph:#B57A4E;--good:#B57A4E;--gap:#A66A2E;--danger:#C76B5B;
+  --radius:12px
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;background:var(--bg);background-image:radial-gradient(circle at 14% 8%,rgba(181,122,78,.10),transparent 30%),radial-gradient(circle at 82% 2%,rgba(166,106,46,.08),transparent 32%);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+
+/* ── Sidebar ── */
+.g-sidebar{position:fixed;top:0;left:0;bottom:0;width:180px;background:var(--deep);color:var(--ink);padding-top:16px;border-right:1px solid #FFFFFF}
+.brand{padding:0 16px 16px;font-weight:700;color:var(--ink)}
+.g-item{display:flex;align-items:center;gap:12px;margin:2px 8px;padding:10px 12px;border-radius:10px;color:var(--muted);text-decoration:none;font-size:13px;font-weight:600}
+.g-item:hover{color:var(--ink);background:var(--card)}
+.g-item.active{background:var(--card);color:var(--graph);border-left:2px solid var(--graph)}
+.g-icon{width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.g-label{font-size:13px}
+.g-section{padding:12px 16px 4px}
+.g-section-label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#8A847C}
+
+/* ── Compact nav override (copied from knowledge-governance.html) ── */
+.g-sidebar,.sidebar,.global-nav{width:180px!important;box-sizing:border-box}
+.g-sidebar .brand,.sidebar .brand,.global-nav .brand{min-height:56px;box-sizing:border-box}
+.g-sidebar nav,.sidebar .nav,.global-nav{box-sizing:border-box}
+.g-item,.nav a,.nav-item{font-size:13px!important;font-weight:650!important;padding:10px 12px!important;margin:2px 8px!important;border-radius:10px!important;gap:12px!important;line-height:1.25!important;box-sizing:border-box}
+.g-icon,.nav-icon{width:24px!important;min-width:24px!important;height:24px!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:16px!important;line-height:1!important;flex-shrink:0!important}
+.g-section,.nav-sec,.nav-section{padding:12px 16px 4px!important}
+.g-section-label,.nav-sec,.nav-section{font-size:9px!important;font-weight:800!important;letter-spacing:1px!important;text-transform:uppercase!important}
+.main,#main,main{margin-left:180px}
+@media(max-width:860px){.main,#main,main{margin-left:0}}
+.g-sidebar,.sidebar,.global-nav{position:fixed!important;top:0!important;left:0!important;bottom:0!important;height:100vh!important;z-index:50!important;display:flex!important;flex-direction:column!important;background:var(--deep)!important;border-right:1px solid #FFFFFF!important;color:var(--ink)!important}
+.g-sidebar nav,.sidebar .nav{flex:1!important;padding:12px 0!important;display:flex!important;flex-direction:column!important;gap:2px!important;overflow:auto!important}
+.main,#main,main,.shell{margin-left:180px!important}
+@media(max-width:860px){.g-sidebar,.sidebar,.global-nav{display:none!important}.main,#main,main,.shell{margin-left:0!important}}
+.g-sidebar .brand,.sidebar .brand,.global-nav .brand{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif!important;font-size:18px!important;font-weight:700!important;letter-spacing:1px!important;color:#2E2E2E!important;line-height:1!important}
+.g-sidebar .brand-text,.sidebar .brand-text,.global-nav .brand-text{font-size:13px!important;font-weight:700!important;color:var(--ink)!important}
+.g-sidebar,.sidebar,.global-nav{width:180px!important;min-width:180px!important}
+.g-item,.nav a,.nav-item{gap:10px!important;padding:9px 18px!important;margin:0!important;font-size:13px!important;border-left:2px solid transparent!important}
+.g-icon,.nav-icon{width:20px!important;min-width:20px!important;height:20px!important;font-size:16px!important;text-align:center!important}
+.g-section,.nav-sec,.nav-section{padding:8px 18px 4px!important}
+.main,#main,main,.shell{margin-left:180px!important}
+.local-nav{left:180px!important;inset:0 auto 0 180px!important}
+body:has(.local-nav) main{margin-left:300px!important}
+@media(max-width:860px){.main,#main,main,.shell{margin-left:0!important}body:has(.local-nav) main{margin-left:0!important}}
+.g-section-label,.nav-sec,.nav-section{font-size:10px!important;font-weight:800!important;letter-spacing:.04em!important;color:#8A847C!important}
+
+/* ── Main layout ── */
+.main{padding:24px 28px 60px}
+
+/* ── Page title ── */
+.page-title{font-family:Georgia,serif;font-size:26px;color:var(--graph);margin-bottom:6px}
+
+/* ── Breadcrumb ── */
+.breadcrumb{font-size:12px;color:var(--muted);margin-bottom:18px}
+.breadcrumb a{color:var(--muted);text-decoration:none}
+.breadcrumb a:hover{color:var(--graph)}
+.breadcrumb span{margin:0 6px;color:var(--faint)}
+
+/* ── Tab bar ── */
+.tab-bar{display:flex;gap:0;border-bottom:2px solid var(--line);margin-bottom:24px}
+.tab-btn{padding:9px 18px;font-size:13px;font-weight:700;color:var(--muted);background:none;border:none;border-bottom:2px solid transparent;margin-bottom:-2px;transition:.12s;white-space:nowrap;cursor:pointer}
+.tab-btn:hover{color:var(--graph)}
+.tab-btn.active{color:var(--graph);border-bottom-color:var(--graph)}
+
+/* ── Tab panes ── */
+.tab-pane{display:none}
+.tab-pane.active{display:block}
+
+/* ── Pane head ── */
+.pane-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px}
+.pane-head-left h2{font-family:Georgia,serif;font-size:20px;color:var(--ink);margin-bottom:6px}
+.pane-head-left p{font-size:12px;color:var(--muted);line-height:1.7;max-width:700px}
+.stat-chips{display:flex;gap:8px;align-items:center;flex-shrink:0;margin-top:4px}
+.chip{display:inline-flex;align-items:center;font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px;white-space:nowrap}
+.chip-gold{background:rgba(166,106,46,.14);color:var(--gap)}
+.chip-blue{background:rgba(181,122,78,.14);color:var(--graph)}
+.chip-danger{background:rgba(199,107,91,.14);color:var(--danger)}
+
+/* ── Two-column split ── */
+.split{display:flex;gap:16px;align-items:flex-start}
+.split-left{width:300px;flex-shrink:0}
+.split-right{flex:1;min-width:0}
+
+/* ── Intake list ── */
+.intake-list{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);overflow:hidden}
+.intake-list-header{padding:10px 14px;border-bottom:1px solid var(--line);font-size:11px;font-weight:700;color:var(--faint);text-transform:uppercase;letter-spacing:.04em}
+.intake-item{padding:10px 14px;border-bottom:1px solid var(--line);cursor:pointer;transition:.1s}
+.intake-item:last-child{border-bottom:none}
+.intake-item:hover{background:rgba(255,255,255,.03)}
+.intake-item.active{background:rgba(181,122,78,.07);border-left:2px solid var(--graph)}
+.intake-item-top{display:flex;align-items:center;gap:6px;margin-bottom:3px}
+.intake-tag{font-size:10px;font-weight:700;padding:2px 7px;border-radius:99px;white-space:nowrap}
+.tag-conflict{background:rgba(199,107,91,.15);color:var(--danger)}
+.tag-gap{background:rgba(166,106,46,.15);color:var(--gap)}
+.tag-dedup{background:rgba(181,122,78,.15);color:var(--graph)}
+.tag-lowconf{background:rgba(138,132,124,.2);color:var(--muted)}
+.tag-compl{background:rgba(181,122,78,.15);color:var(--good)}
+.intake-subject{font-size:12px;color:var(--ink);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.intake-state{font-size:10px;color:var(--faint)}
+
+/* ── Detail panel ── */
+.detail-panel{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);padding:18px}
+.detail-header{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.detail-subject{font-family:Georgia,serif;font-size:18px;color:var(--ink)}
+.detail-type{font-size:11px;color:var(--muted);padding:3px 8px;border:1px solid var(--line);border-radius:99px}
+.conf-badge{font-size:11px;font-weight:700;color:var(--good);padding:3px 8px;border-radius:99px;background:rgba(181,122,78,.12)}
+
+.section-label{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--faint);margin-bottom:6px}
+.slots-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.slot-tag{font-size:11px;padding:3px 9px;border-radius:8px;background:rgba(181,122,78,.1);color:var(--graph);border:1px solid rgba(181,122,78,.2)}
+.slot-tag b{color:var(--muted);font-weight:500}
+.slot-tag span{color:var(--graph)}
+
+.text-field{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--ink);margin-bottom:14px;line-height:1.5}
+
+.evidence-box{background:rgba(255,255,255,.02);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:14px;font-size:12px;color:var(--muted);line-height:1.7}
+.evidence-box .ev-row{display:flex;gap:8px}
+.ev-key{color:var(--faint);width:90px;flex-shrink:0}
+.ev-val{color:var(--ink)}
+
+.template-ref{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);margin-bottom:14px}
+.template-ref code{font-size:11px;color:var(--graph);background:rgba(181,122,78,.1);padding:2px 6px;border-radius:5px}
+
+.classify-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.classify-badge{font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px;background:rgba(199,107,91,.14);color:var(--danger)}
+.classify-desc{font-size:12px;color:var(--muted)}
+
+.matched-rule{background:rgba(166,106,46,.05);border:1px solid rgba(166,106,46,.2);border-radius:8px;padding:9px 12px;font-size:12px;color:var(--muted);margin-bottom:16px}
+.matched-rule b{color:var(--gap)}
+
+.action-row{display:flex;gap:8px;flex-wrap:wrap}
+.btn{padding:7px 14px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;border:1px solid transparent;transition:.12s}
+.btn-primary{background:var(--graph);color:#FAF9F6;border-color:var(--graph)}
+.btn-primary:hover{background:#B57A4E}
+.btn-secondary{background:rgba(255,255,255,.06);color:var(--ink);border-color:var(--line)}
+.btn-secondary:hover{background:rgba(255,255,255,.1)}
+.btn-danger{background:transparent;color:var(--danger);border-color:var(--danger)}
+.btn-danger:hover{background:rgba(199,107,91,.1)}
+.btn-sm{padding:4px 10px;font-size:11px;border-radius:6px}
+
+/* ── Stats bar ── */
+.stats-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.stat-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.stat-card .sc-val{font-family:Georgia,serif;font-size:22px;color:var(--graph);display:block;margin-bottom:2px}
+.stat-card .sc-val.good{color:var(--good)}
+.stat-card .sc-val.gold{color:var(--gap)}
+.stat-card .sc-val.danger{color:var(--danger)}
+.stat-card .sc-label{font-size:11px;color:var(--faint)}
+
+/* ── Table ── */
+.tbl-wrap{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-bottom:14px}
+table{width:100%;border-collapse:collapse}
+thead{background:rgba(255,255,255,.03)}
+th{padding:9px 12px;text-align:left;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--faint);border-bottom:1px solid var(--line)}
+td{padding:9px 12px;font-size:12px;color:var(--muted);border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(255,255,255,.02)}
+td.mono{font-family:"SF Mono",Menlo,monospace;font-size:11px;color:var(--ink)}
+
+.status-indexed{color:var(--good)}
+.status-pending{color:var(--gap)}
+.status-failed-retry{color:#C76B5B}
+.status-failed-terminal{color:var(--danger)}
+
+/* ── Note box ── */
+.note{margin-top:14px;padding:12px 14px;border-radius:var(--radius);background:rgba(166,106,46,.06);border:1px solid rgba(166,106,46,.18);font-size:12px;color:var(--muted);line-height:1.7}
+.note b{color:var(--gap)}
+
+/* ── Template list ── */
+.tmpl-list{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);overflow:hidden}
+.tmpl-item{padding:11px 14px;border-bottom:1px solid var(--line);cursor:pointer;transition:.1s}
+.tmpl-item:last-child{border-bottom:none}
+.tmpl-item:hover{background:rgba(255,255,255,.03)}
+.tmpl-item.active{background:rgba(181,122,78,.07);border-left:2px solid var(--graph)}
+.tmpl-name{font-size:13px;color:var(--ink);font-weight:600;margin-bottom:2px}
+.tmpl-meta{font-size:11px;color:var(--faint);display:flex;gap:10px}
+.tmpl-badge{font-size:10px;font-weight:700;padding:2px 7px;border-radius:99px}
+.tmpl-active{background:rgba(181,122,78,.14);color:var(--good)}
+.tmpl-deprecated{background:rgba(138,132,124,.2);color:var(--faint)}
+
+/* ── Negative rules list ── */
+.neg-rules{display:grid;gap:5px;margin-bottom:14px}
+.neg-rule{font-size:12px;color:var(--muted);padding:7px 10px;background:rgba(199,107,91,.05);border:1px solid rgba(199,107,91,.15);border-radius:8px}
+.neg-rule::before{content:"✕ ";color:var(--danger)}
+
+/* ── Lineage note ── */
+.lineage-note{margin-top:12px;padding:10px 12px;border-radius:8px;background:rgba(181,122,78,.05);border:1px solid rgba(181,122,78,.15);font-size:11px;color:var(--muted);line-height:1.6}
+
+/* ── Divider ── */
+.divider{border:none;border-top:1px solid var(--line);margin:14px 0}
+
+/* ── Version row ── */
+.version-row{font-size:11px;color:var(--faint)}
+
+/* ── Modal ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(46,46,46,.75);display:none;align-items:center;justify-content:center;z-index:200;padding:20px}
+.modal-overlay.open{display:flex}
+.modal{width:580px;max-width:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;max-height:90vh}
+.modal-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line);flex-shrink:0}
+.modal-head h3{font-family:Georgia,serif;font-size:17px;color:var(--ink)}
+.modal-close{background:none;border:none;color:var(--faint);font-size:18px;cursor:pointer;padding:2px 6px;line-height:1;border-radius:6px}
+.modal-close:hover{background:rgba(255,255,255,.08);color:var(--ink)}
+.modal-body{padding:18px;overflow-y:auto;flex:1;display:grid;gap:16px}
+.modal-foot{display:flex;justify-content:flex-end;gap:8px;padding:12px 18px;border-top:1px solid var(--line);flex-shrink:0}
+.form-field{display:grid;gap:5px}
+.form-label{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--faint)}
+.form-hint{font-size:10px;color:var(--faint);margin-top:2px}
+.form-input{border:1px solid var(--line);border-radius:8px;background:var(--deep);color:var(--ink);padding:8px 11px;font-size:12px;font-family:inherit;width:100%}
+.form-input:focus{outline:none;border-color:rgba(181,122,78,.5)}
+.form-input.mono{font-family:"SF Mono",Menlo,monospace}
+.dyn-section-label{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--faint);display:flex;align-items:center;justify-content:space-between}
+.dyn-list{display:grid;gap:6px;margin-top:6px}
+.dyn-item{display:flex;gap:6px;align-items:center}
+.dyn-item .form-input{flex:1}
+.dyn-remove{background:none;border:1px solid rgba(199,107,91,.3);border-radius:6px;color:var(--danger);font-size:11px;padding:5px 8px;cursor:pointer;flex-shrink:0;white-space:nowrap}
+.dyn-remove:hover{background:rgba(199,107,91,.08)}
+.btn-add{background:none;border:1px dashed var(--line);border-radius:6px;color:var(--muted);font-size:11px;padding:5px 10px;cursor:pointer;width:100%;margin-top:4px;transition:.1s}
+.btn-add:hover{border-color:var(--graph);color:var(--graph)}
+.ont-tabs{display:flex;gap:0;border-bottom:2px solid #E5DFD7;margin-bottom:20px}
+.ont-tab{padding:9px 18px;font-size:13px;font-weight:700;color:#6E6862;text-decoration:none;border-bottom:2px solid transparent;margin-bottom:-2px;transition:.12s;white-space:nowrap}
+.ont-tab:hover{color:#B57A4E}
+.ont-tab.active{color:#B57A4E;border-bottom-color:#B57A4E}
+
+.match-card{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin-bottom:6px}
+.match-card-head{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.match-type-badge{font-size:9px;font-weight:900;border-radius:4px;padding:2px 7px;white-space:nowrap;flex-shrink:0}
+.match-type-badge.rule{background:rgba(181,122,78,.14);color:var(--graph)}
+.match-type-badge.knowledge{background:rgba(167,139,250,.14);color:#a78bfa}
+.match-name{font-size:12px;font-weight:700;color:var(--ink);flex:1;min-width:0}
+.match-score{font-size:12px;font-weight:900;color:var(--good);flex-shrink:0}
+.match-evidence{font-size:11px;color:var(--muted);font-style:italic;line-height:1.5;margin-bottom:4px}
+.match-meta{font-size:10px;color:var(--faint)}
+.verdict-block{}
+
+
+.g-people{margin:6px 8px 4px;padding:8px 10px;border-radius:9px;background:#F3EFEA;border:1px solid #FFFFFF;display:flex;align-items:center;gap:8px;font-size:11px;color:#6E6862;flex-shrink:0}
+.g-people .gp-av{width:22px;height:22px;border-radius:50%;background:rgba(181,122,78,.18);color:#B57A4E;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0}
+.g-people .gp-name{color:#2E2E2E;font-weight:700}
+.g-people .gp-org{margin-left:auto;color:#8A847C;font-size:10px}
+
+.ws-exit{margin:6px 8px 12px;padding:8px 10px;border-radius:9px;background:rgba(181,122,78,.08);border:1px solid rgba(181,122,78,.25);display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;color:#B57A4E;text-decoration:none;flex-shrink:0;transition:.12s}
+.ws-exit:hover{background:rgba(181,122,78,.16)}
+.ws-exit .ws-exit-ico{font-size:13px}
+.ws-exit .ws-exit-txt{flex:1;line-height:1.3}
+.ws-exit .ws-exit-sub{display:block;font-size:9px;color:#8A847C;font-weight:600;margin-top:1px}
+.conflict-context-pending>.g-sidebar,.conflict-context-pending>.main{visibility:hidden}.conflict-context-missing>.g-sidebar,.conflict-context-missing>.main{display:none}.conflict-context-gate{display:none;position:fixed;inset:0;z-index:500;place-items:center;padding:32px;background:var(--bg)}.conflict-context-missing>.conflict-context-gate{display:grid}.conflict-context-card{width:min(650px,100%);padding:30px;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:0 18px 50px rgba(46,46,46,.09)}.conflict-context-card small{display:block;margin-bottom:9px;color:var(--purple);font-size:10px;font-weight:900;letter-spacing:.1em}.conflict-context-card h1{margin:0 0 9px;font:700 24px Georgia,serif}.conflict-context-card p{margin:0 0 17px;color:var(--muted);font-size:12px;line-height:1.75}.conflict-context-keys{display:grid;gap:5px;margin-bottom:18px;padding:11px 13px;border:1px solid var(--line);border-radius:8px;background:var(--deep);color:var(--faint);font:10px/1.55 "SFMono-Regular",Consolas,monospace}.conflict-context-actions{display:flex;flex-wrap:wrap;gap:8px}.conflict-fixture-ribbon{display:none;align-items:center;gap:8px;margin-bottom:14px;padding:8px 11px;border:1px solid rgba(166,106,46,.24);border-radius:8px;background:#fff8ef;color:var(--gap);font-size:10px}.conflict-context-fixture .conflict-fixture-ribbon{display:flex}.conflict-fixture-ribbon b{font-size:9px;letter-spacing:.08em}
+</style>
+<link rel="stylesheet" href="cognitive-nav.css">
+<script src="cognitive-nav.js" defer></script>
+</head>
+<body class="conflict-context-pending">
+<section class="conflict-context-gate" id="conflictContextGate" aria-live="polite">
+  <div class="conflict-context-card">
+    <small>ADJUDICATION QUEUE</small>
+    <h1 id="conflictContextTitle">正在解析裁决队列</h1>
+    <p id="conflictContextMessage">冲突、盲区、写入队列和模板版本必须来自同一个队列快照。</p>
+    <div class="conflict-context-keys" id="conflictContextKeys"><span>queue_id: —</span><span>queue_revision: —</span></div>
+    <div class="conflict-context-actions"><a class="btn btn-primary" href="knowledge-governance.html?view=todo">返回工程待办</a></div>
+  </div>
+</section>
+<aside class="g-sidebar">
+  <div class="brand">Cognitive<div class="brand-sub">知识工作台</div></div>
+  <nav>
+    <a class="g-item" href="index.html"><span class="g-icon">⌂</span>治理总览</a>
+    <div class="g-section"><span class="g-section-label">知识准备</span></div>
+    <a class="g-item" href="metadata-base.html"><span class="g-icon">⛁</span>数据注册</a>
+    <a class="g-item" href="glossary.html"><span class="g-icon">📖</span>数据术语</a>
+    <a class="g-item" href="metadata-catalog.html"><span class="g-icon">📋</span>元数据中心</a>
+    <a class="g-item" href="assembly-canvas.html"><span class="g-icon">⋞</span>数据草图</a>
+    <div class="g-section"><span class="g-section-label">知识加工</span></div>
+    <a class="g-item" href="knowledge-modeling.html"><span class="g-icon">◈</span>知识建模</a>
+    <a class="g-item active" href="knowledge-pipeline.html"><span class="g-icon">⋈</span>知识工程</a>
+    <a class="g-item" href="knowledge-governance.html"><span class="g-icon">⬡</span>知识工程</a>
+    <div class="g-section"><span class="g-section-label">知识应用</span></div>
+    <a class="g-item" href="object-view.html"><span class="g-icon">▤</span>对象视图</a>
+    <a class="g-item" href="ai-exhibition-hall.html"><span class="g-icon">💬</span>AI 洞察</a>
+    <a class="g-item" href="ai-workbench.html"><span class="g-icon">✦</span>AI 建模</a>
+    <a class="g-item" href="capability-orchestration.html"><span class="g-icon">🔗</span>行动设计</a>
+  </nav>
+    <div class="g-people"><span class="gp-av">用</span><span class="gp-name">业务用户</span><span class="gp-org">福田区</span></div>
+  <a class="ws-exit" href="task-workspace.html"><span class="ws-exit-ico">⇄</span><span class="ws-exit-txt">切换到 Workspace<span class="ws-exit-sub">终端用户工作台</span></span></a>
+</aside>
+<main class="main">
+  <div class="conflict-fixture-ribbon"><b>UX FIXTURE</b><span>以下 57 条待裁决、模板和写入操作均为静态交互样例，不会提交 API 或生成审计记录。</span></div>
+  <nav class="ont-tabs">
+    <a class="ont-tab" href="knowledge-pipeline.html">总览</a>
+    <a class="ont-tab active" href="conflict-center.html">冲突中心</a>
+    <a class="ont-tab" href="knowledge-into-graph.html">知识入图 ↗</a>
+    <a class="ont-tab" href="knowledge-pipeline.html#gaps">知识盲区</a>
+  </nav>
+  <h1 class="page-title">冲突中心 Conflict Center</h1>
+  <nav class="breadcrumb">
+    <a href="knowledge-pipeline.html">知识工程</a><span>→</span>冲突中心
+  </nav>
+
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab('adjudication')">待裁决</button>
+    <button class="tab-btn" onclick="switchTab('outbox')">写入队列</button>
+    <button class="tab-btn" onclick="switchTab('templates')">OKF 模板</button>
+  </div>
+
+  <!-- TAB 1: 待裁决 -->
+  <div class="tab-pane active" id="pane-adjudication">
+    <div class="pane-head">
+      <div class="pane-head-left">
+        <h2>待裁决</h2>
+        <p>OKF claim 经分类后等待人工裁决：去重/冲突/盲区/低置信度。裁决动作：接受为 proposal、合并、要求补证据、开盲区、拒绝。</p>
+      </div>
+      <div class="stat-chips">
+        <span class="chip chip-gold">57 待裁决</span>
+        <span class="chip chip-blue">18 盲区</span>
+      </div>
+    </div>
+
+    <div class="split">
+      <!-- Left: intake queue -->
+      <div class="split-left" data-contract="GET /api/cognitive/conflict-center/intake" data-phase="1">
+        <div class="intake-list">
+          <div class="intake-list-header">intake 队列</div>
+          <div class="intake-item active" data-verdict="hit" onclick="selectIntake(this)">
+            <div class="intake-item-top">
+              <span class="intake-tag tag-conflict">冲突</span>
+              <span class="intake-subject">客户偏好 vs 通用打法</span>
+            </div>
+            <div style="font-size:11px;color:#6E6862;margin-bottom:2px;padding-left:2px">"张总季末好说话"</div>
+            <div class="intake-state">待裁</div>
+          </div>
+          <div class="intake-item" onclick="selectIntake(this)">
+            <div class="intake-item-top">
+              <span class="intake-tag tag-gap">盲区</span>
+              <span class="intake-subject">新 candidate_type 未登记</span>
+            </div>
+            <div style="font-size:11px;color:#6E6862;margin-bottom:2px;padding-left:2px">"逐月跟进频率"</div>
+            <div class="intake-state">开盲区</div>
+          </div>
+          <div class="intake-item" onclick="selectIntake(this)">
+            <div class="intake-item-top">
+              <span class="intake-tag tag-dedup">去重</span>
+              <span class="intake-subject">与已有 claim 高度重叠</span>
+            </div>
+            <div style="font-size:11px;color:#6E6862;margin-bottom:2px;padding-left:2px">"李总不接受冷电话"</div>
+            <div class="intake-state">合并中</div>
+          </div>
+          <div class="intake-item" onclick="selectIntake(this)">
+            <div class="intake-item-top">
+              <span class="intake-tag tag-lowconf">低置信</span>
+              <span class="intake-subject">置信度 0.41 低于阈值</span>
+            </div>
+            <div style="font-size:11px;color:#6E6862;margin-bottom:2px;padding-left:2px">"季末好说话通用"</div>
+            <div class="intake-state">待裁</div>
+          </div>
+          <div class="intake-item" onclick="selectIntake(this)">
+            <div class="intake-item-top">
+              <span class="intake-tag tag-compl">互补</span>
+              <span class="intake-subject">补充已有知识</span>
+            </div>
+            <div style="font-size:11px;color:#6E6862;margin-bottom:2px;padding-left:2px">"Q4 决策节奏偏快"</div>
+            <div class="intake-state">待接受</div>
+          </div>
+          <div class="intake-item" data-verdict="isolated" onclick="selectIntake(this)">
+            <div class="intake-item-top">
+              <span class="intake-tag tag-gap">盲区</span>
+              <span class="intake-subject">整改措施归属方 未声明</span>
+            </div>
+            <div style="font-size:11px;color:#6E6862;margin-bottom:2px;padding-left:2px">"审计整改需指定负责方"</div>
+            <div class="intake-state" style="color:var(--danger)">孤立</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: detail -->
+      <div class="split-right" data-contract="GET /api/cognitive/conflict-center/intake/{id}" data-phase="1">
+        <div class="detail-panel">
+          <div class="detail-header">
+            <span class="detail-subject">张总</span>
+            <span class="detail-type">客户偏好</span>
+            <span class="conf-badge">置信度 0.87</span>
+          </div>
+
+          <div class="section-label">Slots</div>
+          <div class="slots-row">
+            <span class="slot-tag"><b>subject</b>&nbsp;<span>张总</span></span>
+            <span class="slot-tag"><b>preference</b>&nbsp;<span>好谈</span></span>
+            <span class="slot-tag"><b>condition</b>&nbsp;<span>季末</span></span>
+          </div>
+
+          <div class="section-label">原文</div>
+          <div class="text-field">"张总季末好说话"</div>
+
+          <div class="section-label">证据</div>
+          <div class="evidence-box">
+            <div class="ev-row"><span class="ev-key">source_type</span><span class="ev-val">chat_note</span></div>
+            <div class="ev-row"><span class="ev-key">quote</span><span class="ev-val">"张总季末好说话"</span></div>
+            <div class="ev-row"><span class="ev-key">occurred_at</span><span class="ev-val">2026-06-20</span></div>
+          </div>
+
+          <div class="template-ref">
+            <span>模板</span>
+            <code>okf-template.customer-preference v1.0.0</code>
+          </div>
+
+          <!-- 比对结果区 -->
+          <div class="section-label" style="display:flex;align-items:center;justify-content:space-between">
+            <span>比对结果</span>
+            <span style="font-size:10px;color:var(--faint);font-weight:600">已扫描 <b style="color:var(--ink)">42</b> 条规则 · <b style="color:var(--ink)">18</b> 条知识 · <span style="color:var(--good)">上次同步 2 min ago</span> <button onclick="alert('手动触发比对库同步\n本体中心 + 知识中心 → RAGFlow\n预计 30 秒')" style="background:none;border:1px solid var(--line);border-radius:6px;padding:2px 7px;font-size:10px;color:var(--muted);cursor:pointer;margin-left:6px;font-family:inherit">同步</button></span>
+          </div>
+
+          <!-- 命中态 -->
+          <div id="verdict-hit" class="verdict-block" data-contract="GET /api/cognitive/conflict-center/intake/{id}/match" data-phase="1">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+              <span style="font-size:11px;font-weight:900;background:rgba(181,122,78,.14);color:var(--graph);border-radius:999px;padding:3px 10px">命中</span>
+              <span style="font-size:11px;color:var(--muted)">找到疑似相关条目，请对照原文自行判断一致或冲突</span>
+            </div>
+            <div class="match-card">
+              <div class="match-card-head">
+                <span class="match-type-badge rule">规则</span>
+                <span class="match-name">通用打法规则 · 催办应对所有人一致</span>
+                <span class="match-score">0.91</span>
+              </div>
+              <div class="match-evidence">"催办策略应保持一致，不因个人喜好差异化处理"</div>
+              <div class="match-meta">resolved_by: semantic · logic_def#rule-0042</div>
+            </div>
+            <div class="match-card">
+              <div class="match-card-head">
+                <span class="match-type-badge knowledge">知识</span>
+                <span class="match-name">客户偏好 · 季末决策节奏</span>
+                <span class="match-score">0.87</span>
+              </div>
+              <div class="match-evidence">"部分客户在季度末决策速度加快，可适当加快跟进节奏"</div>
+              <div class="match-meta">resolved_by: semantic · entity_type_def#customer-preference</div>
+            </div>
+            <!-- 弱关联折叠 -->
+            <div style="margin-top:8px">
+              <button onclick="toggleWeak()" style="background:none;border:none;color:var(--faint);font-size:11px;font-weight:700;cursor:pointer;padding:0;font-family:inherit" id="weakToggleBtn">▸ 疑似相关 3 条（弱关联，供参考）</button>
+              <div id="weakItems" style="display:none;margin-top:8px;opacity:.7">
+                <div class="match-card">
+                  <div class="match-card-head">
+                    <span class="match-type-badge rule">规则</span>
+                    <span class="match-name">大客户维护频率规则</span>
+                    <span class="match-score" style="color:var(--gap)">0.62</span>
+                  </div>
+                  <div class="match-evidence">"A 类客户每月至少主动接触一次"</div>
+                  <div class="match-meta">resolved_by: lexical · logic_def#rule-0018</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 弱关联态 -->
+          <div id="verdict-weak" class="verdict-block" style="display:none">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+              <span style="font-size:11px;font-weight:900;background:rgba(166,106,46,.14);color:var(--gap);border-radius:999px;padding:3px 10px">弱关联</span>
+              <span style="font-size:11px;color:var(--muted)">有点像，供参考，可补证据后再裁</span>
+            </div>
+            <details style="border:1px solid var(--line);border-radius:9px;overflow:hidden">
+              <summary style="padding:9px 14px;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer;background:var(--deep)">疑似相关 2 条 ▸</summary>
+              <div style="padding:10px 14px;display:flex;flex-direction:column;gap:8px">
+                <div class="match-card" style="margin:0">
+                  <div class="match-card-head">
+                    <span class="match-type-badge rule">规则</span>
+                    <span class="match-name">大客户维护频率规则</span>
+                    <span class="match-score" style="color:var(--gap)">0.64</span>
+                  </div>
+                  <div class="match-evidence">"A 类客户每月至少主动接触一次"</div>
+                  <div class="match-meta">resolved_by: lexical</div>
+                </div>
+                <div class="match-card" style="margin:0">
+                  <div class="match-card-head">
+                    <span class="match-type-badge knowledge">知识</span>
+                    <span class="match-name">客户活跃度评估模型</span>
+                    <span class="match-score" style="color:var(--gap)">0.58</span>
+                  </div>
+                  <div class="match-evidence">"按最近联系时间和频率综合评分"</div>
+                  <div class="match-meta">resolved_by: semantic</div>
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <!-- 孤立态 -->
+          <div id="verdict-isolated" class="verdict-block" style="display:none">
+            <div style="background:rgba(199,107,91,.07);border:1px solid rgba(199,107,91,.3);border-radius:10px;padding:14px 16px">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+                <span style="font-size:11px;font-weight:900;background:rgba(199,107,91,.15);color:var(--danger);border-radius:999px;padding:3px 10px">孤立</span>
+                <span style="font-size:12px;font-weight:700;color:var(--ink)">本体无对应</span>
+              </div>
+              <div style="font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:12px">已扫描 <b style="color:var(--ink)">42</b> 条规则 / <b style="color:var(--ink)">18</b> 条知识，无相似项。<br>此 claim 描述的概念尚未在本体中声明，疑似知识缺谱。</div>
+              <button class="btn btn-primary" onclick="alert('登记为盲区\n→ 跳转知识盲区，新建盲区信号\nclaim_0821 自动关联')" style="font-size:12px">登记为盲区 →</button>
+            </div>
+          </div>
+
+          <div class="action-row" data-contract="POST /api/cognitive/conflict-center/intake/{id}/decide" data-phase="1">
+            <button class="btn btn-primary" onclick="alert('接受为 Proposal\n· claim_0821 → ChangeProposal 草稿\n· 去向：知识中心 / 本体中心（按 candidate_type 路由）')">接受为 Proposal</button>
+            <button class="btn btn-secondary" onclick="alert('合并\n· 将此 claim 合并入已有知识单元\n· 需选择目标 claim / 知识单元')">合并</button>
+            <button class="btn btn-secondary" onclick="alert('要求补证据\n· claim 状态 → pending_evidence\n· 退回给产生方补充 source_ref / quote')">要求补证据</button>
+            <button class="btn btn-danger" onclick="alert('拒绝\n· claim 状态 → rejected\n· outbox 条目自动 cancelled，不写 rag-kms')">拒绝</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: 写入队列 -->
+  <div class="tab-pane" id="pane-outbox">
+    <div class="pane-head">
+      <div class="pane-head-left">
+        <h2>写入队列</h2>
+        <p>已裁决 accept 的 claim 经 rag-kms outbox 异步写入目标 KB。状态：pending → uploading → indexed / failed。</p>
+      </div>
+      <div class="stat-chips">
+        <span class="chip chip-gold">9 待写入</span>
+        <span class="chip chip-danger">2 失败</span>
+      </div>
+    </div>
+
+    <div class="stats-bar">
+      <div class="stat-card">
+        <span class="sc-val">47</span>
+        <span class="sc-label">总计</span>
+      </div>
+      <div class="stat-card">
+        <span class="sc-val good">36</span>
+        <span class="sc-label">indexed</span>
+      </div>
+      <div class="stat-card">
+        <span class="sc-val gold">9</span>
+        <span class="sc-label">pending</span>
+      </div>
+      <div class="stat-card">
+        <span class="sc-val danger">2</span>
+        <span class="sc-label">failed</span>
+      </div>
+    </div>
+
+    <div class="tbl-wrap" data-contract="GET /api/cognitive/conflict-center/outbox" data-phase="1">
+      <table>
+        <thead>
+          <tr>
+            <th>claim_id</th>
+            <th>kb_id</th>
+            <th>status</th>
+            <th>attempts</th>
+            <th>updated_at</th>
+            <th>actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="mono">claim_0821</td>
+            <td class="mono">kb-sales-experience</td>
+            <td><span class="status-indexed">indexed</span></td>
+            <td>1</td>
+            <td>06-27 14:32</td>
+            <td><button class="btn btn-secondary btn-sm" onclick="alert('claim_0821\n状态: indexed\nkb: kb-sales-experience\ndoc_id: doc-0821\n写入 2026-06-27 14:32')">查看</button></td>
+          </tr>
+          <tr>
+            <td class="mono">claim_0819</td>
+            <td class="mono">kb-sales-experience</td>
+            <td><span class="status-indexed">indexed</span></td>
+            <td>1</td>
+            <td>06-27 11:08</td>
+            <td><button class="btn btn-secondary btn-sm" onclick="alert('claim_0819\n状态: indexed\nkb: kb-sales-experience\ndoc_id: doc-0819\n写入 2026-06-27 11:08')">查看</button></td>
+          </tr>
+          <tr>
+            <td class="mono">claim_0815</td>
+            <td class="mono">kb-okf-templates</td>
+            <td><span class="status-pending">pending</span></td>
+            <td>0</td>
+            <td>06-28 09:00</td>
+            <td><button class="btn btn-secondary btn-sm" onclick="alert('取消写入\nclaim_0815 → cancelled\n不再写入 rag-kms')">取消</button></td>
+          </tr>
+          <tr>
+            <td class="mono">claim_0812</td>
+            <td class="mono">kb-sales-experience</td>
+            <td><span class="status-failed-retry">failed_retryable</span></td>
+            <td>3</td>
+            <td>06-28 08:47</td>
+            <td style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><button class="btn btn-secondary btn-sm" onclick="alert('重试 claim_0812\n已达 3/3 次，重置计数器重试\n若再失败升为 failed_terminal')">重试</button><button class="btn btn-secondary btn-sm" onclick="alert('claim_0812 日志\nerror: rag-kms connection timeout\nattempt 3 · 2026-06-28 08:47')">查看日志</button></td>
+          </tr>
+          <tr>
+            <td class="mono">claim_0809</td>
+            <td class="mono">kb-sales-experience</td>
+            <td><span class="status-failed-terminal">failed_terminal</span></td>
+            <td>3</td>
+            <td>06-27 22:15</td>
+            <td><button class="btn btn-secondary btn-sm" onclick="alert('claim_0809 日志\nerror: invalid doc schema — rag-kms rejected\n已达上限，需人工介入修复 claim 结构后重新提交')">查看日志</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">写入由 outbox processor 驱动，<b>failed_retryable</b> 最多重试 3 次；<b>terminal</b> 需人工介入。cancelled 状态由拒绝裁决自动触发，不进入此队列。</div>
+  </div>
+
+  <!-- TAB 3: OKF 模板 -->
+  <div class="tab-pane" id="pane-templates">
+    <div class="pane-head">
+      <div class="pane-head-left">
+        <h2>OKF 模板</h2>
+        <p>OKF 构建器用的 schema 约束模板，存于 rag-kms kb-okf-templates。模板只追加不删除（deprecated 标记），保证历史 claim lineage 可追溯。</p>
+      </div>
+      <div class="pane-head-right">
+        <button class="btn btn-primary" onclick="openNewTemplate()">新建模板</button>
+      </div>
+    </div>
+
+    <div style="font-size:12px;color:#6E6862;margin-bottom:14px">共 4 个模板 · 3 active · 1 deprecated</div>
+
+    <div class="split">
+      <!-- Left: template list -->
+      <div class="split-left" data-contract="GET /api/cognitive/conflict-center/templates" data-phase="1">
+        <div class="tmpl-list">
+          <div class="tmpl-item active" onclick="selectTemplate(this)">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+              <span class="tmpl-name">customer-preference</span>
+              <span class="tmpl-badge tmpl-active">active</span>
+            </div>
+            <div class="tmpl-meta">
+              <span>v1.0.0</span>
+              <span>candidate_type: 客户偏好</span>
+            </div>
+          </div>
+          <div class="tmpl-item" onclick="selectTemplate(this)">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+              <span class="tmpl-name">sales-playbook</span>
+              <span class="tmpl-badge tmpl-active">active</span>
+            </div>
+            <div class="tmpl-meta">
+              <span>v1.1.0</span>
+              <span>candidate_type: 拜访打法</span>
+            </div>
+          </div>
+          <div class="tmpl-item" onclick="selectTemplate(this)">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+              <span class="tmpl-name">rule-candidate</span>
+              <span class="tmpl-badge tmpl-active">active</span>
+            </div>
+            <div class="tmpl-meta">
+              <span>v1.0.0</span>
+              <span>candidate_type: 规则候选</span>
+            </div>
+          </div>
+          <div class="tmpl-item" onclick="selectTemplate(this)">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+              <span class="tmpl-name">schema-gap</span>
+              <span class="tmpl-badge tmpl-deprecated">deprecated</span>
+            </div>
+            <div class="tmpl-meta">
+              <span>v1.0.0</span>
+              <span>candidate_type: 盲区标记</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: template detail -->
+      <div class="split-right" data-contract="GET /api/cognitive/conflict-center/templates/{id}" data-phase="1">
+        <div class="detail-panel">
+          <div class="detail-header">
+            <span class="detail-subject">customer-preference</span>
+            <span class="tmpl-badge tmpl-active" style="font-size:11px;padding:3px 9px">active</span>
+          </div>
+
+          <div class="evidence-box" style="margin-bottom:14px">
+            <div class="ev-row"><span class="ev-key">template_id</span><span class="ev-val" style="font-family:'SF Mono',Menlo,monospace;font-size:11px">okf-template.customer-preference</span></div>
+            <div class="ev-row"><span class="ev-key">template_version</span><span class="ev-val">1.0.0</span></div>
+            <div class="ev-row"><span class="ev-key">candidate_type</span><span class="ev-val">客户偏好</span></div>
+            <div class="ev-row"><span class="ev-key">target_schema</span><span class="ev-val" style="font-family:'SF Mono',Menlo,monospace;font-size:11px">cognitive.customer.preference</span></div>
+          </div>
+
+          <div class="section-label">必填 Slots</div>
+          <div class="slots-row" style="margin-bottom:14px">
+            <span class="slot-tag"><span>subject</span></span>
+            <span class="slot-tag"><span>preference</span></span>
+            <span class="slot-tag"><span>condition</span></span>
+          </div>
+
+          <div class="section-label">负面规则</div>
+          <div class="neg-rules">
+            <div class="neg-rule">不要把个人隐私直接上升为组织知识</div>
+            <div class="neg-rule">不要自创 candidate_type</div>
+          </div>
+
+          <div class="evidence-box" style="margin-bottom:14px">
+            <div class="ev-row"><span class="ev-key">引用次数</span><span class="ev-val">被引用 34 次 · 最近使用 2026-06-27</span></div>
+          </div>
+
+          <div class="section-label">版本历史</div>
+          <div class="version-row" style="margin-bottom:16px">v1.0.0 (current) · created 2026-05-10</div>
+
+          <div class="action-row">
+            <button class="btn btn-secondary" onclick="alert('新建版本\n· 基于 v1.0.0 创建 v1.1.0\n· 旧 claim lineage 保留 template_version=1.0.0 引用\n· 新版本写入 rag-kms，旧版本保留不删')">新建版本</button>
+            <button class="btn btn-danger" onclick="alert('标为 deprecated\n· 模板状态 → deprecated\n· 不从 rag-kms 删除（lineage 可追溯）\n· 不再被 TemplateRetriever 召回')">标为 deprecated</button>
+          </div>
+
+          <div class="lineage-note">模板版本变更不重写旧 claim lineage，旧 claim 保留原 template_version 引用。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- 新建模板 Modal -->
+<div class="modal-overlay" id="modal-new-template">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>新建 OKF 模板</h3>
+      <button class="modal-close" onclick="closeNewTemplate()">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-field">
+        <label class="form-label">Template ID</label>
+        <input class="form-input mono" id="f-template-id" placeholder="okf-template.customer-preference" spellcheck="false">
+        <div class="form-hint">格式：okf-template.&lt;slug&gt;，全局唯一，创建后不可更改</div>
+      </div>
+      <div class="form-field">
+        <label class="form-label">Candidate Type（候选类型名）</label>
+        <input class="form-input" id="f-candidate-type" placeholder="客户偏好">
+        <div class="form-hint">OKF claim 里的 candidate_type 值，用中文业务术语命名</div>
+      </div>
+      <div class="form-field">
+        <label class="form-label">Target Schema</label>
+        <input class="form-input mono" id="f-target-schema" placeholder="cognitive.customer.preference">
+        <div class="form-hint">引用知识建模里的对象 schema 路径</div>
+      </div>
+      <div>
+        <div class="dyn-section-label">
+          <span>Required Slots（必填槽位）</span>
+          <button class="btn btn-secondary btn-sm" onclick="addSlot()">+ 添加槽位</button>
+        </div>
+        <div class="dyn-list" id="slots-list">
+          <div class="dyn-item">
+            <input class="form-input mono" placeholder="subject" value="subject">
+            <button class="dyn-remove" onclick="removeDynItem(this)">移除</button>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="dyn-section-label">
+          <span>Negative Rules（负面规则）</span>
+          <button class="btn btn-secondary btn-sm" onclick="addNegRule()">+ 添加规则</button>
+        </div>
+        <div class="dyn-list" id="negrules-list">
+          <div class="dyn-item">
+            <input class="form-input" placeholder="不要把个人隐私直接上升为组织知识">
+            <button class="dyn-remove" onclick="removeDynItem(this)">移除</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-secondary" onclick="closeNewTemplate()">取消</button>
+      <button class="btn btn-primary" onclick="submitNewTemplate()" data-contract="POST /api/cognitive/conflict-center/templates" data-phase="1">创建模板</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function escapeConflictContext(value){return String(value||'—').replace(/[&<>"']/g,function(char){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]})}
+function resolveConflictContext(){var params=new URLSearchParams(location.search),fixture=params.get('fixture')||'',queueId=params.get('queue_id')||'',revision=params.get('queue_revision')||'',title=document.getElementById('conflictContextTitle'),message=document.getElementById('conflictContextMessage'),keys=document.getElementById('conflictContextKeys');if(fixture==='conflict-review-demo'){document.body.className='conflict-context-fixture';document.title='[UX 样例] 冲突裁决 — Cognitive';return}document.body.className='conflict-context-missing';keys.innerHTML='<span>queue_id: '+escapeConflictContext(queueId)+'</span><span>queue_revision: '+escapeConflictContext(revision)+'</span>';if(fixture){title.textContent='未知的 UX 样例';message.textContent='fixture 未在冲突中心注册，页面不会加载其他演示裁决。'}else if(queueId){title.textContent='未找到裁决队列快照';message.textContent='队列标识已接收，但静态原型没有解析到 Claim、匹配结果与模板版本，因此不会展示固定的 57 条数据。'}else{title.textContent='缺少裁决队列上下文';message.textContent='请从工程待办或候选审查进入，并携带 queue_id 与 queue_revision，确保裁决期间证据和匹配结果不漂移。'}}
+resolveConflictContext();
+function switchTab(key) {
+  // Update tab buttons
+  document.querySelectorAll('.tab-btn').forEach(function(btn) {
+    btn.classList.remove('active');
+  });
+  // Find matching button by onclick attribute pattern
+  document.querySelectorAll('.tab-btn').forEach(function(btn) {
+    var fn = btn.getAttribute('onclick') || '';
+    if (fn.indexOf("'" + key + "'") !== -1) {
+      btn.classList.add('active');
+    }
+  });
+  // Update panes
+  document.querySelectorAll('.tab-pane').forEach(function(pane) {
+    pane.classList.remove('active');
+  });
+  var target = document.getElementById('pane-' + key);
+  if (target) target.classList.add('active');
+}
+
+function selectIntake(el) {
+  document.querySelectorAll('#pane-adjudication .intake-item').forEach(function(item) {
+    item.classList.remove('active');
+  });
+  el.classList.add('active');
+  var verdict = el.getAttribute('data-verdict') || 'hit';
+  document.querySelectorAll('.verdict-block').forEach(function(b){ b.style.display='none'; });
+  var target = document.getElementById('verdict-' + verdict);
+  if (target) target.style.display = 'block';
+}
+
+function selectTemplate(el) {
+  document.querySelectorAll('#pane-templates .tmpl-item').forEach(function(item) {
+    item.classList.remove('active');
+  });
+  el.classList.add('active');
+}
+
+function openNewTemplate() {
+  document.getElementById('modal-new-template').classList.add('open');
+}
+function closeNewTemplate() {
+  document.getElementById('modal-new-template').classList.remove('open');
+}
+// Close on overlay click
+document.getElementById('modal-new-template').addEventListener('click', function(e) {
+  if (e.target === this) closeNewTemplate();
+});
+
+function addSlot() {
+  var list = document.getElementById('slots-list');
+  var item = document.createElement('div');
+  item.className = 'dyn-item';
+  item.innerHTML = '<input class="form-input mono" placeholder="slot_name"><button class="dyn-remove" onclick="removeDynItem(this)">移除</button>';
+  list.appendChild(item);
+  item.querySelector('input').focus();
+}
+
+function addNegRule() {
+  var list = document.getElementById('negrules-list');
+  var item = document.createElement('div');
+  item.className = 'dyn-item';
+  item.innerHTML = '<input class="form-input" placeholder="不要..."><button class="dyn-remove" onclick="removeDynItem(this)">移除</button>';
+  list.appendChild(item);
+  item.querySelector('input').focus();
+}
+
+function removeDynItem(btn) {
+  var list = btn.parentElement.parentElement;
+  if (list.children.length <= 1) {
+    alert('至少保留一项');
+    return;
+  }
+  btn.parentElement.remove();
+}
+
+function submitNewTemplate() {
+  var tid = document.getElementById('f-template-id').value.trim();
+  var ct  = document.getElementById('f-candidate-type').value.trim();
+  var ts  = document.getElementById('f-target-schema').value.trim();
+  if (!tid || !ct || !ts) {
+    alert('Template ID、Candidate Type、Target Schema 为必填项');
+    return;
+  }
+  if (!tid.startsWith('okf-template.')) {
+    alert('Template ID 格式错误\n必须以 okf-template. 开头\n例：okf-template.customer-preference');
+    return;
+  }
+  var slots = Array.from(document.querySelectorAll('#slots-list .dyn-item input'))
+    .map(function(i){ return i.value.trim(); }).filter(Boolean);
+  var rules = Array.from(document.querySelectorAll('#negrules-list .dyn-item input'))
+    .map(function(i){ return i.value.trim(); }).filter(Boolean);
+  closeNewTemplate();
+  alert('模板已创建\n\ntemplate_id: ' + tid + '\ncandidate_type: ' + ct + '\ntarget_schema: ' + ts +
+    '\nrequired_slots: ' + slots.join(', ') +
+    '\nnegative_rules: ' + rules.length + ' 条\n\n→ 写入 rag-kms kb-okf-templates（异步）');
+}
+
+function setVerdict(v, btn) {
+  document.querySelectorAll('.verdict-block').forEach(function(el){ el.style.display='none'; });
+  document.getElementById('verdict-'+v).style.display='block';
+  document.querySelectorAll('.verdict-demo-btn').forEach(function(b){
+    b.style.borderColor='var(--line)'; b.style.background='var(--card)'; b.style.color='var(--muted)';
+  });
+  btn.style.borderColor='var(--graph)'; btn.style.background='rgba(181,122,78,.12)'; btn.style.color='var(--graph)';
+}
+function toggleWeak() {
+  var el = document.getElementById('weakItems');
+  var btn = document.getElementById('weakToggleBtn');
+  var open = el.style.display !== 'none';
+  el.style.display = open ? 'none' : 'block';
+  btn.textContent = open ? '▸ 疑似相关 3 条（弱关联，供参考）' : '▾ 疑似相关 3 条（弱关联，供参考）';
+}
+</script>
+</body>
+</html>

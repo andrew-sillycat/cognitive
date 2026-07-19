@@ -5,7 +5,7 @@
 
 export default {
   // ==================== App Info ====================
-  'App Name': 'DinTal Client',
+  'App Name': 'Cognitive',
   'App Slogan': 'AI-powered Enterprise Collaboration Platform',
 
   // ==================== Common Actions ====================

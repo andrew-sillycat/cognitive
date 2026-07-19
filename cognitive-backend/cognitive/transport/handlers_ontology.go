@@ -46,7 +46,7 @@ func (s *server) handleOntologyModelPackActive(w http.ResponseWriter, r *http.Re
 			items = append(items, ontologyTypeView{Key: key, Label: label, Properties: props})
 		}
 		sort.Slice(items, func(i, j int) bool { return items[i].Key < items[j].Key })
-		writeJSON(w, map[string]any{"items": items})
+		writeJSON(w, map[string]any{"snapshot": ontologySnapshotView{Domain: model.Domain, Version: model.Version}, "items": items})
 
 	case "relations":
 		items := make([]ontologyRelationView, 0, len(model.Relations))
@@ -63,11 +63,16 @@ func (s *server) handleOntologyModelPackActive(w http.ResponseWriter, r *http.Re
 			})
 		}
 		sort.Slice(items, func(i, j int) bool { return items[i].Key < items[j].Key })
-		writeJSON(w, map[string]any{"items": items})
+		writeJSON(w, map[string]any{"snapshot": ontologySnapshotView{Domain: model.Domain, Version: model.Version}, "items": items})
 
 	default:
 		http.NotFound(w, r)
 	}
+}
+
+type ontologySnapshotView struct {
+	Domain  string `json:"domain"`
+	Version string `json:"version"`
 }
 
 // ontologyTypeView 对象类型投影（简单入图选映射目标）。

@@ -1,0 +1,4 @@
+# Restricted source evidence and complete extraction outputs remain local.
+samples/_local/originals/
+samples/_local/runs/
+

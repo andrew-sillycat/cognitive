@@ -1,18 +1,12 @@
-// Package pipeline 是「本体成图」的算子链调度引擎。
+// Package pipeline 是「本体成图」的定义、校验与算子执行内核。
 //
-// 两个页面（元数据采集 / 数据入图）共用本引擎：采集页定义/运行 Extract 算子（落
-// dataset），入图页接着串 Join→Map→Load。底层只有这一套调度。
+// 设计面使用版本化 Operator Registry + typed DAG：FDE 可以移动、增删、配置和连接
+// 已发布算子，但不能嵌入任意脚本或引用未注册实现；Definition 发布前必须通过端口、
+// 无环、质量写闸和当前本体目标校验。
 //
-// 设计依据：architecture/40-task-packs/active/cognitive-center/
-//   knowledge-graph-detail-struct.html（算子链 UX）
-//
-// 受约束的形状（写死，不开放配置——一旦可配就退化成 Airflow/Dify）：
-//   - 线性左→右，无分支、无回环
-//   - Join 是唯一汇合点
-//   - 只 Load 碰身份（按 PK 判实例）；其余算子吃行吐行不碰身份
-//   - 不开放自定义算子、不写脚本
-//
-// 公共的是「算子积木 + Operator 接口」；不公共的是「随便拼拓扑」。
+// Chain 是当前可执行的受约束线性 profile（Extract→Join/Transform→Map→Load）。
+// Definition 比 Chain 多表达多源汇合、质量门禁和隔离分支；后续由编译器把可执行子图
+// 编译为执行计划。两者边界明确，不再让前端固定拓扑冒充引擎约束。
 package pipeline
 
 import "context"

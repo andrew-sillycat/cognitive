@@ -1,7 +1,10 @@
 // Package skill 实现业务能力（GraphSkill）运行时 — 结构化推理执行单元。
 package skill
 
-import "time"
+import (
+	"context"
+	"time"
+)
 
 // SkillPack 业务能力规格 — 从 YAML 加载，定义一个可执行的业务能力。
 type SkillPack struct {
@@ -11,16 +14,31 @@ type SkillPack struct {
 	Description string        `yaml:"description"`
 	Triggers    []string      `yaml:"triggers"`
 	Input       SkillInput    `yaml:"input"`
-	Steps       []SkillStep   `yaml:"steps"`
+	Runtime     SkillRuntime  `yaml:"runtime,omitempty"`
+	Steps       []SkillStep   `yaml:"steps,omitempty"`
 	Output      SkillOutput   `yaml:"output"`
-	Evidence    string        `yaml:"evidence"`   // "required" | "optional"
+	Evidence    string        `yaml:"evidence"` // "required" | "optional"
 	Governance  GovernanceDef `yaml:"governance"`
 }
 
 // SkillInput 技能输入要求
 type SkillInput struct {
-	Target  SkillTargetDef   `yaml:"target"`
-	Context []ContextRelDef  `yaml:"context,omitempty"`
+	Target  SkillTargetDef             `yaml:"target"`
+	Payload map[string]PayloadFieldDef `yaml:"payload,omitempty"`
+	Context []ContextRelDef            `yaml:"context,omitempty"`
+}
+
+type PayloadFieldDef struct {
+	Type     string `yaml:"type"`
+	Required bool   `yaml:"required,omitempty"`
+}
+
+// SkillRuntime delegates a whole Skill to a registered deterministic handler.
+// Operations are descriptive sub-operations exposed for inspection and trace.
+type SkillRuntime struct {
+	Handler    string   `yaml:"handler,omitempty"`
+	Operations []string `yaml:"operations,omitempty"`
+	Invocation string   `yaml:"invocation,omitempty"` // empty/intent | explicit
 }
 
 // SkillTargetDef 目标对象声明
@@ -37,10 +55,10 @@ type ContextRelDef struct {
 // SkillStep 执行步骤
 type SkillStep struct {
 	ID        string         `yaml:"id"`
-	Type      string         `yaml:"type"`       // "oag_query" | "logic_eval" | "llm_eval"
+	Type      string         `yaml:"type"` // "oag_query" | "logic_eval" | "llm_eval"
 	Query     map[string]any `yaml:"query,omitempty"`
 	LogicRef  string         `yaml:"logic_ref,omitempty"`
-	Prompt    string         `yaml:"prompt,omitempty"`    // llm_eval 的推理提示词
+	Prompt    string         `yaml:"prompt,omitempty"` // llm_eval 的推理提示词
 	InputRefs []string       `yaml:"input_refs,omitempty"`
 }
 
@@ -71,15 +89,36 @@ type SkillTarget struct {
 	EntityType string
 }
 
+type SkillExecutionRequest struct {
+	Target  SkillTarget
+	Payload map[string]any
+}
+
+type NativeHandlerRequest struct {
+	SkillID string
+	Target  SkillTarget
+	Payload map[string]any
+}
+
+type NativeHandlerResult struct {
+	Output   map[string]any
+	Evidence []EvidenceItem
+	Steps    []StepTrace
+}
+
+type NativeHandler interface {
+	Execute(ctx context.Context, request NativeHandlerRequest) (*NativeHandlerResult, error)
+}
+
 // SkillResult 技能执行结果
 type SkillResult struct {
-	SkillID    string            `json:"skill_id"`
-	Target     SkillTarget       `json:"target"`
-	Output     map[string]any    `json:"output"`
-	Evidence   []EvidenceItem    `json:"evidence"`
-	Governance GovernanceState   `json:"governance"`
-	Steps      []StepTrace       `json:"steps"`
-	ExecutedAt time.Time         `json:"executed_at"`
+	SkillID    string          `json:"skill_id"`
+	Target     SkillTarget     `json:"target"`
+	Output     map[string]any  `json:"output"`
+	Evidence   []EvidenceItem  `json:"evidence"`
+	Governance GovernanceState `json:"governance"`
+	Steps      []StepTrace     `json:"steps"`
+	ExecutedAt time.Time       `json:"executed_at"`
 }
 
 // EvidenceItem 证据条目 — 关联到具体执行步骤的数据来源。

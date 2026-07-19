@@ -137,3 +137,20 @@ func TestReplaceDynamic(t *testing.T) {
 		t.Fatal("dynamic tool should be gone after replace")
 	}
 }
+
+func TestRegistryTools_ReturnsStablePublicSnapshotWithoutHandlers(t *testing.T) {
+	reg := newRegistry()
+	reg.addStatic(Tool{Name: "zeta", InputSchema: json.RawMessage(`{}`)}, func(context.Context, json.RawMessage) ToolResult { return ToolResult{} })
+	reg.ReplaceDynamic([]Tool{{Name: "alpha", InputSchema: json.RawMessage(`{}`)}}, map[string]ToolHandler{
+		"alpha": func(context.Context, json.RawMessage) ToolResult { return ToolResult{} },
+	})
+	tools := reg.Tools()
+	if len(tools) != 2 || tools[0].Name != "alpha" || tools[1].Name != "zeta" {
+		t.Fatalf("unexpected tool snapshot: %#v", tools)
+	}
+	tools[0].Name = "mutated"
+	again := reg.Tools()
+	if again[0].Name != "alpha" {
+		t.Fatalf("public snapshot mutated registry: %#v", again)
+	}
+}

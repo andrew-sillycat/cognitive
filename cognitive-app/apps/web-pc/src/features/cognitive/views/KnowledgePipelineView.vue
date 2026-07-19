@@ -35,16 +35,16 @@
             <div class="cfm-stat-v purple">{{ stats.total }}</div>
           </div>
           <div class="cfm-stat">
-            <div class="cfm-stat-k">≥0.9 建议自动入图</div>
-            <div class="cfm-stat-v good">{{ stats.auto_accept }}</div>
-          </div>
-          <div class="cfm-stat">
             <div class="cfm-stat-k">待人裁</div>
             <div class="cfm-stat-v gap">{{ stats.pending }}</div>
           </div>
           <div class="cfm-stat">
-            <div class="cfm-stat-k">已确认 / 已驳回</div>
-            <div class="cfm-stat-v split"><b class="ok">{{ stats.confirmed }}</b> / <b class="no">{{ stats.rejected }}</b></div>
+            <div class="cfm-stat-k">已确认</div>
+            <div class="cfm-stat-v good">{{ stats.confirmed }}</div>
+          </div>
+          <div class="cfm-stat">
+            <div class="cfm-stat-k">已驳回 / 质量隔离</div>
+            <div class="cfm-stat-v no">{{ stats.rejected }}</div>
           </div>
         </div>
 
@@ -85,10 +85,14 @@
                   </template>
                 </div>
                 <div v-if="cand.evidence_span" class="cfm-ev"><b>证据</b> {{ cand.evidence_span }}</div>
+                <div v-if="cand.quality_issue" class="cfm-ev quality"><b>质量隔离</b> {{ cand.quality_issue }}</div>
               </div>
               <div class="cfm-side">
                 <span :class="['cfm-conf', confClass(cand.confidence)]">{{ cand.confidence }}</span>
-                <template v-if="cand.verdict === 'confirmed'">
+                <template v-if="cand.quality_issue">
+                  <span class="cfm-verdict no">质量门禁未通过</span>
+                </template>
+                <template v-else-if="cand.verdict === 'confirmed'">
                   <span class="cfm-verdict ok">✓ 已入图</span>
                 </template>
                 <template v-else-if="cand.verdict === 'rejected'">
@@ -232,6 +236,7 @@ interface Candidate {
   confidence: number
   evidence_span?: string
   detail_url?: string
+  quality_issue?: string
   verdict: Verdict
 }
 
@@ -281,12 +286,8 @@ function loadAll() {
 }
 
 async function decide(id: string, verdict: 'confirmed' | 'rejected') {
-  await requestJsonWithMethod<unknown>(`/api/knowledge-evolution/into-graph/candidates/${encodeURIComponent(id)}/decide`, 'POST', { verdict })
-  const items = candidatesResult.value.data?.items
-  if (items) {
-    const cand = items.find(c => c.id === id)
-    if (cand) cand.verdict = verdict
-  }
+  const result = await requestJsonWithMethod<unknown>(`/api/knowledge-evolution/into-graph/candidates/${encodeURIComponent(id)}/decide`, 'POST', { verdict })
+  if (result.state === BackendStateEnum.Ready) loadAll()
 }
 
 // ── 修正弹窗 ──
@@ -314,13 +315,15 @@ async function submitFix() {
   if (!fixTarget.value) return
   const reason = fixOther.value.trim() || fixReason.value
   if (!reason) return
-  await requestJsonWithMethod<unknown>(
+  const result = await requestJsonWithMethod<unknown>(
     `/api/knowledge-evolution/into-graph/candidates/${encodeURIComponent(fixTarget.value.id)}/decide`,
     'POST',
     { verdict: 'rejected', reason }
   )
-  fixTarget.value.verdict = 'rejected'
-  fixModalVisible.value = false
+  if (result.state === BackendStateEnum.Ready) {
+    fixModalVisible.value = false
+    loadAll()
+  }
 }
 
 onMounted(loadAll)
@@ -428,6 +431,7 @@ onMounted(loadAll)
   &.purple { color: #A89B8C; }
   &.good { color: var(--good); }
   &.gap { color: var(--gap); }
+  &.no { color: var(--danger); }
   &.split { font-size: 18px; }
   &.split .ok { color: var(--good); }
   &.split .no { color: var(--danger); }
@@ -543,6 +547,9 @@ onMounted(loadAll)
   border-left: 2px solid rgba(168, 155, 140, 0.4);
 
   b { color: var(--ink); }
+
+  &.quality { border-left-color: var(--danger); background: rgba(199, 107, 91, .06); }
+  &.quality b { color: var(--danger); }
 }
 
 .cfm-side {

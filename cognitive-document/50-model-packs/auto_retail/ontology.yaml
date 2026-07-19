@@ -1,0 +1,361 @@
+version: "1.0"
+domain: auto_retail
+description: 汽车零售行业本体模型
+
+entity_types:
+  VehicleTrim:
+    description: 车型配置（品牌-车系-年款-配置级别）
+    identity_fields:
+      - brand
+      - model_series
+      - year
+      - trim_name
+    properties:
+      brand:
+        type: string
+        required: true
+        description: 品牌名称
+      model_series:
+        type: string
+        required: true
+        description: 车系名称
+      year:
+        type: integer
+        required: true
+        validation:
+          min: 2000
+          max: 2030
+      trim_name:
+        type: string
+        required: true
+        description: 配置名称
+      guide_price:
+        type: float
+        required: true
+        description: 厂商指导价（万元）
+        validation:
+          min: 1.0
+          max: 500.0
+      actual_price_low:
+        type: float
+        description: 实际成交价下限（万元）
+      actual_price_high:
+        type: float
+        description: 实际成交价上限（万元）
+      engine_type:
+        type: string
+        description: 动力类型（燃油/纯电/插混/增程）
+      body_type:
+        type: string
+        description: 车身类型（轿车/SUV/MPV/皮卡）
+      color_options:
+        type: list
+        description: 可选颜色列表
+      wheelbase_mm:
+        type: integer
+        description: 轴距（毫米）
+      status:
+        type: string
+        description: 在售状态（在售/停售/预售）
+
+      exterior_photos:
+        type: asset_set
+        description: 车型外观图片集
+        carrier: ref
+        shape: object_ref
+        supply:
+          kind: sourced
+        asset_meta:
+          media_type: image
+          sub_properties:
+            - key: front_45
+              label: 前45°
+              description: 左前方45°角全车照
+              required: true
+            - key: front
+              label: 正前方
+              description: 正前方车头特写
+              required: true
+            - key: side
+              label: 正侧面
+              description: 车身侧面全景
+              required: true
+            - key: rear_45
+              label: 后45°
+              description: 右后方45°角全车照
+              required: true
+            - key: rear
+              label: 正后方
+              description: 正后方车尾特写
+              required: true
+            - key: wheel
+              label: 轮毂特写
+              description: 轮毂及轮胎细节
+              required: false
+            - key: detail
+              label: 细节特写
+              description: 车标/大灯/格栅等细节
+              required: false
+          convention:
+            path_pattern: /{entity_type}/{instance_id}/exterior/
+            file_pattern: "{key}.{ext}"
+            max_files_per_key: 3
+            max_file_size: 20MB
+            accepted_formats: [jpg, png, webp]
+
+      interior_photos:
+        type: asset_set
+        description: 车型内饰图片集
+        carrier: ref
+        shape: object_ref
+        supply:
+          kind: sourced
+        asset_meta:
+          media_type: image
+          sub_properties:
+            - key: dashboard
+              label: 中控台
+              description: 中控台全景
+              required: true
+            - key: steering
+              label: 方向盘
+              description: 方向盘及仪表盘
+              required: true
+            - key: seats_front
+              label: 前排座椅
+              description: 前排座椅全景
+              required: true
+            - key: seats_rear
+              label: 后排座椅
+              description: 后排空间及座椅
+              required: true
+            - key: trunk
+              label: 后备箱
+              description: 后备箱空间
+              required: false
+            - key: screen
+              label: 中控屏
+              description: 中控屏幕及车机系统
+              required: false
+            - key: detail
+              label: 内饰细节
+              description: 材质/做工/按键细节
+              required: false
+          convention:
+            path_pattern: /{entity_type}/{instance_id}/interior/
+            file_pattern: "{key}.{ext}"
+            max_files_per_key: 3
+            max_file_size: 20MB
+            accepted_formats: [jpg, png, webp]
+
+    sources:
+      - type: api
+        pipeline: api_extract
+        config:
+          base_url: "https://api.example.com/vehicles"
+      - type: web
+        pipeline: playwright_extract
+        config:
+          start_url: "https://www.autohome.com.cn"
+          selectors:
+            brand: ".brand-name"
+            price: ".price-value"
+
+    freshness:
+      guide_price:
+        interval: 7d
+        priority: high
+      actual_price_low:
+        interval: 1d
+        priority: critical
+      actual_price_high:
+        interval: 1d
+        priority: critical
+      status:
+        interval: 30d
+        priority: low
+
+    storage:
+      primary: registry
+      attachments: obs
+
+    conflict_strategy: latest_wins
+
+  VehicleRecall:
+    description: 汽车召回公告
+    identity_fields:
+      - recall_id
+    properties:
+      recall_id:
+        type: string
+        required: true
+        description: 召回公告编号
+      brand:
+        type: string
+        required: true
+        description: 品牌名称
+      model:
+        type: string
+        required: true
+        description: 车型名称
+      affected_count:
+        type: integer
+        required: true
+        description: 涉及车辆数量
+        validation:
+          min: 1
+      reason:
+        type: string
+        required: true
+        description: 召回原因
+      recall_date:
+        type: string
+        required: true
+        description: 召回日期 (YYYY-MM-DD)
+    sources:
+      - type: web-static
+        pipeline: css_extract
+        config:
+          base_url: "https://www.samr.gov.cn"
+    freshness:
+      recall_date:
+        interval: 6h
+        priority: high
+    storage:
+      primary: registry
+      attachments: obs
+    conflict_strategy: latest_wins
+
+# --- 意图识别配置 ---
+intent_hints:
+  min_confidence: 0.6
+  operation_keys:
+    # 行业特定操作词（覆盖或扩展默认 13 个通用词）
+    # 格式: "触发词": "操作类型"
+    # 操作类型: lookup / compare / list / filter / traverse / invoke
+    # "落地价": "lookup"
+    # "哪个划算": "compare"
+  constraint_patterns:
+    # 行业特定约束正则
+    - '(\d+)\s*万(?:以内|左右|以下)'
+    - '(\d+)\s*[~\-到]\s*(\d+)\s*万'
+    - '(20[12]\d)\s*年'
+  intents:
+    - name: compare_vehicle
+      description: 对比车型参数或价格
+      entity_types: [VehicleTrim]
+      keywords: [对比, 比较, 差异, PK]
+      operations: [compare]
+      gap_on_failure: ReasoningGap
+    - name: search_vehicle
+      description: 查询车型或品牌信息
+      entity_types: [VehicleTrim, VehicleRecall]
+      keywords: [查询, 查找, 搜索]
+      operations: [lookup]
+    - name: list_vehicles
+      description: 列出符合条件的车型
+      entity_types: [VehicleTrim]
+      keywords: [有哪些, 列出, 推荐]
+      operations: [list, filter]
+
+# --- 业务能力声明 ---
+capabilities:
+  - id: vehicle_asset_supplement
+    name: 车型资产补充
+    alias: 车型资产补充
+    natural_language_definition: |
+      当车型实体的图片资产集（外观/内饰）存在必需但未填充的子项时，
+      引导 FDE 查看缺口、上传分类、提交审核，完成资产补全。
+
+    activation:
+      trigger_event: asset_coverage_gap_detected
+      conditions:
+        - entity: VehicleTrim
+          property_match:
+            exterior_photos: "has_required_unfilled"
+        - entity: VehicleTrim
+          property_match:
+            interior_photos: "has_required_unfilled"
+      routing_priority: 80
+      conflicts_with: []
+
+    participants:
+      primary: VehicleTrim
+      related:
+        - entity: VehicleTrim
+          role: asset_constraint_source
+        - entity: VehicleTrim
+          role: execution_artifact
+          created_by_capability: true
+
+    context_view:
+      include:
+        VehicleTrim:
+          - brand
+          - model_series
+          - year
+          - trim_name
+          - exterior_photos
+          - interior_photos
+      exclude:
+        VehicleTrim: []
+      computed:
+        - key: missing_slots
+          type: array
+          description: 当前缺失的必需子属性列表（从 asset_coverage API 获取）
+        - key: coverage_summary
+          type: string
+          description: "外观 3/7, 内饰 1/7"
+      pii_policy: omit
+
+    action_contracts:
+      - action: query_asset_coverage
+        verdict: allowed
+        evidence_on_execute: [coverage_snapshot]
+
+      - action: upload_asset_file
+        verdict: allowed
+        preconditions:
+          - field: sub_key
+            operator: in
+            value: defined_sub_properties
+          - field: mime_type
+            operator: in
+            value: accepted_formats
+        on_precondition_fail: reject
+        evidence_on_execute: [file_record, classification_record]
+
+      - action: submit_asset_for_review
+        verdict: approval_required
+        approver: data_architect
+        evidence_on_execute: [submission_record]
+        approval_evidence: [approval_record]
+
+      - action: modify_asset_metadata
+        verdict: hard_block
+        reason: FDE 不能修改已审批通过的资产元数据
+
+    evidence_spec:
+      on_activation:
+        - coverage_gap_snapshot
+      on_ai_recommendation:
+        - classification_suggestion
+        - confidence_score
+      on_completion:
+        - updated_coverage_snapshot
+        - all_required_filled_confirmation
+      on_failure:
+        - upload_error_record
+        - rejection_reason
+
+    learning:
+      on_human_override:
+        capture_as: experience
+        fields: [sub_key_attempted, corrected_sub_key, correction_reason]
+        escalation_path: classification_model_retrain
+      on_failure:
+        capture_as: experience
+        fields: [failure_type, root_cause, resolution_action]
+      on_repeated_pattern:
+        threshold: 18
+        action: generate_rule_candidate

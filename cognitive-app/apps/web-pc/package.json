@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "DinTal AI Web PC Version",
+  "description": "Cognitive 知识工作台 Web PC",
   "scripts": {
     "dev": "vite --mode dev",
     "sit": "vite --mode sit",

@@ -1,0 +1,6 @@
+{"source_id":"report-2021-annual","analysis_year":2021,"indicator_count":40,"method_observations":["annual_target","prior_year","ten_industries","weak_links","key_enterprises"],"mapping_state":"partial","data_classification":"sanitized"}
+{"source_id":"report-2022-annual","analysis_year":2022,"indicator_count":41,"method_observations":["annual_target","completion","month_1_9","city","pulling_coefficient"],"mapping_state":"partial","data_classification":"sanitized"}
+{"source_id":"report-2024-m05","analysis_year":2024,"indicator_count":39,"method_observations":["half_year_target","current_period","previous_month","quarter","city","pulling_coefficient"],"mapping_state":"mapped","data_classification":"sanitized"}
+{"source_id":"report-2025-m09","analysis_year":2025,"indicator_count":39,"method_observations":["previous_period","quarter","city","contribution","attribution"],"mapping_state":"mapped","data_classification":"sanitized"}
+{"source_id":"report-2025-m03-docx","analysis_year":2025,"indicator_count":39,"method_observations":["target","current_period","previous_period","city","pulling_coefficient"],"mapping_state":"mapped","data_classification":"sanitized"}
+

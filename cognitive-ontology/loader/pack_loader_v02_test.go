@@ -1,13 +1,14 @@
 package loader
 
 import (
+	"path/filepath"
 	"testing"
 
 	"dintal.io/ontology/schema"
 )
 
 func TestLoadPackFutianV02(t *testing.T) {
-	packPath := "/Users/andredw/workspace/dintal-document/architecture/50-model-packs/futian-oa-drafting-v0.2"
+	packPath := filepath.Join("..", "..", "cognitive-backend", "model_packs", "futian-oa-drafting-v0.2")
 	pack, err := LoadPack(packPath)
 	if err != nil {
 		t.Fatalf("LoadPack: %v", err)

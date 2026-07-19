@@ -1,0 +1,18 @@
+.ux-context-pending > :not(.ux-context-gate){display:none!important}
+.ux-context-gate{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:28px;background:#f7f4ef;color:#2e2e2e;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.ux-context-card{width:min(660px,100%);padding:30px;border:1px solid #ddd5cc;border-radius:18px;background:#fffefc;box-shadow:0 24px 70px rgba(58,45,35,.12)}
+.ux-context-kicker{display:block;color:#9b6a43;font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+.ux-context-title{margin:9px 0 7px;color:#2e2e2e;font-size:24px;line-height:1.2}
+.ux-context-copy{margin:0;color:#746d66;font-size:12px;line-height:1.7}
+.ux-context-contract{display:grid;grid-template-columns:150px minmax(0,1fr);margin:20px 0;border:1px solid #e6dfd7;border-radius:10px;overflow:hidden}
+.ux-context-contract span,.ux-context-contract code{padding:9px 11px;border-top:1px solid #eee8e1;font-size:10px}
+.ux-context-contract span:nth-child(1),.ux-context-contract code:nth-child(2){border-top:0}
+.ux-context-contract span{color:#8a827a;background:#f5f1ec}
+.ux-context-contract code{color:#39332e;background:#fff;font-family:"SFMono-Regular",Consolas,monospace;word-break:break-all}
+.ux-context-actions{display:flex;gap:8px;flex-wrap:wrap}
+.ux-context-actions a{padding:8px 11px;border:1px solid #d8c4b2;border-radius:8px;color:#9b6238;background:#fff9f3;text-decoration:none;font-size:10px;font-weight:850}
+.ux-context-actions a.secondary{border-color:#ded7d0;color:#706961;background:#fff}
+.ux-fixture-banner{display:flex;align-items:flex-start;gap:8px;margin:10px 14px 12px;padding:8px 10px;border:1px solid #e1c8ae;border-radius:9px;background:#fff6ea;color:#8c5b31;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-size:10px;font-weight:800;line-height:1.5}
+.ux-fixture-banner b{letter-spacing:.08em;white-space:nowrap}
+.ux-fixture-banner code{margin-left:auto;color:#6d6259;font:9px "SFMono-Regular",Consolas,monospace;white-space:nowrap}
+@media(max-width:640px){.ux-context-contract{grid-template-columns:1fr}.ux-context-contract span,.ux-context-contract code{border-top:1px solid #eee8e1}.ux-fixture-banner{margin:8px;flex-wrap:wrap}.ux-fixture-banner code{width:100%;margin-left:0}}

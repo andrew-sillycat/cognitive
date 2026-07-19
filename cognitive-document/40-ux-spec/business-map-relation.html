@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>业务版图 · 关系 — Cognitive</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}body{min-height:100vh;background:#FAF9F6;background-image:radial-gradient(circle at 14% 8%, rgba(181,122,78,.10), transparent 30%),radial-gradient(circle at 82% 2%, rgba(166,106,46,.08), transparent 32%);color:#2E2E2E;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.g-sidebar{position:fixed;top:0;left:0;bottom:0;width:180px;background:#FAF9F6;border-right:1px solid #FFFFFF;color:#2E2E2E;padding-top:16px;z-index:10}.brand{padding:0 16px 16px;font-weight:700;color:#2E2E2E}.g-item{display:flex;align-items:center;gap:12px;margin:2px 8px;padding:10px 12px;border-radius:10px;color:#6E6862;text-decoration:none;font-size:13px;font-weight:600}.g-item:hover{color:#2E2E2E;background:#FFFFFF}.g-item.active{background:#FFFFFF;color:#B57A4E;border-left:2px solid #B57A4E}.g-icon{width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}.g-label{font-size:13px}.g-section{padding:12px 16px 4px}.g-section-label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#8A847C}
+
+.main{margin-left:180px;min-height:100vh;padding:24px 28px 60px}.title-row{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:20px}h1{font-family:Georgia,serif;font-size:28px;color:#2E2E2E}.map-stats{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:#6E6862}.map-stats span{white-space:nowrap}.map-stats .active{color:#B57A4E;font-weight:700}.map-stats b{color:#B57A4E}
+.filter-row{display:flex;gap:10px;align-items:center;margin-bottom:16px;flex-wrap:wrap}.filter-search,.filter-select{padding:8px 12px;border:1px solid #E5DFD7;border-radius:8px;background:#FFFFFF;color:#2E2E2E;font-size:13px;font-family:inherit}.filter-search{min-width:260px}.filter-action{margin-left:auto;padding:7px 12px;border:1px solid #1d4ed8;border-radius:8px;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#FFFFFF;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit}
+.index-table{width:100%;border-collapse:collapse;font-size:13px;background:#FFFFFF;border-radius:14px;overflow:hidden}th{text-align:left;padding:10px 12px;font-size:11px;color:#8A847C;border-bottom:1px solid #E5DFD7;background:rgba(255,255,255,.02)}td{padding:10px 12px;border-bottom:1px solid #FFFFFF}tr.row{cursor:pointer}tr.row:hover{background:#FFFFFF}tr.row.selected{background:rgba(181,122,78,.08)}.t-name{font-weight:700;color:#B57A4E}.t-alias{color:#8A847C;font-size:11px;margin-left:6px}.tag{font-size:10px;padding:2px 7px;border-radius:99px;background:rgba(255,255,255,.05);color:#6E6862}.tag.mn{background:rgba(166,106,46,.1);color:#A66A2E}.tag.timeline{background:rgba(181,122,78,.08);color:#B57A4E}
+/* Detail panel */
+.rel-detail{margin-top:18px;border:1px solid #E5DFD7;border-radius:16px;background:#FFFFFF;padding:20px 22px;display:none}.rel-detail.show{display:block}
+.detail-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.btn{padding:7px 12px;border:1px solid #E5DFD7;border-radius:8px;background:#FFFFFF;color:#6E6862;font-size:12px;font-family:inherit;cursor:pointer}.btn:hover{border-color:#B57A4E;color:#B57A4E}
+.rel-graph{text-align:center;padding:18px 16px;border:1px solid #FFFFFF;border-radius:12px;background:rgba(181,122,78,.02);margin-bottom:14px}
+.rel-graph-main{font-size:15px;font-weight:700;color:#B57A4E;margin-bottom:4px}
+.rel-graph-sub{font-size:11px;color:#6E6862}
+/* M:N middle display */
+.mn-middle{margin-top:8px;border:1px dashed rgba(166,106,46,.4);border-radius:10px;background:rgba(166,106,46,.04);padding:12px;text-align:left}
+.mn-middle-title{font-size:12px;font-weight:800;color:#A66A2E;margin-bottom:6px}
+.mn-middle-row{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:11px;color:#6E6862;line-height:1.7}
+.mn-middle-row b{color:#2E2E2E}
+/* Meta grid */
+.rel-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;font-size:12px;color:#6E6862;margin-bottom:14px}.rel-meta strong{color:#2E2E2E;font-size:11px;display:block;margin-bottom:2px}
+/* Properties schema */
+.props-section{border-top:1px solid #E5DFD7;padding-top:12px;margin-top:12px}
+.props-title{font-size:10px;font-weight:900;color:#8A847C;text-transform:uppercase;letter-spacing:.4px;margin-bottom:8px}
+.props-table{width:100%;border-collapse:collapse;font-size:11px}.props-table th{text-align:left;padding:5px 8px;font-size:9px;color:#8A847C;border-bottom:1px solid #E5DFD7}.props-table td{padding:5px 8px;border-bottom:1px solid #E5DFD7}.props-table .prop-name{font-weight:700;font-family:'SF Mono',Menlo,monospace;color:#B57A4E}
+/* Instance sample */
+.instance-section{border-top:1px solid #E5DFD7;padding-top:12px;margin-top:12px}
+.instance-title{font-size:10px;font-weight:900;color:#8A847C;text-transform:uppercase;letter-spacing:.4px;margin-bottom:8px}
+.instance-table{width:100%;border-collapse:collapse;font-size:11px;background:#FAF9F6;border-radius:8px;overflow:hidden;border:1px solid #E5DFD7}.instance-table th{text-align:left;padding:6px 8px;font-size:9px;color:#8A847C;background:rgba(255,255,255,.02);border-bottom:1px solid #E5DFD7}.instance-table td{padding:6px 8px;border-bottom:1px solid #FFFFFF;font-family:'SF Mono',Menlo,monospace;font-size:10px;color:#6E6862}
+.instance-footer{margin-top:6px;font-size:10px;color:#8A847C}
+
+.ont-tabs{display:flex;gap:0;border-bottom:2px solid #E5DFD7;margin-bottom:20px}
+.ont-tab{padding:9px 18px;font-size:13px;font-weight:700;color:#6E6862;text-decoration:none;border-bottom:2px solid transparent;margin-bottom:-2px;transition:.12s;white-space:nowrap}
+.ont-tab:hover{color:#B57A4E}
+.ont-tab.active{color:#B57A4E;border-bottom-color:#B57A4E}
+
+
+
+/* Unified left navigation geometry */
+.g-sidebar,.sidebar,.global-nav{width:180px!important;box-sizing:border-box}
+.g-sidebar .brand,.sidebar .brand,.global-nav .brand{min-height:56px;box-sizing:border-box}
+.g-sidebar nav,.sidebar .nav,.global-nav{box-sizing:border-box}
+.g-item,.nav a,.nav-item{font-size:13px!important;font-weight:650!important;padding:10px 12px!important;margin:2px 8px!important;border-radius:10px!important;gap:12px!important;line-height:1.25!important;box-sizing:border-box}
+.g-icon,.nav-icon{width:24px!important;min-width:24px!important;height:24px!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:16px!important;line-height:1!important;flex-shrink:0!important}
+.g-section,.nav-sec,.nav-section{padding:12px 16px 4px!important}
+.g-section-label,.nav-sec,.nav-section{font-size:9px!important;font-weight:800!important;letter-spacing:1px!important;text-transform:uppercase!important}
+.main,#main,main{margin-left:180px}
+@media(max-width:860px){.main,#main,main{margin-left:0}}
+
+
+
+/* Unified left navigation placement */
+.g-sidebar,.sidebar,.global-nav{position:fixed!important;top:0!important;left:0!important;bottom:0!important;height:100vh!important;z-index:50!important;display:flex!important;flex-direction:column!important;background:#FAF9F6!important;border-right:1px solid #FFFFFF!important;color:#2E2E2E!important}
+.g-sidebar nav,.sidebar .nav{flex:1!important;padding:12px 0!important;display:flex!important;flex-direction:column!important;gap:2px!important;overflow:auto!important}
+.main,#main,main,.shell{margin-left:180px!important}
+@media(max-width:860px){.g-sidebar,.sidebar,.global-nav{display:none!important}.main,#main,main,.shell{margin-left:0!important}}
+
+
+
+/* Unified left navigation typography */
+.g-sidebar .brand,.sidebar .brand,.global-nav .brand{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif!important;font-size:18px!important;font-weight:700!important;letter-spacing:1px!important;color:#2E2E2E!important;line-height:1!important}
+.g-sidebar .brand-text,.sidebar .brand-text,.global-nav .brand-text{font-size:18px!important;font-weight:700!important;color:#2E2E2E!important}
+
+
+
+/* Compact left navigation */
+.g-sidebar,.sidebar,.global-nav{width:180px!important;min-width:180px!important}
+.g-item,.nav a,.nav-item{gap:10px!important;padding:9px 18px!important;margin:0!important;font-size:13px!important;border-left:2px solid transparent!important}
+.g-icon,.nav-icon{width:20px!important;min-width:20px!important;height:20px!important;font-size:16px!important;text-align:center!important}
+.g-section,.nav-sec,.nav-section{padding:8px 18px 4px!important}
+.main,#main,main,.shell{margin-left:180px!important}
+.local-nav{left:180px!important;inset:0 auto 0 180px!important}
+body:has(.local-nav) main{margin-left:300px!important}
+@media(max-width:860px){.main,#main,main,.shell{margin-left:0!important}body:has(.local-nav) main{margin-left:0!important}}
+
+
+
+/* Larger group labels */
+.g-section-label,.nav-sec,.nav-section{font-size:10px!important;font-weight:800!important;letter-spacing:.04em!important;color:#8A847C!important}
+
+
+
+.g-people{margin:6px 8px 4px;padding:8px 10px;border-radius:9px;background:#F3EFEA;border:1px solid #FFFFFF;display:flex;align-items:center;gap:8px;font-size:11px;color:#6E6862;flex-shrink:0}
+.g-people .gp-av{width:22px;height:22px;border-radius:50%;background:rgba(181,122,78,.18);color:#B57A4E;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0}
+.g-people .gp-name{color:#2E2E2E;font-weight:700}
+.g-people .gp-org{margin-left:auto;color:#8A847C;font-size:10px}
+
+.ws-exit{margin:6px 8px 12px;padding:8px 10px;border-radius:9px;background:rgba(181,122,78,.08);border:1px solid rgba(181,122,78,.25);display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;color:#B57A4E;text-decoration:none;flex-shrink:0;transition:.12s}
+.ws-exit:hover{background:rgba(181,122,78,.16)}
+.ws-exit .ws-exit-ico{font-size:13px}
+.ws-exit .ws-exit-txt{flex:1;line-height:1.3}
+.ws-exit .ws-exit-sub{display:block;font-size:9px;color:#8A847C;font-weight:600;margin-top:1px}
+</style><link rel="stylesheet" href="cognitive-nav.css">
+<script src="cognitive-nav.js" defer></script>
+<link rel="stylesheet" href="ux-authenticity-guard.css">
+</head>
+<body class="ontology-pair-page object-relation-page ux-context-pending" data-ux-label="KOS Relation Catalog" data-ux-required="kos_id,release_id" data-ux-fixture="government-kos-relation-catalog" data-ux-direct-copy="关系目录必须由 KOS Release 进入。直接打开页面时不会预装关系定义、端点、基数、约束或使用统计。" data-ux-fixture-copy="关系定义、端点、基数、约束和数量均为合成交互样例；页面动作不修改 KOS Release。" data-ux-return-href="knowledge-modeling.html" data-ux-return-label="返回企业 KOS">
+<aside class="g-sidebar">
+  <div class="brand">Cognitive<div class="brand-sub">知识工作台</div></div>
+  <nav>
+    <a class="g-item" href="index.html"><span class="g-icon">⌂</span>治理总览</a>
+    <div class="g-section"><span class="g-section-label">知识准备</span></div>
+    <a class="g-item" href="metadata-base.html"><span class="g-icon">⛁</span>数据注册</a>
+    <a class="g-item" href="glossary.html"><span class="g-icon">📖</span>数据术语</a>
+    <a class="g-item" href="metadata-catalog.html"><span class="g-icon">📋</span>元数据中心</a>
+    <a class="g-item" href="assembly-canvas.html"><span class="g-icon">⋞</span>数据草图</a>
+    <div class="g-section"><span class="g-section-label">知识加工</span></div>
+    <a class="g-item" href="knowledge-modeling.html"><span class="g-icon">◈</span>知识建模</a>
+    <a class="g-item" href="knowledge-pipeline.html"><span class="g-icon">⋈</span>知识工程</a>
+    <a class="g-item" href="knowledge-governance.html"><span class="g-icon">⬡</span>知识工程</a>
+    <div class="g-section"><span class="g-section-label">知识应用</span></div>
+    <a class="g-item" href="object-view.html"><span class="g-icon">▤</span>对象视图</a>
+    <a class="g-item" href="ai-exhibition-hall.html"><span class="g-icon">💬</span>AI 洞察</a>
+    <a class="g-item" href="ai-workbench.html"><span class="g-icon">✦</span>AI 建模</a>
+    <a class="g-item" href="capability-orchestration.html"><span class="g-icon">🔗</span>行动设计</a>
+  
+  </nav>
+    <div class="g-people"><span class="gp-av">用</span><span class="gp-name">业务用户</span><span class="gp-org">福田区</span></div>
+  <a class="ws-exit" href="task-workspace.html"><span class="ws-exit-ico">⇄</span><span class="ws-exit-txt">切换到 Workspace<span class="ws-exit-sub">终端用户工作台</span></span></a>
+</aside>
+<main class="main">
+<nav class="ont-tabs">
+  <a class="ont-tab" href="business-map-entity.html">对象</a>
+  <a class="ont-tab active" href="business-map-relation.html">关系</a>
+</nav>
+<div class="filter-row"><input class="filter-search" placeholder="🔍 搜索关系..." oninput="filterRelations(this.value)"><select class="filter-select" onchange="filterMode(this.value)"><option value="all">发现模式: 全部</option><option value="declared">declared</option><option value="learned">learned</option></select><button class="filter-action" onclick="location.href='create-relation.html'">+ 创建关系</button></div>
+<table class="index-table" data-contract="GET /api/cognitive/relations"><thead><tr><th>关系</th><th>源 → 目标</th><th>基数</th><th>发现模式</th><th>实例数</th><th>标记</th></tr></thead><tbody id="relTableBody"></tbody></table>
+<section class="rel-detail" id="relDetail" data-contract="GET /api/cognitive/relations/{id}"></section>
+</main>
+
+<script>
+const RELATIONS = [
+  {id:'r1',type:'contains',label:'包含',source:'SpecialItem',sourceLabel:'专项',target:'Task',targetLabel:'任务',cardinality:'1:N',mode:'declared',timeline:false,
+   description:'专项包含多个任务，任务通过外键字段归属于某个专项。',
+   ai_usage:'任务归属推断 · 专项完成度计算 · 层级下钻',
+   structural:{kind:'fk',fk_location:'right',left_key:'SpecialItem.GUID0',right_key:'Task.ITEM_GUID'},
+   properties:[],
+   instances:[{source:'营商环境专项',target:'企业开办全流程一日办结',props:{}},{source:'营商环境专项',target:'涉企平台建设',props:{}},{source:'法治建设专项',target:'行政执法规范化',props:{}}],
+   instance_count:48},
+
+  {id:'r2',type:'assigned_to',label:'分配给',source:'Task',sourceLabel:'任务',target:'UnitHolder',targetLabel:'责任单位',cardinality:'1:N',mode:'declared',timeline:true,
+   description:'任务分配给一个或多个责任单位，同一任务的主办/协办关系可能随时间变化。',
+   ai_usage:'责任追踪 · 超期预警 · 进度研判输入',
+   structural:{kind:'fk',fk_location:'right',left_key:'Task.GUID0',right_key:'UnitHolder.TASK_GUID'},
+   properties:[{name:'role',label:'责任角色',type:'enum',values:'主办 / 协办'},{name:'effective_from',label:'生效时间',type:'date',values:''},{name:'effective_to',label:'失效时间',type:'date',values:''}],
+   instances:[{source:'企业开办',target:'区市场监管局',props:{role:'主办',effective_from:'2026-04-16'}},{source:'企业开办',target:'区行政审批局',props:{role:'协办',effective_from:'2026-06-01'}},{source:'涉企平台建设',target:'区发改委',props:{role:'主办',effective_from:'2026-04-16'}}],
+   instance_count:127},
+
+  {id:'r3',type:'checked_by',label:'复核',source:'Feedback',sourceLabel:'反馈',target:'CheckRecord',targetLabel:'复核记录',cardinality:'1:N',mode:'declared',timeline:false,
+   description:'反馈提交后可被复核，产生复核记录。',
+   ai_usage:'退回原因分析 · 流程质量评估',
+   structural:{kind:'fk',fk_location:'right',left_key:'Feedback.GUID0',right_key:'CheckRecord.FEEDBACK_GUID'},
+   properties:[{name:'check_result',label:'复核结果',type:'enum',values:'通过 / 退回 / 补充'}],
+   instances:[{source:'FB-001 区市场监管局反馈',target:'CR-001',props:{check_result:'退回'}},{source:'FB-002 区发改委反馈',target:'CR-002',props:{check_result:'通过'}}],
+   instance_count:31},
+
+  {id:'r4',type:'treats',label:'诊治',source:'Doctor',sourceLabel:'医生',target:'Patient',targetLabel:'患者',cardinality:'M:N',mode:'declared',timeline:false,
+   description:'医生与患者通过就诊记录形成多对多关系。',
+   ai_usage:'就诊网络分析 · 患者归属推荐 · 负荷均衡',
+   structural:{kind:'mn',bridge_entity:'VisitRecord',bridge_label:'就诊记录',left_fk:'VisitRecord.doctor_id',right_fk:'VisitRecord.patient_id',bridge_props:[{name:'visit_date',label:'就诊日期',type:'date'},{name:'diagnosis_code',label:'诊断编码',type:'string'},{name:'status',label:'状态',type:'enum',values:'已完成 / 进行中 / 取消'}]},
+   properties:[],
+   instances:[{source:'DOC001 张医生',target:'PAT102 李患者',props:{visit_date:'2026-06-01',diagnosis_code:'J06.9',status:'已完成'}},{source:'DOC001 张医生',target:'PAT203 王患者',props:{visit_date:'2026-06-03',diagnosis_code:'K21.0',status:'已完成'}},{source:'DOC008 赵医生',target:'PAT102 李患者',props:{visit_date:'2026-06-04',diagnosis_code:'J06.9',status:'进行中'}}],
+   instance_count:1247},
+
+  {id:'r5',type:'tagged_with',label:'标签关联',source:'Article',sourceLabel:'文章',target:'Tag',targetLabel:'标签',cardinality:'M:N',mode:'learned',timeline:false,
+   description:'文章与标签的多对多关联，通过 dataset 导入。',
+   ai_usage:'内容分类 · 推荐引擎输入 · 知识图谱标签层',
+   structural:{kind:'mn_dataset',dataset_name:'article_tag_mapping.csv',left_col:'article_id',right_col:'tag_id',row_count:3820},
+   properties:[{name:'confidence',label:'置信度',type:'float',values:'0~1'},{name:'source',label:'标注来源',type:'enum',values:'人工 / AI'}],
+   instances:[{source:'ART-001 新能源报告',target:'TAG-new-energy',props:{confidence:'0.95',source:'AI'}},{source:'ART-001 新能源报告',target:'TAG-policy',props:{confidence:'0.72',source:'AI'}},{source:'ART-002 产业分析',target:'TAG-new-energy',props:{confidence:'0.88',source:'人工'}}],
+   instance_count:3820},
+
+  {id:'ep1',type:'document_contains_work_item',label:'来文包含事项',source:'IncomingDocument',sourceLabel:'来文',target:'WorkItem',targetLabel:'工作事项',cardinality:'1:N',mode:'learned',timeline:false,
+   description:'从长文、会议纪要或多任务文件中拆分工作事项；每条关系必须关联EvidenceSpan。',ai_usage:'要素提取 · 长文拆条 · 责任归属',structural:{kind:'fk',fk_location:'right',left_key:'IncomingDocument.document_id',right_key:'WorkItem.event_id'},properties:[{name:'evidence_span_id',label:'证据片段',type:'string'},{name:'confidence',label:'置信度',type:'float',values:'0~1'}],instances:[{source:'关于推进公共配套设施移交的请示',target:'推进设施移交',props:{evidence_span_id:'span-0082',confidence:'0.94'}}],instance_count:126},
+
+  {id:'ep2',type:'unit_responsible_for_item',label:'单位主责事项',source:'Unit',sourceLabel:'单位',target:'WorkItem',targetLabel:'工作事项',cardinality:'M:N',mode:'learned',timeline:true,
+   description:'单位对事项承担牵头、承办或负责责任，带时态、证据与置信度。',ai_usage:'责任归属 · 拟办生成 · 结果校验',structural:{kind:'fk',fk_location:'right',left_key:'Unit.unit_id',right_key:'WorkItem.responsible_unit'},properties:[{name:'role',label:'责任角色',type:'enum',values:'牵头 / 承办 / 负责'},{name:'evidence_span_id',label:'证据片段',type:'string'},{name:'confidence',label:'置信度',type:'float',values:'0~1'}],instances:[{source:'区住房建设局',target:'公共配套设施移交',props:{role:'牵头',evidence_span_id:'span-0082',confidence:'0.91'}}],instance_count:84},
+
+  {id:'ep3',type:'unit_assists_item',label:'单位协办事项',source:'Unit',sourceLabel:'单位',target:'WorkItem',targetLabel:'工作事项',cardinality:'M:N',mode:'learned',timeline:true,
+   description:'单位对事项承担协办或配合责任。',ai_usage:'联合发文消歧 · 协办单位生成',structural:{kind:'fk',fk_location:'right',left_key:'Unit.unit_id',right_key:'WorkItem.assist_units'},properties:[{name:'evidence_span_id',label:'证据片段',type:'string'},{name:'confidence',label:'置信度',type:'float',values:'0~1'}],instances:[{source:'区发展改革局',target:'公共配套设施移交',props:{evidence_span_id:'span-0086',confidence:'0.88'}}],instance_count:57},
+
+  {id:'ep4',type:'work_item_has_action',label:'事项包含动作',source:'WorkItem',sourceLabel:'工作事项',target:'Action',targetLabel:'业务动作',cardinality:'1:N',mode:'learned',timeline:false,
+   description:'事项要求实施的建设、改造、研究、反馈或报送动作。',ai_usage:'要素提取 · 场景判定',structural:{kind:'fk',fk_location:'right',left_key:'WorkItem.item_id',right_key:'Action.action_id'},properties:[],instances:[{source:'笔冠峰观景平台提升',target:'升级改造',props:{}}],instance_count:142},
+
+  {id:'ep5',type:'document_based_on_policy',label:'来文依据政策',source:'IncomingDocument',sourceLabel:'来文',target:'PolicyBasis',targetLabel:'政策依据',cardinality:'M:N',mode:'learned',timeline:true,
+   description:'来文、任务或办理要求引用的现行政策依据。',ai_usage:'依据检索 · 结果校验 · GraphRAG扩展',structural:{kind:'fk',fk_location:'right',left_key:'IncomingDocument.document_id',right_key:'PolicyBasis.policy_id'},properties:[{name:'evidence_span_id',label:'证据片段',type:'string'},{name:'confidence',label:'置信度',type:'float',values:'0~1'}],instances:[{source:'片区提升工作通知',target:'市品质提升三年行动方案',props:{evidence_span_id:'span-0112',confidence:'0.93'}}],instance_count:66},
+
+  {id:'ep6',type:'meeting_has_resolution',label:'会议形成决议',source:'Meeting',sourceLabel:'会议',target:'Resolution',targetLabel:'会议决议',cardinality:'1:N',mode:'learned',timeline:false,
+   description:'会议围绕议题形成正式决定和交办结论。',ai_usage:'会议交办要素提取',structural:{kind:'fk',fk_location:'right',left_key:'Meeting.meeting_id',right_key:'Resolution.resolution_id'},properties:[{name:'evidence_span_id',label:'证据片段',type:'string'}],instances:[{source:'区委八届第126次常委会',target:'加快香港科学园深圳分园装修',props:{evidence_span_id:'span-0210'}}],instance_count:31},
+
+  {id:'ep7',type:'resolution_assigns_item',label:'决议交办事项',source:'Resolution',sourceLabel:'会议决议',target:'WorkItem',targetLabel:'工作事项',cardinality:'1:N',mode:'learned',timeline:false,
+   description:'会议决议产生一个或多个具体办理事项。',ai_usage:'会议交办任务生成',structural:{kind:'fk',fk_location:'right',left_key:'Resolution.resolution_id',right_key:'WorkItem.item_id'},properties:[],instances:[{source:'加快分园装修',target:'完成装修并投入使用',props:{}}],instance_count:44},
+
+  {id:'ep8',type:'consultation_targets_unit',label:'征求意见面向单位',source:'ConsultationRequest',sourceLabel:'征求意见要求',target:'Unit',targetLabel:'单位',cardinality:'1:N',mode:'learned',timeline:false,
+   description:'征求意见事项明确要求反馈的目标单位。',ai_usage:'征求意见场景要素提取',structural:{kind:'fk',fk_location:'left',left_key:'ConsultationRequest.consultation_id',right_key:'Unit.unit_id'},properties:[],instances:[{source:'征求城市更新办法意见',target:'区住房建设局',props:{}}],instance_count:23},
+
+  {id:'ep9',type:'submission_requests_unit',label:'报送要求面向主体',source:'SubmissionRequest',sourceLabel:'报送要求',target:'Unit',targetLabel:'单位',cardinality:'1:N',mode:'learned',timeline:false,
+   description:'报送要求中需要提交材料的主体单位。',ai_usage:'报送材料场景要素提取',structural:{kind:'fk',fk_location:'left',left_key:'SubmissionRequest.submission_request_id',right_key:'Unit.unit_id'},properties:[],instances:[{source:'上半年进展报告报送',target:'区教育局',props:{}}],instance_count:28},
+
+  {id:'ep10',type:'document_has_evidence_span',label:'来文包含证据片段',source:'IncomingDocument',sourceLabel:'来文',target:'EvidenceSpan',targetLabel:'原文证据片段',cardinality:'1:N',mode:'declared',timeline:false,
+   description:'文档解析后形成可精确回溯的页码、Chunk和字符范围。',ai_usage:'全链路证据 · 候选治理 · 结果解释',structural:{kind:'fk',fk_location:'right',left_key:'IncomingDocument.document_id',right_key:'EvidenceSpan.document_id'},properties:[],instances:[{source:'关于推进公共配套设施移交的请示',target:'span-0082',props:{}}],instance_count:3861}
+];
+
+let selectedRel = 'r1';
+let searchQ = '';
+let modeFilter = 'all';
+
+function filterRelations(q) { searchQ = q.toLowerCase(); render(); }
+function filterMode(m) { modeFilter = m; render(); }
+
+function filtered() {
+  return RELATIONS.filter(r => {
+    if (modeFilter !== 'all' && r.mode !== modeFilter) return false;
+    if (searchQ && ![r.type,r.label,r.sourceLabel,r.targetLabel,r.description].join(' ').toLowerCase().includes(searchQ)) return false;
+    return true;
+  });
+}
+
+function renderTable() {
+  const rows = filtered();
+  document.getElementById('relTableBody').innerHTML = rows.map(r => `<tr class="row${selectedRel===r.id?' selected':''}" onclick="selectRel('${r.id}')">
+    <td><span class="t-name">${r.label}</span><span class="t-alias">${r.type}</span></td>
+    <td>${r.sourceLabel} → ${r.targetLabel}</td>
+    <td>${r.cardinality}</td>
+    <td><span class="tag${r.mode==='learned'?' mn':''}">${r.mode}</span></td>
+    <td>${r.instance_count}</td>
+    <td>${r.timeline?'<span class="tag timeline">timeline</span>':''}${r.cardinality==='M:N'?'<span class="tag mn">中间表</span>':''}</td>
+  </tr>`).join('');
+}
+
+function selectRel(id) { selectedRel = id; render(); }
+
+function renderDetail() {
+  const panel = document.getElementById('relDetail');
+  const r = RELATIONS.find(x => x.id === selectedRel);
+  if (!r) { panel.classList.remove('show'); return; }
+  panel.classList.add('show');
+
+  // Graph visualization
+  let graphHtml = '';
+  if (r.structural.kind === 'fk') {
+    graphHtml = `<div class="rel-graph"><div class="rel-graph-main">${r.sourceLabel} ──[${r.label}]──→ ${r.targetLabel}</div><div class="rel-graph-sub">${r.structural.left_key} → ${r.structural.right_key} · FK 在${r.structural.fk_location==='right'?'右':'左'}边 · ${r.cardinality}${r.timeline?' · timeline':''}
+    </div></div>`;
+  } else if (r.structural.kind === 'mn') {
+    graphHtml = `<div class="rel-graph"><div class="rel-graph-main">${r.sourceLabel} ←─[${r.structural.bridge_label}]─→ ${r.targetLabel}</div><div class="rel-graph-sub">M:N · 中间实体承载${r.timeline?' · timeline':''}</div>
+      <div class="mn-middle"><div class="mn-middle-title">中间实体：${r.structural.bridge_entity} · ${r.structural.bridge_label}</div><div class="mn-middle-row">
+        <span>左 FK:</span><b>${r.structural.left_fk} → ${r.source}.id</b>
+        <span>右 FK:</span><b>${r.structural.right_fk} → ${r.target}.id</b>
+        <span>属性:</span><b>${r.structural.bridge_props.map(p=>p.label).join('、')}</b>
+        <span>实例:</span><b>${r.instance_count} 条</b>
+      </div></div></div>`;
+  } else if (r.structural.kind === 'mn_dataset') {
+    graphHtml = `<div class="rel-graph"><div class="rel-graph-main">${r.sourceLabel} ←─[dataset]─→ ${r.targetLabel}</div><div class="rel-graph-sub">M:N · dataset 导入${r.timeline?' · timeline':''}</div>
+      <div class="mn-middle"><div class="mn-middle-title">Dataset：${r.structural.dataset_name}</div><div class="mn-middle-row">
+        <span>左列:</span><b>${r.structural.left_col} → ${r.source}.id</b>
+        <span>右列:</span><b>${r.structural.right_col} → ${r.target}.id</b>
+        <span>行数:</span><b>${r.structural.row_count} 条</b>
+      </div></div></div>`;
+  }
+
+  // Meta
+  const metaHtml = `<div class="rel-meta">
+    <div><strong>连接键</strong>${r.structural.kind==='fk'?r.structural.left_key+' → '+r.structural.right_key:r.structural.kind==='mn'?r.structural.left_fk+' / '+r.structural.right_fk:r.structural.left_col+' / '+r.structural.right_col}</div>
+    <div><strong>实例数</strong>${r.instance_count} 条</div>
+    <div><strong>描述</strong>${r.description}</div>
+    <div><strong>AI 用途</strong>${r.ai_usage}</div>
+    <div><strong>发现模式</strong>${r.mode}${r.mode==='learned'?' · confidence 需确认':''}</div>
+    <div><strong>Timeline</strong>${r.timeline?'是 — 同一对可按时间段多条记录':'否 — 同一对只保留一条'}</div>
+  </div>`;
+
+  // Properties
+  let propsHtml = '';
+  const allProps = r.properties.length ? r.properties : (r.structural.bridge_props || []);
+  if (allProps.length) {
+    propsHtml = `<div class="props-section"><div class="props-title">关系属性 Schema</div><table class="props-table"><thead><tr><th>属性名</th><th>中文名</th><th>类型</th><th>枚举/范围</th></tr></thead><tbody>${allProps.map(p=>`<tr><td class="prop-name">${p.name}</td><td>${p.label}</td><td>${p.type}</td><td>${p.values||'—'}</td></tr>`).join('')}</tbody></table></div>`;
+  }
+
+  // Instance sample
+  let instanceHtml = '';
+  if (r.instances.length) {
+    const propKeys = allProps.map(p=>p.name);
+    instanceHtml = `<div class="instance-section"><div class="instance-title">实例采样（前 ${Math.min(r.instances.length, 5)} 条 / 共 ${r.instance_count}）</div><table class="instance-table"><thead><tr><th>源实例</th><th>目标实例</th>${propKeys.map(k=>`<th>${k}</th>`).join('')}</tr></thead><tbody>${r.instances.slice(0,5).map(i=>`<tr><td>${i.source}</td><td>${i.target}</td>${propKeys.map(k=>`<td>${i.props[k]||'—'}</td>`).join('')}</tr>`).join('')}</tbody></table><div class="instance-footer">共 ${r.instance_count} 条关系实例</div></div>`;
+  }
+
+  panel.innerHTML = `<div class="detail-top"><button class="btn" onclick="selectedRel=null;render()">← 收起</button><div style="display:flex;gap:8px"><button class="btn" onclick="location.href='create-relation.html'">✎ 编辑</button></div></div>${graphHtml}${metaHtml}${propsHtml}${instanceHtml}`;
+}
+
+function render() { renderTable(); renderDetail(); }
+render();
+</script>
+<script src="ux-authenticity-guard.js"></script>
+</body>
+</html>

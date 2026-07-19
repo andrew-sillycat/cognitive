@@ -1,0 +1,358 @@
+entities:
+  IncomingDocument:
+    alias: 来文
+    cognitive_domain: document_understanding
+    natural_language_definition: 上级单位、其他单位或系统转办的原始公文、通知、督查清单或征求意见材料。
+    description: 来文对象，用于抽取标题、来文单位、正文、文件日期和收文时间。
+    identity:
+      fields: [document_id]
+      match_strategy: exact
+    properties:
+      document_id:
+        type: string
+        description: 来文唯一标识。
+        validation:
+          required: true
+      title:
+        type: string
+        description: 文件标题；用于识别事项主题、任务类型和拟办意见标题引用。
+        validation:
+          required: true
+      sender:
+        type: string
+        description: 原始来文单位；必须从原始文件提取，不得使用转发单位或默认单位替代。
+      body:
+        type: text
+        description: 来文正文或正文抽取结果；任务内容和反馈要求必须有正文证据支撑。
+      document_date:
+        type: date
+        description: 文件日期；优先作为知识时间线解析依据，缺失时使用 received_at。
+      received_at:
+        type: datetime
+        description: 收文时间；用于选择有效知识版本和计算办理时限。
+    bound_sources:
+      - key: input_document
+        provider_type: document
+        binds_entity: IncomingDocument
+        descriptor:
+          source_root: architecture/80-samples/福田拟办/input
+        field_map:
+          标题: title
+          来文单位: sender
+          正文: body
+          文件日期: document_date
+    storage:
+      primary: registry
+      attachments: obs
+    conflict_strategy: latest_wins
+
+  Unit:
+    alias: 单位
+    cognitive_domain: organization_knowledge
+    natural_language_definition: 公文拟办的组织主体，例如区直单位、街道、中心或分局。
+    description: 单位对象，用于限定职责匹配、人员召回和客户包选择。
+    identity:
+      fields: [unit_id]
+      match_strategy: exact
+    properties:
+      unit_id:
+        type: string
+        description: 单位唯一标识。
+        validation:
+          required: true
+      name:
+        type: string
+        description: 单位全称；用于生成拟办意见中的单位指代和匹配客户包。
+        validation:
+          required: true
+      aliases:
+        type: list
+        description: 单位别名、简称、历史叫法；用于来文识别和职责命中，输出优先使用规范名称。
+      status:
+        type: string
+        description: 单位有效状态；若单位已撤销或调整中，规划结果必须产生复核标记。
+        values: [有效, 调整中, 已撤销]
+    storage:
+      primary: registry
+      attachments: obs
+    conflict_strategy: latest_wins
+
+  Department:
+    alias: 部门
+    cognitive_domain: organization_knowledge
+    natural_language_definition: 单位内部科室、部室、中心或街道内设机构。
+    description: 部门对象，用于职责归属、路由链生成和人员组织。
+    identity:
+      fields: [department_id]
+      match_strategy: exact
+    properties:
+      department_id:
+        type: string
+        description: 部门唯一标识。
+        validation:
+          required: true
+      unit_id:
+        type: string
+        description: 所属单位标识。
+        validation:
+          required: true
+      name:
+        type: string
+        description: 部门名称；用于职责归属、路由链生成和拟办人员组织。
+        validation:
+          required: true
+      department_type:
+        type: string
+        description: 部门类型；可影响拟办措辞和路由优先级。
+        values: [科室, 部室, 中心, 办公室, 街道内设机构, 临时机构]
+      route_sequence:
+        type: integer
+        description: 部门在业务路由中的顺序；来自入图 pipeline，不在业务层暴露 Excel 行号。
+      status:
+        type: string
+        description: 部门有效状态；命中非有效部门时必须提示知识需治理或人工复核。
+        values: [有效, 调整中, 已撤销]
+    storage:
+      primary: registry
+      attachments: obs
+    conflict_strategy: latest_wins
+
+  Person:
+    alias: 人员
+    cognitive_domain: organization_knowledge
+    natural_language_definition: 参与拟办阅处、承办、汇总、呈阅或抄送的自然人。
+    description: 人员对象，参与 routing_plan、persons 字段、称谓生成和状态 logic 判断。
+    identity:
+      fields: [person_id]
+      match_strategy: exact
+    properties:
+      person_id:
+        type: string
+        description: 人员唯一标识。
+        validation:
+          required: true
+      unit_id:
+        type: string
+        description: 所属单位标识。
+      department_id:
+        type: string
+        description: 所属部门标识。
+      name:
+        type: string
+        description: 人员全名；用于 persons 字段和证据追溯。
+        validation:
+          required: true
+      short_name:
+        type: string
+        description: 拟办意见中使用的简称；用于“呈某某同志阅示”等自然语言生成。
+      status:
+        type: string
+        description: 人员当前状态；在岗可正常进入 routing_plan，离职阻断并告警，调岗需确认职责，休假、孕期、产假提醒或复核，临时代办可作为替代候选。
+        values: [在岗, 离职, 调岗, 休假, 孕期, 产假, 临时代办]
+      route_sequence:
+        type: integer
+        description: 人员在部门内的业务投递顺序；来源可追溯到职责清单 D 列人员顺序。
+      roles:
+        type: list
+        description: 人员角色，例如承办人、分管领导、汇总人、抄送人；影响 Action 模板选择、称谓和 persons 字段。
+    storage:
+      primary: registry
+      attachments: obs
+    conflict_strategy: latest_wins
+
+  ResponsibilityItem:
+    alias: 职责事项
+    cognitive_domain: responsibility_routing
+    natural_language_definition: 从职责清单、机构编制文件、提示词业务范围中抽取的可匹配职责。
+    description: 职责事项对象，用于从来文任务命中承办部门和人员。
+    identity:
+      fields: [responsibility_id]
+      match_strategy: exact
+    properties:
+      responsibility_id:
+        type: string
+        description: 职责事项唯一标识。
+        validation:
+          required: true
+      unit_id:
+        type: string
+        description: 所属单位标识。
+        validation:
+          required: true
+      department_id:
+        type: string
+        description: 归属部门标识。
+        validation:
+          required: true
+      label:
+        type: string
+        description: 职责标签；用于检索和展示命中的业务领域。
+        validation:
+          required: true
+      business_content:
+        type: text
+        description: 实际业务内容；只用于判断分派，不得扩展生成来文原文没有的任务内容。
+      keywords:
+        type: list
+        description: 业务关键词；用于候选职责召回，最终命中必须结合来文证据和规则校验。
+      status:
+        type: string
+        description: 职责有效状态；非有效职责命中时必须产生 review_flag。
+        values: [有效, 调整中, 已废止]
+    storage:
+      primary: registry
+      attachments: obs
+    conflict_strategy: latest_wins
+
+  Task:
+    alias: 任务
+    cognitive_domain: document_understanding
+    natural_language_definition: 从来文中抽取出的办理、反馈、报送、阅知、征求意见或督查事项。
+    description: 任务对象，驱动职责匹配、模板选择、deadline 判断和路由规划。
+    identity:
+      fields: [task_id]
+      match_strategy: exact
+    properties:
+      task_id:
+        type: string
+        description: 任务唯一标识。
+        validation:
+          required: true
+      document_id:
+        type: string
+        description: 来源来文标识。
+        validation:
+          required: true
+      task_type:
+        type: string
+        description: 任务类型；决定职责匹配方式、模板 Action、deadline 规则和路由范围。
+        values: [普发阅知, 全局性工作, 特定业务, 征求意见, 多部门协同, 督查落实, 反馈报送]
+      requires_feedback:
+        type: boolean
+        description: 是否需要反馈；true 时进入 deadline 判断和汇总部门规则，false 时 deadline 应为 null。
+      source_span:
+        type: text
+        description: 任务在原文中的证据片段；任何生成任务内容都必须绑定 source_span。
+    storage:
+      primary: registry
+      attachments: obs
+    conflict_strategy: latest_wins
+
+  RoutingPlan:
+    alias: 路由计划
+    cognitive_domain: responsibility_routing
+    natural_language_definition: 自动规划器生成的部门、人员、领导、抄送和复核链路。
+    description: 路由计划对象，聚合部门链、人员链和复核标记。
+    identity:
+      fields: [routing_plan_id]
+      match_strategy: exact
+    properties:
+      routing_plan_id:
+        type: string
+        description: 路由计划唯一标识。
+        validation:
+          required: true
+      task_id:
+        type: string
+        description: 对应任务标识。
+        validation:
+          required: true
+      departments:
+        type: list
+        description: 命中部门链；按 Department PRECEDES 和 route_sequence 排序。
+      persons:
+        type: list
+        description: 流转人员链；按 Person PRECEDES 和 route_sequence 排序，并应用 Person.status logic。
+      review_flags:
+        type: list
+        description: 需要人工复核的问题；由属性 logic、规则冲突、证据缺失和时间线异常触发。
+    storage:
+      primary: registry
+      attachments: obs
+    conflict_strategy: latest_wins
+
+  DraftingOpinion:
+    alias: 拟办意见
+    cognitive_domain: planning_output
+    natural_language_definition: 面向 OA 的自然语言拟办结果及结构化输出。
+    description: 拟办意见对象，包含 opinion、deadline、persons 和规划证据。
+    identity:
+      fields: [opinion_id]
+      match_strategy: exact
+    properties:
+      opinion_id:
+        type: string
+        description: 拟办意见唯一标识。
+        validation:
+          required: true
+      task_id:
+        type: string
+        description: 对应任务标识。
+        validation:
+          required: true
+      opinion:
+        type: text
+        description: 拟办意见正文；由 ActionTemplate 生成，必须通过真实性和格式校验。
+      deadline:
+        type: string
+        description: 办理时限；只有存在明确日历日期和反馈类动词时生成，流转人员页面 deadline 必须为 null。
+      persons:
+        type: string
+        description: OA 流转人员字段；来自 routing_plan.persons，必须保序并过滤或标记不适合直接流转的人员。
+      matched_rules:
+        type: list
+        description: 命中的规则和事理。
+      applied_attribute_logic:
+        type: list
+        description: 已应用的认知属性 logic，例如 Person.status logic。
+      evidence_spans:
+        type: list
+        description: 生成结果的证据片段集合。
+      review_flags:
+        type: list
+        description: 输出校验产生的复核标记。
+    storage:
+      primary: registry
+      attachments: obs
+    conflict_strategy: latest_wins
+
+  Evidence:
+    alias: 证据
+    cognitive_domain: governance_evidence
+    natural_language_definition: 对象、关系、规则、Action 或输出结果的来源材料、命中片段和确认状态。
+    description: 证据对象，用于 SourceBinding、Timeline、确认记录和结果解释。
+    identity:
+      fields: [evidence_id]
+      match_strategy: exact
+    properties:
+      evidence_id:
+        type: string
+        description: 证据唯一标识。
+        validation:
+          required: true
+      source_type:
+        type: string
+        description: 来源类型，例如 xlsx、txt、docx、ofd、md。
+      source_path:
+        type: string
+        description: 来源文件路径。
+      source_span:
+        type: text
+        description: 来源片段或单元格/段落定位。
+      confirmed_by:
+        type: string
+        description: 确认人或确认来源。
+      confidence:
+        type: string
+        description: 证据置信状态。
+        values: [confirmed, inferred, needs_review]
+      valid_from:
+        type: date
+        description: 证据支撑事实的生效时间。
+      valid_to:
+        type: date
+        description: 证据支撑事实的失效时间。
+    storage:
+      primary: registry
+      attachments: obs
+    conflict_strategy: latest_wins

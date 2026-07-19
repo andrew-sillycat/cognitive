@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>一份本体（两骨架）→ 三中心 + 业务域 · 一页</title>
+<style>
+  :root{
+    --bg:#FAF9F6; --ink:#2E2E2E; --mut:#6E6862; --dim:#8A847C;
+    --line:#E5DFD7; --panel:#FFFFFF; --panel2:#FFFFFF;
+    --obj:#B57A4E;                 /* 本体-金 */
+    --proc:#B57A4E; --ent:#A66A2E; /* 流程骨架蓝 / 对象骨架橙 */
+    --know:#B57A4E; --rule:#B57A4E; --exp:#a78bfa;
+    --biz:#B57A4E;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#FAF9F6;color:var(--ink);
+    font:14.5px/1.55 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    display:flex;justify-content:center;padding:24px 16px;}
+  .slide{width:1000px;background:var(--bg);border:1px solid var(--line);
+    border-radius:14px;padding:30px 38px 26px;}
+  .title{font-size:23px;font-weight:700;}
+  .rl{height:3px;width:60px;background:var(--obj);border-radius:2px;margin:10px 0 10px;}
+  .sub{color:var(--mut);font-size:13px;margin-bottom:20px;line-height:1.6;}
+  .sub b{color:var(--ink)}
+
+  /* 一份本体：两骨架 */
+  .ont{border:2px solid var(--obj);border-radius:12px;padding:16px 18px 16px;
+    position:relative;background:var(--panel);}
+  .ont .tag{position:absolute;top:-11px;left:20px;background:var(--bg);color:var(--obj);
+    font-size:12px;font-weight:700;padding:2px 12px;border:1px solid var(--obj);border-radius:999px;}
+  .bones{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .bone{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:11px 14px;}
+  .bone.p{border-left:3px solid var(--proc)}
+  .bone.e{border-left:3px solid var(--ent)}
+  .bone .h{font-size:13px;font-weight:700;margin-bottom:4px;}
+  .bone.p .h{color:var(--proc)} .bone.e .h{color:var(--ent)}
+  .bone .c{font-size:12.5px;color:var(--mut);}
+  .bone .c b{color:var(--ink)}
+  .seam{text-align:center;color:var(--dim);font-size:11.5px;margin-top:10px;}
+
+  .arrow-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin:14px 0 6px;}
+  .ar{text-align:center;font-size:11.5px;color:var(--mut);line-height:1.4;}
+  .ar .a{color:var(--dim);font-size:16px;}
+  .ar b{color:var(--ink)}
+
+  /* 三个消费者 */
+  .row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;}
+  .card{border:1.5px solid;border-radius:10px;padding:13px 13px;text-align:center;min-height:118px;}
+  .card .nm{font-size:15px;font-weight:700;}
+  .card .core{font-size:11px;color:var(--mut);margin-top:2px;}
+  .card .form{font-size:11px;margin-top:8px;padding:2px 8px;border-radius:999px;display:inline-block;}
+  .card .ex{font-size:11px;color:var(--dim);margin-top:8px;line-height:1.4;}
+  .c-kr{border-color:var(--rule)} .c-kr .nm{color:var(--rule)}
+  .c-kr .form{background:rgba(181,122,78,.14);color:var(--rule)}
+  .c-biz{border-color:var(--ent)} .c-biz .nm{color:var(--ent)}
+  .c-biz .form{background:rgba(166,106,46,.14);color:var(--ent)}
+  .c-exp{border-color:var(--exp)} .c-exp .nm{color:var(--exp)}
+  .c-exp .form{background:rgba(167,139,250,.14);color:var(--exp)}
+
+  /* 投影 */
+  .proj{margin-top:16px;text-align:center;}
+  .proj .lbl{color:var(--obj);font-size:12px;font-weight:700;letter-spacing:1px;}
+  .biz{display:flex;gap:8px;justify-content:center;margin-top:8px;flex-wrap:wrap;}
+  .biz span{background:var(--panel2);border:1px dashed var(--line);border-radius:7px;
+    padding:5px 12px;font-size:12px;color:var(--biz);}
+
+  .takeaways{margin-top:18px;border-top:1px solid var(--line);padding-top:13px;
+    display:flex;flex-direction:column;gap:7px;}
+  .ta{display:flex;gap:9px;font-size:12.5px;align-items:baseline;}
+  .ta .n{color:var(--obj);font-weight:700;flex:none;}
+  .ta b{color:var(--ink)}
+</style>
+<link rel="stylesheet" href="cognitive-nav.css">
+<script src="cognitive-nav.js" defer></script>
+<link rel="stylesheet" href="ux-authenticity-guard.css">
+</head>
+<body class="ux-context-pending" data-ux-label="KOS Governance One-pager" data-ux-required="kos_id,release_id" data-ux-fixture="kos-governance-onepager-demo" data-ux-direct-copy="治理一页图必须绑定具体 KOS Release。直接打开页面时不会把示例对象、Logic、Action、数量或成熟度当作当前体系。" data-ux-fixture-copy="对象、Logic、Action、数量和成熟度均为合成说明样例；该页不是 Repository 运行视图。" data-ux-return-href="knowledge-modeling.html" data-ux-return-label="返回企业 KOS">
+<div class="slide">
+  <div class="title">一份本体（两骨架）→ 三中心 + 业务域（政务·福田督办）</div>
+  <div class="rl"></div>
+  <div class="sub"><b>本体一份、业务多个。</b>本体是两条骨架：<b>流程骨架</b>(TOGAF BA)挂知识/规则，<b>对象骨架</b>撑业务域；<b>经验中心</b>是场景 markdown 聚合(画布)，不套重本体。</div>
+
+  <!-- 一份本体：两骨架 -->
+  <div class="ont">
+    <span class="tag">一份本体 · 两条骨架</span>
+    <div class="bones">
+      <div class="bone p">
+        <div class="h">流程骨架（TOGAF BA · 治理侧）</div>
+        <div class="c">业务功能 → 流程 → <b>活动 → 控制点</b><br>例：收文→拟办→督办→办结，各环节挂控制</div>
+      </div>
+      <div class="bone e">
+        <div class="h">对象骨架（业务侧）</div>
+        <div class="c">对象 / 关系 / Logic / Action<br>例：来文·督办任务·责任部门 + 关系</div>
+      </div>
+    </div>
+    <div class="seam">两骨架连成一份 —— <b style="color:var(--mut)">活动作用于对象</b>（"办结"活动作用于"督办任务"对象）</div>
+  </div>
+
+  <!-- 锚定箭头 -->
+  <div class="arrow-row">
+    <div class="ar"><div class="a">↓</div>挂<b>流程活动/控制点</b><br>（流程为核心）</div>
+    <div class="ar"><div class="a">↓</div>撑<b>对象实例</b><br>（对象为核心）</div>
+    <div class="ar"><div class="a">↓</div>按<b>场景聚合</b><br>（markdown 画布）</div>
+  </div>
+
+  <!-- 三消费者 -->
+  <div class="row">
+    <div class="card c-kr">
+      <div class="nm">知识中心 / 本体中心</div>
+      <div class="core">流程为核心</div>
+      <div class="form">硬结构 · 挂活动</div>
+      <div class="ex">上级政策(引用) + 本级办理规定(可执行，挂到活动/控制点)</div>
+    </div>
+    <div class="card c-biz">
+      <div class="nm">业务域</div>
+      <div class="core">对象为核心</div>
+      <div class="form">实体图谱 · 实例</div>
+      <div class="ex">沙头街道Q3落实 / 金融工作局·潘璐（数据实例）</div>
+    </div>
+    <div class="card c-exp">
+      <div class="nm">经验中心</div>
+      <div class="core">场景为核心</div>
+      <div class="form">markdown · 画布</div>
+      <div class="ex">这类督办怎么催办（场景聚合的软知识，不套本体）</div>
+    </div>
+  </div>
+
+  <!-- 投影多个业务 -->
+  <div class="proj">
+    <div class="lbl">▼ 一份本体 · 投影出多个业务 ▼</div>
+    <div class="biz">
+      <span>产业督办</span><span>拟办件办理</span><span>百千万工程</span><span>服务业报告</span><span>…</span>
+    </div>
+  </div>
+
+  <div class="takeaways">
+    <div class="ta"><span class="n">1</span><div><b>知识中心</b>保存外规依据，<b>本体中心</b>把规则挂到流程活动/控制点并关联业务对象。</div></div>
+    <div class="ta"><span class="n">2</span><div><b>业务域</b>以对象为核心(对象/关系/Logic/Action)：装对象实例。两骨架靠"活动作用于对象"连成一份本体。</div></div>
+    <div class="ta"><span class="n">3</span><div><b>经验中心</b>是场景 markdown 聚合(画布)：软知识，不套重本体。三中心承载形态本就不同。</div></div>
+    <div class="ta"><span class="n">4</span><div><b>本体一份、业务多个</b>：一个个场景/应用从这份本体投影出来（本体引力中心 × 应用投影）。</div></div>
+  </div>
+</div>
+<script src="ux-authenticity-guard.js"></script>
+</body>
+</html>

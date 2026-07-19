@@ -1,0 +1,72 @@
+api_version: cognitive.io/v1alpha1
+kind: ObjectCatalog
+
+metadata:
+  id: economic-monitoring-facts
+  owner_domain: domain://economic-monitoring
+  version: 0.1.0
+
+spec:
+  definitions:
+    - id: monitoring-release
+      name: 经济监测期次发布
+      aggregate_role: aggregate_root
+      description: 某地区、某统计期间、某次发布实际采用的事实和方法快照。
+      identity: [series_id, period_id, release_kind, revision]
+      attributes:
+        - {name: series_id, type: "ref:economic-monitoring-series", required: true}
+        - {name: year_edition_id, type: "ref:economic-analysis-year-edition", required: true}
+        - {name: methodology_revision_id, type: "ref:methodology-revision", required: true}
+        - {name: period_id, type: "ref:period", required: true}
+        - {name: release_kind, type: "enum:monitoring|quarterly_analysis|annual_analysis|situation_brief", required: true}
+        - {name: statistic_state, type: "enum:estimate|preliminary|official|revised", required: true}
+        - {name: revision, type: "integer", required: true}
+        - {name: published_at, type: "datetime", required: true}
+        - {name: source_artifact_refs, type: "list:ref:source-artifact", required: true}
+        - {name: fact_snapshot_hash, type: "string", required: true}
+        - {name: status, type: "enum:draft|reviewed|published|superseded", required: true}
+      invariants:
+        - published 状态不可原位修改
+        - 修订必须保留前序 release 引用和原因
+        - 引用的事实必须通过审核并绑定证据
+
+    - id: indicator-fact
+      name: 指标事实
+      aggregate_role: append_only_record
+      description: 某指标口径在特定主体、地区和期间上的一个标准化度量值。
+      identity: [tenant_id, indicator_version_id, region_id, subject_id, period_id, measure_type, statistic_state, revision]
+      attributes:
+        - {name: tenant_id, type: "string", required: true, description: "事实所属租户；由运行上下文注入，不从报告正文推断。"}
+        - {name: indicator_version_id, type: "ref:indicator-definition-version", required: true, description: "命中的正式指标口径版本。"}
+        - {name: region_id, type: "ref:region", required: true, description: "数值所属行政区域。"}
+        - {name: subject_id, type: "ref:any-business-subject", required: false, description: "行业、企业或其他业务观察主体；地区总量可为空。"}
+        - {name: period_id, type: "ref:period", required: true, description: "统计期间，必须区分当月、累计月、季度和年度。"}
+        - {name: measure_type, type: "enum:total|growth_rate|share|pulling_coefficient|growth_delta_pp|rank", required: true, description: "同一指标口径的度量形态：总量、增速、占比、拉动、变化百分点或排名。"}
+        - {name: value, type: "decimal", required: false, description: "标准化数值；缺失不能写成 0。"}
+        - {name: value_qualifier, type: "enum:exact|approximate|range|missing", required: true}
+        - {name: unit, type: "string", required: true, description: "数值单位，例如亿元、%、个百分点。"}
+        - {name: statistic_state, type: "enum:estimate|preliminary|official|revised|derived", required: true}
+        - {name: quality_state, type: "enum:candidate|verified|conflicted|rejected", required: true}
+        - {name: revision, type: "integer", required: true, description: "同一事实身份的追加修订号。"}
+        - {name: evidence_refs, type: "list:ref:evidence", required: true, description: "页、表、行、列或段落级证据引用。"}
+        - {name: logic_trace_ref, type: "ref:calculation-trace", required: false}
+      invariants:
+        - missing 与数值 0 必须区分
+        - derived 事实必须包含逻辑版本和输入事实引用
+        - verified 事实至少包含一个 evidence ref
+
+    - id: industry-performance
+      name: 行业运行事实
+      aggregate_role: analytical_fact
+      description: 某行业在某期的增加值总量、增速、GDP占比和拉动情况。
+      identity: [industry_id, region_id, period_id, release_id]
+      attributes:
+        - {name: industry_id, type: "ref:industry-definition", required: true}
+        - {name: region_id, type: "ref:region", required: true}
+        - {name: period_id, type: "ref:period", required: true}
+        - {name: release_id, type: "ref:monitoring-release", required: true}
+        - {name: total_value, type: "decimal", required: false, description: "行业当期增加值或对应总量，单位由来源口径确定。"}
+        - {name: growth_rate, type: "decimal", required: false, description: "行业当期同比增速，单位为百分比。"}
+        - {name: gdp_share, type: "decimal", required: false, description: "行业增加值占地区生产总值比重。"}
+        - {name: gdp_pull_pp, type: "decimal", required: false, description: "行业对地区生产总值增长的拉动百分点。"}
+        - {name: evidence_refs, type: "list:ref:evidence", required: true}

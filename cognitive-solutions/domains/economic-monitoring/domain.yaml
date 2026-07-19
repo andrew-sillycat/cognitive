@@ -1,0 +1,48 @@
+api_version: cognitive.io/v1alpha1
+kind: Domain
+
+metadata:
+  id: economic-monitoring
+  name: 经济运行监测与分析
+  version: 0.2.0
+  status: preview
+  owner: economic-analysis-domain
+  summary: 管理跨年度经济监测口径、指标事实、趋势、归因、风险和建议
+
+spec:
+  bounded_context:
+    owns:
+      - 经济运行分析序列及年度方法版本
+      - 行业与指标定义、事实和可比性语义
+      - 趋势、贡献、评价、归因、风险与建议
+    excludes:
+      - 原始文件物理存储实现
+      - OCR 和表格恢复运行时代码
+      - 客户企业明细实例数据
+      - 报告排版引擎
+  aggregate_roots:
+    - economic-analysis-year-edition
+    - monitoring-release
+    - report-version
+  assets:
+    objects:
+      - objects/supporting-objects.yaml
+      - objects/definition-objects.yaml
+      - objects/fact-objects.yaml
+      - objects/analysis-objects.yaml
+      - indicator-sets/standard-2025-39.yaml
+    relations:
+      - relations/economic-analysis-relations.yaml
+    logic:
+      - logic/economic-analysis-logic.yaml
+    policies:
+      - policies/economic-analysis-policies.yaml
+    actions:
+      - actions/economic-analysis-actions.yaml
+    contracts:
+      - contracts/public-0.2.yaml
+    runtime_projections:
+      - projections/ontology-v0.2.yaml
+    tests:
+      - tests/domain-invariants.yaml
+  current_release: releases/0.2.0/release.yaml

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>业务版图 · 业务能力 — Cognitive</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}body{min-height:100vh;background:#FAF9F6;background-image:radial-gradient(circle at 14% 8%, rgba(181,122,78,.10), transparent 30%),radial-gradient(circle at 82% 2%, rgba(166,106,46,.08), transparent 32%);color:#2E2E2E;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}.g-sidebar{position:fixed;top:0;left:0;bottom:0;width:180px;background:#FAF9F6;color:#2E2E2E;padding-top:16px;border-right:1px solid #FFFFFF}.brand{padding:0 16px 16px;font-weight:700;color:#2E2E2E}.g-item{display:flex;align-items:center;gap:12px;margin:2px 8px;padding:10px 12px;border-radius:10px;color:#6E6862;text-decoration:none;font-size:13px;font-weight:600}.g-item:hover{color:#2E2E2E;background:#FFFFFF}.g-item.active{background:#FFFFFF;color:#B57A4E;border-left:2px solid #B57A4E}.g-icon{width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}.g-label{font-size:13px}.g-section{padding:12px 16px 4px}.g-section-label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#8A847C}.main{margin-left:180px;padding:24px 28px 60px}.page-head{display:flex;justify-content:space-between;gap:24px;align-items:flex-start;margin-bottom:18px}.title-row{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:8px}h1{font-family:Georgia,serif;font-size:28px;color:#B57A4E}.map-stats{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:#6E6862}.map-stats span{white-space:nowrap}.map-stats .active{color:#B57A4E;font-weight:700}.map-stats .num{font-weight:700;color:#B57A4E}.subtitle{font-size:13px;color:#6E6862;line-height:1.7;max-width:820px}.readonly-badge{border:1px solid rgba(181,122,78,.16);border-radius:99px;background:rgba(181,122,78,.06);color:#B57A4E;padding:7px 12px;font-size:12px;font-weight:800;white-space:nowrap}.mini-stats{display:flex;gap:16px;margin-bottom:16px;font-size:12px;color:#6E6862}.mini-stats a{color:#6E6862;text-decoration:none}.mini-stats .active{color:#B57A4E;font-weight:700}.mini-stats .num{font-weight:700;color:#B57A4E}.insight-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}.insight{background:#FFFFFF;border:1px solid #E5DFD7;border-radius:14px;padding:14px}.insight-label{font-size:11px;color:#8A847C;margin-bottom:6px}.insight-value{font-size:22px;font-family:Georgia,serif;color:#B57A4E}.insight-note{font-size:12px;color:#6E6862;margin-top:6px;line-height:1.5}.layout{display:grid;grid-template-columns:360px minmax(0,1fr);gap:16px;align-items:start}.list{display:grid;gap:10px}.cap-card{border:1px solid #E5DFD7;border-radius:14px;background:#FFFFFF;padding:14px;text-decoration:none;color:inherit}.cap-card.active{border-color:rgba(181,122,78,.28);box-shadow:0 10px 26px rgba(181,122,78,.08)}.cap-name{font-weight:800;color:#B57A4E;margin-bottom:5px}.cap-desc{font-size:12px;color:#6E6862;line-height:1.55;margin-bottom:10px}.chip-row{display:flex;gap:6px;flex-wrap:wrap}.chip{display:inline-flex;align-items:center;border-radius:99px;background:rgba(181,122,78,.06);color:#B57A4E;padding:3px 8px;font-size:10px;font-weight:800}.chip.warn{background:rgba(166,106,46,.1);color:#A66A2E}.chip.good{background:rgba(181,122,78,.1);color:#B57A4E}.chip.logic{background:rgba(181,122,78,.1);color:#B57A4E}.chip.llm{background:rgba(167,139,250,.1);color:#a78bfa}.chip.query{background:rgba(181,122,78,.08);color:#B57A4E}.detail{border:1px solid #E5DFD7;border-radius:16px;background:#FFFFFF;padding:18px 20px}.detail-head{display:flex;justify-content:space-between;gap:16px;margin-bottom:16px}.detail-title{font-size:20px;font-weight:900;color:#B57A4E}.detail-sub{font-size:12px;color:#6E6862;margin-top:5px;line-height:1.55}.section{border-top:1px solid #E5DFD7;padding-top:14px;margin-top:14px}.section h2{font-size:13px;color:#B57A4E;margin-bottom:10px}.kv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.kv{border:1px solid #E5DFD7;border-radius:12px;background:rgba(255,255,255,.015);padding:10px}.kv-label{font-size:10px;color:#8A847C;margin-bottom:5px;font-weight:800}.kv-value{font-size:12px;color:#2E2E2E;line-height:1.5}.context-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:10px}.object-list{display:grid;gap:8px}.object-row{border:1px solid #E5DFD7;border-radius:12px;background:#FAF9F6;padding:9px 10px}.object-name{font-size:12px;font-weight:900;color:#B57A4E;margin-bottom:5px}.object-name code,.field-list code,.kv-value code{font-family:'SF Mono',Menlo,monospace;font-size:10px;color:#6E6862}.field-list{font-size:11px;color:#6E6862;line-height:1.55}.field-list span{display:inline-block;margin-right:8px;white-space:nowrap}.step-list{display:grid;gap:8px}.step{display:grid;grid-template-columns:140px 96px minmax(0,1fr);gap:10px;align-items:start;border:1px solid #E5DFD7;border-radius:12px;background:#FAF9F6;padding:10px}.step-id{font-family:'SF Mono',Menlo,monospace;font-size:11px;color:#B57A4E;font-weight:800}.step-desc{font-size:12px;color:#6E6862;line-height:1.55}.split-rule{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.rule-card{border:1px solid #E5DFD7;border-radius:12px;background:rgba(181,122,78,.025);padding:10px}.rule-title{font-size:11px;font-weight:900;color:#B57A4E;margin-bottom:5px}.rule-text{font-size:12px;color:#6E6862;line-height:1.55}.schema-table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;padding:8px 10px;color:#8A847C;font-size:10px;border-bottom:1px solid #E5DFD7;background:rgba(255,255,255,.02)}td{padding:9px 10px;border-bottom:1px solid #FFFFFF;vertical-align:top}.note{margin-top:14px;padding:12px 14px;border-radius:14px;background:rgba(181,122,78,.06);font-size:12px;color:#6E6862;line-height:1.7}.note b{color:#B57A4E}
+
+.ont-tabs{display:flex;gap:0;border-bottom:2px solid #E5DFD7;margin-bottom:20px}
+.ont-tab{padding:9px 18px;font-size:13px;font-weight:700;color:#6E6862;text-decoration:none;border-bottom:2px solid transparent;margin-bottom:-2px;transition:.12s;white-space:nowrap}
+.ont-tab:hover{color:#B57A4E}
+.ont-tab.active{color:#B57A4E;border-bottom-color:#B57A4E}
+
+
+
+/* Unified left navigation geometry */
+.g-sidebar,.sidebar,.global-nav{width:180px!important;box-sizing:border-box}
+.g-sidebar .brand,.sidebar .brand,.global-nav .brand{min-height:56px;box-sizing:border-box}
+.g-sidebar nav,.sidebar .nav,.global-nav{box-sizing:border-box}
+.g-item,.nav a,.nav-item{font-size:13px!important;font-weight:650!important;padding:10px 12px!important;margin:2px 8px!important;border-radius:10px!important;gap:12px!important;line-height:1.25!important;box-sizing:border-box}
+.g-icon,.nav-icon{width:24px!important;min-width:24px!important;height:24px!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:16px!important;line-height:1!important;flex-shrink:0!important}
+.g-section,.nav-sec,.nav-section{padding:12px 16px 4px!important}
+.g-section-label,.nav-sec,.nav-section{font-size:9px!important;font-weight:800!important;letter-spacing:1px!important;text-transform:uppercase!important}
+.main,#main,main{margin-left:180px}
+@media(max-width:860px){.main,#main,main{margin-left:0}}
+
+
+
+/* Unified left navigation placement */
+.g-sidebar,.sidebar,.global-nav{position:fixed!important;top:0!important;left:0!important;bottom:0!important;height:100vh!important;z-index:50!important;display:flex!important;flex-direction:column!important;background:#FAF9F6!important;border-right:1px solid #FFFFFF!important;color:#2E2E2E!important}
+.g-sidebar nav,.sidebar .nav{flex:1!important;padding:12px 0!important;display:flex!important;flex-direction:column!important;gap:2px!important;overflow:auto!important}
+.main,#main,main,.shell{margin-left:180px!important}
+@media(max-width:860px){.g-sidebar,.sidebar,.global-nav{display:none!important}.main,#main,main,.shell{margin-left:0!important}}
+
+
+
+/* Unified left navigation typography */
+.g-sidebar .brand,.sidebar .brand,.global-nav .brand{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif!important;font-size:18px!important;font-weight:700!important;letter-spacing:1px!important;color:#2E2E2E!important;line-height:1!important}
+.g-sidebar .brand-text,.sidebar .brand-text,.global-nav .brand-text{font-size:18px!important;font-weight:700!important;color:#2E2E2E!important}
+
+
+
+/* Compact left navigation */
+.g-sidebar,.sidebar,.global-nav{width:180px!important;min-width:180px!important}
+.g-item,.nav a,.nav-item{gap:10px!important;padding:9px 18px!important;margin:0!important;font-size:13px!important;border-left:2px solid transparent!important}
+.g-icon,.nav-icon{width:20px!important;min-width:20px!important;height:20px!important;font-size:16px!important;text-align:center!important}
+.g-section,.nav-sec,.nav-section{padding:8px 18px 4px!important}
+.main,#main,main,.shell{margin-left:180px!important}
+.local-nav{left:180px!important;inset:0 auto 0 180px!important}
+body:has(.local-nav) main{margin-left:300px!important}
+@media(max-width:860px){.main,#main,main,.shell{margin-left:0!important}body:has(.local-nav) main{margin-left:0!important}}
+
+
+
+/* Larger group labels */
+.g-section-label,.nav-sec,.nav-section{font-size:10px!important;font-weight:800!important;letter-spacing:.04em!important;color:#8A847C!important}
+
+
+
+.g-people{margin:6px 8px 4px;padding:8px 10px;border-radius:9px;background:#F3EFEA;border:1px solid #FFFFFF;display:flex;align-items:center;gap:8px;font-size:11px;color:#6E6862;flex-shrink:0}
+.g-people .gp-av{width:22px;height:22px;border-radius:50%;background:rgba(181,122,78,.18);color:#B57A4E;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0}
+.g-people .gp-name{color:#2E2E2E;font-weight:700}
+.g-people .gp-org{margin-left:auto;color:#8A847C;font-size:10px}
+
+.ws-exit{margin:6px 8px 12px;padding:8px 10px;border-radius:9px;background:rgba(181,122,78,.08);border:1px solid rgba(181,122,78,.25);display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;color:#B57A4E;text-decoration:none;flex-shrink:0;transition:.12s}
+.ws-exit:hover{background:rgba(181,122,78,.16)}
+.ws-exit .ws-exit-ico{font-size:13px}
+.ws-exit .ws-exit-txt{flex:1;line-height:1.3}
+.ws-exit .ws-exit-sub{display:block;font-size:9px;color:#8A847C;font-weight:600;margin-top:1px}
+</style>
+<link rel="stylesheet" href="cognitive-nav.css">
+<script src="cognitive-nav.js" defer></script>
+<link rel="stylesheet" href="ux-authenticity-guard.css">
+</head>
+<body class="ux-context-pending" data-ux-label="Domain Capability Projection" data-ux-required="domain_release_id,registry_snapshot_id" data-ux-fixture="domain-capability-catalog" data-ux-direct-copy="领域能力是 Domain Release 与 Capability Registry 的装配投影。直接打开页面时不会预装能力、依赖资产、健康状态或运行统计。" data-ux-fixture-copy="能力、依赖资产、健康状态和运行统计均为合成交互样例；页面动作不发布能力。" data-ux-return-href="domain-modeling.html" data-ux-return-label="返回领域">
+<aside class="g-sidebar">
+  <div class="brand">Cognitive<div class="brand-sub">知识工作台</div></div>
+  <nav>
+    <a class="g-item" href="index.html"><span class="g-icon">⌂</span>治理总览</a>
+    <div class="g-section"><span class="g-section-label">知识准备</span></div>
+    <a class="g-item" href="metadata-base.html"><span class="g-icon">⛁</span>数据注册</a>
+    <a class="g-item" href="glossary.html"><span class="g-icon">📖</span>数据术语</a>
+    <a class="g-item" href="metadata-catalog.html"><span class="g-icon">📋</span>元数据中心</a>
+    <a class="g-item" href="assembly-canvas.html"><span class="g-icon">⋞</span>数据草图</a>
+    <div class="g-section"><span class="g-section-label">知识加工</span></div>
+    <a class="g-item" href="knowledge-modeling.html"><span class="g-icon">◈</span>知识建模</a>
+    <a class="g-item" href="knowledge-pipeline.html"><span class="g-icon">⋈</span>知识工程</a>
+    <a class="g-item" href="knowledge-governance.html"><span class="g-icon">⬡</span>知识工程</a>
+    <div class="g-section"><span class="g-section-label">知识应用</span></div>
+    <a class="g-item" href="object-view.html"><span class="g-icon">▤</span>对象视图</a>
+    <a class="g-item" href="ai-exhibition-hall.html"><span class="g-icon">💬</span>AI 洞察</a>
+    <a class="g-item" href="ai-workbench.html"><span class="g-icon">✦</span>AI 建模</a>
+    <a class="g-item" href="capability-orchestration.html"><span class="g-icon">🔗</span>行动设计</a>
+  
+  </nav>
+    <div class="g-people"><span class="gp-av">用</span><span class="gp-name">业务用户</span><span class="gp-org">福田区</span></div>
+  <a class="ws-exit" href="task-workspace.html"><span class="ws-exit-ico">⇄</span><span class="ws-exit-txt">切换到 Workspace<span class="ws-exit-sub">终端用户工作台</span></span></a>
+</aside>
+
+<main class="main">
+<nav class="ont-tabs">
+  <a class="ont-tab" href="domain-modeling.html">领域</a>
+  <a class="ont-tab" href="business-map-category.html">分类</a>
+  <a class="ont-tab" href="business-map-entity.html">对象</a>
+  <a class="ont-tab" href="business-map-relation.html">关系</a>
+  <a class="ont-tab" href="business-map-logic.html">逻辑</a>
+  <a class="ont-tab" href="business-map-action.html">行动</a>
+</nav>
+  <section class="page-head">
+    <div>
+      <div class="title-row"><h1>业务能力</h1><div class="map-stats" aria-label="业务版图统计"><span>对象 <span class="num">10</span></span><span>关系 <span class="num">10</span></span><span>逻辑 <span class="num">4</span></span><span>行动 <span class="num">3</span></span><span>术语 <span class="num">18</span></span><span class="active">业务能力 <span class="num">3</span></span></div></div>
+      <p class="subtitle">业务能力是只读验证页：验证触发词、目标对象、可见上下文、确定性统计、LLM 归因判断、输出 schema、证据要求和 propose-only 行动出口是否完整。这里不编辑、不执行、不自动写回。</p>
+    </div>
+    <div class="readonly-badge">只读验证</div>
+  </section>
+  <section class="insight-grid" data-contract="GET /api/capabilities → capabilities[]" data-phase="1">
+    <div class="insight"><div class="insight-label">已加载能力</div><div class="insight-value">3</div><div class="insight-note">来自 Harvest runtime 已加载规格。</div></div>
+    <div class="insight"><div class="insight-label">Propose-only</div><div class="insight-value">3</div><div class="insight-note">当前能力只建议，不自动行动。</div></div>
+    <div class="insight"><div class="insight-label">强制证据</div><div class="insight-value">3</div><div class="insight-note">输出必须带 basis / evidence。</div></div>
+    <div class="insight"><div class="insight-label">输出校验</div><div class="insight-value">1</div><div class="insight-note">结构合法 + 证据引用真实。</div></div>
+  </section>
+  <section class="layout">
+    <div class="list" data-contract="GET /api/capabilities" data-phase="1">
+      <article class="cap-card active">
+        <div class="cap-name">识别滞后责任单位 <span class="chip">v1.0</span></div>
+        <div class="cap-desc">从专项下所有任务出发，识别哪些责任单位推进滞后，给出归因和催办建议。</div>
+        <div class="chip-row"><span class="chip good">SpecialItem</span><span class="chip">3 steps</span><span class="chip logic">logic_eval</span><span class="chip llm">llm_eval</span><span class="chip query">validate</span></div>
+      </article>
+      <article class="cap-card">
+        <div class="cap-name">任务超期风险评估 <span class="chip">v1.0</span></div>
+        <div class="cap-desc">评估督办任务是否存在超期风险，输出风险等级、依据和建议。</div>
+        <div class="chip-row"><span class="chip good">Task</span><span class="chip">5 steps</span><span class="chip warn">propose_only</span></div>
+      </article>
+      <article class="cap-card">
+        <div class="cap-name">专项进度总览 <span class="chip">v1.0</span></div>
+        <div class="cap-desc">汇总专项下所有任务的执行状态，识别风险任务。</div>
+        <div class="chip-row"><span class="chip good">SpecialItem</span><span class="chip">3 steps</span><span class="chip warn">propose_only</span></div>
+      </article>
+    </div>
+    <article class="detail" data-contract="GET /api/capabilities/identify-lagging-units" data-phase="1">
+      <div class="detail-head">
+        <div>
+          <div class="detail-title">识别滞后责任单位</div>
+          <div class="detail-sub">identify-lagging-units · v1.0 · 从专项下所有任务出发，识别哪些责任单位推进滞后，给出归因和催办建议。</div>
+        </div>
+        <div class="chip-row"><span class="chip warn">propose_only</span><span class="chip good">evidence required</span></div>
+      </div>
+      <section class="section">
+        <h2>触发词</h2>
+        <div class="chip-row"><span class="chip">滞后</span><span class="chip">拖后腿</span><span class="chip">哪些单位</span><span class="chip">推进慢</span><span class="chip">催办谁</span></div>
+      </section>
+      <section class="section">
+        <h2>输入要求</h2>
+        <div class="kv-grid">
+          <div class="kv"><div class="kv-label">目标对象</div><div class="kv-value">专项 <code>SpecialItem</code> · required</div></div>
+          <div class="kv"><div class="kv-label">确认行动</div><div class="kv-value">batch-reminder</div></div>
+          <div class="kv"><div class="kv-label">治理模式</div><div class="kv-value">propose_only · 只建议，需确认</div></div>
+        </div>
+      </section>
+      <section class="section">
+        <h2>可见上下文</h2>
+        <div class="context-grid" data-contract="context_view" data-phase="1">
+          <div class="object-list">
+            <div class="object-row"><div class="object-name">专项 <code>SpecialItem</code></div><div class="field-list"><span>专项名称 <code>item_name</code></span><span>显示状态 <code>display_status</code></span></div></div>
+            <div class="object-row"><div class="object-name">任务 <code>Task</code></div><div class="field-list"><span>任务名称 <code>task_name</code></span><span>显示状态 <code>display_status</code></span><span>销号日期 <code>close_date</code></span><span>紧急程度 <code>urgency</code></span><span>下发日期 <code>send_date</code></span></div></div>
+            <div class="object-row"><div class="object-name">责任单位 <code>UnitHolder</code></div><div class="field-list"><span>单位名称 <code>unit_name</code></span><span>责任类型 <code>holder_type</code></span><span>AI 进度 <code>ai_progress</code></span></div></div>
+            <div class="object-row"><div class="object-name">反馈 <code>Feedback</code></div><div class="field-list"><span>单位名称 <code>unit_name</code></span><span>进度状态 <code>progress_status</code></span><span>复核状态 <code>review_status</code></span><span>反馈日期 <code>feedback_date</code></span></div></div>
+          </div>
+          <div class="kv"><div class="kv-label">可见关系</div><div class="kv-value">包含 <code>contains</code>：专项 → 任务<br>分配给 <code>assigned_to</code>：任务 → 责任单位<br>接收反馈 <code>receives</code>：任务 → 反馈</div></div>
+        </div>
+      </section>
+      <section class="section">
+        <h2>执行步骤</h2>
+        <div class="step-list">
+          <div class="step"><div class="step-id">stats-by-unit</div><div><span class="chip logic">logic_eval</span></div><div class="step-desc">按责任单位分组，统计任务总数、未办结数、已逾期数、距销号≤7天数 · input_refs: context</div></div>
+          <div class="step"><div class="step-id">eval-lagging</div><div><span class="chip llm">llm_eval</span></div><div class="step-desc">拿统计结果 + 反馈细节做归因判断、紧急程度排序和催办建议 · input_refs: stats-by-unit, context</div></div>
+          <div class="step"><div class="step-id">validate-output</div><div><span class="chip query">validate</span></div><div class="step-desc">校验 LLM 输出符合 schema，且引用的单位和任务真实存在于上下文中 · input_refs: eval-lagging, context</div></div>
+        </div>
+        <div class="split-rule">
+          <div class="rule-card"><div class="rule-title">先确定性统计</div><div class="rule-text">能算的先算：按单位聚合任务状态，不浪费 LLM token。</div></div>
+          <div class="rule-card"><div class="rule-title">再归因判断</div><div class="rule-text">需要理解反馈语义、解释原因、排序建议时才交给 LLM。</div></div>
+          <div class="rule-card"><div class="rule-title">最后输出校验</div><div class="rule-text">结构要符合 schema，引用的单位和任务必须来自上下文。</div></div>
+        </div>
+      </section>
+      <section class="section">
+        <h2>输出定义</h2>
+        <table class="schema-table">
+          <thead><tr><th>字段</th><th>类型</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td>lagging_units[]</td><td>array&lt;object&gt;</td><td>滞后单位列表，包含 unit_name、task_count、overdue_count、reasons、priority</td></tr>
+            <tr><td>priority</td><td>enum</td><td>high / medium / low</td></tr>
+            <tr><td>summary</td><td>string</td><td>整体归因摘要</td></tr>
+            <tr><td>proposal</td><td>string</td><td>催办或上报建议</td></tr>
+          </tbody>
+        </table>
+      </section>
+      <div class="note"><b>验证红线：</b>业务能力页只验证规格是否能串起对象、关系、确定性统计、LLM 判断、输出校验、证据和行动出口；不在此页执行能力、不编辑 YAML、不触发写回。</div>
+    </article>
+  </section>
+</main>
+<script src="ux-authenticity-guard.js"></script>
+</body>
+</html>

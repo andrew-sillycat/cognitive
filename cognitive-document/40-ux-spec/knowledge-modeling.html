@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>企业 KOS — Cognitive</title>
+<style>
+:root{--ink:#2E2E2E;--muted:#6E6862;--faint:#8A847C;--bg:#FAF9F6;--card:#FFFFFF;--deep:#FAF9F6;--line:#E5DFD7;--graph:#B57A4E;--good:#B57A4E;--gap:#A66A2E;--danger:#C76B5B;--purple:#a78bfa;--radius:12px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:radial-gradient(circle at 14% 8%,rgba(181,122,78,.10),transparent 30%),radial-gradient(circle at 82% 2%,rgba(166,106,46,.08),transparent 32%),var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+a{color:inherit;text-decoration:none}
+
+/* ── Sidebar ── */
+.g-sidebar{position:fixed;top:0;left:0;bottom:0;width:180px;background:var(--deep);border-right:1px solid #FFFFFF;color:var(--ink);display:flex;flex-direction:column;z-index:50}
+.brand{height:56px;display:flex;align-items:center;gap:12px;padding:0 16px;border-bottom:1px solid #E5DFD7}
+.brand-icon{width:24px;height:24px;border-radius:6px;background:rgba(181,122,78,.18);display:flex;align-items:center;justify-content:center;font-size:14px;color:#B57A4E}
+.brand-text{font-size:18px;font-weight:700;letter-spacing:1px}
+.brand-sub{font-size:11px;color:#8A847C;font-weight:400;margin-top:2px;white-space:nowrap}
+.g-sidebar nav{flex:1;padding:12px 0;display:flex;flex-direction:column;gap:2px;overflow:auto}
+.g-item{display:flex;align-items:center;gap:12px;margin:2px 8px;padding:10px 12px;border-radius:10px;color:#6E6862;text-decoration:none;font-size:13px;font-weight:650;line-height:1.25}
+.g-item:hover{background:#FFFFFF;color:#2E2E2E}
+.g-item.active{background:#FFFFFF;color:#B57A4E;border-left:2px solid #B57A4E}
+.g-icon{width:24px;min-width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:16px}
+.g-section{padding:12px 16px 4px}
+.g-section-label{font-size:11px;font-weight:800;letter-spacing:.04em;color:#8A847C}
+.main{margin-left:180px;min-height:100vh;padding:24px 30px 56px}
+
+/* Compact nav */
+.g-sidebar{width:180px!important;min-width:180px!important}
+.g-item{gap:8px!important;padding:6px 10px!important;margin:1px 6px!important;font-size:12px!important}
+.g-icon{width:22px!important;min-width:22px!important;height:22px!important;font-size:15px!important}
+.g-section{padding:8px 14px 2px!important}
+.main{margin-left:180px!important}
+@media(max-width:860px){.g-sidebar{display:none!important}.main{margin-left:0!important}}
+
+/* ── Tabs ── */
+.ont-tabs{display:flex;gap:0;border-bottom:2px solid #E5DFD7;margin-bottom:20px}
+.ont-tab{padding:9px 18px;font-size:13px;font-weight:700;color:#6E6862;text-decoration:none;border-bottom:2px solid transparent;margin-bottom:-2px;transition:.12s;white-space:nowrap}
+.ont-tab:hover{color:#B57A4E}
+.ont-tab.active{color:#B57A4E;border-bottom-color:#B57A4E}
+
+/* ── Page ── */
+.page-title{font-family:Georgia,"Times New Roman",serif;font-size:26px;line-height:1.1;margin-bottom:6px}
+.page-sub{font-size:12px;color:var(--muted);line-height:1.7;max-width:760px;margin-bottom:20px}
+
+/* ── 总览子 Tab ── */
+.sub-tabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin-bottom:20px}
+.sub-tab{padding:8px 16px;font-size:13px;font-weight:700;color:var(--faint);cursor:pointer;border:0;background:none;border-bottom:2px solid transparent;margin-bottom:-1px;font-family:inherit;transition:.12s}
+.sub-tab:hover{color:var(--ink)}
+.sub-tab.active{color:var(--graph);border-bottom-color:var(--graph)}
+.sub-pane{display:none}
+.sub-pane.active{display:block}
+
+/* ═══ 3D Layer Stack ═══ */
+.perspective-wrap{perspective:1200px;perspective-origin:50% 35%;margin-bottom:36px;padding:20px 0}
+.layer-scene{transform-style:preserve-3d;display:flex;flex-direction:column;align-items:center;gap:0;position:relative}
+
+.lyr{
+  width:92%;max-width:820px;
+  border-radius:14px;
+  padding:18px 22px;
+  position:relative;
+  transform-style:preserve-3d;
+  transition:transform .4s ease,opacity .3s;
+  border:1px solid var(--line);
+  box-shadow:0 4px 20px rgba(0,0,0,.3);
+}
+.lyr:hover{transform:translateZ(12px) rotateX(0deg)!important;z-index:10}
+
+.lyr-0{
+  transform:rotateX(48deg) translateZ(-60px);
+  background:rgba(46,46,46,.85);opacity:.5;
+  border-color:rgba(229,223,215,.5);
+  z-index:1;
+}
+.lyr-1{
+  transform:rotateX(38deg) translateZ(-20px) translateY(10px);
+  background:rgba(255,255,255,.92);
+  border-color:rgba(181,122,78,.4);
+  z-index:2;
+}
+.lyr-2{
+  transform:rotateX(26deg) translateZ(20px) translateY(20px);
+  background:rgba(255,255,255,.88);
+  border-color:rgba(229,223,215,.7);
+  z-index:3;
+}
+.lyr-3{
+  transform:rotateX(14deg) translateZ(60px) translateY(30px);
+  background:rgba(46,46,46,.8);opacity:.7;
+  border-color:rgba(181,122,78,.3);
+  z-index:4;
+}
+
+.lyr-tag{
+  position:absolute;top:10px;right:14px;
+  font-size:9px;font-weight:800;padding:2px 8px;border-radius:4px;
+  background:rgba(181,122,78,.12);color:var(--graph);
+}
+.lyr-tag.fixed{background:rgba(138,132,124,.2);color:var(--faint)}
+.lyr-tag.govern{background:rgba(181,122,78,.12);color:var(--good)}
+
+.lyr-head{font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:var(--faint);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.lyr-head .lh-name{font-size:13px;color:var(--ink);text-transform:none;letter-spacing:0}
+
+/* ── Metamodel layer content ── */
+.mm-row{display:flex;gap:12px;flex-wrap:wrap}
+.mm-col{flex:1;min-width:180px;border:1px solid var(--line);border-radius:10px;background:rgba(46,46,46,.6);padding:12px 14px}
+.mm-col.data-col{border-color:rgba(181,122,78,.35)}
+.mm-col.logic-col{border-color:rgba(167,139,250,.35)}
+.mm-col.action-col{border-color:rgba(181,122,78,.35)}
+.mm-col-head{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+.mm-dot{width:8px;height:8px;border-radius:50%}
+.mm-dot.d{background:var(--graph)}.mm-dot.l{background:var(--purple)}.mm-dot.a{background:var(--good)}
+.mm-col-title{font-size:12px;font-weight:800}
+.mm-col-sub{font-size:10px;color:var(--faint);margin-bottom:8px;line-height:1.5}
+.mm-items{display:flex;flex-direction:column;gap:3px}
+.mm-item{display:flex;align-items:center;gap:6px;padding:4px 8px;border-radius:6px;font-size:11px;color:var(--muted);border:1px solid transparent;cursor:pointer;transition:.12s}
+.mm-item:hover{border-color:rgba(181,122,78,.3);background:rgba(181,122,78,.04);color:var(--ink)}
+.mm-item .mi-n{font-weight:700;flex:1}
+.mm-item .mi-c{font-size:10px;color:var(--faint);font-family:'SF Mono',Menlo,monospace}
+
+/* ── Model layer instances ── */
+.model-grid{display:flex;gap:8px;flex-wrap:wrap}
+.m-chip{padding:5px 10px;border-radius:7px;font-size:11px;font-weight:700;border:1px solid var(--line);background:rgba(46,46,46,.5);cursor:pointer;transition:.12s;white-space:nowrap}
+.m-chip:hover{border-color:rgba(181,122,78,.4);background:rgba(181,122,78,.05)}
+.m-chip.d{color:var(--graph);border-color:rgba(181,122,78,.25)}
+.m-chip.l{color:var(--purple);border-color:rgba(167,139,250,.25)}
+.m-chip.a{color:var(--good);border-color:rgba(181,122,78,.25)}
+
+/* ── Instance layer ── */
+.inst-row{display:flex;gap:8px;flex-wrap:wrap;font-size:10px;color:var(--faint)}
+.inst-pill{padding:3px 8px;border-radius:5px;background:rgba(255,255,255,.04);border:1px solid rgba(229,223,215,.5)}
+
+/* ── Connector lines (decorative) ── */
+.connector{text-align:center;font-size:10px;color:var(--faint);padding:2px 0;letter-spacing:2px}
+
+/* ── Governance mapping ── */
+.gov-section{margin-top:8px}
+.gov-title{font-family:Georgia,serif;font-size:18px;margin-bottom:4px}
+.gov-sub{font-size:11px;color:var(--muted);margin-bottom:14px}
+.gov-map{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.gov-lane{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);padding:16px;text-align:center}
+.gov-lane-title{font-size:13px;font-weight:800;margin-bottom:4px}
+.gov-lane-sub{font-size:10px;color:var(--faint);margin-bottom:10px;line-height:1.5}
+.gov-lane-items{display:flex;flex-direction:column;gap:4px;text-align:left}
+.gov-lane-item{font-size:11px;padding:5px 9px;border-radius:6px;background:var(--deep);border:1px solid var(--line);color:var(--muted);display:flex;justify-content:space-between}
+.gov-lane-item b{font-weight:800}
+.gov-lane.dl{border-color:rgba(181,122,78,.25)}.gov-lane.dl .gov-lane-title{color:var(--graph)}
+.gov-lane.ll{border-color:rgba(167,139,250,.25)}.gov-lane.ll .gov-lane-title{color:var(--purple)}
+.gov-lane.al{border-color:rgba(181,122,78,.25)}.gov-lane.al .gov-lane-title{color:var(--good)}
+
+/* ── Note ── */
+.note{margin-top:20px;padding:12px 14px;border-radius:var(--radius);background:rgba(181,122,78,.06);border:1px solid rgba(181,122,78,.2);font-size:11px;color:var(--muted);line-height:1.7}
+.note b{color:var(--graph)}
+
+/* ── 总览统计 + 子区入口 ── */
+.ov-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:20px}
+.ov-stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.ov-stat-num{font-family:Georgia,serif;font-size:26px;color:var(--graph);line-height:1}
+.ov-stat-lbl{font-size:11px;color:var(--faint);margin-top:5px;font-weight:700}
+.ov-stat-sub{font-size:10px;color:var(--faint);margin-top:3px}
+.ov-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px}
+.ov-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;text-decoration:none;color:inherit;transition:.12s;display:flex;flex-direction:column;gap:6px}
+.ov-card:hover{border-color:rgba(181,122,78,.4);background:rgba(181,122,78,.04)}
+.ov-card-head{display:flex;align-items:center;gap:9px}
+.ov-card-dot{width:10px;height:10px;border-radius:50%}
+.ov-card-dot.d{background:var(--graph)}.ov-card-dot.l{background:var(--purple)}.ov-card-dot.a{background:var(--good)}
+.ov-card-title{font-size:14px;font-weight:800;color:var(--ink)}
+.ov-card-cnt{font-size:11px;color:var(--faint);margin-left:auto;font-family:'SF Mono',Menlo,monospace}
+.ov-card-desc{font-size:12px;color:var(--muted);line-height:1.6}
+.ov-card-items{font-size:11px;color:var(--faint);line-height:1.7;margin-top:2px}
+.ov-card-items b{color:var(--ink-2);font-weight:700}
+
+/* ── 元模型骨架关系图 ── */
+.mm-graph-sec{margin-bottom:28px}
+
+/* ── 业务图谱 / 底座图谱 (力导向) ── */
+.fg-graph-sec{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);padding:16px}
+.fg-graph-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.fg-graph-head h2{font-family:Georgia,serif;font-size:16px;color:var(--ink)}
+.fg-graph-head p{font-size:11px;color:var(--muted);line-height:1.6}
+.fg-board{position:relative;width:100%;height:720px;background:radial-gradient(circle at 50% 40%,rgba(181,122,78,.05),transparent 60%),var(--deep);border-radius:10px;overflow:hidden}
+.fg-svg{width:100%;height:100%;display:block;touch-action:none}
+.fg-hint{position:absolute;right:14px;top:10px;z-index:8;color:var(--faint);font-size:10px;pointer-events:none;letter-spacing:.02em}
+.fg-legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font-size:11px;color:var(--muted)}
+.fg-lg{display:inline-flex;align-items:center;gap:5px}
+.fg-lg-line{width:18px;height:2px;border-radius:2px}
+.fg-lg-box{width:11px;height:11px;border-radius:3px}
+
+.fg-gnode{cursor:grab}
+.fg-gnode.dragging{cursor:grabbing}
+.fg-gnode,.fg-glink,.fg-glabel-edge{transition:opacity .22s ease}
+.fg-gnode.dim{opacity:.08}
+.fg-glink.dim{opacity:.04}
+.fg-glabel-edge.dim{opacity:.04}
+.fg-glink.lit{stroke:var(--graph) !important;stroke-width:2.7 !important}
+.fg-core{transition:transform .2s cubic-bezier(.34,1.56,.64,1);transform-box:fill-box;transform-origin:center}
+.fg-gnode.pop .fg-core{transform:scale(1.32)}
+.fg-gnode .fg-label{fill:var(--ink);paint-order:stroke;stroke:#FAF9F6;stroke-width:4px;stroke-linejoin:round}
+
+@media(max-width:900px){.gov-map{grid-template-columns:1fr}.mm-row{flex-direction:column}.ov-stats{grid-template-columns:repeat(2,1fr)}.ov-cards{grid-template-columns:1fr}}
+
+
+.g-people{margin:6px 8px 4px;padding:8px 10px;border-radius:9px;background:#F3EFEA;border:1px solid #FFFFFF;display:flex;align-items:center;gap:8px;font-size:11px;color:#6E6862;flex-shrink:0}
+.g-people .gp-av{width:22px;height:22px;border-radius:50%;background:rgba(181,122,78,.18);color:#B57A4E;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0}
+.g-people .gp-name{color:#2E2E2E;font-weight:700}
+.g-people .gp-org{margin-left:auto;color:#8A847C;font-size:10px}
+
+.ws-exit{margin:6px 8px 12px;padding:8px 10px;border-radius:9px;background:rgba(181,122,78,.08);border:1px solid rgba(181,122,78,.25);display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;color:#B57A4E;text-decoration:none;flex-shrink:0;transition:.12s}
+.ws-exit:hover{background:rgba(181,122,78,.16)}
+.ws-exit .ws-exit-ico{font-size:13px}
+.ws-exit .ws-exit-txt{flex:1;line-height:1.3}
+.ws-exit .ws-exit-sub{display:block;font-size:9px;color:#8A847C;font-weight:600;margin-top:1px}
+.model-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:14px}.model-actions{display:flex;align-items:center;gap:7px;flex:none}.model-version{padding:7px 10px;border-radius:9px;background:rgba(181,122,78,.12);color:#9a6237;font-size:11px;font-weight:800}.model-btn{display:inline-flex;align-items:center;padding:8px 11px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--muted);font-size:11px;font-weight:800}.model-btn.primary{border-color:var(--graph);background:var(--graph);color:#fff}.governance-inbox{display:grid;grid-template-columns:minmax(230px,1.25fr) repeat(3,minmax(150px,.75fr));gap:9px;margin-bottom:18px}.gi-lead,.gi-card{padding:11px;border:1px solid var(--line);border-radius:11px;background:#fff}.gi-lead{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(181,122,78,.08);border-color:rgba(181,122,78,.25)}.gi-lead b,.gi-card b{display:block;font-size:12px}.gi-lead p,.gi-card p{margin-top:4px;color:var(--faint);font-size:10px;line-height:1.45}.gi-card span{display:inline-block;margin-bottom:5px;padding:2px 5px;border-radius:5px;background:#f7ebd9;color:#a66a2e;font-size:8px;font-weight:900}.ai-fab{position:fixed;right:18px;bottom:76px;z-index:900;padding:10px 14px;border:1px solid #d5c3df;border-radius:999px;background:#fff;color:#756287;font-size:11px;font-weight:900;box-shadow:0 8px 28px rgba(58,43,70,.18)}.ai-drawer{position:fixed;top:0;right:0;bottom:58px;z-index:1200;width:min(390px,92vw);display:none;grid-template-rows:auto auto minmax(0,1fr) auto;border-left:1px solid var(--line);background:#fff;box-shadow:-20px 0 60px rgba(44,34,27,.18)}.ai-drawer.open{display:grid}.ai-head{display:flex;align-items:center;justify-content:space-between;padding:14px;border-bottom:1px solid var(--line)}.ai-head h2{font-size:15px}.ai-head p{margin-top:3px;color:var(--faint);font-size:10px}.ai-close{border:0;background:none;color:var(--faint);font-size:18px}.ai-ops{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:9px;border-bottom:1px solid var(--line)}.ai-op{padding:8px;border:1px solid var(--line);border-radius:8px;background:#faf9f6;color:var(--muted);font-size:10px;font-weight:800;text-align:left}.ai-log{overflow:auto;padding:10px}.ai-msg{margin-bottom:8px;padding:9px;border-radius:9px;background:#f3eff7;color:#554b5d;font-size:10px;line-height:1.55}.ai-suggestion{margin-top:6px;padding:8px;border:1px solid #d8cae2;border-radius:8px;background:#fff}.ai-suggestion button{margin-top:6px;padding:5px 7px;border:1px solid #cdbbd9;border-radius:6px;background:#f3eff7;color:#6d5a7b;font-size:9px;font-weight:800}.ai-compose{display:flex;gap:6px;padding:9px;border-top:1px solid var(--line)}.ai-compose input{flex:1;padding:8px;border:1px solid var(--line);border-radius:8px;font-size:10px;outline:0}@media(max-width:1000px){.governance-inbox{grid-template-columns:1fr 1fr}}@media(max-width:680px){.model-heading{display:block}.model-actions{margin-top:10px}.governance-inbox{grid-template-columns:1fr}}
+.main{height:calc(100vh - 42px)!important;min-height:0!important;padding:0!important;overflow:hidden}.kc-layout{height:100%;display:grid;grid-template-columns:178px minmax(0,1fr)}.kc-side{min-height:0;overflow:auto;padding:8px 7px 14px;border-right:1px solid var(--line);background:#fff}.kc-side-title{padding:7px 8px 9px;color:var(--faint);font-size:8px;font-weight:900;letter-spacing:.06em}.kc-side-group{margin-top:8px;padding-top:7px;border-top:1px solid var(--line)}.kc-side-group label{display:block;padding:0 8px 5px;color:var(--faint);font-size:7px;font-weight:900}.kc-side-link{display:grid;grid-template-columns:20px 1fr auto;gap:6px;align-items:center;padding:7px 8px;border-radius:7px;color:var(--muted);font-size:10px;font-weight:750}.kc-side-link:hover{background:#faf7f3;color:var(--graph)}.kc-side-link.active{background:rgba(181,122,78,.12);color:#995f35;font-weight:900}.kc-side-icon{width:20px;height:20px;display:grid;place-items:center;color:var(--faint);font-size:9px}.kc-side-link.active .kc-side-icon{color:var(--graph)}.kc-side-link small{color:var(--faint);font-size:7px;font-weight:800}.kc-content{min-width:0;overflow:auto;padding:10px 20px 18px}.model-heading{align-items:center!important;margin-bottom:8px!important}.page-title{font-size:20px!important;margin-bottom:0!important}.page-sub{display:none!important}.model-actions{gap:5px!important}.model-version{padding:6px 8px!important}.model-btn{padding:6px 9px!important}.governance-inbox{margin-bottom:8px!important}.gi-lead,.gi-card{padding:8px 9px!important}.sub-tabs{margin-bottom:10px!important}.sub-tab{padding:7px 13px!important}@media(max-width:820px){.kc-layout{grid-template-columns:52px minmax(0,1fr)}.kc-side-title,.kc-side-group label,.kc-side-link span:not(.kc-side-icon),.kc-side-link small{display:none}.kc-side-link{display:grid;grid-template-columns:1fr;padding:7px}.kc-side-icon{margin:auto}.kc-content{padding:9px 12px}}
+.kc-layout{grid-template-columns:196px minmax(0,1fr)!important}.kc-side{padding:10px 9px 16px!important;background:#f7f5f1!important}.kc-side-title{display:flex!important;align-items:center!important;justify-content:space-between!important;padding:5px 8px 10px!important}.kc-side-title b{color:#3b3530;font:650 14px Georgia,"Songti SC",serif}.kc-side-title small{color:var(--faint);font-size:7px;font-weight:800}.kc-side-group{margin-top:6px!important;padding-top:7px!important}.kc-side-group label{padding:0 9px 5px!important;color:#9b938b!important;font-size:7px!important;letter-spacing:.08em!important}.kc-side-link{grid-template-columns:8px 1fr auto!important;min-height:32px!important;padding:6px 9px!important;border-radius:6px!important;font-size:10px!important}.kc-side-icon{width:6px!important;height:6px!important;border-radius:50%!important;background:#c4bbb2!important}.kc-side-link:hover{background:#fff!important}.kc-side-link.active{position:relative;background:#fff!important;color:#8f5933!important;box-shadow:0 2px 9px rgba(65,49,36,.06)!important}.kc-side-link.active:before{content:'';position:absolute;left:0;top:6px;bottom:6px;width:2px;border-radius:2px;background:var(--graph)}.kc-side-link.active .kc-side-icon{background:var(--graph)!important}.kc-side-group.important{margin:8px 0!important;padding:8px 0!important;border-top:1px solid #ded7cf!important;border-bottom:1px solid #ded7cf!important}.kc-side-group.important .kc-side-link{font-weight:850!important}.kc-side-group.important .kc-side-icon{background:#b57a4e!important}.kc-side-link small{min-width:17px;padding:2px 4px;border-radius:5px;background:#eee8e2;color:#8f8175!important;text-align:center!important}@media(max-width:820px){.kc-layout{grid-template-columns:48px minmax(0,1fr)!important}.kc-side-title b,.kc-side-title small,.kc-side-group label,.kc-side-link span:not(.kc-side-icon),.kc-side-link small{display:none!important}.kc-side-link{grid-template-columns:1fr!important}.kc-side-icon{margin:auto!important}}
+.kos-context-pending>.g-sidebar,.kos-context-pending>.main,.kos-context-pending>.ai-fab,.kos-context-pending>.ai-drawer{visibility:hidden}.kos-context-missing>.g-sidebar,.kos-context-missing>.main,.kos-context-missing>.ai-fab,.kos-context-missing>.ai-drawer{display:none!important}.kos-context-gate{display:none;position:fixed;inset:0;z-index:2000;place-items:center;padding:32px;background:var(--bg)}.kos-context-missing>.kos-context-gate{display:grid}.kos-context-card{width:min(670px,100%);padding:30px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 18px 54px rgba(46,46,46,.1)}.kos-context-card small{display:block;margin-bottom:9px;color:var(--purple);font-size:10px;font-weight:900;letter-spacing:.1em}.kos-context-card h1{margin:0 0 9px;font:700 25px Georgia,"Songti SC",serif}.kos-context-card p{margin:0 0 17px;color:var(--muted);font-size:12px;line-height:1.75}.kos-context-keys{display:grid;gap:5px;margin-bottom:18px;padding:11px 13px;border:1px solid var(--line);border-radius:8px;background:#faf9f6;color:var(--faint);font:10px/1.55 "SFMono-Regular",Consolas,monospace}.kos-context-actions{display:flex;flex-wrap:wrap;gap:8px}.kos-fixture-ribbon{display:none;align-items:center;gap:8px;margin-bottom:8px;padding:8px 11px;border:1px solid rgba(166,106,46,.24);border-radius:8px;background:#fff8ef;color:var(--gap);font-size:10px}.kos-context-fixture .kos-fixture-ribbon{display:flex}.kos-fixture-ribbon b{font-size:9px;letter-spacing:.08em}
+</style>
+<link rel="stylesheet" href="cognitive-nav.css"><script src="cognitive-nav.js" defer></script>
+</head>
+<body class="knowledge-overview-page kos-context-pending">
+<section class="kos-context-gate" id="kosContextGate" aria-live="polite"><div class="kos-context-card"><small>KOS REPOSITORY</small><h1 id="kosContextTitle">正在解析 KOS 上下文</h1><p id="kosContextMessage">对象、关系、Logic、Policy、Action、实例图谱和版本状态必须来自同一个 KOS Release。</p><div class="kos-context-keys" id="kosContextKeys"><span>kos_id: —</span><span>release_id: —</span></div><div class="kos-context-actions"><a class="model-btn" href="index.html">返回智能工作台</a></div></div></section>
+<aside class="g-sidebar">
+  <div class="brand"><div class="brand-icon">N</div><div class="brand-text">Cognitive<div class="brand-sub">知识工作台</div></div></div>
+  <nav>
+    <a class="g-item" href="index.html"><span class="g-icon">⌂</span>治理总览</a>
+    <div class="g-section"><span class="g-section-label">知识准备</span></div>
+    <a class="g-item" href="metadata-base.html"><span class="g-icon">⛁</span>数据注册</a>
+    <a class="g-item" href="glossary.html"><span class="g-icon">📖</span>数据术语</a>
+    <a class="g-item" href="metadata-catalog.html"><span class="g-icon">📋</span>元数据中心</a>
+    <a class="g-item" href="assembly-canvas.html"><span class="g-icon">⋞</span>数据草图</a>
+    <div class="g-section"><span class="g-section-label">知识加工</span></div>
+    <a class="g-item active" href="knowledge-modeling.html"><span class="g-icon">◈</span>知识建模</a>
+    <a class="g-item" href="knowledge-pipeline.html"><span class="g-icon">⋈</span>知识演进</a>
+    <a class="g-item" href="knowledge-governance.html"><span class="g-icon">⬡</span>知识工程</a>
+    <div class="g-section"><span class="g-section-label">知识应用</span></div>
+    <a class="g-item" href="object-view.html"><span class="g-icon">▤</span>对象视图</a>
+    <a class="g-item" href="ai-exhibition-hall.html"><span class="g-icon">💬</span>AI 洞察</a>
+    <a class="g-item" href="ai-workbench.html"><span class="g-icon">✦</span>AI 建模</a>
+    <a class="g-item" href="capability-orchestration.html"><span class="g-icon">🔗</span>AI 编排</a>
+  </nav>
+    <div class="g-people"><span class="gp-av">用</span><span class="gp-name">业务用户</span><span class="gp-org">福田区</span></div>
+  <a class="ws-exit" href="task-workspace.html"><span class="ws-exit-ico">▷</span><span class="ws-exit-txt">进入数字推演<span class="ws-exit-sub">对话走场景 · 孪生仿真</span></span></a>
+</aside>
+
+<main class="main">
+<div class="kc-layout shared-side"><section class="kc-content">
+<div class="kos-fixture-ribbon"><b>UX FIXTURE</b><span>以下政务公文本体、实例图谱、版本号和 AI 建议仅用于设计评审，不代表当前企业 KOS Repository。</span></div>
+
+<div class="overview-toolbar">
+<div class="model-heading"><div><h1 class="page-title">企业 KOS · 政务公文本体</h1>
+<p class="page-sub">把外规与经验内化为术语、分类、对象关系、Logic、Action 和能力，并以版本化本体支撑场景推演与自动化仿真。</p></div><div class="model-actions"><span class="model-version">当前草稿 v2.3 · 已发布 v2.2</span><a class="model-btn" href="knowledge-validation-space.html">送推演验证</a><a class="model-btn primary" href="knowledge-pack.html">版本与发布</a></div></div>
+
+<div class="sub-tabs">
+  <button class="sub-tab active" onclick="switchSub('biz')">业务图谱</button>
+  <button class="sub-tab" onclick="switchSub('base')">底座图谱</button>
+</div>
+</div>
+
+<div class="sub-pane active" id="sub-biz">
+<div class="fg-graph-sec">
+  <div class="fg-graph-head">
+    <div>
+      <h2>业务对象实例图谱</h2>
+      <p>实例级视图：已建对象实例（任务 / 专项 / 责任单位 / 反馈…）按业务关系连成网。蓝实线=关系，橙虚线=数据源供给，红虚线=待补缺口。和右侧「底座图谱」对照——那里是"类型怎么扣"，这里是"实例长什么样"。拖动节点重排、滚轮缩放、悬停高亮邻接。</p>
+    </div>
+  </div>
+  <div class="fg-board" id="bizBoard">
+    <span class="fg-hint">拖动 · 滚轮缩放 · 悬停高亮</span>
+    <svg class="fg-svg" id="bizSvg" data-contract="GET /api/cognitive/graph/instances?depth=2" data-phase="1"></svg>
+  </div>
+  <div class="fg-legend">
+    <span class="fg-lg"><span class="fg-lg-box" style="background:rgba(181,122,78,.2);border:1px solid #B57A4E"></span>实体对象（健康）</span>
+    <span class="fg-lg"><span class="fg-lg-box" style="background:rgba(166,106,46,.2);border:1px solid #A66A2E"></span>实体对象（待补）</span>
+    <span class="fg-lg"><span class="fg-lg-box" style="background:rgba(138,132,124,.2);border:1px solid #8A847C"></span>实体对象（缺失）</span>
+    <span class="fg-lg"><span class="fg-lg-box" style="background:rgba(166,106,46,.2);border:1px solid #A66A2E"></span>数据源</span>
+    <span class="fg-lg"><span class="fg-lg-box" style="background:rgba(167,139,250,.22);border:1px solid #a78bfa;transform:rotate(45deg)"></span>分类对象</span>
+    <span class="fg-lg"><span class="fg-lg-line" style="background:#B57A4E"></span>关系</span>
+    <span class="fg-lg"><span class="fg-lg-line" style="background:#A66A2E"></span>供给</span>
+    <span class="fg-lg"><span class="fg-lg-line" style="background:#a78bfa"></span>归类</span>
+    <span class="fg-lg"><span class="fg-lg-line" style="background:#C76B5B"></span>缺口</span>
+  </div>
+</div>
+</div><!-- /sub-biz -->
+
+<div class="sub-pane" id="sub-base">
+<div class="fg-graph-sec">
+  <div class="fg-graph-head">
+    <div>
+      <h2>元模型骨架 · 底座图谱</h2>
+      <p>知识建模定义的是"类型的类型"——EntityTypeDef/PropertyDef/RelationDef/CategoryDef/LogicDef/ActionDef 这六个 Def 互相怎么扣，决定了业务对象能长成什么样。实线是 contains/links（结构关系），虚线是 references/triggers（引用关系）。拖动节点重排、滚轮缩放、悬停高亮邻接。</p>
+    </div>
+  </div>
+  <div class="fg-board" id="baseBoard">
+    <span class="fg-hint">拖动 · 滚轮缩放 · 悬停高亮</span>
+    <svg class="fg-svg" id="baseSvg"></svg>
+  </div>
+  <div class="fg-legend">
+    <span class="fg-lg"><span class="fg-lg-line" style="background:#B57A4E"></span>骨架三件套 (entity_type/property/relation)</span>
+    <span class="fg-lg"><span class="fg-lg-line" style="background:#a78bfa"></span>可执行 (logic/capability/affordance/action)</span>
+    <span class="fg-lg"><span class="fg-lg-line" style="background:#A66A2E"></span>接缝演化 (source_binding/event_type/hypothesis)</span>
+    <span class="fg-lg"><span class="fg-lg-line" style="background:#8A847C"></span>治理版本 (interface/model_version)</span>
+    <span class="fg-lg"><span class="fg-lg-line" style="background:repeating-linear-gradient(90deg,#8A847C 0,#8A847C 4px,transparent 4px,transparent 8px)"></span>实线=结构 · 虚线=引用</span>
+  </div>
+</div>
+
+</div><!-- /sub-base -->
+
+</section></div></main>
+
+<button class="ai-fab" onclick="openGovernanceAi('当前知识图谱')">✦ AI 治理助手</button>
+<aside class="ai-drawer" id="governanceAi"><header class="ai-head"><div><h2>AI 治理助手</h2><p id="aiContext">当前上下文：政务公文知识底座</p></div><button class="ai-close" onclick="closeGovernanceAi()">×</button></header><div class="ai-ops"><button class="ai-op" onclick="governanceAiAction('map')">对齐术语与本体</button><button class="ai-op" onclick="governanceAiAction('duplicate')">查重与合并</button><button class="ai-op" onclick="governanceAiAction('conflict')">检查 Logic 冲突</button><button class="ai-op" onclick="governanceAiAction('impact')">分析能力与流程影响</button><button class="ai-op" onclick="governanceAiAction('tests')">生成验证用例</button><button class="ai-op" onclick="governanceAiAction('evidence')">解释证据依据</button></div><div class="ai-log" id="governanceAiLog"></div><div class="ai-compose"><input id="governanceAiPrompt" placeholder="要求 AI 分析、解释或生成草稿 Diff…" onkeydown="if(event.key==='Enter')sendGovernanceAi()"><button class="model-btn primary" onclick="sendGovernanceAi()">发送</button></div></aside>
+
+<script>
+function escapeKosContext(value){return String(value||'—').replace(/[&<>"']/g,function(char){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]})}
+function resolveKosContext(){var params=new URLSearchParams(location.search),fixture=params.get('fixture')||'',kosId=params.get('kos_id')||'',releaseId=params.get('release_id')||'',title=document.getElementById('kosContextTitle'),message=document.getElementById('kosContextMessage'),keys=document.getElementById('kosContextKeys');if(fixture==='government-document-kos'){document.body.className='knowledge-overview-page kos-context-fixture';document.title='[UX 样例] 企业 KOS · 政务公文本体 — Cognitive';return}document.body.className='knowledge-overview-page kos-context-missing';keys.innerHTML='<span>kos_id: '+escapeKosContext(kosId)+'</span><span>release_id: '+escapeKosContext(releaseId)+'</span>';if(fixture){title.textContent='未知的 KOS 样例';message.textContent='fixture 未在建模页注册，因此不会加载其他本体与实例图谱。'}else if(kosId&&releaseId){title.textContent='未找到 KOS Release';message.textContent='KOS 标识已接收，但静态原型未解析到对应 Release。页面不会使用政务公文样例替代。'}else if(kosId||releaseId){title.textContent='KOS 上下文不完整';message.textContent='建模页需要同时锁定 kos_id 和 release_id，避免对象、规则、实例和版本来自不同快照。'}else{title.textContent='缺少 KOS 上下文';message.textContent='请从企业 KOS 目录选择一个草稿或 Release；直接打开页面时不会预装行业本体。'}}
+resolveKosContext();
+// ── 元模型骨架关系图 数据 (12 元类型, 名字用后端原样) ──
+// 组色: skeleton=蓝graph(骨架三件套) exec=紫purple(可执行) seam=橙gap(接缝演化) gov=灰faint(治理版本)
+const G_SKELETON='#B57A4E', G_EXEC='#a78bfa', G_SEAM='#A66A2E', G_GOV='#8A847C';
+const MM_NODES=[
+  {id:'entity_type',   g:'skeleton', s:'对象 · 枢纽'},
+  {id:'property',      g:'skeleton', s:'认知/属性 · 属对象'},
+  {id:'relation',      g:'skeleton', s:'关系 · 连两对象'},
+  {id:'logic',         g:'exec', s:'规则 · 可执行闸门'},
+  {id:'capability',    g:'exec', s:'能力 · Agent 边界'},
+  {id:'affordance',    g:'exec', s:'可供性 · 对象说能怎么操作'},
+  {id:'action',        g:'exec', s:'行动 · 契约'},
+  {id:'source_binding',g:'seam', s:'字段绑定 · 字段→对象'},
+  {id:'event_type',    g:'seam', s:'事件 · 记住变化'},
+  {id:'hypothesis',    g:'seam', s:'假设 · 待验证知识'},
+  {id:'interface',     g:'gov', s:'对外暴露'},
+  {id:'model_version', g:'gov', s:'版本 · 可回滚演化'},
+];
+const MM_GC={skeleton:G_SKELETON,exec:G_EXEC,seam:G_SEAM,gov:G_GOV};
+const MM_EDGES=[
+  {f:'entity_type',t:'property',       l:'contains',    dash:0},
+  {f:'relation',   t:'entity_type',    l:'links ×2',    dash:0},
+  {f:'source_binding',t:'entity_type', l:'binds',       dash:0},
+  {f:'logic',      t:'entity_type',    l:'applies_to',  dash:6},
+  {f:'affordance', t:'entity_type',    l:'on',          dash:6},
+  {f:'action',     t:'affordance',     l:'realizes',    dash:0},
+  {f:'action',     t:'logic',          l:'calls',       dash:6},
+  {f:'capability', t:'action',         l:'orchestrates',dash:6},
+  {f:'event_type', t:'logic',          l:'triggers',    dash:6},
+  {f:'event_type', t:'entity_type',    l:'changes state',dash:6},
+  {f:'hypothesis', t:'property',       l:'upgrades to', dash:6},
+  {f:'interface',  t:'entity_type',    l:'exposes',     dash:6},
+  {f:'model_version',t:'entity_type',  l:'versions',    dash:6},
+];
+
+// ── 业务对象实例图谱 数据 (业务对象实例 + 数据源) ──
+const BIZ_NODES=[
+  {id:'specialitem', label:'专项', type:'entity', health:'good', color:'#B57A4E', r:28, domain:'督办管理域'},
+  {id:'task', label:'任务', type:'entity', health:'good', color:'#B57A4E', r:32, domain:'督办管理域'},
+  {id:'unitholder', label:'责任单位', type:'entity', health:'good', color:'#B57A4E', r:26, domain:'组织域'},
+  {id:'feedback', label:'反馈', type:'entity', health:'good', color:'#B57A4E', r:28, domain:'流程域'},
+  {id:'instruction', label:'批示', type:'entity', health:'gap', color:'#A66A2E', r:24, domain:'领导决策域'},
+  {id:'measure', label:'措施', type:'entity', health:'good', color:'#B57A4E', r:20, domain:'执行域'},
+  {id:'checkrecord', label:'复核记录', type:'entity', health:'gap', color:'#A66A2E', r:20, domain:'审核域'},
+  {id:'attachment', label:'附件', type:'entity', health:'missing', color:'#8A847C', r:20, domain:'资产域'},
+  {id:'dcdb', label:'督查编码系统', type:'source', color:'#A66A2E', r:18, meta:'feeds 任务, 专项, 反馈, 批示'},
+  {id:'hr', label:'组织人事', type:'source', color:'#A66A2E', r:16, meta:'feeds 责任单位, 角色成员'},
+  {id:'ai', label:'AI审核服务', type:'source', color:'#A66A2E', r:16, meta:'feeds 反馈.ai_check'},
+  {id:'nas', label:'附件NAS', type:'source', color:'#C76B5B', r:16, meta:'feeds 附件 (待接入)'},
+  {id:'cat_supervision', label:'督办管理', type:'category', color:'#a78bfa', r:22, s:'分类 · 重点业务'},
+  {id:'cat_keyarea', label:'重点片区', type:'category', color:'#a78bfa', r:22, s:'分类 · 空间载体'},
+  {id:'cat_review', label:'审核流转', type:'category', color:'#a78bfa', r:22, s:'分类 · 过程域'},
+  {id:'cat_lead', label:'领导决策', type:'category', color:'#a78bfa', r:22, s:'分类 · 决策域'}
+];
+const BIZ_LINKS=[
+  {s:'specialitem',t:'task',label:'contains',kind:'rel'}, {s:'task',t:'unitholder',label:'assigned_to',kind:'rel'},
+  {s:'task',t:'feedback',label:'receives',kind:'rel'}, {s:'task',t:'instruction',label:'instructed_by',kind:'rel'},
+  {s:'feedback',t:'measure',label:'includes_measure',kind:'rel'}, {s:'feedback',t:'checkrecord',label:'checked_by',kind:'rel'},
+  {s:'dcdb',t:'task',label:'供给',kind:'source'}, {s:'dcdb',t:'specialitem',label:'供给',kind:'source'},
+  {s:'dcdb',t:'feedback',label:'供给',kind:'source'}, {s:'dcdb',t:'instruction',label:'供给',kind:'source'},
+  {s:'hr',t:'unitholder',label:'供给',kind:'source'}, {s:'ai',t:'feedback',label:'供给',kind:'source'},
+  {s:'nas',t:'attachment',label:'缺口',kind:'gap'},
+  {s:'task',t:'cat_supervision',label:'classified_by',kind:'classify'},
+  {s:'specialitem',t:'cat_supervision',label:'classified_by',kind:'classify'},
+  {s:'feedback',t:'cat_review',label:'classified_by',kind:'classify'},
+  {s:'checkrecord',t:'cat_review',label:'classified_by',kind:'classify'},
+  {s:'instruction',t:'cat_lead',label:'classified_by',kind:'classify'},
+  {s:'unitholder',t:'cat_keyarea',label:'classified_by',kind:'classify'}
+];
+
+// ── 力导向引擎工厂 (多实例) ──
+const SVGNS='http://www.w3.org/2000/svg';
+const svgel=(tag,attrs)=>{const e=document.createElementNS(SVGNS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);return e;};
+
+function createForceGraph(svgEl, boxEl, nodes, links, opts){
+  opts=opts||{};
+  const st={
+    nodes:[], links:[], idx:{}, nbr:{},
+    view:{x:0,y:0,k:1}, alpha:0, drag:null, hover:null, raf:0,
+    W:1000, H:560, root:null, destroyed:false, onSelect:opts.onSelect||null
+  };
+  st.W=Math.max(boxEl.clientWidth||0,900);
+  st.H=Math.max(boxEl.clientHeight||0,720);
+  svgEl.setAttribute('viewBox',`0 0 ${st.W} ${st.H}`);
+
+  st.nodes=nodes.map((n,i)=>{
+    const a=i*2.399+0.25, rr=n.type==='source'?380:(n.type==='entity'?300:120+Math.sqrt(i+1)*30);
+    const initialY=opts.layered
+      ? (n.type==='category'?st.H*.30:n.type==='source'?st.H*.68:st.H*.56)
+      : st.H*.40;
+    return {...n, x:st.W/2+Math.cos(a)*rr, y:initialY+Math.sin(a)*rr*.55, vx:0, vy:0};
+  });
+  st.links=links.map(l=>({...l}));
+  st.idx=Object.fromEntries(st.nodes.map(n=>[n.id,n])); st.nbr={};
+  for(const l of st.links){(st.nbr[l.s]||(st.nbr[l.s]=new Set())).add(l.t);(st.nbr[l.t]||(st.nbr[l.t]=new Set())).add(l.s);}
+
+  function buildDOM(){
+    svgEl.innerHTML=''; const defs=svgel('defs',{});
+    defs.innerHTML='<marker id="fg-arrow-'+opts.marker+'" markerWidth="9" markerHeight="9" refX="8" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,7 L8,3.5 z" fill="rgba(110,104,98,.65)"/></marker>';
+    svgEl.appendChild(defs); const root=svgel('g',{}); st.root=root; const gl=svgel('g',{}), gn=svgel('g',{});
+    for(const l of st.links){
+      const stroke=l.kind==='source'?'rgba(166,106,46,.5)':l.kind==='gap'?'rgba(166,106,46,.8)':l.kind==='ref'?'rgba(110,104,98,.45)':l.kind==='classify'?'rgba(167,139,250,.55)':'rgba(181,122,78,.55)';
+      l.el=svgel('line',{class:'fg-glink',stroke,'stroke-width':l.kind==='gap'?2.2:l.kind==='ref'?1.3:l.kind==='classify'?1.5:2,'stroke-dasharray':(l.kind==='gap'||l.kind==='ref'||l.kind==='classify')?(l.kind==='gap'?'8 6':l.kind==='classify'?'5 4':'5 4'):'','marker-end':'url(#fg-arrow-'+opts.marker+')'}); gl.appendChild(l.el);
+      l.elt=svgel('text',{class:'fg-glabel-edge','font-size':'10',fill:'#6E6862','text-anchor':'middle'}); l.elt.textContent=l.label; gl.appendChild(l.elt);
+    }
+    for(const n of st.nodes){
+      const g=svgel('g',{class:'fg-gnode','data-id':n.id}); const core=svgel('g',{class:'fg-core'});
+      const fill=n.type==='source'?'#FFFFFF':n.color;
+      const fillOp=n.type==='source'?.95:.20;
+      if(n.type==='category'){
+        const s=n.r*1.15;
+        const dia=svgel('rect',{x:-s/2,y:-s/2,width:s,height:s,rx:4,fill:fill,'fill-opacity':.22,stroke:n.color,'stroke-width':1.8,transform:'rotate(45)'}); core.appendChild(dia); n.elc=dia;
+      } else {
+        const c=svgel('circle',{r:n.r,fill:fill,'fill-opacity':fillOp,stroke:n.color,'stroke-width':n.type==='source'?1.5:1.5}); core.appendChild(c); n.elc=c;
+        if(n.type==='entity'){ const dot=svgel('circle',{r:4,cy:-6,fill:n.color}); core.appendChild(dot); }
+      }
+      g.appendChild(core);
+      const lb=svgel('text',{class:'fg-label','font-size':n.type==='source'?'11':'12','font-weight':'800','text-anchor':'middle',y:(n.type==='category'?n.r*1.3:n.r)+14}); lb.textContent=n.label; g.appendChild(lb);
+      if(n.type==='entity' && n.health){
+        const meta=svgel('text',{class:'fg-label','font-size':'9','text-anchor':'middle',y:n.r+27,fill:n.color});
+        meta.textContent=n.health==='good'?'● 正常':n.health==='gap'?'△ 有缺口':n.health==='missing'?'! 待配置':'0 实例'; g.appendChild(meta);
+      } else if(n.s){
+        const meta=svgel('text',{class:'fg-label','font-size':'9','text-anchor':'middle',y:(n.type==='category'?n.r*1.3:n.r)+27,fill:n.color}); meta.textContent=n.s; g.appendChild(meta);
+      }
+      n.el=g; gn.appendChild(g);
+    }
+    root.appendChild(gl); root.appendChild(gn); svgEl.appendChild(root); applyView();
+  }
+  function applyView(){ if(st.root)st.root.setAttribute('transform',`translate(${st.view.x},${st.view.y}) scale(${st.view.k})`); }
+  function kick(a){ if(st.destroyed)return; st.alpha=Math.max(st.alpha,a); if(!st.raf)st.raf=requestAnimationFrame(loop); }
+  function loop(){ st.raf=0; step(); draw(); if(st.alpha>.01||st.drag)st.raf=requestAnimationFrame(loop); }
+  function step(){
+    const a=Math.min(st.alpha,1), N=st.nodes;
+    for(const l of st.links){ const s=st.idx[l.s],t=st.idx[l.t]; if(!s||!t)continue; const dx=t.x-s.x,dy=t.y-s.y,d=Math.hypot(dx,dy)||1; const rest=l.kind==='source'?285:l.kind==='ref'?230:270; const f=(d-rest)*.008*a; s.vx+=dx/d*f; s.vy+=dy/d*f; t.vx-=dx/d*f; t.vy-=dy/d*f; }
+    for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++){ const p=N[i],q=N[j]; let dx=q.x-p.x,dy=q.y-p.y,d2=dx*dx+dy*dy; if(d2<1){dx=.5;dy=.5;d2=1} const d=Math.sqrt(d2); if(d2<76000){const f=1900*a/d2; p.vx-=dx/d*f;p.vy-=dy/d*f;q.vx+=dx/d*f;q.vy+=dy/d*f} const minD=p.r+q.r+78; if(d<minD){const push=(minD-d)*.55*Math.min(a*3,1),ux=dx/d,uy=dy/d; if(!(st.drag&&st.drag.node===p)&&!p.fixed){p.x-=ux*push;p.y-=uy*push} if(!(st.drag&&st.drag.node===q)&&!q.fixed){q.x+=ux*push;q.y+=uy*push}} }
+    for(const n of N){ if((st.drag&&st.drag.node===n)||n.fixed){n.vx=0;n.vy=0;continue}
+      if(opts.layered){ // 业务图谱：分类往内聚、数据源/实体往外——仅软引导初始成形，不硬 clamp，可自由拖
+        const targetY=n.type==='category'?st.H*.30:st.H*.60; const cxPull=n.type==='category'?.005:(n.type==='source'?.0012:.0018); n.vx+=(st.W/2-n.x)*cxPull*a; n.vy+=(targetY-n.y)*.002*a; n.x+=n.vx*=.86; n.y+=n.vy*=.86;
+      } else { // 底座图谱：居中自由力导向
+        n.vx+=(st.W/2-n.x)*.0016*a; n.vy+=(st.H*.42-n.y)*.0016*a; n.x+=n.vx*=.86; n.y+=n.vy*=.86;
+      }
+    }
+    st.alpha*=st.drag?1:.965;
+  }
+  function draw(){ for(const l of st.links){const s=st.idx[l.s],t=st.idx[l.t]; if(!s||!t)continue; const dx=t.x-s.x,dy=t.y-s.y,d=Math.hypot(dx,dy)||1,ux=dx/d,uy=dy/d; const sr=s.r+3,tr=t.r+5; const x1=s.x+ux*sr,y1=s.y+uy*sr,x2=t.x-ux*tr,y2=t.y-uy*tr; l.el.setAttribute('x1',x1.toFixed(1));l.el.setAttribute('y1',y1.toFixed(1));l.el.setAttribute('x2',x2.toFixed(1));l.el.setAttribute('y2',y2.toFixed(1)); l.elt.setAttribute('x',((x1+x2)/2).toFixed(1));l.elt.setAttribute('y',((y1+y2)/2-5).toFixed(1));} for(const n of st.nodes)n.el.setAttribute('transform',`translate(${n.x.toFixed(1)},${n.y.toFixed(1)})`); }
+  function point(ev){ const r=boxEl.getBoundingClientRect(),sx=st.W/r.width,sy=st.H/r.height; const px=(ev.clientX-r.left)*sx,py=(ev.clientY-r.top)*sy; return {x:(px-st.view.x)/st.view.k,y:(py-st.view.y)/st.view.k,px,py}; }
+  function setHover(id){
+    if(st.hover===id)return; st.hover=id;
+    if(!id){ for(const n of st.nodes)n.el.classList.remove('dim','pop'); for(const l of st.links){l.el.classList.remove('dim','lit');l.elt.classList.remove('dim')} return; }
+    const nb=st.nbr[id]||new Set();
+    for(const n of st.nodes){ const on=n.id===id||nb.has(n.id); n.el.classList.toggle('dim',!on); n.el.classList.toggle('pop',n.id===id); }
+    for(const l of st.links){ const adj=l.s===id||l.t===id; l.el.classList.toggle('dim',!adj); l.el.classList.toggle('lit',adj); l.elt.classList.toggle('dim',!adj); }
+  }
+  function bindEvents(){
+    svgEl.addEventListener('pointerdown',ev=>{
+      const g=ev.target.closest('.fg-gnode'); if(g){const n=st.idx[g.dataset.id]; st.drag={node:n,moved:0}; n.el.classList.add('dragging'); kick(.7); try{svgEl.setPointerCapture(ev.pointerId)}catch(e){}}
+    });
+    svgEl.addEventListener('pointermove',ev=>{
+      if(st.drag){ const pt=point(ev),n=st.drag.node; st.drag.moved+=Math.abs(pt.x-n.x)+Math.abs(pt.y-n.y); n.x=pt.x; n.y=pt.y; n.vx=0;n.vy=0;kick(.5); }
+      else { const g=ev.target.closest('.fg-gnode'); setHover(g?g.dataset.id:null); }
+    });
+    const end=()=>{ if(st.drag){ st.drag.node.el.classList.remove('dragging'); if(st.drag.moved<5){ if(st.onSelect)st.onSelect(st.drag.node.id); } else { st.drag.node.fixed=true; } st.drag=null; kick(.2); } };
+    svgEl.addEventListener('pointerup',end); svgEl.addEventListener('pointercancel',end);
+    svgEl.addEventListener('pointerleave',()=>setHover(null));
+    svgEl.addEventListener('wheel',ev=>{ ev.preventDefault(); const pt=point(ev), k2=Math.max(.38,Math.min(2.6,st.view.k*Math.exp(-ev.deltaY*.0016))); st.view.x=pt.px-pt.x*k2; st.view.y=pt.py-pt.y*k2; st.view.k=k2; applyView(); },{passive:false});
+  }
+  buildDOM(); bindEvents();
+  return {
+    kick, getState:()=>st,
+    destroy(){ st.destroyed=true; if(st.raf)cancelAnimationFrame(st.raf); st.raf=0; }
+  };
+}
+
+// ── 底座图谱: 把 MM_NODES/MM_EDGES 转成力导向格式 ──
+function mmToForce(){
+  const nodes=MM_NODES.map(n=>({id:n.id, label:n.id, type:'entity', color:MM_GC[n.g], r:26, s:n.s}));
+  const links=MM_EDGES.map(e=>({s:e.f, t:e.t, label:e.l, kind:e.dash?'ref':'rel'}));
+  return {nodes, links};
+}
+
+// ── 实例化两个图 ──
+let bizCtrl=null, baseCtrl=null;
+
+function initBiz(){
+  if(bizCtrl)return;
+  const svg=document.getElementById('bizSvg'), box=document.getElementById('bizBoard');
+  bizCtrl=createForceGraph(svg, box, BIZ_NODES, BIZ_LINKS, {marker:'biz', layered:true});
+  bizCtrl.kick(1);
+}
+function initBase(){
+  if(baseCtrl)return;
+  const svg=document.getElementById('baseSvg'), box=document.getElementById('baseBoard');
+  const data=mmToForce();
+  baseCtrl=createForceGraph(svg, box, data.nodes, data.links, {marker:'base'});
+  baseCtrl.kick(1);
+}
+
+// ── 总览子 Tab 切换 ──
+function switchSub(key){
+  document.querySelectorAll('.sub-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.sub-pane').forEach(p=>p.classList.remove('active'));
+  const idx=key==='biz'?1:2;
+  document.querySelector('.sub-tab:nth-child('+idx+')').classList.add('active');
+  document.getElementById('sub-'+key).classList.add('active');
+  if(key==='biz')initBiz();
+  else initBase();
+}
+
+const governanceAiMessages=[{text:'我会复用当前页面已有的术语、分类、对象、关系、Logic、Action、Capability、流程和权限定义。所有建议只生成草稿 ChangeSet，不会直接修改已发布知识。'}];
+function openGovernanceAi(context){document.getElementById('aiContext').textContent='当前上下文：'+context;document.getElementById('governanceAi').classList.add('open');renderGovernanceAi()}
+function closeGovernanceAi(){document.getElementById('governanceAi').classList.remove('open')}
+function governanceAiAction(type){const outputs={map:['已对齐到原有模型：新增 TermDef「配套设施」、RelationDef「paired_with」、两条 LogicDef 和一条人工门控 Policy。','查看草稿 ChangeSet'],duplicate:['“配套设施”与现有“附属设施”相似度 63%，业务边界不同，建议建立 related_to，不自动合并。','加入关系建议'],conflict:['独立审批例外与一般责任 Logic 存在优先级竞争，建议例外 priority=90、一般规则 priority=50。','加入优先级 Diff'],impact:['影响 05 责任归属、06 方案生成、07 结果校验，以及责任归属子流程的人工复核分支。','查看影响路径'],tests:['已生成正例 3、反例 2、边界 2；将作为 RegressionSuite 草稿送数字推演验证。','加入验证用例'],evidence:['结论由三定职责、OA 最终办理结果和已确认案例三类独立证据支持；社会公共停车经营备案构成反例。','查看证据引用']},o=outputs[type];governanceAiMessages.push({text:o[0],action:o[1]});renderGovernanceAi()}
+function renderGovernanceAi(){const el=document.getElementById('governanceAiLog');el.innerHTML=governanceAiMessages.map((m,i)=>`<div class="ai-msg">${m.text}${m.action?`<div class="ai-suggestion"><b>可审查建议</b><button onclick="applyGovernanceSuggestion(${i},this)">${m.action}</button></div>`:''}</div>`).join('');el.scrollTop=el.scrollHeight}
+function applyGovernanceSuggestion(index,button){button.disabled=true;button.textContent='已加入草稿，待人工接受';governanceAiMessages.push({text:'已写入草稿 ChangeSet v2.3；请进入对应专业工作台逐项审查。'});renderGovernanceAi()}
+function sendGovernanceAi(){const input=document.getElementById('governanceAiPrompt'),text=input.value.trim();if(!text)return;governanceAiMessages.push({text:'已结合当前选中图谱与草稿版本处理：“'+text+'”。结果只会作为可审查建议。'});input.value='';renderGovernanceAi()}
+document.addEventListener('keydown',event=>{if(event.key==='Escape')closeGovernanceAi()});
+initBiz();
+const initialKnowledgeView=new URL(location.href).searchParams.get('view');
+if(initialKnowledgeView==='model-overview') switchSub('base');
+</script>
+</body>
+</html>

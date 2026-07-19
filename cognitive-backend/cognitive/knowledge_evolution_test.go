@@ -2,72 +2,119 @@ package cognitive
 
 import (
 	"context"
+	"fmt"
 	"testing"
 )
 
-func TestKnowledgeEvolutionSeedStats(t *testing.T) {
-	svc := NewKnowledgeEvolutionService()
-	st, err := svc.PendingStats(context.Background())
-	if err != nil {
-		t.Fatalf("stats: %v", err)
+type knowledgeEvolutionSourceStub struct {
+	tasks     map[string][]*IngestTask
+	runs      map[string][]PipelineProductionRun
+	reviews   map[string]*PipelineRunReview
+	decisions int
+}
+
+func (s *knowledgeEvolutionSourceStub) ListTasks(_ context.Context, tenantID string) ([]*IngestTask, error) {
+	return s.tasks[tenantID], nil
+}
+
+func (s *knowledgeEvolutionSourceStub) ListPipelineProductionRuns(_ context.Context, taskID string) ([]PipelineProductionRun, error) {
+	return s.runs[taskID], nil
+}
+
+func (s *knowledgeEvolutionSourceStub) GetPipelineRunReview(_ context.Context, taskID, runID, tenantID string) (*PipelineRunReview, error) {
+	review := s.reviews[runID]
+	if review == nil || review.TaskID != taskID || tenantID != "tenant-a" {
+		return nil, fmt.Errorf("review not found")
 	}
-	// 种子：e1(0.93,未裁)→auto, a1(0.91,未裁)→auto, r1(0.87,未裁)→pending, l1(rejected)→rejected
-	if st.Total != 4 || st.AutoAccept != 2 || st.Pending != 1 || st.Confirmed != 0 || st.Rejected != 1 {
-		t.Fatalf("stats mismatch: %+v", st)
+	return review, nil
+}
+
+func (s *knowledgeEvolutionSourceStub) DecidePipelineRunCandidate(_ context.Context, taskID, runID, candidateID, tenantID, actor string, request DecidePipelineCandidateRequest) (*PipelineRunReview, error) {
+	review, err := s.GetPipelineRunReview(context.Background(), taskID, runID, tenantID)
+	if err != nil || actor == "" {
+		return nil, fmt.Errorf("decision denied")
 	}
-	// 四档互斥、和为 total
-	if st.AutoAccept+st.Pending+st.Confirmed+st.Rejected != st.Total {
-		t.Errorf("buckets should sum to total: %+v", st)
+	for index := range review.Items {
+		if review.Items[index].ID != candidateID {
+			continue
+		}
+		review.Items[index].Decision = &PipelineCandidateDecision{Verdict: request.Verdict, Reason: request.Reason, DecidedBy: actor, DecidedAt: "2026-07-19T08:00:00Z"}
+		review.Pending--
+		if request.Verdict == "confirmed" {
+			review.Confirmed++
+		} else {
+			review.Rejected++
+		}
+		review.ReadyForWrite = review.Pending == 0
+		s.decisions++
+		return review, nil
+	}
+	return nil, fmt.Errorf("candidate not found")
+}
+
+func newKnowledgeEvolutionSourceStub() *knowledgeEvolutionSourceStub {
+	confirmed := &PipelineCandidateDecision{Verdict: "confirmed", DecidedBy: "reviewer", DecidedAt: "2026-07-19T07:00:00Z"}
+	return &knowledgeEvolutionSourceStub{
+		tasks: map[string][]*IngestTask{"tenant-a": {{ID: "task-1", TenantID: "tenant-a"}}},
+		runs:  map[string][]PipelineProductionRun{"task-1": {{ID: "run-1", TaskID: "task-1", TenantID: "tenant-a", Status: "awaiting_write_grant"}}},
+		reviews: map[string]*PipelineRunReview{"run-1": {
+			RunID: "run-1", TaskID: "task-1", RequiresReview: true, Pending: 1, Confirmed: 1, QualityIssues: 1,
+			Items: []PipelineReviewCandidate{
+				{ID: "candidate-entity", TargetKind: "entity", TargetRef: "Finding", Properties: map[string]any{"code": "F-01", "name": "增长结论"}, Confidence: .88, SourceRef: "/report.docx#chunk=1", EvidenceSpan: "指标保持增长"},
+				{ID: "candidate-relation", TargetKind: "relation", TargetRef: "supports", FromEntityID: "finding-1", ToEntityID: "indicator-1", Confidence: .93, SourceRef: "/report.docx#chunk=2", Decision: confirmed},
+				{ID: "candidate-issue", TargetKind: "entity", TargetRef: "Finding", Properties: map[string]any{"name": "无编码"}, SourceRef: "/report.docx#chunk=3", QualityIssue: "identity field code is required"},
+			},
+		}},
 	}
 }
 
-func TestKnowledgeEvolutionListShapes(t *testing.T) {
-	svc := NewKnowledgeEvolutionService()
-	resp, _ := svc.ListCandidates(context.Background())
-	if len(resp.Items) != 4 {
-		t.Fatalf("want 4 seeded, got %d", len(resp.Items))
+func TestKnowledgeEvolutionProjectsPersistedPipelineReviews(t *testing.T) {
+	source := newKnowledgeEvolutionSourceStub()
+	service := NewKnowledgeEvolutionService(source)
+	response, err := service.ListCandidates(context.Background(), "tenant-a")
+	if err != nil || len(response.Items) != 3 {
+		t.Fatalf("list real review candidates: response=%#v err=%v", response, err)
 	}
-	byID := map[string]*IntoGraphCandidate{}
-	for _, c := range resp.Items {
-		byID[c.ID] = c
+	byCandidate := map[string]*IntoGraphCandidate{}
+	for _, candidate := range response.Items {
+		byCandidate[candidate.CandidateID] = candidate
 	}
-	if byID["e1"].ClaimType != "entity" || byID["e1"].Name == "" || byID["e1"].DetailURL == nil {
-		t.Errorf("e1 entity shape: %+v", byID["e1"])
+	if byCandidate["candidate-entity"].Name != "增长结论" || byCandidate["candidate-entity"].Verdict != nil {
+		t.Fatalf("entity candidate projection mismatch: %#v", byCandidate["candidate-entity"])
 	}
-	if byID["r1"].ClaimType != "relation" || byID["r1"].FromLabel == "" || byID["r1"].ToLabel == "" {
-		t.Errorf("r1 relation shape: %+v", byID["r1"])
+	if byCandidate["candidate-relation"].ClaimType != "relation" || byCandidate["candidate-relation"].Verdict == nil || *byCandidate["candidate-relation"].Verdict != "confirmed" {
+		t.Fatalf("relation decision projection mismatch: %#v", byCandidate["candidate-relation"])
 	}
-	if byID["a1"].SubjectLabel == "" || byID["a1"].AttrName == "" || byID["a1"].AttrValue == "" {
-		t.Errorf("a1 attribute shape: %+v", byID["a1"])
+	if byCandidate["candidate-issue"].QualityIssue == "" || byCandidate["candidate-issue"].Verdict == nil || *byCandidate["candidate-issue"].Verdict != "rejected" {
+		t.Fatalf("quality issue projection mismatch: %#v", byCandidate["candidate-issue"])
 	}
-	if byID["l1"].Verdict == nil || *byID["l1"].Verdict != "rejected" {
-		t.Errorf("l1 should be pre-rejected: %+v", byID["l1"])
+	stats, err := service.PendingStats(context.Background(), "tenant-a")
+	if err != nil || stats.Total != 3 || stats.Pending != 1 || stats.Confirmed != 1 || stats.Rejected != 1 || stats.AutoAccept != 0 {
+		t.Fatalf("derived stats mismatch: stats=%#v err=%v", stats, err)
 	}
-	// 未裁的 verdict 必须是 nil（序列化成 null）
-	if byID["e1"].Verdict != nil {
-		t.Errorf("e1 verdict should be nil, got %v", *byID["e1"].Verdict)
+	empty, err := service.ListCandidates(context.Background(), "tenant-b")
+	if err != nil || len(empty.Items) != 0 {
+		t.Fatalf("tenant review candidates leaked: response=%#v err=%v", empty, err)
 	}
 }
 
-func TestKnowledgeEvolutionDecide(t *testing.T) {
-	svc := NewKnowledgeEvolutionService()
-	c, err := svc.Decide(context.Background(), "r1", IntoGraphDecideRequest{Verdict: "confirmed"})
-	if err != nil {
-		t.Fatalf("decide: %v", err)
+func TestKnowledgeEvolutionDecisionWritesBackToPipelineRun(t *testing.T) {
+	source := newKnowledgeEvolutionSourceStub()
+	service := NewKnowledgeEvolutionService(source)
+	id := evolutionCandidateID("run-1", "candidate-entity")
+	candidate, err := service.Decide(context.Background(), "tenant-a", "reviewer-a", id, IntoGraphDecideRequest{Verdict: "confirmed", Reason: "证据充分"})
+	if err != nil || candidate.Verdict == nil || *candidate.Verdict != "confirmed" || source.decisions != 1 {
+		t.Fatalf("pipeline-backed decision failed: candidate=%#v decisions=%d err=%v", candidate, source.decisions, err)
 	}
-	if c.Verdict == nil || *c.Verdict != "confirmed" {
-		t.Fatalf("r1 verdict not set: %+v", c)
+	stats, _ := service.PendingStats(context.Background(), "tenant-a")
+	if stats.Pending != 0 || stats.Confirmed != 2 {
+		t.Fatalf("decision did not update shared run projection: %#v", stats)
 	}
-	// 裁决后统计变化：r1 从 pending → confirmed
-	st, _ := svc.PendingStats(context.Background())
-	if st.Confirmed != 1 || st.Pending != 0 {
-		t.Errorf("after decide r1 confirmed: %+v", st)
+	if _, err := service.Decide(context.Background(), "tenant-a", "reviewer-a", "missing", IntoGraphDecideRequest{Verdict: "confirmed"}); err == nil {
+		t.Fatal("unknown candidate must fail")
 	}
-
-	if _, err := svc.Decide(context.Background(), "nope", IntoGraphDecideRequest{Verdict: "confirmed"}); err == nil {
-		t.Error("decide unknown id should error (→404)")
-	}
-	if _, err := svc.Decide(context.Background(), "e1", IntoGraphDecideRequest{Verdict: "maybe"}); err == nil {
-		t.Error("invalid verdict should error")
+	issueID := evolutionCandidateID("run-1", "candidate-issue")
+	if _, err := service.Decide(context.Background(), "tenant-a", "reviewer-a", issueID, IntoGraphDecideRequest{Verdict: "confirmed"}); err == nil {
+		t.Fatal("quality-isolated candidate must not be manually confirmed")
 	}
 }

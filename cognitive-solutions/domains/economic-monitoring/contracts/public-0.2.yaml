@@ -1,0 +1,84 @@
+api_version: cognitive.io/v1alpha1
+kind: SemanticContract
+
+metadata:
+  id: economic-monitoring-public
+  domain_ref: domain://economic-monitoring
+  version: 0.2.0
+
+spec:
+  exports:
+    objects:
+      - region
+      - any-business-subject
+      - source-artifact
+      - evidence
+      - calculation-trace
+      - economic-monitoring-series
+      - economic-analysis-year-edition
+      - methodology-revision
+      - indicator-set-edition
+      - indicator-concept
+      - indicator-definition-version
+      - industry-definition
+      - period
+      - comparability-bridge
+      - monitoring-release
+      - indicator-fact
+      - industry-performance
+      - trend-segment
+      - contribution-result
+      - benchmark-result
+      - assessment
+      - analysis-claim
+      - risk-signal
+      - recommendation
+      - report-version
+    logic:
+      - period-growth-delta
+      - indicator-contribution-score
+      - comparability-gate
+      - trend-segment-builder
+      - contributor-ranking
+      - movement-assessment
+    policies:
+      - published-release-immutability
+      - cross-edition-comparability
+      - analysis-evidence-required
+      - methodology-change-governance
+      - solution-sample-data
+    actions:
+      - publish-methodology-revision
+      - confirm-indicator-facts
+      - publish-monitoring-release
+      - restate-comparable-series
+      - publish-analysis-report
+    relations:
+      - series-has-year-edition
+      - year-edition-has-methodology-revision
+      - year-edition-uses-indicator-set
+      - methodology-revision-uses-indicator-set
+      - release-belongs-to-year-edition
+      - release-uses-methodology-revision
+      - indicator-set-includes-version
+      - indicator-version-implements-concept
+      - indicator-version-belongs-to-industry
+      - indicator-version-transition
+      - comparability-bridge-connects-version
+      - release-includes-indicator-fact
+      - release-includes-industry-performance
+      - indicator-fact-observes-indicator-version
+      - indicator-fact-observed-in-period
+      - indicator-fact-supports-industry-analysis
+      - trend-segment-contains-fact
+      - contribution-derived-from-fact
+      - contribution-explains-industry
+      - claim-explains-subject
+      - claim-supported-by-fact
+      - risk-signal-based-on-assessment
+      - recommendation-addresses-risk
+      - report-projects-release
+
+  runtime_projection:
+    ref: ../projections/ontology-v0.2.yaml
+    metamodel_epoch: cognitive-center-v0.2

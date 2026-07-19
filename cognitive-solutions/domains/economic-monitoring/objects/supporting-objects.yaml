@@ -1,0 +1,84 @@
+api_version: cognitive.io/v1alpha1
+kind: ObjectCatalog
+
+metadata:
+  id: economic-monitoring-supporting
+  owner_domain: domain://economic-monitoring
+  version: 0.2.0
+
+spec:
+  definitions:
+    - id: region
+      name: 行政区域
+      aggregate_role: reference
+      description: 经济事实和地区对标使用的稳定行政区域身份。
+      identity: [region_id]
+      attributes:
+        - {name: region_id, type: "string", required: true}
+        - {name: name, type: "string", required: true}
+        - {name: level, type: "enum:district|city|province|country", required: true}
+        - {name: parent_region_id, type: "ref:region", required: false}
+        - {name: valid_from, type: "date", required: true}
+        - {name: valid_to, type: "date", required: false}
+
+    - id: any-business-subject
+      name: 经济观察主体
+      aggregate_role: abstract_subject
+      description: 行业、企业、机构或专题对象的统一语义链接点；具体领域对象通过 subject_type 和 subject_ref 接入。
+      identity: [subject_id]
+      attributes:
+        - {name: subject_id, type: "string", required: true}
+        - {name: subject_type, type: "string", required: true}
+        - {name: subject_ref, type: "string", required: true}
+        - {name: name, type: "string", required: true}
+        - {name: region_id, type: "ref:region", required: false}
+
+    - id: source-artifact
+      name: 来源文档
+      aggregate_role: evidence_root
+      description: 原始报告或表格的不可变登记信息；正文和二进制保存在受控对象存储，不内嵌到本体实例。
+      identity: [artifact_id]
+      attributes:
+        - {name: artifact_id, type: "string", required: true}
+        - {name: title, type: "string", required: true}
+        - {name: source_path, type: "string", required: true}
+        - {name: media_type, type: "string", required: true}
+        - {name: content_digest, type: "string", required: true}
+        - {name: captured_at, type: "datetime", required: true}
+        - {name: secrecy_level, type: "enum:public|internal|secret|confidential", required: true}
+        - {name: content_ref, type: "string", required: true}
+        - {name: parser_profile, type: "string", required: false}
+
+    - id: evidence
+      name: 文档证据定位
+      aggregate_role: append_only_record
+      description: 从结构化事实或分析主张回到原始文档页、块、表、行和列的稳定定位。
+      identity: [evidence_id]
+      attributes:
+        - {name: evidence_id, type: "string", required: true}
+        - {name: artifact_id, type: "ref:source-artifact", required: true}
+        - {name: page_start, type: "integer", required: false}
+        - {name: page_end, type: "integer", required: false}
+        - {name: block_start, type: "integer", required: false}
+        - {name: block_end, type: "integer", required: false}
+        - {name: table_name, type: "string", required: false}
+        - {name: row_ref, type: "string", required: false}
+        - {name: column_ref, type: "string", required: false}
+        - {name: content_digest, type: "string", required: true}
+        - {name: content_ref, type: "string", required: true}
+        - {name: parser, type: "string", required: true}
+        - {name: parser_version, type: "string", required: true}
+
+    - id: calculation-trace
+      name: 计算追踪
+      aggregate_role: append_only_record
+      description: 规则计算的输入事实、逻辑版本、输出事实和确定性结果摘要。
+      identity: [trace_id]
+      attributes:
+        - {name: trace_id, type: "string", required: true}
+        - {name: logic_ref, type: "ref:logic", required: true}
+        - {name: logic_version, type: "semver", required: true}
+        - {name: input_fact_ids, type: "list:ref:indicator-fact", required: true}
+        - {name: output_fact_ids, type: "list:ref:indicator-fact", required: true}
+        - {name: executed_at, type: "datetime", required: true}
+        - {name: result_digest, type: "string", required: true}

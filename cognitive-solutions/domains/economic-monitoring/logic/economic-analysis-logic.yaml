@@ -1,0 +1,111 @@
+api_version: cognitive.io/v1alpha1
+kind: LogicCatalog
+
+metadata:
+  id: economic-analysis-logic
+  owner_domain: domain://economic-monitoring
+  version: 0.1.0
+
+spec:
+  definitions:
+    - id: period-growth-delta
+      name: 期间增速变化
+      version: 1.0.0
+      status: active
+      implementation: deterministic_expression
+      expression: current_growth_rate - baseline_growth_rate
+      inputs:
+        - {name: current_growth_rate, unit: percent}
+        - {name: baseline_growth_rate, unit: percent}
+      output: {name: growth_delta_pp, unit: percentage_point}
+      guards:
+        - comparability-gate 必须通过
+        - 两个输入必须属于同一指标概念、地区和主体
+        - missing 输入返回 unknown，不按 0 计算
+
+    - id: indicator-contribution-score
+      name: 指标贡献分值
+      version: 0.1.0
+      status: draft
+      implementation: deterministic_expression
+      expression: growth_delta_pp * pulling_coefficient
+      inputs:
+        - {name: growth_delta_pp, unit: percentage_point}
+        - {name: pulling_coefficient, unit: coefficient}
+      output: {name: contribution_score, unit: percentage_point}
+      governance:
+        evidence: 客户访谈口径和历年核算指标表
+        publish_requires: 业务方确认系数期间、量纲、精度和正负方向
+      guards:
+        - 输入事实必须 verified
+        - pulling_coefficient 必须绑定明确系数期间
+        - 结果保存公式版本和输入事实版本
+
+    - id: comparability-gate
+      name: 跨版本可比性门禁
+      version: 1.0.0
+      status: active
+      implementation: decision_table
+      inputs:
+        - from_indicator_version
+        - to_indicator_version
+        - region_level
+        - period_type
+        - unit
+        - statistic_state
+        - approved_bridge
+      outcomes:
+        - {when: same_definition_and_context, result: direct}
+        - {when: approved_bridge_exists, result: bridged}
+        - {when: approved_restatement_exists, result: restated}
+        - {when: otherwise, result: broken}
+      guards:
+        - broken 不得进入连续趋势计算
+
+    - id: trend-segment-builder
+      name: 可比趋势分段
+      version: 1.0.0
+      status: active
+      implementation: deterministic_pipeline
+      input: indicator-fact[]
+      output: trend-segment[]
+      steps:
+        - 按指标概念、地区、主体和 measure_type 分组
+        - 按 period 排序
+        - 对相邻事实执行 comparability-gate
+        - 遇到 broken 创建新趋势段并记录断点原因
+        - direct、bridged、restated 分别保留状态和桥接引用
+
+    - id: contributor-ranking
+      name: 拉动与拖累排序
+      version: 1.0.0
+      status: active
+      implementation: deterministic_sort
+      input: contribution-result[]
+      outputs:
+        - top_pull
+        - top_drag
+        - neutral
+      ordering:
+        top_pull: contribution_value desc
+        top_drag: contribution_value asc
+      guards:
+        - 只在同一 release、target_metric 和 logic_version 内排序
+
+    - id: movement-assessment
+      name: 变化与运行评价
+      version: 1.0.0
+      status: active
+      implementation: decision_table
+      input:
+        - growth_delta_pp
+        - preferred_direction
+        - tolerance_pp
+      outcomes:
+        - {when: abs(growth_delta_pp) <= tolerance_pp, movement: flat, assessment: stable}
+        - {when: preferred_direction == higher_better and growth_delta_pp > tolerance_pp, movement: up, assessment: improving}
+        - {when: preferred_direction == higher_better and growth_delta_pp < -tolerance_pp, movement: down, assessment: deteriorating}
+        - {when: preferred_direction == lower_better and growth_delta_pp < -tolerance_pp, movement: down, assessment: improving}
+        - {when: preferred_direction == lower_better and growth_delta_pp > tolerance_pp, movement: up, assessment: deteriorating}
+        - {when: otherwise, movement: unknown, assessment: unknown}
+

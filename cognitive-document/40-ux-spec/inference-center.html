@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>推理中心 — Cognitive</title>
+<style>
+:root{--ink:#2E2E2E;--ink-2:#6E6862;--ink-3:#8A847C;--bg:#FAF9F6;--card:#FFFFFF;--line:#E5DFD7;--graph:#B57A4E;--good:#B57A4E;--gap:#A66A2E;--danger:#C76B5B;--missing:#8A847C;--blue:#B57A4E;--purple:#a78bfa;--shadow:none;--radius:12px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:radial-gradient(circle at 14% 8%,rgba(181,122,78,.1),transparent 30%),radial-gradient(circle at 82% 2%,rgba(166,106,46,.08),transparent 32%),var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;display:flex}
+.g-sidebar{position:fixed;top:0;left:0;bottom:0;width:180px;z-index:50;background:#FAF9F6;display:flex;flex-direction:column;border-right:1px solid #FFFFFF}
+.g-sidebar .brand{height:56px;display:flex;align-items:center;gap:12px;padding:0 16px;border-bottom:1px solid #E5DFD7}
+.g-sidebar .brand-icon{width:24px;height:24px;border-radius:6px;background:rgba(181,122,78,.18);display:flex;align-items:center;justify-content:center;font-size:14px;color:#B57A4E}
+.g-sidebar .brand-text{font-size:13px;font-weight:700;color:#2E2E2E}
+.g-sidebar .brand-sub{font-size:11px;color:#8A847C;font-weight:400;margin-top:2px;white-space:nowrap}
+.g-sidebar nav{flex:1;padding:12px 0;display:flex;flex-direction:column;gap:2px}
+.g-item{display:flex;align-items:center;gap:12px;padding:10px 16px;margin:0 8px;border-radius:10px;color:#6E6862;text-decoration:none;white-space:nowrap;transition:all .12s;font-size:13px;font-weight:600}
+.g-item:hover{background:#FFFFFF;color:#2E2E2E}
+.g-item.active{background:#FFFFFF;color:#B57A4E;border-left:2px solid #B57A4E}
+.g-icon{width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
+.g-section{padding:12px 16px 4px}.g-section-label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#8A847C}
+.main{margin-left:180px;flex:1;min-height:100vh;padding:24px 32px 60px;overflow-y:auto}.page-title{font-family:Georgia,"Times New Roman",serif;font-size:22px;font-weight:700;margin-bottom:4px;color:#2E2E2E}.page-desc{font-size:12px;color:var(--ink-3);margin-bottom:20px}
+.summary-bar{display:flex;align-items:center;gap:16px;padding:14px 20px;border-radius:var(--radius);background:var(--card);border:1px solid var(--line);margin-bottom:20px;flex-wrap:wrap}.sum-stat{font-size:13px;color:var(--ink-2)}.sum-stat b{font-size:18px;font-weight:800;color:var(--ink);margin-right:2px}.sum-stat.good b{color:var(--good)}.sum-stat.warn b{color:var(--gap)}.sum-stat.danger b{color:var(--danger)}.sum-sep{width:1px;height:24px;background:var(--line)}
+.tab-bar{display:flex;gap:0;margin-bottom:18px;border-bottom:1px solid var(--line)}.tab-item{padding:10px 18px;font-size:13px;font-weight:600;color:var(--ink-3);cursor:pointer;border-bottom:2px solid transparent;transition:all .12s}.tab-item:hover{color:var(--ink)}.tab-item.active{color:var(--graph);border-bottom-color:var(--graph)}.tab-count{font-size:10px;font-weight:700;background:rgba(181,122,78,.1);color:var(--graph);padding:1px 5px;border-radius:3px;margin-left:5px}
+.cap-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:14px;margin-bottom:24px}.cap-card{padding:16px;border-radius:var(--radius);background:var(--card);border:1px solid var(--line);cursor:pointer;transition:all .12s;position:relative}.cap-card:hover{border-color:rgba(181,122,78,.4)}.cap-card.selected{border-color:var(--graph);box-shadow:0 0 0 2px rgba(181,122,78,.2)}.cap-head{display:flex;align-items:center;gap:10px;margin-bottom:6px}.cap-name{font-size:14px;font-weight:800;flex:1}.cap-status{width:8px;height:8px;border-radius:50%;background:var(--missing)}.cap-status.active{background:var(--good)}.cap-status.observe{background:var(--gap)}.cap-status.future{background:var(--missing)}.cap-badge{font-size:9px;font-weight:800;padding:2px 7px;border-radius:4px;background:rgba(181,122,78,.14);color:var(--graph)}.cap-badge.phase2{background:rgba(166,106,46,.14);color:var(--gap)}.cap-desc{font-size:11px;color:var(--ink-3);line-height:1.55;margin-bottom:10px}.chip-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.chip{font-size:10px;padding:4px 8px;border-radius:6px;background:rgba(181,122,78,.06);border:1px solid var(--line);font-weight:700;color:var(--ink-2)}.cap-metrics{display:flex;gap:14px;font-size:11px;color:var(--ink-3)}.cap-metrics .val{font-weight:800;color:var(--ink)}.cap-history{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:10px;color:var(--ink-3)}
+.detail-panel{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);overflow:hidden;display:none;margin-bottom:24px}.detail-panel.show{display:block}.dp-header{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;flex-wrap:wrap}.dp-header h2{font-family:Georgia,"Times New Roman",serif;font-size:18px;font-weight:700;color:#2E2E2E}.dp-close{margin-left:auto;width:28px;height:28px;border-radius:6px;border:1px solid var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;color:var(--ink-3)}.dp-close:hover{background:rgba(255,255,255,.04)}.dp-tabs{display:flex;gap:0;border-bottom:1px solid var(--line);padding:0 20px}.dp-tab{padding:9px 14px;font-size:12px;font-weight:700;color:var(--ink-3);cursor:pointer;border-bottom:2px solid transparent}.dp-tab.active{color:var(--graph);border-bottom-color:var(--graph)}.dp-content{padding:16px 20px}.dp-meta{font-size:11px;color:var(--ink-3);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.section-title{font-size:12px;font-weight:900;margin:12px 0 8px;color:var(--ink)}.contract-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}.contract-box{border:1px solid var(--line);border-radius:10px;background:#FAF9F6;padding:12px}.contract-box ul{padding-left:16px;margin-top:6px}.contract-box li{font-size:11px;color:var(--ink-2);line-height:1.7}.mono{font-family:'SF Mono',Menlo,monospace}.runtime-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-bottom:12px}.metric-item{padding:12px;border-radius:8px;background:rgba(181,122,78,.03);border:1px solid var(--line)}.metric-item .label{font-size:10px;color:var(--ink-3);font-weight:700;text-transform:uppercase;letter-spacing:.3px;margin-bottom:4px}.metric-item .value{font-size:18px;font-weight:900;color:var(--ink)}.metric-item .sub{font-size:10px;color:var(--ink-3);margin-top:2px}
+.invocation{border:1px solid var(--line);border-radius:12px;background:#FAF9F6;margin-top:10px;overflow:hidden}.inv-head{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px;border-bottom:1px solid var(--line);font-size:11px}.inv-body{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:12px}.result-col{border:1px solid rgba(255,255,255,.06);border-radius:10px;padding:10px;background:rgba(181,122,78,.02)}.result-col h4{font-size:11px;margin-bottom:8px}.result-item{font-size:11px;color:var(--ink-2);line-height:1.55;padding:7px 0;border-top:1px solid rgba(255,255,255,.05)}.result-item:first-of-type{border-top:0}.ok{color:var(--good);font-weight:900}.warn{color:var(--gap);font-weight:900}.bad{color:var(--danger);font-weight:900}.unsupported{color:var(--missing);font-weight:900}.policy-box{border:1px solid var(--line);border-radius:10px;background:#FAF9F6;padding:12px;margin-top:10px;font-size:11px;color:var(--ink-2);line-height:1.7}.link-panel{border:1px dashed rgba(181,122,78,.3);border-radius:12px;background:rgba(181,122,78,.05);padding:12px;margin-top:12px}.btn{padding:7px 14px;border-radius:8px;font-size:11px;font-weight:800;border:1px solid var(--line);background:var(--card);color:var(--ink-2);cursor:pointer;transition:all .12s}.btn:hover{border-color:var(--graph);color:var(--graph)}.btn.primary{background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#FFFFFF;border-color:#1d4ed8}.btn.primary:hover{background:linear-gradient(135deg,#2563eb,#1d4ed8);opacity:.9}
+@media(max-width:960px){.contract-grid,.inv-body{grid-template-columns:1fr}.main{padding:18px;margin-left:0}.g-sidebar{display:none}}
+
+
+/* Unified left navigation geometry */
+.g-sidebar,.sidebar,.global-nav{width:180px!important;box-sizing:border-box}
+.g-sidebar .brand,.sidebar .brand,.global-nav .brand{min-height:56px;box-sizing:border-box}
+.g-sidebar nav,.sidebar .nav,.global-nav{box-sizing:border-box}
+.g-item,.nav a,.nav-item{font-size:13px!important;font-weight:650!important;padding:10px 12px!important;margin:2px 8px!important;border-radius:10px!important;gap:12px!important;line-height:1.25!important;box-sizing:border-box}
+.g-icon,.nav-icon{width:24px!important;min-width:24px!important;height:24px!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:16px!important;line-height:1!important;flex-shrink:0!important}
+.g-section,.nav-sec,.nav-section{padding:12px 16px 4px!important}
+.g-section-label,.nav-sec,.nav-section{font-size:9px!important;font-weight:800!important;letter-spacing:1px!important;text-transform:uppercase!important}
+.main,#main,main{margin-left:180px}
+@media(max-width:860px){.main,#main,main{margin-left:0}}
+
+
+
+/* Unified left navigation placement */
+.g-sidebar,.sidebar,.global-nav{position:fixed!important;top:0!important;left:0!important;bottom:0!important;height:100vh!important;z-index:50!important;display:flex!important;flex-direction:column!important;background:#FAF9F6!important;border-right:1px solid #FFFFFF!important;color:#2E2E2E!important}
+.g-sidebar nav,.sidebar .nav{flex:1!important;padding:12px 0!important;display:flex!important;flex-direction:column!important;gap:2px!important;overflow:auto!important}
+.main,#main,main,.shell{margin-left:180px!important}
+@media(max-width:860px){.g-sidebar,.sidebar,.global-nav{display:none!important}.main,#main,main,.shell{margin-left:0!important}}
+
+
+
+/* Unified left navigation typography */
+.g-sidebar .brand,.sidebar .brand,.global-nav .brand{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif!important;font-size:18px!important;font-weight:700!important;letter-spacing:1px!important;color:#2E2E2E!important;line-height:1!important}
+.g-sidebar .brand-text,.sidebar .brand-text,.global-nav .brand-text{font-size:18px!important;font-weight:700!important;color:#2E2E2E!important}
+
+
+
+/* Compact left navigation */
+.g-sidebar,.sidebar,.global-nav{width:180px!important;min-width:180px!important}
+.g-item,.nav a,.nav-item{gap:10px!important;padding:9px 18px!important;margin:0!important;font-size:13px!important;border-left:2px solid transparent!important}
+.g-icon,.nav-icon{width:20px!important;min-width:20px!important;height:20px!important;font-size:16px!important;text-align:center!important}
+.g-section,.nav-sec,.nav-section{padding:8px 18px 4px!important}
+.main,#main,main,.shell{margin-left:180px!important}
+.local-nav{left:180px!important;inset:0 auto 0 180px!important}
+body:has(.local-nav) main{margin-left:300px!important}
+@media(max-width:860px){.main,#main,main,.shell{margin-left:0!important}body:has(.local-nav) main{margin-left:0!important}}
+
+
+
+/* Larger group labels */
+.g-section-label,.nav-sec,.nav-section{font-size:10px!important;font-weight:800!important;letter-spacing:.04em!important;color:#8A847C!important}
+
+
+
+.g-people{margin:6px 8px 4px;padding:8px 10px;border-radius:9px;background:#F3EFEA;border:1px solid #FFFFFF;display:flex;align-items:center;gap:8px;font-size:11px;color:#6E6862;flex-shrink:0}
+.g-people .gp-av{width:22px;height:22px;border-radius:50%;background:rgba(181,122,78,.18);color:#B57A4E;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0}
+.g-people .gp-name{color:#2E2E2E;font-weight:700}
+.g-people .gp-org{margin-left:auto;color:#8A847C;font-size:10px}
+
+.ws-exit{margin:6px 8px 12px;padding:8px 10px;border-radius:9px;background:rgba(181,122,78,.08);border:1px solid rgba(181,122,78,.25);display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;color:#B57A4E;text-decoration:none;flex-shrink:0;transition:.12s}
+.ws-exit:hover{background:rgba(181,122,78,.16)}
+.ws-exit .ws-exit-ico{font-size:13px}
+.ws-exit .ws-exit-txt{flex:1;line-height:1.3}
+.ws-exit .ws-exit-sub{display:block;font-size:9px;color:#8A847C;font-weight:600;margin-top:1px}
+.reasoning-context-gate{display:none;position:fixed;inset:0;z-index:1000;place-items:center;padding:28px;background:#F7F4EF}.reasoning-context-pending .reasoning-context-gate{display:grid}.reasoning-context-pending>.g-sidebar,.reasoning-context-pending>.main{display:none!important}.reasoning-context-card{width:min(640px,100%);padding:30px;border:1px solid #DDD5CC;border-radius:18px;background:#FFFEFC;box-shadow:0 24px 70px rgba(58,45,35,.12)}.reasoning-context-card small{color:#9B6A43;font-size:10px;font-weight:900;letter-spacing:.12em}.reasoning-context-card h1{margin:9px 0 7px;font-size:24px}.reasoning-context-card p{color:#746D66;font-size:12px;line-height:1.7}.reasoning-context-contract{display:grid;grid-template-columns:146px 1fr;margin:20px 0;border:1px solid #E6DFD7;border-radius:10px;overflow:hidden}.reasoning-context-contract span,.reasoning-context-contract code{padding:9px 11px;border-top:1px solid #EEE8E1;font-size:10px}.reasoning-context-contract span:nth-child(1),.reasoning-context-contract code:nth-child(2){border-top:0}.reasoning-context-contract span{color:#8A827A;background:#F5F1EC}.reasoning-context-contract code{background:#FFF;font-family:"SFMono-Regular",Consolas,monospace;word-break:break-all}.reasoning-context-actions{display:flex;gap:8px}.reasoning-context-actions a{padding:8px 11px;border:1px solid #D8C4B2;border-radius:8px;background:#FFF9F3;color:#9B6238;text-decoration:none;font-size:10px;font-weight:850}.reasoning-context-actions a.secondary{border-color:#DED7D0;background:#FFF;color:#706961}.reasoning-fixture-banner{display:flex;align-items:center;gap:8px;margin-bottom:12px;padding:8px 10px;border:1px solid #E1C8AE;border-radius:9px;background:#FFF6EA;color:#8C5B31;font-size:10px;font-weight:800}.reasoning-fixture-banner[hidden]{display:none}.reasoning-fixture-banner code{margin-left:auto;color:#6D6259;font:9px "SFMono-Regular",Consolas,monospace}
+</style>
+<link rel="stylesheet" href="cognitive-nav.css">
+<script src="cognitive-nav.js" defer></script>
+</head>
+<body class="reasoning-context-pending">
+<section class="reasoning-context-gate" aria-live="polite"><div class="reasoning-context-card">
+  <small>REASONING RUNTIME OBSERVATORY</small><h1 id="reasoningContextTitle">缺少推理运行上下文</h1>
+  <p id="reasoningContextMessage">推理中心必须绑定能力 Registry Snapshot 与 Runtime Snapshot。直接打开页面时不会预装能力数量、运行指标或 invocation 结果。</p>
+  <div class="reasoning-context-contract"><span>Registry Snapshot</span><code id="reasoningRegistryValue">registry_snapshot_id 未提供</code><span>Runtime Snapshot</span><code id="reasoningRuntimeValue">runtime_snapshot_id 未提供</code></div>
+  <div class="reasoning-context-actions"><a class="secondary" href="ai-foundation.html">返回 AI 基座</a></div>
+</div></section>
+<aside class="g-sidebar">
+  <div class="brand"><div class="brand-icon">N</div><div class="brand-text">Cognitive<div class="brand-sub">知识工作台</div></div></div>
+  <nav>
+    <a class="g-item" href="index.html"><span class="g-icon">⌂</span>治理总览</a>
+    <div class="g-section"><span class="g-section-label">知识准备</span></div>
+    <a class="g-item" href="metadata-base.html"><span class="g-icon">⛁</span>数据注册</a>
+    <a class="g-item" href="glossary.html"><span class="g-icon">📖</span>数据术语</a>
+    <a class="g-item" href="metadata-catalog.html"><span class="g-icon">📋</span>元数据中心</a>
+    <a class="g-item" href="assembly-canvas.html"><span class="g-icon">⋞</span>数据草图</a>
+    <div class="g-section"><span class="g-section-label">知识加工</span></div>
+    <a class="g-item" href="knowledge-modeling.html"><span class="g-icon">◈</span>知识建模</a>
+    <a class="g-item" href="knowledge-pipeline.html"><span class="g-icon">⋈</span>知识工程</a>
+    <a class="g-item" href="knowledge-governance.html"><span class="g-icon">⬡</span>知识工程</a>
+    <div class="g-section"><span class="g-section-label">知识应用</span></div>
+    <a class="g-item" href="object-view.html"><span class="g-icon">▤</span>对象视图</a>
+    <a class="g-item" href="ai-exhibition-hall.html"><span class="g-icon">💬</span>AI 洞察</a>
+    <a class="g-item" href="ai-workbench.html"><span class="g-icon">✦</span>AI 建模</a>
+    <a class="g-item" href="capability-orchestration.html"><span class="g-icon">🔗</span>行动设计</a>
+  
+  </nav>
+    <div class="g-people"><span class="gp-av">用</span><span class="gp-name">业务用户</span><span class="gp-org">当前空间</span></div>
+  <a class="ws-exit" href="task-workspace.html"><span class="ws-exit-ico">⇄</span><span class="ws-exit-txt">切换到 Workspace<span class="ws-exit-sub">终端用户工作台</span></span></a>
+</aside>
+
+<div class="main">
+  <div class="reasoning-fixture-banner" id="reasoningFixtureBanner" hidden><b>UX FIXTURE</b><span>能力、近 7 天指标及目录发现 invocation 均为合成交互样例。</span><code>fixture://reasoning-center-demo</code></div>
+  <div class="page-title">推理中心</div>
+  <div class="page-desc">平台能力运行观测台 · 先放文件目录发现/解析能力，后续能力逐步加入</div>
+
+  <div class="summary-bar" data-contract="GET /api/cognitive/reasoning-center/capabilities" data-phase="phase-1">
+    <div class="sum-stat"><b>4</b> 平台能力</div>
+    <div class="sum-stat good"><b>1</b> 已启用</div>
+    <div class="sum-stat warn"><b>2</b> 观测中</div>
+    <div class="sum-stat"><b>1</b> Phase 2</div>
+    <div class="sum-sep"></div>
+    <div class="sum-stat"><b>23</b> 近 7 天调用</div>
+    <div class="sum-stat good"><b>86%</b> 人工确认率</div>
+  </div>
+
+  <div class="tab-bar">
+    <span class="tab-item active" data-filter="all">全部<span class="tab-count">4</span></span>
+    <span class="tab-item" data-filter="data_access_reasoning">数据接入推理<span class="tab-count">3</span></span>
+    <span class="tab-item" data-filter="semantic_mapping_reasoning">语义映射推理<span class="tab-count">1</span></span>
+  </div>
+
+  <div class="cap-grid" id="capGrid" data-contract="GET /api/cognitive/reasoning-center/capabilities" data-phase="phase-1"></div>
+  <div class="detail-panel" id="detailPanel"></div>
+</div>
+
+<script>
+const reasoningContextQuery=new URLSearchParams(location.search);
+const reasoningFixture=reasoningContextQuery.get('fixture')==='reasoning-center-demo';
+const reasoningFixtureKey=reasoningContextQuery.get('fixture');
+const reasoningRegistry=reasoningContextQuery.get('registry_snapshot_id');
+const reasoningRuntime=reasoningContextQuery.get('runtime_snapshot_id');
+document.getElementById('reasoningRegistryValue').textContent=reasoningRegistry||'registry_snapshot_id 未提供';
+document.getElementById('reasoningRuntimeValue').textContent=reasoningRuntime||'runtime_snapshot_id 未提供';
+if(reasoningFixture){document.body.classList.remove('reasoning-context-pending');document.getElementById('reasoningFixtureBanner').hidden=false;document.title='[UX 样例] 推理中心 — Cognitive'}
+else if(reasoningFixtureKey){document.getElementById('reasoningContextTitle').textContent='无法识别推理中心样例';document.getElementById('reasoningContextMessage').textContent=`fixture=${reasoningFixtureKey} 未注册，页面不会回退到目录发现样例。`}
+else if(reasoningRegistry&&reasoningRuntime){document.getElementById('reasoningContextTitle').textContent='等待 Reasoning Repository';document.getElementById('reasoningContextMessage').textContent='已收到两个 Snapshot 引用，但静态 UX 页面无法解析能力与运行投影，因此不会展示预置指标。'}
+else if(reasoningRegistry||reasoningRuntime){document.getElementById('reasoningContextTitle').textContent='推理运行上下文不完整';document.getElementById('reasoningContextMessage').textContent='必须同时提供 registry_snapshot_id 与 runtime_snapshot_id。'}
+const CAPABILITIES = reasoningFixture ? [
+  {
+    id:'directory_discovery', name:'文件目录发现', category:'data_access_reasoning', phase:'phase-1', status:'active',
+    desc:'给一个 DataSource root，扫描目录、文件名模式和样本头，提出多个 DataSourceObject 候选。',
+    runtime:{strategy:'rule_first + semantic_fill + human_confirm', executor:'directory_discovery_engine', modelSelector:'best_available', currentModel:'external runtime config', fallback:'rule_only', loaded:'2026-06-15 13:14'},
+    metrics:{calls:23, success:'22/23', latency:'2.8s', accepted:41, rejected:97, unsupported:12, confirm:'86%'},
+    contracts:{input:['data_source_root: string','source_type: local_fs | obs | s3 | oss | ftp','include_globs?: string[]','exclude_globs?: string[]'], output:['accepted_candidates[]: DataSourceObjectCandidate','rejected_entries[]: RejectedDirectoryEntry','unsupported_entries[]: UnsupportedDirectoryEntry','evidence: sampled files + matched policies + headers']},
+    policy:{id:'ducha_daily_csv_object', path:'{object_name}/{yyyy}/{object_name}_{yyyymmdd}.csv', partition:'date_path / day', reject:'tmp/cache/backup/_SUCCESS/隐藏文件、文件名不匹配、表头不一致、未支持格式'},
+    invocation:{id:'run_20260615_001', input:'/architecture/80-samples', source:'local_fs', accepted:[{name:'industry_info', label:'产业资讯', path:'industry_info/{yyyy}/industry_info_{yyyymmdd}.csv', fields:'id, title, category, industry, pub_date...', partition:'day by pub_date'}, {name:'company_snapshot', label:'工商主体快照', path:'company_snapshot/{yyyy}/{mm}/company_snapshot_{yyyymm}.csv', fields:'unified_code, company_name, status...', partition:'month by snapshot_date'}], rejected:[{path:'industry_info/tmp/test.csv', reason:'ignored_pattern'}, {path:'foo/2026/bar_20260615.csv', reason:'filename_not_matching_object_name'}], unsupported:[{path:'attachments/**/*.pdf', reason:'raw_file_collection · Phase 2'}], confirmed:['industry_info → DataSourceObject']}
+  },
+  {
+    id:'schema_auto_parse', name:'Schema 自动解析', category:'data_access_reasoning', phase:'phase-1', status:'observe',
+    desc:'从样本文件或接口响应推断字段、类型、可空性和中文语义标签。',
+    runtime:{strategy:'parser + semantic_label', executor:'schema_parser', modelSelector:'best_available', currentModel:'external runtime config', fallback:'parser_only', loaded:'暂无真实运行态'},
+    metrics:{calls:0, success:'暂无', latency:'暂无', accepted:0, rejected:0, unsupported:0, confirm:'暂无'}
+  },
+  {
+    id:'partition_rule_detect', name:'分区规则识别', category:'data_access_reasoning', phase:'phase-1', status:'observe',
+    desc:'识别日/月分区、路径 token 与业务日期字段，服务文件目录对象注册。',
+    runtime:{strategy:'rule_extract + sample_verify', executor:'partition_rule_detector', modelSelector:'best_available', currentModel:'external runtime config', fallback:'rule_extract', loaded:'暂无真实运行态'},
+    metrics:{calls:0, success:'暂无', latency:'暂无', accepted:0, rejected:0, unsupported:0, confirm:'暂无'}
+  },
+  {
+    id:'field_semantic_mapping', name:'字段语义映射', category:'semantic_mapping_reasoning', phase:'phase-2', status:'future',
+    desc:'将字段名、中文名和样本值映射到 ontology property，当前只作为后续能力占位。',
+    runtime:{strategy:'未启用', executor:'未绑定', modelSelector:'未启用', currentModel:'未启用', fallback:'无', loaded:'Phase 2'},
+    metrics:{calls:0, success:'Phase 2', latency:'Phase 2', accepted:0, rejected:0, unsupported:0, confirm:'Phase 2'}
+  }
+]:[];
+
+let currentFilter = 'all';
+let currentCapability = 'directory_discovery';
+
+function categoryLabel(category){
+  return category === 'data_access_reasoning' ? '数据接入推理' : '语义映射推理';
+}
+
+function statusLabel(status){
+  if(status === 'active') return '已启用';
+  if(status === 'observe') return '观测中';
+  return 'Phase 2';
+}
+
+function renderCapabilities(){
+  const grid = document.getElementById('capGrid');
+  const filtered = currentFilter === 'all' ? CAPABILITIES : CAPABILITIES.filter(c => c.category === currentFilter);
+  grid.innerHTML = filtered.map(c => `
+    <div class="cap-card${c.id === currentCapability ? ' selected' : ''}" data-id="${c.id}" onclick="selectCapability('${c.id}')">
+      <div class="cap-head">
+        <div class="cap-status ${c.status}"></div>
+        <div class="cap-name">${c.name}</div>
+        <span class="cap-badge${c.phase === 'phase-2' ? ' phase2' : ''}">${c.phase === 'phase-2' ? 'Phase 2' : 'Phase 1'}</span>
+      </div>
+      <div class="cap-desc">${c.desc}</div>
+      <div class="chip-row">
+        <span class="chip">${categoryLabel(c.category)}</span>
+        <span class="chip">${statusLabel(c.status)}</span>
+        <span class="chip">${c.runtime.executor}</span>
+      </div>
+      <div class="cap-metrics">
+        <span><span class="val">${c.metrics.calls}</span> 调用</span>
+        <span><span class="val">${c.metrics.latency}</span> 耗时</span>
+        <span><span class="val">${c.metrics.confirm}</span> 确认</span>
+      </div>
+      ${c.id === 'directory_discovery' ? '<div class="cap-history">最近执行：accepted 2 · rejected 2 · unsupported 1 · confirmed 1</div>' : '<div class="cap-history">暂无真实运行记录，先保留能力位</div>'}
+    </div>`).join('');
+}
+
+function selectCapability(id){
+  const capability = CAPABILITIES.find(c => c.id === id);
+  if(!capability) return;
+  currentCapability = id;
+  renderCapabilities();
+  renderDetail(capability);
+}
+
+function renderDetail(c){
+  const panel = document.getElementById('detailPanel');
+  panel.classList.add('show');
+  const isDirectory = c.id === 'directory_discovery';
+  const contracts = c.contracts || {input:['暂无正式输入契约'], output:['暂无正式输出契约']};
+  const metrics = c.metrics;
+  panel.innerHTML = `
+    <div class="dp-header">
+      <div class="cap-status ${c.status}" style="width:10px;height:10px"></div>
+      <h2>${c.name}</h2>
+      <div class="dp-meta"><span>${categoryLabel(c.category)}</span><span>·</span><span>${statusLabel(c.status)}</span><span>·</span><span>运行态只读</span></div>
+      <div class="dp-close" onclick="closeDetail()">×</div>
+    </div>
+    <div class="dp-tabs">
+      <span class="dp-tab active">能力说明</span>
+      <span class="dp-tab">当前运行态</span>
+      <span class="dp-tab">执行记录</span>
+    </div>
+    <div class="dp-content" data-contract="GET /api/cognitive/reasoning-center/capabilities/${c.id}" data-phase="${c.phase}">
+      <div class="contract-grid">
+        <div class="contract-box"><div class="section-title">输入契约</div><ul>${contracts.input.map(x => `<li><span class="mono">${x}</span></li>`).join('')}</ul></div>
+        <div class="contract-box"><div class="section-title">输出契约</div><ul>${contracts.output.map(x => `<li><span class="mono">${x}</span></li>`).join('')}</ul></div>
+      </div>
+      <div class="runtime-grid" data-contract="GET /api/cognitive/reasoning-center/capabilities/${c.id}/runtime" data-phase="phase-1">
+        <div class="metric-item"><div class="label">执行策略</div><div class="value" style="font-size:13px">${c.runtime.strategy}</div></div>
+        <div class="metric-item"><div class="label">执行器</div><div class="value" style="font-size:13px">${c.runtime.executor}</div></div>
+        <div class="metric-item"><div class="label">模型选择</div><div class="value" style="font-size:13px">${c.runtime.modelSelector}</div></div>
+        <div class="metric-item"><div class="label">Fallback</div><div class="value" style="font-size:13px">${c.runtime.fallback}</div></div>
+      </div>
+      <div class="runtime-grid" data-contract="GET /api/cognitive/reasoning-center/capabilities/${c.id}/metrics" data-phase="phase-1">
+        <div class="metric-item"><div class="label">调用</div><div class="value">${metrics.calls}</div></div>
+        <div class="metric-item"><div class="label">成功</div><div class="value">${metrics.success}</div></div>
+        <div class="metric-item"><div class="label">平均耗时</div><div class="value">${metrics.latency}</div></div>
+        <div class="metric-item"><div class="label">人工确认率</div><div class="value">${metrics.confirm}</div></div>
+      </div>
+      ${isDirectory ? renderDirectoryDiscovery(c) : '<div class="policy-box">这项能力先占位，不展示伪造运行记录；等真实调用接入后再补 metrics、benchmark 和 invocation。</div>'}
+    </div>`;
+}
+
+function renderDirectoryDiscovery(c){
+  const inv = c.invocation;
+  return `
+    <div class="policy-box" data-contract="CapabilityPolicy: ducha_daily_csv_object" data-phase="phase-1">
+      <b>行业包规则</b><br>
+      path_expr: <span class="mono">${c.policy.path}</span><br>
+      partition_rule: <span class="mono">${c.policy.partition}</span><br>
+      reject_on: ${c.policy.reject}
+    </div>
+    <div class="invocation" data-contract="GET /api/cognitive/reasoning-center/capabilities/directory_discovery/invocations" data-phase="phase-1">
+      <div class="inv-head"><b>${inv.id} · 文件目录发现</b><span>Input: <span class="mono">${inv.input}</span></span></div>
+      <div class="inv-body">
+        <div class="result-col"><h4><span class="ok">Accepted</span> · 可确认注册</h4>${inv.accepted.map(x => `<div class="result-item"><b>${x.label}</b><br><span class="mono">${x.name}</span><br>${x.path}<br>${x.fields}<br>${x.partition}</div>`).join('')}</div>
+        <div class="result-col"><h4><span class="bad">Rejected</span> · 不允许注册</h4>${inv.rejected.map(x => `<div class="result-item"><span class="mono">${x.path}</span><br>reason: ${x.reason}</div>`).join('')}</div>
+        <div class="result-col"><h4><span class="unsupported">Unsupported</span> · 后续能力</h4>${inv.unsupported.map(x => `<div class="result-item"><span class="mono">${x.path}</span><br>${x.reason}</div>`).join('')}</div>
+      </div>
+    </div>
+    <div class="link-panel" data-contract="POST /api/cognitive/datasources/discover-directory" data-phase="phase-1">
+      <div class="section-title">数据供给嵌入面板</div>
+      <div style="font-size:11px;color:var(--ink-2);line-height:1.7">数据供给页触发 <b>AI 扫描目录</b>，推理中心负责说明能力、展示运行态和保留 invocation 证据；确认注册仍回到数据供给流程完成。</div>
+      <div style="margin-top:10px"><button class="btn primary">查看能力说明</button> <button class="btn">查看本次执行记录</button></div>
+    </div>`;
+}
+
+function closeDetail(){
+  document.getElementById('detailPanel').classList.remove('show');
+  currentCapability = null;
+  renderCapabilities();
+}
+
+document.querySelectorAll('.tab-item').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    currentFilter = tab.dataset.filter;
+    closeDetail();
+    renderCapabilities();
+  });
+});
+
+if(reasoningFixture){renderCapabilities();selectCapability('directory_discovery');}
+</script>
+</body>
+</html>

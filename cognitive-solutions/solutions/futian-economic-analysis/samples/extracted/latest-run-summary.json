@@ -1,0 +1,24 @@
+{
+  "run_id": "20260718T113549+0800-extract-v0.1.1",
+  "previous_run_id": "20260718T113305+0800-extract-v0.1.0",
+  "extractor_version": "0.1.1",
+  "processed_at": "2026-07-18T03:36:31.490648+00:00",
+  "data_classification": "sanitized",
+  "metrics": {
+    "source_count": 5,
+    "pdf_page_count": 110,
+    "docx_paragraph_count": 146,
+    "docx_table_count": 18,
+    "indicator_candidate_count": 39,
+    "industry_candidate_count": 22,
+    "native_pdf_page_count": 43,
+    "outlined_or_image_pdf_page_count": 67
+  },
+  "change_reason": "Separate indicator counts inferred from file names from counts observed in document content.",
+  "observations": [
+    "The selected DOCX contains one accounting indicator table with 39 observed data rows.",
+    "Early PDF samples use outlined glyphs or images and require an OCR/layout profile.",
+    "The modern 2025 PDF exposes native text on all 43 pages.",
+    "All extracted numeric rows remain candidates and have not been promoted to verified facts."
+  ]
+}

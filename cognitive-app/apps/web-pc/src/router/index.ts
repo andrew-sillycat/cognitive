@@ -76,6 +76,11 @@ const routes: RouteRecordRaw[] = [
         component: () => import('@/features/cognitive/views/KnowledgeIntoGraphView.vue')
       },
       {
+        path: 'knowledge-into-graph/backfills/:backfillId',
+        name: 'CognitivePipelineBackfillDetail',
+        component: () => import('@/features/cognitive/views/PipelineBackfillDetailView.vue')
+      },
+      {
         path: 'graph-formation/:taskId',
         name: 'CognitiveGraphFormationDetail',
         component: () => import('@/features/cognitive/views/GraphFormationDetailView.vue')

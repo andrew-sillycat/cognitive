@@ -85,7 +85,7 @@ export default function baseConfig({ mode }: { mode: string }): UserConfig {
     // ==================== 全局变量定义 ====================
     define: {
       'import.meta.env.VITE_APP_VERSION': JSON.stringify(pkg.version),
-      'import.meta.env.VITE_APP_NAME': JSON.stringify(rootPkg.productName || 'DinTal AI')
+      'import.meta.env.VITE_APP_NAME': JSON.stringify(rootPkg.productName || 'Cognitive')
     },
 
     // ==================== 插件配置 ====================

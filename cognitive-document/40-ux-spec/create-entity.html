@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>创建对象 — Cognitive</title>
+<style>
+:root{--green:#B57A4E;--ink:#2E2E2E;--muted:#6E6862;--faint:#8A847C;--paper:#FFFFFF;--sand:#FAF9F6;--line:#E5DFD7;--soft:rgba(181,122,78,.1);--gold:#A66A2E;--gold-soft:rgba(166,106,46,.12)}
+*{box-sizing:border-box;margin:0;padding:0}body{min-height:100vh;background:radial-gradient(circle at 14% 8%,rgba(181,122,78,.1),transparent 30%),radial-gradient(circle at 82% 2%,rgba(166,106,46,.08),transparent 32%),var(--sand);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}a{color:inherit;text-decoration:none}
+.global-nav{position:fixed;inset:0 auto 0 0;width:180px;background:#FAF9F6;color:#2E2E2E;padding:18px 12px;border-right:1px solid #FFFFFF}.brand{font-weight:800;margin:0 4px 18px}.nav-section{margin:18px 4px 6px;font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8A847C}.nav-item{display:block;border-radius:10px;padding:10px 12px;font-size:13px;font-weight:650;color:#6E6862}.nav-item:hover{background:#FFFFFF;color:#2E2E2E}.nav-item.active{background:#FFFFFF;color:#B57A4E;border-left:2px solid #B57A4E}
+.local-nav{position:fixed;inset:0 auto 0 180px;width:120px;background:#FAF9F6;border-right:1px solid #FFFFFF;padding:22px 0}.local-title{padding:0 16px 12px;font-size:13px;font-weight:800;color:#2E2E2E}.local-item{display:block;padding:9px 16px;border-left:3px solid transparent;font-size:13px;color:#6E6862}.local-item.active{border-left-color:#B57A4E;background:rgba(181,122,78,.1);font-weight:800;color:#B57A4E}
+main{margin-left:180px;padding:30px 36px 70px;max-width:880px}
+.back{display:inline-block;margin-bottom:18px;font-size:12px;color:#6E6862}
+.ont-tabs{display:flex;gap:0;border-bottom:2px solid #E5DFD7;margin-bottom:20px}
+.ont-tab{padding:9px 18px;font-size:13px;font-weight:700;color:#8A847C;text-decoration:none;border-bottom:2px solid transparent;margin-bottom:-2px;transition:.12s;white-space:nowrap}
+.ont-tab:hover{color:#B57A4E}
+.ont-tab.active{color:#B57A4E;border-bottom-color:#B57A4E}
+.hero{position:relative;overflow:hidden;border:1px solid #E5DFD7;border-radius:22px;background:#FFFFFF;box-shadow:none;padding:28px 30px;margin-bottom:18px}
+.eyebrow{margin-bottom:10px;font-size:11px;font-weight:850;letter-spacing:.13em;text-transform:uppercase;color:#B57A4E}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:36px;line-height:1.1;color:#2E2E2E;margin-bottom:10px}
+.lead{max-width:820px;color:#6E6862;font-size:14px;line-height:1.85}
+.hero-badge{position:absolute;right:26px;top:26px;border:1px solid #E5DFD7;border-radius:999px;background:#FAF9F6;padding:7px 12px;color:#B57A4E;font-size:11px;font-weight:850}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:22px;box-shadow:none;padding:24px 26px;margin-bottom:18px}
+.panel-title{display:flex;align-items:center;gap:10px;margin-bottom:17px;color:#B57A4E;font-size:12px;font-weight:850;letter-spacing:.08em;text-transform:uppercase}
+.step{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:999px;background:var(--green);color:#FFFFFF;font-size:11px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:grid;gap:6px}.field.full{grid-column:1/-1}
+label{font-size:11px;font-weight:800;color:#6E6862}small{font-size:10px;color:var(--faint);line-height:1.45}
+input,select,textarea,button{font:inherit}input,select,textarea{width:100%;border:1px solid #E5DFD7;border-radius:12px;background:#FAF9F6;color:var(--ink);font-size:12px;padding:10px 12px}textarea{min-height:72px;resize:vertical;line-height:1.6}
+.chips{display:flex;gap:7px;flex-wrap:wrap;border:1px solid #E5DFD7;border-radius:12px;background:#FAF9F6;padding:8px}.chip{border-radius:8px;background:rgba(181,122,78,.14);color:#B57A4E;font-size:10px;font-weight:850;padding:5px 8px}.chip-input{border:0;padding:4px;min-width:180px;outline:0;background:transparent;color:var(--ink)}
+.reminder{margin-top:8px;font-size:11px;color:var(--faint);line-height:1.6}
+.next-card{border:1px dashed rgba(181,122,78,.3);border-radius:18px;background:rgba(181,122,78,.05);padding:16px 18px;margin-bottom:18px}
+.next-title{font-size:12px;font-weight:850;color:#B57A4E;margin-bottom:12px;letter-spacing:.06em;text-transform:uppercase}
+.next-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.next-item{font-size:11px;color:#6E6862;line-height:1.55}.next-item b{color:var(--ink);font-size:12px;display:block;margin-bottom:3px}
+.footer-note{border:1px solid rgba(166,106,46,.25);border-radius:16px;background:rgba(166,106,46,.08);color:#A66A2E;font-size:12px;line-height:1.75;padding:13px 15px;margin-bottom:18px}
+.actions{display:flex;justify-content:flex-end;gap:10px}
+.btn{border:1px solid #E5DFD7;border-radius:12px;background:#FFFFFF;color:#6E6862;font-weight:850;font-size:13px;padding:11px 18px;cursor:pointer}.btn.primary{background:linear-gradient(135deg,#2563eb,#1d4ed8);border-color:#1d4ed8;color:#FFFFFF}
+@media(max-width:1050px){.global-nav,.local-nav{display:none}main{margin-left:0}.grid,.next-grid{grid-template-columns:1fr}}
+
+
+/* Unified left navigation geometry */
+.g-sidebar,.sidebar,.global-nav{width:180px!important;box-sizing:border-box}
+.g-sidebar .brand,.sidebar .brand,.global-nav .brand{min-height:56px;box-sizing:border-box}
+.g-sidebar nav,.sidebar .nav,.global-nav{box-sizing:border-box}
+.g-item,.nav a,.nav-item{font-size:13px!important;font-weight:650!important;padding:10px 12px!important;margin:2px 8px!important;border-radius:10px!important;gap:12px!important;line-height:1.25!important;box-sizing:border-box}
+.g-icon,.nav-icon{width:24px!important;min-width:24px!important;height:24px!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:16px!important;line-height:1!important;flex-shrink:0!important}
+.g-section,.nav-sec,.nav-section{padding:12px 16px 4px!important}
+.g-section-label,.nav-sec,.nav-section{font-size:9px!important;font-weight:800!important;letter-spacing:1px!important;text-transform:uppercase!important}
+.main,#main,main{margin-left:180px}
+@media(max-width:860px){.main,#main,main{margin-left:0}}
+
+
+
+/* Unified left navigation placement */
+.g-sidebar,.sidebar,.global-nav{position:fixed!important;top:0!important;left:0!important;bottom:0!important;height:100vh!important;z-index:50!important;display:flex!important;flex-direction:column!important;background:#FAF9F6!important;border-right:1px solid #FFFFFF!important;color:#2E2E2E!important}
+.g-sidebar nav,.sidebar .nav{flex:1!important;padding:12px 0!important;display:flex!important;flex-direction:column!important;gap:2px!important;overflow:auto!important}
+.main,#main,main,.shell{margin-left:180px!important}
+@media(max-width:860px){.g-sidebar,.sidebar,.global-nav{display:none!important}.main,#main,main,.shell{margin-left:0!important}}
+
+
+
+/* Unified left navigation typography */
+.g-sidebar .brand,.sidebar .brand,.global-nav .brand{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif!important;font-size:18px!important;font-weight:700!important;letter-spacing:1px!important;color:#2E2E2E!important;line-height:1!important}
+.g-sidebar .brand-text,.sidebar .brand-text,.global-nav .brand-text{font-size:18px!important;font-weight:700!important;color:#2E2E2E!important}
+
+
+
+/* Compact left navigation */
+.g-sidebar,.sidebar,.global-nav{width:180px!important;min-width:180px!important}
+.g-item,.nav a,.nav-item{gap:10px!important;padding:9px 18px!important;margin:0!important;font-size:13px!important;border-left:2px solid transparent!important}
+.g-icon,.nav-icon{width:20px!important;min-width:20px!important;height:20px!important;font-size:16px!important;text-align:center!important}
+.g-section,.nav-sec,.nav-section{padding:8px 18px 4px!important}
+.main,#main,main,.shell{margin-left:180px!important}
+.local-nav{left:180px!important;inset:0 auto 0 180px!important}
+body:has(.local-nav) main{margin-left:300px!important}
+@media(max-width:860px){.main,#main,main,.shell{margin-left:0!important}body:has(.local-nav) main{margin-left:0!important}}
+
+
+
+/* Larger group labels */
+.g-section-label,.nav-sec,.nav-section{font-size:10px!important;font-weight:800!important;letter-spacing:.04em!important;color:#8A847C!important}
+
+
+
+.g-people{margin:6px 8px 4px;padding:8px 10px;border-radius:9px;background:#F3EFEA;border:1px solid #FFFFFF;display:flex;align-items:center;gap:8px;font-size:11px;color:#6E6862;flex-shrink:0}
+.g-people .gp-av{width:22px;height:22px;border-radius:50%;background:rgba(181,122,78,.18);color:#B57A4E;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0}
+.g-people .gp-name{color:#2E2E2E;font-weight:700}
+.g-people .gp-org{margin-left:auto;color:#8A847C;font-size:10px}
+
+.ws-exit{margin:6px 8px 12px;padding:8px 10px;border-radius:9px;background:rgba(181,122,78,.08);border:1px solid rgba(181,122,78,.25);display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;color:#B57A4E;text-decoration:none;flex-shrink:0;transition:.12s}
+.ws-exit:hover{background:rgba(181,122,78,.16)}
+.ws-exit .ws-exit-ico{font-size:13px}
+.ws-exit .ws-exit-txt{flex:1;line-height:1.3}
+.ws-exit .ws-exit-sub{display:block;font-size:9px;color:#8A847C;font-weight:600;margin-top:1px}
+</style><link rel="stylesheet" href="cognitive-nav.css">
+<script src="cognitive-nav.js" defer></script>
+<link rel="stylesheet" href="ux-authenticity-guard.css">
+</head>
+<body class="ux-context-pending" data-ux-label="Entity Type Draft" data-ux-required="domain_release_id,entity_draft_id" data-ux-fixture="entity-editor-demo" data-ux-direct-copy="创建对象必须绑定 Domain Release 与 Entity Draft。直接打开页面时不会预填对象名称、属性、身份规则、状态或来源映射。" data-ux-fixture-copy="对象名称、属性、身份规则、状态和来源映射均为合成交互样例；创建不写入 KOS Repository。" data-ux-return-href="business-map-entity.html" data-ux-return-label="返回对象目录">
+<aside class="local-nav"><div class="local-title">业务版图</div><a class="local-item active" href="business-map-entity.html">对象</a><a class="local-item" href="business-map-relation.html">关系</a><a class="local-item" href="business-map-logic.html">逻辑</a><a class="local-item" href="business-map-action.html">行动</a></aside>
+<main>
+<nav class="ont-tabs">
+  <a class="ont-tab" href="domain-modeling.html">领域</a>
+  <a class="ont-tab" href="business-map-category.html">分类</a>
+  <a class="ont-tab active" href="business-map-entity.html">对象</a>
+  <a class="ont-tab" href="business-map-relation.html">关系</a>
+  <a class="ont-tab" href="business-map-logic.html">逻辑</a>
+  <a class="ont-tab" href="business-map-action.html">行动</a>
+</nav>
+<a class="back" href="business-map-entity.html">← 返回对象列表</a>
+<section class="hero">
+  <div class="hero-badge">Object Shell</div>
+  <div class="eyebrow">Create Object Shell</div>
+  <h1>创建对象</h1>
+  <p class="lead">先建立对象骨架：名称与主键。属性、关系、数据源、认知治理都在进入工作台后逐步补充——不在创建页一次性完成。</p>
+</section>
+
+<section class="panel">
+  <div class="panel-title"><span class="step">1</span>对象信息</div>
+  <div class="grid">
+    <div class="field"><label>对象 key *</label><input placeholder="英文 PascalCase，如 Task"></div>
+    <div class="field"><label>中文名 *</label><input placeholder="如 任务"></div>
+    <div class="field full"><label>所属领域 *</label><select required><option value="">选择语义所有领域</option><option>经济运行监测</option><option selected>督办管理</option><option>政务公文办理</option></select><small>对象只能有一个 domain_ref owner；跨领域对象通过已发布语义契约引用，不复制定义。</small></div>
+    <div class="field full"><label>对象别名 · 同义词</label><div class="chips"><span class="chip">督办事项</span><input class="chip-input" placeholder="回车添加同义词"></div></div>
+    <div class="field full"><label>对象描述</label><textarea placeholder="一句话说明这个对象代表什么"></textarea></div>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="panel-title"><span class="step">2</span>主键信息</div>
+  <div class="grid">
+    <div class="field"><label>主键 key *</label><input placeholder="如 GUID0"></div>
+    <div class="field"><label>主键名称 *</label><input placeholder="如 全局唯一编号"></div>
+    <div class="field full"><label>主键类型 *</label><select><option value="string">string</option><option value="int">int</option><option value="number">number</option><option value="uuid">uuid</option></select></div>
+    <div class="field full"><label>主键别名 · 同义词</label><div class="chips"><input class="chip-input" placeholder="回车添加同义词"></div></div>
+    <div class="field full"><label>业务描述</label><textarea placeholder="说明主键的业务含义与生成规则"></textarea><small class="reminder">平台只支持单主键，一个对象只有一个主键，决定实例唯一性。lifecycle_state 默认为 Experimental，无需在此选择。</small></div>
+  </div>
+</section>
+
+<div class="next-card">
+  <div class="next-title">进入工作台后继续补充</div>
+  <div class="next-grid">
+    <div class="next-item"><b>数据源 · 字段映射</b>绑定来源表与字段映射</div>
+    <div class="next-item"><b>认知定义</b>补充属性、别名、同义词</div>
+    <div class="next-item"><b>关系配置</b>声明与其他对象的关系</div>
+    <div class="next-item"><b>业务能力供给</b>挂载逻辑与行动</div>
+  </div>
+</div>
+
+<div class="footer-note">创建成功后进入对象工作台。骨架只含名称与主键，其余能力在工作台中渐进式补齐。</div>
+
+<div class="actions">
+  <button class="btn" onclick="location.href='business-map-entity.html'">取消</button>
+  <button class="btn primary" onclick="location.href='entity-workbench.html'">创建并进入详情补充</button>
+</div>
+</main>
+<script src="ux-authenticity-guard.js"></script></body></html>

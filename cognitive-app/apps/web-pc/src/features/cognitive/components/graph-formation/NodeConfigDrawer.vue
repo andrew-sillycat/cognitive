@@ -1,265 +1,248 @@
 <template>
-  <NDrawer :show="!!node" width="min(520px, 90vw)" placement="right" @update:show="val => { if (!val) $emit('close') }">
-    <NDrawerContent :title="drawerTitle" closable @close="$emit('close')">
-      <template v-if="node">
-        <!-- Source -->
-        <div v-if="node.type === 'source'" class="cfg-kv-list">
-          <div class="cfg-kv"><span class="cfg-k">类型</span><span class="cfg-v">{{ nodeConfig.type || '--' }}</span></div>
-          <div class="cfg-kv"><span class="cfg-k">表名</span><span class="cfg-v mono">{{ nodeConfig.table_name || '--' }}</span></div>
-          <div class="cfg-kv"><span class="cfg-k">行数</span><span class="cfg-v">{{ nodeConfig.row_count ?? '--' }}</span></div>
-          <div class="cfg-kv"><span class="cfg-k">最近同步</span><span class="cfg-v">{{ nodeConfig.last_sync || '--' }}</span></div>
-          <div class="cfg-kv"><span class="cfg-k">健康</span><span class="cfg-v">{{ nodeConfig.health || '--' }}</span></div>
-        </div>
+  <aside v-if="node" class="node-inspector" aria-label="算子配置检查器">
+    <header class="inspector-head">
+      <div class="drawer-heading">
+        <span>{{ node.descriptor.category }} · {{ node.descriptor.kind }}</span>
+        <strong>{{ node.label }}</strong>
+        <code>{{ node.operatorRef }}</code>
+      </div>
+      <button class="inspector-close" type="button" aria-label="关闭算子详情" @click="$emit('close')">×</button>
+    </header>
 
-        <!-- Extract -->
-        <div v-else-if="node.type === 'extract'" class="cfg-kv-list">
-          <div class="cfg-kv"><span class="cfg-k">连接方式</span><span class="cfg-v">{{ nodeConfig.connection_mode || '--' }}</span></div>
-          <div class="cfg-kv"><span class="cfg-k">抽取策略</span><span class="cfg-v">{{ nodeConfig.extract_strategy || '--' }}</span></div>
-          <div class="cfg-kv"><span class="cfg-k">行数</span><span class="cfg-v">{{ nodeConfig.row_count ?? '--' }}</span></div>
-        </div>
+    <div class="drawer-tabs">
+      <button :class="{ active: activeTab === 'config' }" type="button" @click="activeTab = 'config'">配置</button>
+      <button :class="{ active: activeTab === 'contract' }" type="button" @click="activeTab = 'contract'">端口</button>
+      <button :class="{ active: activeTab === 'runtime' }" type="button" @click="activeTab = 'runtime'">运行契约</button>
+    </div>
 
-        <!-- Join -->
-        <div v-else-if="node.type === 'join'" class="cfg-join">
-          <div class="cfg-section-title">关联键</div>
-          <div v-if="joinKeys.length" class="join-keys">
-            <div v-for="(jk, i) in joinKeys" :key="i" class="join-key-pair">
-              <span class="jk-field">{{ jk.source_a_field }}</span>
-              <span class="jk-op">◇——◇</span>
-              <span class="jk-field">{{ jk.source_b_field }}</span>
-              <span class="jk-type">{{ jk.join_type }}</span>
-            </div>
+    <div class="inspector-body">
+      <section v-if="activeTab === 'config'" class="config-panel">
+        <p class="operator-description">{{ node.descriptor.description }}</p>
+        <div v-if="!fields.length" class="empty-config">这个算子没有用户配置，运行时只解析已发布契约。</div>
+        <label v-for="field in fields" :key="field.key" class="config-field">
+          <span>{{ field.label }} <i v-if="field.required">必填</i></span>
+          <NInput
+            v-if="field.type === 'text' || field.type === 'resource'"
+            :value="String(draft[field.key] ?? '')"
+            :placeholder="field.placeholder"
+            size="small"
+            @update:value="value => setDraft(field.key, value)" />
+          <NInput
+            v-else-if="field.type === 'textarea'"
+            :value="String(draft[field.key] ?? '')"
+            :placeholder="field.placeholder"
+            type="textarea"
+            :autosize="{ minRows: 3, maxRows: 8 }"
+            size="small"
+            @update:value="value => setDraft(field.key, value)" />
+          <NSelect
+            v-else-if="field.type === 'select'"
+            :value="typeof draft[field.key] === 'string' ? draft[field.key] : null"
+            :options="selectOptions(field.key, field.options ?? [])"
+            size="small"
+            @update:value="value => setDraft(field.key, value)" />
+          <NInputNumber
+            v-else-if="field.type === 'number'"
+            :value="typeof draft[field.key] === 'number' ? draft[field.key] : null"
+            size="small"
+            @update:value="value => setDraft(field.key, value)" />
+          <NSwitch
+            v-else-if="field.type === 'boolean'"
+            :value="Boolean(draft[field.key])"
+            @update:value="value => setDraft(field.key, value)" />
+          <small v-if="field.help">{{ field.help }}</small>
+          <small v-else-if="field.type === 'resource'">只保存资源引用，连接凭据由运行环境解析。</small>
+        </label>
+      </section>
+
+      <section v-else-if="activeTab === 'contract'" class="contract-panel">
+        <div class="port-column">
+          <h3>输入端口</h3>
+          <div v-if="!node.inputs.length" class="port-empty">无输入</div>
+          <div v-for="port in node.inputs" :key="port.name" class="port-row">
+            <b>{{ port.name }}</b><code>{{ port.type }}</code><span>{{ port.multiple ? '多路' : '单路' }}{{ port.required ? ' · 必填' : '' }}</span>
           </div>
-          <div v-else class="cfg-empty">后端未供关联键配置</div>
         </div>
-
-        <!-- Map -->
-        <div v-else-if="node.type === 'map'">
-          <div class="cfg-section-title">字段映射表</div>
-          <FieldMapTable :field-map="fieldMapData" />
-        </div>
-
-        <!-- Load -->
-        <div v-else-if="node.type === 'load'" class="cfg-kv-list">
-          <div class="cfg-section-title">落图策略</div>
-          <div class="load-strategies">
-            <label v-for="s in loadStrategies" :key="s.value" class="load-opt">
-              <input type="radio" :checked="nodeConfig.load_strategy === s.value" disabled />
-              <span>
-                <b>{{ s.label }}</b>
-                <span class="load-desc">{{ s.desc }}</span>
-              </span>
-            </label>
+        <div class="port-column">
+          <h3>输出端口</h3>
+          <div v-if="!node.outputs.length" class="port-empty">无输出</div>
+          <div v-for="port in node.outputs" :key="port.name" class="port-row">
+            <b>{{ port.name }}</b><code>{{ port.type }}</code><span>{{ port.required ? '主输出' : '可选输出' }}</span>
           </div>
         </div>
+      </section>
 
-        <!-- Target -->
-        <div v-else-if="node.type === 'target'" class="cfg-kv-list">
-          <div class="cfg-kv"><span class="cfg-k">对象类型</span><span class="cfg-v">{{ nodeConfig.target_type === 'entity' ? '实体' : '关系' }}</span></div>
-          <div class="cfg-kv"><span class="cfg-k">绑定对象</span><span class="cfg-v">{{ node.label }}</span></div>
-          <div class="cfg-kv"><span class="cfg-k">实例数</span><span class="cfg-v">{{ nodeConfig.instance_count ?? '--' }}</span></div>
-          <div class="cfg-kv"><span class="cfg-k">关系数</span><span class="cfg-v">{{ nodeConfig.relation_count ?? '--' }}</span></div>
-          <div class="cfg-kv"><span class="cfg-k">盲区</span><span class="cfg-v">{{ nodeConfig.blind_spots ?? '--' }}</span></div>
-          <div class="cfg-kv"><span class="cfg-k">上次落图</span><span class="cfg-v">{{ nodeConfig.last_load ?? '--' }}</span></div>
-        </div>
+      <section v-else class="runtime-panel">
+        <div><span>实现引用</span><code>{{ node.descriptor.implementation }}</code></div>
+        <div><span>配置 Schema</span><code>{{ node.descriptor.schema_ref }}</code></div>
+        <div><span>Definition 节点</span><code>{{ node.id }}</code></div>
+        <p>PipelineDefinition 只锁定契约引用、配置与布局；运行时实现由 Operator Registry 解析。</p>
+      </section>
+    </div>
 
-        <!-- Insert slot -->
-        <div v-else-if="node.type === 'insert-slot'" class="cfg-hint">
-          从左侧算子库拖入 Filter 或 Dedup 算子到此插入槽。
-        </div>
-
-        <!-- Filter/Dedup -->
-        <div v-else-if="node.type === 'filter' || node.type === 'dedup'" class="cfg-p2">
-          <p class="cfg-p2-desc">
-            {{ node.type === 'filter' ? '按条件过滤行：仅保留满足规则的记录通过。' : '按键去重合并：相同键值的行合并为一条。' }}
-          </p>
-          <NButton type="error" size="small" @click="$emit('remove-p2')">移除此算子</NButton>
-        </div>
-      </template>
-    </NDrawerContent>
-  </NDrawer>
+    <footer class="inspector-actions">
+      <NPopconfirm @positive-click="$emit('remove', node.id)">
+        <template #trigger><NButton type="error" secondary size="small">删除</NButton></template>
+        删除节点时会一并移除相连的连线，确定继续？
+      </NPopconfirm>
+      <NButton size="small" secondary @click="$emit('duplicate', node.id)">复制</NButton>
+      <span />
+      <NButton size="small" @click="restoreDefaults">恢复</NButton>
+      <NButton type="primary" size="small" @click="$emit('save', node.id, { ...draft })">应用配置</NButton>
+    </footer>
+  </aside>
 </template>
 
 <script setup lang="ts">
-import { NButton, NDrawer, NDrawerContent } from 'naive-ui'
-import { computed } from 'vue'
-import type { FieldMapEntry, JoinKeyPair } from '../../api/graphFormation.api'
+import { NButton, NInput, NInputNumber, NPopconfirm, NSelect, NSwitch } from 'naive-ui'
+import { computed, reactive, ref, watch } from 'vue'
 import type { PipelineNode } from '../../composables/usePipelineGraph'
-import FieldMapTable from './FieldMapTable.vue'
 
 const props = defineProps<{ node: PipelineNode | null }>()
-defineEmits<{ (e: 'close'): void; (e: 'remove-p2'): void }>()
+defineEmits<{
+  (e: 'close'): void
+  (e: 'duplicate', nodeId: string): void
+  (e: 'remove', nodeId: string): void
+  (e: 'save', nodeId: string, config: Record<string, unknown>): void
+}>()
 
-const nodeConfig = computed(() => (props.node?.config ?? {}) as Record<string, unknown>)
+const activeTab = ref<'config' | 'contract' | 'runtime'>('config')
+const draft = reactive<Record<string, any>>({})
+const fields = computed(() => props.node?.descriptor.config_fields ?? [])
 
-const drawerTitle = computed(() => {
-  if (!props.node) return ''
-  const labels: Record<string, string> = {
-    source: '数据源配置',
-    extract: '抽取配置',
-    join: '关联配置',
-    map: '映射配置',
-    load: '落图配置',
-    target: '目标对象',
-    'insert-slot': '插入槽',
-    filter: '过滤算子',
-    dedup: '去重算子'
-  }
-  return labels[props.node.type] || props.node.label
-})
+function resetDraft(config: Record<string, unknown>) {
+  Object.keys(draft).forEach(key => delete draft[key])
+  Object.assign(draft, JSON.parse(JSON.stringify(config)))
+}
 
-const joinKeys = computed<JoinKeyPair[]>(() => {
-  const keys = nodeConfig.value.join_keys
-  return Array.isArray(keys) ? keys : []
-})
+function restoreDefaults() {
+  const defaults = Object.fromEntries(fields.value.filter(field => field.default !== undefined).map(field => [field.key, field.default]))
+  resetDraft(defaults)
+}
 
-const fieldMapData = computed<FieldMapEntry[]>(() => {
-  const fm = nodeConfig.value.field_map
-  return Array.isArray(fm) ? fm : []
-})
+function setDraft(key: string, value: unknown) {
+  draft[key] = value
+}
 
-const loadStrategies = [
-  { value: 'upsert', label: '增量 Upsert', desc: '按主键匹配，有则更新/无则插入' },
-  { value: 'overwrite', label: '全量覆盖', desc: '清空旧数据后重新写入' },
-  { value: 'archive', label: '归档旧实例', desc: '旧实例标记为归档，新数据为当前版本' }
-]
+function selectOptions(key: string, options: string[]) {
+  const values = [...options]
+  const current = typeof draft[key] === 'string' ? draft[key] : ''
+  if (current && !values.includes(current)) values.unshift(current)
+  return values.map(value => ({ label: value, value }))
+}
+
+watch(() => props.node?.id, () => {
+  activeTab.value = 'config'
+  resetDraft(props.node?.config ?? {})
+}, { immediate: true })
 </script>
 
 <style lang="scss" scoped>
-.cfg-kv-list {
+.node-inspector {
   display: flex;
+  width: 330px;
+  max-height: clamp(520px, 66vh, 760px);
+  flex: 0 0 330px;
   flex-direction: column;
-  gap: 2px;
-}
-
-.cfg-kv {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 8px 0;
-  border-bottom: 1px solid var(--line-soft);
-}
-
-.cfg-k {
-  font-size: 12px;
-  color: var(--muted);
-  font-weight: 600;
-}
-
-.cfg-v {
-  font-size: 12px;
-  color: var(--ink);
-
-  &.mono {
-    font-family: 'SF Mono', Menlo, monospace;
-    font-size: 11px;
-  }
-}
-
-.cfg-section-title {
-  font-size: 12px;
-  font-weight: 800;
-  color: var(--ink);
-  margin-bottom: 10px;
-}
-
-.cfg-empty {
-  font-size: 12px;
-  color: var(--faint);
-  padding: 12px;
-  text-align: center;
-  border: 1px dashed var(--line);
-  border-radius: 8px;
-}
-
-.cfg-hint {
-  font-size: 12px;
-  color: var(--muted);
-  padding: 16px;
-  text-align: center;
-  border: 1px dashed var(--line);
-  border-radius: 8px;
-}
-
-.cfg-join {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.join-keys {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.join-key-pair {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 10px;
+  overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--paper-2);
+  border-radius: 12px;
+  background: var(--panel);
+  box-shadow: 0 8px 24px rgba(57, 43, 33, 0.07);
 }
 
-.jk-field {
-  font-size: 11px;
-  font-family: 'SF Mono', Menlo, monospace;
-  color: var(--ink);
-  font-weight: 600;
-}
-
-.jk-op {
-  font-size: 12px;
-  color: var(--faint);
-}
-
-.jk-type {
-  font-size: 10px;
-  font-weight: 700;
-  color: var(--graph);
-  margin-left: auto;
-  text-transform: uppercase;
-}
-
-.load-strategies {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.load-opt {
+.inspector-head {
   display: flex;
   align-items: flex-start;
   gap: 8px;
-  padding: 8px 10px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  cursor: default;
-
-  b {
-    font-size: 12px;
-    color: var(--ink);
-    display: block;
-  }
-
-  .load-desc {
-    font-size: 11px;
-    color: var(--muted);
-    display: block;
-    margin-top: 2px;
-  }
+  padding: 13px 13px 11px;
+  border-bottom: 1px solid var(--line);
+  background: #faf8f4;
 }
 
-.cfg-p2 {
+.drawer-heading {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+
+  span { color: var(--graph); font-size: 8px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
+  strong { color: var(--ink); font-family: Georgia, serif; font-size: 16px; }
+  code { overflow: hidden; color: var(--faint); font-size: 8px; text-overflow: ellipsis; white-space: nowrap; }
+}
+
+.inspector-close {
+  border: 0;
+  padding: 0 3px;
+  background: none;
+  color: var(--faint);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.drawer-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--line);
+
+  button { flex: 1; border: 0; border-bottom: 2px solid transparent; padding: 8px 5px; background: none; color: var(--faint); font: inherit; font-size: 10px; font-weight: 700; cursor: pointer; }
+  button.active { border-bottom-color: var(--graph); color: var(--graph); }
+}
+
+.inspector-body { min-height: 0; flex: 1; overflow: auto; padding: 14px; }
+.operator-description { margin: 0 0 14px; color: var(--muted); font-size: 10px; line-height: 1.65; }
+.config-panel { display: flex; flex-direction: column; gap: 13px; }
+.config-field {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 5px;
+
+  > span { color: var(--ink); font-size: 10px; font-weight: 750; }
+  i { margin-left: 5px; color: var(--danger); font-size: 8px; font-style: normal; }
+  small { color: var(--faint); font-size: 8px; line-height: 1.5; }
 }
 
-.cfg-p2-desc {
-  font-size: 12px;
-  color: var(--muted);
-  line-height: 1.6;
+.empty-config,
+.port-empty { border: 1px dashed var(--line); border-radius: 8px; padding: 18px; color: var(--faint); font-size: 9px; text-align: center; }
+.contract-panel { display: grid; grid-template-columns: 1fr; gap: 13px; }
+.port-column h3 { margin: 0 0 7px; color: var(--faint); font-size: 9px; }
+.port-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 3px 8px;
+  margin-bottom: 5px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px;
+  background: var(--paper-2);
+
+  b { color: var(--ink); font-size: 10px; }
+  code { color: var(--graph); font-size: 8px; }
+  span { grid-column: 1 / -1; color: var(--faint); font-size: 8px; }
+}
+
+.runtime-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+
+  > div { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 7px; border-bottom: 1px solid var(--line-soft); padding: 8px 0; }
+  span { color: var(--faint); font-size: 9px; }
+  code { overflow-wrap: anywhere; color: var(--ink); font-size: 8px; }
+  p { border-radius: 8px; padding: 9px; background: var(--line-soft); color: var(--muted); font-size: 9px; line-height: 1.55; }
+}
+
+.inspector-actions {
+  display: grid;
+  grid-template-columns: auto auto 1fr auto auto;
+  gap: 6px;
+  padding: 9px 10px;
+  border-top: 1px solid var(--line);
+  background: #faf8f4;
+}
+
+@media (max-width: 1180px) {
+  .node-inspector { width: 286px; flex-basis: 286px; }
 }
 </style>

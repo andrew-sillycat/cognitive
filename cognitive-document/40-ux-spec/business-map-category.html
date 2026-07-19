@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>业务版图 · 分类 — Cognitive</title>
+<style>
+:root{--ink:#2E2E2E;--muted:#6E6862;--faint:#8A847C;--bg:#FAF9F6;--card:#FFFFFF;--deep:#FAF9F6;--line:#E5DFD7;--graph:#B57A4E;--good:#B57A4E;--gap:#A66A2E;--danger:#C76B5B;--purple:#a78bfa;--radius:12px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;background:#FAF9F6;background-image:radial-gradient(circle at 14% 8%, rgba(181,122,78,.10), transparent 30%),radial-gradient(circle at 82% 2%, rgba(166,106,46,.08), transparent 32%);color:#2E2E2E;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:14px}
+a{color:inherit;text-decoration:none}
+.g-sidebar{position:fixed;top:0;left:0;bottom:0;width:180px;background:#FAF9F6;border-right:1px solid #FFFFFF;color:#2E2E2E;padding-top:16px;display:flex;flex-direction:column;z-index:50}
+.brand{height:56px;display:flex;align-items:center;gap:12px;padding:0 16px;border-bottom:1px solid #E5DFD7}
+.brand-icon{width:24px;height:24px;border-radius:6px;background:rgba(181,122,78,.18);display:flex;align-items:center;justify-content:center;font-size:16px;color:#B57A4E}
+.brand-text{font-size:13px;font-weight:700;color:#2E2E2E}
+.g-sidebar nav{flex:1;padding:12px 0;display:flex;flex-direction:column;gap:2px;overflow:auto}
+.g-item{display:flex;align-items:center;gap:12px;margin:2px 8px;padding:10px 12px;border-radius:10px;color:#6E6862;text-decoration:none;font-size:13px;font-weight:650;line-height:1.25}
+.g-item:hover{background:#FFFFFF;color:#2E2E2E}
+.g-item.active{background:#FFFFFF;color:#B57A4E;border-left:2px solid #B57A4E}
+.g-icon{width:24px;min-width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.g-section{padding:12px 16px 4px}
+.g-section-label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#8A847C}
+.main{margin-left:180px;min-height:100vh;padding:24px 28px 60px}
+.page-head{margin-bottom:12px}
+h1{font-family:Georgia,serif;font-size:28px;color:#B57A4E;margin-bottom:4px}
+.subtitle{font-size:12px;color:#6E6862;line-height:1.5}
+
+/* ── 分类工作区 ── */
+.cat-layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:14px;align-items:start}
+.cat-panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.cat-panel-head{padding:10px 13px;border-bottom:1px solid var(--line);background:#FAF9F6;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:space-between}
+.cat-panel-body{padding:8px}
+.cat-node{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:9px;font-size:12px;color:#6E6862;cursor:pointer}
+.cat-node:hover,.cat-node.active{background:rgba(181,122,78,.08);color:#2E2E2E}
+.cat-node .cnt{margin-left:auto;font-size:11px;color:#8A847C;font-family:'SF Mono',Menlo,monospace}
+.cat-node.child{padding-left:24px;font-size:12px}
+.cat-detail{padding:18px 20px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius)}
+.cat-edit{font-size:12px;color:var(--muted);line-height:1.7;border-radius:6px;padding:6px 8px;margin:0 -8px;cursor:text}
+.cat-edit:hover{background:rgba(181,122,78,.06)}
+.cat-edit[contenteditable="true"]{background:rgba(181,122,78,.12);outline:1px solid rgba(181,122,78,.5);cursor:text}
+.d-block{border:1px solid var(--line);border-radius:11px;background:#FAF9F6;padding:11px 12px}
+.d-block.d-primary{border-color:rgba(181,122,78,.25)}
+.d-label{font-size:11px;font-weight:900;color:#8A847C;text-transform:uppercase;letter-spacing:.05em;margin-bottom:7px}
+.d-ref{font-size:12px;color:#6E6862;line-height:1.7}
+.term-aliases{display:flex;gap:5px;flex-wrap:wrap;flex:1}
+.chip{display:inline-flex;align-items:center;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:700;background:rgba(181,122,78,.12);color:#B57A4E;gap:4px}
+.chip.alias{background:rgba(110,104,98,.14);color:#6E6862}
+.chip-del{background:none;border:none;color:inherit;opacity:.5;cursor:pointer;font-size:12px;padding:0 2px;line-height:1}
+.chip-del:hover{opacity:1;color:var(--danger)}
+.chip-add-input{background:transparent;border:1px dashed var(--line);border-radius:999px;padding:3px 10px;font-size:11px;color:var(--ink);font-family:inherit;outline:none;min-width:80px}
+.chip-add-input:focus{border-color:var(--graph);border-style:solid}
+.chip-add-input::placeholder{color:var(--faint)}
+.cat-select{background:#FAF9F6;border:1px solid var(--line);border-radius:6px;color:var(--ink);font-size:12px;padding:4px 8px;font-family:inherit;cursor:pointer;outline:none}
+.cat-input{background:#FAF9F6;border:1px solid var(--line);border-radius:6px;color:var(--ink);font-size:12px;padding:4px 8px;font-family:inherit;outline:none;width:100%}
+.rule-section-head{font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.06em;color:var(--faint);padding:4px 0 8px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.cat-modal-overlay{display:none;position:fixed;inset:0;background:rgba(46,46,46,.7);z-index:300;align-items:center;justify-content:center}
+.cat-modal-overlay.show{display:flex}
+.cat-modal{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;width:560px;max-height:85vh;overflow-y:auto}
+.btn{border:1px solid var(--line);border-radius:10px;background:var(--card);color:#6E6862;font-size:12px;font-weight:800;padding:8px 13px;cursor:pointer;font-family:inherit;white-space:nowrap}
+.btn:hover{border-color:var(--graph);color:var(--graph)}
+.btn.primary{background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#FFFFFF;border-color:#1d4ed8}
+
+/* Compact left navigation */
+.g-sidebar,.sidebar,.global-nav{width:180px!important;min-width:180px!important}
+.g-item,.nav a,.nav-item{gap:10px!important;padding:9px 18px!important;margin:0!important;font-size:13px!important;border-left:2px solid transparent!important}
+.g-icon,.nav-icon{width:20px!important;min-width:20px!important;height:20px!important;font-size:16px!important;text-align:center!important}
+.g-section,.nav-sec,.nav-section{padding:8px 18px 4px!important}
+.main,#main,main,.shell{margin-left:180px!important}
+.local-nav{left:180px!important;inset:0 auto 0 180px!important}
+@media(max-width:860px){.main,#main,main,.shell{margin-left:0!important}.g-sidebar,.sidebar,.global-nav{display:none!important}}
+.g-section-label,.nav-sec,.nav-section{font-size:10px!important;font-weight:800!important;letter-spacing:.04em!important;color:#8A847C!important}
+
+/* ── 分类详情 · 四段 (属性/关系/规则/行动) ── */
+.cd-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.cd-name{font-family:Georgia,serif;font-size:22px;font-weight:800;color:var(--ink)}
+.cd-path{font-size:10px;color:var(--faint);font-family:'SF Mono',Menlo,monospace}
+.cd-id{font-size:10px;color:var(--faint);font-family:'SF Mono',Menlo,monospace;margin-bottom:16px}
+.cd-sec{margin-top:18px}
+.cd-sec-head{display:flex;align-items:center;gap:8px;margin-bottom:10px;padding-bottom:7px;border-bottom:1px solid var(--line)}
+.cd-sec-title{font-size:13px;font-weight:800;color:var(--ink)}
+.cd-sec-tag{font-size:10px;font-weight:800;padding:2px 8px;border-radius:99px}
+.cd-sec.attr .cd-sec-tag{background:rgba(181,122,78,.14);color:var(--graph)}
+.cd-sec.rel .cd-sec-tag{background:rgba(181,122,78,.14);color:var(--graph)}
+.cd-sec.logic .cd-sec-tag{background:rgba(167,139,250,.14);color:var(--purple)}
+.cd-sec.action .cd-sec-tag{background:rgba(181,122,78,.14);color:var(--good)}
+.cd-sec-count{font-size:11px;color:var(--faint);margin-left:auto}
+.cd-kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.cd-kv-item{background:var(--deep);border:1px solid var(--line);border-radius:9px;padding:9px 11px}
+.cd-kv-label{font-size:10px;font-weight:800;color:var(--faint);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
+.cd-kv-value{font-size:12px;color:var(--ink);line-height:1.5}
+.cd-chips{display:flex;gap:5px;flex-wrap:wrap}
+.cd-def{font-size:13px;color:#6E6862;line-height:1.7;padding:11px 13px;background:var(--deep);border:1px solid var(--line);border-radius:10px}
+.cd-rel{display:flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:var(--deep);margin-bottom:6px;font-size:12px}
+.cd-rel-src{font-weight:700;color:var(--graph)}
+.cd-rel-arrow{color:var(--faint);font-family:'SF Mono',Menlo,monospace;font-size:11px}
+.cd-rel-tgt{font-weight:700;color:var(--ink)}
+.cd-rel-desc{color:var(--muted);font-size:11px;margin-left:auto}
+.cd-logic-intent{font-size:12px;color:var(--ink);line-height:1.7;padding:10px 12px;background:rgba(167,139,250,.06);border:1px solid rgba(167,139,250,.2);border-radius:9px;margin-bottom:10px}
+.cd-kw{font-size:11px;color:var(--muted);line-height:1.8;padding:9px 12px;background:var(--deep);border:1px solid var(--line);border-radius:9px}
+.cd-kw b{color:var(--ink);font-weight:700}
+.cd-action{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:var(--deep);margin-bottom:6px;font-size:12px}
+.cd-action-name{font-weight:700;color:var(--good);flex:1}
+.cd-action-trig{font-size:10px;color:var(--muted);font-family:'SF Mono',Menlo,monospace}
+.cd-action-st{font-size:9px;font-weight:800;padding:2px 7px;border-radius:4px}
+.cd-action-st.active{background:rgba(181,122,78,.14);color:var(--good)}
+.cd-action-st.draft{background:rgba(166,106,46,.14);color:var(--gap)}
+.cd-empty{padding:18px;text-align:center;font-size:12px;color:var(--faint);border:1px dashed var(--line);border-radius:9px}
+@media(max-width:900px){.cat-layout{grid-template-columns:1fr}}
+
+
+.g-people{margin:6px 8px 4px;padding:8px 10px;border-radius:9px;background:#F3EFEA;border:1px solid #FFFFFF;display:flex;align-items:center;gap:8px;font-size:11px;color:#6E6862;flex-shrink:0}
+.g-people .gp-av{width:22px;height:22px;border-radius:50%;background:rgba(181,122,78,.18);color:#B57A4E;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0}
+.g-people .gp-name{color:#2E2E2E;font-weight:700}
+.g-people .gp-org{margin-left:auto;color:#8A847C;font-size:10px}
+
+.ws-exit{margin:6px 8px 12px;padding:8px 10px;border-radius:9px;background:rgba(181,122,78,.08);border:1px solid rgba(181,122,78,.25);display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;color:#B57A4E;text-decoration:none;flex-shrink:0;transition:.12s}
+.ws-exit:hover{background:rgba(181,122,78,.16)}
+.ws-exit .ws-exit-ico{font-size:13px}
+.ws-exit .ws-exit-txt{flex:1;line-height:1.3}
+.ws-exit .ws-exit-sub{display:block;font-size:9px;color:#8A847C;font-weight:600;margin-top:1px}
+</style>
+<link rel="stylesheet" href="cognitive-nav.css">
+<script src="cognitive-nav.js" defer></script>
+<link rel="stylesheet" href="ux-authenticity-guard.css">
+</head>
+<body class="ux-context-pending" data-ux-label="KOS Category Catalog" data-ux-required="kos_id,release_id" data-ux-fixture="government-kos-category-catalog" data-ux-direct-copy="分类目录是 KOS Release 的受控对象投影。直接打开页面时不会预装分类树、对象数量、规则或待定项。" data-ux-fixture-copy="分类树、对象数量、归类规则和待定项均为合成交互样例；编辑不写入 KOS Repository。" data-ux-return-href="knowledge-modeling.html" data-ux-return-label="返回企业 KOS">
+<aside class="g-sidebar">
+  <div class="brand"><div class="brand-icon">N</div><div class="brand-text">Cognitive<div class="brand-sub">知识工作台</div></div></div>
+  <nav>
+    <a class="g-item" href="index.html"><span class="g-icon">⌂</span>治理总览</a>
+    <div class="g-section"><span class="g-section-label">知识准备</span></div>
+    <a class="g-item" href="metadata-base.html"><span class="g-icon">⛁</span>数据注册</a>
+    <a class="g-item active" href="business-map-category.html"><span class="g-icon">📖</span>分类</a>
+    <a class="g-item" href="metadata-catalog.html"><span class="g-icon">📋</span>元数据中心</a>
+    <a class="g-item" href="assembly-canvas.html"><span class="g-icon">⋞</span>数据草图</a>
+    <div class="g-section"><span class="g-section-label">知识加工</span></div>
+    <a class="g-item active" href="knowledge-modeling.html"><span class="g-icon">◈</span>知识建模</a>
+    <a class="g-item" href="knowledge-pipeline.html"><span class="g-icon">⋈</span>知识工程</a>
+    <a class="g-item" href="knowledge-governance.html"><span class="g-icon">⬡</span>知识工程</a>
+    <div class="g-section"><span class="g-section-label">知识应用</span></div>
+    <a class="g-item" href="object-view.html"><span class="g-icon">▤</span>对象视图</a>
+    <a class="g-item" href="ai-exhibition-hall.html"><span class="g-icon">💬</span>AI 洞察</a>
+    <a class="g-item" href="ai-workbench.html"><span class="g-icon">✦</span>AI 建模</a>
+    <a class="g-item" href="capability-orchestration.html"><span class="g-icon">🔗</span>行动设计</a>
+  </nav>
+    <div class="g-people"><span class="gp-av">用</span><span class="gp-name">业务用户</span><span class="gp-org">福田区</span></div>
+  <a class="ws-exit" href="task-workspace.html"><span class="ws-exit-ico">⇄</span><span class="ws-exit-txt">切换到 Workspace<span class="ws-exit-sub">终端用户工作台</span></span></a>
+</aside>
+
+<main class="main">
+<section class="page-head">
+  <h1>分类</h1>
+  <p class="subtitle">维护企业分类树、定义边界与归类规则。</p>
+</section>
+
+<div class="cat-layout">
+  <aside class="cat-panel">
+    <div class="cat-panel-head"><span>分类树</span><button class="btn" style="padding:2px 10px;font-size:12px" onclick="openNewCatModal()">＋</button></div>
+    <div class="cat-panel-body" id="catTree" data-contract="GET /api/cognitive/categories" data-phase="1"></div>
+  </aside>
+  <section class="cat-detail" data-contract="GET /api/cognitive/categories/{cat_id}" data-phase="1">
+    <div id="catDetail"></div>
+  </section>
+</div>
+
+<!-- 新建分类弹窗 -->
+<div class="cat-modal-overlay" id="newCatModal" onclick="if(event.target===this)closeNewCatModal()">
+<div class="cat-modal">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+    <h2 style="font-family:Georgia,serif;font-size:18px;color:var(--ink)">新建分类节点</h2>
+    <button class="btn" style="padding:2px 10px" onclick="closeNewCatModal()">×</button>
+  </div>
+  <div style="margin-bottom:12px"><div class="d-label">分类名称</div><input class="cat-input" id="newCatName" placeholder="如 海洋金融" style="font-size:12px;padding:8px 10px"></div>
+  <div style="margin-bottom:12px"><div class="d-label">父级分类</div>
+    <select class="cat-select" id="newCatParent" style="width:100%;padding:8px 10px;font-size:12px">
+      <option value="">— 根节点 —</option>
+    </select>
+  </div>
+  <div style="margin-bottom:12px"><div class="d-label">定义 · 这个分类是什么</div>
+    <textarea class="cat-input" id="newCatDef" rows="2" placeholder="如 涉海洋产业的融资、信贷、基金、保险等金融活动" style="font-size:12px;padding:8px 10px;resize:vertical"></textarea></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
+    <div><div class="d-label">包含（命中归入）</div><input class="cat-input" id="newCatInc" placeholder="逗号分隔" style="font-size:12px;padding:8px 10px"></div>
+    <div><div class="d-label">排除（不收）</div><input class="cat-input" id="newCatExc" placeholder="逗号分隔" style="font-size:12px;padding:8px 10px"></div>
+  </div>
+  <div style="margin-bottom:16px"><div class="d-label">判断逻辑 · AI 读这段判定归属</div>
+    <textarea class="cat-input" id="newCatIntent" rows="2" placeholder="如 判断材料是否属于海洋金融——涉海洋产业的融资/信贷/基金/保险" style="font-size:12px;padding:8px 10px;resize:vertical"></textarea></div>
+  <div style="display:flex;justify-content:flex-end;gap:8px">
+    <button class="btn" style="font-size:12px" onclick="closeNewCatModal()">取消</button>
+    <button class="btn primary" style="font-size:12px" onclick="saveNewCat()">创建节点</button>
+  </div>
+</div>
+</div>
+
+</main>
+
+<script>
+var CAT_NODES = {
+  '华强北': {
+    path:'重点片区与空间 ›', name:'华强北智能硬件', id:'domain/华强北智能硬件',
+    definition:'依托华强北片区打造的智能硬件产业创新集聚区。聚焦硬件创新研发+产业化落地，不含一般商贸销售。',
+    boundary:{includes:['华强北智能硬件创新','硬件产业化落地','华强北创新集聚'],excludes:['商圈活动','华强北步行街','节日大道','华强北改造','一般硬件档口销售']},
+    examples:{positive:['华强北智能硬件创新高地方案','华强北硬件产业化基地规划'],negative:['华强北步行街年宵花市活动方案','华强北商圈运营季度报告']},
+    exclusive:true, supply:'declared',
+    membership_logic:{
+      id:'classify_huaqiangbei', intent:'判断材料是否属于"华强北智能硬件"——依托华强北片区的智能硬件产业创新集聚区；不含商圈运营、步行街活动、一般硬件销售。',
+      resolution:'reasoning', strength:'firm', priority:10,
+      condition:{all:[{fact:'RawItem.filename',op:'contains_any',value:['华强北智能硬件','智能硬件创新高地','华强北创新']}],not:[{fact:'RawItem.filename',op:'contains_any',value:['商圈活动','华强北步行街','节日大道']}]},
+      doc_no_pat:'', evidence:{required:true,source_span_required:true}
+    },
+    classified:['华强北智能硬件创新高地方案'],
+    pending:[{item:'华强北改造提升实施方案',reason:'含"华强北"但也含"改造"(排除边界)',conf:0.45}],
+    flywheel_hint:'184宽匹配已由排除拦截，剩余待精确品牌名复核',
+    actions:[
+      {name:'归类挂载',mount:'on_document_ingest',trigger:'文档入库时自动归类',status:'active'},
+      {name:'边界回流',mount:'on_human_adjudicate',trigger:'人裁后补 boundary/example',status:'active'},
+      {name:'分类报表',mount:'on_monthly_report',trigger:'月度生成分类统计',status:'draft'}
+    ]
+  },
+  '科创四计划': {
+    path:'科技与创新 ›', name:'科创四大计划', id:'domain/科创四大计划',
+    definition:'福田科创体系四项品牌化专项计划：聚龙(头部招引)、登峰(前沿攻关)、凤巢(载体建设)、竹海(成果转化)。',
+    boundary:{includes:['聚龙计划','登峰计划','凤巢计划','竹海计划','科创四计划'],excludes:['都市型科创区','人工智能产业高地','华强北科创']},
+    examples:{positive:['头部创新主体"聚龙计划"招引方案','前沿科技攻关"登峰计划"实施细则'],negative:['福田都市型科创区建设方案','华强北智能硬件创新高地']},
+    exclusive:true, supply:'declared',
+    membership_logic:{
+      id:'classify_kechuang_4', intent:'判断材料是否属于"科创四大计划"——福田科创体系四项品牌化专项(聚龙/登峰/凤巢/竹海)；泛科创定位词(都市型科创区)归人工智能与数字化，华强北归重点片区。',
+      resolution:'reasoning', strength:'firm', priority:10,
+      condition:{all:[{fact:'RawItem.filename',op:'contains_any',value:['聚龙计划','登峰计划','凤巢计划','竹海计划']}],not:[{fact:'RawItem.filename',op:'contains_any',value:['科创区','产业高地']}]},
+      doc_no_pat:'', evidence:{required:true,source_span_required:true}
+    },
+    classified:['聚龙计划招引实施方案','登峰计划攻关项目清单'],
+    pending:[{item:'福田科技创新三年行动',reason:'含"科创"但不含四计划品牌名',conf:0.35}],
+    flywheel_hint:'4计划名在文件名命中率低(定义藏正文)，AI判定生效',
+    actions:[
+      {name:'归类挂载',mount:'on_document_ingest',trigger:'文档入库时自动归类',status:'active'},
+      {name:'科创建模',mount:'on_classify_hit',trigger:'命中后建科创专项实例',status:'active'},
+      {name:'计划报表',mount:'on_quarterly_report',trigger:'季度生成四计划进度',status:'draft'}
+    ]
+  },
+  '基层治理': {
+    path:'城市治理与民生 ›', name:'基层治理', id:'domain/基层治理',
+    definition:'街道/社区层级的基层治理体系与事权下放改革。聚焦治理机制(强街放权/网格化/三化七有)，不含具体城管环卫业务。',
+    boundary:{includes:['强街放权','网格化治理','三化七有','物业城市治理'],excludes:['绿美福田','五园连通','环卫','绿化','城市更新']},
+    examples:{positive:['"强街放权2.0"改革方案','"三化七有"网格化治理体系实施办法'],negative:['"绿美福田"五园连通行动','环卫一体化改革方案']},
+    exclusive:true, supply:'declared',
+    membership_logic:{
+      id:'classify_jiceng_zhili', intent:'判断材料是否属于"基层治理"——街道/社区层级治理体系与事权下放改革；"绿美福田""五园连通"等具体城管业务归城市更新与生态。',
+      resolution:'reasoning', strength:'firm', priority:10,
+      condition:{all:[{fact:'RawItem.filename',op:'contains_any',value:['强街放权','网格化治理','三化七有','物业城市']}],not:[{fact:'RawItem.filename',op:'contains_any',value:['绿美福田','五园连通','环卫','绿化']}]},
+      doc_no_pat:'〔(福委|福政法)〕', evidence:{required:true,source_span_required:true}
+    },
+    classified:['"强街放权2.0"改革方案','"三化七有"网格化治理体系'],
+    pending:[{item:'物业城市精细化管理方案',reason:'含"物业城市"但可能是城管执行而非治理机制',conf:0.6}],
+    flywheel_hint:'同义词归一"物业城市七有网格化"→标准词"三化七有"',
+    actions:[
+      {name:'归类挂载',mount:'on_document_ingest',trigger:'文档入库时自动归类',status:'active'},
+      {name:'治理建模',mount:'on_classify_hit',trigger:'命中后建基层治理事项',status:'active'},
+      {name:'强街放权追踪',mount:'on_policy_update',trigger:'政策更新触发重归类',status:'draft'}
+    ]
+  }
+};
+
+// ElementPool v0.3 从福田拟办模型包导入的受控分类；功能标记只用于Logic激活，不创建业务实体。
+var ELEMENT_KOS = {
+  '工作场景类型':['普通来文','征求意见','会议交办','领导批示','报送材料','督查转办'],
+  '单位类型':['区委部门','区政府部门','街道','市局','市局派驻机构','国有企业','事业单位','其他'],
+  '行政层级':['中央','省级','市级','区级','街道级'],
+  '地点类型':['地标','街道','社区','道路','项目片区','其他'],
+  '动作类型':['建设','改造','管理','研究','反馈','报送','组织','其他'],
+  '业务对象类型':['项目','政策','文件','事件','问题','其他'],
+  '事项类型':['建设','整治','研究','反馈','报送','督查','其他'],
+  '责任角色':['牵头','承办','配合','负责','报送至','反馈至'],
+  '功能标记类型':['牵头标记','承办标记','配合标记','审批标记','要求标记','转办标记','反馈标记'],
+  '时间角色':['成文日期','反馈期限','项目期限','会议日期','批示日期','督查日期','其他'],
+  '批示类型':['明确交办','阅研','阅知'],
+  '督查类型':['专项督查','进度督查','问题督查'],
+  '督办级别':['区重点督办','一般督办']
+};
+Object.keys(ELEMENT_KOS).forEach(function(name){
+  var values=ELEMENT_KOS[name];
+  CAT_NODES[name]={
+    path:'政务拟办要素 ›',name:name,id:'kos/element-pool/'+name,
+    definition:'ElementPool v0.3 的受控分类，用于要素标准化、本体对齐和场景化Extraction Profile。',
+    boundary:{includes:values.slice(),excludes:['未定义','模型自由生成']},
+    examples:{positive:values.slice(0,3),negative:['无证据猜测','不在受控词表中的自由标签']},
+    exclusive:name!=='责任角色',supply:'declared',
+    membership_logic:{id:'normalize_'+name,intent:'将原文提及标准化到“'+name+'”受控值；无法可靠归一时返回UNKNOWN或待治理，不得自由生成。',resolution:'reasoning',strength:'firm',priority:80,condition:{all:[{fact:'EntityMention.surface_text',op:'maps_to_any',value:values}],not:[]},doc_no_pat:'',evidence:{required:true,source_span_required:true}},
+    classified:[],pending:[],flywheel_hint:'来自 futian-oa-drafting-v0.2 / kos-element-pool.yaml',
+    actions:[{name:'要素归一',mount:'on_element_extract',trigger:'要素抽取后进行KOS归一',status:'active'},{name:'UNKNOWN回流',mount:'on_human_adjudicate',trigger:'人工确认后扩展术语映射',status:'active'}]
+  };
+});
+
+var CAT_TREE = [
+  {name:'政务拟办要素',cnt:Object.keys(ELEMENT_KOS).length,children:Object.keys(ELEMENT_KOS)},
+  {name:'产业与经济',cnt:9,children:['产业空间与能级','经济治理与机制','制造业与区域协同','商贸消费']},
+  {name:'重点片区与空间',cnt:6,children:['重点片区','合作区与枢纽','华强北']},
+  {name:'科技与创新',cnt:10,children:['科创四计划','人工智能与数字化']},
+  {name:'金融',cnt:2,children:[]},
+  {name:'文体旅商',cnt:4,children:['文体品牌','商旅联动']},
+  {name:'城市治理与民生',cnt:10,children:['基层治理','城市更新与生态','民生服务','产业人才安居']},
+  {name:'教育卫生',cnt:2,children:['教育工程','健康城区']}
+];
+
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+
+
+function renderCatTree(){
+  var tree=document.getElementById('catTree');
+  if(!tree)return;
+  tree.innerHTML=CAT_TREE.map(function(g){
+    var childHtml=(g.children||[]).map(function(c){
+      var cnt=ELEMENT_KOS[c]?ELEMENT_KOS[c].length:(c==='华强北'?1:c==='科创四计划'?4:c==='基层治理'?2:0);
+      return '<div class="cat-node child'+(c==='华强北'?' active':'')+'" data-key="'+c+'" onclick="selectCat(this)">'+esc(c)+' <span class="cnt">'+cnt+'</span></div>';
+    }).join('');
+    return '<div class="cat-node">'+esc(g.name)+' <span class="cnt">'+g.cnt+'</span></div>'+childHtml;
+  }).join('');
+  renderCatDetail('华强北');
+}
+
+function selectCat(el){
+  el.closest('.cat-panel-body').querySelectorAll('.cat-node').forEach(function(n){n.classList.remove('active')});
+  el.classList.add('active');
+  renderCatDetail(el.getAttribute('data-key'));
+}
+
+function renderCatDetail(key){
+  var d=CAT_NODES[key];
+  var box=document.getElementById('catDetail');
+  if(!d){
+    box.innerHTML='<div class="cd-empty">选一个节点查看分类定义。</div>';
+    return;
+  }
+  function chipList(arr,field,sub){
+    var items=arr.map(function(w,i){
+      return '<span class="chip'+(sub==='excludes'||sub==='negative'?' alias':'')+'" style="gap:4px">'+esc(w)
+        +'<button class="chip-del" onclick="delChip(\''+key+'\',\''+field+'\',\''+sub+'\','+i+')">×</button></span>';
+    }).join('');
+    return '<div class="term-aliases">'+items
+      +'<input class="chip-add-input" placeholder="+ 添加" onkeydown="addChip(event,this,\''+key+'\',\''+field+'\',\''+sub+'\')"></div>';
+  }
+  var ml=d.membership_logic||{};
+  var resTag=ml.resolution==='reasoning'?'AI 判定':'规则判定';
+  var strengthMap={hard:'硬（必须）',firm:'坚定',soft:'建议'};
+  var kwHit=(ml.condition&&ml.condition.all&&ml.condition.all[0]&&ml.condition.all[0].value)||[];
+  var kwExc=(ml.condition&&ml.condition.not&&ml.condition.not[0]&&ml.condition.not[0].value)||[];
+  var actions=d.actions||[];
+  var rels=d.rels||[{src:d.name,arrow:'classifies',tgt:'文档/事项',desc:'命中此分类的业务对象'},{src:'归类规则',arrow:'references',tgt:d.name,desc:'LogicDef 引用此分类作判定目标'}];
+
+  box.innerHTML =
+    '<div class="cd-head"><span class="cd-path">'+esc(d.path)+'</span>'
+    +'<span class="cd-name cat-edit" contenteditable="false" onclick="editCatField(this,\''+key+'\',\'name\')">'+esc(d.name)+'</span>'
+    +'<span class="chip" style="background:rgba(181,122,78,.1);color:var(--good);font-size:10px">'+esc(d.supply||'declared')+'</span>'
+    +'<select class="cat-select" onchange="updateCatField(\''+key+'\',\'exclusive\',this.value===\'true\')">'
+    +'<option value="true"'+(d.exclusive?' selected':'')+'>互斥</option>'
+    +'<option value="false"'+(!d.exclusive?' selected':'')+'>多标签</option></select>'
+    +'<button class="btn" style="margin-left:auto;color:var(--danger);border-color:rgba(199,107,91,.3);font-size:12px" onclick="delCatNode(\''+key+'\')">✕ 删除</button>'
+    +'</div>'
+    +'<div class="cd-id">'+esc(d.id)+'</div>'
+
+    +'<div class="cd-sec attr"><div class="cd-sec-head"><span class="cd-sec-tag">Data</span><span class="cd-sec-title">对象属性</span><span class="cd-sec-count">分类自身定义</span></div>'
+    +'<div class="cd-def cat-edit" contenteditable="false" onclick="editCatField(this,\''+key+'\',\'definition\')" style="margin-bottom:10px">'+esc(d.definition||'（待补充）')+'</div>'
+    +'<div class="cd-kv">'
+    +'<div class="cd-kv-item"><div class="cd-kv-label">包含（命中归入）</div><div class="cd-kv-value">'+chipList(d.boundary.includes,'boundary','includes')+'</div></div>'
+    +'<div class="cd-kv-item"><div class="cd-kv-label">排除（不收）</div><div class="cd-kv-value">'+chipList(d.boundary.excludes,'boundary','excludes')+'</div></div>'
+    +'<div class="cd-kv-item"><div class="cd-kv-label">正例</div><div class="cd-kv-value">'+chipList(d.examples.positive,'examples','positive')+'</div></div>'
+    +'<div class="cd-kv-item"><div class="cd-kv-label">反例</div><div class="cd-kv-value">'+chipList(d.examples.negative,'examples','negative')+'</div></div>'
+    +'</div></div>'
+
+    +'<div class="cd-sec rel"><div class="cd-sec-head"><span class="cd-sec-tag">Relation</span><span class="cd-sec-title">关系</span><span class="cd-sec-count">'+rels.length+' 条</span></div>'
+    +rels.map(function(r){
+      return '<div class="cd-rel"><span class="cd-rel-src">'+esc(r.src)+'</span>'
+        +'<span class="cd-rel-arrow">──['+esc(r.arrow)+']──→</span>'
+        +'<span class="cd-rel-tgt">'+esc(r.tgt)+'</span>'
+        +'<span class="cd-rel-desc">'+esc(r.desc||'')+'</span></div>';
+    }).join('')+'</div>'
+
+    +'<div class="cd-sec logic"><div class="cd-sec-head"><span class="cd-sec-tag">Logic</span><span class="cd-sec-title">归类规则 · LogicDef</span><span class="cd-sec-count">'+resTag+'</span></div>'
+    +'<div class="cd-logic-intent cat-edit" contenteditable="false" onclick="editCatField(this,\''+key+'\',\'intent\')">'+esc(ml.intent||'（待补充）')+'</div>'
+    +'<div class="cd-kv" style="margin-bottom:10px">'
+    +'<div class="cd-kv-item"><div class="cd-kv-label">判定力度</div><div class="cd-kv-value">'
+    +'<select class="cat-select" onchange="updateLogicField(\''+key+'\',\'strength\',this.value)">'
+    +['hard','firm','soft'].map(function(v){return '<option value="'+v+'"'+(ml.strength===v?' selected':'')+'>'+strengthMap[v]+'</option>'}).join('')
+    +'</select></div></div>'
+    +'<div class="cd-kv-item"><div class="cd-kv-label">优先级</div><div class="cd-kv-value"><input class="cat-input" type="number" value="'+(ml.priority!=null?ml.priority:'')+'" onchange="updateLogicField(\''+key+'\',\'priority\',parseInt(this.value))"></div></div>'
+    +'<div class="cd-kv-item"><div class="cd-kv-label">证据要求</div><div class="cd-kv-value" style="color:var(--good)">'+(ml.evidence&&ml.evidence.required?'必留原文片段':'不要求')+'</div></div>'
+    +'<div class="cd-kv-item"><div class="cd-kv-label">互斥</div><div class="cd-kv-value" style="color:'+(d.exclusive?'var(--danger)':'var(--good)')+'">'+(d.exclusive?'是（同级只选一个）':'否（可多标签）')+'</div></div>'
+    +'</div>'
+    +'<div class="cd-kw"><b>命中</b> 文件名包含 <span style="color:var(--graph)">'+kwHit.map(esc).join('、')+'</span><br>'
+    +'<b>排除</b> 文件名包含 <span style="color:var(--danger)">'+kwExc.map(esc).join('、')+'</span>'
+    +(ml.doc_no_pat?'<br><b>文号</b> <span style="color:var(--gap)">'+esc(ml.doc_no_pat)+'</span>':'')+'</div>'
+    +'<div style="margin-top:10px"><div class="cd-kv-label" style="margin-bottom:6px">归类实况 · 已归类 '+d.classified.length+' · 待定 '+d.pending.length+'</div>'
+    +'<div class="cd-chips" style="margin-bottom:8px">'+(d.classified.length?d.classified.map(function(w){return '<span class="chip">'+esc(w)+'</span>'}).join(''):'<span style="color:var(--faint);font-size:11px">暂无已归类实例</span>')+'</div>'
+    +(d.pending.length?d.pending.map(function(p){
+      return '<div style="display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:6px;background:rgba(166,106,46,.06);border:1px solid rgba(166,106,46,.15);margin-bottom:4px;font-size:11px">'
+        +'<span style="flex:1;color:var(--ink)">'+esc(p.item)+'</span>'
+        +'<span style="color:var(--faint)">'+esc(p.reason)+'</span>'
+        +'<span style="color:var(--gap);font-weight:800;font-family:monospace">'+p.conf+'</span>'
+        +'<button class="btn" style="font-size:10px;padding:2px 7px" onclick="alert(\'裁定 → 回流补 boundary\')">裁定</button></div>';
+    }).join(''):'')+'</div>'
+    +'</div>'
+
+    +'<div class="cd-sec action"><div class="cd-sec-head"><span class="cd-sec-tag">Action</span><span class="cd-sec-title">挂载行动 · ActionDef</span><span class="cd-sec-count">'+actions.length+' 个</span></div>'
+    +(actions.length?actions.map(function(a){
+      return '<div class="cd-action"><span class="cd-action-name">'+esc(a.name)+'</span>'
+        +'<span class="cd-action-trig">'+esc(a.mount)+' · '+esc(a.trigger)+'</span>'
+        +'<span class="cd-action-st '+(a.status==='active'?'active':'draft')+'">'+(a.status==='active'?'已挂载':'草稿')+'</span></div>';
+    }).join(''):'<div class="cd-empty">尚未挂载 ActionDef</div>')
+    +'</div>'
+
+    +'<div style="margin-top:14px;padding:9px 12px;border-radius:9px;background:rgba(181,122,78,.05);border:1px solid rgba(181,122,78,.15);font-size:11px;color:var(--muted);line-height:1.6">'
+    +'<b style="color:var(--graph)">飞轮</b> '+esc(d.flywheel_hint||'')+'</div>';
+}
+
+function editCatField(el,key,field){
+  if(el.getAttribute('contenteditable')==='true')return;
+  el.setAttribute('contenteditable','true');
+  el._orig=el.innerHTML;
+  el.focus();
+  function done(){
+    el.removeAttribute('contenteditable');
+    var val=el.textContent.trim();
+    if(!val){el.innerHTML=el._orig;return}
+    var d=CAT_NODES[key];
+    if(field==='name')d.name=val;
+    else if(field==='definition')d.definition=val;
+    else if(field==='intent')d.membership_logic.intent=val;
+    renderCatDetail(key);
+  }
+  el.addEventListener('blur',done,{once:true});
+  el.addEventListener('keydown',function(e){
+    if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();el.blur()}
+    if(e.key==='Escape'){el.innerHTML=el._orig;el.blur()}
+  });
+}
+function updateCatField(key,field,val){var d=CAT_NODES[key];if(d)d[field]=val}
+function updateLogicField(key,field,val){var d=CAT_NODES[key];if(d)d.membership_logic[field]=val}
+function delChip(key,field,sub,idx){
+  var d=CAT_NODES[key];if(!d)return;
+  if(field==='boundary')d.boundary[sub].splice(idx,1);
+  else if(field==='examples')d.examples[sub].splice(idx,1);
+  renderCatDetail(key);
+}
+function addChip(ev,input,key,field,sub){
+  if(ev.key!=='Enter')return;
+  ev.preventDefault();
+  var val=input.value.trim();if(!val)return;
+  var d=CAT_NODES[key];if(!d)return;
+  if(field==='boundary')d.boundary[sub].push(val);
+  else if(field==='examples')d.examples[sub].push(val);
+  renderCatDetail(key);
+}
+function delCatNode(key){
+  if(!confirm('删除分类节点「'+CAT_NODES[key].name+'」？'))return;
+  delete CAT_NODES[key];
+  var node=document.querySelector('.cat-node[data-key="'+key+'"]');
+  if(node)node.remove();
+  document.getElementById('catDetail').innerHTML='<div style="text-align:center;padding:50px 20px;color:var(--faint);font-size:12px">选一个节点查看知识定义。</div>';
+}
+function openNewCatModal(){
+  var m=document.getElementById('newCatModal');
+  m.classList.add('show');
+  var sel=document.getElementById('newCatParent');
+  sel.innerHTML='<option value="">— 根节点 —</option>'+CAT_TREE.map(function(g){return '<option value="'+esc(g.name)+'">'+esc(g.name)+'</option>'}).join('');
+  ['newCatName','newCatDef','newCatInc','newCatExc','newCatIntent'].forEach(function(id){document.getElementById(id).value=''});
+  sel.value='';
+  document.getElementById('newCatName').focus();
+}
+function closeNewCatModal(){document.getElementById('newCatModal').classList.remove('show')}
+function saveNewCat(){
+  var name=document.getElementById('newCatName').value.trim();
+  if(!name){alert('请输入分类名称');return}
+  var parent=document.getElementById('newCatParent').value;
+  var def=document.getElementById('newCatDef').value.trim();
+  var inc=document.getElementById('newCatInc').value.split(/[,，]/).map(function(s){return s.trim()}).filter(Boolean);
+  var exc=document.getElementById('newCatExc').value.split(/[,，]/).map(function(s){return s.trim()}).filter(Boolean);
+  var intent=document.getElementById('newCatIntent').value.trim();
+  var key='cat_'+name;
+  CAT_NODES[key]={
+    path:(parent?parent+' › ':''),name:name,id:'domain/'+name,
+    definition:def||'（待补充）',
+    boundary:{includes:inc,excludes:exc},
+    examples:{positive:[],negative:[]},
+    exclusive:true,supply:'declared',
+    membership_logic:{
+      id:'classify_'+key,intent:intent||'（待补充）',
+      resolution:'reasoning',strength:'firm',priority:10,
+      condition:{all:[{fact:'RawItem.filename',op:'contains_any',value:inc}],not:[{fact:'RawItem.filename',op:'contains_any',value:exc}]},
+      doc_no_pat:'',evidence:{required:true,source_span_required:true}
+    },
+    classified:[],pending:[],flywheel_hint:'新建节点，待跑分类后积累实况',actions:[]
+  };
+  var tree=document.getElementById('catTree');
+  var node=document.createElement('div');
+  node.className='cat-node child';node.setAttribute('data-key',key);
+  node.onclick=function(){selectCat(this)};
+  node.innerHTML=esc(name)+' <span class="cnt">0</span>';
+  tree.appendChild(node);
+  closeNewCatModal();
+  selectCat(node);
+}
+renderCatTree();
+</script>
+<script src="ux-authenticity-guard.js"></script>
+</body>
+</html>

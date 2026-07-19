@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数据草图 — Cognitive</title>
+<style>
+:root{--ink:#2E2E2E;--muted:#6E6862;--faint:#8A847C;--bg:#FAF9F6;--card:#FFFFFF;--deep:#FAF9F6;--line:#E5DFD7;--graph:#B57A4E;--good:#B57A4E;--gap:#A66A2E;--danger:#C76B5B;--purple:#a78bfa;--radius:12px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{height:100vh;overflow:hidden;background:radial-gradient(circle at 14% 8%,rgba(181,122,78,.10),transparent 30%),radial-gradient(circle at 82% 2%,rgba(166,106,46,.08),transparent 32%),var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;display:flex}
+a{color:inherit;text-decoration:none}
+.g-sidebar{position:fixed;top:0;left:0;bottom:0;width:180px;background:#FAF9F6;border-right:1px solid #FFFFFF;color:#2E2E2E;display:flex;flex-direction:column;z-index:50}
+.brand{height:56px;display:flex;align-items:center;gap:12px;padding:0 16px;border-bottom:1px solid #E5DFD7}
+.brand-icon{width:24px;height:24px;border-radius:6px;background:rgba(181,122,78,.18);display:flex;align-items:center;justify-content:center;font-size:14px;color:#B57A4E}
+.brand-text{font-size:18px;font-weight:700;letter-spacing:1px}
+.brand-sub{font-size:11px;color:#8A847C;font-weight:400;margin-top:2px;white-space:nowrap}
+.g-sidebar nav{flex:1;padding:12px 0;display:flex;flex-direction:column;gap:2px;overflow:auto}
+.g-item{display:flex;align-items:center;gap:12px;margin:2px 8px;padding:10px 12px;border-radius:10px;color:#6E6862;text-decoration:none;font-size:13px;font-weight:650;line-height:1.25}
+.g-item:hover{background:#FFFFFF;color:#2E2E2E}
+.g-item.active{background:#FFFFFF;color:#B57A4E;border-left:2px solid #B57A4E}
+.g-icon{width:24px;min-width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:16px}
+.g-section{padding:12px 16px 4px}
+.g-section-label{font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:#8A847C}
+.shell{margin-left:180px;flex:1;height:100vh;display:flex;flex-direction:column;min-width:0}
+.topbar{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;padding:16px 24px 12px;border-bottom:1px solid var(--line);background:#FAF9F6}
+.topbar h1{font-family:Georgia,"Times New Roman",serif;font-size:22px;line-height:1.1}
+.topbar p{font-size:11px;color:var(--muted);margin-top:5px;max-width:620px;line-height:1.6}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);border-radius:10px;background:#FFFFFF;color:#6E6862;font-size:12px;font-weight:800;padding:8px 13px;cursor:pointer;font-family:inherit}
+.btn:hover{border-color:#B57A4E;color:#B57A4E}
+.btn.primary{background:linear-gradient(135deg,#2563eb,#1d4ed8);border-color:#1d4ed8;color:#FFFFFF}
+.btn.sm{padding:5px 9px;font-size:11px}
+
+/* Task 列表 */
+.task-list-view{flex:1;overflow:auto;padding:20px 28px}
+.tl-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}
+.tl-title{font-family:Georgia,"Times New Roman",serif;font-size:22px;color:#2E2E2E}
+.tl-table-wrap{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.tl-table{width:100%;border-collapse:collapse;font-size:13px}
+.tl-table th{text-align:left;padding:11px 16px;font-size:10px;font-weight:900;color:var(--faint);text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid var(--line);background:#FAF9F6}
+.tl-table td{padding:13px 16px;border-bottom:1px solid rgba(229,223,215,.4)}
+.tl-row{cursor:pointer;transition:.1s}
+.tl-row:hover{background:rgba(181,122,78,.06)}
+.tl-row:last-child td{border-bottom:none}
+.tl-name{font-weight:800;color:var(--graph)}
+.tl-time{color:var(--faint);font-size:11px}
+.tl-status{font-size:10px;font-weight:900;border-radius:999px;padding:3px 9px}
+.tl-status.draft{background:rgba(110,104,98,.16);color:#6E6862}
+.tl-status.published{background:rgba(181,122,78,.12);color:#B57A4E}
+
+/* 画布视图 */
+.canvas-view{flex:1;display:flex;flex-direction:column;min-height:0}
+.back-bar{display:flex;align-items:center;gap:12px;padding:8px 24px;border-bottom:1px solid var(--line);background:#FAF9F6;flex:none}
+.back-title{font-size:14px;font-weight:900;color:#2E2E2E}
+.mode-toggles{display:flex;gap:4px;margin-left:auto}
+.mode-btn{font-size:11px;font-weight:800;color:#8A847C;padding:5px 12px;border-radius:8px;cursor:pointer;border:1px solid transparent}
+.mode-btn:hover{color:#6E6862}
+.mode-btn.active{color:#B57A4E;border-color:rgba(181,122,78,.3);background:rgba(181,122,78,.08)}
+.mode-btn input{display:none}
+
+.work{flex:1;display:grid;grid-template-columns:270px minmax(0,1fr);min-height:0}
+.col{display:flex;flex-direction:column;min-height:0;min-width:0}
+.col.src{background:#FAF9F6}
+.col.canvas{position:relative;overflow:hidden;background:#2E2E2E}
+.col-head{padding:12px 14px;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:space-between;gap:8px;background:#FAF9F6;flex:none}
+.col-head .sub{font-size:10px;color:var(--faint);font-weight:600;margin-top:2px}
+.collapse-btn{border:1px solid var(--line);background:#FFFFFF;color:#6E6862;width:24px;height:24px;border-radius:7px;cursor:pointer;font-size:13px;font-weight:900;line-height:1;flex:none}
+.collapse-btn:hover{border-color:#B57A4E;color:#B57A4E}
+.expand-btn{position:absolute;left:12px;top:12px;z-index:10;border:1px solid var(--line);background:rgba(46,46,46,.9);color:#6E6862;padding:6px 11px;border-radius:9px;cursor:pointer;font-size:11px;font-weight:800}
+.expand-btn:hover{border-color:#B57A4E;color:#B57A4E}
+
+/* 左栏 Tab */
+.src-tabs{display:flex;gap:0;flex:none}
+.src-tab{flex:1;text-align:center;padding:9px 0;font-size:11px;font-weight:800;color:#8A847C;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;border-left:0;border-right:0;border-top:0;font-family:inherit}
+.src-tab:hover{color:#6E6862}
+.src-tab.active{color:#B57A4E;border-bottom-color:#B57A4E}
+.src-pane{display:none;flex:1;overflow:auto;padding:8px 6px;flex-direction:column}
+.src-pane.active{display:flex}
+.search{width:100%;border:1px solid var(--line);border-radius:9px;background:#FFFFFF;color:var(--ink);padding:7px 10px;font:12px inherit;margin-bottom:10px}
+.search::placeholder{color:#8A847C}
+.src-conn{margin-bottom:8px}
+.src-conn-head{display:flex;align-items:center;gap:6px;padding:6px 8px;font-size:12px;font-weight:800;color:#2E2E2E}
+.src-conn-head .tw{width:14px;color:#8A847C;font-size:10px}
+.src-conn-meta{font-size:9px;color:#8A847C;font-weight:600}
+.ent-row{display:flex;align-items:center;gap:8px;padding:7px 8px;margin:1px 0;border-radius:8px;cursor:pointer;font-size:12px;color:#6E6862;font-weight:700}
+.ent-row:hover{background:rgba(181,122,78,.06)}
+.ent-row.checked{color:#2E2E2E}
+.ent-row .cb{width:16px;height:16px;border-radius:4px;border:1.5px solid #8A847C;background:#FFFFFF;flex:none;display:flex;align-items:center;justify-content:center;font-size:10px}
+.ent-row.checked .cb{border-color:#B57A4E;background:rgba(181,122,78,.25);color:#B57A4E}
+.ent-row .ent-name{flex:1;min-width:0}
+.ent-row .ent-meta{font-size:9px;color:#8A847C;white-space:nowrap}
+.attr-row{display:flex;align-items:center;gap:8px;padding:5px 8px 5px 34px;margin:1px 0;border-radius:7px;cursor:pointer;font-size:11px;color:#6E6862}
+.attr-row:hover{background:rgba(181,122,78,.05)}
+.attr-row.checked{color:#6E6862}
+.attr-row .cb{width:15px;height:15px;border-radius:3px;border:1.5px solid #8A847C;background:#FFFFFF;flex:none;display:flex;align-items:center;justify-content:center;font-size:9px}
+.attr-row.checked .cb{border-color:#B57A4E;background:rgba(181,122,78,.22);color:#B57A4E}
+.attr-row .a-name{font-family:'SF Mono',Menlo,monospace;flex:1;min-width:0}
+.attr-row .a-cn{font-size:10px;color:#8A847C;font-weight:600;flex:none}
+.attr-row .a-tag{font-size:8px;font-weight:900;border-radius:4px;padding:1px 5px;white-space:nowrap}
+.a-tag.id{background:rgba(166,106,46,.14);color:#A66A2E}
+.dim{color:#8A847C;font-size:9px;font-weight:600}
+.source-checked-count{display:flex;align-items:center;gap:6px;padding:6px 10px;margin-top:6px;border-radius:8px;background:rgba(181,122,78,.08);font-size:11px;color:#B57A4E;font-weight:700}
+
+/* 画布 SVG */
+.graph-stage{flex:1;width:100%;height:100%;display:block;background:radial-gradient(circle at 22% 26%,rgba(181,122,78,.06),transparent 26%),radial-gradient(circle at 76% 72%,rgba(181,122,78,.04),transparent 26%),#2E2E2E}
+.gn{cursor:grab;user-select:none;-webkit-user-select:none}
+.gn:hover{filter:brightness(1.2)}
+.gn.dragging{cursor:grabbing;filter:brightness(1.3)}
+.g-edge{fill:none;stroke-linecap:round;pointer-events:none}
+.g-edge.belong{stroke:rgba(110,104,98,.34);stroke-width:1.5}
+.g-edge.sem{stroke:rgba(166,106,46,.6);stroke-width:2;stroke-dasharray:6 5}
+.topo-only{display:block}
+.g-edge.ds-edge{stroke:rgba(110,104,98,.4);stroke-width:1.6;stroke-dasharray:6 5}
+.g-edge.tsk-edge{stroke:rgba(181,122,78,.45);stroke-width:1.8}
+.sem-label{fill:#A66A2E;font-size:9px;font-weight:700;pointer-events:none}
+.sem-label-bg{fill:rgba(46,46,46,.9);stroke:rgba(166,106,46,.4);stroke-width:1}
+
+.legend{position:absolute;right:16px;top:14px;display:flex;gap:12px;font-size:10px;color:#6E6862;background:rgba(46,46,46,.84);border:1px solid var(--line);border-radius:999px;padding:6px 14px;align-items:center}
+.legend b{font-weight:900}
+.attr-toggle{display:flex;align-items:center;gap:5px;font-size:10px;color:#6E6862;cursor:pointer}
+.attr-toggle input{accent-color:#B57A4E;cursor:pointer}
+.canvas-hint{position:absolute;left:18px;bottom:16px;font-size:10px;color:#8A847C;line-height:1.65;background:rgba(46,46,46,.72);border:1px solid var(--line);border-radius:10px;padding:9px 12px;max-width:380px}
+.canvas-hint b{color:#2E2E2E}
+
+@media(max-width:1180px){.work{grid-template-columns:1fr}.shell{margin-left:0}.g-sidebar{display:none}body{overflow:auto;height:auto}.col.canvas{min-height:460px}}
+
+/* Compact left navigation */
+.g-sidebar{width:180px!important;min-width:180px!important}
+.g-item{gap:8px!important;padding:6px 10px!important;margin:1px 6px!important;font-size:12px!important}
+.g-icon{width:22px!important;min-width:22px!important;height:22px!important;font-size:15px!important}
+.g-section{padding:8px 14px 2px!important}
+.shell{margin-left:180px!important}
+@media(max-width:860px){.shell{margin-left:0!important}}
+.g-section-label{font-size:11px!important;font-weight:800!important;letter-spacing:.04em!important;color:#8A847C!important}
+
+
+.g-people{margin:6px 8px 4px;padding:8px 10px;border-radius:9px;background:#F3EFEA;border:1px solid #FFFFFF;display:flex;align-items:center;gap:8px;font-size:11px;color:#6E6862;flex-shrink:0}
+.g-people .gp-av{width:22px;height:22px;border-radius:50%;background:rgba(181,122,78,.18);color:#B57A4E;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0}
+.g-people .gp-name{color:#2E2E2E;font-weight:700}
+.g-people .gp-org{margin-left:auto;color:#8A847C;font-size:10px}
+
+.ws-exit{margin:6px 8px 12px;padding:8px 10px;border-radius:9px;background:rgba(181,122,78,.08);border:1px solid rgba(181,122,78,.25);display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;color:#B57A4E;text-decoration:none;flex-shrink:0;transition:.12s}
+.ws-exit:hover{background:rgba(181,122,78,.16)}
+.ws-exit .ws-exit-ico{font-size:13px}
+.ws-exit .ws-exit-txt{flex:1;line-height:1.3}
+.ws-exit .ws-exit-sub{display:block;font-size:9px;color:#8A847C;font-weight:600;margin-top:1px}
+.sketch-context-gate{display:none;position:fixed;inset:0;z-index:1000;place-items:center;padding:28px;background:#F7F4EF}.sketch-context-pending .sketch-context-gate{display:grid}.sketch-context-pending>.g-sidebar,.sketch-context-pending>.shell{display:none!important}.sketch-context-card{width:min(660px,100%);padding:30px;border:1px solid #DDD5CC;border-radius:18px;background:#FFFEFC;box-shadow:0 24px 70px rgba(58,45,35,.12)}.sketch-context-card small{color:#9B6A43;font-size:10px;font-weight:900;letter-spacing:.12em}.sketch-context-card h1{margin:9px 0 7px;color:#2E2E2E;font:800 24px/1.2 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}.sketch-context-card p{color:#746D66;font-size:12px;line-height:1.7}.sketch-context-contract{display:grid;grid-template-columns:154px 1fr;margin:20px 0;border:1px solid #E6DFD7;border-radius:10px;overflow:hidden}.sketch-context-contract span,.sketch-context-contract code{padding:9px 11px;border-top:1px solid #EEE8E1;font-size:10px}.sketch-context-contract span:nth-child(1),.sketch-context-contract code:nth-child(2){border-top:0}.sketch-context-contract span{color:#8A827A;background:#F5F1EC}.sketch-context-contract code{background:#FFF;font-family:"SFMono-Regular",Consolas,monospace;word-break:break-all}.sketch-context-actions{display:flex;gap:8px}.sketch-context-actions a{padding:8px 11px;border:1px solid #D8C4B2;border-radius:8px;background:#FFF9F3;color:#9B6238;text-decoration:none;font-size:10px;font-weight:850}.sketch-context-actions a.secondary{border-color:#DED7D0;background:#FFF;color:#706961}.sketch-fixture-banner{display:flex;align-items:center;gap:8px;margin:10px 14px 0;padding:8px 10px;border:1px solid #E1C8AE;border-radius:9px;background:#FFF6EA;color:#8C5B31;font-size:10px;font-weight:800}.sketch-fixture-banner[hidden]{display:none}.sketch-fixture-banner code{margin-left:auto;color:#6D6259;font:9px "SFMono-Regular",Consolas,monospace}
+</style>
+<link rel="stylesheet" href="cognitive-nav.css">
+<script src="cognitive-nav.js" defer></script>
+</head>
+<body class="sketch-context-pending">
+<section class="sketch-context-gate" aria-live="polite"><div class="sketch-context-card">
+  <small>DATA SKETCH WORKSPACE</small><h1 id="sketchContextTitle">缺少数据草图上下文</h1>
+  <p id="sketchContextMessage">数据草图必须绑定 Workspace 与 Metadata Snapshot。直接打开页面时不会预装 Task、数据源、实体、属性或已发布状态。</p>
+  <div class="sketch-context-contract"><span>Workspace</span><code id="sketchWorkspaceValue">workspace_id 未提供</code><span>Metadata Snapshot</span><code id="sketchSnapshotValue">metadata_snapshot_id 未提供</code></div>
+  <div class="sketch-context-actions"><a class="secondary" href="metadata-catalog.html">返回元数据中心</a></div>
+</div></section>
+<aside class="g-sidebar">
+  <div class="brand"><div class="brand-icon">N</div><div class="brand-text">Cognitive<div class="brand-sub">知识工作台</div></div></div>
+  <nav>
+    <a class="g-item" href="index.html"><span class="g-icon">⌂</span>治理总览</a>
+    <div class="g-section"><span class="g-section-label">知识准备</span></div>
+    <a class="g-item" href="metadata-base.html"><span class="g-icon">⛁</span>数据注册</a>
+    <a class="g-item" href="glossary.html"><span class="g-icon">📖</span>数据术语</a>
+    <a class="g-item" href="metadata-catalog.html"><span class="g-icon">📋</span>元数据中心</a>
+    <a class="g-item active" href="assembly-canvas.html"><span class="g-icon">⋞</span>数据草图</a>
+    <div class="g-section"><span class="g-section-label">知识加工</span></div>
+    <a class="g-item" href="knowledge-modeling.html"><span class="g-icon">◈</span>知识建模</a>
+    <a class="g-item" href="knowledge-pipeline.html"><span class="g-icon">⋈</span>知识工程</a>
+    <a class="g-item" href="knowledge-governance.html"><span class="g-icon">⬡</span>知识工程</a>
+    <div class="g-section"><span class="g-section-label">知识应用</span></div>
+    <a class="g-item" href="object-view.html"><span class="g-icon">▤</span>对象视图</a>
+    <a class="g-item" href="ai-exhibition-hall.html"><span class="g-icon">💬</span>AI 洞察</a>
+    <a class="g-item" href="ai-workbench.html"><span class="g-icon">✦</span>AI 建模</a>
+    <a class="g-item" href="capability-orchestration.html"><span class="g-icon">🔗</span>行动设计</a>
+  
+  </nav>
+    <div class="g-people"><span class="gp-av">用</span><span class="gp-name">业务用户</span><span class="gp-org">当前空间</span></div>
+  <a class="ws-exit" href="task-workspace.html"><span class="ws-exit-ico">⇄</span><span class="ws-exit-txt">切换到 Workspace<span class="ws-exit-sub">终端用户工作台</span></span></a>
+</aside>
+
+<div class="shell">
+  <div class="sketch-fixture-banner" id="sketchFixtureBanner" hidden><b>UX FIXTURE</b><span>Task、数据源、实体、属性、关系与保存结果均为合成交互样例；保存和生成 MD 只显示本地反馈。</span><code>fixture://data-sketch-demo</code></div>
+  <header class="topbar">
+    <div><h1>数据草图</h1><p>勾选左侧实体与属性加入画布，自动按语义连接入图谱——实体大圈、属性小圈、实体间语义虚线相连。</p></div>
+    <div class="actions"><button class="btn" onclick="alert('已保存 · draft_id=cd_20260625_008')">保存</button><button class="btn primary" onclick="alert('已生成 customer-360-task.md')">生成 MD 文件</button></div>
+  </header>
+
+  <!-- Task 列表（首屏） -->
+  <div class="task-list-view" id="taskList">
+    <div class="tl-head"><div class="tl-title">Task 列表</div><button class="btn primary" onclick="openCanvas('客户-订单 Task')">+ 新建 Task</button></div>
+    <div class="tl-table-wrap">
+      <table class="tl-table">
+        <thead><tr><th>Task</th><th>实体</th><th>属性</th><th>数据源</th><th>状态</th><th>更新时间</th></tr></thead>
+        <tbody>
+          <tr class="tl-row" onclick="openCanvas('客户-订单 Task')"><td class="tl-name">客户-订单 Task</td><td>3</td><td>8</td><td>oa_mysql · upload</td><td><span class="tl-status draft">草稿</span></td><td class="tl-time">2026-06-25 20:54</td></tr>
+          <tr class="tl-row" onclick="openCanvas('督办OA Task')"><td class="tl-name">督办OA Task</td><td>3</td><td>11</td><td>oa_mysql + pg_metric</td><td><span class="tl-status published">已发布</span></td><td class="tl-time">2026-06-24 15:22</td></tr>
+          <tr class="tl-row" onclick="openCanvas('指标口径发现')"><td class="tl-name">指标口径发现</td><td>1</td><td>5</td><td>pg_metric</td><td><span class="tl-status draft">草稿</span></td><td class="tl-time">2026-06-23 09:12</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 画布视图 -->
+  <div class="canvas-view" id="canvasView" style="display:none">
+    <div class="back-bar">
+      <button class="btn" onclick="backToList()">← 返回列表</button>
+      <span class="back-title" id="backTitle">客户-订单 Task</span>
+    </div>
+
+    <div class="work" id="work">
+      <!-- 左：可勾选数据源 -->
+      <aside class="col src" id="srcCol">
+        <div class="col-head"><div>画布素材<div class="sub">勾选加入图谱</div></div><button class="collapse-btn" onclick="toggleSrc()" title="收起">«</button></div>
+        <div class="src-tabs">
+          <button class="src-tab active" onclick="switchSrcTab('source',this)">数据源</button>
+          <button class="src-tab" onclick="switchSrcTab('tool',this)">工具</button>
+          <button class="src-tab" onclick="switchSrcTab('skill',this)">Skill</button>
+          <button class="src-tab" onclick="switchSrcTab('knowledge',this)">知识</button>
+        </div>
+        <div class="src-pane active" id="pane-source">
+          <input class="search" placeholder="搜索实体 / 属性">
+          <div class="src-conn">
+            <div class="src-conn-head"><span class="tw">▾</span>oa_mysql_prod <span class="src-conn-meta">MySQL</span></div>
+            <div class="ent-row checked" onclick="toggleEnt(this)"><span class="cb">✓</span><span class="ent-name">客户</span><span class="ent-meta">1 实体 · 3 属性</span></div>
+            <div class="attr-row checked" onclick="toggleAttr(this)"><span class="cb">✓</span><span class="a-name">customer_phone</span><span class="a-cn">客户手机号</span><span class="a-tag id">身份</span></div>
+            <div class="attr-row checked" onclick="toggleAttr(this)"><span class="cb">✓</span><span class="a-name">customer_name</span><span class="a-cn">客户名称</span></div>
+            <div class="attr-row checked" onclick="toggleAttr(this)"><span class="cb">✓</span><span class="a-name">customer_level</span><span class="a-cn">客户等级</span></div>
+            <div class="ent-row checked" onclick="toggleEnt(this)" style="margin-top:12px"><span class="cb">✓</span><span class="ent-name">订单</span><span class="ent-meta">1 实体 · 3 属性</span></div>
+            <div class="attr-row checked" onclick="toggleAttr(this)"><span class="cb">✓</span><span class="a-name">order_id</span><span class="a-cn">订单号</span><span class="a-tag id">身份</span></div>
+            <div class="attr-row checked" onclick="toggleAttr(this)"><span class="cb">✓</span><span class="a-name">order_amount</span><span class="a-cn">订单金额</span></div>
+            <div class="attr-row checked" onclick="toggleAttr(this)"><span class="cb">✓</span><span class="a-name">order_time</span><span class="a-cn">下单时间</span></div>
+            <div class="ent-row" onclick="toggleEnt(this)" style="margin-top:12px"><span class="cb"></span><span class="ent-name">组织</span><span class="ent-meta">1 实体 · 2 属性</span></div>
+          </div>
+          <div class="src-conn">
+            <div class="src-conn-head"><span class="tw">▾</span>upload_inbox <span class="src-conn-meta">Excel</span></div>
+            <div class="ent-row checked" onclick="toggleEnt(this)"><span class="cb">✓</span><span class="ent-name">销售明细</span><span class="ent-meta">1 实体 · 2 属性 · 独立</span></div>
+            <div class="attr-row checked" onclick="toggleAttr(this)"><span class="cb">✓</span><span class="a-name">sale_id</span><span class="a-cn">销售单号</span><span class="a-tag id">身份</span></div>
+            <div class="attr-row checked" onclick="toggleAttr(this)"><span class="cb">✓</span><span class="a-name">sale_amount</span><span class="a-cn">销售金额</span></div>
+          </div>
+          <div class="source-checked-count">选中 3 实体 · 8 属性 → 画布</div>
+        </div>
+        <div class="src-pane" id="pane-tool">
+          <input class="search" placeholder="搜索工具/算子">
+          <div class="src-conn"><div class="src-conn-head">算子</div>
+            <div class="ent-row" onclick="toggleEnt(this)"><span class="cb"></span><span class="ent-name">字段清洗</span><span class="ent-meta">标准化/去重/脱敏</span></div>
+            <div class="ent-row" onclick="toggleEnt(this)"><span class="cb"></span><span class="ent-name">JOIN 关联</span><span class="ent-meta">多表按身份键关联</span></div>
+          </div>
+        </div>
+        <div class="src-pane" id="pane-skill">
+          <input class="search" placeholder="搜索 Skill">
+          <div class="src-conn"><div class="src-conn-head">已发布 Skill</div>
+            <div class="ent-row" onclick="toggleEnt(this)"><span class="cb"></span><span class="ent-name">客户360</span><span class="ent-meta">客户域实体拼装+入图</span></div>
+          </div>
+        </div>
+        <div class="src-pane" id="pane-knowledge">
+          <input class="search" placeholder="搜索术语/字典">
+          <div class="src-conn"><div class="src-conn-head">术语库</div>
+            <div class="ent-row" onclick="toggleEnt(this)"><span class="cb"></span><span class="ent-name">手机号</span><span class="ent-meta">已释义 · 客户域</span></div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- 中：图谱画布 SVG -->
+      <section class="col canvas">
+        <button class="expand-btn" id="expandBtn" onclick="toggleSrc()" title="展开素材栏" style="display:none">» 素材</button>
+        <svg class="graph-stage" id="stage" viewBox="0 0 1000 620" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <radialGradient id="ge1" cx="35%" cy="35%"><stop offset="0%" stop-color="rgba(181,122,78,.32)"/><stop offset="100%" stop-color="rgba(46,46,46,.9)"/></radialGradient>
+            <radialGradient id="ge2" cx="35%" cy="35%"><stop offset="0%" stop-color="rgba(181,122,78,.26)"/><stop offset="100%" stop-color="rgba(46,46,46,.9)"/></radialGradient>
+            <radialGradient id="ge3" cx="35%" cy="35%"><stop offset="0%" stop-color="rgba(166,106,46,.24)"/><stop offset="100%" stop-color="rgba(46,46,46,.9)"/></radialGradient>
+            <radialGradient id="ga" cx="38%" cy="38%"><stop offset="0%" stop-color="rgba(110,104,98,.2)"/><stop offset="100%" stop-color="rgba(46,46,46,.88)"/></radialGradient>
+            <radialGradient id="gaId" cx="38%" cy="38%"><stop offset="0%" stop-color="rgba(166,106,46,.22)"/><stop offset="100%" stop-color="rgba(46,46,46,.88)"/></radialGradient>
+            <marker id="arrowGray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="rgba(110,104,98,.6)"/></marker>
+            <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="rgba(181,122,78,.7)"/></marker>
+          </defs>
+
+          <!-- Task 容器（圆角矩形：包住实体+属性） -->
+          <g class="topo-only task-box">
+            <rect id="taskBox" x="300" y="70" width="580" height="500" rx="22" fill="rgba(167,139,250,.06)" stroke="rgba(167,139,250,.4)" stroke-width="2" stroke-dasharray="8 6"/>
+            <text id="taskBoxLabel" x="320" y="58" text-anchor="start" fill="#a78bfa" font-size="13" font-weight="900">▶ 客户-订单 Task</text>
+          </g>
+
+          <!-- 连线层 -->
+          <g class="g-edges">
+            <line class="g-edge belong" data-a="customer" data-b="phone"/>
+            <line class="g-edge belong" data-a="customer" data-b="cname"/>
+            <line class="g-edge belong" data-a="customer" data-b="clevel"/>
+            <line class="g-edge belong" data-a="order" data-b="oid"/>
+            <line class="g-edge belong" data-a="order" data-b="oamt"/>
+            <line class="g-edge belong" data-a="order" data-b="otime"/>
+            <line class="g-edge belong" data-a="sale" data-b="sid"/>
+            <line class="g-edge belong" data-a="sale" data-b="samt"/>
+            <line class="g-edge sem" data-a="customer" data-b="order"/>
+            <!-- 数据源 → 实体 -->
+            <path class="g-edge topo-only ds-edge" data-a="ds-oa" data-b="customer" marker-end="url(#arrowGray)"/>
+            <path class="g-edge topo-only ds-edge" data-a="ds-oa" data-b="order" marker-end="url(#arrowGray)"/>
+            <path class="g-edge topo-only ds-edge" data-a="ds-up" data-b="sale" marker-end="url(#arrowGray)"/>
+          </g>
+          <!-- 语义标签 -->
+          <g class="sem-labels">
+            <rect class="sem-label-bg" id="semBg" rx="4" width="156" height="16"/>
+            <text class="sem-label" id="semText" text-anchor="middle" dominant-baseline="middle">客户手机号 → 订单号 · 身份关联</text>
+          </g>
+
+          <!-- 节点层 -->
+          <g class="g-nodes">
+            <g class="gn entity" data-id="customer" transform="translate(250,200)">
+              <circle r="34" fill="url(#ge1)"/>
+              <text y="-2" text-anchor="middle" fill="#2E2E2E" font-size="11" font-weight="900" pointer-events="none">客户</text>
+              <text y="10" text-anchor="middle" fill="#6E6862" font-size="7" pointer-events="none">3 属性</text>
+            </g>
+            <g class="gn entity" data-id="order" transform="translate(640,260)">
+              <circle r="34" fill="url(#ge2)"/>
+              <text y="-2" text-anchor="middle" fill="#2E2E2E" font-size="11" font-weight="900" pointer-events="none">订单</text>
+              <text y="10" text-anchor="middle" fill="#6E6862" font-size="7" pointer-events="none">3 属性</text>
+            </g>
+            <g class="gn entity" data-id="sale" transform="translate(760,490)">
+              <circle r="34" fill="url(#ge3)"/>
+              <text y="-2" text-anchor="middle" fill="#2E2E2E" font-size="11" font-weight="900" pointer-events="none">销售明细</text>
+              <text y="10" text-anchor="middle" fill="#6E6862" font-size="7" pointer-events="none">独立 · 2 属性</text>
+            </g>
+
+            <g class="gn attr" data-id="phone" transform="translate(120,110)">
+              <circle r="20" fill="url(#gaId)"/>
+              <text text-anchor="middle" fill="#6E6862" font-size="7.5" font-weight="700" pointer-events="none">客户手机号</text>
+            </g>
+            <g class="gn attr" data-id="cname" transform="translate(95,260)">
+              <circle r="20" fill="url(#ga)"/>
+              <text text-anchor="middle" fill="#6E6862" font-size="7.5" font-weight="700" pointer-events="none">客户名称</text>
+            </g>
+            <g class="gn attr" data-id="clevel" transform="translate(195,330)">
+              <circle r="20" fill="url(#ga)"/>
+              <text text-anchor="middle" fill="#6E6862" font-size="7.5" font-weight="700" pointer-events="none">客户等级</text>
+            </g>
+            <g class="gn attr" data-id="oid" transform="translate(610,140)">
+              <circle r="20" fill="url(#gaId)"/>
+              <text text-anchor="middle" fill="#6E6862" font-size="7.5" font-weight="700" pointer-events="none">订单号</text>
+            </g>
+            <g class="gn attr" data-id="oamt" transform="translate(770,250)">
+              <circle r="20" fill="url(#ga)"/>
+              <text text-anchor="middle" fill="#6E6862" font-size="7.5" font-weight="700" pointer-events="none">订单金额</text>
+            </g>
+            <g class="gn attr" data-id="otime" transform="translate(660,380)">
+              <circle r="20" fill="url(#ga)"/>
+              <text text-anchor="middle" fill="#6E6862" font-size="7.5" font-weight="700" pointer-events="none">下单时间</text>
+            </g>
+            <g class="gn attr" data-id="sid" transform="translate(660,540)">
+              <circle r="20" fill="url(#gaId)"/>
+              <text text-anchor="middle" fill="#6E6862" font-size="7.5" font-weight="700" pointer-events="none">销售单号</text>
+            </g>
+            <g class="gn attr" data-id="samt" transform="translate(860,540)">
+              <circle r="20" fill="url(#ga)"/>
+              <text text-anchor="middle" fill="#6E6862" font-size="7.5" font-weight="700" pointer-events="none">销售金额</text>
+            </g>
+
+            <!-- 拓扑专用节点：数据源（左，数据库图标）+ Task 大椭圆（右，包住实体/属性） -->
+            <g class="gn dsrc topo-only" data-id="ds-oa" transform="translate(95,210)">
+              <g pointer-events="none" transform="translate(-13,-20)">
+                <ellipse cx="13" cy="4" rx="13" ry="5" fill="rgba(181,122,78,.25)" stroke="#B57A4E" stroke-width="1.5"/>
+                <path d="M0,4 V28 a13,5 0 0 0 26,0 V4" fill="rgba(181,122,78,.12)" stroke="#B57A4E" stroke-width="1.5"/>
+                <ellipse cx="13" cy="16" rx="13" ry="5" fill="none" stroke="rgba(181,122,78,.5)" stroke-width="1"/>
+              </g>
+              <text y="28" text-anchor="middle" fill="#B57A4E" font-size="11" font-weight="900" pointer-events="none">oa_mysql</text>
+              <text y="41" text-anchor="middle" fill="#8A847C" font-size="8" pointer-events="none">MySQL</text>
+            </g>
+            <g class="gn dsrc topo-only" data-id="ds-up" transform="translate(95,440)">
+              <g pointer-events="none" transform="translate(-13,-20)">
+                <ellipse cx="13" cy="4" rx="13" ry="5" fill="rgba(166,106,46,.22)" stroke="#A66A2E" stroke-width="1.5"/>
+                <path d="M0,4 V28 a13,5 0 0 0 26,0 V4" fill="rgba(166,106,46,.1)" stroke="#A66A2E" stroke-width="1.5"/>
+                <ellipse cx="13" cy="16" rx="13" ry="5" fill="none" stroke="rgba(166,106,46,.5)" stroke-width="1"/>
+              </g>
+              <text y="28" text-anchor="middle" fill="#A66A2E" font-size="11" font-weight="900" pointer-events="none">upload_inbox</text>
+              <text y="41" text-anchor="middle" fill="#8A847C" font-size="8" pointer-events="none">Excel</text>
+            </g>
+          </g>
+        </svg>
+
+        <div class="legend">
+          <span>● <b>实体</b></span>
+          <span>○ <b>属性</b></span>
+          <span>— <b>归属</b></span>
+          <span style="color:#A66A2E">┄ <b>语义</b></span>
+          <span style="width:1px;height:14px;background:var(--line)"></span>
+          <label class="attr-toggle"><input type="checkbox" checked onchange="toggleAttrs(this.checked)"><span>属性</span></label>
+        </div>
+        <div class="canvas-hint"><b>图谱模式：</b>实体大圈、属性小圈，可拖动任意节点，连线实时跟随。实体间用<b style="color:#A66A2E">语义虚线</b>相连并标注推导依据。<b>销售明细</b>是独立实体，与客户/订单无语义关联。</div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script>
+const sketchContextQuery=new URLSearchParams(location.search);
+const sketchFixture=sketchContextQuery.get('fixture');
+const sketchWorkspace=sketchContextQuery.get('workspace_id');
+const sketchSnapshot=sketchContextQuery.get('metadata_snapshot_id');
+document.getElementById('sketchWorkspaceValue').textContent=sketchWorkspace||'workspace_id 未提供';
+document.getElementById('sketchSnapshotValue').textContent=sketchSnapshot||'metadata_snapshot_id 未提供';
+if(sketchFixture==='data-sketch-demo'){document.body.classList.remove('sketch-context-pending');document.getElementById('sketchFixtureBanner').hidden=false;document.title='[UX 样例] 数据草图 — Cognitive'}
+else if(sketchFixture){document.getElementById('sketchContextTitle').textContent='无法识别数据草图样例';document.getElementById('sketchContextMessage').textContent=`fixture=${sketchFixture} 未注册，页面不会回退到客户订单或督办 Task。`}
+else if(sketchWorkspace&&sketchSnapshot){document.getElementById('sketchContextTitle').textContent='等待 Data Sketch Repository';document.getElementById('sketchContextMessage').textContent='已收到 Workspace 与 Metadata Snapshot，但静态 UX 页面无法解析草图清单和素材投影，因此不会使用示例 Task 替代。'}
+else if(sketchWorkspace||sketchSnapshot){document.getElementById('sketchContextTitle').textContent='数据草图上下文不完整';document.getElementById('sketchContextMessage').textContent='必须同时提供 workspace_id 与 metadata_snapshot_id，确保画布素材来自同一次元数据快照。'}
+function toggleEnt(el){el.classList.toggle('checked');el.querySelector('.cb').textContent=el.classList.contains('checked')?'✓':''}
+function toggleAttr(el){el.classList.toggle('checked');el.querySelector('.cb').textContent=el.classList.contains('checked')?'✓':''}
+function switchSrcTab(key,el){
+  document.querySelectorAll('.src-tab').forEach(function(t){t.classList.remove('active')});
+  el.classList.add('active');
+  document.querySelectorAll('.src-pane').forEach(function(p){p.classList.remove('active')});
+  document.getElementById('pane-'+key).classList.add('active');
+}
+function openCanvas(name){
+  document.getElementById('taskList').style.display='none';
+  document.getElementById('canvasView').style.display='';
+  document.getElementById('backTitle').textContent=name;
+  setTimeout(function(){if(window.__layout)window.__layout()},60);
+}
+function backToList(){
+  document.getElementById('taskList').style.display='';
+  document.getElementById('canvasView').style.display='none';
+}
+function openCanvasName(name){}
+function toggleAttrs(show){
+  document.querySelectorAll('.gn.attr').forEach(function(n){n.style.display=show?'':'none'});
+  document.querySelectorAll('.g-edge.belong').forEach(function(e){e.style.display=show?'':'none'});
+}
+function toggleSrc(){
+  var col=document.getElementById('srcCol'),work=document.getElementById('work'),exp=document.getElementById('expandBtn');
+  var collapsed=col.style.display==='none';
+  if(collapsed){col.style.display='';work.style.gridTemplateColumns='270px minmax(0,1fr)';exp.style.display='none';}
+  else{col.style.display='none';work.style.gridTemplateColumns='minmax(0,1fr)';exp.style.display='';}
+}
+
+// ── 图谱：数据源(左) → Task 椭圆(右,包实体+属性)，力导向 + 可拖动 ──
+(function(){
+  var svg=document.getElementById('stage');
+  // 初始布局：数据源固定左侧，实体/属性在容器内
+  var initPos={
+    'ds-oa':[95,200],'ds-up':[95,450],
+    customer:[470,200],order:[470,400],sale:[700,310],
+    phone:[370,130],cname:[360,270],clevel:[480,310],
+    oid:[370,470],oamt:[490,510],otime:[600,440],
+    sid:[760,200],samt:[800,420]
+  };
+  var nodeEls=Array.prototype.slice.call(document.querySelectorAll('.gn'));
+  var nodes=nodeEls.map(function(g){
+    var id=g.dataset.id, p=initPos[id];
+    var m=g.getAttribute('transform').match(/translate\(([\d.]+),\s*([\d.]+)\)/);
+    return {el:g,id:id,x:p?p[0]:+m[1],y:p?p[1]:+m[2],vx:0,vy:0,
+      isEntity:g.classList.contains('entity'),
+      isSrc:g.classList.contains('dsrc'),
+      r:g.classList.contains('entity')?34:(g.classList.contains('dsrc')?30:20)};
+  });
+  var byId={};nodes.forEach(function(n){byId[n.id]=n});
+  var edgeEls=Array.prototype.slice.call(document.querySelectorAll('.g-edge'));
+  var edges=edgeEls.map(function(e){return {el:e,a:byId[e.dataset.a],b:byId[e.dataset.b],
+    dsEdge:e.classList.contains('ds-edge'),
+    sem:e.classList.contains('sem'),isPath:e.tagName.toLowerCase()==='path'}});
+  var taskBox=document.getElementById('taskBox');
+  var semBg=document.getElementById('semBg'),semText=document.getElementById('semText');
+  var drag=null,raf=0;
+
+  function setLine(E){
+    if(E.isPath){
+      var x1=E.a.x,y1=E.a.y,x2=E.b.x,y2=E.b.y,mx=(x1+x2)/2;
+      E.el.setAttribute('d','M '+x1+' '+y1+' C '+mx+' '+y1+', '+mx+' '+y2+', '+x2+' '+y2);
+    }else{
+      E.el.setAttribute('x1',E.a.x.toFixed(1));E.el.setAttribute('y1',E.a.y.toFixed(1));
+      E.el.setAttribute('x2',E.b.x.toFixed(1));E.el.setAttribute('y2',E.b.y.toFixed(1));
+    }
+  }
+  function draw(){
+    nodes.forEach(function(n){n.el.setAttribute('transform','translate('+n.x.toFixed(1)+','+n.y.toFixed(1)+')')});
+    edges.forEach(function(E){
+      if(!E.a||!E.b)return;
+      setLine(E);
+      if(E.sem){
+        var mx=(E.a.x+E.b.x)/2,my=(E.a.y+E.b.y)/2;
+        semBg.setAttribute('x',mx-78);semBg.setAttribute('y',my-8);
+        semText.setAttribute('x',mx);semText.setAttribute('y',my+1);
+      }
+    });
+  }
+  function step(){
+    var a=.35;
+    for(var i=0;i<nodes.length;i++)for(var j=i+1;j<nodes.length;j++){
+      var p=nodes[i],q=nodes[j];if(p.isSrc||q.isSrc)continue;
+      var dx=q.x-p.x,dy=q.y-p.y,d2=dx*dx+dy*dy||1,d=Math.sqrt(d2);
+      var minD=p.r+q.r+50;
+      if(d<minD){var f=(minD-d)*.5*a,ux=dx/d,uy=dy/d;
+        if(!(drag&&drag.node===p)){p.x-=ux*f;p.y-=uy*f}
+        if(!(drag&&drag.node===q)){q.x+=ux*f;q.y+=uy*f}}
+    }
+    edges.forEach(function(E){
+      if(!E.a||!E.b||E.dsEdge||E.a.isSrc||E.b.isSrc)return;
+      var dx=E.b.x-E.a.x,dy=E.b.y-E.a.y,d2=dx*dx+dy*dy||1,d=Math.sqrt(d2);
+      var rest=E.sem?240:(E.a.isEntity||E.b.isEntity?86:150);
+      var f=(d-rest)*.01*a,ux=dx/d,uy=dy/d;
+      if(!(drag&&drag.node===E.a)){E.a.x+=ux*f;E.a.y+=uy*f}
+      if(!(drag&&drag.node===E.b)){E.b.x-=ux*f;E.b.y-=uy*f}
+    });
+    // 实体/属性收束在圆角矩形容器内
+    var bx=+taskBox.getAttribute('x'),by=+taskBox.getAttribute('y'),bw=+taskBox.getAttribute('width'),bh=+taskBox.getAttribute('height');
+    var cx=bx+bw/2,cy=by+bh/2;
+    nodes.forEach(function(n){
+      if(n.isSrc||(drag&&drag.node===n)){return}
+      n.vx+=(cx-n.x)*.0012;n.vy+=(cy-n.y)*.0012;
+      n.vx*=.85;n.vy*=.85;n.x+=n.vx;n.y+=n.vy;
+      var pad=n.r+10;
+      n.x=Math.max(bx+pad,Math.min(bx+bw-pad,n.x));
+      n.y=Math.max(by+pad,Math.min(by+bh-pad,n.y));
+    });
+    draw();
+  }
+  function settled(){for(var i=0;i<nodes.length;i++)if(Math.abs(nodes[i].vx)>.3||Math.abs(nodes[i].vy)>.3)return false;return true}
+  function loop(){step();if(drag||!settled())raf=requestAnimationFrame(loop);else raf=0}
+  function kick(){if(!raf)raf=requestAnimationFrame(loop)}
+
+  function pt(e){var r=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal;return {x:(e.clientX-r.left)*vb.width/r.width,y:(e.clientY-r.top)*vb.height/r.height}}
+  svg.addEventListener('pointerdown',function(e){
+    var g=e.target.closest('.gn');if(!g)return;
+    var n=nodes.find(function(x){return x.el===g});if(!n)return;
+    var p=pt(e);drag={node:n,sx:p.x-n.x,sy:p.y-n.y};g.classList.add('dragging');
+    try{svg.setPointerCapture(e.pointerId)}catch(_){}
+  });
+  svg.addEventListener('pointermove',function(e){
+    if(!drag)return;var p=pt(e);drag.node.x=p.x-drag.sx;drag.node.y=p.y-drag.sy;drag.node.vx=0;drag.node.vy=0;draw();kick();
+  });
+  function end(){if(drag){drag.node.el.classList.remove('dragging');drag=null;kick()}}
+  svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
+
+  window.__layout=function(){draw();kick()};
+  draw();kick();
+})();
+</script>
+</body>
+</html>

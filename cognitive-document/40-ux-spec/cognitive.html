@@ -1,0 +1,809 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cognitive 孪生 — Cognitive</title>
+  <style>
+    :root {
+      --ink: #2E2E2E;
+      --muted: #6E6862;
+      --faint: #8A847C;
+      --paper: #FAF9F6;
+      --paper-2: #FAF9F6;
+      --panel: #FFFFFF;
+      --line: #E5DFD7;
+      --line-soft: #FFFFFF;
+      --grid: rgba(110,104,98,0.06);
+      --scene: #B57A4E;
+      --graph: #B57A4E;
+      --source: #A66A2E;
+      --good: #B57A4E;
+      --gap: #A66A2E;
+      --missing: #8A847C;
+      --danger: #C76B5B;
+      --shadow: 0 0 0 0 transparent;
+      --node-shadow: 0 0 0 0 transparent;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 14% 8%, rgba(181,122,78,0.10), transparent 30%),
+        radial-gradient(circle at 82% 2%, rgba(166,106,46,0.08), transparent 32%),
+        #FAF9F6;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 30px 30px;
+      mask-image: radial-gradient(ellipse at center, black 0%, transparent 82%);
+    }
+
+    .section-nav {
+      display: none; /* replaced by fixed sidebar */
+    }
+
+    .nav-item {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 10px 15px;
+      background: var(--panel);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 900;
+      text-decoration: none;
+    }
+
+    .nav-item.active {
+      background: var(--graph);
+      color: #FAF9F6;
+      border-color: var(--graph);
+    }
+
+    .shell {
+      position: relative;
+      z-index: 1;
+      width: min(1500px, calc(100vw - 36px));
+      min-height: calc(100vh - 36px);
+      margin: 18px auto;
+      margin-left: calc(180px + 18px);
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      backdrop-filter: none;
+      overflow: hidden;
+    }
+
+    header {
+      display: grid;
+      grid-template-columns: 1fr 260px;
+      gap: 28px;
+      padding: 22px 34px 16px;
+      border-bottom: 1px solid var(--line-soft);
+      background: rgba(46,46,46,0.55);
+      align-items: center;
+    }
+
+    .mp-entry {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #FFFFFF;
+      text-decoration: none;
+      border: 1px solid #2563eb;
+      box-shadow: 0 14px 32px rgba(181,122,78,0.30);
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .mp-entry:hover { transform: translateY(-2px); box-shadow: 0 18px 40px rgba(181,122,78,0.40); }
+    .mp-entry .mp-icon { font-size: 24px; flex-shrink: 0; }
+    .mp-entry .mp-body { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+    .mp-entry .mp-title { font-size: 15px; font-weight: 900; letter-spacing: -.01em; }
+    .mp-entry .mp-sub { font-size: 11px; color: rgba(255,255,255,.65); }
+    .mp-entry .mp-arrow { font-size: 22px; font-weight: 700; color: rgba(255,255,255,.5); }
+
+    .eyebrow {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 4px 0 5px;
+      color: var(--graph);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(22px, 2.6vw, 30px);
+      line-height: 1.05;
+      letter-spacing: -.03em;
+    }
+
+    h1 em {
+      color: var(--gap);
+      font-weight: 400;
+    }
+
+    .subtitle {
+      max-width: 900px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .toolbar {
+      display: grid;
+      gap: 11px;
+      align-content: start;
+    }
+
+    .search {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 13px 17px;
+      background: var(--panel);
+      color: var(--muted);
+      box-shadow: none;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .metric {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 11px 13px;
+      background: var(--panel);
+    }
+
+    .metric b { display: block; font-size: 24px; line-height: 1; color: var(--ink); }
+    .metric span { color: var(--muted); font-size: 12px; }
+
+    .page {
+      padding: 22px 28px 30px;
+    }
+
+    .scenario-layer {
+      padding: 4px 2px 12px;
+      background: transparent;
+    }
+
+    .layer-title {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: baseline;
+      margin-bottom: 12px;
+    }
+
+    .layer-title strong {
+      color: var(--scene);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 24px;
+      letter-spacing: -.04em;
+    }
+
+    .layer-title span {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .chip {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 9px 14px;
+      background: var(--panel);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .chip.strong {
+      background: var(--scene);
+      color: #FAF9F6;
+      border-color: var(--scene);
+    }
+
+    .graph-board {
+      position: relative;
+      min-height: 700px;
+      margin-top: 8px;
+      border: 0;
+      border-radius: 0;
+      background:
+        linear-gradient(180deg, rgba(181,122,78,.05) 0 72%, rgba(166,106,46,.05) 72% 100%);
+      box-shadow: none;
+      overflow: hidden;
+    }
+
+    .graph-board::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(110,104,98,0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(110,104,98,0.08) 1px, transparent 1px);
+      background-size: 34px 34px;
+    }
+
+    .graph-title,
+    .source-title {
+      position: absolute;
+      left: 26px;
+      z-index: 4;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .graph-title { top: 22px; }
+    .source-title { bottom: 160px; }
+
+    .graph-title strong,
+    .source-title strong {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 26px;
+      letter-spacing: -.04em;
+    }
+
+    .graph-title strong { color: var(--graph); }
+    .source-title strong { color: var(--source); }
+
+    .graph-title span,
+    .source-title span {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .drag-note,
+    .gap-note {
+      position: absolute;
+      right: 28px;
+      z-index: 7;
+      max-width: 360px;
+      border: 0;
+      border-radius: 0;
+      padding: 6px 10px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .drag-note { top: 22px; }
+    .gap-note { top: 50px; color: var(--gap); font-weight: 700; }
+
+    .graph-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      cursor: default;
+    }
+    .graph-svg:active { cursor: default; }
+    .bt-gnode { cursor: grab; }
+    .bt-gnode.dragging { cursor: grabbing; }
+    .bt-gnode,.bt-glink,.bt-glabel-edge { transition: opacity .22s ease; }
+    .bt-gnode.dim { opacity: .08; }
+    .bt-glink.dim { opacity: .04; }
+    .bt-glabel-edge.dim { opacity: .04; }
+    .bt-glink.lit { stroke: var(--graph) !important; stroke-width: 2.7 !important; }
+    .bt-core { transition: transform .2s cubic-bezier(.34,1.56,.64,1); transform-box: fill-box; transform-origin: center; }
+    .bt-gnode.pop .bt-core { transform: scale(1.32); }
+    .bt-gnode .bt-label { fill: var(--ink); paint-order: stroke; stroke: #FAF9F6; stroke-width: 4px; stroke-linejoin: round; }
+    .bt-pop { position:absolute; z-index:9; background:var(--panel); border:1px solid var(--line); border-radius:11px; box-shadow:var(--shadow); padding:10px 13px; font-size:12px; pointer-events:none; max-width:250px; animation:btpop .18s cubic-bezier(.34,1.56,.64,1); }
+    @keyframes btpop { from{opacity:0;transform:translateY(6px) scale(.9)} to{opacity:1;transform:none} }
+    .bt-hint { position:absolute; right:28px; top:22px; z-index:8; color:var(--muted); font-size:11px; }
+
+    .edge-label {
+      fill: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .edge-graph {
+      stroke: rgba(181,122,78,.55);
+      stroke-width: 2.3;
+      fill: none;
+      marker-end: url(#arrow-graph);
+    }
+
+    .edge-source {
+      stroke: rgba(166,106,46,.45);
+      stroke-width: 2.2;
+      fill: none;
+      marker-end: url(#arrow-source);
+    }
+
+    .edge-gap {
+      stroke: rgba(166,106,46,.85);
+      stroke-width: 2.4;
+      stroke-dasharray: 9 7;
+      fill: none;
+      marker-end: url(#arrow-gap);
+    }
+
+    .node {
+      position: absolute;
+      z-index: 5;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: var(--ink);
+      cursor: grab;
+      user-select: none;
+      transition: transform .2s ease, box-shadow .2s ease, filter .2s ease, opacity .2s ease;
+    }
+
+    .node:hover {
+      transform: translateY(-4px) scale(1.04);
+      filter: saturate(1.08);
+    }
+
+    .node:active { cursor: grabbing; }
+
+    .ontology-node {
+      width: var(--s, 76px);
+      height: var(--s, 76px);
+      border: 3px solid var(--state, var(--good));
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 22%, rgba(255,255,255,.08), transparent 34%), #FFFFFF;
+      box-shadow: var(--node-shadow), 0 0 0 7px color-mix(in srgb, var(--state, var(--good)), transparent 86%);
+    }
+
+    .ontology-node .label {
+      font-size: 13px;
+      font-weight: 900;
+      line-height: 1.05;
+    }
+
+    .ontology-node .meta {
+      margin-top: 3px;
+      color: var(--state, var(--good));
+      font-size: 10px;
+      font-weight: 900;
+    }
+
+
+    .source-node {
+      min-width: 112px;
+      min-height: 42px;
+      border-radius: 999px;
+      padding: 9px 14px;
+      border: 1px solid color-mix(in srgb, var(--state, var(--source)), transparent 50%);
+      background: var(--panel);
+      box-shadow: none;
+      cursor: default;
+    }
+
+    .source-node .label {
+      font-size: 12px;
+      font-weight: 900;
+      line-height: 1.15;
+    }
+
+    .source-node .meta {
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .good { --state: var(--good); }
+    .gap { --state: var(--gap); }
+    .missing { --state: var(--missing); }
+    .danger { --state: var(--danger); }
+    .zero { --state: #6E6862; }
+
+    .n-customer { left: 22%; top: 31%; --s: 90px; }
+    .n-order { left: 43%; top: 30%; --s: 96px; }
+    .n-product { left: 62%; top: 35%; --s: 86px; }
+    .n-account { left: 30%; top: 49%; --s: 78px; }
+    .n-contract { left: 72%; top: 26%; --s: 80px; }
+    .n-opportunity { left: 75%; top: 50%; --s: 78px; }
+    .n-policy { left: 53%; top: 51%; --s: 74px; }
+
+    .s-crm { left: 12%; bottom: 58px; }
+    .s-erp { left: 30%; bottom: 50px; }
+    .s-file { left: 49%; bottom: 64px; }
+    .s-gap { left: 68%; bottom: 48px; border-style: dashed; }
+    .s-more { left: 83%; bottom: 62px; }
+
+    .node-card {
+      position: absolute;
+      right: 28px;
+      top: 268px;
+      z-index: 8;
+      width: 320px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 20px;
+      background: var(--panel);
+      box-shadow: none;
+      backdrop-filter: blur(14px);
+      display: none;
+    }
+    .node-card.show { display: block; }
+
+    .node-card .nc-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .node-card .nc-health {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--state, var(--good));
+      flex-shrink: 0;
+    }
+    .node-card .nc-name {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -.03em;
+    }
+    .node-card .nc-domain {
+      margin-left: auto;
+      font-size: 11px;
+      color: var(--muted);
+      background: rgba(110,104,98,.12);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .node-card .nc-stats {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .node-card .nc-stat {
+      flex: 1;
+      text-align: center;
+      padding: 8px 4px;
+      border-radius: 10px;
+      background: #FAF9F6;
+      border: 1px solid var(--line);
+    }
+    .node-card .nc-stat .num {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+    .node-card .nc-stat .lbl {
+      font-size: 9px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .node-card .nc-rels {
+      list-style: none;
+      margin: 0 0 14px;
+      padding: 0;
+      display: grid;
+      gap: 6px;
+    }
+    .node-card .nc-rels li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: #FAF9F6;
+      font-size: 12px;
+    }
+    .node-card .nc-rels .arrow { color: var(--graph); font-weight: 700; }
+    .node-card .nc-rels .rel-name { color: var(--muted); margin-left: auto; font-size: 10px; }
+
+    .cta {
+      margin-top: 13px;
+      border: 0;
+      border-radius: 999px;
+      padding: 11px 15px;
+      background: var(--graph);
+      color: #FAF9F6;
+      font-weight: 900;
+    }
+
+    .bottom-rule {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 185px;
+      z-index: 1;
+      border-top: 1px solid var(--line-soft);
+    }
+
+    @media (max-width: 1100px) {
+      header { grid-template-columns: 1fr; }
+      .graph-board { min-width: 1080px; }
+      .page { overflow-x: auto; }
+    }
+  
+/* Global sidebar */
+.g-sidebar { position:fixed; top:0; left:0; bottom:0; width:180px; z-index:50; background:#FAF9F6; border-right:1px solid #FFFFFF; display:flex; flex-direction:column; }
+.g-sidebar .brand { height:56px; display:flex; align-items:center; gap:12px; padding:0 18px; border-bottom:1px solid #E5DFD7; white-space:nowrap; }
+.g-sidebar .brand-icon { width:24px; height:24px; border-radius:6px; background:rgba(181,122,78,.18); display:flex; align-items:center; justify-content:center; font-size:14px; flex-shrink:0; color:#B57A4E; }
+.g-sidebar .brand-text { font-size:14px; font-weight:700; color:#2E2E2E; }
+.g-sidebar nav { flex:1; padding:8px 0; display:flex; flex-direction:column; gap:1px; overflow-y:auto; }
+.g-item { display:flex; align-items:center; gap:10px; padding:9px 18px; font-size:13px; font-weight:500; color:#6E6862; text-decoration:none; white-space:nowrap; transition:all .12s; border-left:2px solid transparent; }
+.g-item:hover { color:#2E2E2E; background:#FFFFFF; }
+.g-item.active { color:#B57A4E; background:#FFFFFF; border-left-color:#B57A4E; font-weight:600; }
+.g-item .g-icon { width:20px; height:20px; display:flex; align-items:center; justify-content:center; font-size:15px; flex-shrink:0; }
+.g-section { padding:14px 18px 4px; }
+.g-section-label { font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:1px; color:#8A847C; }
+
+
+/* Unified left navigation geometry */
+.g-sidebar,.sidebar,.global-nav{width:180px!important;box-sizing:border-box}
+.g-sidebar .brand,.sidebar .brand,.global-nav .brand{min-height:56px;box-sizing:border-box}
+.g-sidebar nav,.sidebar .nav,.global-nav{box-sizing:border-box}
+.g-item,.nav a,.nav-item{font-size:13px!important;font-weight:650!important;padding:10px 12px!important;margin:2px 8px!important;border-radius:10px!important;gap:12px!important;line-height:1.25!important;box-sizing:border-box}
+.g-icon,.nav-icon{width:24px!important;min-width:24px!important;height:24px!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:16px!important;line-height:1!important;flex-shrink:0!important}
+.g-section,.nav-sec,.nav-section{padding:12px 16px 4px!important}
+.g-section-label,.nav-sec,.nav-section{font-size:9px!important;font-weight:800!important;letter-spacing:1px!important;text-transform:uppercase!important}
+.main,#main,main{margin-left:180px}
+@media(max-width:860px){.main,#main,main{margin-left:0}}
+
+
+
+/* Unified left navigation placement */
+.g-sidebar,.sidebar,.global-nav{position:fixed!important;top:0!important;left:0!important;bottom:0!important;height:100vh!important;z-index:50!important;display:flex!important;flex-direction:column!important;background:#FAF9F6!important;border-right:1px solid #FFFFFF!important;color:#2E2E2E!important}
+.g-sidebar nav,.sidebar .nav{flex:1!important;padding:12px 0!important;display:flex!important;flex-direction:column!important;gap:2px!important;overflow:auto!important}
+.main,#main,main,.shell{margin-left:180px!important}
+@media(max-width:860px){.g-sidebar,.sidebar,.global-nav{display:none!important}.main,#main,main,.shell{margin-left:0!important}}
+
+
+
+/* Unified left navigation typography */
+.g-sidebar .brand,.sidebar .brand,.global-nav .brand{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif!important;font-size:18px!important;font-weight:700!important;letter-spacing:1px!important;color:#2E2E2E!important;line-height:1!important}
+.g-sidebar .brand-text,.sidebar .brand-text,.global-nav .brand-text{font-size:18px!important;font-weight:700!important;color:#2E2E2E!important}
+
+
+
+/* Compact left navigation */
+.g-sidebar,.sidebar,.global-nav{width:180px!important;min-width:180px!important}
+.g-item,.nav a,.nav-item{gap:10px!important;padding:9px 18px!important;margin:0!important;font-size:13px!important;border-left:2px solid transparent!important}
+.g-icon,.nav-icon{width:20px!important;min-width:20px!important;height:20px!important;font-size:16px!important;text-align:center!important}
+.g-section,.nav-sec,.nav-section{padding:8px 18px 4px!important}
+.main,#main,main,.shell{margin-left:180px!important}
+.local-nav{left:180px!important;inset:0 auto 0 180px!important}
+body:has(.local-nav) main{margin-left:300px!important}
+@media(max-width:860px){.main,#main,main,.shell{margin-left:0!important}body:has(.local-nav) main{margin-left:0!important}}
+
+
+
+/* Larger group labels */
+.g-section-label,.nav-sec,.nav-section{font-size:10px!important;font-weight:800!important;letter-spacing:.04em!important;color:#8A847C!important}
+
+
+
+.g-people{margin:6px 8px 4px;padding:8px 10px;border-radius:9px;background:#F3EFEA;border:1px solid #FFFFFF;display:flex;align-items:center;gap:8px;font-size:11px;color:#6E6862;flex-shrink:0}
+.g-people .gp-av{width:22px;height:22px;border-radius:50%;background:rgba(181,122,78,.18);color:#B57A4E;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0}
+.g-people .gp-name{color:#2E2E2E;font-weight:700}
+.g-people .gp-org{margin-left:auto;color:#8A847C;font-size:10px}
+
+.ws-exit{margin:6px 8px 12px;padding:8px 10px;border-radius:9px;background:rgba(181,122,78,.08);border:1px solid rgba(181,122,78,.25);display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;color:#B57A4E;text-decoration:none;flex-shrink:0;transition:.12s}
+.ws-exit:hover{background:rgba(181,122,78,.16)}
+.ws-exit .ws-exit-ico{font-size:13px}
+.ws-exit .ws-exit-txt{flex:1;line-height:1.3}
+.ws-exit .ws-exit-sub{display:block;font-size:9px;color:#8A847C;font-weight:600;margin-top:1px}
+</style>
+<link rel="stylesheet" href="cognitive-nav.css">
+<script src="cognitive-nav.js" defer></script>
+<link rel="stylesheet" href="ux-authenticity-guard.css">
+</head>
+<body class="ux-context-pending" data-ux-label="Cognitive Twin State" data-ux-required="twin_id,state_snapshot_id" data-ux-fixture="cognitive-twin-demo" data-ux-direct-copy="Cognitive 孪生必须绑定 Twin Definition 与不可变 State Snapshot。直接打开页面时不会预装对象状态、关系、事件或预测结果。" data-ux-fixture-copy="孪生对象、状态、关系、事件和预测均为合成交互样例；页面不连接实时状态流。" data-ux-return-href="task-workspace.html" data-ux-return-label="返回数字推演">
+  <!-- Global Sidebar -->
+<aside class="g-sidebar">
+  <div class="brand"><div class="brand-icon">N</div><div class="brand-text">Cognitive<div class="brand-sub">知识工作台</div></div></div>
+  <nav>
+    <a class="g-item" href="index.html"><span class="g-icon">⌂</span>治理总览</a>
+    <div class="g-section"><span class="g-section-label">知识准备</span></div>
+    <a class="g-item" href="metadata-base.html"><span class="g-icon">⛁</span>数据注册</a>
+    <a class="g-item" href="glossary.html"><span class="g-icon">📖</span>数据术语</a>
+    <a class="g-item" href="metadata-catalog.html"><span class="g-icon">📋</span>元数据中心</a>
+    <a class="g-item" href="assembly-canvas.html"><span class="g-icon">⋞</span>数据草图</a>
+    <div class="g-section"><span class="g-section-label">知识加工</span></div>
+    <a class="g-item" href="knowledge-modeling.html"><span class="g-icon">◈</span>知识建模</a>
+    <a class="g-item" href="knowledge-pipeline.html"><span class="g-icon">⋈</span>知识工程</a>
+    <a class="g-item" href="knowledge-governance.html"><span class="g-icon">⬡</span>知识工程</a>
+    <div class="g-section"><span class="g-section-label">知识应用</span></div>
+    <a class="g-item" href="object-view.html"><span class="g-icon">▤</span>对象视图</a>
+    <a class="g-item" href="ai-exhibition-hall.html"><span class="g-icon">💬</span>AI 洞察</a>
+    <a class="g-item" href="ai-workbench.html"><span class="g-icon">✦</span>AI 建模</a>
+    <a class="g-item" href="capability-orchestration.html"><span class="g-icon">🔗</span>行动设计</a>
+  
+  </nav>
+    <div class="g-people"><span class="gp-av">用</span><span class="gp-name">业务用户</span><span class="gp-org">福田区</span></div>
+  <a class="ws-exit" href="task-workspace.html"><span class="ws-exit-ico">⇄</span><span class="ws-exit-txt">切换到 Workspace<span class="ws-exit-sub">终端用户工作台</span></span></a>
+</aside>
+
+  <!-- Implementation metadata: visible mock is production-style only. Omit non-product notes from generated UI. -->
+  <main class="shell" data-task-pack="T-003-business-twin-home" data-design-decision="simple-scenario-graph-source">
+    <header>
+      <section>
+        <h1>Cognitive 孪生</h1>
+        <p class="subtitle">业务本体元模型关系图 — 对象间关系与数据源供给的全景视图。</p>
+      </section>
+      <a class="mp-entry" href="model-pack-loading.html" data-phase="1">
+        <span class="mp-icon">📦</span>
+        <span class="mp-body">
+          <span class="mp-title">解决方案</span>
+          <span class="mp-sub">声明目录 · 环境启用 · 版本回退</span>
+        </span>
+        <span class="mp-arrow">›</span>
+      </a>
+    </header>
+
+    <section class="page">
+      <section class="scenario-layer" aria-label="business scenario filter" data-contract="scenario.entity_types[] or fallback 全部" data-phase="1">
+        <div class="layer-title">
+          <strong>业务场景</strong>
+          <span>全部</span>
+        </div>
+        <div class="chips">
+          <span class="chip strong">全部</span>
+          <span class="chip">任务交办</span>
+          <span class="chip">反馈复核</span>
+          <span class="chip">逾期督办</span>
+          <span class="chip">批示管理</span>
+          <span class="chip">只看有缺口</span>
+        </div>
+      </section>
+
+      <section class="graph-board" aria-label="business twin graph and datasource supply">
+        <div class="graph-title"><strong>业务版图</strong><span>业务对象关系</span></div>
+        <div class="source-title"><strong>数据源供给</strong><span>来源连接本体</span></div>
+        <div class="bottom-rule"></div>
+
+        <p class="gap-note" data-contract="home-twin.edges[]" data-phase="1">业务关系图谱待补全</p>
+
+        <div class="bt-hint">⟡ 拖动节点重排 · 滚轮缩放</div>
+        <svg class="graph-svg" id="businessTwinSvg" aria-label="business twin force graph" data-contract="home-twin.nodes[] + edges[] + bindings[]" data-phase="1"></svg>
+
+        <aside class="node-card show" id="nodeCard" data-contract="GET /api/cognitive/entity-types/{entityType}/summary" data-phase="1">
+          <div class="nc-header">
+            <span class="nc-health" style="background:var(--good)"></span>
+            <span class="nc-name">任务</span>
+            <span class="nc-domain">督办管理域</span>
+          </div>
+          <div class="nc-stats">
+            <div class="nc-stat"><div class="num">38</div><div class="lbl">认知</div></div>
+            <div class="nc-stat"><div class="num">3</div><div class="lbl">逻辑</div></div>
+            <div class="nc-stat"><div class="num">2</div><div class="lbl">行动</div></div>
+            <div class="nc-stat"><div class="num">6</div><div class="lbl">关系</div></div>
+          </div>
+          <ul class="nc-rels">
+            <li><span class="arrow">←</span> 专项 <span class="rel-name">contains</span></li>
+            <li><span class="arrow">→</span> 责任单位 <span class="rel-name">assigned_to</span></li>
+            <li><span class="arrow">→</span> 反馈 <span class="rel-name">receives</span></li>
+          </ul>
+          <button class="cta" data-route="/cognitive/map/entity/task">进入 Entity Workbench →</button>
+        </aside>
+      </section>
+    </section>
+  </main>
+  <script>
+    const BT_NODES = [
+      {id:'specialitem', label:'专项', type:'entity', health:'good', color:'#B57A4E', r:28, domain:'督办管理域', cognition:32, logic:1, action:1, rels:[{dir:'→',target:'任务',name:'contains'}]},
+      {id:'task', label:'任务', type:'entity', health:'good', color:'#B57A4E', r:32, domain:'督办管理域', cognition:38, logic:3, action:2, rels:[{dir:'←',target:'专项',name:'contains'},{dir:'→',target:'责任单位',name:'assigned_to'},{dir:'→',target:'反馈',name:'receives'},{dir:'→',target:'批示',name:'instructed_by'}]},
+      {id:'unitholder', label:'责任单位', type:'entity', health:'good', color:'#B57A4E', r:26, domain:'组织域', cognition:11, logic:1, action:0, rels:[{dir:'←',target:'任务',name:'assigned_to'}]},
+      {id:'feedback', label:'反馈', type:'entity', health:'good', color:'#B57A4E', r:28, domain:'流程域', cognition:32, logic:2, action:1, rels:[{dir:'←',target:'任务',name:'receives'},{dir:'→',target:'措施',name:'includes_measure'},{dir:'→',target:'复核记录',name:'checked_by'}]},
+      {id:'instruction', label:'批示', type:'entity', health:'gap', color:'#A66A2E', r:24, domain:'领导决策域', cognition:26, logic:1, action:1, rels:[{dir:'←',target:'任务',name:'instructed_by'}]},
+      {id:'measure', label:'措施', type:'entity', health:'good', color:'#B57A4E', r:20, domain:'执行域', cognition:5, logic:0, action:0, rels:[{dir:'←',target:'反馈',name:'includes_measure'}]},
+      {id:'checkrecord', label:'复核记录', type:'entity', health:'gap', color:'#A66A2E', r:20, domain:'审核域', cognition:9, logic:0, action:0, rels:[{dir:'←',target:'反馈',name:'checked_by'}]},
+      {id:'attachment', label:'附件', type:'entity', health:'missing', color:'#8A847C', r:20, domain:'资产域', cognition:10, logic:0, action:0, rels:[{dir:'←',target:'任务',name:'has_attachment'}]},
+      {id:'dcdb', label:'督查编码系统', type:'source', color:'#A66A2E', r:18, meta:'feeds 任务, 专项, 反馈, 批示'},
+      {id:'hr', label:'组织人事', type:'source', color:'#A66A2E', r:16, meta:'feeds 责任单位, 角色成员'},
+      {id:'ai', label:'AI审核服务', type:'source', color:'#A66A2E', r:16, meta:'feeds 反馈.ai_check'},
+      {id:'nas', label:'附件NAS', type:'source', color:'#C76B5B', r:16, meta:'feeds 附件 (待接入)'}
+    ];
+    const BT_LINKS = [
+      {s:'specialitem',t:'task',label:'contains',kind:'rel'}, {s:'task',t:'unitholder',label:'assigned_to',kind:'rel'},
+      {s:'task',t:'feedback',label:'receives',kind:'rel'}, {s:'task',t:'instruction',label:'instructed_by',kind:'rel'},
+      {s:'feedback',t:'measure',label:'includes_measure',kind:'rel'}, {s:'feedback',t:'checkrecord',label:'checked_by',kind:'rel'},
+      {s:'dcdb',t:'task',label:'供给',kind:'source'}, {s:'dcdb',t:'specialitem',label:'供给',kind:'source'},
+      {s:'dcdb',t:'feedback',label:'供给',kind:'source'}, {s:'dcdb',t:'instruction',label:'供给',kind:'source'},
+      {s:'hr',t:'unitholder',label:'供给',kind:'source'}, {s:'ai',t:'feedback',label:'供给',kind:'source'},
+      {s:'nas',t:'attachment',label:'缺口',kind:'gap'}
+    ];
+    const BT = { nodes:[], links:[], idx:{}, nbr:{}, view:{x:0,y:0,k:1}, alpha:0, drag:null, pan:null, hover:null, raf:0, W:1200, H:700, root:null };
+    const SVGNS = 'http://www.w3.org/2000/svg';
+    const svgel = (tag, attrs) => { const e=document.createElementNS(SVGNS,tag); for(const k in attrs)e.setAttribute(k,attrs[k]); return e; };
+
+    function initBusinessTwinGraph(){
+      const svg=document.getElementById('businessTwinSvg');
+      const box=svg.closest('.graph-board');
+      BT.W=Math.max(box.clientWidth||0,900); BT.H=700;
+      svg.setAttribute('viewBox',`0 0 ${BT.W} ${BT.H}`);
+      BT.nodes=BT_NODES.map((n,i)=>{ const a=i*2.399+0.25, rr=n.type==='source'?360:260+Math.sqrt(i+1)*58; return {...n,x:BT.W/2+Math.cos(a)*rr,y:(n.type==='source'?BT.H-105:255)+Math.sin(a)*rr*.68,vx:0,vy:0}; });
+      BT.links=BT_LINKS.map(l=>({...l}));
+      BT.idx=Object.fromEntries(BT.nodes.map(n=>[n.id,n])); BT.nbr={};
+      for(const l of BT.links){(BT.nbr[l.s]||(BT.nbr[l.s]=new Set())).add(l.t);(BT.nbr[l.t]||(BT.nbr[l.t]=new Set())).add(l.s);}
+      buildBTDOM(svg); bindBTEvents(svg,box); kickBT(1);
+    }
+    function buildBTDOM(svg){
+      svg.innerHTML=''; const defs=svgel('defs',{});
+      defs.innerHTML='<marker id="bt-arrow" markerWidth="9" markerHeight="9" refX="8" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,7 L8,3.5 z" fill="rgba(110,104,98,.65)"/></marker>';
+      svg.appendChild(defs); const root=svgel('g',{}); BT.root=root; const gl=svgel('g',{}), gn=svgel('g',{});
+      for(const l of BT.links){
+        const stroke=l.kind==='source'?'rgba(166,106,46,.5)':l.kind==='gap'?'rgba(166,106,46,.8)':'rgba(181,122,78,.55)';
+        l.el=svgel('line',{class:'bt-glink',stroke,'stroke-width':l.kind==='gap'?2.2:2,'stroke-dasharray':l.kind==='gap'?'8 6':'','marker-end':'url(#bt-arrow)'}); gl.appendChild(l.el);
+        l.elt=svgel('text',{class:'bt-glabel-edge','font-size':'10',fill:'#6E6862','text-anchor':'middle'}); l.elt.textContent=l.label; gl.appendChild(l.elt);
+      }
+      for(const n of BT.nodes){
+        const g=svgel('g',{class:'bt-gnode','data-id':n.id}); const core=svgel('g',{class:'bt-core'});
+        const c=svgel('circle',{r:n.r,fill:n.type==='source'?'#FFFFFF':n.color,'fill-opacity':n.type==='source'?.95:.20,stroke:n.color,'stroke-width':n.type==='source'?1.5:1.5}); core.appendChild(c); n.elc=c;
+        if(n.type==='entity'){ const dot=svgel('circle',{r:4,cy:-6,fill:n.color}); core.appendChild(dot); }
+        g.appendChild(core);
+        const lb=svgel('text',{class:'bt-label','font-size':n.type==='source'?'11':'12','font-weight':'800','text-anchor':'middle',y:n.r+14}); lb.textContent=n.label; g.appendChild(lb);
+        if(n.type==='entity'){ const meta=svgel('text',{class:'bt-label','font-size':'9','text-anchor':'middle',y:n.r+27,fill:n.color}); meta.textContent=n.health==='good'?'● 正常':n.health==='gap'?'△ 有缺口':n.health==='missing'?'! 待配置':'0 实例'; g.appendChild(meta); }
+        n.el=g; gn.appendChild(g);
+      }
+      root.appendChild(gl); root.appendChild(gn); svg.appendChild(root); applyBTView();
+    }
+    function applyBTView(){ if(BT.root)BT.root.setAttribute('transform',`translate(${BT.view.x},${BT.view.y}) scale(${BT.view.k})`); }
+    function kickBT(a){ BT.alpha=Math.max(BT.alpha,a); if(!BT.raf)BT.raf=requestAnimationFrame(loopBT); }
+    function loopBT(){ BT.raf=0; stepBT(); drawBT(); if(BT.alpha>.01||BT.drag)BT.raf=requestAnimationFrame(loopBT); }
+    function stepBT(){
+      const a=Math.min(BT.alpha,1), N=BT.nodes;
+      for(const l of BT.links){ const s=BT.idx[l.s],t=BT.idx[l.t]; if(!s||!t)continue; const dx=t.x-s.x,dy=t.y-s.y,d=Math.hypot(dx,dy)||1; const rest=l.kind==='source'?285:270; const f=(d-rest)*.008*a; s.vx+=dx/d*f; s.vy+=dy/d*f; t.vx-=dx/d*f; t.vy-=dy/d*f; }
+      for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++){ const p=N[i],q=N[j]; let dx=q.x-p.x,dy=q.y-p.y,d2=dx*dx+dy*dy; if(d2<1){dx=.5;dy=.5;d2=1} const d=Math.sqrt(d2); if(d2<76000){const f=1900*a/d2; p.vx-=dx/d*f;p.vy-=dy/d*f;q.vx+=dx/d*f;q.vy+=dy/d*f} const minD=p.r+q.r+78; if(d<minD){const push=(minD-d)*.55*Math.min(a*3,1),ux=dx/d,uy=dy/d; if(!(BT.drag&&BT.drag.node===p)){p.x-=ux*push;p.y-=uy*push} if(!(BT.drag&&BT.drag.node===q)){q.x+=ux*push;q.y+=uy*push}} }
+      for(const n of N){ if(BT.drag&&BT.drag.node===n){n.vx=0;n.vy=0;continue} const sourceMinY=BT.H*.72+34; const entityMaxY=BT.H*.72-48; const targetY=n.type==='source'?BT.H-95:260; n.vx+=(BT.W/2-n.x)*.0015*a; n.vy+=(targetY-n.y)*.002*a; n.x+=n.vx*=.86; n.y+=n.vy*=.86; if(n.type==='source'&&n.y<sourceMinY){n.y=sourceMinY;n.vy=Math.max(0,n.vy);} if(n.type==='entity'&&n.y>entityMaxY){n.y=entityMaxY;n.vy=Math.min(0,n.vy);} }
+      BT.alpha*=BT.drag?1:.965;
+    }
+    function drawBT(){ for(const l of BT.links){const s=BT.idx[l.s],t=BT.idx[l.t]; if(!s||!t)continue; const dx=t.x-s.x,dy=t.y-s.y,d=Math.hypot(dx,dy)||1,ux=dx/d,uy=dy/d; const sr=s.r+3,tr=t.r+5; const x1=s.x+ux*sr,y1=s.y+uy*sr,x2=t.x-ux*tr,y2=t.y-uy*tr; l.el.setAttribute('x1',x1.toFixed(1));l.el.setAttribute('y1',y1.toFixed(1));l.el.setAttribute('x2',x2.toFixed(1));l.el.setAttribute('y2',y2.toFixed(1));l.elt.setAttribute('x',((x1+x2)/2).toFixed(1));l.elt.setAttribute('y',((y1+y2)/2-5).toFixed(1));} for(const n of BT.nodes)n.el.setAttribute('transform',`translate(${n.x.toFixed(1)},${n.y.toFixed(1)})`); }
+    function btPoint(box,ev){ const r=box.getBoundingClientRect(),sx=BT.W/r.width,sy=BT.H/r.height; const px=(ev.clientX-r.left)*sx,py=(ev.clientY-r.top)*sy; return {x:(px-BT.view.x)/BT.view.k,y:(py-BT.view.y)/BT.view.k,px,py}; }
+    function bindBTEvents(svg,box){
+      svg.addEventListener('pointerdown',ev=>{ const g=ev.target.closest('.bt-gnode'); if(g){const n=BT.idx[g.dataset.id]; BT.drag={node:n,moved:0}; n.el.classList.add('dragging'); kickBT(.7); hideBTPop(); try{svg.setPointerCapture(ev.pointerId)}catch(e){}} });
+      svg.addEventListener('pointermove',ev=>{ if(BT.drag){ const pt=btPoint(box,ev),n=BT.drag.node; const sourceMinY=BT.H*.72+34; const entityMaxY=BT.H*.72-48; BT.drag.moved+=Math.abs(pt.x-n.x)+Math.abs(pt.y-n.y); n.x=pt.x;n.y=n.type==='source'?Math.max(sourceMinY,pt.y):n.type==='entity'?Math.min(entityMaxY,pt.y):pt.y;n.vx=0;n.vy=0;kickBT(.5); } else { const g=ev.target.closest('.bt-gnode'); setBTHover(g?g.dataset.id:null,box,ev); } });
+      const end=()=>{ if(BT.drag){ BT.drag.node.el.classList.remove('dragging'); if(BT.drag.moved<5)selectBTNode(BT.drag.node.id); BT.drag=null; kickBT(.2); } };
+      svg.addEventListener('pointerup',end); svg.addEventListener('pointercancel',end); svg.addEventListener('pointerleave',()=>{setBTHover(null)});
+      svg.addEventListener('wheel',ev=>{ ev.preventDefault(); const pt=btPoint(box,ev), k2=Math.max(.38,Math.min(2.6,BT.view.k*Math.exp(-ev.deltaY*.0016))); BT.view.x=pt.px-pt.x*k2; BT.view.y=pt.py-pt.y*k2; BT.view.k=k2; applyBTView(); },{passive:false});
+    }
+    let btPop=null;
+    function setBTHover(id,box,ev){ if(BT.hover===id){ if(id&&ev)posBTPop(box,ev); return; } BT.hover=id; if(!id){ for(const n of BT.nodes)n.el.classList.remove('dim','pop'); for(const l of BT.links){l.el.classList.remove('dim','lit');l.elt.classList.remove('dim')} hideBTPop(); return; } const nb=BT.nbr[id]||new Set(); for(const n of BT.nodes){ const on=n.id===id||nb.has(n.id); n.el.classList.toggle('dim',!on); n.el.classList.toggle('pop',n.id===id); } for(const l of BT.links){ const adj=l.s===id||l.t===id; l.el.classList.toggle('dim',!adj); l.el.classList.toggle('lit',adj); l.elt.classList.toggle('dim',!adj); } showBTPop(BT.idx[id],box,ev); }
+    function showBTPop(n,box,ev){ hideBTPop(); if(!n)return; btPop=document.createElement('div'); btPop.className='bt-pop'; btPop.innerHTML=`<b>${n.label}</b><div style="color:var(--muted);margin-top:3px">${n.type==='source'?n.meta:n.domain+' · '+(n.health||'source')}</div><div style="color:var(--muted);font-size:10px;margin-top:5px">点击查看摘要 · 拖动重排</div>`; box.appendChild(btPop); if(ev)posBTPop(box,ev); }
+    function posBTPop(box,ev){ if(!btPop)return; const r=box.getBoundingClientRect(); let x=ev.clientX-r.left+14,y=ev.clientY-r.top+12; if(x+btPop.offsetWidth>r.width-8)x=ev.clientX-r.left-btPop.offsetWidth-12; if(y+btPop.offsetHeight>r.height-8)y=ev.clientY-r.top-btPop.offsetHeight-12; btPop.style.left=Math.max(4,x)+'px'; btPop.style.top=Math.max(4,y)+'px'; }
+    function hideBTPop(){ if(btPop){btPop.remove();btPop=null;} }
+    function selectBTNode(id){ const d=BT.idx[id]; if(!d||d.type!=='entity')return; const card=document.getElementById('nodeCard'); const healthColors={good:'var(--good)',gap:'var(--gap)',missing:'var(--missing)',zero:'var(--muted)',danger:'var(--danger)'}; card.querySelector('.nc-health').style.background=healthColors[d.health]||'var(--muted)'; card.querySelector('.nc-name').textContent=d.label; card.querySelector('.nc-domain').textContent=d.domain; card.querySelectorAll('.nc-stat .num')[0].textContent=d.cognition; card.querySelectorAll('.nc-stat .num')[1].textContent=d.logic; card.querySelectorAll('.nc-stat .num')[2].textContent=d.action; card.querySelectorAll('.nc-stat .num')[3].textContent=d.rels.length; card.querySelector('.nc-rels').innerHTML=d.rels.slice(0,3).map(r=>`<li><span class="arrow">${r.dir}</span> ${r.target} <span class="rel-name">${r.name}</span></li>`).join(''); card.querySelector('.cta').setAttribute('data-route',`/cognitive/map/entity/${id}`); card.classList.add('show'); }
+    initBusinessTwinGraph();
+  </script>
+<script src="ux-authenticity-guard.js"></script>
+</body>
+</html>

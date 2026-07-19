@@ -2,6 +2,8 @@ package cognitive
 
 import (
 	"context"
+	"database/sql"
+	"errors"
 
 	"dintal.io/ontology/registry"
 )
@@ -24,7 +26,11 @@ func NewRegistryGatewayAdapter(store RegistryRW) *RegistryGatewayAdapter {
 }
 
 func (a *RegistryGatewayAdapter) GetEntity(ctx context.Context, id string) (*registry.Entity, error) {
-	return a.store.Get(ctx, id)
+	entity, err := a.store.Get(ctx, id)
+	if errors.Is(err, sql.ErrNoRows) {
+		return nil, nil
+	}
+	return entity, err
 }
 
 func (a *RegistryGatewayAdapter) UpsertEntity(ctx context.Context, entity *registry.Entity) error {

@@ -1,1 +1,28 @@
 .DS_Store
+
+# doc-providers 本地工具环境（含 GB 级 venv 与模型缓存，不入库）
+doc-providers/.venv-*/
+doc-providers/.cache/
+doc-providers/output/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Node / pnpm
+node_modules/
+dist/
+.vite/
+*.local
+
+# Go
+*.test
+*.out
+coverage.out
+
+# IDE
+.idea/
+.vscode/
+*.swp

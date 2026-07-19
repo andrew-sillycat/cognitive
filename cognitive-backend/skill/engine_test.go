@@ -48,7 +48,8 @@ func TestEngineMatch(t *testing.T) {
 		{"这个任务有超期风险吗", "assess-task-overdue-risk"},
 		{"任务逾期了怎么办", "assess-task-overdue-risk"},
 		{"到期还来得及吗", "assess-task-overdue-risk"},
-		{"今天天气如何", ""}, // 不命中
+		{"从这些访谈和报告中抽取 SOP", ""}, // payload Skill 只能显式调用
+		{"今天天气如何", ""},          // 不命中
 	}
 
 	for _, tt := range tests {
@@ -62,6 +63,49 @@ func TestEngineMatch(t *testing.T) {
 				t.Errorf("Match(%q) = (%s, %v), want %s", tt.query, id, ok, tt.want)
 			}
 		}
+	}
+}
+
+type mockNativeHandler struct{}
+
+func (mockNativeHandler) Execute(_ context.Context, request NativeHandlerRequest) (*NativeHandlerResult, error) {
+	return &NativeHandlerResult{
+		Output: map[string]any{
+			"id":               request.Payload["procedure_id"],
+			"ready_for_review": true,
+		},
+		Evidence: []EvidenceItem{{
+			StepRef: "scope", Field: "source_evidence", Value: "锁定范围", Source: "interview#line-1",
+		}},
+	}, nil
+}
+
+func TestEngineExecuteNativePayloadSkill(t *testing.T) {
+	e := NewEngine()
+	if err := e.Load(testDataDir()); err != nil {
+		t.Fatalf("Load: %v", err)
+	}
+	if err := e.RegisterNativeHandler("sop-discovery", mockNativeHandler{}); err != nil {
+		t.Fatalf("RegisterNativeHandler: %v", err)
+	}
+	payload := map[string]any{
+		"procedure_id": "monthly-economic-analysis",
+		"domain_ref":   "domain://economic-monitoring",
+		"name":         "月度经济运行分析",
+		"sources":      []any{map[string]any{"id": "interview", "content": "锁定范围"}},
+	}
+	result, err := e.ExecuteRequest(context.Background(), "discover-sop-from-evidence", SkillExecutionRequest{Payload: payload}, nil, nil)
+	if err != nil {
+		t.Fatalf("ExecuteRequest: %v", err)
+	}
+	if result.Output["id"] != "monthly-economic-analysis" {
+		t.Fatalf("unexpected output: %+v", result.Output)
+	}
+	if len(result.Evidence) != 1 || len(result.Steps) != 1 || result.Steps[0].Type != "native_handler" {
+		t.Fatalf("unexpected native result: %+v", result)
+	}
+	if _, err := e.ExecuteRequest(context.Background(), "discover-sop-from-evidence", SkillExecutionRequest{Payload: map[string]any{}}, nil, nil); err == nil {
+		t.Fatal("missing required payload should fail")
 	}
 }
 

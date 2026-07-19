@@ -1,0 +1,1047 @@
+logic:
+  # ══════════════════════════════════════════════════════════
+  # validation 类
+  # ══════════════════════════════════════════════════════════
+
+  - id: rule_sender_must_from_original_document
+    name: 来文单位真实性规则
+    description: 来文单位必须来自原始文件，不得误用转发单位或默认单位。
+    intent: 生成拟办意见时，判断 sender 是否能由原始来文证据支撑。
+    logic_type: validation
+    supply:
+      kind: expert
+      descriptor:
+        source_ref: feedback_case
+        provenance_ref: PROV-rule_sender_must_from_original_document
+    resolution:
+      kind: hybrid
+    applies_to: IncomingDocument
+    trigger_on: generate_opinion
+    on_conflict: block_output
+    scope:
+      domain: government_oa_drafting
+    reads:
+      - IncomingDocument.sender
+      - IncomingDocument.body
+    writes:
+      - DraftingOpinion.review_flags
+    priority: 100
+    strength: hard
+    evidence:
+      required: true
+      source_span_required: true
+      fields:
+        - IncomingDocument.body
+    trace:
+      emit_event: rule_matched
+      expose_to_timeline: true
+
+  - id: rule_leader_display_name_format
+    name: 领导姓名显示格式规则
+    description: 呈阅部分三字姓名仅显示后两字，两字姓名显示全名；阅处部分使用完整姓名。
+    intent: 确保拟办意见中领导姓名展示格式符合 OA 规范。
+    logic_type: validation
+    supply:
+      kind: expert
+      descriptor:
+        source_ref: prompt_all_units
+        provenance_ref: PROV-rule_leader_display_name_format
+    resolution:
+      kind: deterministic
+    applies_to: DraftingOpinion
+    trigger_on: generate_opinion
+    on_conflict: higher_priority_wins
+    scope:
+      domain: government_oa_drafting
+    reads:
+      - Person.name
+      - Person.short_name
+      - Person.roles
+    writes:
+      - DraftingOpinion.opinion
+    condition:
+      all:
+        - fact: Person.roles
+          operator: contains_any
+          value: [分管领导]
+        - fact: Person.name
+          operator: length_gte
+          value: 3
+    priority: 70
+    strength: hard
+    evidence:
+      required: false
+    trace:
+      emit_event: rule_matched
+      expose_to_timeline: false
+
+  - id: rule_department_order_fixed
+    name: 科室负责人顺序固定规则
+    description: 普发阅知或全局性工作时，科室负责人顺序必须严格按照规定排列。
+    intent: 确保全局性通知的科室负责人出现顺序不变。
+    logic_type: validation
+    supply:
+      kind: expert
+      descriptor:
+        source_ref: prompt_all_units
+        provenance_ref: PROV-rule_department_order_fixed
+    resolution:
+      kind: deterministic
+    applies_to: RoutingPlan
+    trigger_on: plan_route
+    scope:
+      domain: government_oa_drafting
+    reads:
+      - Department.route_sequence
+      - Task.task_type
+    writes:
+      - RoutingPlan.persons
+    condition:
+      any:
+        - fact: Task.task_type
+          operator: equals
+          value: 普发阅知
+        - fact: Task.task_type
+          operator: equals
+          value: 全局性工作
+    priority: 90
+    strength: hard
+    on_conflict: higher_priority_wins
+    evidence:
+      required: false
+    trace:
+      emit_event: rule_matched
+      expose_to_timeline: false
+
+  - id: rule_output_json_format
+    name: 输出 JSON 格式规则
+    description: 拟办意见输出必须为纯 JSON 格式，使用中文双引号，不含 markdown 标记。
+    intent: 确保拟办输出格式可被 OA 系统直接解析。
+    logic_type: validation
+    supply:
+      kind: expert
+      descriptor:
+        source_ref: prompt_all_units
+        provenance_ref: PROV-rule_output_json_format
+    resolution:
+      kind: deterministic
+    applies_to: DraftingOpinion
+    trigger_on: validate_output
+    scope:
+      domain: government_oa_drafting
+    reads:
+      - DraftingOpinion.opinion
+      - DraftingOpinion.persons
+      - DraftingOpinion.deadline
+    writes:
+      - DraftingOpinion.review_flags
+    priority: 95
+    strength: hard
+    on_conflict: block_output
+    evidence:
+      required: false
+    trace:
+      emit_event: rule_matched
+      expose_to_timeline: false
+
+  - id: rule_deadline_not_before_doc_date
+    name: 时限不得早于来文日期规则
+    description: 办理时限按提前量计算后，结果不得早于来文文件日期；若提前后早于来文日期，取来文日期或最近合理工作日。
+    intent: 为时限计算设下界保护，防止生成早于来文本身的不合理 deadline。
+    logic_type: validation
+    supply:
+      kind: expert
+      descriptor:
+        source_ref: prompt_all_units
+        provenance_ref: PROV-rule_deadline_not_before_doc_date
+    resolution:
+      kind: deterministic
+    applies_to: DraftingOpinion
+    trigger_on: validate_output
+    scope:
+      domain: government_oa_drafting
+    reads:
+      - DraftingOpinion.deadline
+      - IncomingDocument.document_date
+    writes:
+      - DraftingOpinion.deadline
+      - DraftingOpinion.review_flags
+    condition:
+      all:
+        - fact: DraftingOpinion.deadline
+          operator: not_null
+          value: true
+    priority: 96
+    strength: hard
+    on_conflict: block_output
+    evidence:
+      required: false
+    trace:
+      emit_event: rule_matched
+      expose_to_timeline: false
+
+  - id: rule_persons_fullname_only
+    name: persons 字段全名规则
+    description: persons 字段必须使用完整全名，且只含人名、不含科室/部门名称；即使拟办意见呈阅部分用简称，persons 仍用全名。
+    intent: 保证 persons 字段是干净的全名列表，供 OA 系统精确匹配人员。
+    logic_type: validation
+    supply:
+      kind: expert
+      descriptor:
+        source_ref: prompt_all_units
+        provenance_ref: PROV-rule_persons_fullname_only
+    resolution:
+      kind: deterministic
+    applies_to: DraftingOpinion
+    trigger_on: validate_output
+    scope:
+      domain: government_oa_drafting
+    reads:
+      - DraftingOpinion.persons
+      - Person.name
+    writes:
+      - DraftingOpinion.persons
+      - DraftingOpinion.review_flags
+    priority: 94
+    strength: hard
+    on_conflict: block_output
+    evidence:
+      required: false
+    trace:
+      emit_event: rule_matched
+      expose_to_timeline: false
+
+  - id: rule_consistency_recheck
+    name: 输出一致性回查规则
+    description: 拟办意见生成后须做三项闭环回查并在不符时触发重判——①出现"明确日历日期+反馈动词"则必须有办理时限且 deadline 非空；②判定为全局性工作则必须使用全局固定科室配置和呈阅顺序；③若输出为普发阅知但来文同时存在"日历日期+报送动词"，禁用普发格式并回查是否为全局性工作。
+    intent: 用输出后的一致性自检兜住时限漏判、全局范围错配和普发阅知误判。
+    logic_type: validation
+    supply:
+      kind: expert
+      descriptor:
+        source_ref: prompt_all_units
+        provenance_ref: PROV-rule_consistency_recheck
+    resolution:
+      kind: hybrid
+    applies_to: DraftingOpinion
+    trigger_on: validate_output
+    scope:
+      domain: government_oa_drafting
+    reads:
+      - DraftingOpinion.opinion
+      - DraftingOpinion.deadline
+      - IncomingDocument.body
+      - Task.task_type
+    writes:
+      - DraftingOpinion.review_flags
+    priority: 93
+    strength: firm
+    on_conflict: require_human_review
+    evidence:
+      required: false
+    trace:
+      emit_event: rule_matched
+      expose_to_timeline: true
+
+  # ══════════════════════════════════════════════════════════
+  # calculation 类
+  # ══════════════════════════════════════════════════════════
+
+  - id: rule_feedback_deadline_calendar_date
+    name: 明确日期反馈时限规则
+    description: 明确日历日期和反馈类动词同时存在时才生成 deadline。
+    intent: 判断来文是否具备生成办理时限的证据条件。
+    logic_type: calculation
+    supply:
+      kind: expert
+      descriptor:
+        source_ref: prompt_and_feedback
+        provenance_ref: PROV-rule_feedback_deadline_calendar_date
+    resolution:
+      kind: hybrid
+    applies_to: Task
+    trigger_on: calculate_deadline
+    action_ref: action_calculate_deadline
+    scope:
+      domain: government_oa_drafting
+    reads:
+      - IncomingDocument.body
+      - IncomingDocument.received_at
+      - Task.requires_feedback
+    writes:
+      - DraftingOpinion.deadline
+    condition:
+      all:
+        - fact: IncomingDocument.body
+          operator: contains_any
+          value: [反馈, 报送, 提交, 上报, 填报, 报备, 递交, 呈报, 提供]
+        - fact: IncomingDocument.body
+          operator: has_explicit_calendar_date
+          value: true
+    priority: 80
+    strength: hard
+    on_conflict: higher_priority_wins
+    evidence:
+      required: true
+      source_span_required: true
+      fields:
+        - IncomingDocument.body
+    trace:
+      emit_event: rule_matched
+      expose_to_timeline: true
+
+  - id: rule_deadline_advance_half_day
+    name: 时限提前半天规则
+    description: 办理时限的日期要比来文要求的日期提前半天或一天。
+    intent: 确保内部办理时限早于对外承诺时限，留有汇总缓冲。
+    logic_type: calculation
+    supply:
+      kind: expert
+      descriptor:
+        source_ref: prompt_all_units
+        provenance_ref: PROV-rule_deadline_advance_half_day
+    resolution:
+      kind: deterministic
+    applies_to: DraftingOpinion
+    trigger_on: calculate_deadline
+    scope:
+      domain: government_oa_drafting
+    reads:
+      - IncomingDocument.body
+      - DraftingOpinion.deadline
+    writes:
+      - DraftingOpinion.deadline
+    condition:
+      all:
+        - fact: DraftingOpinion.deadline
+          operator: not_null
+          value: true
+    priority: 75
+    strength: firm
+    on_conflict: higher_priority_wins
+    evidence:
+      required: true
+      source_span_required: true
+      fields:
+        - IncomingDocument.body
+    trace:
+      emit_event: rule_matched
+      expose_to_timeline: true
+
+  - id: rule_deadline_calc_halfday_vs_fullday
+    name: 时限提前量确定化规则
+    description: 将"提前半天或一天"确定化为可计算分支——来文要求"X日下班前"时提前半天（deadline 取当天、措辞改 12 点前）；来文要求"X日前"（无具体时点）时提前一天（deadline 取 X-1 日）。
+    intent: 把含糊的提前量规则结晶成确定的日期计算分支，消除歧义。
+    logic_type: calculation
+    supply:
+      kind: expert
+      descriptor:
+        source_ref: prompt_all_units
+        provenance_ref: PROV-rule_deadline_calc_halfday_vs_fullday
+    resolution:
+      kind: deterministic
+    applies_to: DraftingOpinion
+    trigger_on: calculate_deadline
+    scope:
+      domain: government_oa_drafting
+    reads:
+      - IncomingDocument.body
+      - DraftingOpinion.deadline
+    writes:
+      - DraftingOpinion.deadline
+      - DraftingOpinion.opinion
+    condition:
+      any:
+        - fact: IncomingDocument.body
+          operator: contains_any
+          value: [下班前, 12点前]
+        - fact: IncomingDocument.body
+          operator: has_explicit_calendar_date
+          value: true
+    priority: 76
+    strength: firm
+    on_conflict: higher_priority_wins
+    evidence:
+      required: true
+      source_span_required: true
+      fields:
+        - IncomingDocument.body
+    trace:
+      emit_event: rule_matched
+      expose_to_timeline: true
+
+  # ══════════════════════════════════════════════════════════
+  # inference 类
+  # ══════════════════════════════════════════════════════════
+
+  - id: rule_document_type_classification
+    name: 来文分类规则
+    description: 将来文分类为普发阅知、全局性工作、特定业务或征求意见。
+    intent: 判断来文属于哪种处理类型，驱动后续路由和模板选择。
+    logic_type: inference
+    supply:
+      kind: expert
+      descriptor:
+        source_ref: prompt_all_units
+        provenance_ref: PROV-rule_document_type_classification
+    resolution:
+      kind: reasoning
+    applies_to: Task
+    trigger_on: work_event_received
+    action_ref: action_classify_document_type
+    scope:
+      domain: government_oa_drafting
+    reads:
+      - IncomingDocument.title
+      - IncomingDocument.body
+      - IncomingDocument.document_type
+      - Unit.total_responsibility
+    writes:
+      - Task.task_type
+    priority: 95
+    strength: hard
+    on_conflict: require_human_review
+    evidence:
+      required: true
+      source_span_required: true
+      fields:
+        - IncomingDocument.body
+    trace:
+      emit_event: rule_matched
+      expose_to_timeline: true
+
+  - id: rule_responsibility_matching
+    name: 职责匹配规则
+    description: 使用职责关键词和实际业务内容召回候选，但只依据来文 source_span 生成任务内容。
+    intent: 判断任务是否命中某个职责事项，并保留命中证据。
+    logic_type: inference
+    supply:
+      kind: expert
+      descriptor:
+        source_ref: responsibility_sheet
+        provenance_ref: PROV-rule_responsibility_matching
+    resolution:
+      kind: hybrid
+    applies_to: Task
+    trigger_on: match_responsibility
+    action_ref: action_match_responsibility
+    scope:
+      domain: government_oa_drafting
+    reads:
+      - IncomingDocument.body
+      - ResponsibilityItem.keywords
+      - ResponsibilityItem.business_content
+      - ResponsibilityItem.label
+    writes:
+      - RoutingPlan.departments
+      - DraftingOpinion.matched_rules
+    priority: 85
+    strength: hard
+    on_conflict: merge_outputs
+    evidence:
+      required: true
+      source_span_required: true
+      fields:
+        - IncomingDocument.body
+        - ResponsibilityItem.business_content
+    trace:
+      emit_event: rule_matched
+      expose_to_timeline: true
+
+  - id: rule_keyword_to_department
+    name: 业务关键词匹配科室规则
+    description: 来文内容中的业务关键词匹配到具体科室和负责人。
+    intent: 通过关键词将来文任务路由到具体承办科室。
+    logic_type: inference
+    supply:
+      kind: expert
+      descriptor:
+        source_ref: responsibility_sheet
+        provenance_ref: PROV-rule_keyword_to_department
+    resolution:
+      kind: hybrid
+    applies_to: Task
+    trigger_on: match_responsibility
+    scope:
+      domain: government_oa_drafting
+    reads:
+      - IncomingDocument.body
+      - Department.keywords
+      - Department.business_domains
+    writes:
+      - RoutingPlan.departments
+      - RoutingPlan.persons
+    priority: 80
+    strength: firm
+    on_conflict: merge_outputs
+    evidence:
+      required: true
+      source_span_required: true
+      fields:
+        - IncomingDocument.body
+    trace:
+      emit_event: rule_matched
+      expose_to_timeline: true
+
+  - id: rule_global_work_route_all_departments
+    name: 全局性工作转所有科室规则
+    description: 来文要求各单位完成的通用性工作，必须转发给全局所有科室负责人。
+    intent: 判断并执行全局性工作的全员路由。
+    logic_type: inference
+    supply:
+      kind: expert
+      descriptor:
+        source_ref: prompt_all_units
+        provenance_ref: PROV-rule_global_work_route_all_departments
+    resolution:
+      kind: reasoning
+    applies_to: Task
+    trigger_on: plan_route
+    action_ref: action_route_to_all_departments
+    scope:
+      domain: government_oa_drafting
+    reads:
+      - Task.task_type
+      - IncomingDocument.body
+    writes:
+      - RoutingPlan.departments
+      - RoutingPlan.persons
+    priority: 90
+    strength: hard
+    on_conflict: higher_priority_wins
+    evidence:
+      required: true
+      source_span_required: false
+      fields:
+        - IncomingDocument.body
+    trace:
+      emit_event: rule_matched
+      expose_to_timeline: true
+
+  - id: rule_specific_business_to_department
+    name: 特定业务分配对应科室规则
+    description: 来文明确涉及某个特定业务领域时，分配给对应科室。
+    intent: 将特定业务工作精确路由到归属科室。
+    logic_type: inference
+    supply:
+      kind: expert
+      descriptor:
+        source_ref: responsibility_sheet
+        provenance_ref: PROV-rule_specific_business_to_department
+    resolution:
+      kind: reasoning
+    applies_to: Task
+    trigger_on: plan_route
+    scope:
+      domain: government_oa_drafting
+    reads:
+      - Task.task_type
+      - IncomingDocument.body
+      - ResponsibilityItem.keywords
+      - Department.business_domains
+    writes:
+      - RoutingPlan.departments
+      - RoutingPlan.persons
+    priority: 85
+    strength: firm
+    on_conflict: merge_outputs
+    evidence:
+      required: true
+      source_span_required: true
+      fields:
+        - IncomingDocument.body
+    trace:
+      emit_event: rule_matched
+      expose_to_timeline: true
+
+  - id: rule_consultation_no_task_split
+    name: 征求意见类不拆任务规则
+    description: 征求意见类来文只需概括内容，不拆解具体任务事项。
+    intent: 避免对征求意见类来文做不必要的任务拆解。
+    logic_type: inference
+    supply:
+      kind: expert
+      descriptor:
+        source_ref: prompt_all_units
+        provenance_ref: PROV-rule_consultation_no_task_split
+    resolution:
+      kind: reasoning
+    applies_to: Task
+    trigger_on: match_responsibility
+    scope:
+      domain: government_oa_drafting
+    reads:
+      - Task.task_type
+      - IncomingDocument.document_type
+    writes:
+      - DraftingOpinion.opinion
+    priority: 88
+    strength: hard
+    on_conflict: higher_priority_wins
+    evidence:
+      required: false
+    trace:
+      emit_event: rule_matched
+      expose_to_timeline: true
+
+  - id: rule_term_normalization
+    name: 术语归一化规则
+    description: 来文中"报送/提交/填报/上报/报备/递交/呈报/提供"等表达统一归一为"反馈"；"X日前/下班前/截至X日/不晚于X日"等统一识别为明确日历日期，作为时限判断的底层依据。
+    intent: 把同义动词和日期表达归一，为反馈时限判断提供稳定输入。
+    logic_type: inference
+    supply:
+      kind: expert
+      descriptor:
+        source_ref: prompt_all_units
+        provenance_ref: PROV-rule_term_normalization
+    resolution:
+      kind: hybrid
+    applies_to: IncomingDocument
+    trigger_on: understand_document
+    scope:
+      domain: government_oa_drafting
+    reads:
+      - IncomingDocument.body
+    writes:
+      - IncomingDocument.normalized_terms
+      - Task.task_type
+    priority: 60
+    strength: firm
+    on_conflict: merge_outputs
+    evidence:
+      required: false
+    trace:
+      emit_event: rule_matched
+      expose_to_timeline: false
+
+  - id: rule_super_strong_relevance
+    name: 超强相关业务提取规则
+    description: 即使来文未明确点名本单位，只要内容与本单位核心业务领域超级强相关，也必须提取并分配到对应科室。是关键词匹配在无显式关键词时的召回放宽。
+    intent: 在没有显式单位关键词时，凭业务超强相关性兜住应提取的来文。
+    logic_type: inference
+    supply:
+      kind: expert
+      descriptor:
+        source_ref: responsibility_sheet
+        provenance_ref: PROV-rule_super_strong_relevance
+    resolution:
+      kind: reasoning
+    applies_to: Task
+    trigger_on: match_responsibility
+    scope:
+      domain: government_oa_drafting
+    reads:
+      - IncomingDocument.body
+      - Department.business_domains
+      - ResponsibilityItem.business_content
+    writes:
+      - RoutingPlan.departments
+    priority: 72
+    strength: firm
+    on_conflict: merge_outputs
+    evidence:
+      required: true
+      source_span_required: true
+      fields:
+        - IncomingDocument.body
+    trace:
+      emit_event: rule_matched
+      expose_to_timeline: true
+
+  - id: rule_global_priority_over_specific
+    name: 全局性工作优先判定规则
+    description: 来文性质判断时，全局性工作的判定优先级高于特定业务；一旦判定为全局性工作，即转全员并跳过特定科室分配。
+    intent: 确保全局性工作先于特定业务被判定，避免错误地只分配给单一科室。
+    logic_type: inference
+    supply:
+      kind: expert
+      descriptor:
+        source_ref: prompt_all_units
+        provenance_ref: PROV-rule_global_priority_over_specific
+    resolution:
+      kind: reasoning
+    applies_to: Task
+    trigger_on: classify_document_type
+    scope:
+      domain: government_oa_drafting
+    reads:
+      - Task.task_type
+      - IncomingDocument.body
+    writes:
+      - Task.task_type
+      - RoutingPlan.departments
+    priority: 92
+    strength: firm
+    on_conflict: higher_priority_wins
+    evidence:
+      required: true
+      source_span_required: false
+      fields:
+        - IncomingDocument.body
+    trace:
+      emit_event: rule_matched
+      expose_to_timeline: true
+
+  - id: rule_global_fallback_each_unit
+    name: 各单位兜底转全局规则
+    description: 来文发文对象为"各单位/各有关单位/全区各单位"，且为通用报送、统计、填报、调查类事项（不含本单位特定业务关键词）时，兜底按全局性工作处理，转发全局所有科室。
+    intent: 对发给各单位的通用事务做兜底归类，防止漏判为不涉及本单位。
+    logic_type: inference
+    supply:
+      kind: expert
+      descriptor:
+        source_ref: prompt_all_units
+        provenance_ref: PROV-rule_global_fallback_each_unit
+    resolution:
+      kind: reasoning
+    applies_to: Task
+    trigger_on: classify_document_type
+    scope:
+      domain: government_oa_drafting
+    reads:
+      - IncomingDocument.body
+      - IncomingDocument.recipients
+      - Task.task_type
+    writes:
+      - Task.task_type
+      - RoutingPlan.departments
+    priority: 68
+    strength: soft
+    on_conflict: merge_outputs
+    evidence:
+      required: true
+      source_span_required: true
+      fields:
+        - IncomingDocument.body
+    trace:
+      emit_event: rule_matched
+      expose_to_timeline: true
+
+  # ══════════════════════════════════════════════════════════
+  # constraint 类
+  # ══════════════════════════════════════════════════════════
+
+  - id: rule_no_deadline_without_calendar_date
+    name: 无明确日历日期不生成 deadline 规则
+    description: 仅出现"收到后X日内/X个工作日内"但无明确日历日期时，不生成 deadline。
+    intent: 防止在缺乏明确时间证据时错误生成办理时限。
+    logic_type: constraint
+    supply:
+      kind: expert
+      descriptor:
+        source_ref: prompt_all_units
+        provenance_ref: PROV-rule_no_deadline_without_calendar_date
+    resolution:
+      kind: hybrid
+    applies_to: DraftingOpinion
+    trigger_on: calculate_deadline
+    scope:
+      domain: government_oa_drafting
+    reads:
+      - IncomingDocument.body
+      - Task.requires_feedback
+    writes:
+      - DraftingOpinion.deadline
+    condition:
+      all:
+        - fact: IncomingDocument.body
+          operator: has_explicit_calendar_date
+          value: false
+    priority: 95
+    strength: hard
+    on_conflict: block_output
+    evidence:
+      required: true
+      source_span_required: false
+      fields:
+        - IncomingDocument.body
+    trace:
+      emit_event: rule_matched
+      expose_to_timeline: true
+
+  - id: rule_evidence_source_span_required
+    name: 摘录原文形成证据规则
+    description: 涉及本单位的具体任务必须摘录原文内容，不进行概括，不遗漏。
+    intent: 确保拟办结果可追溯到来文原文片段。
+    logic_type: constraint
+    supply:
+      kind: expert
+      descriptor:
+        source_ref: prompt_all_units
+        provenance_ref: PROV-rule_evidence_source_span_required
+    resolution:
+      kind: reasoning
+    applies_to: DraftingOpinion
+    trigger_on: generate_opinion
+    scope:
+      domain: government_oa_drafting
+    reads:
+      - IncomingDocument.body
+      - Task.source_span
+    writes:
+      - DraftingOpinion.evidence_spans
+      - DraftingOpinion.review_flags
+    priority: 92
+    strength: hard
+    on_conflict: block_output
+    evidence:
+      required: true
+      source_span_required: true
+      fields:
+        - IncomingDocument.body
+        - Task.source_span
+    trace:
+      emit_event: rule_matched
+      expose_to_timeline: true
+
+  - id: rule_no_invented_task_content
+    name: 任务内容不得扩展生成规则
+    description: 生成的任务内容必须能追溯到来文 source_span，不能由职责清单扩展生成。
+    intent: 防止用职责清单内容替代来文原文来生成任务。
+    logic_type: constraint
+    supply:
+      kind: expert
+      descriptor:
+        source_ref: feedback_case
+        provenance_ref: PROV-rule_no_invented_task_content
+    resolution:
+      kind: reasoning
+    applies_to: Task
+    trigger_on: generate_opinion
+    scope:
+      domain: government_oa_drafting
+    reads:
+      - Task.source_span
+      - ResponsibilityItem.business_content
+    writes:
+      - DraftingOpinion.review_flags
+    priority: 93
+    strength: hard
+    on_conflict: block_output
+    evidence:
+      required: true
+      source_span_required: true
+      fields:
+        - Task.source_span
+    trace:
+      emit_event: rule_matched
+      expose_to_timeline: true
+
+  - id: rule_exclude_vague_relevance
+    name: 排除模糊关联规则
+    description: 仅泛泛提及但未明确责任单位的内容不作为涉及本单位判据。
+    intent: 防止因模糊关键词将来文错误归类为涉及本单位。
+    logic_type: constraint
+    supply:
+      kind: expert
+      descriptor:
+        source_ref: prompt_all_units
+        provenance_ref: PROV-rule_exclude_vague_relevance
+    resolution:
+      kind: reasoning
+    applies_to: Task
+    trigger_on: match_responsibility
+    scope:
+      domain: government_oa_drafting
+    reads:
+      - IncomingDocument.body
+      - ResponsibilityItem.keywords
+    writes:
+      - DraftingOpinion.review_flags
+    priority: 82
+    strength: firm
+    on_conflict: require_human_review
+    evidence:
+      required: true
+      source_span_required: true
+      fields:
+        - IncomingDocument.body
+    trace:
+      emit_event: rule_matched
+      expose_to_timeline: true
+
+  - id: rule_leader_dedup_keep_order
+    name: 分管领导去重保序规则
+    description: 来文涉及多个科室时，汇总各科室分管领导并去重，去重后必须保持单位规定的固定呈阅顺序（缺位不补、不得逆序）。
+    intent: 多科室协同时合并分管领导，既不重复也不打乱单位固定呈阅顺序。
+    logic_type: constraint
+    supply:
+      kind: expert
+      descriptor:
+        source_ref: prompt_all_units
+        provenance_ref: PROV-rule_leader_dedup_keep_order
+    resolution:
+      kind: deterministic
+    applies_to: DraftingOpinion
+    trigger_on: generate_opinion
+    scope:
+      domain: government_oa_drafting
+    reads:
+      - RoutingPlan.departments
+      - Department.supervising_leaders
+      - Person.present_order
+    writes:
+      - DraftingOpinion.opinion
+      - DraftingOpinion.persons
+    priority: 75
+    strength: firm
+    on_conflict: higher_priority_wins
+    evidence:
+      required: false
+    trace:
+      emit_event: rule_matched
+      expose_to_timeline: false
+
+  - id: rule_report_time_not_as_task
+    name: 报送时间不作独立任务规则
+    description: 来文中"请于X月X日前报送/反馈"等时间要求不得作为独立工作任务条目，必须并入办理时限，任务列表只保留实质工作内容。
+    intent: 把报送时间从任务清单剥离并入时限，避免把时间要求误当成工作任务。
+    logic_type: constraint
+    supply:
+      kind: expert
+      descriptor:
+        source_ref: prompt_and_feedback
+        provenance_ref: PROV-rule_report_time_not_as_task
+    resolution:
+      kind: hybrid
+    applies_to: Task
+    trigger_on: generate_evidence_spans
+    scope:
+      domain: government_oa_drafting
+    reads:
+      - IncomingDocument.body
+    writes:
+      - Task.task_items
+      - DraftingOpinion.deadline
+    priority: 78
+    strength: firm
+    on_conflict: higher_priority_wins
+    evidence:
+      required: true
+      source_span_required: true
+      fields:
+        - IncomingDocument.body
+    trace:
+      emit_event: rule_matched
+      expose_to_timeline: false
+
+  # ══════════════════════════════════════════════════════════
+  # trigger 类
+  # ══════════════════════════════════════════════════════════
+
+  - id: rule_route_sequence
+    name: 业务路由顺序规则
+    description: 多部门或多人命中时，按图上的 PRECEDES 和 route_sequence 排序。
+    intent: 判断路由链应该如何排序，避免在业务层暴露 Excel 行列位置。
+    logic_type: trigger
+    supply:
+      kind: expert
+      descriptor:
+        source_ref: responsibility_sheet
+        provenance_ref: PROV-rule_route_sequence
+    resolution:
+      kind: deterministic
+    applies_to: RoutingPlan
+    trigger_on: plan_route
+    scope:
+      domain: government_oa_drafting
+    reads:
+      - Department.route_sequence
+      - Person.route_sequence
+    writes:
+      - RoutingPlan.departments
+      - RoutingPlan.persons
+    priority: 88
+    strength: hard
+    on_conflict: higher_priority_wins
+    evidence:
+      required: false
+    trace:
+      emit_event: rule_matched
+      expose_to_timeline: false
+
+  - id: rule_person_status_logic
+    name: 人员状态事理规则
+    description: 人员离职、调岗、休假、孕期、产假时，产生阻断、提醒或复核标记。
+    intent: 确保路由计划中不包含不可用人员，或标记需要人工确认。
+    logic_type: trigger
+    supply:
+      kind: expert
+      descriptor:
+        source_ref: prompt_and_feedback
+        provenance_ref: PROV-rule_person_status_logic
+    resolution:
+      kind: deterministic
+    applies_to: Person
+    trigger_on: plan_route
+    scope:
+      domain: government_oa_drafting
+    reads:
+      - Person.status
+      - Person.name
+    writes:
+      - RoutingPlan.review_flags
+      - RoutingPlan.persons
+    condition:
+      any:
+        - fact: Person.status
+          operator: equals
+          value: 离职
+        - fact: Person.status
+          operator: equals
+          value: 调岗
+        - fact: Person.status
+          operator: equals
+          value: 休假
+        - fact: Person.status
+          operator: equals
+          value: 孕期
+        - fact: Person.status
+          operator: equals
+          value: 产假
+    priority: 98
+    strength: hard
+    on_conflict: block_output
+    evidence:
+      required: true
+      source_span_required: false
+      fields:
+        - Person.status
+    trace:
+      emit_event: rule_matched
+      expose_to_timeline: true
+
+  - id: rule_content_truthfulness
+    name: 内容真实性规则
+    description: 拟办意见中引用的内容必须可追溯到原始来文证据。
+    intent: 防止幻觉生成。
+    logic_type: trigger
+    supply:
+      kind: expert
+      descriptor:
+        source_ref: feedback_case
+        provenance_ref: PROV-rule_content_truthfulness
+    resolution:
+      kind: reasoning
+    applies_to: DraftingOpinion
+    trigger_on: validate_output
+    scope:
+      domain: government_oa_drafting
+    reads:
+      - DraftingOpinion.opinion
+      - IncomingDocument.body
+      - Task.source_span
+    writes:
+      - DraftingOpinion.review_flags
+    priority: 99
+    strength: hard
+    on_conflict: block_output
+    evidence:
+      required: true
+      source_span_required: true
+      fields:
+        - IncomingDocument.body
+        - Task.source_span
+    trace:
+      emit_event: rule_matched
+      expose_to_timeline: true

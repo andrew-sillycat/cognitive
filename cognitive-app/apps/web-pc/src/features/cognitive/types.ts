@@ -2008,6 +2008,10 @@ export interface KnowledgeIntoGraphTaskContract {
   progress: number
   mode: string
   owner: string
+	ontology_domain?: string
+	ontology_version?: string
+	target_types?: string[]
+	target_relations?: string[]
   created_at: string
   ingested?: {
     entities: number
@@ -2030,10 +2034,130 @@ export interface KnowledgeIntoGraphInboxFileContract {
   size: number
   mtime: string
   readable: boolean
+  reason?: string
 }
 
 export interface KnowledgeIntoGraphInboxFilesContract {
   inbox_files: KnowledgeIntoGraphInboxFileContract[]
+}
+
+export interface KnowledgeIntoGraphOntologyTypeContract {
+  key: string
+  label: string
+  properties: string[]
+}
+
+export interface KnowledgeIntoGraphOntologyRelationContract {
+  key: string
+  label: string
+  from_type: string
+  to_type: string
+}
+
+export interface KnowledgeIntoGraphOntologySnapshotContract {
+	domain: string
+	version: string
+}
+
+export interface KnowledgeIntoGraphOntologyTypesContract {
+	snapshot: KnowledgeIntoGraphOntologySnapshotContract
+  items: KnowledgeIntoGraphOntologyTypeContract[]
+}
+
+export interface KnowledgeIntoGraphOntologyRelationsContract {
+	snapshot: KnowledgeIntoGraphOntologySnapshotContract
+  items: KnowledgeIntoGraphOntologyRelationContract[]
+}
+
+export interface KnowledgeIntoGraphCreateTaskRequest {
+  name: string
+  source_path: string
+  mode: 'simple' | 'modeling'
+  target_types?: string[]
+  target_relations?: string[]
+  adopted_candidates?: string[]
+  owner?: string
+  design_only?: boolean
+	ontology_domain?: string
+	ontology_version?: string
+}
+
+export type PipelineBackfillStatus =
+  | 'planning'
+  | 'pipeline_design'
+  | 'ready'
+  | 'running'
+  | 'awaiting_review'
+  | 'completed'
+  | 'failed'
+  | 'cancelled'
+
+export interface PipelineBackfillPolicyContract {
+  ordering: 'period_ascending'
+  max_in_flight: number
+  review_mode: 'per_period'
+  failure_policy: 'halt' | 'continue'
+  resume_from_checkpoint: boolean
+}
+
+export interface PipelineBackfillItemContract {
+  id: string
+  sequence: number
+  period_code: string
+  source_path: string
+  task_id?: string
+  revision?: number
+  run_id?: string
+  state: PipelineBackfillStatus | 'starting'
+  next_action?: string
+  failure?: string
+  design_source_item_id?: string
+  design_source_revision?: number
+  design_source_digest?: string
+  design_reused_by?: string
+  design_reused_at?: string
+  updated_at: string
+}
+
+export interface PipelineBackfillContract {
+  id: string
+  tenant_id: string
+  name: string
+  status: PipelineBackfillStatus
+  next_action?: string
+  revision: number
+  ontology_domain: string
+  ontology_version: string
+  target_types?: string[]
+  target_relations?: string[]
+  policy: PipelineBackfillPolicyContract
+  items: PipelineBackfillItemContract[]
+  created_by: string
+  created_at: string
+  updated_at: string
+}
+
+export interface PipelineBackfillListContract {
+  items: PipelineBackfillContract[]
+  total: number
+}
+
+export interface CreatePipelineBackfillRequest {
+  name: string
+  sources: Array<{ period_code: string; source_path: string }>
+  target_types?: string[]
+  target_relations?: string[]
+  ontology_domain?: string
+  ontology_version?: string
+  failure_policy?: 'halt' | 'continue'
+}
+
+export interface PipelineBackfillDesignReuseContract {
+  backfill: PipelineBackfillContract
+  source_item_id: string
+  source_revision: number
+  target_item_id: string
+  target_revision: number
 }
 
 // ═══ File Directory Collector ═══

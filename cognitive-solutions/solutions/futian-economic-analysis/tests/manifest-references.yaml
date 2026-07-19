@@ -1,0 +1,21 @@
+api_version: cognitive.io/v1alpha1
+kind: HealthCheck
+
+metadata:
+  id: futian-economic-analysis-manifest-references
+  solution_ref: solution://futian-economic-analysis
+
+spec:
+  checks:
+    - solution manifest 符合 schemas/solution.schema.json
+    - domains.lock.yaml 存在且锁定 economic-monitoring@0.2.0 和 solution@0.6.1
+    - solution.yaml 中全部本地路径存在
+    - 月度业务编排在事实写入和报告发布前都包含人工门禁
+    - 数据管线不包含人工任务和事实写入
+    - 6 个生产工具引用都能解析到本地工具契约
+    - schema-bound-economic-extractor 只产候选且没有写入权限
+    - 真实 PDF 验收记录包含四类候选、批量审核、选择摘要和写入回执计数
+    - 开发脚本适配器存在且不进入生产激活快照
+    - domain release 中全部 includes 路径存在
+    - 2025 标准指标集恰好包含 39 个唯一 code
+    - 所有样例事实都标记 synthetic 或 sanitized

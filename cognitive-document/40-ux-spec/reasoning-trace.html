@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>推理溯源 · Cognitive</title>
+<style>
+:root{--ink:#2E2E2E;--muted:#6E6862;--faint:#8A847C;--paper:#FFFFFF;--bg:#A66A2E;--line:rgba(229,223,215,.11);--green:#B57A4E;--green-soft:rgba(181,122,78,.07);--gold:#A66A2E;--gold-soft:rgba(166,106,46,.12);--blue:#B57A4E;--blue-soft:rgba(181,122,78,.1);--red:#C76B5B;--red-soft:rgba(199,107,91,.1);--shadow:0 18px 44px rgba(181,122,78,.09)}
+*{box-sizing:border-box;margin:0;padding:0}body{min-height:100vh;background:radial-gradient(circle at 82% 0,rgba(181,122,78,.12),transparent 30%),linear-gradient(135deg,#FFFFFF,#A66A2E);color:var(--ink);font-family:"Avenir Next","Gill Sans",system-ui,sans-serif}.g-sidebar{position:fixed;top:0;left:0;bottom:0;width:180px;background:rgba(181,122,78,.98);color:#FFFFFF;padding-top:16px}.brand{padding:0 16px 16px;font-weight:800}.g-section{padding:12px 16px 4px}.g-section-label{font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:rgba(255,248,233,.28)}.g-item{display:flex;align-items:center;gap:12px;margin:2px 8px;padding:10px 12px;border-radius:10px;color:rgba(255,248,233,.66);text-decoration:none;font-size:13px;font-weight:650}.g-item.active{background:rgba(255,248,233,.13);color:#FFFFFF}.g-icon{width:22px;text-align:center}.main{margin-left:180px;padding:24px 30px 56px}.page-head{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;margin-bottom:14px}.title-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}h1{font-family:Georgia,'Times New Roman',serif;font-size:34px;color:var(--green)}.subtitle{font-size:13px;color:#B57A4E;line-height:1.75;max-width:920px;margin-top:7px}.actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.btn{border:1px solid rgba(229,223,215,.14);border-radius:10px;background:#fff;color:#B57A4E;font-size:12px;font-weight:900;padding:8px 11px;cursor:pointer;text-decoration:none;white-space:nowrap}.btn.primary{background:var(--green);border-color:var(--green);color:#FFFFFF}.summary-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:14px}.summary-card{background:rgba(255,252,245,.86);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:13px 14px}.summary-k{font-size:10px;font-weight:950;color:var(--faint);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}.summary-v{font-size:15px;font-weight:950;color:var(--green)}.summary-p{font-size:11px;color:#B57A4E;line-height:1.55;margin-top:5px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:15px;align-items:start}.panel{background:rgba(255,252,245,.92);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden;margin-bottom:14px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);background:rgba(255,252,245,.78)}.panel-title{font-size:13px;font-weight:950;color:var(--green)}.panel-note{font-size:11px;color:var(--faint)}.panel-body{padding:15px 16px}.chip{display:inline-flex;align-items:center;border-radius:999px;background:var(--green-soft);color:var(--green);padding:4px 7px;font-size:10px;font-weight:900}.chip.gold{background:var(--gold-soft);color:var(--gold)}.chip.blue{background:var(--blue-soft);color:var(--blue)}.chip.red{background:var(--red-soft);color:var(--red)}.chip.gray{background:rgba(229,223,215,.06);color:#6E6862}.input-text{font-family:Georgia,'Times New Roman',serif;font-size:20px;line-height:1.78;color:#B57A4E}.mark{background:rgba(166,106,46,.2);border-bottom:2px solid rgba(166,106,46,.45);border-radius:4px;padding:0 3px}.fact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fact-card{border:1px solid rgba(229,223,215,.08);border-radius:15px;background:#fff;padding:12px;cursor:pointer}.fact-card:hover{border-color:rgba(181,122,78,.28);box-shadow:0 10px 24px rgba(181,122,78,.08)}.fact-title{font-size:12px;font-weight:950;color:var(--green);margin-bottom:5px}.fact-value{font-size:14px;font-weight:950;color:var(--ink);margin-bottom:7px}.fact-meta{font-size:11px;color:#B57A4E;line-height:1.55}.anchor-warn{border:1px dashed rgba(199,107,91,.34);background:rgba(199,107,91,.045);color:#C76B5B;border-radius:12px;padding:9px 10px;font-size:11px;line-height:1.6;margin-top:10px}.rule-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.rule-list{display:grid;gap:10px}.rule-node{border:1px solid rgba(229,223,215,.08);border-radius:16px;background:#fff;overflow:hidden}.rule-node.matched{border-left:5px solid var(--green)}.rule-node.unmatched{border-left:5px solid var(--faint)}.rule-node.skipped{border-left:5px solid var(--gold)}.rule-node.overridden{border-left:5px solid var(--red)}.rule-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:13px 14px;cursor:pointer}.rule-name{font-size:14px;font-weight:950;color:var(--green);margin-bottom:6px}.rule-reason{font-size:12px;color:#6E6862;line-height:1.6}.rule-badges{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.rule-body{display:none;border-top:1px solid rgba(229,223,215,.07);padding:12px 14px;background:rgba(181,122,78,.018)}.rule-node.open .rule-body{display:block}.kv{display:grid;grid-template-columns:118px minmax(0,1fr);gap:8px 12px;font-size:12px;color:#B57A4E}.kv b{color:var(--ink)}.mini-table{width:100%;border-collapse:collapse;font-size:12px}th{text-align:left;color:var(--faint);font-size:10px;text-transform:uppercase;letter-spacing:.05em;padding:8px;border-bottom:1px solid rgba(229,223,215,.08)}td{padding:9px 8px;border-bottom:1px solid rgba(229,223,215,.055);vertical-align:top}td b{color:var(--green)}.conflict-flow{display:grid;gap:10px}.conflict-row{display:grid;grid-template-columns:minmax(0,1fr) 120px minmax(0,1fr);gap:10px;align-items:center}.conflict-box{border:1px solid rgba(229,223,215,.08);border-radius:14px;background:#fff;padding:11px}.conflict-box b{display:block;color:var(--green);font-size:12px;margin-bottom:5px}.conflict-box p{font-size:11px;color:#B57A4E;line-height:1.55}.arrow{text-align:center;color:var(--gold);font-weight:950}.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.result-card{border:1px solid rgba(229,223,215,.08);border-radius:15px;background:#fff;padding:12px}.result-card b{display:block;color:var(--green);font-size:12px;margin-bottom:5px}.result-card p{font-size:13px;color:#B57A4E;line-height:1.6}.confidence{height:10px;border-radius:999px;background:rgba(229,223,215,.08);overflow:hidden;margin-top:8px}.confidence span{display:block;height:100%;background:linear-gradient(90deg,var(--green),#B57A4E)}.side-stack{position:sticky;top:18px}.outline-list{display:grid;gap:8px}.outline-item{display:flex;justify-content:space-between;gap:10px;border:1px solid rgba(229,223,215,.07);border-radius:13px;background:#fff;padding:10px;font-size:11px;color:#B57A4E}.outline-item b{display:block;color:var(--green);font-size:12px}.review-list{display:grid;gap:8px}.review-item{border:1px solid rgba(199,107,91,.18);border-radius:13px;background:rgba(199,107,91,.045);padding:10px;font-size:12px;color:#C76B5B;line-height:1.55}.empty-note{font-size:11px;color:#8A847C;line-height:1.6}.toast{position:fixed;right:24px;bottom:24px;background:var(--green);color:#FFFFFF;padding:10px 12px;border-radius:12px;font-size:12px;font-weight:900;opacity:0;transform:translateY(10px);transition:.25s}.toast.show{opacity:1;transform:translateY(0)}@media(max-width:1180px){.summary-strip{grid-template-columns:1fr 1fr}.layout{grid-template-columns:1fr}.side-stack{position:static}.fact-grid,.result-grid{grid-template-columns:1fr}.conflict-row{grid-template-columns:1fr}.arrow{text-align:left}}@media(max-width:860px){.g-sidebar{display:none}.main{margin-left:0}.summary-strip{grid-template-columns:1fr}.page-head{flex-direction:column}.actions{justify-content:flex-start}}
+
+
+/* Unified left navigation geometry */
+.g-sidebar,.sidebar,.global-nav{width:180px!important;box-sizing:border-box}
+.g-sidebar .brand,.sidebar .brand,.global-nav .brand{min-height:56px;box-sizing:border-box}
+.g-sidebar nav,.sidebar .nav,.global-nav{box-sizing:border-box}
+.g-item,.nav a,.nav-item{font-size:13px!important;font-weight:650!important;padding:10px 12px!important;margin:2px 8px!important;border-radius:10px!important;gap:12px!important;line-height:1.25!important;box-sizing:border-box}
+.g-icon,.nav-icon{width:24px!important;min-width:24px!important;height:24px!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:16px!important;line-height:1!important;flex-shrink:0!important}
+.g-section,.nav-sec,.nav-section{padding:12px 16px 4px!important}
+.g-section-label,.nav-sec,.nav-section{font-size:9px!important;font-weight:800!important;letter-spacing:1px!important;text-transform:uppercase!important}
+.main,#main,main{margin-left:180px}
+@media(max-width:860px){.main,#main,main{margin-left:0}}
+
+
+
+/* Unified left navigation placement */
+.g-sidebar,.sidebar,.global-nav{position:fixed!important;top:0!important;left:0!important;bottom:0!important;height:100vh!important;z-index:50!important;display:flex!important;flex-direction:column!important;background:#FAF9F6!important;border-right:1px solid #FFFFFF!important;color:#2E2E2E!important}
+.g-sidebar nav,.sidebar .nav{flex:1!important;padding:12px 0!important;display:flex!important;flex-direction:column!important;gap:2px!important;overflow:auto!important}
+.main,#main,main,.shell{margin-left:180px!important}
+@media(max-width:860px){.g-sidebar,.sidebar,.global-nav{display:none!important}.main,#main,main,.shell{margin-left:0!important}}
+
+
+
+/* Unified left navigation typography */
+.g-sidebar .brand,.sidebar .brand,.global-nav .brand{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif!important;font-size:18px!important;font-weight:700!important;letter-spacing:1px!important;color:#2E2E2E!important;line-height:1!important}
+.g-sidebar .brand-text,.sidebar .brand-text,.global-nav .brand-text{font-size:18px!important;font-weight:700!important;color:#2E2E2E!important}
+
+
+
+/* Compact left navigation */
+.g-sidebar,.sidebar,.global-nav{width:180px!important;min-width:180px!important}
+.g-item,.nav a,.nav-item{gap:10px!important;padding:9px 18px!important;margin:0!important;font-size:13px!important;border-left:2px solid transparent!important}
+.g-icon,.nav-icon{width:20px!important;min-width:20px!important;height:20px!important;font-size:16px!important;text-align:center!important}
+.g-section,.nav-sec,.nav-section{padding:8px 18px 4px!important}
+.main,#main,main,.shell{margin-left:180px!important}
+.local-nav{left:180px!important;inset:0 auto 0 180px!important}
+body:has(.local-nav) main{margin-left:300px!important}
+@media(max-width:860px){.main,#main,main,.shell{margin-left:0!important}body:has(.local-nav) main{margin-left:0!important}}
+
+
+
+/* Larger group labels */
+.g-section-label,.nav-sec,.nav-section{font-size:10px!important;font-weight:800!important;letter-spacing:.04em!important;color:#8A847C!important}
+
+
+
+.g-people{margin:6px 8px 4px;padding:8px 10px;border-radius:9px;background:#F3EFEA;border:1px solid #FFFFFF;display:flex;align-items:center;gap:8px;font-size:11px;color:#6E6862;flex-shrink:0}
+.g-people .gp-av{width:22px;height:22px;border-radius:50%;background:rgba(181,122,78,.18);color:#B57A4E;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0}
+.g-people .gp-name{color:#2E2E2E;font-weight:700}
+.g-people .gp-org{margin-left:auto;color:#8A847C;font-size:10px}
+
+.ws-exit{margin:6px 8px 12px;padding:8px 10px;border-radius:9px;background:rgba(181,122,78,.08);border:1px solid rgba(181,122,78,.25);display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;color:#B57A4E;text-decoration:none;flex-shrink:0;transition:.12s}
+.ws-exit:hover{background:rgba(181,122,78,.16)}
+.ws-exit .ws-exit-ico{font-size:13px}
+.ws-exit .ws-exit-txt{flex:1;line-height:1.3}
+.ws-exit .ws-exit-sub{display:block;font-size:9px;color:#8A847C;font-weight:600;margin-top:1px}
+.trace-context-gate{display:none;position:fixed;inset:0;z-index:1000;place-items:center;padding:28px;background:#F7F4EF}.trace-context-pending .trace-context-gate{display:grid}.trace-context-pending>.g-sidebar,.trace-context-pending>.main,.trace-context-pending>.toast{display:none!important}.trace-context-card{width:min(640px,100%);padding:30px;border:1px solid #DDD5CC;border-radius:18px;background:#FFFEFC;box-shadow:0 24px 70px rgba(58,45,35,.12)}.trace-context-card small{color:#9B6A43;font-size:10px;font-weight:900;letter-spacing:.12em}.trace-context-card h1{margin:9px 0 7px;font-size:24px}.trace-context-card p{color:#746D66;font-size:12px;line-height:1.7}.trace-context-contract{display:grid;grid-template-columns:116px 1fr;margin:20px 0;border:1px solid #E6DFD7;border-radius:10px;overflow:hidden}.trace-context-contract span,.trace-context-contract code{padding:9px 11px;border-top:1px solid #EEE8E1;font-size:10px}.trace-context-contract span:nth-child(1),.trace-context-contract code:nth-child(2){border-top:0}.trace-context-contract span{color:#8A827A;background:#F5F1EC}.trace-context-contract code{background:#FFF;font-family:"SFMono-Regular",Consolas,monospace;word-break:break-all}.trace-context-actions{display:flex;gap:8px}.trace-context-actions a{padding:8px 11px;border:1px solid #D8C4B2;border-radius:8px;background:#FFF9F3;color:#9B6238;text-decoration:none;font-size:10px;font-weight:850}.trace-context-actions a.secondary{border-color:#DED7D0;background:#FFF;color:#706961}.trace-fixture-banner{display:flex;align-items:center;gap:8px;margin-bottom:14px;padding:8px 10px;border:1px solid #E1C8AE;border-radius:9px;background:#FFF6EA;color:#8C5B31;font-size:10px;font-weight:800}.trace-fixture-banner[hidden]{display:none}.trace-fixture-banner code{margin-left:auto;color:#6D6259;font:9px "SFMono-Regular",Consolas,monospace}
+</style>
+<link rel="stylesheet" href="cognitive-nav.css">
+<script src="cognitive-nav.js" defer></script>
+</head>
+<body class="trace-context-pending">
+<section class="trace-context-gate" aria-live="polite"><div class="trace-context-card">
+  <small>IMMUTABLE CAPABILITY TRACE</small><h1 id="traceContextTitle">缺少推理轨迹上下文</h1>
+  <p id="traceContextMessage">推理溯源只能解释一次已记录的 Capability Run。直接打开页面时不会预装事实、规则命中、冲突裁决或业务结论。</p>
+  <div class="trace-context-contract"><span>Trace</span><code id="traceIdValue">trace_id 未提供</code><span>Revision</span><code id="traceRevisionValue">trace_revision 未提供</code></div>
+  <div class="trace-context-actions"><a class="secondary" href="inference-center.html">返回推理中心</a></div>
+</div></section>
+<aside class="g-sidebar">
+  <div class="brand">Cognitive<div class="brand-sub">知识工作台</div></div>
+  <nav>
+    <a class="g-item" href="index.html"><span class="g-icon">⌂</span>治理总览</a>
+    <div class="g-section"><span class="g-section-label">知识准备</span></div>
+    <a class="g-item" href="metadata-base.html"><span class="g-icon">⛁</span>数据注册</a>
+    <a class="g-item" href="glossary.html"><span class="g-icon">📖</span>数据术语</a>
+    <a class="g-item" href="metadata-catalog.html"><span class="g-icon">📋</span>元数据中心</a>
+    <a class="g-item" href="assembly-canvas.html"><span class="g-icon">⋞</span>数据草图</a>
+    <div class="g-section"><span class="g-section-label">知识加工</span></div>
+    <a class="g-item" href="knowledge-modeling.html"><span class="g-icon">◈</span>知识建模</a>
+    <a class="g-item" href="knowledge-pipeline.html"><span class="g-icon">⋈</span>知识工程</a>
+    <a class="g-item" href="knowledge-governance.html"><span class="g-icon">⬡</span>知识工程</a>
+    <div class="g-section"><span class="g-section-label">知识应用</span></div>
+    <a class="g-item" href="object-view.html"><span class="g-icon">▤</span>对象视图</a>
+    <a class="g-item" href="ai-exhibition-hall.html"><span class="g-icon">💬</span>AI 洞察</a>
+    <a class="g-item" href="ai-workbench.html"><span class="g-icon">✦</span>AI 建模</a>
+    <a class="g-item" href="capability-orchestration.html"><span class="g-icon">🔗</span>行动设计</a>
+  
+  </nav>
+    <div class="g-people"><span class="gp-av">用</span><span class="gp-name">业务用户</span><span class="gp-org">当前空间</span></div>
+  <a class="ws-exit" href="task-workspace.html"><span class="ws-exit-ico">⇄</span><span class="ws-exit-txt">切换到 Workspace<span class="ws-exit-sub">终端用户工作台</span></span></a>
+</aside>
+<main class="main">
+  <div class="trace-fixture-banner" id="traceFixtureBanner" hidden><b>UX FIXTURE</b><span>输入事实、规则命中、冲突裁决和拟办结论均为合成 dry-run 样例，不是运行日志。</span><code>fixture://document-routing-trace-demo</code></div>
+  <section class="page-head">
+    <div>
+      <div class="title-row"><h1>推理溯源</h1><span class="chip">知识溯源 / 推理溯源</span><span class="chip gold">CapabilityTrace</span><span class="chip blue">运行态 / dry-run</span></div>
+      <p class="subtitle">解释一次业务结论怎么产生：输入是什么、读取了哪些事实、哪些规则命中或未命中、冲突如何裁决、最终投递给谁。读取的事实向下钻到「认知来源」，命中的 Logic 向下钻到「设计来源」。</p>
+    </div>
+    <div class="actions"><button class="btn" onclick="showToast('trace_id 待后端补齐后可重放')">重放本次决策</button><button class="btn primary" onclick="showToast('已复制拟办意见')">复制结论</button></div>
+  </section>
+  <section class="summary-strip" data-contract="capability_trace.summary" data-phase="1">
+    <article class="summary-card"><div class="summary-k">Capability</div><div class="summary-v">政务公文拟办</div><p class="summary-p">由业务能力处理本次来文。</p></article>
+    <article class="summary-card"><div class="summary-k">Status</div><div class="summary-v">已处理</div><p class="summary-p">matched=true，进入拟办链路。</p></article>
+    <article class="summary-card"><div class="summary-k">Confidence</div><div class="summary-v">0.80</div><p class="summary-p"><span class="confidence"><span style="width:80%"></span></span></p></article>
+    <article class="summary-card"><div class="summary-k">Rules</div><div class="summary-v">9 命中 / 10 未命中</div><p class="summary-p">未命中默认折叠，但可一键展开。</p></article>
+    <article class="summary-card"><div class="summary-k">Trace</div><div class="summary-v">trace_id 待补</div><p class="summary-p">occurred_at 待补，按目标 schema 设计。</p></article>
+  </section>
+  <section class="layout">
+    <div>
+      <article class="panel" data-contract="capability_trace.input" data-phase="1">
+        <div class="panel-head"><div><div class="panel-title">1. 输入与证据高亮</div><div class="panel-note">evidence_refs 命中的原文片段应高亮</div></div><span class="chip gold">input</span></div>
+        <div class="panel-body"><p class="input-text"><span class="mark">大力发展电子信息产业</span>，加大政策支持和资源投入力度，主动对接电子信息产业企业发展需求，<span class="mark">支持企业增资扩产</span>，推动形成更多工业投资新增量。</p></div>
+      </article>
+      <article class="panel" data-contract="capability_trace.projected_facts" data-phase="1">
+        <div class="panel-head"><div><div class="panel-title">2. 读取的事实</div><div class="panel-note">projected_facts 是推理溯源与认知来源的交汇锚点</div></div><span class="chip red">锚点待补</span></div>
+        <div class="panel-body">
+          <div class="fact-grid" id="facts"></div>
+          <div class="anchor-warn">当前后端样例里 projected_facts 仍可能是裸值；目标 schema 需要 entity_id + property + provenance_ref，才能点击进入「认知来源」。</div>
+        </div>
+      </article>
+      <article class="panel" data-contract="capability_trace.rule_evaluations" data-phase="1">
+        <div class="panel-head"><div><div class="panel-title">3. 推理链</div><div class="panel-note">命中默认展开；未命中默认折叠但不能藏死</div></div><div class="rule-tools"><button class="btn" onclick="setRuleVisibility('matched')">只看命中</button><button class="btn" onclick="setRuleVisibility('all')">展开全部</button><button class="btn" onclick="setRuleVisibility('unmatched')">查看未命中</button></div></div>
+        <div class="panel-body"><div class="rule-list" id="rules"></div></div>
+      </article>
+      <article class="panel" data-contract="capability_trace.conflict_resolution" data-phase="1">
+        <div class="panel-head"><div><div class="panel-title">4. 冲突裁决</div><div class="panel-note">overridden_by 用覆盖关系表达，而不是只放说明文字</div></div><span class="chip gold">higher_priority_wins</span></div>
+        <div class="panel-body">
+          <div class="conflict-flow">
+            <div class="conflict-row"><div class="conflict-box"><b>8 条命中规则</b><p>职责匹配、关键词匹配、证据校验等多个规则同时给出候选结论。</p></div><div class="arrow">→ 策略 →</div><div class="conflict-box"><b>胜出：内容真实性规则</b><p>priority=100 / strength=hard，覆盖低优先级推断。</p></div></div>
+            <div class="conflict-row"><div class="conflict-box"><b>被覆盖：职责匹配规则</b><p>overridden_by=rule_content_truthfulness</p></div><div class="arrow">→ 覆盖 →</div><div class="conflict-box"><b>原因</b><p>context 中的责任单位不能替代原始来文证据。</p></div></div>
+          </div>
+        </div>
+      </article>
+      <article class="panel" data-contract="capability_trace.conclusion" data-phase="1">
+        <div class="panel-head"><div><div class="panel-title">5. 结论</div><div class="panel-note">routing / opinion / confidence / review_flags</div></div><span class="chip blue">propose-only</span></div>
+        <div class="panel-body"><div class="result-grid"><div class="result-card"><b>投递建议</b><p>区科技和工业信息化局 / 余枫</p></div><div class="result-card"><b>拟办意见</b><p>拟请区科技和工业信息化局余枫同志阅处。</p></div><div class="result-card"><b>复核提示</b><p>正文未出现可支撑 sender 的原文证据，建议人工复核来文单位真实性。</p></div><div class="result-card"><b>写入边界</b><p>推理溯源只解释本次结果；写入仍需 ChangeProposal 或人工确认。</p></div></div></div>
+      </article>
+    </div>
+    <aside class="side-stack">
+      <article class="panel"><div class="panel-head"><div><div class="panel-title">溯源大纲</div><div class="panel-note">长 trace 的定位辅助</div></div></div><div class="panel-body"><div class="outline-list"><div class="outline-item"><b>输入</b><span>2 段证据</span></div><div class="outline-item"><b>读取事实</b><span>2 个锚点</span></div><div class="outline-item"><b>推理链</b><span>19 条规则</span></div><div class="outline-item"><b>冲突裁决</b><span>2 组覆盖</span></div><div class="outline-item"><b>结论</b><span>1 条拟办意见</span></div></div></div></article>
+      <article class="panel"><div class="panel-head"><div><div class="panel-title">向下钻取</div><div class="panel-note">双追溯接缝</div></div></div><div class="panel-body"><table class="mini-table"><tbody><tr><td><b>读取事实</b></td><td>→ 认知来源 · 事实来源</td></tr><tr><td><b>命中 Logic</b></td><td>→ 认知来源 · 设计来源</td></tr><tr><td><b>证据片段</b></td><td>→ 输入原文高亮</td></tr></tbody></table></div></article>
+      <article class="panel"><div class="panel-head"><div><div class="panel-title">复核提示</div><div class="panel-note">review_flags</div></div></div><div class="panel-body"><div class="review-list"><div class="review-item">projected_facts 锚点待补：当前裸值无法钻取来源。</div><div class="review-item">opinion 展示需避免把校验规则误当投递依据。</div><div class="review-item">deadline 相关规则如有冲突，应显示冲突裁决。</div></div></div></article>
+    </aside>
+  </section>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const traceContextQuery=new URLSearchParams(location.search);
+const traceFixture=traceContextQuery.get('fixture')==='document-routing-trace-demo';
+const traceFixtureKey=traceContextQuery.get('fixture');
+const traceId=traceContextQuery.get('trace_id');
+const traceRevision=traceContextQuery.get('trace_revision');
+document.getElementById('traceIdValue').textContent=traceId||'trace_id 未提供';
+document.getElementById('traceRevisionValue').textContent=traceRevision||'trace_revision 未提供';
+if(traceFixture){document.body.classList.remove('trace-context-pending');document.getElementById('traceFixtureBanner').hidden=false;document.title='[UX 样例] 推理溯源 — Cognitive'}
+else if(traceFixtureKey){document.getElementById('traceContextTitle').textContent='无法识别推理轨迹样例';document.getElementById('traceContextMessage').textContent=`fixture=${traceFixtureKey} 未注册，页面不会回退到公文拟办样例。`}
+else if(traceId&&traceRevision){document.getElementById('traceContextTitle').textContent='等待 Trace Repository';document.getElementById('traceContextMessage').textContent='已收到 Trace 与 Revision，但静态 UX 页面无法解析不可变运行记录，因此不会生成示例结论。'}
+else if(traceId||traceRevision){document.getElementById('traceContextTitle').textContent='推理轨迹上下文不完整';document.getElementById('traceContextMessage').textContent='必须同时提供 trace_id 与 trace_revision，确保事实、规则和结论来自同一次运行。'}
+const facts=traceFixture?[
+  {key:'responsible_unit',value:'区科技和工业信息化局',source:'context / ontology',anchor:'entity_id=unit_kegongju · property=Unit.name · provenance_ref 待补'},
+  {key:'leader',value:'余枫',source:'context / ontology',anchor:'entity_id=person_yufeng · property=Person.name · provenance_ref 待补'}
+]:[];
+const rules=traceFixture?[
+  {id:'rule_responsibility_match',name:'职责匹配规则',status:'matched',priority:85,strength:'hard',confidence:.88,reason:'输入明确涉及电子信息产业发展、企业增资扩产，符合区科工局产业促进职责。',reads:['Task.content','Unit.responsibility_scope'],output:'RoutingPlan.departments=区科技和工业信息化局',evidence:['大力发展电子信息产业','支持企业增资扩产'],overridden_by:'rule_content_truthfulness'},
+  {id:'rule_keyword_department',name:'业务关键词匹配科室规则',status:'matched',priority:80,strength:'firm',confidence:.84,reason:'原文包含“电子信息产业”“工业投资”等关键词，路由到区科工局。',reads:['Task.content','Department.responsibility_summary'],output:'candidate_department=区科技和工业信息化局',evidence:['电子信息产业','工业投资']},
+  {id:'rule_global_work_route_all',name:'全局性工作转所有科室规则',status:'unmatched',priority:70,strength:'firm',confidence:.76,reason:'该事项聚焦电子信息产业，由特定单位推进，不是全员路由。',reads:['Task.content'],output:'not_applicable',evidence:['电子信息产业']},
+  {id:'rule_content_truthfulness',name:'来文单位真实性规则',status:'unmatched',priority:100,strength:'hard',confidence:.82,reason:'正文未出现可支撑 sender 的原文证据，context 里的责任单位不能替代原始来文证据。',reads:['Task.content','Context.responsible_unit'],output:'review_flag=sender_evidence_missing',evidence:[]},
+  {id:'rule_deadline_calendar',name:'明确日历日期生成时限规则',status:'skipped',priority:60,strength:'firm',confidence:.7,reason:'输入未出现明确日历日期，跳过 deadline 生成。',reads:['Task.content'],output:'no_due_at',evidence:[]}
+]:[];
+let visibility='matched';
+function statusChip(rule){const label={matched:'✓ 命中',unmatched:'✗ 未命中',skipped:'⊘ 跳过'}[rule.status];const cls={matched:'',unmatched:'gray',skipped:'gold'}[rule.status];return `<span class="chip ${cls}">${label}</span>`}
+function renderFacts(){document.getElementById('facts').innerHTML=facts.map(f=>`<div class="fact-card" onclick="showToast('跳转认知来源：${f.key}')"><div class="fact-title">${f.key}</div><div class="fact-value">${f.value}</div><div class="fact-meta">${f.source}<br>${f.anchor}</div></div>`).join('')}
+function renderRules(){const visible=rules.filter(r=>visibility==='all'||(visibility==='matched'?r.status==='matched':r.status!=='matched'));document.getElementById('rules').innerHTML=visible.map((r,i)=>`<div class="rule-node ${r.status} ${r.overridden_by?'overridden':''} ${r.status==='matched'?'open':''}" id="${r.id}"><div class="rule-head" onclick="this.parentElement.classList.toggle('open')"><div><div class="rule-name">${r.name}</div><div class="rule-reason">${r.reason}</div></div><div class="rule-badges">${statusChip(r)}<span class="chip gold">P${r.priority}</span><span class="chip blue">${r.strength}</span><span class="chip">${Math.round(r.confidence*100)}%</span></div></div><div class="rule-body"><div class="kv"><span>读取</span><b>${r.reads.join(' / ')}</b><span>产出</span><b>${r.output}</b><span>证据片段</span><b>${r.evidence.length?r.evidence.join(' / '):'无直接片段'}</b><span>覆盖关系</span><b>${r.overridden_by?`被 ${r.overridden_by} 覆盖`:'无'}</b></div><table class="mini-table"><tbody><tr><td><b>规则来源</b></td><td><button class="btn" onclick="event.stopPropagation();showToast('跳转认知来源 · 设计来源 · Logic')">查看 Logic 设计来源</button></td></tr><tr><td><b>读取事实</b></td><td><button class="btn" onclick="event.stopPropagation();showToast('跳转认知来源 · 事实来源')">查看事实来源</button></td></tr></tbody></table></div></div>`).join('')}
+function setRuleVisibility(next){visibility=next;renderRules()}
+function showToast(text){const t=document.getElementById('toast');t.textContent=text;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1600)}
+if(traceFixture){renderFacts();renderRules();}
+</script>
+</body>
+</html>
