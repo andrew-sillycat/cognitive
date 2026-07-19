@@ -41,6 +41,11 @@ type Document struct {
 	DatasetID string `json:"dataset_id"`
 }
 
+type Chunk struct {
+	ID      string `json:"id"`
+	Content string `json:"content"`
+}
+
 type apiResponse struct {
 	Code    int             `json:"code"`
 	Message string          `json:"message"`
@@ -124,4 +129,83 @@ func (c *Client) CreateEmptyDocument(ctx context.Context, datasetID, name string
 		return Document{}, fmt.Errorf("ragflow: decode document list: %w", err)
 	}
 	return docs[0], nil
+}
+
+type AddChunkRequest struct {
+	Content           string   `json:"content"`
+	ImportantKeywords []string `json:"important_keywords,omitempty"`
+	Questions         []string `json:"questions,omitempty"`
+}
+
+func (c *Client) AddChunk(ctx context.Context, datasetID, documentID, content string, keywords []string) (Chunk, error) {
+	path := "/api/v1/datasets/" + url.PathEscape(datasetID) + "/documents/" + url.PathEscape(documentID) + "/chunks"
+	payload, err := c.do(ctx, http.MethodPost, path, AddChunkRequest{Content: content, ImportantKeywords: keywords})
+	if err != nil {
+		return Chunk{}, err
+	}
+	if err := decodeCode(payload); err != nil {
+		return Chunk{}, err
+	}
+	var ar apiResponse
+	_ = json.Unmarshal(payload, &ar)
+	var wrapper struct {
+		Chunk Chunk `json:"chunk"`
+	}
+	if err := json.Unmarshal(ar.Data, &wrapper); err != nil {
+		return Chunk{}, fmt.Errorf("ragflow: decode add-chunk: %w", err)
+	}
+	return wrapper.Chunk, nil
+}
+
+func (c *Client) DeleteChunks(ctx context.Context, datasetID, documentID string, chunkIDs []string, deleteAll bool) error {
+	path := "/api/v1/datasets/" + url.PathEscape(datasetID) + "/documents/" + url.PathEscape(documentID) + "/chunks"
+	body := map[string]any{}
+	if deleteAll {
+		body["delete_all"] = true
+	} else {
+		body["chunk_ids"] = chunkIDs
+	}
+	payload, err := c.do(ctx, http.MethodDelete, path, body)
+	if err != nil {
+		return err
+	}
+	return decodeCode(payload)
+}
+
+type RetrievalRequest struct {
+	Question            string   `json:"question"`
+	DatasetIDs          []string `json:"dataset_ids,omitempty"`
+	DocumentIDs         []string `json:"document_ids,omitempty"`
+	TopK                int      `json:"top_k,omitempty"`
+	SimilarityThreshold float64  `json:"similarity_threshold,omitempty"`
+	VectorWeight        float64  `json:"vector_similarity_weight,omitempty"`
+	Keyword             bool     `json:"keyword,omitempty"`
+}
+
+type RetrievalHit struct {
+	ChunkID    string  `json:"id"`
+	Content    string  `json:"content"`
+	DocumentID string  `json:"document_id"`
+	DatasetID  string  `json:"dataset_id"`
+	Score      float64 `json:"similarity"`
+	DocName    string  `json:"docnm_kwd"`
+}
+
+func (c *Client) Retrieval(ctx context.Context, req RetrievalRequest) ([]RetrievalHit, error) {
+	payload, err := c.do(ctx, http.MethodPost, "/api/v1/retrieval", req)
+	if err != nil {
+		return nil, err
+	}
+	if err := decodeCode(payload); err != nil {
+		return nil, err
+	}
+	var ar apiResponse
+	_ = json.Unmarshal(payload, &ar)
+	var wrapper struct {
+		Chunks []RetrievalHit `json:"chunks"`
+	}
+	if err := json.Unmarshal(ar.Data, &wrapper); err != nil {
+		return nil, fmt.Errorf("ragflow: decode retrieval: %w", err)
+	}
+	return wrapper.Chunks, nil
 }
