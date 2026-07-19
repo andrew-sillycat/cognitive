@@ -124,6 +124,22 @@ func (s *BindingStore) ListByDocument(ctx context.Context, knowledgeBaseID, docu
 	return out, nil
 }
 
+// GetByRAGFlowChunkID 反查：用 RAGFlow 内部 chunk id 找回业务绑定。
+// 用于检索结果回译——RAGFlow retrieval 只返回它自己的 chunk id。
+func (s *BindingStore) GetByRAGFlowChunkID(ctx context.Context, knowledgeBaseID, ragflowChunkID string) (ChunkBinding, bool, error) {
+	var b ChunkBinding
+	err := s.db.QueryRowContext(ctx, `SELECT business_chunk_id, knowledge_base_id, document_id, ragflow_dataset_id, ragflow_document_id, ragflow_chunk_id, content_hash, created_at, updated_at
+		FROM km_chunk_bindings WHERE knowledge_base_id = ? AND ragflow_chunk_id = ?`, knowledgeBaseID, ragflowChunkID).
+		Scan(&b.BusinessChunkID, &b.KnowledgeBaseID, &b.DocumentID, &b.RAGFlowDatasetID, &b.RAGFlowDocumentID, &b.RAGFlowChunkID, &b.ContentHash, &b.CreatedAt, &b.UpdatedAt)
+	if err == sql.ErrNoRows {
+		return ChunkBinding{}, false, nil
+	}
+	if err != nil {
+		return ChunkBinding{}, false, fmt.Errorf("ragflow binding get by ragflow chunk id: %w", err)
+	}
+	return b, true, nil
+}
+
 func (s *BindingStore) GetDatasetMapping(ctx context.Context, knowledgeBaseID string) (string, bool, error) {
 	var ds string
 	err := s.db.QueryRowContext(ctx, `SELECT ragflow_dataset_id FROM km_knowledge_base_mappings WHERE knowledge_base_id = ?`, knowledgeBaseID).Scan(&ds)
