@@ -105,3 +105,39 @@ func newTestArtifactStore(t *testing.T) (PipelineArtifactStore, error) {
 	t.Helper()
 	return NewFileArtifactStoreForTest(filepath.Join(t.TempDir(), "artifacts"))
 }
+
+func TestKnowledgeRAGSinkAdapter_MissingConfigErrors(t *testing.T) {
+	store := &stubStore{}
+	artifactStore, err := newTestArtifactStore(t)
+	if err != nil {
+		t.Fatalf("artifact store: %v", err)
+	}
+	adapter := NewKnowledgeRAGSinkAdapter(store, artifactStore)
+
+	// missing knowledge_base_id entirely (key absent)
+	desc := pipeline.OperatorDescriptor{Kind: "sink", Outputs: []pipeline.PortDef{{Name: "receipt", Type: "write_receipt"}}}
+	_, err = adapter.Execute(context.Background(), pipeline.RuntimeNodeRequest{
+		RunID: "run-1", TaskID: "task-1", TenantID: "t",
+		Node: pipeline.DefinitionNode{ID: "rag-sink", Config: map[string]any{
+			"document_id": "doc:t:r",
+		}},
+		Descriptor: desc,
+		Inputs:     map[string][]pipeline.ArtifactRef{"chunks": {{URI: "artifact://pipeline/run-1/n/chunks/x", Type: "chunk_set", Digest: "sha256:x"}}},
+	})
+	if err == nil {
+		t.Fatal("expected error when knowledge_base_id is missing")
+	}
+
+	// missing document_id entirely (key absent)
+	_, err = adapter.Execute(context.Background(), pipeline.RuntimeNodeRequest{
+		RunID: "run-1", TaskID: "task-1", TenantID: "t",
+		Node: pipeline.DefinitionNode{ID: "rag-sink", Config: map[string]any{
+			"knowledge_base_id": "kb:t:ws:e",
+		}},
+		Descriptor: desc,
+		Inputs:     map[string][]pipeline.ArtifactRef{"chunks": {{URI: "artifact://pipeline/run-1/n/chunks/x", Type: "chunk_set", Digest: "sha256:x"}}},
+	})
+	if err == nil {
+		t.Fatal("expected error when document_id is missing")
+	}
+}

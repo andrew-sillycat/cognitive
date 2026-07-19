@@ -31,20 +31,29 @@ func (a *KnowledgeRAGSinkAdapter) WithArtifactStore(store PipelineArtifactStore)
 	return a
 }
 
+// configString 读取算子配置中的字符串字段；缺失或 nil 返回 ""，避免 fmt.Sprint(nil) 产生 "<nil>"。
+func configString(config map[string]any, key string) string {
+	value, ok := config[key]
+	if !ok || value == nil {
+		return ""
+	}
+	return strings.TrimSpace(fmt.Sprint(value))
+}
+
 func (a *KnowledgeRAGSinkAdapter) Execute(ctx context.Context, req pipeline.RuntimeNodeRequest) (map[string][]pipeline.ArtifactRef, error) {
-	kbID := strings.TrimSpace(fmt.Sprint(req.Node.Config["knowledge_base_id"]))
+	kbID := configString(req.Node.Config, "knowledge_base_id")
 	if kbID == "" {
 		return nil, fmt.Errorf("km sink: knowledge_base_id is required")
 	}
-	tenantID := strings.TrimSpace(fmt.Sprint(req.Node.Config["tenant_id"]))
+	tenantID := configString(req.Node.Config, "tenant_id")
 	if tenantID == "" {
 		tenantID = req.TenantID
 	}
-	documentID := strings.TrimSpace(fmt.Sprint(req.Node.Config["document_id"]))
+	documentID := configString(req.Node.Config, "document_id")
 	if documentID == "" {
 		return nil, fmt.Errorf("km sink: document_id is required")
 	}
-	artifactID := strings.TrimSpace(fmt.Sprint(req.Node.Config["artifact_id"]))
+	artifactID := configString(req.Node.Config, "artifact_id")
 
 	chunkArtifacts := req.Inputs["chunks"]
 	if len(chunkArtifacts) == 0 {
@@ -53,12 +62,12 @@ func (a *KnowledgeRAGSinkAdapter) Execute(ctx context.Context, req pipeline.Runt
 	cfg := RecordConfig{
 		KnowledgeBaseID: kbID,
 		TenantID:        tenantID,
-		WorkspaceID:     strings.TrimSpace(fmt.Sprint(req.Node.Config["workspace_id"])),
+		WorkspaceID:     configString(req.Node.Config, "workspace_id"),
 		DocumentID:      documentID,
 		ArtifactID:      artifactID,
-		Classification:  strings.TrimSpace(fmt.Sprint(req.Node.Config["classification"])),
-		AssertionLevel:  strings.TrimSpace(fmt.Sprint(req.Node.Config["assertion_level"])),
-		ReviewState:     strings.TrimSpace(fmt.Sprint(req.Node.Config["review_state"])),
+		Classification:  configString(req.Node.Config, "classification"),
+		AssertionLevel:  configString(req.Node.Config, "assertion_level"),
+		ReviewState:     configString(req.Node.Config, "review_state"),
 	}
 	cfg.LinkedObjectRefs = stringSliceConfig(req.Node.Config["linked_object_refs"])
 	cfg.PeriodRefs = stringSliceConfig(req.Node.Config["period_refs"])
@@ -77,7 +86,7 @@ func (a *KnowledgeRAGSinkAdapter) Execute(ctx context.Context, req pipeline.Runt
 			records = append(records, rec)
 		}
 	}
-	kbName := strings.TrimSpace(fmt.Sprint(req.Node.Config["knowledge_base_name"]))
+	kbName := configString(req.Node.Config, "knowledge_base_name")
 	if kbName == "" {
 		kbName = kbID
 	}
