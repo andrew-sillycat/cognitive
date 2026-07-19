@@ -404,6 +404,11 @@ func main() {
 			WithPipelineSampleRunStore(pipelineDraftStore).
 			WithPipelineProductionRunStore(pipelineDraftStore)
 	}
+	if backfillStore, err := cognitive.NewSQLPipelineBackfillStore(ctx, db, backend.kind()); err != nil {
+		log.Printf("warning: pipeline backfill store init failed, falling back to in-memory: %v", err)
+	} else {
+		ingestService.WithPipelineBackfillStore(backfillStore)
+	}
 
 	// 数据源注册表：mysql/sqlite 各用同接口实现；SeedDucha 在 sqlite 下走 SQLiteDataSupplyStore（已修 NOW()→datetime('now')）。
 	var dataSupplyStore cognitive.DataSupplyStore
@@ -578,11 +583,15 @@ func main() {
 	}
 	// 注入 artifact store 到 km sink adapter，使其能读写 chunk/receipt 制品。
 	if kmRegistry != nil {
-		if resolved, found := kmRegistry.ResolveRuntimeAdapter("runtime://pipeline/knowledge-rag-sink@1"); found {
-			if adapter, ok := resolved.(*km.KnowledgeRAGSinkAdapter); ok {
-				adapter.WithArtifactStore(pipelineArtifactStore)
-			}
+		resolved, found := kmRegistry.ResolveRuntimeAdapter("runtime://pipeline/knowledge-rag-sink@1")
+		if !found {
+			log.Fatalf("cognitive-server: cognitive-km registry missing sink.knowledge-rag@1 adapter")
 		}
+		adapter, ok := resolved.(*km.KnowledgeRAGSinkAdapter)
+		if !ok {
+			log.Fatalf("cognitive-server: cognitive-km sink adapter has unexpected type %T", resolved)
+		}
+		adapter.WithArtifactStore(pipelineArtifactStore)
 	}
 	ingestService.WithPipelineRuntimeAdapters(pipeline.ChainRuntimeAdapterRegistries(pipelineRuntime, documentRuntime, kmRegistry)).
 		WithPipelineSampleExecutors(cognitive.NewDocumentPipelineSampleExecutors(documentParser, documentOCR, documentExtractor)).
