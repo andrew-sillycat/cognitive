@@ -120,17 +120,7 @@ func (s *Store) Search(ctx context.Context, req km.SearchRequest) ([]km.Evidence
 		return nil, err
 	}
 	if !ok || dsID == "" {
-		// Lazy-ensure: matches UpsertEvidence's contract — any caller that hits
-		// Search before explicit EnsureKnowledgeBase still gets an empty dataset
-		// mapped (and an empty result list back).
-		ds, err := s.client.CreateDataset(ctx, req.KnowledgeBaseID, "naive")
-		if err != nil {
-			return nil, fmt.Errorf("ragflow store: ensure kb: %w", err)
-		}
-		dsID = ds.ID
-		if err := s.bindings.PutDatasetMapping(ctx, req.KnowledgeBaseID, dsID); err != nil {
-			return nil, err
-		}
+		return nil, fmt.Errorf("ragflow store: knowledge base %q not ensured", req.KnowledgeBaseID)
 	}
 	rr := RetrievalRequest{
 		Question: req.Query, DatasetIDs: []string{dsID}, TopK: req.TopK, VectorWeight: req.VectorWeight, Keyword: true,

@@ -4,10 +4,11 @@ import (
 	"context"
 	"database/sql"
 	"encoding/json"
-	"io"
 	"net/http"
 	"net/http/httptest"
 	"path/filepath"
+	"strconv"
+	"strings"
 	"sync"
 	"testing"
 
@@ -40,7 +41,7 @@ func (f *fakeRAGFlow) handler() http.Handler {
 			id, ok := f.datasets[body["name"]]
 			if !ok {
 				f.dsCounter++
-				id = "ds-" + itoa(f.dsCounter)
+				id = "ds-" + strconv.Itoa(f.dsCounter)
 				f.datasets[body["name"]] = id
 			}
 			f.mu.Unlock()
@@ -57,16 +58,16 @@ func (f *fakeRAGFlow) handler() http.Handler {
 			_ = json.NewDecoder(r.Body).Decode(&body)
 			f.mu.Lock()
 			f.docCounter++
-			docID := "doc-" + itoa(f.docCounter)
+			docID := "doc-" + strconv.Itoa(f.docCounter)
 			f.docs[body["name"]] = docID
 			f.mu.Unlock()
 			writeJSON(w, map[string]any{"code": 0, "data": []map[string]string{{"id": docID, "name": body["name"]}}})
-		case r.Method == http.MethodPost && contains(path, "/chunks"):
+		case r.Method == http.MethodPost && strings.Contains(path, "/chunks"):
 			var body map[string]any
 			_ = json.NewDecoder(r.Body).Decode(&body)
 			f.mu.Lock()
 			f.chkCounter++
-			chkID := "chk-" + itoa(f.chkCounter)
+			chkID := "chk-" + strconv.Itoa(f.chkCounter)
 			content, _ := body["content"].(string)
 			f.chunks[content] = chkID
 			f.mu.Unlock()
@@ -93,17 +94,6 @@ func (f *fakeRAGFlow) handler() http.Handler {
 func writeJSON(w http.ResponseWriter, v any) {
 	w.Header().Set("Content-Type", "application/json")
 	_ = json.NewEncoder(w).Encode(v)
-}
-
-func itoa(n int) string { return string(rune('0' + n)) }
-
-func contains(s, sub string) bool {
-	for i := 0; i+len(sub) <= len(s); i++ {
-		if s[i:i+len(sub)] == sub {
-			return true
-		}
-	}
-	return false
 }
 
 func newTestStore(t *testing.T) (*Store, *fakeRAGFlow) {
@@ -166,6 +156,9 @@ func TestStore_UpsertEvidence_WritesChunksAndBindings(t *testing.T) {
 func TestStore_Search_ReturnsBusinessCitation(t *testing.T) {
 	store, _ := newTestStore(t)
 	ctx := context.Background()
+	if err := store.EnsureKnowledgeBase(ctx, "kb:t:ws:e", "economic-analysis"); err != nil {
+		t.Fatalf("ensure kb: %v", err)
+	}
 	_, _ = store.UpsertEvidence(ctx, []km.EvidenceRecord{{
 		KnowledgeBaseID: "kb:t:ws:e", DocumentID: "doc:t:report-2025-03", ChunkID: "chunk-a",
 		Content: "金融业改善", ContentHash: "sha256:1",
@@ -197,5 +190,3 @@ func TestStore_DeleteByDocument_RemovesChunks(t *testing.T) {
 		t.Fatalf("delete: %v", err)
 	}
 }
-
-var _ = io.Discard
