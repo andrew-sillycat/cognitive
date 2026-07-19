@@ -38,6 +38,17 @@ services:
     volumes:
       - minio_data:/data
 
+  # cognitive-km 的 RAGFlow 后端入口（仅端口记录；不可独立运行）。
+  # RAGFlow 自带 Elasticsearch + MySQL + Redis + MinIO，需用官方 compose 独立部署。
+  # 默认不启动；真实部署见 docker/ragflow/README.md。
+  ragflow:
+    profiles: ["ragflow"]
+    image: infiniflow/ragflow:v0.26.4
+    ports:
+      - "9380:80"
+    environment:
+      DOC_ENGINE: elasticsearch
+
 volumes:
   mysql_data:
   minio_data:
