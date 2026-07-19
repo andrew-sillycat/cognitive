@@ -51,10 +51,12 @@ func TestBindingStore_ListByDocument(t *testing.T) {
 	store := newTestBindingStore(t)
 	ctx := context.Background()
 	for i, cid := range []string{"chunk-a", "chunk-b", "chunk-c"} {
-		_ = store.Upsert(ctx, ChunkBinding{
+		if err := store.Upsert(ctx, ChunkBinding{
 			BusinessChunkID: cid, RAGFlowDatasetID: "ds-1", RAGFlowDocumentID: "doc-1", RAGFlowChunkID: "chk-" + cid,
 			KnowledgeBaseID: "kb:t:ws:e", DocumentID: "doc:t:report", ContentHash: "sha256:" + string(rune('a'+i)),
-		})
+		}); err != nil {
+			t.Fatalf("upsert %s: %v", cid, err)
+		}
 	}
 	bindings, err := store.ListByDocument(ctx, "kb:t:ws:e", "doc:t:report")
 	if err != nil {

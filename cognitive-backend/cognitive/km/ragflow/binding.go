@@ -65,11 +65,14 @@ func (s *BindingStore) migrate(ctx context.Context) error {
 		ragflow_dataset_id TEXT NOT NULL,
 		created_at         TEXT NOT NULL
 	)`)
-	return err
+	if err != nil {
+		return fmt.Errorf("ragflow knowledge base mapping migrate: %w", err)
+	}
+	return nil
 }
 
 func (s *BindingStore) Upsert(ctx context.Context, b ChunkBinding) error {
-	now := time.Now().UTC().Format(time.RFC3339)
+	now := time.Now().UTC().Format(time.RFC3339Nano)
 	_, err := s.db.ExecContext(ctx, `INSERT INTO km_chunk_bindings
 		(business_chunk_id, knowledge_base_id, document_id, ragflow_dataset_id, ragflow_document_id, ragflow_chunk_id, content_hash, created_at, updated_at)
 		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
@@ -80,7 +83,10 @@ func (s *BindingStore) Upsert(ctx context.Context, b ChunkBinding) error {
 			content_hash=excluded.content_hash,
 			updated_at=excluded.updated_at`,
 		b.BusinessChunkID, b.KnowledgeBaseID, b.DocumentID, b.RAGFlowDatasetID, b.RAGFlowDocumentID, b.RAGFlowChunkID, b.ContentHash, now, now)
-	return err
+	if err != nil {
+		return fmt.Errorf("ragflow binding upsert: %w", err)
+	}
+	return nil
 }
 
 func (s *BindingStore) GetByBusiness(ctx context.Context, knowledgeBaseID, businessChunkID string) (ChunkBinding, bool, error) {
@@ -92,7 +98,7 @@ func (s *BindingStore) GetByBusiness(ctx context.Context, knowledgeBaseID, busin
 		return ChunkBinding{}, false, nil
 	}
 	if err != nil {
-		return ChunkBinding{}, false, err
+		return ChunkBinding{}, false, fmt.Errorf("ragflow binding get by business: %w", err)
 	}
 	return b, true, nil
 }
@@ -101,18 +107,21 @@ func (s *BindingStore) ListByDocument(ctx context.Context, knowledgeBaseID, docu
 	rows, err := s.db.QueryContext(ctx, `SELECT business_chunk_id, knowledge_base_id, document_id, ragflow_dataset_id, ragflow_document_id, ragflow_chunk_id, content_hash, created_at, updated_at
 		FROM km_chunk_bindings WHERE knowledge_base_id = ? AND document_id = ?`, knowledgeBaseID, documentID)
 	if err != nil {
-		return nil, err
+		return nil, fmt.Errorf("ragflow binding list by document: %w", err)
 	}
 	defer rows.Close()
 	var out []ChunkBinding
 	for rows.Next() {
 		var b ChunkBinding
 		if err := rows.Scan(&b.BusinessChunkID, &b.KnowledgeBaseID, &b.DocumentID, &b.RAGFlowDatasetID, &b.RAGFlowDocumentID, &b.RAGFlowChunkID, &b.ContentHash, &b.CreatedAt, &b.UpdatedAt); err != nil {
-			return nil, err
+			return nil, fmt.Errorf("ragflow binding list by document: %w", err)
 		}
 		out = append(out, b)
 	}
-	return out, rows.Err()
+	if err := rows.Err(); err != nil {
+		return nil, fmt.Errorf("ragflow binding list by document: %w", err)
+	}
+	return out, nil
 }
 
 func (s *BindingStore) GetDatasetMapping(ctx context.Context, knowledgeBaseID string) (string, bool, error) {
@@ -121,14 +130,20 @@ func (s *BindingStore) GetDatasetMapping(ctx context.Context, knowledgeBaseID st
 	if err == sql.ErrNoRows {
 		return "", false, nil
 	}
-	return ds, err == nil, err
+	if err != nil {
+		return "", false, fmt.Errorf("ragflow binding get dataset mapping: %w", err)
+	}
+	return ds, true, nil
 }
 
 func (s *BindingStore) PutDatasetMapping(ctx context.Context, knowledgeBaseID, ragflowDatasetID string) error {
-	now := time.Now().UTC().Format(time.RFC3339)
+	now := time.Now().UTC().Format(time.RFC3339Nano)
 	_, err := s.db.ExecContext(ctx, `INSERT INTO km_knowledge_base_mappings (knowledge_base_id, ragflow_dataset_id, created_at) VALUES (?, ?, ?)
 		ON CONFLICT(knowledge_base_id) DO UPDATE SET ragflow_dataset_id=excluded.ragflow_dataset_id`, knowledgeBaseID, ragflowDatasetID, now)
-	return err
+	if err != nil {
+		return fmt.Errorf("ragflow binding put dataset mapping: %w", err)
+	}
+	return nil
 }
 
 func (s *BindingStore) GetDocumentMapping(ctx context.Context, knowledgeBaseID, documentID string) (string, string, error) {
@@ -138,15 +153,18 @@ func (s *BindingStore) GetDocumentMapping(ctx context.Context, knowledgeBaseID, 
 		return "", "", nil
 	}
 	if err != nil {
-		return "", "", err
+		return "", "", fmt.Errorf("ragflow binding get document mapping: %w", err)
 	}
 	return ds, doc, nil
 }
 
 func (s *BindingStore) PutDocumentMapping(ctx context.Context, knowledgeBaseID, documentID, ragflowDatasetID, ragflowDocumentID string) error {
-	now := time.Now().UTC().Format(time.RFC3339)
+	now := time.Now().UTC().Format(time.RFC3339Nano)
 	_, err := s.db.ExecContext(ctx, `INSERT INTO km_document_mappings (knowledge_base_id, document_id, ragflow_dataset_id, ragflow_document_id, created_at) VALUES (?, ?, ?, ?, ?)
 		ON CONFLICT(knowledge_base_id, document_id) DO UPDATE SET ragflow_dataset_id=excluded.ragflow_dataset_id, ragflow_document_id=excluded.ragflow_document_id`,
 		knowledgeBaseID, documentID, ragflowDatasetID, ragflowDocumentID, now)
-	return err
+	if err != nil {
+		return fmt.Errorf("ragflow binding put document mapping: %w", err)
+	}
+	return nil
 }
