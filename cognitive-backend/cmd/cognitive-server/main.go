@@ -25,6 +25,7 @@ import (
 
 	"dintal.io/harvest/cognitive"
 	datasupplyinfra "dintal.io/harvest/cognitive/datasupply/infrastructure"
+	"dintal.io/harvest/cognitive/km"
 	"dintal.io/harvest/cognitive/mcp"
 	"dintal.io/harvest/cognitive/recommend"
 	"dintal.io/harvest/cognitive/transport"
@@ -34,45 +35,62 @@ import (
 	"dintal.io/harvest/internal/demo/provider"
 	"dintal.io/harvest/jobcenter"
 	"dintal.io/harvest/observability/agentops"
+	"dintal.io/harvest/pipeline"
 	"dintal.io/harvest/reasoning"
 	"dintal.io/harvest/skill"
+	"dintal.io/harvest/sopdiscovery"
 	"dintal.io/ontology/loader"
 	"dintal.io/ontology/oag"
 	"dintal.io/ontology/schema"
 	graphsync "dintal.io/ontology/store/graph"
 	memgraphstore "dintal.io/ontology/store/graph/memgraph"
 	mysqlstore "dintal.io/ontology/store/mysql"
+	sqlitestore "dintal.io/ontology/store/sqlite"
 
 	_ "modernc.org/sqlite"
 )
 
 const (
-	defaultDSN         = "ontology:ontology@tcp(127.0.0.1:3306)/dintal-ontology?parseTime=true"
-	defaultModelPack   = "model_packs/futian-oa-drafting-v0.2"
-	defaultListenAddr  = ":9902"
-	defaultLLMConfig   = "config.yaml"
-	defaultSQLiteDSN   = "file:dintal-ontology.sqlite?_pragma=foreign_keys(1)&_pragma=busy_timeout(5000)"
-	envDSN             = "HARVEST_MYSQL_DSN"
-	envListenAddr      = "HARVEST_LISTEN_ADDR"
-	envModelPack       = "HARVEST_MODEL_PACK"
-	envLLMConfig       = "HARVEST_LLM_CONFIG"
-	envAgentopsBaseURL = "HARVEST_AGENTOPS_BASE_URL"
-	envAgentopsPubKey  = "HARVEST_AGENTOPS_PUBLIC_KEY"
-	envAgentopsSecKey  = "HARVEST_AGENTOPS_SECRET_KEY"
-	envStore           = "HARVEST_STORE"             // mysql | sqlite
-	envMCPSecret       = "HARVEST_MCP_BEARER_SECRET" // MCP 共享 bearer；空则 /mcp fail-closed
-	envMCPTenant       = "HARVEST_MCP_TENANT"        // MCP 单租户部署的租户 id
-	envSQLiteDSN       = "HARVEST_SQLITE_DSN"
+	defaultDSN                  = "ontology:ontology@tcp(127.0.0.1:3306)/dintal-ontology?parseTime=true"
+	defaultModelPack            = "model_packs/futian-oa-drafting-v0.2"
+	defaultListenAddr           = ":9902"
+	defaultLLMConfig            = "config.yaml"
+	defaultSQLiteDSN            = "file:dintal-ontology.sqlite?_pragma=foreign_keys(1)&_pragma=busy_timeout(5000)"
+	envDSN                      = "HARVEST_MYSQL_DSN"
+	envListenAddr               = "HARVEST_LISTEN_ADDR"
+	envModelPack                = "HARVEST_MODEL_PACK"
+	envLLMConfig                = "HARVEST_LLM_CONFIG"
+	envAgentopsBaseURL          = "HARVEST_AGENTOPS_BASE_URL"
+	envAgentopsPubKey           = "HARVEST_AGENTOPS_PUBLIC_KEY"
+	envAgentopsSecKey           = "HARVEST_AGENTOPS_SECRET_KEY"
+	envStore                    = "HARVEST_STORE"             // mysql | sqlite
+	envMCPSecret                = "HARVEST_MCP_BEARER_SECRET" // MCP 共享 bearer；空则 /mcp fail-closed
+	envMCPTenant                = "HARVEST_MCP_TENANT"        // MCP 单租户部署的租户 id
+	envSQLiteDSN                = "HARVEST_SQLITE_DSN"
+	envOperatorPacks            = "HARVEST_OPERATOR_PACKS"
+	envPipelineArtifacts        = "HARVEST_PIPELINE_ARTIFACTS"
+	envDocumentExtractor        = "HARVEST_DOCUMENT_EXTRACTOR"
+	envDocumentExtractorCommand = "HARVEST_DOCUMENT_EXTRACTOR_COMMAND"
+	envDocumentParserCommand    = "HARVEST_DOCUMENT_PARSER_COMMAND"
+	envDocumentOCRCommand       = "HARVEST_DOCUMENT_OCR_COMMAND"
+	envDocumentProviderWorkDir  = "HARVEST_DOCUMENT_PROVIDER_WORKDIR"
 )
 
 func main() {
 	dsn := flag.String("dsn", envOr(envDSN, defaultDSN), "MySQL DSN, env "+envDSN)
 	addr := flag.String("addr", envOr(envListenAddr, defaultListenAddr), "Listen address, env "+envListenAddr)
-	modelPack := flag.String("model-pack", envOr(envModelPack, defaultModelPack), "Path to model_pack ontology.yaml, env "+envModelPack)
+	modelPack := flag.String("model-pack", envOr(envModelPack, defaultModelPack), "Path to model_pack, ontology.yaml, or declarative solution directory, env "+envModelPack)
 	llmConfig := flag.String("llm-config", envOr(envLLMConfig, defaultLLMConfig), "Path to LLM config.yaml, env "+envLLMConfig)
 	migrate := flag.Bool("migrate", true, "Run DB DDL migrations on startup")
 	storeKind := flag.String("store", envOr(envStore, "mysql"), "Storage backend: mysql|sqlite (sqlite for local T-025 testing without MySQL), env "+envStore)
 	sqliteDSN := flag.String("sqlite-dsn", envOr(envSQLiteDSN, defaultSQLiteDSN), "SQLite DSN when --store=sqlite, env "+envSQLiteDSN)
+	operatorPacks := flag.String("operator-packs", envOr(envOperatorPacks, "operator_packs"), "Path to declarative pipeline operator packs, env "+envOperatorPacks)
+	pipelineArtifacts := flag.String("pipeline-artifacts", envOr(envPipelineArtifacts, "pipeline_artifacts"), "Path to immutable pipeline row artifacts, env "+envPipelineArtifacts)
+	documentExtractorMode := flag.String("document-extractor", envOr(envDocumentExtractor, "auto"), "Document extraction runtime: auto|disabled|command|chat, env "+envDocumentExtractor)
+	documentExtractorCommand := flag.String("document-extractor-command", envOr(envDocumentExtractorCommand, ""), "Schema-bound candidate extractor command; empty auto-detects local provider, env "+envDocumentExtractorCommand)
+	documentParserCommand := flag.String("document-parser-command", envOr(envDocumentParserCommand, ""), "MinerU-compatible document parser command; empty auto-detects local provider, env "+envDocumentParserCommand)
+	documentOCRCommand := flag.String("document-ocr-command", envOr(envDocumentOCRCommand, ""), "PaddleOCR-compatible OCR command; empty auto-detects local provider, env "+envDocumentOCRCommand)
+	documentProviderWorkDir := flag.String("document-provider-workdir", envOr(envDocumentProviderWorkDir, ""), "Private document provider staging directory, env "+envDocumentProviderWorkDir)
 	agentopsBaseURL := flag.String("agentops-base-url", envOr(envAgentopsBaseURL, ""), "agentops/Langfuse base URL, empty disables upload, env "+envAgentopsBaseURL)
 	agentopsPubKey := flag.String("agentops-public-key", envOr(envAgentopsPubKey, ""), "agentops public key, env "+envAgentopsPubKey)
 	agentopsSecKey := flag.String("agentops-secret-key", envOr(envAgentopsSecKey, ""), "agentops secret key, env "+envAgentopsSecKey)
@@ -104,6 +122,13 @@ func main() {
 	model, err := loadModel(*modelPack)
 	if err != nil {
 		log.Fatalf("cognitive-server: load model_pack %s: %v", *modelPack, err)
+	}
+	solutionPipelineTemplates, err := pipeline.LoadSolutionDefinitionTemplates(*modelPack)
+	if err != nil {
+		log.Fatalf("cognitive-server: load solution pipeline templates %s: %v", *modelPack, err)
+	}
+	if len(solutionPipelineTemplates) > 0 {
+		log.Printf("Solution Pipeline Registry loaded (%d templates)", len(solutionPipelineTemplates))
 	}
 
 	// 同步本体定义（含 bound_mappings）到 L0 表（幂等 UPSERT）
@@ -175,10 +200,26 @@ func main() {
 	} else if skillEngine.PackCount() > 0 {
 		// 注入 triggers 到同义词索引
 		for id, pack := range skillEngine.Packs() {
+			if pack.Runtime.Invocation == "explicit" {
+				continue
+			}
 			synonymIndex.AddSkillTriggers(id, pack.Triggers)
 		}
 		synonymIndex.CompileIfDirty()
 		log.Printf("SkillEngine loaded (%d packs)", skillEngine.PackCount())
+	}
+
+	// Operator Registry：平台内置契约 + 显式声明的 API/MCP/Skill 扩展。
+	// YAML 只声明可见契约，运行代码仍需由宿主注入，不能靠配置获得执行权限。
+	operatorRegistry := pipeline.OperatorRegistry(pipeline.BuiltinOperatorRegistry())
+	operatorPackDir := resolveRuntimeDir(*operatorPacks)
+	if extensionRegistry, err := pipeline.LoadOperatorPacks(operatorPackDir); err != nil {
+		log.Printf("warning: load operator_packs from %s: %v", operatorPackDir, err)
+	} else if composed, err := pipeline.ComposeOperatorRegistries(operatorRegistry, extensionRegistry); err != nil {
+		log.Printf("warning: compose operator registry: %v (extensions disabled)", err)
+	} else {
+		operatorRegistry = composed
+		log.Printf("Operator Registry loaded (%d descriptors)", len(operatorRegistry.List()))
 	}
 
 	// 加载 LLM 配置，接入 L2 语义匹配 + L3 LLM 意图理解
@@ -223,6 +264,18 @@ func main() {
 			MaxTokens: llmCfg.LLM.MaxTokens,
 		}
 		log.Printf("Chat fallback enabled (model=%s)", llmCfg.LLM.Model)
+	}
+	if chatClient != nil {
+		structuredModel := sopdiscovery.ChatStructuredModel{Client: chatClient}
+		discoveryService := sopdiscovery.NewService(
+			sopdiscovery.ModelEvidenceExtractor{Model: structuredModel},
+			sopdiscovery.ModelProcedureSynthesizer{Model: structuredModel},
+		)
+		if err := skillEngine.RegisterNativeHandler(sopdiscovery.NativeHandlerName, sopdiscovery.SkillHandler{Service: discoveryService}); err != nil {
+			log.Printf("warning: register SOP discovery Skill handler: %v", err)
+		} else {
+			log.Printf("SOP discovery Skill handler registered")
+		}
 	}
 
 	engine := reasoning.NewEngine(reasoning.EngineConfig{
@@ -336,7 +389,21 @@ func main() {
 
 	// 知识入图（T-023）：inbox 本地目录（Phase 1，真实 OBS 待 adapter）。
 	ingestInboxDir := envOr("HARVEST_INGEST_INBOX", "")
-	ingestService := cognitive.NewIngestService(snap, cognitive.NewMemIngestTaskStore(), proposalStore, ingestInboxDir)
+	ingestTasks, err := cognitive.NewSQLIngestTaskStore(ctx, db, backend.kind())
+	if err != nil {
+		log.Fatalf("cognitive-server: initialize ingest task store: %v", err)
+	}
+	ingestService := cognitive.NewIngestService(snap, ingestTasks, proposalStore, ingestInboxDir).
+		WithPipelineOperatorRegistry(operatorRegistry).
+		WithPipelineDefinitionTemplates(solutionPipelineTemplates)
+	if pipelineDraftStore, err := cognitive.NewSQLPipelineDefinitionStore(ctx, db, backend.kind()); err != nil {
+		log.Printf("warning: pipeline definition store init failed, falling back to in-memory: %v", err)
+	} else {
+		ingestService.WithPipelineDefinitionStore(pipelineDraftStore).
+			WithPipelineVersionStore(pipelineDraftStore).
+			WithPipelineSampleRunStore(pipelineDraftStore).
+			WithPipelineProductionRunStore(pipelineDraftStore)
+	}
 
 	// 数据源注册表：mysql/sqlite 各用同接口实现；SeedDucha 在 sqlite 下走 SQLiteDataSupplyStore（已修 NOW()→datetime('now')）。
 	var dataSupplyStore cognitive.DataSupplyStore
@@ -409,6 +476,122 @@ func main() {
 	// 通用 CRUD Gateway — 所有写入操作的统一入口
 	gatewayStore := cognitive.NewRegistryGatewayAdapter(regStore)
 	objectGateway := cognitive.NewObjectGateway(snap, gatewayStore)
+	if backend.kind() == "sqlite" {
+		objectGateway.SetProvenanceRecorder(sqlitestore.NewProvenanceStore(db))
+	} else {
+		objectGateway.SetProvenanceRecorder(mysqlstore.NewProvenanceStore(db))
+	}
+	pipelineArtifactStore, err := cognitive.NewFilePipelineArtifactStore(*pipelineArtifacts)
+	if err != nil {
+		log.Fatalf("cognitive-server: initialize pipeline artifact store: %v", err)
+	}
+	pipelineRuntime, err := cognitive.NewStructuredPipelineRuntimeAdapters(pipelineArtifactStore, ingestTasks, snap, objectGateway, 0)
+	if err != nil {
+		log.Fatalf("cognitive-server: initialize pipeline runtime adapters: %v", err)
+	}
+	var documentExtractor cognitive.PipelineDocumentExtractor
+	extractorCommand := resolveOptionalProviderCommand(*documentExtractorCommand, filepath.Join("doc-providers", "schema-extractor", "run"))
+	switch strings.ToLower(strings.TrimSpace(*documentExtractorMode)) {
+	case "disabled":
+		log.Printf("cognitive-server: document model extraction disabled; DOCX/text parsing and chunking remain available")
+	case "", "auto":
+		if extractorCommand == "" {
+			log.Printf("cognitive-server: schema-bound document extraction unavailable; parsing and chunking remain available")
+			break
+		}
+		provider, providerErr := cognitive.NewCommandDocumentExtractor(extractorCommand, *documentProviderWorkDir, snap)
+		if providerErr != nil {
+			log.Fatalf("cognitive-server: initialize document candidate extractor: %v", providerErr)
+		}
+		documentExtractor = provider
+		log.Printf("cognitive-server: schema-bound document candidate extractor enabled (%s)", extractorCommand)
+	case "command":
+		if extractorCommand == "" {
+			log.Fatalf("cognitive-server: document-extractor=command requires --document-extractor-command or a local provider")
+		}
+		provider, providerErr := cognitive.NewCommandDocumentExtractor(extractorCommand, *documentProviderWorkDir, snap)
+		if providerErr != nil {
+			log.Fatalf("cognitive-server: initialize document candidate extractor: %v", providerErr)
+		}
+		documentExtractor = provider
+		log.Printf("cognitive-server: schema-bound document candidate extractor enabled (%s)", extractorCommand)
+	case "chat":
+		if chatClient == nil {
+			log.Fatalf("cognitive-server: document-extractor=chat requires an approved chat provider")
+		}
+		documentExtractor = cognitive.NewSchemaBoundChatDocumentExtractor(chatClient, snap)
+	default:
+		log.Fatalf("cognitive-server: unsupported document extractor mode %q", *documentExtractorMode)
+	}
+	if documentExtractor != nil {
+		ingestService.WithPipelineOperatorAvailability("document.extract@1", cognitive.PipelineOperatorAvailability{
+			State: "ready", RuntimeAvailable: true, SampleAvailable: true,
+			Note: "Schema-bound 候选抽取 Provider 已装配；结果保留证据并进入人工确认门禁",
+		})
+	}
+	parserCommand := resolveOptionalProviderCommand(*documentParserCommand, filepath.Join("doc-providers", "mineru", "run"))
+	ocrCommand := resolveOptionalProviderCommand(*documentOCRCommand, filepath.Join("doc-providers", "paddleocr", "run"))
+	var documentParser cognitive.PipelineDocumentParser
+	if parserCommand != "" {
+		provider, providerErr := cognitive.NewCommandDocumentParser(parserCommand, *documentProviderWorkDir)
+		if providerErr != nil {
+			log.Fatalf("cognitive-server: initialize document parser provider: %v", providerErr)
+		}
+		documentParser = provider
+		ingestService.WithPipelineOperatorAvailability("document.parse@1", cognitive.PipelineOperatorAvailability{
+			State: "ready", RuntimeAvailable: true, SampleAvailable: true,
+			Note: "MinerU 文档解析 Provider 已装配；支持 PDF 原生文本、版面与表格结构",
+		})
+		log.Printf("cognitive-server: document parser provider enabled (%s)", parserCommand)
+	} else {
+		log.Printf("cognitive-server: PDF/PPTX parser provider unavailable; TXT/Markdown/DOCX remain available")
+	}
+	var documentOCR cognitive.PipelineDocumentOCR
+	if ocrCommand != "" {
+		provider, providerErr := cognitive.NewCommandDocumentOCR(ocrCommand, *documentProviderWorkDir)
+		if providerErr != nil {
+			log.Fatalf("cognitive-server: initialize document OCR provider: %v", providerErr)
+		}
+		documentOCR = provider
+		ingestService.WithPipelineOperatorAvailability("document.ocr@1", cognitive.PipelineOperatorAvailability{
+			State: "ready", RuntimeAvailable: true, SampleAvailable: true,
+			Note: "PaddleOCR Provider 已装配（CPU）；默认仅处理缺失文本的图像，可配置强制复核",
+		})
+		log.Printf("cognitive-server: document OCR provider enabled (%s, CPU)", ocrCommand)
+	} else {
+		log.Printf("cognitive-server: scanned-page OCR provider unavailable")
+	}
+	documentRuntime, err := cognitive.NewDocumentPipelineRuntimeAdapters(pipelineArtifactStore, ingestTasks, documentParser, documentOCR, documentExtractor, 0)
+	if err != nil {
+		log.Fatalf("cognitive-server: initialize document pipeline runtime adapters: %v", err)
+	}
+	// cognitive-km 证据检索 sink（RAGFlow 后端，可选）。disabled 时 kmRegistry 为 nil，
+	// sink.knowledge-rag@1 不可运行，但进程其余功能不受影响。
+	kmRegistry, err := buildKnowledgeRAGRegistry(ctx, kmRuntimeConfig{
+		Backend:        envOr("HARVEST_KM_BACKEND", "disabled"),
+		RagflowBaseURL: envOr("HARVEST_KM_RAGFLOW_BASE_URL", "http://127.0.0.1:9380"),
+		RagflowAPIKey:  envOr("HARVEST_KM_RAGFLOW_API_KEY", ""),
+		BindingDBPath:  envOr("HARVEST_KM_BINDING_DSN", filepath.Join(*pipelineArtifacts, "km_bindings.db")),
+	})
+	if err != nil {
+		log.Fatalf("cognitive-server: initialize cognitive-km: %v", err)
+	}
+	// 注入 artifact store 到 km sink adapter，使其能读写 chunk/receipt 制品。
+	if kmRegistry != nil {
+		if resolved, found := kmRegistry.ResolveRuntimeAdapter("runtime://pipeline/knowledge-rag-sink@1"); found {
+			if adapter, ok := resolved.(*km.KnowledgeRAGSinkAdapter); ok {
+				adapter.WithArtifactStore(pipelineArtifactStore)
+			}
+		}
+	}
+	ingestService.WithPipelineRuntimeAdapters(pipeline.ChainRuntimeAdapterRegistries(pipelineRuntime, documentRuntime, kmRegistry)).
+		WithPipelineSampleExecutors(cognitive.NewDocumentPipelineSampleExecutors(documentParser, documentOCR, documentExtractor)).
+		WithPipelineArtifactStore(pipelineArtifactStore)
+	if recovered, err := ingestService.RecoverPipelineProductionRuns(ctx); err != nil {
+		log.Fatalf("cognitive-server: recover pipeline production runs: %v", err)
+	} else if recovered > 0 {
+		log.Printf("cognitive-server: resumed %d interrupted pipeline production runs", recovered)
+	}
 
 	// 知识溯源 — 双追溯。knowledge 从快照+provenance 派生，reasoning 从内存 trace store seed。
 	// 回填 reasoning lookup，让 knowledge 详情能反查 linked_trace_refs（红线 R4 双向穿透）。
@@ -474,7 +657,7 @@ func main() {
 		Vocabulary:         vocabularyService,
 		ObjectGateway:      objectGateway,
 		Workspace:          workspaceService,
-		KnowledgeEvolution: cognitive.NewKnowledgeEvolutionService(),
+		KnowledgeEvolution: cognitive.NewKnowledgeEvolutionService(ingestService),
 		Evidence:           cognitive.NewEvidenceService(&evidenceStoreAdapter{db: db}),
 		Snapshot:           snap,
 		ModelDomain:        model.Domain,
@@ -573,13 +756,62 @@ func envOr(key, fallback string) string {
 	return fallback
 }
 
-// loadModel 自动适配单文件 ontology.yaml 和多文件 model_pack 目录两种形态。
+func resolveRuntimeDir(configured string) string {
+	configured = strings.TrimSpace(configured)
+	if configured == "" || filepath.IsAbs(configured) {
+		return configured
+	}
+	if info, err := os.Stat(configured); err == nil && info.IsDir() {
+		return configured
+	}
+	return filepath.Join(filepath.Dir(os.Args[0]), configured)
+}
+
+// resolveOptionalProviderCommand honors an explicit production command and
+// otherwise finds the repository-local wrapper from either the repository root,
+// cognitive-backend, or the installed server binary directory. Auto-detection
+// returns an absolute executable path so later working-directory changes cannot
+// redirect provider execution.
+func resolveOptionalProviderCommand(configured, relative string) string {
+	if configured = strings.TrimSpace(configured); configured != "" {
+		return configured
+	}
+	candidates := []string{
+		relative,
+		filepath.Join("..", relative),
+		filepath.Join(filepath.Dir(os.Args[0]), relative),
+		filepath.Join(filepath.Dir(os.Args[0]), "..", relative),
+	}
+	seen := map[string]bool{}
+	for _, candidate := range candidates {
+		absolute, err := filepath.Abs(candidate)
+		if err != nil || seen[absolute] {
+			continue
+		}
+		seen[absolute] = true
+		info, err := os.Stat(absolute)
+		if err == nil && info.Mode().IsRegular() && info.Mode().Perm()&0o111 != 0 {
+			return absolute
+		}
+	}
+	return ""
+}
+
+// loadModel 自动适配单文件 ontology.yaml、多文件 model_pack，以及
+// cognitive-solutions 中带 domains.lock.yaml 的声明式 Solution。
 func loadModel(path string) (*schema.OntologyModel, error) {
 	info, err := os.Stat(path)
 	if err != nil {
 		return nil, fmt.Errorf("stat %s: %w", path, err)
 	}
 	if info.IsDir() {
+		if _, solutionErr := os.Stat(filepath.Join(path, "solution.yaml")); solutionErr == nil {
+			solution, err := loader.LoadSolution(path)
+			if err != nil {
+				return nil, err
+			}
+			return solution.Model, nil
+		}
 		pack, err := loader.LoadPack(path)
 		if err != nil {
 			return nil, err
@@ -588,6 +820,13 @@ func loadModel(path string) (*schema.OntologyModel, error) {
 	}
 	if filepath.Ext(path) != ".yaml" && filepath.Ext(path) != ".yml" {
 		return nil, fmt.Errorf("unsupported model_pack path: %s (expect dir or *.yaml)", path)
+	}
+	if filepath.Base(path) == "solution.yaml" {
+		solution, err := loader.LoadSolution(filepath.Dir(path))
+		if err != nil {
+			return nil, err
+		}
+		return solution.Model, nil
 	}
 	return loader.LoadYAML(path)
 }
