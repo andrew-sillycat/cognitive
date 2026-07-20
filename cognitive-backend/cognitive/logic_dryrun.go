@@ -100,6 +100,12 @@ func (s *LogicDryRunService) Run(ctx context.Context, req DryRunRequest) (*DryRu
 
 // evalDeterministic 确定性评估 condition predicate
 func (s *LogicDryRunService) evalDeterministic(logic *schema.LogicDef, req DryRunRequest, resp *DryRunResponse) bool {
+	// calculation 类：Expression 是「本体函数」的确定性计算体（对位 Palantir Ontology Function）。
+	// 有 condition 则先作为准入门；门通过（或无门）再对 Expression 求值，把结果写进 Writes。
+	if logic.LogicType == "calculation" && strings.TrimSpace(logic.Expression) != "" {
+		return s.evalCalculation(logic, req, resp)
+	}
+
 	if logic.Condition == nil {
 		// 没有 condition，无法确定性评估
 		resp.Matched = false
@@ -164,6 +170,82 @@ func (s *LogicDryRunService) evalDeterministic(logic *schema.LogicDef, req DryRu
 	}
 
 	return resp.Matched
+}
+
+// evalCalculation 对 calculation 类 Logic 的 Expression 求值，把结果写进 Writes。
+// 这是「本体函数」的确定性计算路径：确定、无副作用、可复盘。
+// 有 condition 时先当准入门评估——门不通过则不计算（Matched=false），门通过或无门再算。
+func (s *LogicDryRunService) evalCalculation(logic *schema.LogicDef, req DryRunRequest, resp *DryRunResponse) bool {
+	// 事实上下文：Context 显式事实优先；数值型字符串由求值器按需转数。
+	facts := make(map[string]any, len(req.Context))
+	for k, v := range req.Context {
+		facts[k] = v
+	}
+
+	// 可选准入门：condition 不通过则不计算。
+	if logic.Condition != nil {
+		gate := &DryRunResponse{Result: map[string]string{}, EvidenceRefs: []string{}, ReviewFlags: []string{}}
+		if !s.evalConditionOnly(logic, req, gate) {
+			resp.Matched = false
+			resp.Confidence = 1.0
+			resp.Explanation = "计算未触发：准入条件未满足。" + gate.Explanation
+			return false
+		}
+	}
+
+	val, err := EvalExpression(logic.Expression, facts)
+	if err != nil {
+		resp.Matched = false
+		resp.Confidence = 1.0
+		resp.Explanation = fmt.Sprintf("计算失败：%v", err)
+		resp.ReviewFlags = append(resp.ReviewFlags, "expression_error")
+		return false
+	}
+
+	resp.Matched = true
+	resp.Confidence = 1.0
+	resp.Explanation = fmt.Sprintf("确定性计算完成：%s = %s", logic.Expression, toStr(val))
+
+	// 写入 Writes。单目标 → 直接赋值；多目标 → 同一标量广播（Expression 只有一个结果）；
+	// 无 Writes 声明 → 收在 result 键。
+	strVal := toStr(val)
+	switch len(logic.Writes) {
+	case 0:
+		resp.Result["result"] = strVal
+	default:
+		for _, w := range logic.Writes {
+			resp.Result[w] = strVal
+		}
+	}
+	if logic.Evidence != nil && logic.Evidence.SourceSpanRequired && req.Input != "" {
+		resp.EvidenceRefs = append(resp.EvidenceRefs, truncate(req.Input, 200))
+	}
+	return true
+}
+
+// evalConditionOnly 只评估 condition 谓词（不写 Writes），供 calculation 的准入门复用。
+func (s *LogicDryRunService) evalConditionOnly(logic *schema.LogicDef, req DryRunRequest, resp *DryRunResponse) bool {
+	facts := buildFactContext(logic, req)
+	allMatched := true
+	for _, p := range logic.Condition.All {
+		if !evalPredicate(p, facts, req.Input) {
+			allMatched = false
+		}
+	}
+	anyMatched := len(logic.Condition.Any) == 0
+	for _, p := range logic.Condition.Any {
+		if evalPredicate(p, facts, req.Input) {
+			anyMatched = true
+			break
+		}
+	}
+	noneMatched := true
+	for _, p := range logic.Condition.Not {
+		if evalPredicate(p, facts, req.Input) {
+			noneMatched = false
+		}
+	}
+	return allMatched && anyMatched && noneMatched
 }
 
 // evalReasoning LLM 推理评估

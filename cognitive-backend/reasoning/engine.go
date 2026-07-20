@@ -26,6 +26,7 @@ type EngineConfig struct {
 	Answers   AnswerBuilder
 	Chat      ChatClient    // 对话兜底（闲聊/低置信意图走 LLM 直接回复）
 	Skill     *skill.Engine // 业务能力执行引擎（可选）
+	Logic     skill.LogicEvaluator // Logic 求值器（skill logic_eval 步骤用，可选）
 	Now       func() time.Time
 }
 
@@ -39,6 +40,7 @@ type Engine struct {
 	answers    AnswerBuilder
 	chat       ChatClient
 	skill      *skill.Engine
+	logic      skill.LogicEvaluator
 	now        func() time.Time
 }
 
@@ -63,7 +65,7 @@ func NewEngine(cfg EngineConfig) *Engine {
 	if now == nil {
 		now = time.Now
 	}
-	return &Engine{extractor: cfg.Extractor, planner: planner, pathFinder: pathFinder, oag: cfg.OAG, schema: cfg.Schema, rules: rules, answers: cfg.Answers, chat: cfg.Chat, skill: cfg.Skill, now: now}
+	return &Engine{extractor: cfg.Extractor, planner: planner, pathFinder: pathFinder, oag: cfg.OAG, schema: cfg.Schema, rules: rules, answers: cfg.Answers, chat: cfg.Chat, skill: cfg.Skill, logic: cfg.Logic, now: now}
 }
 
 func (e *Engine) Ask(ctx context.Context, query string) (AskResult, error) {
@@ -522,8 +524,8 @@ func (e *Engine) executeSkill(ctx context.Context, query, skillID string, intent
 		target.EntityType = intent.TargetObjects[0].EntityType
 	}
 
-	// 执行技能（OAG 和 Logic 暂用 nil — 第一阶段走 mock/stub）
-	result, err := e.skill.Execute(ctx, skillID, target, nil, nil)
+	// 执行技能：注入 Logic 求值器（本体函数）；OAG 仍走 stub，待后续接入。
+	result, err := e.skill.Execute(ctx, skillID, target, nil, e.logic)
 	if err != nil {
 		return AskResult{}, fmt.Errorf("skill execute %s: %w", skillID, err)
 	}

@@ -278,6 +278,9 @@ func main() {
 		}
 	}
 
+	// Logic 求值器（本体函数）：让 skill 的 logic_eval 步骤落到本体 Logic 的确定性求值。
+	logicEvaluator := cognitive.NewLogicEvaluatorAdapter(cognitive.NewLogicDryRunService(snap, chatClient))
+
 	engine := reasoning.NewEngine(reasoning.EngineConfig{
 		Extractor: reasoning.RouterIntentExtractor{Router: intentRouter},
 		OAG:       reasoningOAG,
@@ -285,6 +288,7 @@ func main() {
 		Answers:   reasoning.AnswerBuilder{},
 		Chat:      chatClient,
 		Skill:     skillEngine,
+		Logic:     logicEvaluator,
 	})
 	agentopsClient := agentops.NewClient(*agentopsBaseURL, *agentopsPubKey, *agentopsSecKey)
 	if agentopsClient != nil {
@@ -700,6 +704,12 @@ func main() {
 		MetaModel:     cognitive.NewMetaModelService(snap),
 		ObjectGateway: objectGateway,
 	})
+	// Logic-as-tool：把确定性 Logic 暴露成 MCP 动态 tool（本体函数）。
+	// 换 model pack 后应重建并再次 ReplaceDynamic（热换接缝，后续接 SwitchActive 回调）。
+	if logicTools, logicHandlers := mcp.BuildLogicTools(snap.CurrentModel(), logicEvaluator); len(logicTools) > 0 {
+		mcpServer.Registry().ReplaceDynamic(logicTools, logicHandlers)
+		log.Printf("MCP logic tools registered: %d", len(logicTools))
+	}
 	mux.Handle("/mcp", mcpServer)
 
 	// 作业中心（T-028）+ 文件目录采集器：自底向上四块地基的装配。
