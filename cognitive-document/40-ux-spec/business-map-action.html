@@ -68,12 +68,14 @@ body:has(.local-nav) main{margin-left:300px!important}
 .ws-exit .ws-exit-ico{font-size:13px}
 .ws-exit .ws-exit-txt{flex:1;line-height:1.3}
 .ws-exit .ws-exit-sub{display:block;font-size:9px;color:#8A847C;font-weight:600;margin-top:1px}
+.action-dialog{width:min(700px,calc(100vw - 32px));border:1px solid #E5DFD7;border-radius:16px;padding:0;background:#fff;color:#2E2E2E;box-shadow:0 24px 70px rgba(46,46,46,.2)}.action-dialog::backdrop{background:rgba(46,46,46,.42);backdrop-filter:blur(3px)}.ad-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding:18px 20px;border-bottom:1px solid #E5DFD7}.ad-head h2{font:700 20px Georgia,serif;color:#B57A4E}.ad-head p{margin-top:5px;font-size:11px;color:#6E6862;line-height:1.55}.ad-close{border:0;background:transparent;font-size:20px;color:#8A847C;cursor:pointer}.ad-body{padding:18px 20px;display:grid;grid-template-columns:1fr 1fr;gap:14px}.ad-field{display:grid;gap:6px}.ad-field.full{grid-column:1/-1}.ad-field label{font-size:10px;font-weight:850;color:#6E6862}.ad-field input,.ad-field select,.ad-field textarea{width:100%;padding:9px 10px;border:1px solid #E5DFD7;border-radius:8px;background:#FAF9F6;font:12px inherit;color:#2E2E2E}.ad-field textarea{min-height:68px;resize:vertical}.ad-field small{font-size:10px;line-height:1.5;color:#8A847C}.ad-foot{display:flex;justify-content:flex-end;gap:8px;padding:13px 20px;border-top:1px solid #E5DFD7}.ad-btn{padding:8px 12px;border:1px solid #E5DFD7;border-radius:8px;background:#fff;color:#6E6862;font:700 12px inherit;cursor:pointer}.ad-btn.primary{background:#B57A4E;border-color:#B57A4E;color:#fff}.draft-row{background:#fffaf5}.draft-meta{display:block;margin-top:3px;font-size:10px;color:#8A847C}.empty-filter{display:none;padding:22px!important;text-align:center;color:#8A847C}.action-draft-state{display:none;margin:0 0 14px;padding:10px 12px;border:1px solid rgba(181,122,78,.25);border-radius:9px;background:#fffaf5;font-size:11px;color:#6E6862}.action-draft-state.open{display:block}.action-draft-state b{color:#B57A4E}
+@media(max-width:720px){.ad-body{grid-template-columns:1fr}.ad-field.full{grid-column:auto}.index-table{display:block;overflow:auto}}
 </style>
 <link rel="stylesheet" href="cognitive-nav.css">
 <script src="cognitive-nav.js" defer></script>
 <link rel="stylesheet" href="ux-authenticity-guard.css">
 </head>
-<body class="ontology-pair-page logic-action-page ux-context-pending" data-ux-label="KOS Action Catalog" data-ux-required="kos_id,release_id" data-ux-fixture="government-kos-action-catalog" data-ux-direct-copy="Action 目录必须由 KOS Release 进入。直接打开页面时不会预装写入目标、输入输出、确认门禁或调用统计。" data-ux-fixture-copy="Action 定义、写入目标、确认门禁、调用次数和状态均为合成交互样例；页面动作不执行真实写入。" data-ux-return-href="knowledge-modeling.html" data-ux-return-label="返回企业 KOS">
+<body class="ontology-pair-page logic-action-page ux-context-pending" data-ux-label="KOS Action Catalog" data-ux-required="kos_id,release_id" data-ux-fixture="government-kos-action-catalog" data-ux-direct-copy="Action 目录属于企业本体；新建草稿时选择领域、对象、状态变化、副作用和确认门禁。" data-ux-fixture-copy="Action 定义、写入目标、确认门禁、调用次数和状态均为合成交互样例；新建只保存本地草稿，不执行真实写入。" data-ux-return-href="business-map-action.html" data-ux-return-label="返回企业本体">
 <aside class="g-sidebar">
   <div class="brand">Cognitive<div class="brand-sub">知识工作台</div></div>
   <nav>
@@ -90,7 +92,7 @@ body:has(.local-nav) main{margin-left:300px!important}
     <div class="g-section"><span class="g-section-label">知识应用</span></div>
     <a class="g-item" href="object-view.html"><span class="g-icon">▤</span>对象视图</a>
     <a class="g-item" href="ai-exhibition-hall.html"><span class="g-icon">💬</span>AI 洞察</a>
-    <a class="g-item" href="ai-workbench.html"><span class="g-icon">✦</span>AI 建模</a>
+    <a class="g-item" href="ai-workbench.html"><span class="g-icon">✦</span>知识发现</a>
     <a class="g-item" href="capability-orchestration.html"><span class="g-icon">🔗</span>行动设计</a>
   
   </nav>
@@ -99,68 +101,101 @@ body:has(.local-nav) main{margin-left:300px!important}
 </aside>
 
 <main class="main">
-<nav class="ont-tabs">
-  <a class="ont-tab" href="business-map-logic.html">逻辑</a>
-  <a class="ont-tab active" href="business-map-action.html">行动</a>
-</nav>
   <section class="page-head">
     <div>
       <div class="title-row"><h1>行动</h1><div class="map-stats" aria-label="业务版图统计"><span>对象 <span class="num">10</span></span><span>关系 <span class="num">10</span></span><span>逻辑 <span class="num">4</span></span><span class="active">行动 <span class="num">3</span></span><span>术语 <span class="num">18</span></span><span>业务能力 <span class="num">3</span></span></div></div>
       <p class="subtitle">行动是改变业务世界要做的事。业务能力只能提出行动建议；真正改变对象状态前，必须看到依据、确认人和写回影响。</p>
     </div>
-    <button class="primary-btn" data-phase="2">+ 定义行动</button>
+    <button class="primary-btn" onclick="openActionDraft()">+ 定义 Action</button>
   </section>
   <section class="insight-grid">
-    <div class="insight" data-contract="action.summary.total" data-phase="1"><div class="insight-label">已定义行动</div><div class="insight-value">3</div><div class="insight-note">覆盖催办、状态标记、反馈退回。</div></div>
+    <div class="insight" data-contract="action.summary.total" data-phase="1"><div class="insight-label">目录 Action</div><div class="insight-value" id="actionTotal">4</div><div class="insight-note">正式定义与本地草稿一起可见。</div></div>
     <div class="insight" data-contract="action.summary.proposeOnly" data-phase="1"><div class="insight-label">需确认行动</div><div class="insight-value">3</div><div class="insight-note">Phase 1 全部 propose-only。</div></div>
     <div class="insight" data-contract="action.summary.connectedCapabilities" data-phase="1"><div class="insight-label">连接业务能力</div><div class="insight-value">3</div><div class="insight-note">风险评估、反馈质量审核、滞后单位识别。</div></div>
     <div class="insight" data-contract="action.summary.gap" data-phase="1"><div class="insight-label">未接出口</div><div class="insight-value">1</div><div class="insight-note">已显式标记，不隐藏缺口。</div></div>
   </section>
+  <div class="action-draft-state" id="actionDraftState" aria-live="polite"></div>
   <div class="filter-row">
-    <input class="filter-search" placeholder="🔍 搜索行动、对象或业务能力...">
-    <select class="filter-select"><option>对象: 全部</option><option>任务</option><option>反馈</option><option>专项</option></select>
-    <select class="filter-select"><option>确认模式: 全部</option><option>需人确认</option><option>Phase 2 自动执行</option></select>
-    <select class="filter-select"><option>状态: 全部</option><option>可建议</option><option>未接出口</option><option>Phase 2 未供</option></select>
+    <input class="filter-search" id="actionSearch" placeholder="搜索 Action、对象或领域…" oninput="filterActions()">
+    <select class="filter-select" id="actionObjectFilter" onchange="filterActions()"><option value="all">对象：全部</option><option value="Task">任务</option><option value="Feedback">反馈</option><option value="Item">库存</option></select>
+    <select class="filter-select" id="actionGateFilter" onchange="filterActions()"><option value="all">确认模式：全部</option><option value="human_confirm">需人确认</option><option value="policy_guarded">Policy 门禁</option><option value="phase2">Phase 2</option></select>
+    <select class="filter-select" id="actionStatusFilter" onchange="filterActions()"><option value="all">状态：全部</option><option value="draft">草稿</option><option value="available">可建议</option><option value="missing">未接出口</option><option value="phase2">Phase 2 未供</option></select>
   </div>
   <table class="index-table" data-contract="GET /api/cognitive/actions" data-phase="1">
     <thead><tr><th>行动</th><th>改变对象</th><th>状态影响</th><th>建议来源</th><th>确认模式</th><th>出口状态</th></tr></thead>
-    <tbody>
-      <tr>
-        <td><div class="t-name">发送催办通知</div><div class="desc">向责任单位发送催办，并留下催办记录。</div></td>
+    <tbody id="actionRows">
+      <tr data-object="Task" data-gate="human_confirm" data-status="available" data-search="发送催办通知 任务 督办管理">
+        <td><div class="t-name">发送催办通知</div><span class="draft-meta">督办管理 · action://send-reminder</span><div class="desc">向责任单位发送催办，并留下催办记录。</div></td>
         <td>任务 Task</td>
         <td><div class="flow"><b>执行中</b><span class="arrow">→</span><b>已催办</b></div></td>
         <td><span class="tag good">任务风险评估</span></td>
         <td><span class="tag warn">需人确认</span></td>
         <td><span class="tag good">可建议</span></td>
       </tr>
-      <tr>
-        <td><div class="t-name">标记任务逾期</div><div class="desc">确认超期事实后写入任务业务状态。</div></td>
+      <tr data-object="Task" data-gate="human_confirm" data-status="available" data-search="标记任务逾期 任务 督办管理">
+        <td><div class="t-name">标记任务逾期</div><span class="draft-meta">督办管理 · action://mark-overdue</span><div class="desc">确认超期事实后写入任务业务状态。</div></td>
         <td>任务 Task</td>
         <td><div class="flow"><b>执行中</b><span class="arrow">→</span><b>已逾期</b></div></td>
         <td><span class="tag good">任务超期风险</span></td>
         <td><span class="tag warn">需人确认</span></td>
         <td><span class="tag good">可建议</span></td>
       </tr>
-      <tr>
-        <td><div class="t-name">退回反馈补充材料</div><div class="desc">反馈证据不足时，要求责任单位补充材料。</div></td>
+      <tr data-object="Feedback" data-gate="human_confirm" data-status="missing" data-search="退回反馈补充材料 反馈 督办管理">
+        <td><div class="t-name">退回反馈补充材料</div><span class="draft-meta">督办管理 · action://return-feedback</span><div class="desc">反馈证据不足时，要求责任单位补充材料。</div></td>
         <td>反馈 Feedback</td>
         <td><div class="flow"><b>已提交</b><span class="arrow">→</span><b>已退回</b></div></td>
         <td><span class="tag good">反馈质量审核</span></td>
         <td><span class="tag warn">需人确认</span></td>
         <td><span class="tag warn">需补出口参数</span></td>
       </tr>
-      <tr>
-        <td><div class="t-name">自动同步库存数据</div><div class="desc">跨系统写回暂不进入 Phase 1。</div></td>
+      <tr data-object="Item" data-gate="phase2" data-status="phase2" data-search="自动同步库存数据 库存 供应链">
+        <td><div class="t-name">自动同步库存数据</div><span class="draft-meta">供应链 · action://sync-inventory</span><div class="desc">跨系统写回暂不进入 Phase 1。</div></td>
         <td>库存 Item</td>
         <td><div class="flow"><b>待同步</b><span class="arrow">→</span><b>已同步</b></div></td>
         <td><span class="tag phase2">Phase 2 未供</span></td>
         <td><span class="tag phase2">Phase 2</span></td>
         <td><span class="tag bad">未接出口</span></td>
       </tr>
+      <tr class="empty-filter" id="actionEmptyRow"><td colspan="6">没有匹配的 Action。</td></tr>
     </tbody>
   </table>
   <div class="side-note"><b>设计红线：</b>Phase 1 不自动写回；行动页展示能改变什么、依据什么、谁确认，不做自动执行控制台。</div>
 </main>
+
+<dialog class="action-dialog" id="actionDraftDialog">
+  <form id="actionDraftForm" onsubmit="saveActionDraft(event)">
+    <div class="ad-head"><div><h2>定义 Action 草稿</h2><p>Action 描述“允许改变什么”。执行器、API 或工具来自业务资源；未经确认门禁不会产生业务副作用。</p></div><button class="ad-close" type="button" onclick="closeActionDraft()" aria-label="关闭">×</button></div>
+    <div class="ad-body">
+      <div class="ad-field"><label for="actionKey">Action key *</label><input id="actionKey" placeholder="如 return_feedback" required></div>
+      <div class="ad-field"><label for="actionName">中文名称 *</label><input id="actionName" placeholder="如 退回反馈" required></div>
+      <div class="ad-field"><label for="actionDomain">所属领域 *</label><select id="actionDomain" required><option value="">选择领域</option><option>督办管理</option><option>政务公文办理</option><option>经济运行监测</option><option>组织治理</option><option>供应链</option></select><small>领域是 Action 的语义 owner 和发布边界。</small></div>
+      <div class="ad-field"><label for="actionObject">改变对象 *</label><input id="actionObject" placeholder="对象 key，如 Feedback" required><small>只能引用当前领域对象或已公开跨域对象契约。</small></div>
+      <div class="ad-field"><label for="actionStateFrom">状态前值 *</label><input id="actionStateFrom" placeholder="如 submitted" required></div>
+      <div class="ad-field"><label for="actionStateTo">状态后值 *</label><input id="actionStateTo" placeholder="如 returned" required></div>
+      <div class="ad-field"><label for="actionEffect">副作用类型 *</label><select id="actionEffect" required><option value="data_write">数据写入</option><option value="external_api">外部 API</option><option value="notification">发送通知</option><option value="workflow">发起流程</option><option value="internal_state">仅产生状态提案</option></select></div>
+      <div class="ad-field"><label for="actionResource">资源引用</label><input id="actionResource" placeholder="resource://api/... 或 tool://..."><small>除“仅产生状态提案”外必须绑定业务资源的不可变引用。</small></div>
+      <div class="ad-field"><label for="actionGate">确认门禁 *</label><select id="actionGate" required onchange="toggleActionPolicy()"><option value="human_confirm">人工确认</option><option value="policy_guarded">已发布 Policy 审批</option><option value="system_internal">系统内部、无外部副作用</option></select></div>
+      <div class="ad-field"><label for="actionPolicy">Policy 引用</label><input id="actionPolicy" placeholder="policy://...@version"><small>选择 Policy 门禁时必填。</small></div>
+      <div class="ad-field full"><label for="actionDescription">业务说明 *</label><textarea id="actionDescription" placeholder="何时建议该 Action、会改变什么、失败如何处理" required></textarea></div>
+      <div class="ad-field full"><label><span><input type="checkbox" id="actionEvidence" checked> 执行前必须展示证据与影响预览</span></label></div>
+    </div>
+    <div class="ad-foot"><button class="ad-btn" type="button" onclick="closeActionDraft()">取消</button><button class="ad-btn primary" type="submit">保存 Action 草稿</button></div>
+  </form>
+</dialog>
+<script>
+const ACTION_DRAFT_KEY='cognitive-kos-action-drafts-v1';
+function actionEsc(value){return String(value||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function readActionDrafts(){try{return JSON.parse(localStorage.getItem(ACTION_DRAFT_KEY)||'[]')}catch(_){return[]}}
+function openActionDraft(){document.getElementById('actionDraftForm').reset();document.getElementById('actionEvidence').checked=true;document.getElementById('actionDraftDialog').showModal();setTimeout(function(){document.getElementById('actionKey').focus()},30)}
+function closeActionDraft(){document.getElementById('actionDraftDialog').close()}
+function toggleActionPolicy(){var policy=document.getElementById('actionPolicy'),required=document.getElementById('actionGate').value==='policy_guarded';policy.required=required;policy.closest('.ad-field').style.opacity=required?'1':'.62'}
+function actionGateLabel(gate){return gate==='human_confirm'?'需人确认':gate==='policy_guarded'?'Policy 门禁':'系统内部'}
+function actionRow(draft){var needsResource=draft.effect!=='internal_state';return '<tr class="draft-row" data-action-id="'+actionEsc(draft.id)+'" data-object="'+actionEsc(draft.object_ref)+'" data-gate="'+actionEsc(draft.confirmation_mode)+'" data-status="draft" data-search="'+actionEsc([draft.name,draft.key,draft.domain_ref,draft.object_ref].join(' '))+'"><td><div class="t-name">'+actionEsc(draft.name)+'</div><span class="draft-meta">'+actionEsc(draft.domain_ref)+' · action://'+actionEsc(draft.key)+' · 本地草稿</span><div class="desc">'+actionEsc(draft.description)+'</div></td><td>'+actionEsc(draft.object_ref)+'</td><td><div class="flow"><b>'+actionEsc(draft.state_from)+'</b><span class="arrow">→</span><b>'+actionEsc(draft.state_to)+'</b></div></td><td><span class="tag warn">待绑定 Logic / Capability</span></td><td><span class="tag warn">'+actionGateLabel(draft.confirmation_mode)+'</span></td><td><span class="tag '+(needsResource&&!draft.resource_ref?'bad':'warn')+'">'+(needsResource&&!draft.resource_ref?'缺少资源':'草稿')+'</span></td></tr>'}
+function renderActionDrafts(){var rows=document.getElementById('actionRows');rows.querySelectorAll('.draft-row').forEach(function(row){row.remove()});var drafts=readActionDrafts();drafts.slice().reverse().forEach(function(draft){rows.insertAdjacentHTML('afterbegin',actionRow(draft));var filter=document.getElementById('actionObjectFilter');if(!Array.from(filter.options).some(function(o){return o.value===draft.object_ref})){filter.add(new Option(draft.object_ref,draft.object_ref))}});document.getElementById('actionTotal').textContent=rows.querySelectorAll('tr:not(.empty-filter)').length;filterActions()}
+function filterActions(){var q=document.getElementById('actionSearch').value.trim().toLowerCase(),object=document.getElementById('actionObjectFilter').value,gate=document.getElementById('actionGateFilter').value,status=document.getElementById('actionStatusFilter').value,visible=0;document.querySelectorAll('#actionRows tr:not(.empty-filter)').forEach(function(row){var ok=(!q||(row.dataset.search||'').toLowerCase().includes(q))&&(object==='all'||row.dataset.object===object)&&(gate==='all'||row.dataset.gate===gate)&&(status==='all'||row.dataset.status===status);row.style.display=ok?'':'none';if(ok)visible++});document.getElementById('actionEmptyRow').style.display=visible?'none':'table-row'}
+function saveActionDraft(event){event.preventDefault();var key=document.getElementById('actionKey').value.trim(),name=document.getElementById('actionName').value.trim(),domain=document.getElementById('actionDomain').value,objectRef=document.getElementById('actionObject').value.trim(),from=document.getElementById('actionStateFrom').value.trim(),to=document.getElementById('actionStateTo').value.trim(),effect=document.getElementById('actionEffect').value,resource=document.getElementById('actionResource').value.trim(),gate=document.getElementById('actionGate').value,policy=document.getElementById('actionPolicy').value.trim(),description=document.getElementById('actionDescription').value.trim();if(!/^[a-z][a-z0-9_]*$/.test(key)){document.getElementById('actionKey').focus();cognitiveNotice('Action key 只能使用小写字母、数字和下划线。',{tone:'warn'});return}if(effect!=='internal_state'&&!resource){document.getElementById('actionResource').focus();cognitiveNotice('该 Action 会产生副作用，必须绑定业务资源引用。',{tone:'warn'});return}if(gate==='policy_guarded'&&!policy){document.getElementById('actionPolicy').focus();cognitiveNotice('请选择已发布 Policy 版本。',{tone:'warn'});return}var drafts=readActionDrafts();if(drafts.some(function(d){return d.key===key})){cognitiveNotice('Action key 已存在，请修改后再保存。',{tone:'warn'});return}var draft={id:'action-draft-'+Date.now().toString(36),key:key,name:name,domain_ref:domain,object_ref:objectRef,state_from:from,state_to:to,effect:effect,resource_ref:resource,confirmation_mode:gate,policy_ref:policy,evidence_required:document.getElementById('actionEvidence').checked,description:description,status:'draft',created_at:new Date().toISOString()};drafts.unshift(draft);localStorage.setItem(ACTION_DRAFT_KEY,JSON.stringify(drafts));closeActionDraft();renderActionDrafts();var state=document.getElementById('actionDraftState');state.innerHTML='<b>'+actionEsc(name)+'</b> 已保存为 '+actionEsc(domain)+' 领域草稿 · <code>'+actionEsc(draft.id)+'</code>。下一步补充输入/输出契约和测试样例，再进入知识项目的当前 Release 验证。 <a href="ai-workbench.html?candidate='+encodeURIComponent(draft.id)+'" style="color:#B57A4E;font-weight:800">进入知识项目 →</a>';state.classList.add('open');cognitiveNotice('Action 草稿已保存。',{tone:'good'})}
+toggleActionPolicy();renderActionDrafts();
+</script>
 <script src="ux-authenticity-guard.js"></script>
 </body>
 </html>

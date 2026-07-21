@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>业务版图 · 对象 — Cognitive</title>
+<title>对象定义管理 — Cognitive</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}body{min-height:100vh;background:#FAF9F6;background-image:radial-gradient(circle at 14% 8%, rgba(181,122,78,.10), transparent 30%),radial-gradient(circle at 82% 2%, rgba(166,106,46,.08), transparent 32%);color:#2E2E2E;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}.g-sidebar{position:fixed;top:0;left:0;bottom:0;width:180px;background:#FAF9F6;border-right:1px solid #FFFFFF;color:#2E2E2E;padding-top:16px}.brand{height:56px;display:flex;align-items:center;gap:12px;padding:0 16px;border-bottom:1px solid #FFFFFF}.brand-icon{width:24px;height:24px;border-radius:6px;background:rgba(181,122,78,.18);display:flex;align-items:center;justify-content:center;font-size:14px;color:#B57A4E}.brand-text{font-size:13px;font-weight:700;color:#2E2E2E}.g-item{display:flex;align-items:center;gap:12px;margin:2px 8px;padding:10px 12px;border-radius:10px;color:#6E6862;text-decoration:none;font-size:13px;font-weight:600}.g-item:hover{background:#FFFFFF;color:#2E2E2E}.g-item.active{background:#FFFFFF;color:#B57A4E;border-left:2px solid #B57A4E}.g-icon{width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}.g-label{font-size:13px}.g-section{padding:12px 16px 4px}.g-section-label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#8A847C}.main{margin-left:180px;min-height:100vh;padding:24px 28px 60px}.page-head{display:flex;justify-content:space-between;gap:24px;align-items:flex-start;margin-bottom:16px}h1{font-family:Georgia,serif;font-size:28px;color:#B57A4E;margin-bottom:8px}.title-row{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:8px}.map-stats{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:#6E6862}.map-stats span{white-space:nowrap}.map-stats .active{color:#B57A4E;font-weight:700}.map-stats .num{font-weight:700;color:#B57A4E}.subtitle{font-size:13px;color:#6E6862;line-height:1.7;max-width:760px}.filter-row{display:flex;gap:10px;align-items:center;margin-bottom:16px;flex-wrap:wrap}.filter-search,.filter-select{padding:8px 12px;border:1px solid #E5DFD7;border-radius:8px;background:#FFFFFF;color:#2E2E2E;font-size:13px}.filter-search{min-width:260px}.filter-action{margin-left:auto;padding:7px 12px;border:1px solid #E5DFD7;border-radius:8px;background:#FFFFFF;color:#6E6862;font-size:12px;cursor:pointer;text-decoration:none}.filter-action.primary{background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#FFFFFF;border-color:#1d4ed8}.mini-stats{display:flex;gap:16px;margin-bottom:16px;font-size:12px;color:#6E6862}.mini-stats a{color:#6E6862;text-decoration:none}.mini-stats a:hover{color:#B57A4E}.mini-stats .active{color:#B57A4E;font-weight:700}.mini-stats .num{font-weight:700;color:#B57A4E}.state-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}.state-card{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;align-items:baseline;column-gap:10px;row-gap:2px;background:#FFFFFF;border:1px solid #E5DFD7;border-radius:12px;padding:9px 12px}.state-label{grid-column:1/-1;font-size:13px;color:#B57A4E;font-weight:800}.state-label small{margin-left:6px;color:#8A847C;font-size:10px;font-weight:700}.state-value{font-size:20px;font-family:Georgia,serif;color:#B57A4E;line-height:1}.state-copy{font-size:11px;color:#6E6862;line-height:1.35;margin-top:0}.index-table{width:100%;border-collapse:collapse;font-size:13px;background:#FFFFFF;border-radius:14px;overflow:hidden}th{text-align:left;padding:10px 12px;font-size:11px;color:#8A847C;border-bottom:1px solid #E5DFD7;background:rgba(255,255,255,.03)}td{padding:12px;border-bottom:1px solid #FFFFFF;vertical-align:top}.t-name{font-weight:700;color:#B57A4E}.t-alias{color:#8A847C;font-size:11px;margin-left:6px}.desc{font-size:12px;color:#6E6862;margin-top:4px;line-height:1.5}.tag{display:inline-flex;align-items:center;font-size:10px;padding:3px 8px;border-radius:99px;background:rgba(181,122,78,.14);color:#B57A4E;font-weight:700;white-space:nowrap}.tag.exp{background:rgba(166,106,46,.14);color:#A66A2E}.tag.active{background:rgba(181,122,78,.14);color:#B57A4E}.tag.dep{background:rgba(138,132,124,.18);color:#8A847C}.tag.warn{background:rgba(166,106,46,.14);color:#A66A2E}.cap-list,.source-list{display:flex;gap:6px;flex-wrap:wrap}.source-list .tag{background:rgba(166,106,46,.14);color:#A66A2E}.note{margin-top:16px;padding:12px 14px;border-radius:14px;background:rgba(181,122,78,.08);font-size:12px;color:#6E6862;line-height:1.7}.note b{color:#B57A4E}
 
@@ -81,6 +81,7 @@ body:has(.local-nav) main{margin-left:300px!important}
 .ws-exit .ws-exit-ico{font-size:13px}
 .ws-exit .ws-exit-txt{flex:1;line-height:1.3}
 .ws-exit .ws-exit-sub{display:block;font-size:9px;color:#8A847C;font-weight:600;margin-top:1px}
+.object-catalog-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin:0 0 14px}.object-catalog-head h1{margin:0;color:#2E2E2E;font:800 22px/1.2 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}.object-catalog-kicker{margin-bottom:5px;color:#8A847C;font-size:9px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}.object-catalog-copy{max-width:760px;margin:6px 0 0;color:#6E6862;font-size:11px;line-height:1.55}.filter-action.explore{margin-left:auto;border-color:#B8D1DA;background:#EEF7F9;color:#176B87}.filter-action.primary{margin-left:0}.object-table-wrap{overflow-x:auto;border-radius:14px}.object-table-wrap .index-table{min-width:1040px}.index-table thead th:last-child{min-width:144px}.index-table tbody tr{cursor:default}.index-table tbody tr[data-actions-ready="true"]{cursor:pointer}.index-table tbody tr[data-actions-ready="true"]:hover{background:#F7FBFC}.object-actions{min-width:144px;white-space:nowrap}.object-actions button{padding:5px 7px;border:1px solid #D7DEE2;border-radius:5px;background:#FFF;color:#58656D;font-size:9px;font-weight:800;cursor:pointer}.object-actions button+button{margin-left:4px}.object-actions .edit{border-color:#D8C4B2;background:#FFF9F3;color:#9B6238}.object-actions .browse{border-color:#B8D1DA;background:#EEF7F9;color:#176B87}.object-actions button:hover{border-color:#9EABB3}.object-actions button:disabled{opacity:.45;cursor:not-allowed}
 .kos-catalog-context-gate{display:none;position:fixed;inset:0;z-index:1000;place-items:center;padding:28px;background:#F7F4EF}.kos-catalog-context-pending .kos-catalog-context-gate{display:grid}.kos-catalog-context-pending>.g-sidebar,.kos-catalog-context-pending>.main{display:none!important}.kos-catalog-context-card{width:min(620px,100%);padding:30px;border:1px solid #DDD5CC;border-radius:18px;background:#FFFEFC;box-shadow:0 24px 70px rgba(58,45,35,.12)}.kos-catalog-context-card small{display:block;color:#9B6A43;font-size:10px;font-weight:900;letter-spacing:.12em}.kos-catalog-context-card h1{margin:9px 0 7px;color:#2E2E2E;font:800 24px/1.2 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}.kos-catalog-context-card p{color:#746D66;font-size:12px;line-height:1.7}.kos-catalog-contract{display:grid;grid-template-columns:118px 1fr;margin:20px 0;border:1px solid #E6DFD7;border-radius:10px;overflow:hidden}.kos-catalog-contract span,.kos-catalog-contract code{padding:9px 11px;border-top:1px solid #EEE8E1;font-size:10px}.kos-catalog-contract span:nth-child(1),.kos-catalog-contract code:nth-child(2){border-top:0}.kos-catalog-contract span{color:#8A827A;background:#F5F1EC}.kos-catalog-contract code{background:#FFF;color:#39332E;font-family:"SFMono-Regular",Consolas,monospace;word-break:break-all}.kos-catalog-actions{display:flex;gap:8px}.kos-catalog-actions a{padding:8px 11px;border:1px solid #D8C4B2;border-radius:8px;background:#FFF9F3;color:#9B6238;text-decoration:none;font-size:10px;font-weight:850}.kos-catalog-actions a.secondary{border-color:#DED7D0;background:#FFF;color:#706961}.kos-fixture-banner{display:flex;align-items:center;gap:8px;margin-bottom:14px;padding:8px 10px;border:1px solid #E1C8AE;border-radius:9px;background:#FFF6EA;color:#8C5B31;font-size:10px;font-weight:800}.kos-fixture-banner[hidden]{display:none}.kos-fixture-banner code{margin-left:auto;color:#6D6259;font:9px "SFMono-Regular",Consolas,monospace}
 </style>
 <link rel="stylesheet" href="cognitive-nav.css">
@@ -91,7 +92,7 @@ body:has(.local-nav) main{margin-left:300px!important}
   <small>KOS OBJECT CATALOG</small><h1 id="kosCatalogContextTitle">缺少 KOS Release 上下文</h1>
   <p id="kosCatalogContextMessage">对象目录是某个 KOS Release 的类型投影。直接打开页面时不会预装政务、督办或治理对象。</p>
   <div class="kos-catalog-contract"><span>KOS</span><code id="kosCatalogIdValue">kos_id 未提供</code><span>Release</span><code id="kosCatalogReleaseValue">release_id 未提供</code></div>
-  <div class="kos-catalog-actions"><a class="secondary" href="knowledge-modeling.html">返回企业 KOS</a></div>
+  <div class="kos-catalog-actions"><a class="secondary" href="knowledge-modeling.html">返回企业本体</a></div>
 </div></section>
 <aside class="g-sidebar">
   <div class="brand"><div class="brand-icon">N</div><div class="brand-text">Cognitive<div class="brand-sub">知识工作台</div></div></div>
@@ -107,9 +108,9 @@ body:has(.local-nav) main{margin-left:300px!important}
     <a class="g-item" href="knowledge-pipeline.html"><span class="g-icon">⋈</span>知识工程</a>
     <a class="g-item" href="knowledge-governance.html"><span class="g-icon">⬡</span>知识工程</a>
     <div class="g-section"><span class="g-section-label">知识应用</span></div>
-    <a class="g-item" href="object-view.html"><span class="g-icon">▤</span>对象视图</a>
+    <a class="g-item" href="object-view.html"><span class="g-icon">▤</span>对象与事实</a>
     <a class="g-item" href="ai-exhibition-hall.html"><span class="g-icon">💬</span>AI 洞察</a>
-    <a class="g-item" href="ai-workbench.html"><span class="g-icon">✦</span>AI 建模</a>
+    <a class="g-item" href="ai-workbench.html"><span class="g-icon">✦</span>知识发现</a>
     <a class="g-item" href="capability-orchestration.html"><span class="g-icon">🔗</span>行动设计</a>
   
   </nav>
@@ -119,114 +120,118 @@ body:has(.local-nav) main{margin-left:300px!important}
 
 <main class="main">
 <div class="kos-fixture-banner" id="kosCatalogFixtureBanner" hidden><b>UX FIXTURE</b><span>当前 20 个对象及其数量、生命周期和能力标签不是 Repository 数据。</span><code>fixture://government-kos-object-catalog</code></div>
+<header class="object-catalog-head">
+  <div><div class="object-catalog-kicker">KOS Schema Governance</div><h1>对象定义管理</h1><p class="object-catalog-copy">这里治理对象类型及其属性、关系和不可变 Schema Revision。点击对象进入 Entity Workbench 编辑 Schema；已发布实例与事实进入对象与事实。</p></div>
+</header>
 <nav class="ont-tabs">
-  <a class="ont-tab active" href="business-map-entity.html">对象</a>
-  <a class="ont-tab" href="business-map-relation.html">关系</a>
+  <a class="ont-tab active" href="business-map-entity.html">对象定义</a>
+  <a class="ont-tab" href="business-map-relation.html">关系定义</a>
 </nav>
   <div class="filter-row">
     <input class="filter-search" id="entitySearch" placeholder="🔍 搜索对象名称..." oninput="renderEntityPage()">
-    <select class="filter-select"><option>域: 全部</option><option>督办管理</option><option>审核</option><option>组织</option></select>
-    <select class="filter-select"><option>生命周期: 全部</option><option>Experimental</option><option>Active</option><option>Deprecated</option></select>
-    <select class="filter-select"><option>能力供给: 全部</option><option>已供给</option><option>待补逻辑</option><option>待补行动</option></select>
+    <select class="filter-select" id="entityDomainFilter" onchange="renderEntityPage()"><option value="">域: 全部</option><option>政务拟办</option><option>督办管理</option><option>治理证据</option><option>审核</option><option>组织</option></select>
+    <select class="filter-select" id="entityStateFilter" onchange="renderEntityPage()"><option value="">生命周期: 全部</option><option>Experimental</option><option>Active</option><option>Deprecated</option><option>Draft</option></select>
+    <select class="filter-select" id="entityCapabilityFilter" onchange="renderEntityPage()"><option value="">能力供给: 全部</option><option value="供给">已供给</option><option>待补逻辑</option><option>待补行动</option></select>
+    <a class="filter-action explore" id="objectExplorerEntry" href="object-view.html">对象与事实</a>
     <a class="filter-action primary" href="create-entity.html">+ 创建对象</a>
   </div>
-  <table class="index-table" data-contract="GET /api/cognitive/entity-types?page&page_size&sort_by&filter[domain]&filter[lifecycle_state]&filter[capability_status]&q" data-phase="1">
-    <thead><tr><th>对象</th><th>域</th><th>生命周期</th><th>属性 / 关系</th><th>供给业务能力</th></tr></thead>
+  <div class="object-table-wrap"><table class="index-table" data-contract="GET /api/cognitive/entity-types?page&page_size&sort_by&filter[domain]&filter[lifecycle_state]&filter[capability_status]&q" data-phase="1">
+    <thead><tr><th>对象定义</th><th>域</th><th>生命周期</th><th>属性 / 关系</th><th>供给业务能力</th><th>操作</th></tr></thead>
     <tbody data-mock-only="true" id="entityTableBody">
-      <tr onclick="location.href='entity-workbench.html?entity=Position'">
+      <tr>
         <td><div class="t-name">Position <span class="t-alias">职务</span></div><div class="desc">人员在组织中承担的正式职务及有效期，承接领导、负责人和分管领域。</div></td><td>政务拟办</td><td><span class="tag exp">Experimental</span></td><td>属性 6 · 关系 2</td><td><div class="cap-list"><span class="tag">要素提取</span><span class="tag">责任归属</span></div></td>
       </tr>
-      <tr onclick="location.href='entity-workbench.html?entity=Place'">
+      <tr>
         <td><div class="t-name">Place <span class="t-alias">地点</span></div><div class="desc">行政区、街道、社区、道路、地标和项目片区的标准地点对象。</div></td><td>政务拟办</td><td><span class="tag exp">Experimental</span></td><td>属性 5 · 关系 2</td><td><div class="cap-list"><span class="tag">要素提取</span></div></td>
       </tr>
-      <tr onclick="location.href='entity-workbench.html?entity=Action'">
+      <tr>
         <td><div class="t-name">Action <span class="t-alias">业务动作</span></div><div class="desc">从事项中识别并按ActionType归一的建设、改造、研究、反馈、报送等动作。</div></td><td>政务拟办</td><td><span class="tag exp">Experimental</span></td><td>属性 4 · 关系 1</td><td><div class="cap-list"><span class="tag">要素提取</span></div></td>
       </tr>
-      <tr onclick="location.href='entity-workbench.html?entity=PolicyBasis'">
+      <tr>
         <td><div class="t-name">PolicyBasis <span class="t-alias">政策依据</span></div><div class="desc">支撑任务、责任关系和拟办意见的政策、法规、制度及会议精神。</div></td><td>政务拟办</td><td><span class="tag exp">Experimental</span></td><td>属性 7 · 关系 1</td><td><div class="cap-list"><span class="tag">要素提取</span><span class="tag">结果校验</span></div></td>
       </tr>
-      <tr onclick="location.href='entity-workbench.html?entity=Meeting'">
+      <tr>
         <td><div class="t-name">Meeting <span class="t-alias">会议</span></div><div class="desc">形成议题、决议和交办事项的正式会议事件。</div></td><td>政务拟办</td><td><span class="tag exp">Experimental</span></td><td>属性 5 · 关系 3</td><td><div class="cap-list"><span class="tag">会议交办提取</span></div></td>
       </tr>
-      <tr onclick="location.href='entity-workbench.html?entity=Resolution'">
+      <tr>
         <td><div class="t-name">Resolution <span class="t-alias">会议决议</span></div><div class="desc">会议围绕议题形成的决定、要求及交办结论。</div></td><td>政务拟办</td><td><span class="tag exp">Experimental</span></td><td>属性 5 · 关系 2</td><td><div class="cap-list"><span class="tag">会议交办提取</span></div></td>
       </tr>
-      <tr onclick="location.href='entity-workbench.html?entity=SubmissionRequest'">
+      <tr>
         <td><div class="t-name">SubmissionRequest <span class="t-alias">报送要求</span></div><div class="desc">规定报送主体、材料、接收方、渠道、格式和期限的场景Frame。</div></td><td>政务拟办</td><td><span class="tag exp">Experimental</span></td><td>属性 9 · 关系 2</td><td><div class="cap-list"><span class="tag">报送材料提取</span></div></td>
       </tr>
-      <tr onclick="location.href='entity-workbench.html?entity=ConsultationRequest'">
+      <tr>
         <td><div class="t-name">ConsultationRequest <span class="t-alias">征求意见要求</span></div><div class="desc">定义征求对象、反馈范围、方式、期限及无意见处理策略。</div></td><td>政务拟办</td><td><span class="tag exp">Experimental</span></td><td>属性 9 · 关系 2</td><td><div class="cap-list"><span class="tag">征求意见提取</span></div></td>
       </tr>
-      <tr onclick="location.href='entity-workbench.html?entity=Requirement'">
+      <tr>
         <td><div class="t-name">Requirement <span class="t-alias">办理要求</span></div><div class="desc">来文、批示、会议、督查和报送场景中的约束性办理内容。</div></td><td>政务拟办</td><td><span class="tag exp">Experimental</span></td><td>属性 6 · 关系 1</td><td><div class="cap-list"><span class="tag">要素提取</span></div></td>
       </tr>
-      <tr onclick="location.href='entity-workbench.html?entity=EvidenceSpan'">
+      <tr>
         <td><div class="t-name">EvidenceSpan <span class="t-alias">原文证据片段</span></div><div class="desc">精确定位到文档版本、Chunk、页码和字符范围的统一证据对象。</div></td><td>治理证据</td><td><span class="tag exp">Experimental</span></td><td>属性 9 · 关系 2</td><td><div class="cap-list"><span class="tag">全链路证据</span></div></td>
       </tr>
-      <tr onclick="location.href='entity-workbench.html?entity_type_ref=object%3A%2F%2FTask&schema_revision=task%401'">
+      <tr>
         <td><div class="t-name">Task <span class="t-alias">任务</span></div><div class="desc">督办事项的核心对象，承载下发、协同、催办、办结等业务阶段。</div></td>
         <td>督办管理</td>
         <td><span class="tag active">Active</span></td>
         <td>属性 18 · 关系 6</td>
         <td><div class="cap-list"><span class="tag">逾期判定</span><span class="tag">催办建议</span></div></td>
       </tr>
-      <tr onclick="location.href='entity-workbench.html'">
+      <tr>
         <td><div class="t-name">Organization <span class="t-alias">组织</span></div><div class="desc">承接任务、人员、部门的组织主体，用于权限、归属与统计口径。</div></td>
         <td>组织</td>
         <td><span class="tag active">Active</span></td>
         <td>属性 12 · 关系 5</td>
         <td><div class="cap-list"><span class="tag">组织画像</span></div></td>
       </tr>
-      <tr onclick="location.href='entity-workbench.html'">
+      <tr>
         <td><div class="t-name">Department <span class="t-alias">部门</span></div><div class="desc">组织下的执行单位，用于责任归集、协同关系和绩效对齐。</div></td>
         <td>组织</td>
         <td><span class="tag active">Active</span></td>
         <td>属性 10 · 关系 4</td>
         <td><div class="cap-list"><span class="tag">责任归因</span></div></td>
       </tr>
-      <tr onclick="location.href='entity-workbench.html'">
+      <tr>
         <td><div class="t-name">User <span class="t-alias">人员</span></div><div class="desc">业务系统中的办理人、负责人和协同参与者。</div></td>
         <td>组织</td>
         <td><span class="tag active">Active</span></td>
         <td>属性 14 · 关系 4</td>
         <td><div class="cap-list"><span class="tag">人员匹配</span></div></td>
       </tr>
-      <tr onclick="location.href='entity-workbench.html'">
+      <tr>
         <td><div class="t-name">Review <span class="t-alias">审核</span></div><div class="desc">围绕任务、材料、结果的审核记录与审批动作。</div></td>
         <td>审核</td>
         <td><span class="tag active">Active</span></td>
         <td>属性 11 · 关系 3</td>
         <td><div class="cap-list"><span class="tag">审核流转</span></div></td>
       </tr>
-      <tr onclick="location.href='entity-workbench.html'">
+      <tr>
         <td><div class="t-name">Document <span class="t-alias">材料</span></div><div class="desc">任务办理过程中提交、引用和归档的业务材料。</div></td>
         <td>督办管理</td>
         <td><span class="tag active">Active</span></td>
         <td>属性 9 · 关系 3</td>
         <td><div class="cap-list"><span class="tag">材料核验</span></div></td>
       </tr>
-      <tr onclick="location.href='entity-workbench.html'">
+      <tr>
         <td><div class="t-name">Reminder <span class="t-alias">催办</span></div><div class="desc">围绕逾期风险、协同阻塞和责任单位的催办动作。</div></td>
         <td>督办管理</td>
         <td><span class="tag exp">Experimental</span></td>
         <td>属性 7 · 关系 3</td>
         <td><div class="cap-list"><span class="tag warn">待补行动</span></div></td>
       </tr>
-      <tr onclick="location.href='entity-workbench.html'">
+      <tr>
         <td><div class="t-name">DeadlineRule <span class="t-alias">期限规则</span></div><div class="desc">定义任务期限、逾期判断和工作日偏移等规则。</div></td>
         <td>督办管理</td>
         <td><span class="tag exp">Experimental</span></td>
         <td>属性 8 · 关系 2</td>
         <td><div class="cap-list"><span class="tag warn">待补逻辑</span></div></td>
       </tr>
-      <tr onclick="location.href='entity-workbench.html'">
+      <tr>
         <td><div class="t-name">MetricDefinition <span class="t-alias">指标口径</span></div><div class="desc">沉淀逾期率、办结率、催办触发率等指标的业务口径。</div></td>
         <td>审核</td>
         <td><span class="tag exp">Experimental</span></td>
         <td>属性 6 · 关系 2</td>
         <td><div class="cap-list"><span class="tag">口径发现</span></div></td>
       </tr>
-      <tr onclick="location.href='entity-workbench.html'">
+      <tr>
         <td><div class="t-name">LegacyCase <span class="t-alias">旧工单</span></div><div class="desc">历史工单对象，仅用于迁移比对，不再作为新能力依赖对象。</div></td>
         <td>督办管理</td>
         <td><span class="tag dep">Deprecated</span></td>
@@ -234,7 +239,7 @@ body:has(.local-nav) main{margin-left:300px!important}
         <td><div class="cap-list"><span class="tag dep">冻结</span></div></td>
       </tr>
     </tbody>
-  </table>
+  </table></div>
   <div class="pagination" data-contract="pagination.page / page_size / total / total_pages" data-phase="1" id="pagination">
     <span class="pag-total">共 <b id="entityTotal">20</b> 个对象</span>
     <select class="pag-size" onchange="changePageSize(this.value)">
@@ -273,7 +278,12 @@ body:has(.local-nav) main{margin-left:300px!important}
   function renderEntityPage(){
     const rows=Array.from(document.querySelectorAll('#entityTableBody tr'));
     const q=(document.getElementById('entitySearch').value||'').toLowerCase();
-    const matched=rows.filter(r=>!q||r.textContent.toLowerCase().includes(q));
+    const domain=document.getElementById('entityDomainFilter').value,state=document.getElementById('entityStateFilter').value,capability=document.getElementById('entityCapabilityFilter').value;
+    const matched=rows.filter(row=>{
+      const cells=row.cells,text=row.textContent.toLowerCase();
+      const matchesCapability=!capability||(capability==='供给'?!text.includes('待补'):text.includes(capability.toLowerCase()));
+      return (!q||text.includes(q))&&(!domain||cells[1]?.textContent.trim()===domain)&&(!state||cells[2]?.textContent.includes(state))&&matchesCapability;
+    });
     const pages=Math.max(1,Math.ceil(matched.length/entityPageSize));entityPage=Math.max(1,Math.min(entityPage,pages));
     rows.forEach(r=>r.style.display='none');matched.slice((entityPage-1)*entityPageSize,entityPage*entityPageSize).forEach(r=>r.style.display='');
     document.getElementById('entityTotal').textContent=matched.length;
@@ -286,6 +296,56 @@ body:has(.local-nav) main{margin-left:300px!important}
     t.textContent=msg;t.style.opacity='1';
     clearTimeout(window.__pgt);window.__pgt=setTimeout(()=>t.style.opacity='0',2000);
   }
+  function renderLocalEntityDrafts(){
+    let drafts=[];try{drafts=JSON.parse(localStorage.getItem('cognitive-kos-object-drafts-v1')||'[]')}catch(_){}
+    const tbody=document.getElementById('entityTableBody'),esc=value=>String(value||'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+    drafts.slice().reverse().forEach(draft=>{
+      if(tbody.querySelector(`[data-local-draft="${CSS.escape(draft.id)}"]`))return;
+      const row=document.createElement('tr');row.dataset.localDraft=draft.id;
+      row.innerHTML=`<td><div class="t-name">${esc(draft.key)} <span class="t-alias">${esc(draft.name)}</span></div><div class="desc">${esc(draft.description||'本地对象草稿，等待补充属性、关系与验证证据。')}</div></td><td>${esc(draft.domain)}</td><td><span class="tag exp">Draft</span></td><td>主键 ${esc(draft.primary_key?.key)} · 属性待补</td><td><div class="cap-list"><span class="tag warn">本地草稿</span></div></td>`;
+      tbody.prepend(row);
+    });
+  }
+  function buildObjectExplorerUrl(key){
+    const target=new URL('object-view.html',location.href);target.search='';target.searchParams.set('type',key);
+    const scale=kosCatalogQuery.get('uiScale');if(scale)target.searchParams.set('uiScale',scale);
+    if(kosCatalogId)target.searchParams.set('kos_id',kosCatalogId);if(kosCatalogRelease)target.searchParams.set('release_id',kosCatalogRelease);
+    const snapshot=kosCatalogQuery.get('graph_snapshot_id');if(snapshot)target.searchParams.set('graph_snapshot_id',snapshot);
+    return target;
+  }
+  function openObjectType(key){location.href=buildObjectExplorerUrl(key).href}
+  function openObjectDefinition(key,row){
+    const draftId=row?.dataset.localDraft;
+    if(draftId){showToast('本地草稿尚未形成 Schema Revision，请回到创建对象继续编辑');return}
+    if(kosCatalogFixture==='government-kos-object-catalog'){
+      const target=new URL('entity-workbench.html',location.href);target.search='';
+      if(key==='Task'){
+        target.searchParams.set('fixture','task-entity-workbench');
+      }else{
+        target.searchParams.set('entity_type_ref',`object://${key}`);
+      }
+      target.searchParams.set('source','object-catalog');
+      location.href=target.href;return;
+    }
+    const revision=row?.dataset.schemaRevision;if(!revision){showToast('该目录记录缺少不可变 schema_revision，已阻止进入编辑');return}
+    location.href=`entity-workbench.html?entity_type_ref=${encodeURIComponent(`object://${key}`)}&schema_revision=${encodeURIComponent(revision)}&source=object-catalog`;
+  }
+  function decorateObjectRows(){
+    document.querySelectorAll('#entityTableBody tr').forEach(row=>{
+      const key=(row.querySelector('.t-name')?.childNodes[0]?.textContent||'').trim();
+      if(!key||row.dataset.actionsReady)return;
+      row.dataset.actionsReady='true';row.tabIndex=0;row.setAttribute('role','link');row.setAttribute('aria-label',`编辑 ${key} 定义`);
+      row.onclick=()=>openObjectDefinition(key,row);
+      row.onkeydown=event=>{if(event.target===event.currentTarget&&event.key==='Enter')openObjectDefinition(key,row)};
+      const actions=document.createElement('td');actions.className='object-actions';
+      const edit=document.createElement('button');edit.type='button';edit.className='edit';edit.textContent='编辑定义';edit.onclick=event=>{event.stopPropagation();openObjectDefinition(key,row)};
+      const browse=document.createElement('button');browse.type='button';browse.className='browse';browse.textContent='浏览实例';browse.onclick=event=>{event.stopPropagation();openObjectType(key)};
+      actions.append(edit,browse);row.append(actions);
+    });
+  }
+  const explorerEntry=document.getElementById('objectExplorerEntry');const explorerHome=buildObjectExplorerUrl('');explorerHome.searchParams.delete('type');explorerEntry.href=explorerHome.href;
+  renderLocalEntityDrafts();
+  decorateObjectRows();
   renderEntityPage();
   </script>
   <div class="note"><b>分层红线：</b>`lifecycle_state` 只属于 EntityType，控制类型成熟度和可见性；实例阶段只使用 `business_state`，由业务定义枚举表达，例如任务的「未下发 / 执行中 / 已催办 / 已逾期 / 已办结」。<br><b>对象层只定义"对象是什么"：</b>属性 / 关系 / 生命周期 / 供给的业务能力。数据从哪个源来、字段怎么映射，属于知识工程（入图 pipeline）的职责，不在对象层绑定。对象索引表由后端 <code>GET /api/cognitive/entity-types</code> 供给，能力供给列由后端能力映射推导。</div>

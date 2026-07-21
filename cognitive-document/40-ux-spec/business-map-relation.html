@@ -97,7 +97,7 @@ body:has(.local-nav) main{margin-left:300px!important}
 <script src="cognitive-nav.js" defer></script>
 <link rel="stylesheet" href="ux-authenticity-guard.css">
 </head>
-<body class="ontology-pair-page object-relation-page ux-context-pending" data-ux-label="KOS Relation Catalog" data-ux-required="kos_id,release_id" data-ux-fixture="government-kos-relation-catalog" data-ux-direct-copy="关系目录必须由 KOS Release 进入。直接打开页面时不会预装关系定义、端点、基数、约束或使用统计。" data-ux-fixture-copy="关系定义、端点、基数、约束和数量均为合成交互样例；页面动作不修改 KOS Release。" data-ux-return-href="knowledge-modeling.html" data-ux-return-label="返回企业 KOS">
+<body class="ontology-pair-page object-relation-page ux-context-pending" data-ux-label="KOS Relation Catalog" data-ux-required="kos_id,release_id" data-ux-fixture="government-kos-relation-catalog" data-ux-direct-copy="关系目录必须由 KOS Release 进入。直接打开页面时不会预装关系定义、端点、基数、约束或使用统计。" data-ux-fixture-copy="关系定义、端点、基数、约束和数量均为合成交互样例；页面动作不修改 KOS Release。" data-ux-return-href="knowledge-modeling.html" data-ux-return-label="返回企业本体">
 <aside class="g-sidebar">
   <div class="brand">Cognitive<div class="brand-sub">知识工作台</div></div>
   <nav>
@@ -114,7 +114,7 @@ body:has(.local-nav) main{margin-left:300px!important}
     <div class="g-section"><span class="g-section-label">知识应用</span></div>
     <a class="g-item" href="object-view.html"><span class="g-icon">▤</span>对象视图</a>
     <a class="g-item" href="ai-exhibition-hall.html"><span class="g-icon">💬</span>AI 洞察</a>
-    <a class="g-item" href="ai-workbench.html"><span class="g-icon">✦</span>AI 建模</a>
+    <a class="g-item" href="ai-workbench.html"><span class="g-icon">✦</span>知识发现</a>
     <a class="g-item" href="capability-orchestration.html"><span class="g-icon">🔗</span>行动设计</a>
   
   </nav>
@@ -204,7 +204,10 @@ const RELATIONS = [
    description:'文档解析后形成可精确回溯的页码、Chunk和字符范围。',ai_usage:'全链路证据 · 候选治理 · 结果解释',structural:{kind:'fk',fk_location:'right',left_key:'IncomingDocument.document_id',right_key:'EvidenceSpan.document_id'},properties:[],instances:[{source:'关于推进公共配套设施移交的请示',target:'span-0082',props:{}}],instance_count:3861}
 ];
 
-let selectedRel = 'r1';
+let localRelationDrafts=[];try{localRelationDrafts=JSON.parse(localStorage.getItem('cognitive-kos-relation-drafts-v1')||'[]')}catch(_){}
+localRelationDrafts.slice().reverse().forEach(draft=>RELATIONS.unshift({...draft,ai_usage:'本地草稿 · 尚未发布',properties:draft.properties||[],instances:draft.instances||[],instance_count:draft.instance_count||0}));
+const requestedRelationDraft=new URL(location.href).searchParams.get('draft_id');
+let selectedRel = RELATIONS.some(item=>item.id===requestedRelationDraft)?requestedRelationDraft:'r1';
 let searchQ = '';
 let modeFilter = 'all';
 

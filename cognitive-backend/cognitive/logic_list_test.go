@@ -97,6 +97,9 @@ func TestLogicListServiceReturnsAllFieldsForT005C(t *testing.T) {
 	if deadline.Status != "solid" {
 		t.Errorf("Status = %q, want solid (has condition)", deadline.Status)
 	}
+	if got, want := deadline.IntentRevision, schema.LogicIntentRevision(deadline.Intent); got != want {
+		t.Errorf("IntentRevision = %q, want %q", got, want)
+	}
 	if deadline.StatusLabel != "可固化" {
 		t.Errorf("StatusLabel = %q, want 可固化", deadline.StatusLabel)
 	}

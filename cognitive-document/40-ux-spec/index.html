@@ -97,7 +97,7 @@ h1{font-family:Georgia,serif;font-size:28px;color:#B57A4E}
 <script src="cognitive-nav.js" defer></script>
 <link rel="stylesheet" href="ux-authenticity-guard.css">
 </head>
-<body class="ux-context-pending" data-ux-label="Governance Workspace Snapshot" data-ux-required="workspace_id,governance_snapshot_id" data-ux-fixture="governance-overview-demo" data-ux-direct-copy="治理总览必须绑定工作空间与治理快照。直接打开页面时不会预装资产统计、待办、质量指标或最近活动。" data-ux-fixture-copy="资产统计、待办、质量指标和最近活动均为合成交互样例；页面动作不写入治理系统。" data-ux-return-href="domain-modeling.html" data-ux-return-label="进入企业 KOS">
+<body class="ux-context-pending" data-ux-label="Governance Workspace Snapshot" data-ux-required="workspace_id,governance_snapshot_id" data-ux-fixture="governance-overview-demo" data-ux-direct-copy="治理总览必须绑定工作空间与治理快照。直接打开页面时不会预装资产统计、待办、质量指标或最近活动。" data-ux-fixture-copy="资产统计、待办、质量指标和最近活动均为合成交互样例；页面动作不写入治理系统。" data-ux-return-href="business-map-entity.html" data-ux-return-label="进入企业本体">
 
 <aside class="g-sidebar">
   <div class="brand">Cognitive<div class="brand-sub">知识工作台</div></div>
@@ -115,7 +115,7 @@ h1{font-family:Georgia,serif;font-size:28px;color:#B57A4E}
     <div class="g-section"><span class="g-section-label">知识应用</span></div>
     <a class="g-item" href="object-view.html"><span class="g-icon">▤</span>对象视图</a>
     <a class="g-item" href="ai-exhibition-hall.html"><span class="g-icon">💬</span>AI 洞察</a>
-    <a class="g-item" href="ai-workbench.html"><span class="g-icon">✦</span>AI 建模</a>
+    <a class="g-item" href="ai-workbench.html"><span class="g-icon">✦</span>知识发现</a>
     <a class="g-item" href="capability-orchestration.html"><span class="g-icon">🔗</span>行动设计</a>
   </nav>
   <div class="g-people"><span class="gp-av">F</span><span class="gp-name">FDE 专家</span><span class="gp-org">福田区</span></div>
@@ -158,17 +158,17 @@ h1{font-family:Georgia,serif;font-size:28px;color:#B57A4E}
       </div>
     </div>
     <div class="domain-card">
-      <div class="dc-head"><div class="dc-icon know">◈</div><div class="dc-name">知识加工</div></div>
-      <div class="dc-desc">领域建模定义语义骨架，知识加工处理来源，知识工程完成审查、验证与发布。</div>
+      <div class="dc-head"><div class="dc-icon know">◈</div><div class="dc-name">知识工程</div></div>
+      <div class="dc-desc">知识项目通过对话绑定 KOS Slice、证据和当前 Release；Pipeline 负责批量生产知识。</div>
       <div class="dc-stats">
         <div><b>286</b>对象</div>
         <div><b>142</b>关系</div>
         <div><b>58</b>逻辑规则</div>
       </div>
       <div class="dc-links">
-        <a class="dc-link" href="knowledge-modeling.html">知识建模</a>
-        <a class="dc-link" href="knowledge-into-graph.html">知识加工</a>
-        <a class="dc-link" href="knowledge-governance.html">工程待办</a>
+        <a class="dc-link" href="business-map-entity.html">企业本体</a>
+        <a class="dc-link" href="ai-workbench.html">知识项目</a>
+        <a class="dc-link" href="knowledge-into-graph.html">Pipeline</a>
       </div>
     </div>
     <div class="domain-card">
@@ -216,7 +216,7 @@ h1{font-family:Georgia,serif;font-size:28px;color:#B57A4E}
     <div class="feed-item">
       <span class="feed-time">昨天 16:30</span>
       <span class="feed-actor">张XX</span>
-      <span class="feed-msg">冲突中心：裁决"办结"定义冲突，采纳版本 B</span>
+      <span class="feed-msg">知识项目：确认“办结”定义变更，采纳版本 B 并纳入当前 Release</span>
       <span class="feed-tag conflict">冲突</span>
     </div>
     <div class="feed-item">
@@ -241,9 +241,9 @@ h1{font-family:Georgia,serif;font-size:28px;color:#B57A4E}
 
   <!-- Quick actions -->
   <div class="actions">
-    <a class="act-btn primary" href="knowledge-pipeline.html">处理入图确认</a>
+    <a class="act-btn primary" href="ai-workbench.html">继续知识项目</a>
     <a class="act-btn" href="metadata-catalog.html">审核分类推荐</a>
-    <a class="act-btn" href="knowledge-governance.html">查看冲突队列</a>
+    <a class="act-btn" href="knowledge-into-graph.html">查看 Pipeline</a>
     <a class="act-btn" href="cognitive.html">打开孪生图谱</a>
   </div>
 </main>

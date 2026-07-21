@@ -1,6 +1,6 @@
 # Cognitive 知识工程平台 — 产品需求文档 (PRD)
 
-版本：1.0.0 | 日期：2026-07-19 | 产品代号：Dintal Harvest
+版本：1.1.0 | 日期：2026-07-20 | 产品代号：Cognitive
 
 ---
 
@@ -8,7 +8,7 @@
 
 ### 1.1 产品定位
 
-Cognitive 是面向政企客户的**本体驱动知识工程平台**。它将企业的业务知识从碎片化文档、数据和个人经验中提炼为可治理、可执行、可演进的数字资产，并通过 AI 知识发现持续扩充知识存量。
+Cognitive 是面向政企客户的**企业语义驱动知识工程平台**。它将企业的业务知识从碎片化文档、数据和个人经验中提炼为可治理、可执行、可演进的数字资产，并通过知识项目对话持续发现和确认知识增量。
 
 ### 1.2 核心能力
 
@@ -17,7 +17,7 @@ Cognitive 是面向政企客户的**本体驱动知识工程平台**。它将企
 | 中心 | 定位 | 内容 |
 |---|---|---|
 | 知识中心 | 知识与证据 | Wiki、知识文库、来源血缘。可检索和引用，不能直接执行 |
-| 规则中心 | 可执行资产 | 已发布的 Logic、Policy、Action、Capability。携带版本、依赖和验证证据 |
+| 规则中心 | 可执行资产 | 已发布的 Logic、Policy、Action、业务服务。携带版本、依赖和验证证据 |
 | 经验中心 | 实践与方案 | 个人经验、团队实践、解决方案候选。未经形式化不进入受控执行 |
 
 **六工作台（Intelligent Workbenches）**— 行动导向的生产界面：
@@ -25,13 +25,13 @@ Cognitive 是面向政企客户的**本体驱动知识工程平台**。它将企
 | 工作台 | 定位 |
 |---|---|
 | 业务资源 | 数据、API、MCP、工具、Skill 的接入与治理 |
-| 知识发现 | 基于本体的 AI 知识增量发现与缺口分析 |
-| 企业 KOS | 领域本体建模：对象、关系、Logic、Policy、Action |
-| 知识工程 | 候选知识加工：去重、补证、质量、冲突、发布 |
-| 业务编排 | 规则和资源装配为可执行流程与 Capability |
+| 知识工程 | 知识项目通过对话确权当前 Release；Pipeline 批量生产检索知识和结构化候选 |
+| 企业本体 | 领域本体建模：对象、关系、Logic、Policy、Action |
+| 业务构建 | 直接定义业务 Logic；需要长流程时再编排人工任务、等待与 Action，并经多版本 Eval 发布 |
 | 解决方案 | 声明式行业方案目录：依赖解析、环境启用、回退 |
+| 数字推演 | 对话式场景走查与数字孪生仿真 |
 
-**数字推演**— 第七工作台（面向终端用户）：
+**数字推演**面向终端用户：
 - 今天：对话式场景走查（LUI + 状态卡片），显性呈现角色、事实、规则、分支与后果
 - 明天：数字孪生 → 自动生成实验 → 批量仿真 → 比较归因
 
@@ -42,7 +42,7 @@ Cognitive 是面向政企客户的**本体驱动知识工程平台**。它将企
 | L1 本体注册 | "理" — 世界应该如何 | 本体契约、封装(OSDK)、引擎、方案市场 | DataArchitect |
 | L2 事实治理 | "事" — 静态事实 | 采集适配、事实入库(TrustGate)、事实消费(OAG)、溯源 | DataOps + Reviewer |
 | L3 语义运行时 | "痕" — 事实运动 | 业务推理、规则/行动/事件/状态机运行时 | System + ModelOwner |
-| L4 认知中心 | "问+转" — 发问与演进 | 知识发现、治理飞轮、数字推演 | FDE + 业务方 |
+| L4 认知中心 | "问+转" — 发问与演进 | 知识项目对话、治理飞轮、数字推演 | FDE + 业务方 |
 
 ### 1.4 关键差异化
 
@@ -61,10 +61,10 @@ Cognitive 是面向政企客户的**本体驱动知识工程平台**。它将企
 |---|---|---|---|
 | 业务方 | `ROLE_USER` | 查看问题、确认属性定义、使用数字推演 | 数字推演 |
 | FDE (交付工程师) | `ROLE_DESIGN_USER` | 治理全链路、驱动知识飞轮、校准业务版图 | 全部工作台 |
-| DataArchitect | `ROLE_DATA_ARCHITECT` | L0 本体治理、血缘健康、变更审计 | 企业 KOS |
+| DataArchitect | `ROLE_DATA_ARCHITECT` | L0 本体治理、血缘健康、变更审计 | 企业本体 |
 | Reviewer | `ROLE_REVIEWER` | 裁决候选 fact 的 quality_state | 知识工程 |
 | DataOps | `ROLE_DATA_OPS` | 源头配置、采集监控、数据质量 | 业务资源 |
-| ModelOwner | `ROLE_DESIGN_USER` | 模型/Skill 能力证据与改进 | 业务编排 |
+| ModelOwner | `ROLE_DESIGN_USER` | 模型/Skill 能力证据与改进 | 业务构建 |
 | System (导师) | — | Agent 自动提案本体变更草案 | — |
 
 Claw 灵魂包 → 平台角色映射：数智员工导师→业务方、产品经理→FDE+Reviewer、架构师→DataArchitect、工程师→DataOps。未识别→业务方（最低权限）。JWT `realm_access.roles` 优先于灵魂包推断。
@@ -75,11 +75,10 @@ Claw 灵魂包 → 平台角色映射：数智员工导师→业务方、产品�
 |---|---|---|---|---|---|---|
 | 数字推演 | 使用 | 配置+使用 | — | — | — | — |
 | 知识中心（读） | R | R | R | R | R | R |
-| 知识发现 | 查看 | 操作 | 审核 | — | — | — |
-| 企业 KOS | — | 编辑 | 审批 | — | — | — |
+| 企业本体 | — | 编辑 | 审批 | — | — | — |
 | 知识工程 | — | 操作 | — | 裁决 | — | — |
 | 业务资源 | — | 配置 | — | — | 操作 | — |
-| 业务编排 | — | 装配 | — | — | — | 注册 |
+| 业务构建 | — | 构建/评测 | — | — | — | 注册 |
 | 规则中心（读） | R | R | R | R | R | R |
 | 解决方案 | 查看 | 启用/回退 | — | — | — | — |
 
@@ -88,9 +87,9 @@ Claw 灵魂包 → 平台角色映射：数智员工导师→业务方、产品�
 **旅程 A：FDE 驱动知识飞轮**
 
 ```
-知识中心 → 搜索证据 → 知识发现 → 创建 Mission → 发现候选
-→ 知识工程 → 补证/裁决/验证/发布 → 规则中心上架
-→ 企业 KOS → 领域版本发布 → 消费方方案锁定
+知识中心 → 搜索证据 → 建立知识项目 → 对话发现候选
+→ 绑定 KOS Slice 与 Pipeline → 项目内确认 Release → 规则中心上架
+→ 企业本体 → 领域版本发布 → 消费方方案锁定
 ```
 
 **旅程 B：月度经济监测闭环（编排驱动）**
@@ -186,7 +185,7 @@ draft → active → retired
 | Wiki 知识 | 结构化 Wiki 文档管理 |
 | 知识文库 | 按领域组织的知识资产库 |
 | 来源血缘 | 知识到原始证据的溯源链路 |
-| 提取候选 | 从证据中提取候选到知识发现工作台 |
+| 提出改进 | 将来源证据与问题带入知识项目的当前 Release |
 
 #### 规则中心 (`rule-center.html`)
 
@@ -219,45 +218,69 @@ draft → active → retired
 | 连接健康 | 连接状态仪表盘 | Runtime 心跳 |
 | 6 阶段生命周期 | Register→Acquire→Parse→Organize→Classify→Supply | 各阶段状态 |
 
-#### 知识发现 (`ai-workbench.html`)
+#### 企业本体 (`business-map-entity.html`)
 
 | 核心功能 | 关键交互 | 数据来源 |
 |---|---|---|
-| Light 模式 | 单问题快速发现 | 当前本体 + 证据 |
-| Mission 模式 | 战略缺口分析（多轮） | 多证据源 + 本体 |
-| 候选管道 | 7 阶段候选处理流水线 | 候选数据(L2) |
-| 本体约束 | 发现结果按匹配/审核/提案三分区 | indicator-sets + lineage |
-| 缺口列表 | 本体中已定义但无事实支撑的 concepts | 本体 vs 事实差集 |
+| 术语与字典 | 维护词条、同义词、字典及领域标签 | glossary + domain catalog |
+| 分类 | 定义分类边界、正反例与归类规则 | CategoryDef |
+| 对象与关系 | 创建和治理 EntityDef / RelationDef Schema；维护属性、关系端点、约束、领域归属与兼容性；对象行默认进入 `entity-workbench.html` 编辑 Schema，浏览实例使用独立动作进入对象与事实 | EntityDef + RelationDef |
+| 对象与事实 | 统一检索所有已发布对象类型和全量实例；按类型进入实例探索、查看实例详情并保存探索；同时承载事实图谱、证据、来源、版本差异和变更记录 | KOS Release + Object Index + Fact Snapshot + evidence |
+| Logic / Policy / Action | 创建草稿时选择所属领域和作用对象 | LogicDef + PolicyDef + ActionDef |
 
-#### 企业 KOS (`domain-modeling.html`)
-
-| 核心功能 | 关键交互 | 数据来源 |
-|---|---|---|
-| 领域模型 | 对象/关系/Logic 的增删改查 | domain.yaml + objects/ |
-| 语义链接 | 跨领域契约链接管理 | contracts/ |
-| 发布契约 | 创建不可变 release、导出 exports | releases/ |
-| 领域切换 | 多领域间切换上下文 | domains/ 列表 |
-| 版本时间线 | 领域历史 release 浏览 | releases/ |
-
-#### 知识工程 (`knowledge-governance.html`)
+#### 知识工程 (`ai-workbench.html` / `knowledge-into-graph.html`)
 
 | 核心功能 | 关键交互 | 数据来源 |
 |---|---|---|
-| 待补证队列 | 候选缺少证据，需补充 | L2 候选 |
-| 待裁决队列 | 候选有冲突或争议 | 多来源冲突 |
-| 待验证队列 | 候选已补证，需验证 | 验证工具输出 |
-| 待发布队列 | 验证通过，待发布审批 | 审批状态 |
-| 冲突中心 | 专项冲突裁决界面 | 冲突检测结果 |
+| 知识项目 | 对话中组织问题、来源、EvidenceSnapshot、KOS Slice 和当前 Release | 业务资源 + KOS Release + 用户确认 |
+| 当前 Release | 展示文档知识、结构化事实、规则变更、待确认项和发布门禁 | KnowledgeReleaseDraft |
+| 知识检索服务 | 只查询已发布 Release；测试模式可显式包含草稿；配置范围、证据和 Citation 策略 | KnowledgeStore + KOS Fact Snapshot |
+| Pipeline | 选择文档 Profile 和知识产物，拖拽、连接、编辑、删除算子，样本试跑后发布版本 | 业务资源 + Operator Registry |
+| 可检索知识分支 | `document.chunk@1 → sink.knowledge-rag@1`，发布可重建检索投影 | DocumentVersion + Chunk + Span + ACL + Citation |
+| 结构化知识分支 | 语义单元抽取、KOS 对齐、CandidateGate 路由，并由 CandidateSink 形成 KnowledgeCandidateBatch；禁止正式 Object 写入 | Normalized Document + KOS Release |
+| Pipeline 详情 | Run 详情、阶段质量、失败重试、历史逐期回填 | PipelineVersion + CorpusSnapshot |
 
-#### 业务编排 (`capability-orchestration.html`)
+知识发现不再是独立工作台，而是知识项目的对话能力。检索知识与结构化知识共用文档解析底座，但不混淆治理等级：已批准 DocumentVersion 的 Chunk 在文档准入、版本、ACL 和 Citation 完整后即可形成检索投影，不需要逐 Chunk 人工审核；对象、关系、事实、Logic 和 Action 候选必须在当前 Release 中确认。解析、Chunk 和检索质量在具体 Run 内查看；语义冲突只从具体候选进入裁决详情。
+
+#### 业务构建 (`business-logic.html` / `business-logic-builder.html` / `capability-orchestration.html` / `capability-evaluation.html`)
 
 | 核心功能 | 关键交互 | 数据来源 |
 |---|---|---|
-| 编排列表 | 浏览所有 Orchestration 定义 | orchestrations/ |
-| 能力链 | 可视化 Logic+Action+Tool 组合 | contracts + logic |
-| 构建编排 | 拖拽式流程装配 | 可用资产列表 |
+| Logic 目录 | 浏览既有 LogicDef、Repository 路径、Intent、函数接口、实现版本和状态；新建时先声明名称、Intent、命名空间、存放目录与起始模板 | LogicDef Repository + LogicImplementation Index |
+| 业务逻辑 | 以文件化 Logic Function 管理一等 Intent、Inputs、有序固定 Blocks 与 Output；支持 Preview、Debugger、Bulk Test、面向 Intent 的 Evals、Runs、Versions 和 Publish | LogicDef + LogicImplementation Revision |
+| Use LLM Block | 完整 Agent 型 Block；内部配置 System / Task Prompt、Tools、Model、Prompting Strategy、Output Type、Structured Mode 与 Validators，并支持从 Logic Intent 生成/对齐 Prompt | KOS / Knowledge Release / Resource refs |
+| 业务编排入口 | 仅在需要人工任务、等待事件、跨 Logic / 服务或长事务时使用；支持空白编排、可选 PRD 草案和复制已有流程 | 可选 PRD Revision + 已发布资产目录 |
+| 业务编排 | 以 ServiceGraph 组织输入事件、Logic、服务、人工任务、条件、等待、Action 与输出；节点自由拖动，输出端口连接输入端口，条件提供“是 / 否”分支并可汇合；支持编辑、删除、IO 校验、单步调试、版本 Diff 和 AI 建议 | ServiceGraph + KOS / Logic / Action / resource refs |
+| 运行边界 | 从 Logic 接口和 ServiceGraph 推导 KOS Object、权限、副作用、人工门禁和 API / MCP / Skill / 工具依赖；作为发布制品冻结，不做前置填写页面 | ServiceContract Revision |
 | 调试抽屉 | 运行时追踪和单步调试 | SkillRunTrace |
-| Pipeline 定义 | 纯数据流水线（无人工门控） | pipelines/ |
+| Eval 评测 | 冻结同一 EvalSet / Dataset Snapshot，对生产基线、候选与历史版本生成准确率、性能、成本和安全对比报告 | EvalSet + Orchestration Versions + Eval Runs |
+| 业务服务发布 | Eval 无回归后锁定 PRD、编排、数据集、评测集和报告，发布 Business Service / Capability Release | Release Proposal |
+
+业务逻辑页面必须遵守以下交互边界：
+
+1. 进入设计器前先经过 Logic 目录；创建 LogicDef 时必须填写名称、用途、命名空间和 Repository 存放路径。`LogicDef` 与 `LogicImplementation Revision` 分离，Save 生成新实现版本，Publish 激活指定版本。
+2. Function Inputs 声明 Variable、Type、Required 和 Description；Function Output 声明返回变量、类型、来源与说明。
+3. Add a block 只提供平台固定类型：Use LLM、Semantic Search、Control Flow、Ontology；不允许用户声明 Block 类型，也不使用自由拖线画布。
+   每条有序链只在末尾显示一个 Add Block 工具栏；根链、Conditional 的 THEN / ELSE、Loop body 分别拥有自己的末尾入口，中间 Block 之间不重复显示。
+4. Use LLM 是完整 Agent 型 Block，必须包含 Description、System Prompt、Task Prompt、Tools、Model、Prompting Strategy、Output Type、Structured Output Mode 与 Validators。
+5. Prompt 通过 `/变量`引用 Function Input 或前序 Block Output；辅助 Block 通过显式输出变量加入相同顺序链。
+6. OAG/RAG、Function、API、MCP、Skill 作为 Tools 加载。OAG 必须选择 Ontology Release、Object Type、允许读取的属性、返回上限和关系深度；未选择属性不得进入 LLM 上下文。
+7. 独立 Ontology Block 是确定性只读预查询：在 LLM 前按 Object、属性、Filter、Limit 形成 ObjectSet 输出，可被多个后续 Block 复用；OAG Tool 则只供单个 Use LLM 在运行时按需调用。二者不得混为一个空白“Ontology context”。
+8. 右侧工作台包含 Config、Preview、Bulk Test、Evals、Runs、Versions、Usage。Preview 成功后打开逐 Block Debugger 与 Trace。
+9. Evals 从当前 Inputs、Output、Prompt 和 Validators 自动选择 Evaluator 并生成测试用例；只展示结构化选择依据，不暴露原始思维链。
+10. AI Logic 只形成业务判断，不直接写入正式 Object。ActionDef、Policy、人工门禁和外部副作用由业务编排负责。
+11. 每个 Block 可以单独折叠或展开；编辑器顶栏提供“全部折叠 / 全部展开”，并递归作用于条件分支和循环体内的 Block。
+12. Conditional 的 Case 默认不内嵌缩小版 Block 泳道。每个 Case 可以二选一：直接返回一个上游变量，或 `Define a path`。Path 是只在该 Case 命中时执行的局部 Logic 子链，点击后在 Conditional 内进入全宽聚焦编辑；返回主视图时仅显示 Block 数量和 Path Return 摘要。Path 内部变量不得直接成为 Function Output，只有 Path Return 经 Conditional 收敛后对外可见。
+
+业务编排页面必须遵守以下交互边界：
+
+1. 步骤库只提供平台已实现的 ServiceNode 类型，不能在画布中声明新的节点类型。
+2. Logic 节点只选择 `LogicDef / LogicImplementation` 版本；Prompt、Ontology 查询与 LLM Tool 配置回到业务逻辑页面维护。
+3. 条件节点只使用受控表达式读取输入、Object 属性或 Logic 输出；“是 / 否”分别连接后续步骤，不能把两条路径伪装成线性列表。
+4. 人工任务声明责任角色、完成要求与超时；等待节点声明 Object Event 与超时策略；二者都能挂起并恢复流程实例。
+5. Action 节点必须绑定 `ActionDef + Policy`，高风险副作用必须有人工作业门禁。调试只生成 Action 沙箱提案。
+6. 节点详情和调试器共享按需右侧抽屉，默认关闭，不永久遮挡或切割画布。
+7. 发布门禁从 ServiceGraph 自动推导输入输出、KOS Object、权限、副作用、人工门禁及 API / MCP / Skill / Tool 依赖，不要求用户提前填写技术契约。
 
 #### 解决方案 (`model-pack-loading.html`)
 
@@ -289,13 +312,12 @@ draft → active → retired
 | 一级入口 | 页面文件 | 规格文档 | 核心产物 |
 |---|---|---|---|
 | 知识中心 | `knowledge-center.html` | — | Wiki、知识文档和来源证据 |
-| 规则中心 | `rule-center.html` | — | Logic、Policy、Action、Capability |
+| 规则中心 | `rule-center.html` | — | Logic、Policy、Action、业务服务 |
 | 经验中心 | `experience-center.html` | — | 个人经验、团队实践、方案候选 |
 | 业务资源 | `data-context.html` | `metadata-base-spec.md` | 资源注册、连接、采集状态 |
-| 知识发现 | `ai-workbench.html` | `ai-workbench-spec.md` | 候选发现、缺口分析 |
-| 企业 KOS | `domain-modeling.html` | `domain-modeling-spec.md` | 领域、对象、关系、契约、发布 |
-| 知识工程 | `knowledge-governance.html` | `knowledge-governance-spec.md` | 补证、裁决、验证、发布 |
-| 业务编排 | `capability-orchestration.html` | `capability-orchestration-spec.md` | 流程、能力装配、运行时 |
+| 企业本体 | `business-map-entity.html` / `object-view.html` / `instance-graph.html` | `domain-modeling-spec.md` | EntityDef / RelationDef Schema、对象类型与已发布实例探索、Logic / Policy / Action、事实快照与证据；领域是治理边界字段 |
+| 知识工程 | `ai-workbench.html` / `knowledge-into-graph.html` | `ai-workbench-spec.md` / `knowledge-into-graph-spec.md` | 知识项目、当前 Release、内嵌检索服务与 Pipeline |
+| 业务构建 | `business-logic-builder.html` / `capability-orchestration.html` / `capability-evaluation.html` | `capability-orchestration-spec.md` | 业务 Logic、业务编排、Eval 报告与业务服务 |
 | 解决方案 | `model-pack-loading.html` | `model-pack-loading-spec.md` | 方案目录、环境启用、回退 |
 | 数字推演 | `task-workspace.html` | — | 场景、对话、分支、仿真 |
 
@@ -305,34 +327,32 @@ draft → active → retired
 ┌─────────────────────────────────────────────────────┐
 │ 顶栏：产品 Logo | 全局搜索 | 通知 | 用户头像       │
 ├───────────┬─────────────────────────────────────────┤
-│ 侧边栏    │ 工作区内容                              │
-│ (180px)   │                                         │
-│           │ 页面标题 + 上下文 + 关键操作（一行）     │
-│ 知识准备  │                                         │
-│  数据注册 │ [Tab 栏]                                │
-│  数据术语 │                                         │
-│  元数据   │ 列表 / 图谱 / 详情面板                  │
-│  数据草图 │                                         │
-│           │                                         │
-│ 知识加工  │                                         │
-│  KOS     │                                         │
-│  知识工程 │                                         │
-│           │                                         │
-│ 知识应用  │                                         │
-│  AI 洞察 │                                         │
-│  AI 建模 │                                         │
-│  行动设计 │                                         │
-│           │                                         │
-│ ──────── │                                         │
-│ → 工作台  │                                         │
+│ 左侧导航  │ 工作区内容                              │
+│ 176px     │                                         │
+│           │ 资产中心                                │
+│ 知识中心  │ 页面标题 + 当前项目 / Release 上下文     │
+│ 规则中心  │                                         │
+│ 经验中心  │ 知识项目：对话 + Release 状态面板        │
+│           │ Pipeline：目录 + 按需全页设计器          │
+│ 智能工作台│                                         │
+│ 业务资源  │ 页面内部只保留同一能力的视图和抽屉       │
+│ 知识工程  │                                         │
+│  知识项目 │                                         │
+│  Pipeline │                                         │
+│ 企业本体 │                                         │
+│ 业务构建  │                                         │
+│ 解决方案  │                                         │
+│ 数字推演  │                                         │
 └───────────┴─────────────────────────────────────────┘
 ```
+
+企业本体二级目录固定为：术语、分类、对象与关系、对象与事实、Logic / Policy、Action。“对象与事实”是 Object & Fact Explorer 的独立入口，不使用“对象与关系”的属性定义列表代替。
 
 FDE 侧边栏底部有"切换到终端用户工作台"入口。终端用户只看到数字推演入口。
 
 ### 5.3 关键页面交互流
 
-**企业 KOS — 领域发布流程**
+**企业本体 — 领域发布流程**
 
 ```
 选择领域 → 查看 objects/relations/logic → 编辑（draft 状态）
@@ -340,21 +360,35 @@ FDE 侧边栏底部有"切换到终端用户工作台"入口。终端用户只�
 → 确认发布 → 生成不可变 release → 通知消费方更新 lock
 ```
 
-**知识工程 — 候选审核流程**
+**企业本体 — 对象定义、探索与事实治理分流**
 
 ```
-候选进入队列 → 按 stage 分 tab（待补证/待裁决/待验证/待发布）
-→ 点击候选 → 展开详情抽屉（来源、证据、影响域、冲突项）
-→ 操作：补证 / 裁决（approve/reject/merge） / 验证 / 发布
-→ 发布后自动进入规则中心 shelf
+对象与关系 → 编辑 EntityDef / RelationDef Schema → 校验并随 KOS Release 发布
+对象与事实 → 搜索已发布对象类型或实例 → 类型探索 → 实例详情 → 保存探索
+对象与事实 → 选择 Release / Snapshot → 查看事实图谱、证据、差异与变更记录
+```
+
+对象与关系中的对象行主点击目标必须是 `entity-workbench.html`，用于编辑 EntityDef / RelationDef Schema；“浏览实例”使用独立操作进入对象与事实。实例详情不得以属性定义列表作为首屏，避免用户误判仍停留在对象目录。
+
+**知识工程 — 知识项目与 Pipeline 闭环**
+
+```
+建立知识项目 → 对话确认来源、KOS Slice 与本次 Release
+→ 选择或创建 Pipeline → 样本试跑 → 正式 Run
+├─ 已批准文档：Chunk + Span + ACL + Citation → 项目检索投影
+└─ 结构化候选：Schema 抽取 + KOS 对齐 → CandidateSink → 项目待确认卡片
+   → 查看证据 / 修改 / 确认 / 排除
+   → 发布不可变 KnowledgeRelease
+   → 项目检索服务激活新 Release → 知识中心消费
 ```
 
 **月度监测编排 — 10 步流程**
 
 ```
 trigger: 收到已批准来源文件
-→ [Pipeline] 抽取候选 → [Gate] 方法变化检测
-→ [Human] 数据管家审核事实 → [Write] 提交事实
+→ [Pipeline] 抽取候选 → [CandidateSink] 输出候选批次
+→ [Knowledge Project] 方法变化检测 → [Human] 数据管家审核事实
+→ [Action + Policy] 提交已确认事实
 → [Deterministic] 组装 release draft → [Procedure] 执行分析 SOP
 → [LLM Guarded] 撰写报告 → [Human] 报告审核
 → [Write] 发布 release → [Write] 发布报告
@@ -442,10 +476,9 @@ IncomingDocument:
 | 规则中心 | ✓ 读 | ✓ 读 | ✓ 读 | ✓ 读 | ✓ 读 | ✓ 读 |
 | 经验中心 | ✓ 读写(自己) | ✓ 读写 | — | — | — | — |
 | 业务资源 | — | ✓ 配置 | — | — | ✓ 操作 | — |
-| 知识发现 | — | ✓ 操作 | ✓ 审核 | — | — | — |
-| 企业 KOS | — | ✓ 编辑 | ✓ 审批 | — | — | — |
-| 知识工程 | — | ✓ 操作 | — | ✓ 裁决 | — | — |
-| 业务编排 | — | ✓ 装配 | — | — | — | ✓ 注册 |
+| 企业本体 | — | ✓ 编辑 | ✓ 审批 | — | — | — |
+| 知识工程 | — | ✓ 项目与 Pipeline | ✓ KOS Slice 审批 | ✓ 候选确认 | ✓ Run 运维 | — |
+| 业务构建 | — | ✓ 构建/评测 | — | — | — | ✓ 注册 |
 | 解决方案 | ✓ 查看 | ✓ 启用/回退 | — | — | — | — |
 | 治理总览 | — | ✓ | ✓ | ✓ | ✓ | — |
 

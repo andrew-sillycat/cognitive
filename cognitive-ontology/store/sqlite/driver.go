@@ -9,9 +9,8 @@
 // 不复用 mysql 包任何代码——方言差异（ENUM/AUTO_INCREMENT/ON DUPLICATE KEY/JSON_CONTAINS）
 // 渗透到每条 SQL，共享反而割裂。
 //
-// 终态建表：认知中心是全新库，无历史数据需迁移，故跳过 mysql 包的全部迁移历史
-// （dropMigrations / alterMigrations / reconcile*），直接 CREATE TABLE IF NOT EXISTS 写出
-// 最终 schema（alterMigrations 的补列已折进建表 DDL）。
+// 终态建表：新库直接 CREATE TABLE IF NOT EXISTS 写出最终 schema；已有开发库
+// 仅执行安全的幂等加列迁移，不复刻 mysql 的删表或复杂 reconcile 历史。
 package sqlite
 
 import (

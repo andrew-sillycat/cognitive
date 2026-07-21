@@ -27,7 +27,7 @@ main{margin-left:180px;padding:22px 28px 50px;max-width:1720px}
 .page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:14px}.title-row{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
 h1{font-family:Georgia,"Times New Roman",serif;font-size:32px;color:var(--brand-2)}.map-stats{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.map-stats .active,.map-stats b{color:var(--brand);font-weight:850}
 .subtitle{max-width:920px;font-size:13px;line-height:1.75;color:var(--muted)}.subtitle b{color:var(--ink)}
-.primary-btn{border:0;border-radius:5px;background:var(--brand);color:#FFF;padding:7px 11px;font-size:11px;font-weight:850;cursor:pointer}
+.primary-btn{border:0;border-radius:5px;background:var(--brand);color:#FFF;padding:7px 11px;font-size:11px;font-weight:850;cursor:pointer}.primary-btn.secondary{border:1px solid var(--line);background:#FFF;color:var(--brand-2)}.create-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .principle{display:flex;align-items:center;gap:10px;padding:10px 13px;margin-bottom:13px;border:1px solid rgba(181,122,78,.20);border-radius:13px;background:rgba(181,122,78,.06);font-size:12px;color:var(--muted)}.principle b{color:var(--brand-2)}.principle-code{margin-left:auto;white-space:nowrap;font-family:"SF Mono",Menlo,monospace;font-size:10px;color:var(--brand)}
 .toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0;margin-bottom:4px;border-bottom:1px solid var(--line)}.filters{display:flex;gap:6px;flex-wrap:wrap}.filters input,.filters select{border:1px solid var(--line);border-radius:4px;background:#FFF;color:var(--ink);font-size:10px;padding:6px 8px}.filters input{min-width:260px}.toolbar-note{font-size:9px;color:var(--faint);white-space:nowrap}
 .workspace-intro{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 0 5px;border-bottom:1px solid var(--line)}.workspace-copy{display:flex;align-items:baseline;gap:10px}.workspace-copy h1{font-size:18px}.workspace-copy p{font-size:10px;color:var(--muted)}
@@ -63,7 +63,7 @@ h1{font-family:Georgia,"Times New Roman",serif;font-size:32px;color:var(--brand-
 <script src="cognitive-nav.js" defer></script>
 <link rel="stylesheet" href="ux-authenticity-guard.css">
 </head>
-<body class="ontology-pair-page logic-action-page ux-context-pending" data-ux-label="KOS Logic / Policy Catalog" data-ux-required="kos_id,release_id" data-ux-fixture="government-kos-logic-catalog" data-ux-direct-copy="Logic 与 Policy 必须归属于 KOS Release。直接打开页面时不会预装规则、公式、审批门槛、运行次数或命中状态。" data-ux-fixture-copy="Logic、Policy、公式、运行次数和状态均为合成交互样例；新增与变更不写入 Repository。" data-ux-return-href="knowledge-modeling.html" data-ux-return-label="返回企业 KOS">
+<body class="ontology-pair-page logic-action-page ux-context-pending" data-ux-label="KOS Logic Catalog" data-ux-required="kos_id,release_id" data-ux-fixture="government-kos-logic-catalog" data-ux-direct-copy="Logic 属于企业本体；创建时必须选择所属领域、作用对象和 type。" data-ux-fixture-copy="Logic、type、公式、运行次数和状态均为合成交互样例；新建只保存本地草稿。" data-ux-return-href="business-map-logic.html" data-ux-return-label="返回企业本体">
 <aside class="g-sidebar">
   <div class="brand">Cognitive<div class="brand-sub">知识工作台</div></div>
   <nav>
@@ -80,7 +80,7 @@ h1{font-family:Georgia,"Times New Roman",serif;font-size:32px;color:var(--brand-
     <div class="g-section"><span class="g-section-label">知识应用</span></div>
     <a class="g-item" href="object-view.html"><span class="g-icon">▤</span>对象视图</a>
     <a class="g-item" href="ai-exhibition-hall.html"><span class="g-icon">💬</span>AI 洞察</a>
-    <a class="g-item" href="ai-workbench.html"><span class="g-icon">✦</span>AI 建模</a>
+    <a class="g-item" href="ai-workbench.html"><span class="g-icon">✦</span>知识发现</a>
     <a class="g-item" href="capability-orchestration.html"><span class="g-icon">🔗</span>行动设计</a>
   </nav>
   <div class="g-people"><span class="gp-av">用</span><span class="gp-name">业务用户</span><span class="gp-org">福田区</span></div>
@@ -89,8 +89,8 @@ h1{font-family:Georgia,"Times New Roman",serif;font-size:32px;color:var(--brand-
 
 <main>
   <section class="workspace-intro">
-    <div class="workspace-copy"><h1>逻辑</h1><p>把业务判断声明为可审核、可验证、可复用的组织知识。</p></div>
-    <button class="primary-btn" onclick="location.href='create-logic.html'">+ 新建逻辑</button>
+    <div class="workspace-copy"><h1>Logic</h1><p>同一目录治理引用、冲突和优先级；需要区分时在 type 上区分，不再拆成两个入口。</p></div>
+    <div class="create-actions"><button class="primary-btn" onclick="location.href='create-logic.html'">+ 新建 Logic</button></div>
   </section>
 
   <section class="toolbar">
@@ -104,7 +104,7 @@ h1{font-family:Georgia,"Times New Roman",serif;font-size:32px;color:var(--brand-
 
   <section class="layout" id="logicLayout">
     <div class="panel catalog">
-      <div class="catalog-head"><span>业务判断</span><span>语义</span><span>运行状态</span><span>验证</span></div>
+      <div class="catalog-head"><span>Logic</span><span>语义</span><span>运行状态</span><span>验证</span></div>
       <div id="rows"></div>
       <div class="pagination" id="pagination"></div>
     </div>
@@ -154,7 +154,7 @@ const LOGICS=[
   {
     id:'no_split',name:'普发阅知不拆任务',ability:'方案生成与质量保障',scenario:'拟办生成',type:'约束',strength:'hard',source:'expert',semantic:'reviewed',implStatus:'active',
     statement:'普发阅知且无具体办理动作的通知类来文，不拆解任务，只生成阅知意见。',intent:'判断是否需要创建办理任务。',scope:'政务 OA / 拟办 / 全区单位',objectBinding:'IncomingDocument',semanticVersion:'1.0.0',validity:'长期有效',
-    reads:['ScenarioDecision','Matter.actions'],conclusion:{schema:'DraftingPolicyDecision',copy:'should_create_task=false · opinion_type=阅知'},exceptions:['存在报送、落实、反馈等明确动作'],evidence:['场景判定','动作抽取证据'],conflict:'block_output',priority:92,
+    reads:['ScenarioDecision','Matter.actions'],conclusion:{schema:'LogicDecision',copy:'should_create_task=false · opinion_type=阅知'},exceptions:['存在报送、落实、反馈等明确动作'],evidence:['场景判定','动作抽取证据'],conflict:'block_output',priority:92,
     implementations:[{role:'primary',id:'no_split_table_v2',name:'阅知约束表',kind:'deterministic',version:'2.1.0',status:'active',executor:'builtin.decision_table',binding:'decision_table://no-split-v2',tools:[],latency:'5 ms'}],
     assurance:{contract:'12 / 12',regression:'80 / 80',benchmark:'99.8%',unknown:'0.0%',override:'0.2%',release:'允许发布'},tests:[['正例','请阅知','matched'],['反例','请落实并反馈','unmatched']],sample:'现将会议纪要印发给你们，请阅知。',dry:{status:'matched',confidence:'1.00',conclusion:'should_create_task = false',facts:'scene=阅知 · action_count=0',evidence:'span-read-03',trace:'LT-20260715-028'},versions:[['语义 v1.0.0','2026-06-18','专家确认'],['实现 v2.1.0','2026-07-05','决策表固化']]
   },
@@ -173,8 +173,18 @@ const LOGICS=[
   }
 ];
 
+function readLocalLogicDrafts(){try{return JSON.parse(localStorage.getItem('cognitive-kos-logic-drafts-v1')||'[]')}catch(_){return[]}}
+readLocalLogicDrafts().slice().reverse().forEach(d=>LOGICS.unshift({
+  id:d.id,name:d.name,ability:'领域草稿',scenario:d.domain_ref,kind:'logic',type:draftType(d),strength:'firm',source:'declared',semantic:'candidate',implStatus:'missing',
+  statement:`当 ${d.condition}，则 ${d.conclusion}`,intent:'对 '+d.object_ref+' 形成可复用判断',scope:d.domain_ref+' / 工作区草稿',objectBinding:d.object_ref,semanticVersion:'0.1.0',validity:'草稿未发布',
+  reads:['待声明 Input Fact'],conclusion:{schema:'LogicDecision',copy:d.conclusion},exceptions:[],evidence:['待补充证据与正反例'],conflict:'require_human_review',priority:50,
+  implementations:[],assurance:{contract:'0 / 0',regression:'未建立',benchmark:'—',unknown:'—',override:'—',release:'不可运行'},tests:[],sample:d.condition,dry:{status:'unknown',confidence:'—',conclusion:'草稿尚未绑定实现',facts:'—',evidence:'—',trace:'—'},versions:[['草稿 v0.1.0',new Date(d.created_at).toLocaleDateString('zh-CN'),d.domain_ref+' 领域创建']],localDraft:true
+}));
+
+function draftType(d){return d.type||(d.kind==='policy'?'约束':'推理')}
 const sourceLabel={expert:'专家经验',sourced:'制度文件',declared:'平台声明',learned:'学习候选'};
 const semanticLabel={reviewed:['语义已审核','green'],candidate:['语义候选','gold'],deprecated:['已废弃','gray']};
+function logicTypeLabel(l){return l.type||draftType(l)}
 const implLabel={active:['生产可用','blue'],review:['需复核','gold'],missing:['未绑定实现','red']};
 const roleLabel={primary:['生产','green'],fallback:['兜底','gold'],shadow:['影子','violet'],canary:['灰度','blue']};
 let selected='';let activeTab='semantic';let currentPage=1;let pageSize=5;
@@ -185,7 +195,7 @@ function filtered(){
   const source=document.getElementById('sourceFilter').value;
   return LOGICS.filter(l=>{
     const statusMatch=status==='all'||(status==='candidate'?l.semantic==='candidate':status==='deprecated'?l.semantic==='deprecated':l.implStatus===status);
-    return statusMatch&&(source==='all'||l.source===source)&&(!q||[l.name,l.statement,l.intent,l.ability,l.scenario,l.conclusion.schema,...l.implementations.map(i=>i.name)].join(' ').toLowerCase().includes(q));
+    return statusMatch&&(source==='all'||l.source===source)&&(!q||[l.name,l.statement,l.intent,l.ability,l.scenario,l.conclusion.schema,logicTypeLabel(l),...l.implementations.map(i=>i.name)].join(' ').toLowerCase().includes(q));
   });
 }
 function pill(text,color){return `<span class="pill ${color}">${text}</span>`}
@@ -195,10 +205,10 @@ function renderRows(){
   currentPage=Math.min(currentPage,pages);
   const start=(currentPage-1)*pageSize;
   const rows=all.slice(start,start+pageSize);
-  document.getElementById('countNote').textContent=`当前 ${all.length} / ${LOGICS.length} 条逻辑`;
+  document.getElementById('countNote').textContent=`当前 ${all.length} / ${LOGICS.length} 项定义`;
   if(selected&&!all.some(l=>l.id===selected))closeLogicDetail(false);
   if(!rows.length){document.getElementById('rows').innerHTML='<div class="empty">没有匹配的逻辑</div>';renderPagination(all.length,pages);return}
-  const row=l=>`<div class="logic-row ${l.id===selected?'selected':''}" onclick="selectLogic('${l.id}')"><div><div class="logic-name">${l.name}</div><div class="logic-statement">${l.statement}</div><div class="logic-sub"><span>结论 · ${l.conclusion.schema}</span><span>·</span><span>用于 ${l.scenario}</span></div></div><div class="cell">${pill(semanticLabel[l.semantic][0],semanticLabel[l.semantic][1])}</div><div class="cell">${pill(implLabel[l.implStatus][0],implLabel[l.implStatus][1])}<div class="logic-sub">${l.ability}</div></div><div class="cell">${l.assurance.regression.includes('/')?l.assurance.regression:'—'}<div class="logic-sub">${l.assurance.release}</div></div></div>`;
+  const row=l=>`<div class="logic-row ${l.id===selected?'selected':''}" onclick="selectLogic('${l.id}')"><div><div class="logic-name">${l.name}</div><div class="logic-statement">${l.statement}</div><div class="logic-sub"><span>类型 · ${logicTypeLabel(l)}</span><span>·</span><span>结论 · ${l.conclusion.schema}</span><span>·</span><span>用于 ${l.scenario}</span></div></div><div class="cell">${pill(semanticLabel[l.semantic][0],semanticLabel[l.semantic][1])}</div><div class="cell">${pill(implLabel[l.implStatus][0],implLabel[l.implStatus][1])}<div class="logic-sub">${l.ability}</div></div><div class="cell">${l.assurance.regression.includes('/')?l.assurance.regression:'—'}<div class="logic-sub">${l.assurance.release}</div></div></div>`;
   const groups={};rows.forEach(l=>(groups[l.ability]||(groups[l.ability]=[])).push(l));
   document.getElementById('rows').innerHTML=Object.entries(groups).map(([g,items])=>`<div class="group-row">业务能力 · ${g} · ${items.length}</div>${items.map(row).join('')}`).join('');
   renderPagination(all.length,pages);
@@ -215,7 +225,7 @@ function switchTab(tab){activeTab=tab;renderDetail(LOGICS.find(l=>l.id===selecte
 function renderDetail(l){
   const el=document.getElementById('detail');if(!l){el.innerHTML='';return}
   const canRun=l.implStatus!=='missing';
-  el.innerHTML=`<div class="detail-head"><div class="detail-top"><div><div class="detail-title">${l.name}</div><div class="meta-row">${pill(semanticLabel[l.semantic][0],semanticLabel[l.semantic][1])}${pill(l.strength==='hard'?'强约束':l.strength==='firm'?'默认遵守':'建议',l.strength==='hard'?'red':'brown')}${pill(sourceLabel[l.source],'gray')}${pill('语义 v'+l.semanticVersion,'blue')}</div></div><div class="btn-row"><button class="btn" onclick="closeLogicDetail()">关闭</button><button class="btn" onclick="location.href='create-logic.html'">编辑语义</button><button class="btn ${canRun?'emphasis':''}" onclick="openDryRun()" ${canRun?'':'disabled'}>${canRun?'试跑':'请求实现'}</button></div></div></div>
+  el.innerHTML=`<div class="detail-head"><div class="detail-top"><div><div class="detail-title">${l.name}</div><div class="meta-row">${pill(logicTypeLabel(l),'violet')}${pill(semanticLabel[l.semantic][0],semanticLabel[l.semantic][1])}${pill(l.strength==='hard'?'强约束':l.strength==='firm'?'默认遵守':'建议',l.strength==='hard'?'red':'brown')}${pill(sourceLabel[l.source],'gray')}${pill('语义 v'+l.semanticVersion,'blue')}</div></div><div class="btn-row"><button class="btn" onclick="closeLogicDetail()">关闭</button><button class="btn" onclick="location.href='create-logic.html?type=${encodeURIComponent(logicTypeLabel(l))}'">编辑语义</button><button class="btn ${canRun?'emphasis':''}" onclick="openDryRun()" ${canRun?'':'disabled'}>${canRun?'试跑':'请求实现'}</button></div></div></div>
   <div class="tabs">${[['semantic','业务定义'],['implementation','运行实现'],['assurance','测试验证'],['versions','变更记录']].map(t=>`<button class="tab ${activeTab===t[0]?'active':''}" onclick="switchTab('${t[0]}')">${t[1]}</button>`).join('')}</div>
   <div class="detail-body">${renderTab(l)}</div>`;
 }
@@ -223,12 +233,12 @@ function renderTab(l){if(activeTab==='semantic')return semanticTab(l);if(activeT
 function semanticTab(l){return `<div class="block"><div class="block-title">什么时候生效</div><div class="statement">${l.statement}</div></div>
   <div class="block"><div class="block-title">得出什么结论</div><div class="conclusion"><span class="schema-badge">${l.conclusion.schema}</span><div class="conclusion-copy">${l.conclusion.copy}</div></div></div>
   <div class="two-col"><div class="block"><div class="block-title">判断依据</div><div class="code-list">${l.reads.map(x=>`<code>${x}</code>`).join('')}</div></div><div class="block"><div class="block-title">证据要求</div><div class="chips">${l.evidence.map(x=>`<span class="chip">${x}</span>`).join('')}</div></div></div>
-  <div class="block"><div class="block-title">适用边界</div><div class="kv"><span>判断目的</span><b>${l.intent}</b><span>业务能力</span><b>${l.ability}</b><span>使用场景</span><b>${l.scenario}</b><span>作用对象</span><b>${l.objectBinding}</b><span>适用范围</span><b>${l.scope}</b><span>有效期</span><b>${l.validity}</b><span>冲突处理</span><b>${l.conflict}</b><span>优先级</span><b>${l.priority}</b></div></div>
+  <div class="block"><div class="block-title">适用边界</div><div class="kv"><span>类型</span><b>${logicTypeLabel(l)}</b><span>判断目的</span><b>${l.intent}</b><span>业务能力</span><b>${l.ability}</b><span>使用场景</span><b>${l.scenario}</b><span>作用对象</span><b>${l.objectBinding}</b><span>适用范围</span><b>${l.scope}</b><span>有效期</span><b>${l.validity}</b><span>冲突处理</span><b>${l.conflict}</b><span>优先级</span><b>${l.priority}</b></div></div>
   <div class="block"><div class="block-title">例外情况</div>${l.exceptions.length?`<div class="chips">${l.exceptions.map(x=>`<span class="chip">${x}</span>`).join('')}</div>`:'<div class="statement">无显式例外。</div>'}</div>`}
 function implementationTab(l){
   if(!l.implementations.length)return `<div class="candidate-empty"><b>这条 Logic 还没有实现</b><p>语义候选可以保存和审核，但不能标成“可运行”。下一步需要选择 deterministic / reasoning / hybrid 实现并建立测试。</p><button class="btn emphasis">生成实现建议</button></div>`;
-  return `${l.implementations.map(i=>`<div class="impl-card ${i.role}"><div class="impl-top"><div><div class="impl-name">${i.name}</div><div class="impl-id">${i.id}@${i.version}</div></div>${pill(roleLabel[i.role][0],roleLabel[i.role][1])}</div><div class="impl-grid"><div class="mini"><span>实现类型</span><b>${i.kind}</b></div><div class="mini"><span>Executor</span><b>${i.executor}</b></div><div class="mini"><span>绑定</span><b>${i.binding}</b></div><div class="mini"><span>状态</span><b>${i.status}</b></div><div class="mini"><span>P50 延迟</span><b>${i.latency}</b></div><div class="mini"><span>输出契约</span><b>LogicDecision</b></div></div>${i.role==='fallback'?'<div class="block" style="margin:9px 0 0"><div class="block-title">Fallback Policy</div><div class="statement">仅当 primary.status = unknown 时启用；unmatched、blocking 或 error 不允许模型翻案。</div></div>':''}</div>`).join('')}
-  <div class="block"><div class="block-title">Tool Policy · 工具边界</div><div class="tool-policy"><div class="tool-box"><b>允许 · 纯计算/只读</b>${[...new Set(l.implementations.flatMap(i=>i.tools))].length?[...new Set(l.implementations.flatMap(i=>i.tools))].map(t=>`<div class="tool-line">${t}</div>`).join(''):'<div class="tool-line">无需工具</div>'}</div><div class="tool-box deny"><b>禁止 · 有副作用</b><div class="tool-line">oa.submit</div><div class="tool-line">notification.send</div><div class="tool-line">knowledge.publish</div></div></div></div>`}
+  return `${l.implementations.map(i=>`<div class="impl-card ${i.role}"><div class="impl-top"><div><div class="impl-name">${i.name}</div><div class="impl-id">${i.id}@${i.version}</div></div>${pill(roleLabel[i.role][0],roleLabel[i.role][1])}</div><div class="impl-grid"><div class="mini"><span>实现类型</span><b>${i.kind}</b></div><div class="mini"><span>Executor</span><b>${i.executor}</b></div><div class="mini"><span>绑定</span><b>${i.binding}</b></div><div class="mini"><span>状态</span><b>${i.status}</b></div><div class="mini"><span>P50 延迟</span><b>${i.latency}</b></div><div class="mini"><span>输出契约</span><b>LogicDecision</b></div></div>${i.role==='fallback'?'<div class="block" style="margin:9px 0 0"><div class="block-title">Fallback Boundary</div><div class="statement">仅当 primary.status = unknown 时启用；unmatched、blocking 或 error 不允许模型翻案。</div></div>':''}</div>`).join('')}
+  <div class="block"><div class="block-title">Tool Boundary · 工具边界</div><div class="tool-policy"><div class="tool-box"><b>允许 · 纯计算/只读</b>${[...new Set(l.implementations.flatMap(i=>i.tools))].length?[...new Set(l.implementations.flatMap(i=>i.tools))].map(t=>`<div class="tool-line">${t}</div>`).join(''):'<div class="tool-line">无需工具</div>'}</div><div class="tool-box deny"><b>禁止 · 有副作用</b><div class="tool-line">oa.submit</div><div class="tool-line">notification.send</div><div class="tool-line">knowledge.publish</div></div></div></div>`}
 function assuranceTab(l){return `<div class="metric-grid"><div class="metric"><b>${l.assurance.contract}</b><span>契约测试</span></div><div class="metric"><b>${l.assurance.regression}</b><span>历史回放</span></div><div class="metric"><b>${l.assurance.unknown}</b><span>Unknown 率</span></div><div class="metric"><b>${l.assurance.override}</b><span>人工覆盖率</span></div></div>
   <div class="block"><div class="block-title">测试资产</div>${l.tests.length?`<table class="test-table"><thead><tr><th>类型</th><th>案例</th><th>期望</th></tr></thead><tbody>${l.tests.map(t=>`<tr><td>${t[0]}</td><td>${t[1]}</td><td>${t[2]}</td></tr>`).join('')}</tbody></table>`:'<div class="statement">尚未建立测试资产，不能申请发布。</div>'}</div>
   <div class="dryrun" id="dryrun"><div class="block-title">Dry-run · 无副作用试跑</div><textarea id="logicInput">${l.sample}</textarea><button class="btn emphasis" onclick="runTest()" ${l.implStatus==='missing'?'disabled':''}>运行当前生产实现</button><button class="btn" onclick="runTest('shadow')" ${l.implementations.some(i=>i.role==='shadow')?'':'disabled'}>同时对比 Shadow</button><div class="dry-result" id="dryResult"><div class="result-head">${pill(l.dry.status,l.dry.status==='matched'?'green':l.dry.status==='unknown'?'gold':'red')}<span class="mono">confidence=${l.dry.confidence} · ${l.dry.trace}</span></div><div class="result-grid"><div class="result-box"><b>LogicDecision</b>${l.dry.conclusion}<br>implementation=${l.implementations[0]?.id||'none'}@${l.implementations[0]?.version||'—'}</div><div class="result-box"><b>FactSnapshot</b>${l.dry.facts}<br>knowledge_release=futian-oa-2026.07</div><div class="result-box"><b>Evidence</b>${l.dry.evidence}</div><div class="result-box"><b>Tool Trace</b>${l.implementations.flatMap(i=>i.tools).length?l.implementations.flatMap(i=>i.tools).slice(0,2).join(' · '):'无工具调用'}</div></div></div></div>`}
@@ -236,6 +246,7 @@ function versionsTab(l){return `<div class="block"><div class="block-title">当�
 function openDryRun(){const l=LOGICS.find(x=>x.id===selected);if(l.implStatus==='missing')return;activeTab='assurance';renderDetail(l);setTimeout(()=>document.getElementById('dryrun')?.scrollIntoView({behavior:'smooth',block:'center'}),30)}
 function runTest(){const result=document.getElementById('dryResult');if(result)result.classList.add('show')}
 function render(){renderRows();if(selected)renderDetail(LOGICS.find(l=>l.id===selected))}
+const requestedLogicDraft=new URLSearchParams(location.search).get('draft_id');if(requestedLogicDraft&&LOGICS.some(l=>l.id===requestedLogicDraft)){selected=requestedLogicDraft;document.getElementById('logicLayout').classList.add('detail-open')}
 render();
 </script>
 <script src="ux-authenticity-guard.js"></script>

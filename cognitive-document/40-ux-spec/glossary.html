@@ -232,7 +232,7 @@ a{color:inherit;text-decoration:none}
   <small>SCOPED GLOSSARY RELEASE</small><h1 id="glossaryContextTitle">缺少术语版本上下文</h1>
   <p id="glossaryContextMessage">术语不是无边界的“全局词表”，必须绑定组织/领域 Scope 与 Glossary Snapshot。直接打开页面时不会预装词条、同义词、字典、使用次数或治理待办。</p>
   <div class="glossary-context-contract"><span>Scope</span><code id="glossaryScopeValue">scope_ref 未提供</code><span>Glossary Snapshot</span><code id="glossarySnapshotValue">glossary_snapshot_id 未提供</code></div>
-  <div class="glossary-context-actions"><a class="secondary" href="domain-modeling.html">返回领域</a></div>
+  <div class="glossary-context-actions"><a class="secondary" href="business-map-entity.html">返回对象与关系</a></div>
 </div></section>
 <aside class="g-sidebar">
   <div class="brand"><div class="brand-icon">N</div><div class="brand-text">Cognitive<div class="brand-sub">知识工作台</div></div></div>
@@ -250,7 +250,7 @@ a{color:inherit;text-decoration:none}
     <div class="g-section"><span class="g-section-label">知识应用</span></div>
     <a class="g-item" href="object-view.html"><span class="g-icon">▤</span>对象视图</a>
     <a class="g-item" href="ai-exhibition-hall.html"><span class="g-icon">💬</span>AI 洞察</a>
-    <a class="g-item" href="ai-workbench.html"><span class="g-icon">✦</span>AI 建模</a>
+    <a class="g-item" href="ai-workbench.html"><span class="g-icon">✦</span>知识发现</a>
     <a class="g-item" href="capability-orchestration.html"><span class="g-icon">🔗</span>行动设计</a>
   
   </nav>
@@ -356,7 +356,7 @@ a{color:inherit;text-decoration:none}
   <div class="pane" id="pane-dict">
     <div class="pane-head">
       <div><h2>字典</h2><p>枚举型编码字典（行政区划码、单位类型、状态码等），采集取值时按 code 校验。批量走 csv/json 导入，逐张走新建 + 编码规则。</p></div>
-      <div class="head-actions"><button class="btn" onclick="alert('导入字典 csv/json')">导入字典</button><button class="btn primary" onclick="alert('新建字典\n· 字典名 + code 规则')">新建字典</button></div>
+      <div class="head-actions"><button class="btn" onclick="openDictImport()">导入字典</button><button class="btn primary" onclick="openNewDict()">新建字典</button></div>
     </div>
     <div style="display:grid;grid-template-columns:200px minmax(0,1fr);gap:14px;align-items:start">
       <aside class="panel"><div class="panel-head">字典表</div><div class="panel-body" id="dictList"></div></aside>
@@ -416,6 +416,16 @@ a{color:inherit;text-decoration:none}
     </div>
   </div>
 </div>
+<input id="dictImportInput" type="file" accept=".csv,.json,text/csv,application/json" hidden onchange="importDictionary(this)">
+<dialog id="newDictDialog" style="width:min(430px,92vw);padding:0;border:1px solid #E5DFD7;border-radius:14px;background:#fff;color:#2E2E2E;box-shadow:0 28px 80px rgba(45,35,28,.22)">
+  <form method="dialog" onsubmit="createDictionary(event)" style="display:grid;gap:12px;padding:20px">
+    <div><h2 style="margin:0;font-size:19px">新建字典</h2><p style="margin:5px 0 0;color:#6E6862;font-size:11px;line-height:1.55">先定义字典标识与编码约束，再逐条维护值；当前操作只生成本地草稿。</p></div>
+    <label style="display:grid;gap:5px;font-size:10px;font-weight:850">字典名称<input id="newDictName" required placeholder="例如：企业规模类型" style="height:36px;padding:0 10px;border:1px solid #E5DFD7;border-radius:8px"></label>
+    <label style="display:grid;gap:5px;font-size:10px;font-weight:850">字典标识<input id="newDictKey" required pattern="[A-Za-z][A-Za-z0-9_.-]*" placeholder="enterprise_scale" style="height:36px;padding:0 10px;border:1px solid #E5DFD7;border-radius:8px"></label>
+    <label style="display:grid;gap:5px;font-size:10px;font-weight:850">Code 规则<input id="newDictPattern" placeholder="例如：^[A-Z]{2}$" style="height:36px;padding:0 10px;border:1px solid #E5DFD7;border-radius:8px"></label>
+    <div style="display:flex;justify-content:flex-end;gap:8px"><button class="btn" type="button" onclick="document.getElementById('newDictDialog').close()">取消</button><button class="btn primary" type="submit">创建草稿</button></div>
+  </form>
+</dialog>
 <script>
 const glossaryContextQuery=new URLSearchParams(location.search);
 const glossaryFixture=glossaryContextQuery.get('fixture');
@@ -474,13 +484,13 @@ var TERM_ROWS = [
   {id:'t1',term:'第六立面',type:'concept',definition:'城市俯瞰视角下的整体空间形象。',aliases:['城市第六立面'],categories:['城市设计'],semanticTags:['空间概念','规划'],domain:'城市治理',status:'active',source:{kind:'人工维护',ref:'福田城市设计词表',quote:'城市建筑第五立面、第六立面整体风貌控制'},evidence:true,owner:'规划和自然资源局',updated:'2026-07-08',uses:42,version:3,scope:'组织',examples:['推进重点片区第六立面风貌整治。'],editing:false},
   {id:'t2',term:'改建',type:'action',definition:'对已有设施、空间或建筑进行建设性改变。',aliases:['改造建设'],categories:['建设实施'],semanticTags:['动作','建设'],domain:'城市治理',status:'review',source:{kind:'规则提取',ref:'公文功能词解析规则清单',quote:'将地块改建为临时停车场'},evidence:true,owner:'知识工程组',updated:'2026-07-09',uses:18,version:1,scope:'组织',examples:['将地块改建为临时停车场。'],actionProfile:{category:'建设实施',anchor:true,requiresObject:true,canHavePurpose:true},editing:false},
   {id:'t3',term:'盘活',type:'action',definition:'重新组织和利用已有资源，使其发挥更高效用。',aliases:['资源盘活'],categories:['资源利用'],semanticTags:['动作','资源'],domain:'资产管理',status:'review',source:{kind:'人工维护',ref:'历史来文样本',quote:'盘活闲置产业空间'},evidence:true,owner:'资产管理中心',updated:'2026-07-07',uses:9,version:2,scope:'组织',examples:['盘活闲置产业空间，提升使用效率。'],actionProfile:{category:'资源利用',anchor:true,requiresObject:true,canHavePurpose:true},editing:false},
-  {id:'t4',term:'为',type:'grammar',definition:'连接前置动作与其目的，后续内容通常说明“为了什么”。',aliases:['为此','以'],categories:['目的关系'],semanticTags:['结构词','目的连接'],domain:'公文解析',status:'active',source:{kind:'规则维护',ref:'公文功能词文法',quote:'为保障体育场馆开放运营'},evidence:true,owner:'知识工程组',updated:'2026-07-10',uses:67,version:4,scope:'全局',examples:['改建停车场，为体育场馆开放运营提供条件。'],grammarProfile:{role:'purpose_connector',attachesTo:'前置动作',createsTask:false},editing:false},
+  {id:'t4',term:'为',type:'grammar',definition:'连接前置动作与其目的，后续内容通常说明“为了什么”。',aliases:['为此','以'],categories:['目的关系'],semanticTags:['结构词','目的连接'],domain:'公文解析',status:'active',source:{kind:'规则维护',ref:'公文功能词文法',quote:'为保障体育场馆开放运营'},evidence:true,owner:'知识工程组',updated:'2026-07-10',uses:67,version:4,scope:'共享语义',examples:['改建停车场，为体育场馆开放运营提供条件。'],grammarProfile:{role:'purpose_connector',attachesTo:'前置动作',createsTask:false},editing:false},
   {id:'t5',term:'统筹',type:'action',definition:'从整体目标出发协调多个事项、资源或主体。',aliases:['统筹协调','统筹推进'],categories:['组织协调'],semanticTags:['动作','协调','非直接承办'],domain:'组织治理',status:'active',source:{kind:'人工维护',ref:'公文功能词文法',quote:'由区政府统筹推进'},evidence:true,owner:'两办',updated:'2026-07-06',uses:31,version:2,scope:'组织',examples:['由区政府统筹推进重点项目建设。'],actionProfile:{category:'组织协调',anchor:true,requiresObject:true,canHavePurpose:true},editing:false},
   {id:'t6',term:'河套合作区',type:'concept',definition:'河套深港科技创新合作区深圳园区。',aliases:['河套','河套深港科技创新合作区'],categories:['重点片区与空间','科技与创新'],semanticTags:['空间概念','区域品牌'],domain:'重点片区',status:'active',source:{kind:'外部同步',ref:'福田模型包术语字典',quote:'河套合作区建设'},evidence:true,owner:'投资促进局',updated:'2026-07-05',uses:79,version:5,scope:'组织',examples:['加快河套合作区创新资源集聚。'],editing:false},
-  {id:'t7',term:'会同',type:'grammar',definition:'表示与其他单位共同办理或协同完成事项。',aliases:['会同办理','会同有关部门'],categories:['协同关系'],semanticTags:['结构词','主协办'],domain:'公文解析',status:'active',source:{kind:'规则维护',ref:'公文功能词文法',quote:'会同有关部门研究提出方案'},evidence:true,owner:'知识工程组',updated:'2026-07-04',uses:24,version:2,scope:'全局',examples:['会同有关部门研究提出方案。'],grammarProfile:{role:'coordinator_marker',attachesTo:'机构或动作',createsTask:true},editing:false},
+  {id:'t7',term:'会同',type:'grammar',definition:'表示与其他单位共同办理或协同完成事项。',aliases:['会同办理','会同有关部门'],categories:['协同关系'],semanticTags:['结构词','主协办'],domain:'公文解析',status:'active',source:{kind:'规则维护',ref:'公文功能词文法',quote:'会同有关部门研究提出方案'},evidence:true,owner:'知识工程组',updated:'2026-07-04',uses:24,version:2,scope:'共享语义',examples:['会同有关部门研究提出方案。'],grammarProfile:{role:'coordinator_marker',attachesTo:'机构或动作',createsTask:true},editing:false},
   {id:'t8',term:'落实',type:'action',definition:'将已经确定的要求、方案或任务转化为具体执行。',aliases:['贯彻落实','抓好落实'],categories:['执行办理'],semanticTags:['动作','执行'],domain:'督办管理',status:'active',source:{kind:'人工维护',ref:'督办事项样本',quote:'抓好政策落地落实'},evidence:false,owner:'督查室',updated:'2026-07-03',uses:56,version:2,scope:'组织',examples:['各单位要抓好政策落地落实。'],actionProfile:{category:'执行办理',anchor:true,requiresObject:true,canHavePurpose:false},editing:false},
   {id:'t9',term:'指标口径',type:'concept',definition:'指标计算所依据的业务定义、范围和计算方式。',aliases:['指标定义','统计口径'],categories:['指标管理'],semanticTags:['业务概念','指标'],domain:'数据治理',status:'draft',source:{kind:'AI 提取',ref:'预算执行月报.xlsx',quote:''},evidence:false,owner:'数据治理组',updated:'2026-07-10',uses:0,version:1,scope:'个人',examples:[],editing:false},
-  {id:'t10',term:'呈阅',type:'grammar',definition:'将材料提交上级或指定人员阅读、审阅。',aliases:['呈报阅示'],categories:['审签关系'],semanticTags:['结构词','审签'],domain:'公文解析',status:'review',source:{kind:'规则提取',ref:'公文功能词文法',quote:'形成报告呈阅'},evidence:true,owner:'知识工程组',updated:'2026-07-02',uses:12,version:1,scope:'全局',examples:['形成专题报告呈阅。'],grammarProfile:{role:'review_marker',attachesTo:'材料或报告',createsTask:true},editing:false},
+  {id:'t10',term:'呈阅',type:'grammar',definition:'将材料提交上级或指定人员阅读、审阅。',aliases:['呈报阅示'],categories:['审签关系'],semanticTags:['结构词','审签'],domain:'公文解析',status:'review',source:{kind:'规则提取',ref:'公文功能词文法',quote:'形成报告呈阅'},evidence:true,owner:'知识工程组',updated:'2026-07-02',uses:12,version:1,scope:'共享语义',examples:['形成专题报告呈阅。'],grammarProfile:{role:'review_marker',attachesTo:'材料或报告',createsTask:true},editing:false},
 ];
 var termSearch='',termOffset=0,termLimit=8,termFilter={type:'',status:''},selectedTermId='';
 
@@ -671,6 +681,31 @@ function commitEntry(){
   renderDictList();
 }
 function delEntry(dk,code){var d=DICTS.find(function(x){return x.key===dk});if(!d)return;d.entries=d.entries.filter(function(e){return e.code!==code});d.count=d.entries.length;renderDictEntries(d);renderDictList()}
+
+function openDictImport(){document.getElementById('dictImportInput').click()}
+function openNewDict(){var d=document.getElementById('newDictDialog');document.getElementById('newDictName').value='';document.getElementById('newDictKey').value='';document.getElementById('newDictPattern').value='';d.showModal();setTimeout(function(){document.getElementById('newDictName').focus()},30)}
+function createDictionary(event){
+  event.preventDefault();
+  var name=document.getElementById('newDictName').value.trim(),key=document.getElementById('newDictKey').value.trim(),pattern=document.getElementById('newDictPattern').value.trim();
+  if(DICTS.some(function(item){return item.key===key})){cognitiveNotice('字典标识已存在，请使用新的标识。',{tone:'warn'});return}
+  DICTS.unshift({key:key,alias:name,count:0,pattern:pattern||'未设置',entries:[],localDraft:true});
+  document.getElementById('newDictDialog').close();selectDict(key);cognitiveNotice('字典草稿已创建；请补充字典值后提交企业本体 变更。',{tone:'good'});
+}
+function importDictionary(input){
+  var file=input.files&&input.files[0];if(!file)return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    try{
+      var entries=[];
+      if(/\.json$/i.test(file.name)){var raw=JSON.parse(reader.result);entries=Array.isArray(raw)?raw:(raw.entries||[])}
+      else{var rows=String(reader.result).split(/\r?\n/).filter(Boolean).map(function(row){return row.split(',')});var head=rows.shift().map(function(x){return x.trim().toLowerCase()});entries=rows.map(function(row){var item={};head.forEach(function(col,i){item[col]=String(row[i]||'').trim()});return item})}
+      entries=entries.map(function(item){return {code:String(item.code||item.Code||'').trim(),label:String(item.label||item.Label||item.name||'').trim(),meaning:String(item.meaning||item.description||'').trim()}}).filter(function(item){return item.code});
+      var key='import_'+Date.now(),name=file.name.replace(/\.[^.]+$/,'');DICTS.unshift({key:key,alias:name,count:entries.length,entries:entries,sourceFile:file.name,localDraft:true});selectDict(key);cognitiveNotice('已导入 '+entries.length+' 条字典值；当前为本地草稿，尚未发布。',{tone:'good'});
+    }catch(error){cognitiveNotice('字典导入失败：'+error.message,{tone:'danger'})}
+    input.value='';
+  };
+  reader.readAsText(file,'utf-8');
+}
 
 /* ── 通用分页 ── */
 function renderPager(elId,total,offset,limit,onChange,onLimitChange){

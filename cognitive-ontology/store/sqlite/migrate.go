@@ -4,13 +4,14 @@ import (
 	"context"
 	"database/sql"
 	"fmt"
+	"strings"
 )
 
 // Migrate 以"终态建表"创建所有物理表（幂等）。
 //
-// 与 mysql.Migrate 的区别：认知中心是全新 SQLite 库，无历史数据需要迁移，
-// 故跳过 dropMigrations / alterMigrations / reconcile* 全部迁移历史——
-// 直接 CREATE TABLE IF NOT EXISTS 写出最终 schema（alterMigrations 的补列已折进建表 DDL）。
+// 与 mysql.Migrate 的区别：主路径直接 CREATE TABLE IF NOT EXISTS 写出最终
+// schema；另保留一组只加列的幂等迁移，使已有开发数据库能读取新增联邦字段。
+// 不执行 MySQL 的删表重建或复杂值域 reconcile。
 //
 // 方言转换（相对 mysql migrations）：
 //   - ENUM(...) NOT NULL DEFAULT 'x'  → TEXT NOT NULL DEFAULT 'x'  （值域由 Go 层 schema 校验）
@@ -29,6 +30,11 @@ func Migrate(ctx context.Context, db *sql.DB) error {
 			return fmt.Errorf("sqlite migrate: %w [ddl=%s]", err, firstLine(ddl))
 		}
 	}
+	for _, alter := range additiveMigrations {
+		if _, err := db.ExecContext(ctx, alter); err != nil && !strings.Contains(strings.ToLower(err.Error()), "duplicate column name") {
+			return fmt.Errorf("sqlite migrate alter: %w [ddl=%s]", err, firstLine(alter))
+		}
+	}
 	return nil
 }
 
@@ -39,6 +45,23 @@ func firstLine(s string) string {
 		}
 	}
 	return s
+}
+
+// additiveMigrations keeps existing developer SQLite databases readable when
+// the terminal schema gains optional columns. Fresh databases already contain
+// these columns, so duplicate-column errors are intentionally ignored above.
+var additiveMigrations = []string{
+	`ALTER TABLE entity_type_def ADD COLUMN object_views TEXT`,
+	`ALTER TABLE entity_type_def ADD COLUMN projections TEXT`,
+	`ALTER TABLE property_def ADD COLUMN modality TEXT NOT NULL DEFAULT 'structured'`,
+	`ALTER TABLE property_def ADD COLUMN cardinality TEXT NOT NULL DEFAULT 'optional'`,
+	`ALTER TABLE property_def ADD COLUMN temporality TEXT`,
+	`ALTER TABLE property_def ADD COLUMN binding_ref TEXT`,
+	`ALTER TABLE property_def ADD COLUMN projections TEXT`,
+	`ALTER TABLE relation_type_def ADD COLUMN projections TEXT`,
+	`ALTER TABLE entity ADD COLUMN inline_values TEXT`,
+	`ALTER TABLE entity ADD COLUMN feature_refs TEXT`,
+	`ALTER TABLE entity ADD COLUMN schema_release_ref TEXT`,
 }
 
 // terminalSchema 是 migrations + alterMigrations 合并后的最终建表 DDL，已做 SQLite 方言转换。
@@ -82,8 +105,10 @@ var terminalSchema = []string{
 		invariants      TEXT,
 		conflict_strategy TEXT,
 		storage_primary TEXT,
-		storage_attachments TEXT,
-		embedding_vec   BLOB,
+			storage_attachments TEXT,
+			object_views    TEXT,
+			projections     TEXT,
+			embedding_vec   BLOB,
 		schema_version  TEXT NOT NULL,
 		created_at      TEXT NOT NULL DEFAULT (datetime('now')),
 		updated_at      TEXT NOT NULL DEFAULT (datetime('now'))
@@ -98,8 +123,13 @@ var terminalSchema = []string{
 		supply_kind     TEXT NOT NULL DEFAULT 'declared',
 		supply_descriptor TEXT,
 		carrier         TEXT,
-		shape           TEXT,
-		required        INTEGER DEFAULT 0,
+			shape           TEXT,
+			modality        TEXT NOT NULL DEFAULT 'structured',
+			cardinality     TEXT NOT NULL DEFAULT 'optional',
+			temporality     TEXT,
+			binding_ref     TEXT,
+			projections     TEXT,
+			required        INTEGER DEFAULT 0,
 		description     TEXT,
 		display_label   TEXT,
 		storage         TEXT,
@@ -126,8 +156,9 @@ var terminalSchema = []string{
 		discovery_rule  TEXT,
 		confidence_threshold REAL,
 		properties      TEXT,
-		sync_config     TEXT,
-		embedding_vec   BLOB,
+			sync_config     TEXT,
+			projections     TEXT,
+			embedding_vec   BLOB,
 		schema_version  TEXT NOT NULL,
 		created_at      TEXT NOT NULL DEFAULT (datetime('now'))
 	)`,
@@ -179,6 +210,22 @@ var terminalSchema = []string{
 		UNIQUE (entity_type, mapping_key)
 	)`,
 	`CREATE INDEX IF NOT EXISTS idx_source_mapping_def_binds ON source_mapping_def (binds_entity)`,
+
+	`CREATE TABLE IF NOT EXISTS storage_binding_def (
+			ref             TEXT PRIMARY KEY,
+			entity_type     TEXT NOT NULL,
+			feature         TEXT NOT NULL,
+			connector_ref   TEXT NOT NULL,
+			locator         TEXT,
+			freshness       TEXT,
+			consistency     TEXT,
+			capabilities    TEXT,
+			schema_version  TEXT NOT NULL,
+			created_at      TEXT NOT NULL DEFAULT (datetime('now')),
+			updated_at      TEXT NOT NULL DEFAULT (datetime('now')),
+			UNIQUE (entity_type, feature)
+		)`,
+	`CREATE INDEX IF NOT EXISTS idx_storage_binding_connector ON storage_binding_def (connector_ref)`,
 
 	// declared 自审批坍缩流的审计账（建模平台写回）
 	`CREATE TABLE IF NOT EXISTS ontology_change (
@@ -287,6 +334,9 @@ var terminalSchema = []string{
 		source_id       TEXT,
 		identity_fields TEXT NOT NULL,
 		props           TEXT NOT NULL,
+		inline_values   TEXT,
+		feature_refs    TEXT,
+		schema_release_ref TEXT,
 		content_hash    TEXT NOT NULL DEFAULT '',
 		seq             INTEGER NOT NULL DEFAULT 0,
 		lifecycle_state TEXT DEFAULT 'experimental',

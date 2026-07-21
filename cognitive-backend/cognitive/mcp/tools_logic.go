@@ -25,6 +25,9 @@ type LogicToolEvaluator interface {
 
 // logicExposable 判断一条 Logic 是否可暴露为确定性函数 tool。
 func logicExposable(l schema.LogicDef) bool {
+	if strings.TrimSpace(l.Intent) == "" {
+		return false
+	}
 	switch l.Resolution.Kind {
 	case schema.ResolutionDeterministic, schema.ResolutionHybrid:
 	default:
@@ -51,26 +54,24 @@ func BuildLogicTools(model *schema.OntologyModel, eval LogicToolEvaluator) ([]To
 			continue
 		}
 		name := "logic_" + l.ID
+		intentRevision := schema.LogicIntentRevision(l.Intent)
 		tools = append(tools, Tool{
 			Name:        name,
 			Description: logicToolDescription(l),
 			InputSchema: logicInputSchema(l),
-			Annotations: map[string]any{"readOnlyHint": true}, // Logic 只算不写库
+			Annotations: map[string]any{
+				"readOnlyHint":   true,
+				"intentRevision": intentRevision,
+			}, // Logic 只算不写库；revision 锁定实际使用的 Intent
 		})
-		handlers[name] = logicToolHandler(l.ID, eval)
+		handlers[name] = logicToolHandler(l.ID, intentRevision, eval)
 	}
 	return tools, handlers
 }
 
 func logicToolDescription(l schema.LogicDef) string {
-	// Intent 是一等真相，正好当函数说明；缺失时退回 Name/Description。
-	if s := strings.TrimSpace(l.Intent); s != "" {
-		return s
-	}
-	if s := strings.TrimSpace(l.Description); s != "" {
-		return s
-	}
-	return l.Name
+	// Intent is the tool contract. Missing Intent is rejected by logicExposable.
+	return strings.TrimSpace(l.Intent)
 }
 
 // logicInputSchema 从 Reads 声明生成 JSON Schema。
@@ -98,7 +99,7 @@ func logicInputSchema(l schema.LogicDef) json.RawMessage {
 }
 
 // logicToolHandler 解析入参 → 调 Logic 求值 → 返回 Writes 结果 + 元信息（含可审计解释）。
-func logicToolHandler(logicID string, eval LogicToolEvaluator) ToolHandler {
+func logicToolHandler(logicID, intentRevision string, eval LogicToolEvaluator) ToolHandler {
 	return func(ctx context.Context, raw json.RawMessage) ToolResult {
 		if _, ok := AuthFrom(ctx); !ok {
 			return errResult("unauthenticated")
@@ -116,6 +117,7 @@ func logicToolHandler(logicID string, eval LogicToolEvaluator) ToolHandler {
 		if err != nil {
 			return errResult(fmt.Sprintf("logic %s eval: %v", logicID, err))
 		}
+		out["_intent_revision"] = intentRevision
 		return textResult(out)
 	}
 }

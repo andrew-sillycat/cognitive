@@ -30,7 +30,11 @@ func ValidateMapping(ename string, et *schema.EntityTypeDef, binding *schema.Sou
 }
 
 func checkEntities(m *schema.OntologyModel, logicIDs map[string]struct{}, r *ModelValidationReport) {
-	for ename, et := range m.EntityTypes {
+	for ename, source := range m.EntityTypes {
+		et := source
+		if err := et.NormalizeObjectFeatures(); err != nil {
+			r.add(SeverityError, "entity.feature_vocabulary_conflict", "entity."+ename, "%v", err)
+		}
 		checkIdentity(ename, &et, r)
 		checkCognitiveDomain(ename, &et, r)
 
@@ -43,6 +47,8 @@ func checkEntities(m *schema.OntologyModel, logicIDs map[string]struct{}, r *Mod
 		checkPropertyScope(ename, &et, r)
 		checkPropertyAssetSet(ename, &et, r)
 		checkPropertySchedule(ename, &et, r)
+		checkFederatedFeatures(ename, &et, r)
+		checkObjectViewsAndProjections(ename, &et, r)
 		checkBoundMappings(ename, &et, r)
 	}
 }

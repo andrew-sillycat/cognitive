@@ -31,10 +31,12 @@ type EntityTypeDefRow struct {
 	StoragePrimary   string
 	SchemaVersion    string
 	EmbeddingVec     []byte
+	ObjectViews      json.RawMessage
+	Projections      json.RawMessage
 }
 
 func (s *SchemaStore) ListEntityTypes(ctx context.Context) ([]*EntityTypeDefRow, error) {
-	rows, err := s.db.QueryContext(ctx, "SELECT name,COALESCE(alias,''),COALESCE(description,''),COALESCE(nl_definition,''),domain,identity_fields,COALESCE(conflict_strategy,''),COALESCE(storage_primary,''),schema_version,embedding_vec FROM entity_type_def")
+	rows, err := s.db.QueryContext(ctx, "SELECT name,COALESCE(alias,''),COALESCE(description,''),COALESCE(nl_definition,''),domain,identity_fields,COALESCE(conflict_strategy,''),COALESCE(storage_primary,''),schema_version,embedding_vec,COALESCE(object_views,'[]'),COALESCE(projections,'[]') FROM entity_type_def")
 	if err != nil {
 		return nil, err
 	}
@@ -44,7 +46,7 @@ func (s *SchemaStore) ListEntityTypes(ctx context.Context) ([]*EntityTypeDefRow,
 		var r EntityTypeDefRow
 		var idf []byte
 		var embVec []byte
-		rows.Scan(&r.Name, &r.Alias, &r.Description, &r.NLDefinition, &r.Domain, &idf, &r.ConflictStrategy, &r.StoragePrimary, &r.SchemaVersion, &embVec)
+		rows.Scan(&r.Name, &r.Alias, &r.Description, &r.NLDefinition, &r.Domain, &idf, &r.ConflictStrategy, &r.StoragePrimary, &r.SchemaVersion, &embVec, &r.ObjectViews, &r.Projections)
 		json.Unmarshal(idf, &r.IdentityFields)
 		r.EmbeddingVec = embVec
 		result = append(result, &r)
@@ -68,11 +70,16 @@ type PropertyDefRow struct {
 	Storage          string
 	Validation       json.RawMessage
 	EmbeddingVec     []byte
+	Modality         string
+	Cardinality      string
+	Temporality      json.RawMessage
+	BindingRef       string
+	Projections      json.RawMessage
 }
 
 func (s *SchemaStore) ListProperties(ctx context.Context, entityType string) ([]*PropertyDefRow, error) {
 	rows, err := s.db.QueryContext(ctx,
-		"SELECT entity_type,name,type,COALESCE(supply_kind,'declared'),supply_descriptor,COALESCE(carrier,''),COALESCE(shape,''),required,COALESCE(description,''),COALESCE(display_label,''),COALESCE(storage,''),validation,embedding_vec FROM property_def WHERE entity_type=?", entityType)
+		"SELECT entity_type,name,type,COALESCE(supply_kind,'declared'),supply_descriptor,COALESCE(carrier,''),COALESCE(shape,''),required,COALESCE(description,''),COALESCE(display_label,''),COALESCE(storage,''),validation,embedding_vec,COALESCE(modality,'structured'),COALESCE(cardinality,'optional'),COALESCE(temporality,'{}'),COALESCE(binding_ref,''),COALESCE(projections,'[]') FROM property_def WHERE entity_type=?", entityType)
 	if err != nil {
 		return nil, err
 	}
@@ -82,7 +89,7 @@ func (s *SchemaStore) ListProperties(ctx context.Context, entityType string) ([]
 		var r PropertyDefRow
 		var desc []byte
 		var embVec []byte
-		rows.Scan(&r.EntityType, &r.Name, &r.Type, &r.SupplyKind, &desc, &r.Carrier, &r.Shape, &r.Required, &r.Description, &r.DisplayLabel, &r.Storage, &r.Validation, &embVec)
+		rows.Scan(&r.EntityType, &r.Name, &r.Type, &r.SupplyKind, &desc, &r.Carrier, &r.Shape, &r.Required, &r.Description, &r.DisplayLabel, &r.Storage, &r.Validation, &embVec, &r.Modality, &r.Cardinality, &r.Temporality, &r.BindingRef, &r.Projections)
 		if len(desc) > 0 {
 			json.Unmarshal(desc, &r.SupplyDescriptor)
 		}
@@ -104,10 +111,11 @@ type RelationTypeDefRow struct {
 	DiscoveryMode string
 	DiscoveryRule string
 	EmbeddingVec  []byte
+	Projections   json.RawMessage
 }
 
 func (s *SchemaStore) ListRelationTypes(ctx context.Context) ([]*RelationTypeDefRow, error) {
-	rows, err := s.db.QueryContext(ctx, "SELECT type,COALESCE(alias,''),COALESCE(description,''),source_entity,target_entity,cardinality,discovery_mode,COALESCE(discovery_rule,''),embedding_vec FROM relation_type_def")
+	rows, err := s.db.QueryContext(ctx, "SELECT type,COALESCE(alias,''),COALESCE(description,''),source_entity,target_entity,cardinality,discovery_mode,COALESCE(discovery_rule,''),embedding_vec,COALESCE(projections,'[]') FROM relation_type_def")
 	if err != nil {
 		return nil, err
 	}
@@ -116,7 +124,7 @@ func (s *SchemaStore) ListRelationTypes(ctx context.Context) ([]*RelationTypeDef
 	for rows.Next() {
 		var r RelationTypeDefRow
 		var embVec []byte
-		rows.Scan(&r.Type, &r.Alias, &r.Description, &r.SourceEntity, &r.TargetEntity, &r.Cardinality, &r.DiscoveryMode, &r.DiscoveryRule, &embVec)
+		rows.Scan(&r.Type, &r.Alias, &r.Description, &r.SourceEntity, &r.TargetEntity, &r.Cardinality, &r.DiscoveryMode, &r.DiscoveryRule, &embVec, &r.Projections)
 		r.EmbeddingVec = embVec
 		result = append(result, &r)
 	}

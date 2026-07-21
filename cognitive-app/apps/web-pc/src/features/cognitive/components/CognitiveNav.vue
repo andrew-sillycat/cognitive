@@ -1,237 +1,738 @@
 <template>
-  <nav class="cognitive-nav" :aria-label="t('cognitive.nav.sidebarLabel')">
-    <!-- 治理总览 -->
-    <router-link
-      :to="{ name: 'CognitiveHome' }"
-      :class="['nav-item', { active: isActive('CognitiveHome') }]">
-      <span class="nav-icon" aria-hidden="true">⌂</span>
-      <span class="nav-label">{{ t('cognitive.nav.home') }}</span>
-    </router-link>
+  <nav :class="['cognitive-nav', { collapsed }]" :aria-label="t('cognitive.nav.sidebarLabel')">
+    <section
+      v-for="group in navigationGroups"
+      :key="group.key"
+      :class="['nav-group', group.tone]"
+      :aria-label="group.label">
+      <span class="nav-group-label">{{ group.label }}</span>
 
-    <!-- 源域 -->
-    <div class="nav-zone">
-      <span class="nav-zone-label">{{ t('cognitive.nav.dataWorld') }}</span>
-    </div>
-    <router-link
-      :to="{ name: 'CognitiveMetamodel' }"
-      :class="['nav-item', { active: isActive('CognitiveMetamodel') }]">
-      <span class="nav-icon" aria-hidden="true">⛁</span>
-      <span class="nav-label">{{ t('cognitive.nav.dataSupply') }}</span>
-    </router-link>
-    <router-link
-      :to="{ name: 'CognitiveGlossary' }"
-      :class="['nav-item', { active: isActive('CognitiveGlossary') }]">
-      <span class="nav-icon" aria-hidden="true">📖</span>
-      <span class="nav-label">{{ t('cognitive.nav.glossary') }}</span>
-    </router-link>
-    <router-link
-      :to="{ name: 'CognitiveMetaGovernance' }"
-      :class="['nav-item', { active: isActive('CognitiveMetaGovernance') }]">
-      <span class="nav-icon" aria-hidden="true">⟴</span>
-      <span class="nav-label">{{ t('cognitive.nav.metaGovernance') }}</span>
-    </router-link>
+      <div class="nav-group-items">
+        <article
+          v-for="item in group.items"
+          :key="item.key"
+          :class="['nav-item', { active: isCenterActive(item), open: openKey === item.key }]">
+          <div class="nav-major-row">
+            <router-link
+              class="nav-domain-link"
+              :class="{ active: isCenterActive(item) }"
+              :to="item.to"
+              :title="item.description"
+              :aria-current="isCenterActive(item) ? 'page' : undefined"
+              @click="activateCenter(item.key)">
+              <span class="nav-domain-icon" aria-hidden="true">{{ item.icon }}</span>
+              <span class="nav-domain-text">
+                <span class="nav-domain-label">{{ item.label }}</span>
+              </span>
+            </router-link>
+            <button
+              class="nav-sub-toggle"
+              type="button"
+              :aria-label="openKey === item.key
+                ? t('cognitive.nav.shell.collapseCenter', { center: item.label })
+                : t('cognitive.nav.shell.expandCenter', { center: item.label })"
+              :aria-controls="`nav-children-${item.key}`"
+              :aria-expanded="openKey === item.key"
+              @click="toggleCenter(item.key)">
+              <span aria-hidden="true">⌄</span>
+            </button>
+          </div>
 
-    <!-- 智域 -->
-    <div class="nav-zone">
-      <span class="nav-zone-label">{{ t('cognitive.nav.cognitiveWorld') }}</span>
-    </div>
-    <router-link
-      :to="{ name: 'CognitiveBusinessMap' }"
-      :class="['nav-item', { active: isActive('CognitiveBusinessMap') }]">
-      <span class="nav-icon" aria-hidden="true">◈</span>
-      <span class="nav-label">{{ t('cognitive.nav.businessMap') }}</span>
-    </router-link>
-    <router-link
-      :to="{ name: 'CognitiveKnowledgePipeline' }"
-      :class="['nav-item', { active: isActive('CognitiveKnowledgePipeline') }]">
-      <span class="nav-icon" aria-hidden="true">⟳</span>
-      <span class="nav-label">{{ t('cognitive.nav.knowledgePipeline') }}</span>
-    </router-link>
-    <router-link
-      :to="{ name: 'CognitiveLineage' }"
-      :class="['nav-item', { active: isActive('CognitiveLineage') }]">
-      <span class="nav-icon" aria-hidden="true">◇</span>
-      <span class="nav-label">{{ t('cognitive.nav.lineage') }}</span>
-    </router-link>
-    <router-link
-      :to="{ name: 'CognitiveInstanceGraph' }"
-      :class="['nav-item', { active: isActive('CognitiveInstanceGraph') }]">
-      <span class="nav-icon" aria-hidden="true">⟠</span>
-      <span class="nav-label">{{ t('cognitive.nav.instanceGraph') }}</span>
-    </router-link>
-
-    <!-- 场域 -->
-    <div class="nav-zone">
-      <span class="nav-zone-label">{{ t('cognitive.nav.explorationWorld') }}</span>
-    </div>
-    <router-link
-      :to="{ name: 'CognitiveAgentChat' }"
-      :class="['nav-item', { active: isActive('CognitiveAgentChat') }]">
-      <span class="nav-icon" aria-hidden="true">💬</span>
-      <span class="nav-label">{{ t('cognitive.nav.agentChat') }}</span>
-    </router-link>
-    <router-link
-      :to="{ name: 'CognitiveAiWorkbench' }"
-      :class="['nav-item', { active: isActive('CognitiveAiWorkbench') }]">
-      <span class="nav-icon" aria-hidden="true">✦</span>
-      <span class="nav-label">{{ t('cognitive.nav.aiWorkbench') }}</span>
-    </router-link>
-    <router-link
-      :to="{ name: 'CognitiveCapabilityOrchestration' }"
-      :class="['nav-item', { active: isActive('CognitiveCapabilityOrchestration') }]">
-      <span class="nav-icon" aria-hidden="true">🔗</span>
-      <span class="nav-label">{{ t('cognitive.nav.capabilityOrchestration') }}</span>
-    </router-link>
-    <router-link
-      :to="{ name: 'CognitiveKnowledgeIntoGraph' }"
-      :class="['nav-item', { active: isActive('CognitiveKnowledgeIntoGraph') }]">
-      <span class="nav-icon" aria-hidden="true">⇄</span>
-      <span class="nav-label">{{ t('cognitive.nav.knowledgeIntoGraph') }}</span>
-    </router-link>
-
-    <router-link class="nav-switch" :to="{ path: '/workspace/overview' }">
-      <span class="switch-ico" aria-hidden="true">⇄</span>
-      <span class="switch-text">
-        <span class="switch-title">{{ t('cognitive.workspace.nav.switchToWorkspace') }}</span>
-        <span class="switch-sub">{{ t('cognitive.workspace.nav.switchToWorkspaceSub') }}</span>
-      </span>
-    </router-link>
+          <div
+            v-show="openKey === item.key && !collapsed"
+            :id="`nav-children-${item.key}`"
+            class="nav-sub-items">
+            <template v-for="child in item.children" :key="child.key">
+              <router-link
+                v-if="child.to"
+                :class="['nav-sub-link', { active: isChildActive(child) }]"
+                :to="child.to"
+                :aria-current="isChildActive(child) ? 'page' : undefined">
+                <i aria-hidden="true"></i>
+                <span>{{ child.label }}</span>
+              </router-link>
+              <span
+                v-else
+                class="nav-sub-link disabled"
+                aria-disabled="true"
+                :title="t('cognitive.nav.shell.pendingRoute')">
+                <i aria-hidden="true"></i>
+                <span>{{ child.label }}</span>
+              </span>
+            </template>
+          </div>
+        </article>
+      </div>
+    </section>
   </nav>
 </template>
 
 <script setup lang="ts">
 import { t } from '@dintal/i18n'
-import { useRoute } from 'vue-router'
+import { computed, ref, watch } from 'vue'
+import { useRoute, type RouteLocationRaw } from 'vue-router'
 
+interface NavigationChild {
+  key: string
+  label: string
+  to?: RouteLocationRaw
+  routeNames?: string[]
+  pages?: string[]
+}
+
+interface NavigationCenter {
+  key: string
+  icon: string
+  label: string
+  description: string
+  to: RouteLocationRaw
+  routeNames: string[]
+  children: NavigationChild[]
+}
+
+interface NavigationGroup {
+  key: string
+  label: string
+  tone: 'asset' | 'workbench'
+  items: NavigationCenter[]
+}
+
+defineProps<{
+  collapsed: boolean
+}>()
+
+const NAV_OPEN_STORAGE_KEY = 'dintal-nav-open-item-v1'
 const route = useRoute()
+const openKey = ref(readOpenKey())
 
-function isActive(routeName: string): boolean {
-  if (route.name === routeName) return true
-  if (routeName === 'CognitiveBusinessMap') {
-    const name = route.name as string
-    return name === 'CognitiveEntityWorkbench' || name === 'CognitiveFileAssetProcessing'
+const navigationGroups = computed<NavigationGroup[]>(() => [
+  {
+    key: 'assets',
+    label: t('cognitive.nav.shell.assetCenter'),
+    tone: 'asset',
+    items: [
+      {
+        key: 'knowledge',
+        icon: '▥',
+        label: t('cognitive.nav.shell.knowledgeCenter'),
+        description: t('cognitive.nav.shell.knowledgeCenterDesc'),
+        to: { name: 'CognitiveLineage' },
+        routeNames: ['CognitiveLineage'],
+        children: [
+          { key: 'knowledge-search', label: t('cognitive.nav.shell.searchAndAsk') },
+          { key: 'knowledge-wiki', label: t('cognitive.nav.shell.wikiKnowledge') },
+          { key: 'knowledge-library', label: t('cognitive.nav.shell.knowledgeLibrary') },
+          {
+            key: 'knowledge-lineage',
+            label: t('cognitive.nav.shell.sourceLineage'),
+            to: { name: 'CognitiveLineage' },
+            routeNames: ['CognitiveLineage']
+          }
+        ]
+      },
+      {
+        key: 'rules',
+        icon: '⌁',
+        label: t('cognitive.nav.ruleCenter'),
+        description: t('cognitive.nav.shell.ruleCenterDesc'),
+        to: { name: 'CognitiveRuleCenter' },
+        routeNames: ['CognitiveRuleCenter'],
+        children: [
+          {
+            key: 'rule-shelf',
+            label: t('cognitive.nav.shell.ruleShelf'),
+            to: { name: 'CognitiveRuleCenter' },
+            routeNames: ['CognitiveRuleCenter']
+          },
+          { key: 'rule-versions', label: t('cognitive.nav.shell.versionsAndDependencies') },
+          { key: 'rule-releases', label: t('cognitive.nav.shell.releaseHistory') }
+        ]
+      },
+      {
+        key: 'experience',
+        icon: '↺',
+        label: t('cognitive.nav.shell.experienceCenter'),
+        description: t('cognitive.nav.shell.experienceCenterDesc'),
+        to: { name: 'CognitiveExperienceCenter' },
+        routeNames: ['CognitiveExperienceCenter'],
+        children: [
+          {
+            key: 'experience-mine',
+            label: t('cognitive.nav.shell.myExperience'),
+            to: { name: 'CognitiveExperienceCenter' },
+            routeNames: ['CognitiveExperienceCenter']
+          },
+          { key: 'experience-team', label: t('cognitive.nav.shell.teamPractice') },
+          { key: 'experience-sop', label: t('cognitive.nav.shell.sopAndCases') }
+        ]
+      }
+    ]
+  },
+  {
+    key: 'workbenches',
+    label: t('cognitive.nav.shell.intelligentWorkbench'),
+    tone: 'workbench',
+    items: [
+      {
+        key: 'resources',
+        icon: '⛁',
+        label: t('cognitive.nav.shell.businessResources'),
+        description: t('cognitive.nav.shell.businessResourcesDesc'),
+        to: { name: 'CognitiveMetamodel' },
+        routeNames: [
+          'CognitiveMetamodel',
+          'CognitiveCollectionSchedule',
+          'CognitiveMetaGovernance',
+          'CognitiveFileCollector'
+        ],
+        children: [
+          {
+            key: 'resource-catalog',
+            label: t('cognitive.nav.shell.resourceCatalog'),
+            to: { name: 'CognitiveMetamodel' },
+            routeNames: ['CognitiveMetamodel', 'CognitiveFileCollector']
+          },
+          { key: 'resource-source', label: t('cognitive.nav.shell.dataSourceAccess') },
+          {
+            key: 'resource-schedule',
+            label: t('cognitive.nav.collectionSchedule'),
+            to: { name: 'CognitiveCollectionSchedule' },
+            routeNames: ['CognitiveCollectionSchedule']
+          },
+          {
+            key: 'resource-metadata',
+            label: t('cognitive.nav.shell.metadataAndProfile'),
+            to: { name: 'CognitiveMetaGovernance' },
+            routeNames: ['CognitiveMetaGovernance']
+          },
+          { key: 'resource-quality', label: t('cognitive.nav.shell.qualityAndLineage') }
+        ]
+      },
+      {
+        key: 'governance',
+        icon: '◇',
+        label: t('cognitive.nav.shell.knowledgeEngineering'),
+        description: t('cognitive.nav.shell.knowledgeEngineeringDesc'),
+        to: { name: 'CognitiveAiWorkbench' },
+        routeNames: [
+          'CognitiveAiWorkbench',
+          'CognitiveKnowledgeIntoGraph',
+          'CognitiveKnowledgePipeline',
+          'CognitivePipelineBackfillDetail',
+          'CognitiveGraphFormationDetail'
+        ],
+        children: [
+          {
+            key: 'governance-projects',
+            label: t('cognitive.nav.shell.knowledgeProjects'),
+            to: { name: 'CognitiveAiWorkbench' },
+            routeNames: ['CognitiveAiWorkbench']
+          },
+          {
+            key: 'governance-pipeline',
+            label: t('cognitive.nav.shell.pipeline'),
+            to: { name: 'CognitiveKnowledgeIntoGraph' },
+            routeNames: [
+              'CognitiveKnowledgeIntoGraph',
+              'CognitiveKnowledgePipeline',
+              'CognitivePipelineBackfillDetail',
+              'CognitiveGraphFormationDetail'
+            ]
+          }
+        ]
+      },
+      {
+        key: 'ontology',
+        icon: '◈',
+        label: t('cognitive.nav.shell.enterpriseOntology'),
+        description: t('cognitive.nav.shell.enterpriseOntologyDesc'),
+        to: { name: 'CognitiveBusinessMap', query: { page: 'entities' } },
+        routeNames: [
+          'CognitiveBusinessMap',
+          'CognitiveGlossary',
+          'CognitiveObjectExplorer',
+          'CognitiveInstanceGraph',
+          'CognitiveEntityWorkbench',
+          'CognitiveCreateEntity',
+          'CognitiveCreateRelation',
+          'CognitivePropertyDetail',
+          'CognitiveFileAssetProcessing'
+        ],
+        children: [
+          {
+            key: 'ontology-glossary',
+            label: t('cognitive.nav.shell.terms'),
+            to: { name: 'CognitiveGlossary' },
+            routeNames: ['CognitiveGlossary']
+          },
+          {
+            key: 'ontology-category',
+            label: t('cognitive.nav.shell.categories'),
+            to: { name: 'CognitiveBusinessMap', query: { page: 'category' } },
+            routeNames: ['CognitiveBusinessMap'],
+            pages: ['category']
+          },
+          {
+            key: 'ontology-objects',
+            label: t('cognitive.nav.shell.objectsAndRelations'),
+            to: { name: 'CognitiveBusinessMap', query: { page: 'entities' } },
+            routeNames: [
+              'CognitiveBusinessMap',
+              'CognitiveEntityWorkbench',
+              'CognitiveCreateEntity',
+              'CognitiveCreateRelation',
+              'CognitivePropertyDetail',
+              'CognitiveFileAssetProcessing'
+            ],
+            pages: ['overview', 'entities', 'relations']
+          },
+          {
+            key: 'ontology-facts',
+            label: t('cognitive.nav.shell.objectsAndFacts'),
+            to: { name: 'CognitiveObjectExplorer' },
+            routeNames: ['CognitiveObjectExplorer', 'CognitiveInstanceGraph']
+          },
+          {
+            key: 'ontology-logic',
+            label: t('cognitive.nav.shell.logicAndPolicy'),
+            to: { name: 'CognitiveBusinessMap', query: { page: 'logic' } },
+            routeNames: ['CognitiveBusinessMap'],
+            pages: ['logic']
+          },
+          {
+            key: 'ontology-actions',
+            label: t('cognitive.nav.shell.actions'),
+            to: { name: 'CognitiveBusinessMap', query: { page: 'actions' } },
+            routeNames: ['CognitiveBusinessMap'],
+            pages: ['actions']
+          }
+        ]
+      },
+      {
+        key: 'orchestration',
+        icon: '⋈',
+        label: t('cognitive.nav.shell.businessBuilding'),
+        description: t('cognitive.nav.shell.businessBuildingDesc'),
+        to: { name: 'CognitiveCapabilityOrchestration' },
+        routeNames: ['CognitiveCapabilityOrchestration'],
+        children: [
+          { key: 'building-logic', label: t('cognitive.nav.shell.businessLogic') },
+          {
+            key: 'building-orchestration',
+            label: t('cognitive.nav.shell.businessOrchestration'),
+            to: { name: 'CognitiveCapabilityOrchestration' },
+            routeNames: ['CognitiveCapabilityOrchestration']
+          },
+          { key: 'building-eval', label: t('cognitive.nav.shell.eval') }
+        ]
+      },
+      {
+        key: 'solutions',
+        icon: '▦',
+        label: t('cognitive.nav.shell.solutions'),
+        description: t('cognitive.nav.shell.solutionsDesc'),
+        to: { name: 'CognitiveModelPackLoading' },
+        routeNames: ['CognitiveModelPackLoading'],
+        children: [
+          {
+            key: 'solutions-catalog',
+            label: t('cognitive.nav.shell.solutionCatalog'),
+            to: { name: 'CognitiveModelPackLoading' },
+            routeNames: ['CognitiveModelPackLoading']
+          },
+          { key: 'solutions-active', label: t('cognitive.nav.shell.currentEnvironment') },
+          { key: 'solutions-versions', label: t('cognitive.nav.shell.versionsAndRollback') }
+        ]
+      },
+      {
+        key: 'runtime',
+        icon: '▷',
+        label: t('cognitive.nav.shell.digitalSimulation'),
+        description: t('cognitive.nav.shell.digitalSimulationDesc'),
+        to: { name: 'CognitiveAgentChat' },
+        routeNames: ['CognitiveAgentChat'],
+        children: [
+          {
+            key: 'runtime-dialogue',
+            label: t('cognitive.nav.shell.dialogueSimulation'),
+            to: { name: 'CognitiveAgentChat' },
+            routeNames: ['CognitiveAgentChat']
+          },
+          { key: 'runtime-validation', label: t('cognitive.nav.shell.validationWorkspace') },
+          { key: 'runtime-twin', label: t('cognitive.nav.shell.twinSimulation') }
+        ]
+      }
+    ]
   }
-  return false
+])
+
+const activeCenterKey = computed(() => {
+  const currentRouteName = String(route.name || '')
+  for (const group of navigationGroups.value) {
+    const center = group.items.find((item) => item.routeNames.includes(currentRouteName))
+    if (center) return center.key
+  }
+  return ''
+})
+
+watch(activeCenterKey, (key) => {
+  if (key) setOpenKey(key)
+}, { immediate: true })
+
+function readOpenKey(): string {
+  try {
+    return window.localStorage.getItem(NAV_OPEN_STORAGE_KEY) || ''
+  } catch {
+    return ''
+  }
+}
+
+function setOpenKey(key: string): void {
+  openKey.value = key
+  try {
+    if (key) window.localStorage.setItem(NAV_OPEN_STORAGE_KEY, key)
+    else window.localStorage.removeItem(NAV_OPEN_STORAGE_KEY)
+  } catch {
+    // Accordion interaction stays functional when browser storage is unavailable.
+  }
+}
+
+function activateCenter(key: string): void {
+  setOpenKey(key)
+}
+
+function toggleCenter(key: string): void {
+  setOpenKey(openKey.value === key ? '' : key)
+}
+
+function isCenterActive(item: NavigationCenter): boolean {
+  return item.key === activeCenterKey.value
+}
+
+function isChildActive(child: NavigationChild): boolean {
+  const currentRouteName = String(route.name || '')
+  if (!child.routeNames?.includes(currentRouteName)) return false
+  if (currentRouteName !== 'CognitiveBusinessMap' || !child.pages?.length) return true
+  return child.pages.includes(String(route.query.page || 'overview'))
 }
 </script>
 
 <style lang="scss" scoped>
 .cognitive-nav {
-  @apply f-column;
-  gap: var(--spacing-2);
-  padding: var(--spacing-12) 0 var(--spacing-8);
-  min-height: calc(100vh - 49px);
-  --purple: #a78bfa;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 6px 7px 8px;
+  scrollbar-color: #d7cfc6 transparent;
+  scrollbar-width: thin;
 }
 
-.nav-zone {
-  height: var(--spacing-22);
-  margin-top: var(--spacing-4);
-  padding: 0 var(--spacing-12);
-  overflow: hidden;
+.nav-group {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1px;
+  padding: 2px 0 5px;
+
+  & + & {
+    margin-top: 2px;
+    padding-top: 7px;
+    border-top: 1px solid #e3dcd4;
+  }
 }
 
-.nav-zone-label {
+.nav-group-label {
   display: block;
-  color: var(--muted);
-  font-size: var(--font-size-10);
-  font-weight: var(--font-weight-bold);
-  letter-spacing: 0.12em;
-  line-height: var(--spacing-22);
-  text-transform: uppercase;
+  padding: 4px 8px;
+  color: #9b938b;
+  font-size: 9px;
+  font-weight: 950;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
   white-space: nowrap;
-  opacity: var(--sidebar-label-opacity);
-  transition: opacity var(--duration-fast) var(--ease-out);
+}
+
+.nav-group-items {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1px;
 }
 
 .nav-item {
-  @apply f-row;
+  width: 100%;
+  padding: 0 0 3px;
+  border-radius: 8px;
+}
+
+.nav-major-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 23px;
   align-items: center;
-  gap: var(--spacing-8);
-  min-height: 36px;
-  margin: 0 var(--spacing-6);
-  border-radius: var(--radius-lg);
-  padding: 0 var(--spacing-8);
-  color: var(--muted);
+}
+
+.nav-domain-link {
+  position: relative;
+  width: 100%;
+  height: 36px;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: #68615a;
   text-decoration: none;
-  overflow: hidden;
-  white-space: nowrap;
-  transition: color var(--duration-fast) var(--ease-out), background var(--duration-fast) var(--ease-out);
+  transition: border-color 140ms ease, background 140ms ease, color 140ms ease, box-shadow 140ms ease;
 
   &:hover {
-    color: var(--ink);
-    background: var(--line-soft);
+    border-color: #e6ddd5;
+    background: #fff;
+    color: #39332e;
+  }
+
+  &:focus-visible {
+    outline: 2px solid rgba(173, 116, 72, 0.36);
+    outline-offset: 1px;
   }
 
   &.active {
-    color: var(--graph);
-    background: var(--panel);
+    border-color: #ddcbb9;
+    background: #fff;
+    color: #8e5934;
+    box-shadow: 0 4px 14px rgba(76, 58, 42, 0.065);
+
+    &::after {
+      position: absolute;
+      top: 7px;
+      bottom: 7px;
+      left: -1px;
+      width: 3px;
+      border-radius: 0 3px 3px 0;
+      background: #ad7448;
+      content: '';
+    }
   }
 }
 
-.nav-icon {
-  @apply f-center;
-  flex: 0 0 var(--spacing-24);
-  width: var(--spacing-24);
-  height: var(--spacing-24);
-  color: currentColor;
-  font-size: var(--font-size-16);
+.nav-group.asset .nav-domain-link.active {
+  border-color: #cfdde3;
+  color: #4f7080;
+
+  &::after {
+    background: #5e7d8e;
+  }
+
+  .nav-domain-icon {
+    background: #e2ebef;
+    color: #506f80;
+  }
+}
+
+.nav-domain-icon {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 22px;
+  border-radius: 6px;
+  background: #ece8e2;
+  color: #817970;
+  font-size: 10px;
   line-height: 1;
 }
 
-.nav-label {
-  color: currentColor;
-  font-size: var(--font-size-14);
-  font-weight: var(--font-weight-semibold);
-  opacity: var(--sidebar-label-opacity);
-  transition: opacity var(--duration-fast) var(--ease-out);
+.nav-domain-link.active .nav-domain-icon {
+  background: #f0dfd0;
+  color: #9a6036;
 }
 
-.nav-switch {
-  @apply f-row;
+.nav-domain-text {
+  min-width: 0;
+  display: flex;
   align-items: center;
-  gap: var(--spacing-8);
-  margin: var(--spacing-8) var(--spacing-6) var(--spacing-4);
-  margin-top: auto;
-  padding: var(--spacing-8) var(--spacing-10);
-  border: 1px solid rgba(167, 139, 250, 0.28);
-  border-radius: var(--radius-lg);
-  background: rgba(167, 139, 250, 0.08);
-  text-decoration: none;
-  transition: background var(--duration-fast) var(--ease-out);
+  line-height: 1.05;
+}
 
-  &:hover {
-    background: rgba(167, 139, 250, 0.18);
+.nav-domain-label {
+  overflow: hidden;
+  font-size: 12px;
+  font-weight: 900;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nav-sub-toggle {
+  width: 22px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #aaa199;
+  font-size: 11px;
+  font-weight: 900;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    outline: none;
+    background: #fff;
+    color: #7c6f65;
+  }
+
+  span {
+    transition: transform 140ms ease;
   }
 }
 
-.switch-ico {
-  flex: 0 0 auto;
-  color: var(--purple);
-  font-size: var(--font-size-14);
+.nav-item.open .nav-sub-toggle {
+  color: #8f633f;
+
+  span {
+    transform: rotate(180deg);
+  }
 }
 
-.switch-text {
-  @apply f-column;
-  flex: 1;
-  min-width: 0;
-  line-height: 1.3;
-  opacity: var(--sidebar-label-opacity);
-  transition: opacity var(--duration-fast) var(--ease-out);
+.nav-sub-items {
+  display: grid;
+  gap: 0;
+  margin: 1px 0 3px 34px;
+  padding: 0;
 }
 
-.switch-title {
-  color: var(--ink);
-  font-size: var(--font-size-11);
-  font-weight: var(--font-weight-bold);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.nav-sub-link {
+  min-height: 26px;
+  display: grid;
+  grid-template-columns: 5px minmax(0, 1fr);
+  gap: 7px;
+  align-items: center;
+  padding: 3px 5px;
+  border-radius: 4px;
+  color: #8b837b;
+  font-size: 10px;
+  font-weight: 760;
+  line-height: 1.25;
+  text-decoration: none;
+
+  &:hover {
+    background: #fff;
+    color: #815333;
+  }
+
+  i {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #c8c0b8;
+  }
+
+  &.active {
+    background: #fff;
+    color: #8e5934;
+    font-weight: 950;
+
+    i {
+      background: #ad7448;
+    }
+  }
+
+  &.disabled {
+    color: #b3aba3;
+    cursor: not-allowed;
+
+    &:hover {
+      background: transparent;
+      color: #b3aba3;
+    }
+
+    i {
+      background: #ddd7d0;
+    }
+  }
 }
 
-.switch-sub {
-  color: var(--faint);
-  font-size: var(--font-size-10);
-  font-weight: var(--font-weight-semibold);
+.nav-group.asset .nav-sub-link.active {
+  color: #4f7080;
+
+  i {
+    background: #5e7d8e;
+  }
+}
+
+.cognitive-nav.collapsed {
+  padding: 7px 6px;
+
+  .nav-group {
+    padding: 3px 0 7px;
+  }
+
+  .nav-group-label,
+  .nav-domain-text,
+  .nav-sub-toggle,
+  .nav-sub-items {
+    display: none !important;
+  }
+
+  .nav-item {
+    padding-bottom: 1px;
+  }
+
+  .nav-major-row {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-domain-link {
+    height: 42px;
+    justify-content: center;
+    padding: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .cognitive-nav {
+    padding: 7px 5px;
+  }
+
+  .nav-group {
+    padding: 3px 0 7px;
+  }
+
+  .nav-group-label,
+  .nav-domain-text,
+  .nav-sub-toggle,
+  .nav-sub-items {
+    display: none !important;
+  }
+
+  .nav-item {
+    padding-bottom: 1px;
+  }
+
+  .nav-major-row {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-domain-link {
+    height: 40px;
+    justify-content: center;
+    padding: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-domain-link,
+  .nav-sub-toggle span {
+    transition: none;
+  }
 }
 </style>

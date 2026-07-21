@@ -78,28 +78,19 @@ body:has(.local-nav) main{margin-left:300px!important}
 <script src="cognitive-nav.js" defer></script>
 <link rel="stylesheet" href="ux-authenticity-guard.css">
 </head>
-<body class="ux-context-pending" data-ux-label="Relation Definition Draft" data-ux-required="domain_release_id,relation_draft_id" data-ux-fixture="relation-editor-demo" data-ux-direct-copy="新建关系必须绑定 Domain Release 与 Relation Draft。直接打开页面时不会预填端点对象、基数、来源、映射或关系属性。" data-ux-fixture-copy="端点、基数、来源、映射和关系属性均为合成交互样例；创建不写入 KOS Repository。" data-ux-return-href="business-map-relation.html" data-ux-return-label="返回关系目录">
-<aside class="local-nav"><div class="local-title">业务版图</div><a class="local-item" href="business-map-entity.html">对象</a><a class="local-item active" href="business-map-relation.html">关系</a><a class="local-item" href="business-map-logic.html">逻辑</a><a class="local-item" href="business-map-action.html">行动</a><a class="local-item" href="business-map-capability.html">业务能力</a></aside>
+<body class="ux-context-pending" data-ux-label="Relation Definition Draft" data-ux-required="kos_workspace_id,relation_draft_id" data-ux-fixture="relation-editor-demo" data-ux-direct-copy="关系草稿在企业本体 工作区中创建；所属领域在本表单选择，不要求先进入独立领域建模页。" data-ux-fixture-copy="端点、基数、所属领域和结构来源均为合成交互样例；创建只保存本地草稿。" data-ux-return-href="business-map-relation.html" data-ux-return-label="返回关系目录">
 <main>
-<nav class="ont-tabs">
-  <a class="ont-tab" href="domain-modeling.html">领域</a>
-  <a class="ont-tab" href="business-map-category.html">分类</a>
-  <a class="ont-tab" href="business-map-entity.html">对象</a>
-  <a class="ont-tab active" href="business-map-relation.html">关系</a>
-  <a class="ont-tab" href="business-map-logic.html">逻辑</a>
-  <a class="ont-tab" href="business-map-action.html">行动</a>
-</nav>
   <a class="back" href="business-map-relation.html">← 返回关系列表</a>
   <section class="hero"><div class="hero-badge" data-contract="RelationDef">Schema Contract</div><div class="eyebrow">Relation Definition</div><h1>新建关系定义</h1><p class="lead">这里只创建 <strong>RelationDef</strong>：先定义关系名、中文名、描述和可选属性，再选择左右对象并配置结构来源。SQL、规则、LLM、调度和审核都不在这里配置。</p></section>
 
   <section class="panel" data-contract="POST /api/cognitive/relations" data-phase="1">
     <div class="panel-title"><span class="step">1</span>基本信息</div>
     <div class="grid">
-      <div class="field full"><label>所属领域 *</label><select required><option value="">选择语义所有领域</option><option>经济运行监测</option><option selected>督办管理</option><option>政务公文办理</option></select><small>关系由一个领域拥有；端点可以引用当前领域对象或已导入契约中的公开对象。</small></div>
+      <div class="field full"><label>所属领域 *</label><select id="relationDomain" required><option value="">选择语义所有领域</option><option>经济运行监测</option><option selected>督办管理</option><option>政务公文办理</option><option>组织治理</option></select><small>领域只是关系的 domain_ref 与治理 owner；端点可以引用本领域对象或其他领域公开的对象契约。</small></div>
       <div class="field"><label>关系 *</label><input id="relationType" value="contains" aria-label="关系"><small>英文 type，写入 RelationDef.type。</small></div>
       <div class="field"><label>中文名 *</label><input id="relationLabel" value="包含任务" aria-label="中文名"><small>业务用户看到的关系名称。</small></div>
       <div class="field"><label>是否支持 timeline *</label><select id="timeline" aria-label="是否支持 timeline"><option value="false" selected>否：同一对只保留一条关系</option><option value="true">是：同一对允许按时间段多条记录</option></select><small>默认 false；可变关系才开启。</small></div>
-      <div class="field full"><label>关系描述 *</label><textarea aria-label="关系描述">专项包含多个任务，任务通过外键字段归属于某个专项。</textarea></div>
+      <div class="field full"><label>关系描述 *</label><textarea id="relationDescription" aria-label="关系描述">专项包含多个任务，任务通过外键字段归属于某个专项。</textarea></div>
       <div class="field full"><label>关系属性（可选）</label><div class="prop-row" data-contract="RelationDef.properties_schema"><input placeholder="属性名，例如 role"><input placeholder="中文名，例如 责任角色"><select><option selected>string</option><option>number</option><option>boolean</option></select><input placeholder="枚举值，可选"></div><button class="add-prop" type="button">+ 添加关系属性</button><small>属性约束由 Backend governance 返回；属性过多或需要状态流转时，应改建中间实体。</small></div>
       <div class="field full"><div class="constraints" data-contract="RelationDef.timeline">timeline=false：Gateway 对同一 source/target/relation 直接 UPSERT；timeline=true：旧关系填 effective_to，新关系插入新记录，用于 assigned_to 这类可能换主办/协办的关系。</div></div>
     </div>
@@ -144,7 +135,7 @@ body:has(.local-nav) main{margin-left:300px!important}
   <section class="panel" data-contract="web-implementation-contract" data-phase="1"><div class="panel-title"><span class="step">4</span>交互契约</div><div class="contract-list"><div><code>timeline</code> 必须显式声明；默认 <code>false</code>，只有同一对对象关系会随时间替换时才设为 <code>true</code>。</div><div><code>FK</code> 模式：左主键 + 右外键自动推导 <code>one_to_many</code>；左外键 + 右主键自动推导 <code>many_to_one</code>。</div><div><code>M:N</code> 模式：左右字段强制锁定为两边对象主键，中间框展示 <code>bridge_entity</code> 或 <code>dataset</code>。</div><div>本页只处理结构来源；执行引擎、调度、试跑、审核在详情 / 逻辑页处理。</div></div></section>
 
   <div class="footer-note"><strong>创建页回答：</strong>关系基本信息、关系属性、左右对象，以及结构上是 FK 直连还是 M:N 中间承载。<br><strong>详情 / 逻辑 / 调度页回答：</strong>这些关系事实如何由 SQL、规则、LLM、导入、人工流程产生，以及如何试跑、审核和落库。</div>
-  <div class="actions"><button class="btn" onclick="location.href='business-map-relation.html'">取消</button><button class="btn primary">创建并进入详情配置</button></div>
+  <div class="actions"><button class="btn" onclick="location.href='business-map-relation.html'">取消</button><button class="btn primary" onclick="createRelationDraft()">创建并进入详情配置</button></div>
 </main>
 <script>
 const entityMeta={SpecialItem:{label:'专项',pk:'GUID0',props:'GUID0、ITEM_NAME、OWNER_UNIT',fk:['ITEM_GUID','UNIT_GUID']},Task:{label:'任务',pk:'TASK_GUID',props:'TASK_GUID、ITEM_GUID、UNIT_GUID',fk:['ITEM_GUID','UNIT_GUID']},Doctor:{label:'医生',pk:'doctor_id',props:'doctor_id、doctor_name、dept_id',fk:['dept_id','hospital_id']},Patient:{label:'患者',pk:'patient_id',props:'patient_id、patient_name、doctor_id',fk:['doctor_id','case_id']}};
@@ -157,6 +148,14 @@ function renderObjects(){const left=meta('leftEntity'),right=meta('rightEntity')
 function renderFk(){const left=meta('leftEntity'),right=meta('rightEntity');const direction=el('fkDirection').value;if(direction==='left_pk'){el('leftRoleLabel').textContent='左边主键 🔒';el('leftJoinField').disabled=true;el('leftJoinField').value=`${left.key}.${left.pk}`;el('rightRoleLabel').textContent='右边外键 *';el('rightJoinField').disabled=false;el('rightJoinField').innerHTML=optionList(right.key,right.fk);el('fkCardinality').value='one_to_many';el('fkLocation').value='right';el('fkOutput').value=`${left.key}.${left.pk} -> ${right.key}.${right.fk[0]}`;el('stateCardinality').textContent='one_to_many';el('stateLeft').textContent=`${left.key}.${left.pk}`;el('stateRight').textContent=`${right.key}.${right.fk[0]}`;el('railNote').textContent='左边主键、右边外键时，自动推导为 1:N。'}else{el('leftRoleLabel').textContent='左边外键 *';el('leftJoinField').disabled=false;el('leftJoinField').value=`${left.key}.${left.fk[0]}`;el('rightRoleLabel').textContent='右边主键 🔒';el('rightJoinField').disabled=true;el('rightJoinField').innerHTML=`<option selected>${right.key}.${right.pk}</option>`;el('fkCardinality').value='many_to_one';el('fkLocation').value='left';el('fkOutput').value=`${left.key}.${left.fk[0]} -> ${right.key}.${right.pk}`;el('stateCardinality').textContent='many_to_one';el('stateLeft').textContent=`${left.key}.${left.fk[0]}`;el('stateRight').textContent=`${right.key}.${right.pk}`;el('railNote').textContent='左边外键、右边主键时，自动推导为 N:1。'}}
 function renderMn(){const left=meta('leftEntity'),right=meta('rightEntity'),bridge=el('bridgeEntity').value;el('stateCardinality').textContent='many_to_many';el('stateLeft').textContent=`${left.key}.${left.pk}`;el('stateRight').textContent=`${right.key}.${right.pk}`;el('bridgeLeftFk').innerHTML=`<option selected>${bridge}.${left.pk}</option><option>${bridge}.${left.key.toLowerCase()}_id</option>`;el('bridgeRightFk').innerHTML=`<option selected>${bridge}.${right.pk}</option><option>${bridge}.${right.key.toLowerCase()}_id</option>`;el('railNote').textContent='M:N 时左右两边都是主键，中间框承载关联。'}
 function render(){renderObjects();const mode=document.querySelector('[data-mode][aria-pressed="true"]').dataset.mode;mode==='fk'?renderFk():renderMn()}
+function createRelationDraft(){
+  const domain=el('relationDomain').value,type=el('relationType').value.trim(),label=el('relationLabel').value.trim(),description=el('relationDescription').value.trim(),left=meta('leftEntity'),right=meta('rightEntity'),mode=document.querySelector('[data-mode][aria-pressed="true"]').dataset.mode;
+  if(!domain){el('relationDomain').focus();cognitiveNotice('请选择关系所属领域。',{tone:'warn'});return}
+  if(!/^[a-z][a-z0-9_]*$/.test(type)){el('relationType').focus();cognitiveNotice('关系 type 使用小写 snake_case，例如 assigned_to。',{tone:'warn'});return}
+  if(!label||!description){el(!label?'relationLabel':'relationDescription').focus();cognitiveNotice('请填写关系中文名和业务描述。',{tone:'warn'});return}
+  const draft={id:'relation-draft-'+Date.now().toString(36),domain,type,label,description,source:left.key,sourceLabel:left.label,target:right.key,targetLabel:right.label,timeline:el('timeline').value==='true',mode:'declared',cardinality:mode==='mn'?'M:N':el('fkDirection').value==='left_pk'?'1:N':'N:1',structural:mode==='mn'?{kind:'mn',bridge_entity:el('bridgeEntity').value,bridge_label:el('bridgeEntity').selectedOptions[0].textContent.split('·')[1]?.trim()||'关联实体',left_fk:el('bridgeLeftFk').value,right_fk:el('bridgeRightFk').value,bridge_props:[]}:{kind:'fk',fk_location:el('fkLocation').value,left_key:el('stateLeft').textContent,right_key:el('stateRight').textContent},properties:[],instances:[],instance_count:0,state:'draft',created_at:new Date().toISOString()};
+  let drafts=[];try{drafts=JSON.parse(localStorage.getItem('cognitive-kos-relation-drafts-v1')||'[]')}catch(_){}drafts.unshift(draft);localStorage.setItem('cognitive-kos-relation-drafts-v1',JSON.stringify(drafts));cognitiveNotice('关系草稿已保存，所属领域：'+domain+'。',{tone:'good'});setTimeout(function(){location.href='business-map-relation.html?draft_id='+encodeURIComponent(draft.id)},420);
+}
 document.querySelectorAll('[data-mode]').forEach(button=>button.addEventListener('click',()=>setMode(button.dataset.mode)));document.querySelectorAll('[data-mn-option]').forEach(tab=>tab.addEventListener('click',()=>setMnOption(tab.dataset.mnOption)));['leftEntity','rightEntity','relationType','relationLabel','fkDirection','bridgeEntity'].forEach(id=>el(id).addEventListener('input',render));render();
 </script>
 <script src="ux-authenticity-guard.js"></script>

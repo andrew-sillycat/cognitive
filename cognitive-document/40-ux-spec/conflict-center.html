@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>冲突中心 — Cognitive</title>
+<title>候选裁决详情 — Cognitive</title>
+<script>
+(()=>{const q=new URL(location.href).searchParams;if(!q.get('fixture')&&!q.get('queue_id')&&!q.get('candidate_id')){const target=new URL('ai-workbench.html',location.href);target.searchParams.set('from','legacy-conflict');location.replace(target.href)}})();
+</script>
 <style>
 :root{
   --ink:#2E2E2E;--muted:#6E6862;--faint:#8A847C;
@@ -136,6 +139,9 @@ body:has(.local-nav) main{margin-left:300px!important}
 .matched-rule b{color:var(--gap)}
 
 .action-row{display:flex;gap:8px;flex-wrap:wrap}
+.decision-state{display:none;margin:14px 0;padding:10px 12px;border:1px solid rgba(181,122,78,.28);border-radius:9px;background:rgba(181,122,78,.07);font-size:12px;line-height:1.65;color:var(--muted)}
+.decision-state.open{display:block}.decision-state b{color:var(--graph)}.decision-state a{color:var(--graph);font-weight:800;text-decoration:none}.decision-state code{font-size:10px;color:var(--ink)}
+.merge-panel{display:none;align-items:center;gap:8px;margin:10px 0 14px;padding:10px;border:1px dashed var(--line);border-radius:9px;background:var(--deep)}.merge-panel.open{display:flex}.merge-panel select{flex:1;min-width:160px}
 .btn{padding:7px 14px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;border:1px solid transparent;transition:.12s}
 .btn-primary{background:var(--graph);color:#FAF9F6;border-color:var(--graph)}
 .btn-primary:hover{background:#B57A4E}
@@ -164,10 +170,12 @@ tr:last-child td{border-bottom:none}
 tr:hover td{background:rgba(255,255,255,.02)}
 td.mono{font-family:"SF Mono",Menlo,monospace;font-size:11px;color:var(--ink)}
 
-.status-indexed{color:var(--good)}
+.status-published{color:var(--good)}
 .status-pending{color:var(--gap)}
 .status-failed-retry{color:#C76B5B}
 .status-failed-terminal{color:var(--danger)}
+.status-cancelled{color:var(--faint)}
+.outbox-detail{display:none;margin:0 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:11px;line-height:1.75;color:var(--muted)}.outbox-detail.open{display:block}.outbox-detail b{color:var(--ink)}.outbox-detail code{font-size:10px;color:var(--graph)}
 
 /* ── Note box ── */
 .note{margin-top:14px;padding:12px 14px;border-radius:var(--radius);background:rgba(166,106,46,.06);border:1px solid rgba(166,106,46,.18);font-size:12px;color:var(--muted);line-height:1.7}
@@ -260,9 +268,9 @@ td.mono{font-family:"SF Mono",Menlo,monospace;font-size:11px;color:var(--ink)}
   <div class="conflict-context-card">
     <small>ADJUDICATION QUEUE</small>
     <h1 id="conflictContextTitle">正在解析裁决队列</h1>
-    <p id="conflictContextMessage">冲突、盲区、写入队列和模板版本必须来自同一个队列快照。</p>
+    <p id="conflictContextMessage">冲突、知识缺口、发布投影和模板版本必须来自同一个队列快照。</p>
     <div class="conflict-context-keys" id="conflictContextKeys"><span>queue_id: —</span><span>queue_revision: —</span></div>
-    <div class="conflict-context-actions"><a class="btn btn-primary" href="knowledge-governance.html?view=todo">返回工程待办</a></div>
+    <div class="conflict-context-actions"><a class="btn btn-primary" href="ai-workbench.html">返回知识项目</a></div>
   </div>
 </section>
 <aside class="g-sidebar">
@@ -281,7 +289,7 @@ td.mono{font-family:"SF Mono",Menlo,monospace;font-size:11px;color:var(--ink)}
     <div class="g-section"><span class="g-section-label">知识应用</span></div>
     <a class="g-item" href="object-view.html"><span class="g-icon">▤</span>对象视图</a>
     <a class="g-item" href="ai-exhibition-hall.html"><span class="g-icon">💬</span>AI 洞察</a>
-    <a class="g-item" href="ai-workbench.html"><span class="g-icon">✦</span>AI 建模</a>
+    <a class="g-item" href="ai-workbench.html"><span class="g-icon">✦</span>知识发现</a>
     <a class="g-item" href="capability-orchestration.html"><span class="g-icon">🔗</span>行动设计</a>
   </nav>
     <div class="g-people"><span class="gp-av">用</span><span class="gp-name">业务用户</span><span class="gp-org">福田区</span></div>
@@ -289,15 +297,9 @@ td.mono{font-family:"SF Mono",Menlo,monospace;font-size:11px;color:var(--ink)}
 </aside>
 <main class="main">
   <div class="conflict-fixture-ribbon"><b>UX FIXTURE</b><span>以下 57 条待裁决、模板和写入操作均为静态交互样例，不会提交 API 或生成审计记录。</span></div>
-  <nav class="ont-tabs">
-    <a class="ont-tab" href="knowledge-pipeline.html">总览</a>
-    <a class="ont-tab active" href="conflict-center.html">冲突中心</a>
-    <a class="ont-tab" href="knowledge-into-graph.html">知识入图 ↗</a>
-    <a class="ont-tab" href="knowledge-pipeline.html#gaps">知识盲区</a>
-  </nav>
-  <h1 class="page-title">冲突中心 Conflict Center</h1>
+  <h1 class="page-title">候选裁决详情</h1>
   <nav class="breadcrumb">
-    <a href="knowledge-pipeline.html">知识工程</a><span>→</span>冲突中心
+    <a href="ai-workbench.html">知识项目</a><span>→</span>候选裁决
   </nav>
 
   <div class="tab-bar">
@@ -311,11 +313,11 @@ td.mono{font-family:"SF Mono",Menlo,monospace;font-size:11px;color:var(--ink)}
     <div class="pane-head">
       <div class="pane-head-left">
         <h2>待裁决</h2>
-        <p>OKF claim 经分类后等待人工裁决：去重/冲突/盲区/低置信度。裁决动作：接受为 proposal、合并、要求补证据、开盲区、拒绝。</p>
+        <p>候选 Claim 经分类后等待人工裁决：去重、冲突、知识缺口或低置信度。裁决只产生 ChangeProposal、补证任务或拒绝记录，不直接改写资产。</p>
       </div>
       <div class="stat-chips">
         <span class="chip chip-gold">57 待裁决</span>
-        <span class="chip chip-blue">18 盲区</span>
+        <span class="chip chip-blue">18 知识缺口</span>
       </div>
     </div>
 
@@ -324,7 +326,7 @@ td.mono{font-family:"SF Mono",Menlo,monospace;font-size:11px;color:var(--ink)}
       <div class="split-left" data-contract="GET /api/cognitive/conflict-center/intake" data-phase="1">
         <div class="intake-list">
           <div class="intake-list-header">intake 队列</div>
-          <div class="intake-item active" data-verdict="hit" onclick="selectIntake(this)">
+          <div class="intake-item active" data-claim-id="claim_0821" data-verdict="hit" onclick="selectIntake(this)">
             <div class="intake-item-top">
               <span class="intake-tag tag-conflict">冲突</span>
               <span class="intake-subject">客户偏好 vs 通用打法</span>
@@ -332,15 +334,15 @@ td.mono{font-family:"SF Mono",Menlo,monospace;font-size:11px;color:var(--ink)}
             <div style="font-size:11px;color:#6E6862;margin-bottom:2px;padding-left:2px">"张总季末好说话"</div>
             <div class="intake-state">待裁</div>
           </div>
-          <div class="intake-item" onclick="selectIntake(this)">
+          <div class="intake-item" data-claim-id="claim_0820" data-verdict="isolated" onclick="selectIntake(this)">
             <div class="intake-item-top">
-              <span class="intake-tag tag-gap">盲区</span>
+              <span class="intake-tag tag-gap">知识缺口</span>
               <span class="intake-subject">新 candidate_type 未登记</span>
             </div>
             <div style="font-size:11px;color:#6E6862;margin-bottom:2px;padding-left:2px">"逐月跟进频率"</div>
-            <div class="intake-state">开盲区</div>
+            <div class="intake-state">待登记</div>
           </div>
-          <div class="intake-item" onclick="selectIntake(this)">
+          <div class="intake-item" data-claim-id="claim_0819" data-verdict="hit" onclick="selectIntake(this)">
             <div class="intake-item-top">
               <span class="intake-tag tag-dedup">去重</span>
               <span class="intake-subject">与已有 claim 高度重叠</span>
@@ -348,7 +350,7 @@ td.mono{font-family:"SF Mono",Menlo,monospace;font-size:11px;color:var(--ink)}
             <div style="font-size:11px;color:#6E6862;margin-bottom:2px;padding-left:2px">"李总不接受冷电话"</div>
             <div class="intake-state">合并中</div>
           </div>
-          <div class="intake-item" onclick="selectIntake(this)">
+          <div class="intake-item" data-claim-id="claim_0818" data-verdict="weak" onclick="selectIntake(this)">
             <div class="intake-item-top">
               <span class="intake-tag tag-lowconf">低置信</span>
               <span class="intake-subject">置信度 0.41 低于阈值</span>
@@ -356,7 +358,7 @@ td.mono{font-family:"SF Mono",Menlo,monospace;font-size:11px;color:var(--ink)}
             <div style="font-size:11px;color:#6E6862;margin-bottom:2px;padding-left:2px">"季末好说话通用"</div>
             <div class="intake-state">待裁</div>
           </div>
-          <div class="intake-item" onclick="selectIntake(this)">
+          <div class="intake-item" data-claim-id="claim_0817" data-verdict="hit" onclick="selectIntake(this)">
             <div class="intake-item-top">
               <span class="intake-tag tag-compl">互补</span>
               <span class="intake-subject">补充已有知识</span>
@@ -364,9 +366,9 @@ td.mono{font-family:"SF Mono",Menlo,monospace;font-size:11px;color:var(--ink)}
             <div style="font-size:11px;color:#6E6862;margin-bottom:2px;padding-left:2px">"Q4 决策节奏偏快"</div>
             <div class="intake-state">待接受</div>
           </div>
-          <div class="intake-item" data-verdict="isolated" onclick="selectIntake(this)">
+          <div class="intake-item" data-claim-id="claim_0816" data-verdict="isolated" onclick="selectIntake(this)">
             <div class="intake-item-top">
-              <span class="intake-tag tag-gap">盲区</span>
+              <span class="intake-tag tag-gap">知识缺口</span>
               <span class="intake-subject">整改措施归属方 未声明</span>
             </div>
             <div style="font-size:11px;color:#6E6862;margin-bottom:2px;padding-left:2px">"审计整改需指定负责方"</div>
@@ -409,7 +411,7 @@ td.mono{font-family:"SF Mono",Menlo,monospace;font-size:11px;color:var(--ink)}
           <!-- 比对结果区 -->
           <div class="section-label" style="display:flex;align-items:center;justify-content:space-between">
             <span>比对结果</span>
-            <span style="font-size:10px;color:var(--faint);font-weight:600">已扫描 <b style="color:var(--ink)">42</b> 条规则 · <b style="color:var(--ink)">18</b> 条知识 · <span style="color:var(--good)">上次同步 2 min ago</span> <button onclick="alert('手动触发比对库同步\n本体中心 + 知识中心 → RAGFlow\n预计 30 秒')" style="background:none;border:1px solid var(--line);border-radius:6px;padding:2px 7px;font-size:10px;color:var(--muted);cursor:pointer;margin-left:6px;font-family:inherit">同步</button></span>
+            <span style="font-size:10px;color:var(--faint);font-weight:600">已扫描 <b style="color:var(--ink)">42</b> 条规则 · <b style="color:var(--ink)">18</b> 条知识 · <span id="matchBaselineState" style="color:var(--good)">基线 snapshot-0627-02</span> <button id="matchSyncBtn" onclick="syncConflictBaseline(this)" style="background:none;border:1px solid var(--line);border-radius:6px;padding:2px 7px;font-size:10px;color:var(--muted);cursor:pointer;margin-left:6px;font-family:inherit">刷新基线</button></span>
           </div>
 
           <!-- 命中态 -->
@@ -489,18 +491,20 @@ td.mono{font-family:"SF Mono",Menlo,monospace;font-size:11px;color:var(--ink)}
             <div style="background:rgba(199,107,91,.07);border:1px solid rgba(199,107,91,.3);border-radius:10px;padding:14px 16px">
               <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
                 <span style="font-size:11px;font-weight:900;background:rgba(199,107,91,.15);color:var(--danger);border-radius:999px;padding:3px 10px">孤立</span>
-                <span style="font-size:12px;font-weight:700;color:var(--ink)">本体无对应</span>
+                <span style="font-size:12px;font-weight:700;color:var(--ink)">企业本体 无对应定义</span>
               </div>
-              <div style="font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:12px">已扫描 <b style="color:var(--ink)">42</b> 条规则 / <b style="color:var(--ink)">18</b> 条知识，无相似项。<br>此 claim 描述的概念尚未在本体中声明，疑似知识缺谱。</div>
-              <button class="btn btn-primary" onclick="alert('登记为盲区\n→ 跳转知识盲区，新建盲区信号\nclaim_0821 自动关联')" style="font-size:12px">登记为盲区 →</button>
+              <div style="font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:12px">已扫描 <b style="color:var(--ink)">42</b> 条规则 / <b style="color:var(--ink)">18</b> 条知识，无相似项。<br>此 Claim 描述的概念尚未在企业本体 声明，可登记为当前知识项目的知识缺口。</div>
+              <button class="btn btn-primary" onclick="registerKnowledgeGap(this)" style="font-size:12px">登记知识缺口 →</button>
             </div>
           </div>
 
-          <div class="action-row" data-contract="POST /api/cognitive/conflict-center/intake/{id}/decide" data-phase="1">
-            <button class="btn btn-primary" onclick="alert('接受为 Proposal\n· claim_0821 → ChangeProposal 草稿\n· 去向：知识中心 / 本体中心（按 candidate_type 路由）')">接受为 Proposal</button>
-            <button class="btn btn-secondary" onclick="alert('合并\n· 将此 claim 合并入已有知识单元\n· 需选择目标 claim / 知识单元')">合并</button>
-            <button class="btn btn-secondary" onclick="alert('要求补证据\n· claim 状态 → pending_evidence\n· 退回给产生方补充 source_ref / quote')">要求补证据</button>
-            <button class="btn btn-danger" onclick="alert('拒绝\n· claim 状态 → rejected\n· outbox 条目自动 cancelled，不写 rag-kms')">拒绝</button>
+          <div class="decision-state" id="claimDecisionState" aria-live="polite"></div>
+          <div class="merge-panel" id="mergePanel"><label for="mergeTarget" class="section-label" style="margin:0">合并目标</label><select class="form-input" id="mergeTarget"><option value="claim_0714">claim_0714 · 客户季末决策节奏</option><option value="knowledge://customer/preference">知识单元 · 客户偏好</option></select><button class="btn btn-primary" onclick="confirmMerge()">确认合并</button><button class="btn btn-secondary" onclick="closeMerge()">取消</button></div>
+          <div class="action-row" id="claimActionRow" data-contract="POST /api/cognitive/conflict-center/intake/{id}/decide" data-phase="1">
+            <button class="btn btn-primary" onclick="decideClaim('accept',this)">接受为 Proposal</button>
+            <button class="btn btn-secondary" onclick="decideClaim('merge',this)">合并</button>
+            <button class="btn btn-secondary" onclick="decideClaim('evidence',this)">要求补证据</button>
+            <button class="btn btn-danger" onclick="decideClaim('reject',this)">拒绝</button>
           </div>
         </div>
       </div>
@@ -512,7 +516,7 @@ td.mono{font-family:"SF Mono",Menlo,monospace;font-size:11px;color:var(--ink)}
     <div class="pane-head">
       <div class="pane-head-left">
         <h2>写入队列</h2>
-        <p>已裁决 accept 的 claim 经 rag-kms outbox 异步写入目标 KB。状态：pending → uploading → indexed / failed。</p>
+        <p>通过发布门禁的 ChangeProposal 才进入投影队列，异步更新搜索索引、知识检索库或 KOS 事实投影。状态：pending → publishing → published / failed。</p>
       </div>
       <div class="stat-chips">
         <span class="chip chip-gold">9 待写入</span>
@@ -527,7 +531,7 @@ td.mono{font-family:"SF Mono",Menlo,monospace;font-size:11px;color:var(--ink)}
       </div>
       <div class="stat-card">
         <span class="sc-val good">36</span>
-        <span class="sc-label">indexed</span>
+        <span class="sc-label">published</span>
       </div>
       <div class="stat-card">
         <span class="sc-val gold">9</span>
@@ -544,7 +548,7 @@ td.mono{font-family:"SF Mono",Menlo,monospace;font-size:11px;color:var(--ink)}
         <thead>
           <tr>
             <th>claim_id</th>
-            <th>kb_id</th>
+            <th>目标投影</th>
             <th>status</th>
             <th>attempts</th>
             <th>updated_at</th>
@@ -552,50 +556,51 @@ td.mono{font-family:"SF Mono",Menlo,monospace;font-size:11px;color:var(--ink)}
           </tr>
         </thead>
         <tbody>
-          <tr>
+          <tr data-outbox-id="claim_0821" data-log="已发布到经验中心检索投影；projection_revision=exp-search-r91">
             <td class="mono">claim_0821</td>
-            <td class="mono">kb-sales-experience</td>
-            <td><span class="status-indexed">indexed</span></td>
+            <td class="mono">experience-search</td>
+            <td><span class="status-published">published</span></td>
             <td>1</td>
             <td>06-27 14:32</td>
-            <td><button class="btn btn-secondary btn-sm" onclick="alert('claim_0821\n状态: indexed\nkb: kb-sales-experience\ndoc_id: doc-0821\n写入 2026-06-27 14:32')">查看</button></td>
+            <td><button class="btn btn-secondary btn-sm" onclick="showOutboxDetail(this)">查看</button></td>
           </tr>
-          <tr>
+          <tr data-outbox-id="claim_0819" data-log="已发布到经验中心检索投影；projection_revision=exp-search-r90">
             <td class="mono">claim_0819</td>
-            <td class="mono">kb-sales-experience</td>
-            <td><span class="status-indexed">indexed</span></td>
+            <td class="mono">experience-search</td>
+            <td><span class="status-published">published</span></td>
             <td>1</td>
             <td>06-27 11:08</td>
-            <td><button class="btn btn-secondary btn-sm" onclick="alert('claim_0819\n状态: indexed\nkb: kb-sales-experience\ndoc_id: doc-0819\n写入 2026-06-27 11:08')">查看</button></td>
+            <td><button class="btn btn-secondary btn-sm" onclick="showOutboxDetail(this)">查看</button></td>
           </tr>
-          <tr>
+          <tr data-outbox-id="claim_0815" data-log="等待发布 KOS 模板投影；尚未生成 projection revision">
             <td class="mono">claim_0815</td>
-            <td class="mono">kb-okf-templates</td>
+            <td class="mono">template-registry</td>
             <td><span class="status-pending">pending</span></td>
             <td>0</td>
             <td>06-28 09:00</td>
-            <td><button class="btn btn-secondary btn-sm" onclick="alert('取消写入\nclaim_0815 → cancelled\n不再写入 rag-kms')">取消</button></td>
+            <td><button class="btn btn-secondary btn-sm" onclick="cancelOutbox(this)">取消</button></td>
           </tr>
-          <tr>
+          <tr data-outbox-id="claim_0812" data-log="发布适配器连接超时；attempt 3 · 2026-06-28 08:47">
             <td class="mono">claim_0812</td>
-            <td class="mono">kb-sales-experience</td>
+            <td class="mono">experience-search</td>
             <td><span class="status-failed-retry">failed_retryable</span></td>
             <td>3</td>
             <td>06-28 08:47</td>
-            <td style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><button class="btn btn-secondary btn-sm" onclick="alert('重试 claim_0812\n已达 3/3 次，重置计数器重试\n若再失败升为 failed_terminal')">重试</button><button class="btn btn-secondary btn-sm" onclick="alert('claim_0812 日志\nerror: rag-kms connection timeout\nattempt 3 · 2026-06-28 08:47')">查看日志</button></td>
+            <td style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><button class="btn btn-secondary btn-sm" onclick="retryOutbox(this)">重试</button><button class="btn btn-secondary btn-sm" onclick="showOutboxDetail(this)">查看日志</button></td>
           </tr>
-          <tr>
+          <tr data-outbox-id="claim_0809" data-log="投影 Schema 校验失败；需修复 Claim 结构后重新提交 ChangeProposal">
             <td class="mono">claim_0809</td>
-            <td class="mono">kb-sales-experience</td>
+            <td class="mono">experience-search</td>
             <td><span class="status-failed-terminal">failed_terminal</span></td>
             <td>3</td>
             <td>06-27 22:15</td>
-            <td><button class="btn btn-secondary btn-sm" onclick="alert('claim_0809 日志\nerror: invalid doc schema — rag-kms rejected\n已达上限，需人工介入修复 claim 结构后重新提交')">查看日志</button></td>
+            <td><button class="btn btn-secondary btn-sm" onclick="showOutboxDetail(this)">查看日志</button></td>
           </tr>
         </tbody>
       </table>
     </div>
-    <div class="note">写入由 outbox processor 驱动，<b>failed_retryable</b> 最多重试 3 次；<b>terminal</b> 需人工介入。cancelled 状态由拒绝裁决自动触发，不进入此队列。</div>
+    <div class="outbox-detail" id="outboxDetail" aria-live="polite"></div>
+    <div class="note">发布由投影适配器驱动，<b>failed_retryable</b> 最多重试 3 次；<b>terminal</b> 需修复 Proposal 或目标契约。取消只停止未开始的投影，不回滚已发布资产。</div>
   </div>
 
   <!-- TAB 3: OKF 模板 -->
@@ -603,7 +608,7 @@ td.mono{font-family:"SF Mono",Menlo,monospace;font-size:11px;color:var(--ink)}
     <div class="pane-head">
       <div class="pane-head-left">
         <h2>OKF 模板</h2>
-        <p>OKF 构建器用的 schema 约束模板，存于 rag-kms kb-okf-templates。模板只追加不删除（deprecated 标记），保证历史 claim lineage 可追溯。</p>
+        <p>OKF 构建器使用的 Schema 约束模板由 Template Registry 管理。模板只追加新版本，不物理删除；deprecated 版本继续支撑历史 Claim 溯源。</p>
       </div>
       <div class="pane-head-right">
         <button class="btn btn-primary" onclick="openNewTemplate()">新建模板</button>
@@ -653,7 +658,7 @@ td.mono{font-family:"SF Mono",Menlo,monospace;font-size:11px;color:var(--ink)}
             </div>
             <div class="tmpl-meta">
               <span>v1.0.0</span>
-              <span>candidate_type: 盲区标记</span>
+              <span>candidate_type: 知识缺口</span>
             </div>
           </div>
         </div>
@@ -662,27 +667,27 @@ td.mono{font-family:"SF Mono",Menlo,monospace;font-size:11px;color:var(--ink)}
       <!-- Right: template detail -->
       <div class="split-right" data-contract="GET /api/cognitive/conflict-center/templates/{id}" data-phase="1">
         <div class="detail-panel">
-          <div class="detail-header">
-            <span class="detail-subject">customer-preference</span>
-            <span class="tmpl-badge tmpl-active" style="font-size:11px;padding:3px 9px">active</span>
+          <div class="detail-header" id="templateDetailHeader">
+            <span class="detail-subject" id="templateDetailName">customer-preference</span>
+            <span class="tmpl-badge tmpl-active" id="templateDetailStatus" style="font-size:11px;padding:3px 9px">active</span>
           </div>
 
           <div class="evidence-box" style="margin-bottom:14px">
-            <div class="ev-row"><span class="ev-key">template_id</span><span class="ev-val" style="font-family:'SF Mono',Menlo,monospace;font-size:11px">okf-template.customer-preference</span></div>
-            <div class="ev-row"><span class="ev-key">template_version</span><span class="ev-val">1.0.0</span></div>
-            <div class="ev-row"><span class="ev-key">candidate_type</span><span class="ev-val">客户偏好</span></div>
-            <div class="ev-row"><span class="ev-key">target_schema</span><span class="ev-val" style="font-family:'SF Mono',Menlo,monospace;font-size:11px">cognitive.customer.preference</span></div>
+            <div class="ev-row"><span class="ev-key">template_id</span><span class="ev-val" id="templateDetailId" style="font-family:'SF Mono',Menlo,monospace;font-size:11px">okf-template.customer-preference</span></div>
+            <div class="ev-row"><span class="ev-key">template_version</span><span class="ev-val" id="templateDetailVersion">1.0.0</span></div>
+            <div class="ev-row"><span class="ev-key">candidate_type</span><span class="ev-val" id="templateDetailType">客户偏好</span></div>
+            <div class="ev-row"><span class="ev-key">target_schema</span><span class="ev-val" id="templateDetailSchema" style="font-family:'SF Mono',Menlo,monospace;font-size:11px">cognitive.customer.preference</span></div>
           </div>
 
           <div class="section-label">必填 Slots</div>
-          <div class="slots-row" style="margin-bottom:14px">
+          <div class="slots-row" id="templateDetailSlots" style="margin-bottom:14px">
             <span class="slot-tag"><span>subject</span></span>
             <span class="slot-tag"><span>preference</span></span>
             <span class="slot-tag"><span>condition</span></span>
           </div>
 
           <div class="section-label">负面规则</div>
-          <div class="neg-rules">
+          <div class="neg-rules" id="templateDetailRules">
             <div class="neg-rule">不要把个人隐私直接上升为组织知识</div>
             <div class="neg-rule">不要自创 candidate_type</div>
           </div>
@@ -692,11 +697,11 @@ td.mono{font-family:"SF Mono",Menlo,monospace;font-size:11px;color:var(--ink)}
           </div>
 
           <div class="section-label">版本历史</div>
-          <div class="version-row" style="margin-bottom:16px">v1.0.0 (current) · created 2026-05-10</div>
+          <div class="version-row" id="templateVersionHistory" style="margin-bottom:16px">v1.0.0 (current) · created 2026-05-10</div>
 
           <div class="action-row">
-            <button class="btn btn-secondary" onclick="alert('新建版本\n· 基于 v1.0.0 创建 v1.1.0\n· 旧 claim lineage 保留 template_version=1.0.0 引用\n· 新版本写入 rag-kms，旧版本保留不删')">新建版本</button>
-            <button class="btn btn-danger" onclick="alert('标为 deprecated\n· 模板状态 → deprecated\n· 不从 rag-kms 删除（lineage 可追溯）\n· 不再被 TemplateRetriever 召回')">标为 deprecated</button>
+            <button class="btn btn-secondary" onclick="createTemplateVersion(this)">新建版本</button>
+            <button class="btn btn-danger" onclick="deprecateTemplate(this)">标为 deprecated</button>
           </div>
 
           <div class="lineage-note">模板版本变更不重写旧 claim lineage，旧 claim 保留原 template_version 引用。</div>
@@ -727,7 +732,7 @@ td.mono{font-family:"SF Mono",Menlo,monospace;font-size:11px;color:var(--ink)}
       <div class="form-field">
         <label class="form-label">Target Schema</label>
         <input class="form-input mono" id="f-target-schema" placeholder="cognitive.customer.preference">
-        <div class="form-hint">引用知识建模里的对象 schema 路径</div>
+        <div class="form-hint">引用企业本体 已发布对象 Schema 路径</div>
       </div>
       <div>
         <div class="dyn-section-label">
@@ -763,7 +768,7 @@ td.mono{font-family:"SF Mono",Menlo,monospace;font-size:11px;color:var(--ink)}
 
 <script>
 function escapeConflictContext(value){return String(value||'—').replace(/[&<>"']/g,function(char){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]})}
-function resolveConflictContext(){var params=new URLSearchParams(location.search),fixture=params.get('fixture')||'',queueId=params.get('queue_id')||'',revision=params.get('queue_revision')||'',title=document.getElementById('conflictContextTitle'),message=document.getElementById('conflictContextMessage'),keys=document.getElementById('conflictContextKeys');if(fixture==='conflict-review-demo'){document.body.className='conflict-context-fixture';document.title='[UX 样例] 冲突裁决 — Cognitive';return}document.body.className='conflict-context-missing';keys.innerHTML='<span>queue_id: '+escapeConflictContext(queueId)+'</span><span>queue_revision: '+escapeConflictContext(revision)+'</span>';if(fixture){title.textContent='未知的 UX 样例';message.textContent='fixture 未在冲突中心注册，页面不会加载其他演示裁决。'}else if(queueId){title.textContent='未找到裁决队列快照';message.textContent='队列标识已接收，但静态原型没有解析到 Claim、匹配结果与模板版本，因此不会展示固定的 57 条数据。'}else{title.textContent='缺少裁决队列上下文';message.textContent='请从工程待办或候选审查进入，并携带 queue_id 与 queue_revision，确保裁决期间证据和匹配结果不漂移。'}}
+function resolveConflictContext(){var params=new URLSearchParams(location.search),fixture=params.get('fixture')||'',queueId=params.get('queue_id')||'',revision=params.get('queue_revision')||'',title=document.getElementById('conflictContextTitle'),message=document.getElementById('conflictContextMessage'),keys=document.getElementById('conflictContextKeys');if(fixture==='conflict-review-demo'){document.body.className='conflict-context-fixture';document.title='[UX 样例] 候选裁决详情 — Cognitive';return}document.body.className='conflict-context-missing';keys.innerHTML='<span>queue_id: '+escapeConflictContext(queueId)+'</span><span>queue_revision: '+escapeConflictContext(revision)+'</span>';if(fixture){title.textContent='未知的 UX 样例';message.textContent='fixture 未在候选裁决详情注册，页面不会加载其他演示裁决。'}else if(queueId){title.textContent='未找到裁决队列快照';message.textContent='队列标识已接收，但静态原型没有解析到 Claim、匹配结果与模板版本，因此不会展示固定数据。'}else{title.textContent='缺少候选上下文';message.textContent='请从知识项目的具体待确认候选进入，并携带 queue_id 与 queue_revision，确保裁决期间证据和匹配结果不漂移。'}}
 resolveConflictContext();
 function switchTab(key) {
   // Update tab buttons
@@ -794,7 +799,19 @@ function selectIntake(el) {
   document.querySelectorAll('.verdict-block').forEach(function(b){ b.style.display='none'; });
   var target = document.getElementById('verdict-' + verdict);
   if (target) target.style.display = 'block';
+  closeMerge();
+  var state=document.getElementById('claimDecisionState');state.className='decision-state';state.innerHTML='';
 }
+
+function activeClaim(){return document.querySelector('#pane-adjudication .intake-item.active')}
+function activeClaimId(){var item=activeClaim();return item?item.dataset.claimId:'claim_unknown'}
+function updateClaimState(label,tone){var item=activeClaim();if(!item)return;var state=item.querySelector('.intake-state');state.textContent=label;state.style.color=tone==='danger'?'var(--danger)':tone==='good'?'var(--good)':'var(--gap)'}
+function showDecision(html){var state=document.getElementById('claimDecisionState');state.innerHTML=html;state.classList.add('open')}
+function syncConflictBaseline(btn){btn.disabled=true;btn.textContent='刷新中…';var state=document.getElementById('matchBaselineState');state.textContent='正在锁定规则、知识与 KOS Snapshot';setTimeout(function(){var revision='snapshot-'+new Date().toISOString().slice(5,10).replace('-','')+'-'+new Date().getHours()+new Date().getMinutes();state.textContent='基线 '+revision;btn.textContent='已刷新';cognitiveNotice('比对基线已刷新并锁定当前 Snapshot。',{tone:'good'});setTimeout(function(){btn.disabled=false;btn.textContent='刷新基线'},1200)},500)}
+function registerKnowledgeGap(btn){var claim=activeClaimId(),gap='gap-'+Date.now().toString(36);btn.disabled=true;btn.textContent='已登记';updateClaimState('知识缺口已登记','good');showDecision('<b>知识缺口已建立</b> · <code>'+gap+'</code><br>已关联 '+claim+'，后续在当前知识项目中补充来源和问题边界。 <a href="ai-workbench.html?candidate='+encodeURIComponent(gap)+'">返回知识项目 →</a>');cognitiveNotice('知识缺口已加入当前知识项目。',{tone:'good'})}
+function decideClaim(action){var claim=activeClaimId();closeMerge();if(action==='merge'){document.getElementById('mergePanel').classList.add('open');showDecision('<b>待选择合并目标</b><br>合并只建立 supersedes / merged_into 关系，不删除原 Claim 与证据。');return}var proposal='cp-'+Date.now().toString(36),html='',label='',tone='';if(action==='accept'){label='Proposal 待验证';tone='good';html='<b>已生成 ChangeProposal</b> · <code>'+proposal+'</code><br>'+claim+' 不会直接发布；下一步回到当前知识项目确认 Release 影响。 <a href="ai-workbench.html?proposal_id='+encodeURIComponent(proposal)+'">返回知识项目 →</a>'}else if(action==='evidence'){label='待补证';tone='warn';html='<b>补证任务已发回产生方</b><br>当前证据 Snapshot 保留，Claim 状态变为 pending_evidence；补充 source_ref 与原文定位后重新入队。'}else if(action==='reject'){label='已拒绝';tone='danger';html='<b>Claim 已拒绝</b><br>已记录裁决人与原因占位；未进入发布投影队列，原始证据仍保留用于审计。'}updateClaimState(label,tone);showDecision(html);cognitiveNotice(label,{tone:tone==='danger'?'warn':'good'})}
+function closeMerge(){document.getElementById('mergePanel')?.classList.remove('open')}
+function confirmMerge(){var claim=activeClaimId(),target=document.getElementById('mergeTarget').value;updateClaimState('已合并','good');showDecision('<b>合并关系已记录</b><br><code>'+claim+'</code> → <code>'+target+'</code>；原 Claim 与证据保留，检索时使用目标知识单元。');closeMerge();cognitiveNotice('候选已合并并保留溯源。',{tone:'good'})}
 
 function selectTemplate(el) {
   document.querySelectorAll('#pane-templates .tmpl-item').forEach(function(item) {
@@ -802,6 +819,14 @@ function selectTemplate(el) {
   });
   el.classList.add('active');
 }
+
+function outboxRow(btn){return btn.closest('tr')}
+function showOutboxDetail(btn){var row=outboxRow(btn),detail=document.getElementById('outboxDetail'),status=row.cells[2].innerText.trim(),attempts=row.cells[3].innerText.trim();detail.innerHTML='<b>'+row.dataset.outboxId+'</b> · '+status+'<br><code>'+row.cells[1].innerText.trim()+'</code> · attempts '+attempts+'<br>'+row.dataset.log;detail.classList.add('open');detail.scrollIntoView({block:'nearest',behavior:'smooth'})}
+function cancelOutbox(btn){var row=outboxRow(btn);row.cells[2].innerHTML='<span class="status-cancelled">cancelled</span>';row.cells[4].textContent=new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit',hour12:false});row.dataset.log='未开始的投影任务已取消；ChangeProposal 和证据未删除。';btn.disabled=true;btn.textContent='已取消';showOutboxDetail(btn)}
+function retryOutbox(btn){var row=outboxRow(btn);row.cells[2].innerHTML='<span class="status-pending">pending</span>';row.cells[3].textContent='0';row.cells[4].textContent=new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit',hour12:false});row.dataset.log='已创建新的发布尝试；旧失败日志继续保留。';btn.disabled=true;btn.textContent='已入队';showOutboxDetail(btn)}
+
+function createTemplateVersion(btn){var history=document.getElementById('templateVersionHistory');if(history.textContent.indexOf('v1.1.0')>=0){cognitiveNotice('v1.1.0 草稿已存在。',{tone:'warn'});return}history.innerHTML='<b style="color:var(--graph)">v1.1.0 draft</b> · 基于 v1.0.0<br>v1.0.0 active · created 2026-05-10';btn.textContent='版本草稿已创建';btn.disabled=true;cognitiveNotice('模板 v1.1.0 草稿已创建，尚未发布。',{tone:'good'})}
+function deprecateTemplate(btn){var badge=document.getElementById('templateDetailStatus'),item=document.querySelector('#pane-templates .tmpl-item.active'),listBadge=item?.querySelector('.tmpl-badge');badge.textContent='deprecated';badge.className='tmpl-badge tmpl-deprecated';if(listBadge){listBadge.textContent='deprecated';listBadge.className='tmpl-badge tmpl-deprecated'}btn.disabled=true;btn.textContent='已 deprecated';cognitiveNotice('模板已停止被新任务召回，历史引用不变。',{tone:'good'})}
 
 function openNewTemplate() {
   document.getElementById('modal-new-template').classList.add('open');
@@ -835,7 +860,7 @@ function addNegRule() {
 function removeDynItem(btn) {
   var list = btn.parentElement.parentElement;
   if (list.children.length <= 1) {
-    alert('至少保留一项');
+    cognitiveNotice('至少保留一项。',{tone:'warn'});
     return;
   }
   btn.parentElement.remove();
@@ -846,21 +871,24 @@ function submitNewTemplate() {
   var ct  = document.getElementById('f-candidate-type').value.trim();
   var ts  = document.getElementById('f-target-schema').value.trim();
   if (!tid || !ct || !ts) {
-    alert('Template ID、Candidate Type、Target Schema 为必填项');
+    cognitiveNotice('Template ID、Candidate Type、Target Schema 为必填项。',{tone:'warn'});
     return;
   }
   if (!tid.startsWith('okf-template.')) {
-    alert('Template ID 格式错误\n必须以 okf-template. 开头\n例：okf-template.customer-preference');
+    document.getElementById('f-template-id').focus();
+    cognitiveNotice('Template ID 必须以 okf-template. 开头。',{tone:'warn'});
     return;
   }
   var slots = Array.from(document.querySelectorAll('#slots-list .dyn-item input'))
     .map(function(i){ return i.value.trim(); }).filter(Boolean);
   var rules = Array.from(document.querySelectorAll('#negrules-list .dyn-item input'))
     .map(function(i){ return i.value.trim(); }).filter(Boolean);
-  closeNewTemplate();
-  alert('模板已创建\n\ntemplate_id: ' + tid + '\ncandidate_type: ' + ct + '\ntarget_schema: ' + ts +
-    '\nrequired_slots: ' + slots.join(', ') +
-    '\nnegative_rules: ' + rules.length + ' 条\n\n→ 写入 rag-kms kb-okf-templates（异步）');
+  if(!slots.length){cognitiveNotice('至少填写一个必填槽位。',{tone:'warn'});return}
+  var draft={template_id:tid,candidate_type:ct,target_schema:ts,required_slots:slots,negative_rules:rules,version:'0.1.0',status:'draft',created_at:new Date().toISOString()};
+  var drafts=[];try{drafts=JSON.parse(localStorage.getItem('cognitive-okf-template-drafts-v1')||'[]')}catch(_){}drafts.unshift(draft);localStorage.setItem('cognitive-okf-template-drafts-v1',JSON.stringify(drafts));
+  var item=document.createElement('div');item.className='tmpl-item';item.dataset.templateId=tid;item.onclick=function(){selectTemplate(item)};item.innerHTML='<div style="display:flex;align-items:center;gap:8px;margin-bottom:4px"><span class="tmpl-name">'+escapeConflictContext(tid.replace('okf-template.',''))+'</span><span class="tmpl-badge" style="background:rgba(166,106,46,.14);color:var(--gap)">draft</span></div><div class="tmpl-meta"><span>v0.1.0</span><span>candidate_type: '+escapeConflictContext(ct)+'</span></div>';document.querySelector('#pane-templates .tmpl-list').prepend(item);selectTemplate(item);
+  document.getElementById('templateDetailName').textContent=tid.replace('okf-template.','');document.getElementById('templateDetailId').textContent=tid;document.getElementById('templateDetailVersion').textContent='0.1.0';document.getElementById('templateDetailType').textContent=ct;document.getElementById('templateDetailSchema').textContent=ts;var badge=document.getElementById('templateDetailStatus');badge.textContent='draft';badge.className='tmpl-badge';badge.style.background='rgba(166,106,46,.14)';badge.style.color='var(--gap)';document.getElementById('templateDetailSlots').innerHTML=slots.map(function(x){return '<span class="slot-tag"><span>'+escapeConflictContext(x)+'</span></span>'}).join('');document.getElementById('templateDetailRules').innerHTML=(rules.length?rules:['尚未定义负面规则']).map(function(x){return '<div class="neg-rule">'+escapeConflictContext(x)+'</div>'}).join('');document.getElementById('templateVersionHistory').textContent='v0.1.0 draft · '+new Date().toLocaleString('zh-CN',{hour12:false});
+  closeNewTemplate();cognitiveNotice('模板草稿已保存到 Template Registry 工作区。',{tone:'good'});
 }
 
 function setVerdict(v, btn) {

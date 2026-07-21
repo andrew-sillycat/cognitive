@@ -1,457 +1,420 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<title>对象数据视图 - Cognitive</title>
+<title>对象与事实 - Cognitive</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{min-height:100vh;background:#FAF9F6;background-image:radial-gradient(circle at 14% 8%, rgba(181,122,78,.10), transparent 30%),radial-gradient(circle at 82% 2%, rgba(166,106,46,.08), transparent 32%);color:#2E2E2E;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-/* sidebar (对齐 cognitive-center) */
-.g-sidebar{position:fixed;top:0;left:0;bottom:0;width:180px;background:#FAF9F6;border-right:1px solid #FFFFFF;color:#2E2E2E;padding-top:16px;display:flex;flex-direction:column}
-.brand{height:56px;display:flex;align-items:center;gap:12px;padding:0 16px;border-bottom:1px solid #E5DFD7}
-.brand-icon{width:24px;height:24px;border-radius:6px;background:rgba(181,122,78,.18);display:flex;align-items:center;justify-content:center;font-size:14px;color:#B57A4E}
-.brand-text{font-size:18px;font-weight:700;color:#2E2E2E}
-.brand-sub{font-size:9px;color:#8A847C;font-weight:400}
-nav{flex:1;overflow-y:auto}
-.g-item{display:flex;align-items:center;gap:10px;padding:9px 18px;color:#6E6862;text-decoration:none;font-size:13px;font-weight:600;border-left:2px solid transparent}
-.g-item:hover{background:#FFFFFF;color:#2E2E2E}
-.g-item.active{background:#FFFFFF;color:#B57A4E;border-left:2px solid #B57A4E}
-.g-icon{width:20px;min-width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
-.g-section{padding:8px 18px 4px}
-.g-section-label{font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#8A847C}
-.g-people{margin:6px 8px 4px;padding:8px 10px;border-radius:9px;background:#F3EFEA;border:1px solid #FFFFFF;display:flex;align-items:center;gap:8px;font-size:11px;color:#6E6862;flex-shrink:0}
-.g-people .gp-av{width:22px;height:22px;border-radius:50%;background:rgba(181,122,78,.18);color:#B57A4E;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0}
-.g-people .gp-name{color:#2E2E2E;font-weight:700}
-.g-people .gp-org{margin-left:auto;color:#8A847C;font-size:10px}
-.ws-exit{margin:6px 8px 12px;padding:8px 10px;border-radius:9px;background:rgba(181,122,78,.08);border:1px solid rgba(181,122,78,.25);display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;color:#B57A4E;text-decoration:none;flex-shrink:0}
-.ws-exit:hover{background:rgba(181,122,78,.16)}
-.ws-exit .ws-exit-ico{font-size:13px}
-.ws-exit .ws-exit-txt{flex:1;line-height:1.3}
-.ws-exit .ws-exit-sub{display:block;font-size:9px;color:#8A847C;font-weight:600;margin-top:1px}
-/* main */
-.main{margin-left:180px;min-height:100vh;padding:22px 28px 60px}
-.ont-tabs{display:flex;gap:0;border-bottom:2px solid #E5DFD7;margin-bottom:20px}
-.ont-tab{padding:9px 18px;font-size:13px;font-weight:700;color:#6E6862;text-decoration:none;border-bottom:2px solid transparent;margin-bottom:-2px;transition:.12s;white-space:nowrap}
-.ont-tab:hover{color:#B57A4E}
-.ont-tab.active{color:#B57A4E;border-bottom-color:#B57A4E}
-.crumb{font-size:12px;color:#8A847C;margin-bottom:10px}
-.crumb a{color:#6E6862;text-decoration:none}
-.crumb a:hover{color:#B57A4E}
-h1{font-family:Georgia,serif;font-size:28px;color:#B57A4E;margin-bottom:6px}
-.subtitle{font-size:13px;color:#6E6862;line-height:1.7;max-width:780px;margin-bottom:16px}
-/* object selector + feature bar */
-.obj-bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#FAF9F6;border:1px solid #FFFFFF;border-radius:12px;padding:12px 16px;margin-bottom:14px}
-.obj-pick{display:flex;align-items:center;gap:8px}
-.obj-pick label{font-size:11px;color:#8A847C;font-weight:700}
-.obj-select{padding:8px 12px;border:1px solid #E5DFD7;border-radius:8px;background:#FFFFFF;color:#2E2E2E;font-size:13px;font-weight:700}
-.feat-list{display:flex;gap:8px;align-items:center;margin-left:auto;flex-wrap:wrap}
-.feat-label{font-size:11px;color:#8A847C;font-weight:700}
-.feat{display:inline-flex;align-items:center;gap:5px;font-size:11px;padding:4px 10px;border-radius:99px;font-weight:700;border:1px solid transparent}
-.feat.on{background:rgba(181,122,78,.14);color:#B57A4E;border-color:rgba(181,122,78,.3)}
-.feat.off{background:rgba(138,132,124,.12);color:#8A847C;border-color:transparent}
-.feat .fx{font-size:12px}
-/* view switch */
-.view-switch{display:flex;gap:0;border-bottom:2px solid #E5DFD7;margin-bottom:18px}
-.view-tab{padding:10px 20px;font-size:13px;font-weight:700;color:#6E6862;border-bottom:2px solid transparent;margin-bottom:-2px;cursor:pointer;background:none;border-top:none;border-left:none;border-right:none;display:flex;align-items:center;gap:7px;transition:.12s}
-.view-tab:hover:not(.disabled){color:#B57A4E}
-.view-tab.active{color:#B57A4E;border-bottom-color:#B57A4E}
-.view-tab.disabled{color:#E5DFD7;cursor:not-allowed}
-.view-tab .vt-ic{font-size:15px}
-.view-tab .vt-lock{font-size:10px;margin-left:2px}
-/* view body */
-.view-body{min-height:400px}
-.view-note{font-size:11px;color:#8A847C;margin-bottom:12px;display:flex;align-items:center;gap:6px}
-.view-note b{color:#B57A4E}
-/* MAP view */
-.map-wrap{display:grid;grid-template-columns:1fr 260px;gap:16px}
-.map-canvas{position:relative;background:#FAF9F6;border:1px solid #FFFFFF;border-radius:14px;height:440px;overflow:hidden}
-.map-region{position:absolute;border:1px dashed #E5DFD7;border-radius:8px;background:rgba(181,122,78,.03);display:flex;align-items:flex-start;justify-content:flex-start;padding:4px 6px;font-size:9px;color:#8A847C;font-weight:700}
-.map-dot{position:absolute;border-radius:50%;background:rgba(181,122,78,.85);border:2px solid rgba(181,122,78,.35);transform:translate(-50%,-50%);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:#FAF9F6;transition:.15s}
-.map-dot:hover{background:#B57A4E;box-shadow:0 0 0 6px rgba(181,122,78,.15)}
-.map-dot.warn{background:rgba(166,106,46,.9);border-color:rgba(166,106,46,.35)}
-.map-dot.danger{background:rgba(199,107,91,.9);border-color:rgba(199,107,91,.35)}
-.map-side{background:#FAF9F6;border:1px solid #FFFFFF;border-radius:14px;padding:14px}
-.map-side h3{font-size:12px;color:#B57A4E;font-weight:800;margin-bottom:10px}
-.map-legend-item{display:flex;align-items:center;gap:8px;font-size:11px;color:#6E6862;margin-bottom:8px}
-.map-legend-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0}
-.map-rank{margin-top:14px;border-top:1px solid #E5DFD7;padding-top:12px}
-.map-rank-row{display:flex;justify-content:space-between;font-size:11px;color:#6E6862;padding:5px 0;border-bottom:1px solid #B57A4E}
-.map-rank-row b{color:#2E2E2E}
-/* TIMELINE view */
-.tl-wrap{background:#FAF9F6;border:1px solid #FFFFFF;border-radius:14px;padding:18px}
-.tl-axis{display:flex;border-bottom:1px solid #E5DFD7;padding-bottom:6px;margin-bottom:4px}
-.tl-week{flex:1;font-size:10px;color:#8A847C;font-weight:700;text-align:center}
-.tl-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #B57A4E;position:relative}
-.tl-track{flex:1;position:relative;height:26px}
-.tl-bar{position:absolute;height:22px;top:2px;border-radius:6px;display:flex;align-items:center;padding:0 8px;font-size:10px;font-weight:700;color:#FAF9F6;white-space:nowrap;overflow:hidden;cursor:pointer}
-.tl-bar.blue{background:rgba(181,122,78,.85)}
-.tl-bar.warn{background:rgba(166,106,46,.85)}
-.tl-bar.danger{background:rgba(199,107,91,.85)}
-.tl-bar.done{background:rgba(181,122,78,.7)}
-.tl-name{width:180px;flex-shrink:0;font-size:12px;color:#2E2E2E;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-/* FORM view */
-.form-wrap{display:grid;grid-template-columns:1fr 300px;gap:16px}
-.form-card{background:#FAF9F6;border:1px solid #FFFFFF;border-radius:14px;padding:18px 20px}
-.form-inst-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #E5DFD7}
-.form-inst-title{font-size:16px;font-weight:800;color:#B57A4E}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
-.form-field{padding:9px 0;border-bottom:1px solid #B57A4E;display:flex;flex-direction:column;gap:3px}
-.ff-label{font-size:10px;color:#8A847C;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
-.ff-value{font-size:13px;color:#2E2E2E;font-weight:600}
-.ff-value.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#B57A4E;font-size:12px}
-.form-picker{background:#FAF9F6;border:1px solid #FFFFFF;border-radius:14px;padding:14px}
-.form-picker h3{font-size:12px;color:#B57A4E;font-weight:800;margin-bottom:10px}
-.fp-row{padding:8px 10px;border-radius:8px;font-size:12px;color:#6E6862;cursor:pointer;border:1px solid transparent;margin-bottom:4px}
-.fp-row:hover{background:#FFFFFF;color:#2E2E2E}
-.fp-row.active{background:rgba(181,122,78,.1);color:#B57A4E;border-color:rgba(181,122,78,.3)}
-/* CARD view */
-.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
-.inst-card{background:#FAF9F6;border:1px solid #FFFFFF;border-radius:12px;padding:14px;cursor:pointer;transition:.15s}
-.inst-card:hover{border-color:#E5DFD7;background:#B57A4E}
-.ic-title{font-size:13px;font-weight:800;color:#B57A4E;margin-bottom:8px}
-.ic-field{display:flex;justify-content:space-between;font-size:11px;color:#6E6862;padding:3px 0}
-.ic-field b{color:#2E2E2E;font-weight:600}
-.tag{display:inline-flex;align-items:center;font-size:10px;padding:2px 7px;border-radius:99px;font-weight:700}
-.tag.active{background:rgba(181,122,78,.14);color:#B57A4E}
-.tag.warn{background:rgba(166,106,46,.14);color:#A66A2E}
-.tag.danger{background:rgba(199,107,91,.14);color:#C76B5B}
-/* pagination */
-.pagination{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:12px;color:#8A847C}
-.pag-total b{color:#2E2E2E}
-.pag-size{padding:5px 8px;border:1px solid #E5DFD7;border-radius:7px;background:#FFFFFF;color:#2E2E2E;font-size:11px}
-.pag-btn{min-width:28px;height:28px;border:1px solid #E5DFD7;border-radius:7px;background:#FFFFFF;color:#6E6862;font-size:12px;cursor:pointer}
-.pag-btn.active{background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#FFFFFF;border-color:#1d4ed8}
-.pag-btn:disabled{opacity:.4;cursor:not-allowed}
-.note{margin-top:20px;padding:12px 14px;border-radius:14px;background:rgba(181,122,78,.08);font-size:12px;color:#6E6862;line-height:1.7}
-.note b{color:#B57A4E}
-.empty{padding:60px 20px;text-align:center;color:#8A847C;font-size:13px}
-.object-view-context-gate{display:none;position:fixed;inset:0;z-index:1000;place-items:center;padding:28px;background:#F7F4EF}.object-view-context-pending .object-view-context-gate{display:grid}.object-view-context-pending>.g-sidebar,.object-view-context-pending>.main{display:none!important}.object-view-context-card{width:min(640px,100%);padding:30px;border:1px solid #DDD5CC;border-radius:18px;background:#FFFEFC;box-shadow:0 24px 70px rgba(58,45,35,.12)}.object-view-context-card small{display:block;color:#9B6A43;font-size:10px;font-weight:900;letter-spacing:.12em}.object-view-context-card h1{margin:9px 0 7px;color:#2E2E2E;font:800 24px/1.2 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}.object-view-context-card p{color:#746D66;font-size:12px;line-height:1.7}.object-view-contract{display:grid;grid-template-columns:138px 1fr;margin:20px 0;border:1px solid #E6DFD7;border-radius:10px;overflow:hidden}.object-view-contract span,.object-view-contract code{padding:9px 11px;border-top:1px solid #EEE8E1;font-size:10px}.object-view-contract span:nth-child(1),.object-view-contract code:nth-child(2){border-top:0}.object-view-contract span{color:#8A827A;background:#F5F1EC}.object-view-contract code{background:#FFF;color:#39332E;font-family:"SFMono-Regular",Consolas,monospace;word-break:break-all}.object-view-actions{display:flex;gap:8px}.object-view-actions a{padding:8px 11px;border:1px solid #D8C4B2;border-radius:8px;background:#FFF9F3;color:#9B6238;text-decoration:none;font-size:10px;font-weight:850}.object-view-actions a.secondary{border-color:#DED7D0;background:#FFF;color:#706961}.object-view-fixture{display:flex;align-items:center;gap:8px;margin-bottom:14px;padding:8px 10px;border:1px solid #E1C8AE;border-radius:9px;background:#FFF6EA;color:#8C5B31;font-size:10px;font-weight:800}.object-view-fixture[hidden]{display:none}.object-view-fixture code{margin-left:auto;color:#6D6259;font:9px "SFMono-Regular",Consolas,monospace}
+:root{
+  --bg:#f4f5f6;--surface:#fff;--surface-2:#f8f9fa;--line:#dfe3e6;--line-strong:#cbd2d7;
+  --ink:#20272c;--muted:#66727a;--faint:#8b969d;--accent:#176b87;--accent-soft:#e5f1f5;
+  --green:#2f6b4f;--green-soft:#e7f1eb;--orange:#9b5a2e;--orange-soft:#f6ede6;
+  --violet:#69558c;--violet-soft:#eeeaf5;--danger:#a44242;--shadow:0 12px 36px rgba(35,45,51,.10)
+}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;font-size:13px;letter-spacing:0}
+button,input,select{font:inherit;letter-spacing:0}
+button,a{touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid rgba(23,107,135,.38);outline-offset:2px}
+.app{min-height:100vh}
+.topbar{height:58px;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:0 20px;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
+.title-cluster{min-width:0;display:flex;align-items:center;gap:12px}
+.product-mark{width:30px;height:30px;display:grid;place-items:center;border-radius:6px;background:#e3eef1;color:var(--accent);font-size:14px;font-weight:900}
+.eyebrow{color:var(--faint);font-size:8px;font-weight:900;text-transform:uppercase;letter-spacing:.08em}
+.page-title{margin:2px 0 0;font-size:16px;line-height:1.15;font-weight:800;white-space:nowrap}
+.breadcrumb{display:flex;align-items:center;gap:6px;min-width:0;color:var(--muted);font-size:11px}
+.breadcrumb button{max-width:220px;padding:0;border:0;background:none;color:var(--accent);cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top-actions{display:flex;align-items:center;gap:7px;flex:none}
+.btn,.icon-btn{border:1px solid var(--line-strong);border-radius:5px;background:var(--surface);color:#344048;cursor:pointer;font-weight:700}
+.btn{min-height:31px;padding:6px 10px;display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-size:11px}
+.btn:hover,.icon-btn:hover{border-color:#9eabb3;background:#fafcfd}
+.btn.primary{border-color:var(--accent);background:var(--accent);color:#fff}
+.btn.primary:hover{background:#125b73}
+.btn.quiet{border-color:transparent;background:transparent;color:var(--muted)}
+.icon-btn{width:31px;height:31px;display:grid;place-items:center;font-size:15px}
+.sample-ribbon{min-height:31px;display:flex;align-items:center;gap:9px;padding:6px 20px;border-bottom:1px solid #e8cba8;background:#fff7ea;color:#754b25;font-size:10px}
+.sample-ribbon b{font-size:9px;letter-spacing:.08em}.sample-ribbon code{margin-left:auto;color:#856b55;font-size:9px}
+.context-ribbon{display:none;min-height:31px;align-items:center;gap:9px;padding:6px 20px;border-bottom:1px solid #bad4df;background:#edf6f9;color:#355d6d;font-size:10px}
+.context-ribbon.visible{display:flex}.context-ribbon code{color:#466b7a}
+.search-band{padding:16px 20px 10px;background:var(--surface);border-bottom:1px solid var(--line)}
+.search-line{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:118px minmax(240px,1fr) auto;align-items:center}
+.scope-select{height:38px;padding:0 30px 0 11px;border:1px solid var(--line-strong);border-right:0;border-radius:6px 0 0 6px;background:#f8fafb;color:#4b5962;font-size:11px;font-weight:750}
+.search-box{position:relative}
+.search-box>span{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#7a878f;font-size:15px}
+.search-input{width:100%;height:38px;padding:0 42px 0 37px;border:1px solid var(--line-strong);background:#fff;color:var(--ink);font-size:12px}
+.search-input::placeholder{color:#929da4}
+.search-clear{display:none;position:absolute;right:8px;top:5px;width:28px;height:28px;border:0;background:transparent;color:#77838b;cursor:pointer;font-size:16px}.search-clear.visible{display:block}
+.search-submit{height:38px;padding:0 16px;border:1px solid var(--accent);border-radius:0 6px 6px 0;background:var(--accent);color:#fff;font-size:11px;font-weight:800;cursor:pointer}
+.search-hint{max-width:1240px;margin:7px auto 0;color:var(--faint);font-size:9px}
+.of-nav{height:38px;display:flex;align-items:end;padding:0 20px;background:#fbfcfd;border-bottom:1px solid var(--line)}
+.of-nav-inner{width:100%;max-width:1240px;margin:0 auto;display:flex;align-items:end;gap:3px}
+.of-nav-link{height:37px;display:inline-flex;align-items:center;padding:0 13px;border-bottom:2px solid transparent;color:#65727a;text-decoration:none;font-size:10px;font-weight:850}
+.of-nav-link:hover{color:var(--ink)}
+.of-nav-link.active{border-bottom-color:var(--accent);color:var(--accent)}
+.view-tabs{height:39px;display:flex;align-items:end;gap:3px;padding:0 20px;background:var(--surface);border-bottom:1px solid var(--line)}
+.view-tabs-inner{width:100%;max-width:1240px;margin:0 auto;display:flex;align-items:end;gap:3px}
+.view-tab{height:38px;padding:0 13px;border:0;border-bottom:2px solid transparent;background:transparent;color:#65727a;font-size:11px;font-weight:760;cursor:pointer}.view-tab:hover{color:var(--ink)}.view-tab.active{border-bottom-color:var(--accent);color:var(--accent)}
+.count{display:inline-flex;min-width:18px;justify-content:center;margin-left:4px;padding:1px 5px;border-radius:9px;background:#eef1f3;color:#647079;font-size:9px}.view-tab.active .count{background:var(--accent-soft);color:var(--accent)}
+.workspace{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:188px minmax(0,1fr);min-height:calc(100vh - 167px);padding:14px 20px 28px;gap:18px}
+.facets{border-right:1px solid var(--line);padding:4px 14px 0 0}
+.facet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;color:#4d5a62;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.06em}
+.facet-clear{border:0;background:none;color:var(--accent);font-size:9px;cursor:pointer}
+.facet-list{display:grid;gap:2px}
+.facet-item{width:100%;min-height:31px;display:grid;grid-template-columns:10px minmax(0,1fr) auto;align-items:center;gap:7px;padding:5px 7px;border:1px solid transparent;border-radius:5px;background:transparent;color:#56636b;text-align:left;cursor:pointer;font-size:10px}.facet-item:hover{background:#fff}.facet-item.active{border-color:#c9dce3;background:#edf5f7;color:#155d76;font-weight:800}.facet-dot{width:7px;height:7px;border-radius:2px;background:#a6b0b6}.facet-item.active .facet-dot{background:var(--accent)}.facet-item b{font-size:9px;font-weight:700;color:#8a959b}.facet-divider{height:1px;margin:10px 4px;background:var(--line)}
+.saved-mini{display:grid;gap:3px}.saved-link{display:block;width:100%;padding:6px 7px;border:0;border-radius:4px;background:transparent;color:#627078;text-align:left;font-size:10px;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.saved-link:hover{background:#fff;color:var(--accent)}
+.content{min-width:0;padding:0 0 40px}
+.content-head{min-height:36px;display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:8px}
+.content-head h2{margin:0;font-size:15px;line-height:1.25}.content-head p{margin:4px 0 0;color:var(--muted);font-size:10px;line-height:1.5}.content-tools{display:flex;align-items:center;gap:5px;flex:none}
+.segmented{display:flex;border:1px solid var(--line-strong);border-radius:5px;overflow:hidden;background:#fff}.segmented button{width:30px;height:28px;border:0;border-right:1px solid var(--line);background:#fff;color:#77838a;cursor:pointer}.segmented button:last-child{border-right:0}.segmented button.active{background:#eaf3f6;color:var(--accent)}
+.section{margin-top:18px}.section:first-child{margin-top:0}.section-title{display:flex;align-items:center;gap:7px;margin:0 0 7px;color:#515e66;font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.055em}.section-title .line{height:1px;flex:1;background:var(--line)}
+.type-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.type-grid.list{grid-template-columns:1fr}.type-card{min-height:88px;display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:9px;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);cursor:pointer;transition:border-color .12s,box-shadow .12s,transform .12s}.type-card:hover{border-color:#aebbc2;box-shadow:0 4px 15px rgba(45,58,66,.07);transform:translateY(-1px)}.type-card:focus-visible{outline:2px solid rgba(23,107,135,.35)}
+.type-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:6px;font-size:12px;font-weight:950}.c-blue{background:#e5f1f5;color:#176b87}.c-green{background:#e7f1eb;color:#2f6b4f}.c-orange{background:#f6ede6;color:#9b5a2e}.c-violet{background:#eeeaf5;color:#69558c}.c-red{background:#f6e8e8;color:#994444}
+.type-main{min-width:0}.type-name{display:flex;align-items:baseline;gap:6px;min-width:0}.type-name b{font-size:11px;white-space:nowrap}.type-name code{overflow:hidden;color:#7b878e;font-size:9px;text-overflow:ellipsis;white-space:nowrap}.type-desc{margin-top:5px;min-height:27px;color:#6d7981;font-size:9px;line-height:1.45}.type-meta{display:flex;gap:9px;margin-top:7px;color:#879198;font-size:8px}.type-meta strong{color:#56636b}.type-side{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:8px}.favorite{width:24px;height:24px;border:0;background:transparent;color:#a4adb2;cursor:pointer;font-size:16px}.favorite.on{color:#c58a2d}.open-arrow{color:#77848b;font-size:16px}
+.type-grid.list .type-card{min-height:62px;grid-template-columns:32px minmax(170px,.9fr) minmax(200px,1.5fr) auto;align-items:center}.type-grid.list .type-icon{width:30px;height:30px}.type-grid.list .type-desc{margin:0;min-height:0}.type-grid.list .type-meta{margin:0}.type-grid.list .type-side{flex-direction:row;align-items:center}
+.recent-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.recent-item{min-height:58px;padding:9px 10px;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:pointer}.recent-item:hover{border-color:#aebbc2}.recent-item b{display:block;color:#344149;font-size:10px}.recent-item span{display:block;margin-top:5px;color:#7b878e;font-size:9px}.recent-item small{display:block;margin-top:6px;color:#9aa4a9;font-size:8px}
+.result-summary{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:8px;color:#64717a;font-size:10px}.result-summary b{color:#2d3940}.result-actions{display:flex;align-items:center;gap:6px}
+.data-table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:6px;background:#fff;overflow:hidden}.data-table th{height:32px;padding:7px 10px;border-bottom:1px solid var(--line);background:#f8fafb;color:#68757d;font-size:9px;font-weight:850;text-align:left;white-space:nowrap}.data-table td{height:48px;padding:8px 10px;border-bottom:1px solid #ebedef;color:#4a575f;font-size:10px;vertical-align:middle}.data-table tr:last-child td{border-bottom:0}.data-table tbody tr{cursor:pointer}.data-table tbody tr:hover{background:#f5fafb}.instance-id{color:#879299;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:8px}.instance-title{margin-top:2px;color:#263139;font-size:10px;font-weight:800}.type-chip{display:inline-flex;align-items:center;gap:5px;padding:3px 6px;border-radius:4px;background:#eef2f4;color:#53616a;font-size:8px;font-weight:750}.status{display:inline-flex;align-items:center;gap:5px;font-size:9px}.status:before{content:"";width:6px;height:6px;border-radius:50%;background:#7c898f}.status.good:before{background:#3f8a63}.status.warn:before{background:#c07935}.status.bad:before{background:#b65353}.status.neutral:before{background:#7b8790}.key-fields{max-width:350px;color:#647179;line-height:1.45}.key-fields b{color:#39464e;font-weight:700}.row-open{color:var(--accent);font-size:14px;text-align:right}
+.empty{min-height:300px;display:grid;place-items:center;padding:40px;border:1px dashed var(--line-strong);border-radius:6px;background:rgba(255,255,255,.5);text-align:center}.empty-icon{width:42px;height:42px;display:grid;place-items:center;margin:0 auto 10px;border-radius:8px;background:#e8edef;color:#6f7c84;font-size:18px}.empty h3{margin:0;font-size:12px}.empty p{max-width:440px;margin:6px auto 0;color:var(--muted);font-size:10px;line-height:1.6}
+.type-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;padding:5px 0 14px;border-bottom:1px solid var(--line)}.type-identity{display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px}.type-identity .type-icon{width:44px;height:44px;font-size:14px}.type-identity h2{display:flex;align-items:center;gap:8px;margin:0;font-size:17px}.type-identity h2 code{color:#748087;font-size:10px;font-weight:600}.type-identity p{max-width:680px;margin:5px 0 0;color:#647179;font-size:10px;line-height:1.55}.identity-meta{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;color:#7d888f;font-size:9px}.identity-meta b{color:#445159}.type-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+.type-tabs{height:39px;display:flex;align-items:end;gap:3px;border-bottom:1px solid var(--line);margin-bottom:11px}.type-tab{height:38px;padding:0 12px;border:0;border-bottom:2px solid transparent;background:transparent;color:#69767e;font-size:10px;font-weight:800;cursor:pointer}.type-tab.active{border-color:var(--accent);color:var(--accent)}
+.filter-bar{display:flex;align-items:center;gap:7px;margin-bottom:9px}.filter-bar .mini-search{min-width:220px;flex:1;height:31px;padding:0 10px;border:1px solid var(--line-strong);border-radius:5px;background:#fff;font-size:10px}.filter-bar select{height:31px;padding:0 24px 0 8px;border:1px solid var(--line-strong);border-radius:5px;background:#fff;color:#526069;font-size:9px}
+.relation-map{position:relative;min-height:440px;border:1px solid var(--line);border-radius:6px;background-color:#fff;background-image:linear-gradient(#edf0f2 1px,transparent 1px),linear-gradient(90deg,#edf0f2 1px,transparent 1px);background-size:24px 24px;overflow:hidden}.relation-center,.relation-node{position:absolute;min-width:124px;padding:10px;border:1px solid var(--line-strong);border-radius:6px;background:#fff;box-shadow:0 5px 16px rgba(38,50,57,.08);text-align:center}.relation-center{left:50%;top:50%;transform:translate(-50%,-50%);border-color:#7eafbf;background:#eff7f9}.relation-node{transform:translate(-50%,-50%)}.relation-center b,.relation-node b{display:block;font-size:10px}.relation-center small,.relation-node small{display:block;margin-top:4px;color:#758088;font-size:8px}.relation-line{position:absolute;height:1px;background:#aeb8bd;transform-origin:left center}.relation-label{position:absolute;padding:2px 5px;border-radius:3px;background:#fff;color:#69757d;font-size:8px;box-shadow:0 1px 4px rgba(30,40,46,.08)}
+.change-list{border-top:1px solid var(--line)}.change-row{display:grid;grid-template-columns:90px 100px minmax(0,1fr) 110px;gap:12px;padding:11px 4px;border-bottom:1px solid var(--line);font-size:9px}.change-row time{color:#7b878e}.change-row b{color:#3f4c54}.change-row p{margin:0;color:#606d75;line-height:1.5}.change-row span{text-align:right;color:#7a868e}
+.inspector-backdrop{position:fixed;inset:0;z-index:70;background:rgba(20,28,33,.2);opacity:0;pointer-events:none;transition:opacity .16s}.inspector-backdrop.open{opacity:1;pointer-events:auto}.inspector{position:fixed;top:0;right:0;bottom:0;z-index:80;width:min(430px,92vw);display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:#fff;border-left:1px solid var(--line-strong);box-shadow:var(--shadow);transform:translateX(102%);transition:transform .18s ease}.inspector.open{transform:translateX(0)}.inspector-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:16px;border-bottom:1px solid var(--line)}.inspector-head small{color:#7c888f;font-size:8px;text-transform:uppercase;letter-spacing:.08em}.inspector-head h2{margin:4px 0 0;font-size:15px}.inspector-body{overflow:auto;padding:15px 16px}.inspector-section{margin:0 0 20px}.inspector-section h3{margin:0 0 8px;color:#5a676f;font-size:9px;text-transform:uppercase;letter-spacing:.06em}.property-list{border-top:1px solid var(--line)}.property-row{display:grid;grid-template-columns:126px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:10px}.property-row span{color:#7a868d}.property-row b{color:#354149;font-weight:700;word-break:break-word}.relation-list,.evidence-list{display:grid;gap:6px}.relation-item,.evidence-item{padding:8px;border:1px solid var(--line);border-radius:5px;background:#fafbfb;color:#526068;font-size:9px;line-height:1.45}.relation-item b,.evidence-item b{display:block;margin-bottom:3px;color:#354149}.evidence-item code{color:#69757d;font-size:8px}.inspector-foot{display:flex;justify-content:space-between;gap:7px;padding:10px 16px;border-top:1px solid var(--line);background:#fafbfb}
+.modal-backdrop{position:fixed;inset:0;z-index:90;display:none;place-items:center;padding:20px;background:rgba(20,28,33,.32)}.modal-backdrop.open{display:grid}.modal{width:min(440px,100%);border:1px solid var(--line-strong);border-radius:7px;background:#fff;box-shadow:var(--shadow)}.modal-head{display:flex;align-items:center;justify-content:space-between;padding:13px 14px;border-bottom:1px solid var(--line)}.modal-head h2{margin:0;font-size:13px}.modal-body{padding:14px}.field{display:grid;gap:5px;margin-bottom:12px}.field label{color:#5f6c74;font-size:9px;font-weight:800}.field input{height:34px;padding:0 9px;border:1px solid var(--line-strong);border-radius:5px;font-size:11px}.field small{color:#879299;font-size:8px}.modal-foot{display:flex;justify-content:flex-end;gap:7px;padding:10px 14px;border-top:1px solid var(--line)}
+.toast{position:fixed;right:18px;bottom:18px;z-index:120;max-width:360px;padding:9px 12px;border:1px solid #cbd3d7;border-radius:5px;background:#26343b;color:#fff;box-shadow:0 9px 24px rgba(25,34,39,.18);font-size:10px;opacity:0;transform:translateY(8px);pointer-events:none;transition:.16s}.toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:1050px){.type-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.recent-row{grid-template-columns:repeat(2,minmax(0,1fr))}.workspace{grid-template-columns:160px minmax(0,1fr)}.type-grid.list .type-card{grid-template-columns:32px minmax(160px,1fr) auto}.type-grid.list .type-desc{display:none}}
+@media(max-width:760px){.topbar{padding:0 12px}.top-actions .btn span{display:none}.sample-ribbon,.context-ribbon{padding:6px 12px}.sample-ribbon code{display:none}.search-band{padding:12px}.search-line{grid-template-columns:88px minmax(0,1fr) 44px}.search-submit{padding:0;font-size:0}.search-submit:after{content:"↵";font-size:14px}.view-tabs{padding:0 12px;overflow:auto}.workspace{grid-template-columns:1fr;padding:10px 12px 24px}.facets{display:none}.type-grid,.recent-row{grid-template-columns:1fr}.type-grid.list .type-card{grid-template-columns:32px minmax(0,1fr) auto}.type-hero{display:grid}.type-actions{justify-content:flex-start}.filter-bar{flex-wrap:wrap}.filter-bar .mini-search{min-width:100%}.data-table{display:block;overflow:auto}.change-row{grid-template-columns:82px minmax(0,1fr)}.change-row b,.change-row span{display:none}}
 </style>
 <link rel="stylesheet" href="cognitive-nav.css">
 <script src="cognitive-nav.js" defer></script>
 </head>
-<body class="object-view-context-pending">
-<section class="object-view-context-gate" aria-live="polite"><div class="object-view-context-card">
-  <small>OBJECT INSTANCE PROJECTION</small><h1 id="objectViewContextTitle">缺少实例投影上下文</h1>
-  <p id="objectViewContextMessage">对象视图必须绑定不可变 Graph Snapshot 和对象类型引用。直接打开时不会预装实例、地图点位、时间轴或统计数量。</p>
-  <div class="object-view-contract"><span>Graph Snapshot</span><code id="objectViewSnapshotValue">graph_snapshot_id 未提供</code><span>对象类型引用</span><code id="objectViewTypeValue">entity_type_ref 未提供</code></div>
-  <div class="object-view-actions"><a class="secondary" href="instance-graph.html">返回实例与事实</a></div>
-</div></section>
-<aside class="g-sidebar">
-  <div class="brand"><div class="brand-icon">N</div><div class="brand-text">Cognitive<div class="brand-sub">知识工作台</div></div></div>
-  <nav>
-    <a class="g-item" href="index.html"><span class="g-icon">⌂</span>治理总览</a>
-    <div class="g-section"><span class="g-section-label">知识准备</span></div>
-    <a class="g-item" href="metadata-base.html"><span class="g-icon">⛁</span>数据注册</a>
-    <a class="g-item" href="glossary.html"><span class="g-icon">📖</span>数据术语</a>
-    <a class="g-item" href="metadata-catalog.html"><span class="g-icon">📋</span>元数据中心</a>
-    <a class="g-item" href="assembly-canvas.html"><span class="g-icon">⋞</span>数据草图</a>
-    <div class="g-section"><span class="g-section-label">知识加工</span></div>
-    <a class="g-item" href="knowledge-modeling.html"><span class="g-icon">◈</span>知识建模</a>
-    <a class="g-item" href="knowledge-pipeline.html"><span class="g-icon">⋈</span>知识工程</a>
-    <a class="g-item" href="knowledge-governance.html"><span class="g-icon">⬡</span>知识工程</a>
-    <div class="g-section"><span class="g-section-label">知识应用</span></div>
-    <a class="g-item active" href="object-view.html"><span class="g-icon">▤</span>对象视图</a>
-    <a class="g-item" href="ai-exhibition-hall.html"><span class="g-icon">💬</span>AI 洞察</a>
-    <a class="g-item" href="ai-workbench.html"><span class="g-icon">✦</span>AI 建模</a>
-    <a class="g-item" href="capability-orchestration.html"><span class="g-icon">🔗</span>行动设计</a>
+<body class="object-explorer-page">
+<div class="app">
+  <header class="topbar">
+    <div class="title-cluster">
+      <div class="product-mark" aria-hidden="true">OF</div>
+      <div>
+        <div class="eyebrow">Object & Fact Explorer</div>
+        <div class="breadcrumb" id="breadcrumb"><strong class="page-title">对象与事实</strong></div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="btn quiet" id="homeBtn" type="button" onclick="goHome()" hidden><span aria-hidden="true">←</span><span>全部对象</span></button>
+      <button class="btn" type="button" onclick="openSaveDialog()"><span aria-hidden="true">＋</span><span>保存探索</span></button>
+      <button class="icon-btn" type="button" title="刷新当前结果" aria-label="刷新当前结果" onclick="refreshView()">↻</button>
+    </div>
+  </header>
+
+  <div class="sample-ribbon cn-sample-ribbon" id="sampleRibbon">
+    <b>可编辑样例</b><span>对象类型、实例数量、关系与证据均为对象与事实交互样例，不代表生产 Repository。</span><code>sample://object-explorer-v1</code>
+  </div>
+  <div class="context-ribbon" id="contextRibbon"><b>Repository 上下文</b><span id="contextCopy"></span><code id="contextCode"></code></div>
+
+  <nav class="of-nav" aria-label="对象与事实视图">
+    <div class="of-nav-inner">
+      <a class="of-nav-link active" href="object-view.html">对象浏览</a>
+      <a class="of-nav-link" id="ofGraphLink" href="instance-graph.html">事实图谱</a>
+      <a class="of-nav-link" id="ofEvidenceLink" href="instance-graph.html?view=entities">来源证据</a>
+      <a class="of-nav-link" id="ofChangeLink" href="instance-graph.html?view=changelog">变更治理</a>
+    </div>
   </nav>
-  <div class="g-people"><span class="gp-av">用</span><span class="gp-name">业务用户</span><span class="gp-org">当前空间</span></div>
-  <a class="ws-exit" href="task-workspace.html"><span class="ws-exit-ico">⇄</span><span class="ws-exit-txt">切换到 Workspace<span class="ws-exit-sub">终端用户工作台</span></span></a>
+
+  <section class="search-band" aria-label="对象全局检索">
+    <div class="search-line">
+      <select class="scope-select" id="searchScope" aria-label="检索范围" onchange="applySearch()">
+        <option value="all">全部</option><option value="types">对象类型</option><option value="instances">对象实例</option>
+      </select>
+      <div class="search-box"><span aria-hidden="true">⌕</span><input class="search-input" id="globalSearch" type="search" autocomplete="off" placeholder="搜索对象类型、属性、实例名称或 ID" oninput="applySearch()" onkeydown="handleSearchKey(event)"><button class="search-clear" id="searchClear" type="button" title="清空搜索" aria-label="清空搜索" onclick="clearSearch()">×</button></div>
+      <button class="search-submit" type="button" onclick="submitSearch()">搜索</button>
+    </div>
+    <div class="search-hint" id="searchHint">可检索对象名称、类型 Key、业务标识、关键字段与来源证据。</div>
+  </section>
+
+  <nav class="view-tabs" aria-label="对象浏览视图">
+    <div class="view-tabs-inner" id="mainTabs">
+      <button class="view-tab active" type="button" data-view="overview" onclick="setMainView('overview')">总览</button>
+      <button class="view-tab" type="button" data-view="types" onclick="setMainView('types')">对象类型<span class="count" id="typeCount">0</span></button>
+      <button class="view-tab" type="button" data-view="instances" onclick="setMainView('instances')">对象实例<span class="count" id="instanceCount">0</span></button>
+      <button class="view-tab" type="button" data-view="saved" onclick="setMainView('saved')">我的探索<span class="count" id="savedCount">0</span></button>
+    </div>
+  </nav>
+
+  <div class="workspace">
+    <aside class="facets" aria-label="对象类型分组">
+      <div class="facet-head"><span>对象类型组</span><button class="facet-clear" type="button" onclick="setGroup('全部')">清除</button></div>
+      <div class="facet-list" id="groupFilters"></div>
+      <div class="facet-divider"></div>
+      <div class="facet-head"><span>已保存探索</span><button class="facet-clear" type="button" onclick="setMainView('saved')">查看</button></div>
+      <div class="saved-mini" id="savedMini"></div>
+    </aside>
+    <main class="content" id="explorerContent" aria-live="polite"></main>
+  </div>
+</div>
+
+<div class="inspector-backdrop" id="inspectorBackdrop" onclick="closeInspector()"></div>
+<aside class="inspector" id="inspector" aria-label="对象实例详情" aria-hidden="true">
+  <header class="inspector-head"><div><small id="inspectorType"></small><h2 id="inspectorTitle"></h2><div class="instance-id" id="inspectorId"></div></div><button class="icon-btn" type="button" title="关闭" aria-label="关闭实例详情" onclick="closeInspector()">×</button></header>
+  <div class="inspector-body" id="inspectorBody"></div>
+  <footer class="inspector-foot"><button class="btn" type="button" onclick="copyObjectRef()">复制对象引用</button><button class="btn primary" type="button" onclick="openCurrentGraph()">查看关系图</button></footer>
 </aside>
 
-<main class="main">
-  <div class="object-view-fixture" id="objectViewFixtureBanner" hidden><b>UX FIXTURE</b><span>对象、实例、地理点位和时间字段均为合成交互样例，不代表当前 Graph Snapshot。</span><code>fixture://task-object-view-demo</code></div>
-  <h1>对象数据视图</h1>
-  <p class="subtitle">按对象的<b style="color:#B57A4E">数据特征</b>查看实例：含地理位置的对象可看地图、含时序的对象可看时间轴、其余用表单/卡片。可用视图由对象特征自动点亮，无该特征的视图置灰。</p>
-
-  <div class="obj-bar">
-    <div class="obj-pick">
-      <label>对象</label>
-      <select class="obj-select" id="objSelect" onchange="selectObject(this.value)"></select>
-    </div>
-    <div class="feat-list" id="featList">
-      <span class="feat-label">数据特征</span>
-    </div>
-  </div>
-
-  <div class="view-switch" id="viewSwitch"></div>
-
-  <div class="view-body" id="viewBody"></div>
-
-  <div class="note"><b>特征驱动：</b>对象是否含地理属性（geo）、时序属性（temporal）由其属性画像自动推断——地图视图需要 geo 特征，时序视图需要 temporal 特征，表单/卡片对任意对象都可用。特征与实例数据由后端 <code>GET /api/cognitive/entity-types/{id}/feature-profile</code> 与 <code>GET /api/cognitive/instances</code> 供给。</div>
-</main>
+<div class="modal-backdrop" id="saveModal" role="dialog" aria-modal="true" aria-labelledby="saveTitle" onclick="if(event.target===this)closeSaveDialog()">
+  <form class="modal" onsubmit="saveExploration(event)">
+    <header class="modal-head"><h2 id="saveTitle">保存当前探索</h2><button class="icon-btn" type="button" title="关闭" aria-label="关闭" onclick="closeSaveDialog()">×</button></header>
+    <div class="modal-body"><div class="field"><label for="explorationName">探索名称</label><input id="explorationName" required maxlength="40" placeholder="例如：本月异常指标"><small id="saveContext"></small></div></div>
+    <footer class="modal-foot"><button class="btn" type="button" onclick="closeSaveDialog()">取消</button><button class="btn primary" type="submit">保存</button></footer>
+  </form>
+</div>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
-const objectViewQuery=new URLSearchParams(location.search);
-const objectViewFixture=objectViewQuery.get('fixture')==='task-object-view-demo';
-const objectViewFixtureKey=objectViewQuery.get('fixture');
-const objectViewSnapshot=objectViewQuery.get('graph_snapshot_id');
-const objectViewTypeRef=objectViewQuery.get('entity_type_ref');
-document.getElementById('objectViewSnapshotValue').textContent=objectViewSnapshot||'graph_snapshot_id 未提供';
-document.getElementById('objectViewTypeValue').textContent=objectViewTypeRef||'entity_type_ref 未提供';
-if(objectViewFixture){
-  document.body.classList.remove('object-view-context-pending');
-  document.getElementById('objectViewFixtureBanner').hidden=false;
-  document.title='[UX 样例] 对象数据视图 — Cognitive';
-}else if(objectViewFixtureKey){
-  document.getElementById('objectViewContextTitle').textContent='无法识别对象视图样例';
-  document.getElementById('objectViewContextMessage').textContent=`fixture=${objectViewFixtureKey} 未注册，页面不会回退到内置实例。`;
-}else if(objectViewSnapshot&&objectViewTypeRef){
-  document.getElementById('objectViewContextTitle').textContent='等待 Graph Repository';
-  document.getElementById('objectViewContextMessage').textContent='已收到 Graph Snapshot 与对象类型引用，但静态 UX 页面无法解析投影，因此不会用示例实例替代真实数据。';
-}else if(objectViewSnapshot||objectViewTypeRef){
-  document.getElementById('objectViewContextTitle').textContent='实例投影上下文不完整';
-  document.getElementById('objectViewContextMessage').textContent='必须同时提供 graph_snapshot_id 与 entity_type_ref，避免跨快照或跨类型展示实例。';
-}
-/* UX fixture：仅在显式 fixture 下构造合成对象与实例 */
-const STREETS = objectViewFixture ? {
-  '福田街道':{x:46,y:68},'华富街道':{x:34,y:44},'园岭街道':{x:52,y:38},
-  '莲花街道':{x:42,y:28},'香蜜湖街道':{x:24,y:34},'梅林街道':{x:30,y:14},
-  '沙头街道':{x:62,y:62},'福保街道':{x:56,y:86},'南园街道':{x:70,y:76}
-}:{};
-const OBJECTS = objectViewFixture ? {
-  task:{
-    name:'Task 任务', domain:'督办管理',
-    features:{geo:true, temporal:true},
-    instances:[
-      {id:'TASK-2041',name:'香蜜湖国际交流中心配套',street:'香蜜湖街道',dept:'重点项目办',owner:'李强',deadline:'2026-07-10',state:'已逾期',sev:'danger',created:'2026-05-02',progress:'62%'},
-      {id:'TASK-2088',name:'福田口岸片区更新',street:'福田街道',dept:'城市更新局',owner:'王敏',deadline:'2026-07-14',state:'执行中',sev:'warn',created:'2026-05-18',progress:'40%'},
-      {id:'TASK-2103',name:'梅林关城市设计',street:'梅林街道',dept:'规划院',owner:'赵磊',deadline:'2026-07-22',state:'执行中',sev:'blue',created:'2026-06-01',progress:'28%'},
-      {id:'TASK-2117',name:'园岭老旧小区改造二期',street:'园岭街道',dept:'住建局',owner:'陈静',deadline:'2026-07-08',state:'已催办',sev:'danger',created:'2026-04-20',progress:'75%'},
-      {id:'TASK-2129',name:'莲花山公园提升',street:'莲花街道',dept:'城管局',owner:'孙伟',deadline:'2026-07-28',state:'执行中',sev:'blue',created:'2026-06-10',progress:'15%'},
-      {id:'TASK-2145',name:'华富村统建楼加固',street:'华富街道',dept:'住建局',owner:'周涛',deadline:'2026-07-16',state:'执行中',sev:'warn',created:'2026-05-25',progress:'50%'},
-      {id:'TASK-2160',name:'沙头街道水环境整治',street:'沙头街道',dept:'水务局',owner:'吴芳',deadline:'2026-07-30',state:'未下发',sev:'blue',created:'2026-06-20',progress:'0%'},
-      {id:'TASK-2178',name:'福保片区智慧交通',street:'福保街道',dept:'交通局',owner:'郑刚',deadline:'2026-07-12',state:'已办结',sev:'done',created:'2026-04-15',progress:'100%'},
-      {id:'TASK-2190',name:'南园街道消防隐患整改',street:'南园街道',dept:'应急局',owner:'冯丽',deadline:'2026-07-18',state:'执行中',sev:'warn',created:'2026-06-05',progress:'55%'}
-    ]
-  },
-  org:{
-    name:'Organization 组织', domain:'组织',
-    features:{geo:true, temporal:false},
-    instances:[
-      {id:'ORG-01',name:'福田区重点项目办',street:'福田街道',dept:'—',owner:'张主任',deadline:'—',state:'在册',sev:'active',created:'2019-03-01',progress:'—'},
-      {id:'ORG-02',name:'城市更新局',street:'园岭街道',dept:'—',owner:'刘局',deadline:'—',state:'在册',sev:'active',created:'2016-08-12',progress:'—'},
-      {id:'ORG-03',name:'水务局',street:'沙头街道',dept:'—',owner:'黄局',deadline:'—',state:'在册',sev:'active',created:'2015-01-20',progress:'—'},
-      {id:'ORG-04',name:'应急管理局',street:'南园街道',dept:'—',owner:'林局',deadline:'—',state:'在册',sev:'active',created:'2018-11-05',progress:'—'}
-    ]
-  },
-  metric:{
-    name:'MetricDefinition 指标口径', domain:'审核',
-    features:{geo:false, temporal:true},
-    instances:[
-      {id:'MET-01',name:'任务逾期率',street:'—',dept:'督办科',owner:'系统',deadline:'2026-07-31',state:'启用',sev:'blue',created:'2026-01-01',progress:'12.4%'},
-      {id:'MET-02',name:'办结率',street:'—',dept:'督办科',owner:'系统',deadline:'2026-07-31',state:'启用',sev:'blue',created:'2026-01-01',progress:'78.6%'},
-      {id:'MET-03',name:'催办触发率',street:'—',dept:'督办科',owner:'系统',deadline:'2026-07-31',state:'试运行',sev:'warn',created:'2026-05-01',progress:'23.1%'}
-    ]
-  },
-  user:{
-    name:'User 人员', domain:'组织',
-    features:{geo:false, temporal:false},
-    instances:[
-      {id:'USR-101',name:'李强',street:'—',dept:'重点项目办',owner:'—',deadline:'—',state:'在职',sev:'active',created:'2020-06-01',progress:'—'},
-      {id:'USR-102',name:'王敏',street:'—',dept:'城市更新局',owner:'—',deadline:'—',state:'在职',sev:'active',created:'2021-09-15',progress:'—'},
-      {id:'USR-103',name:'赵磊',street:'—',dept:'规划院',owner:'—',deadline:'—',state:'在职',sev:'active',created:'2019-03-20',progress:'—'}
-    ]
-  }
-}:{};
-/* 视图 → 所需特征 */
-const VIEWS = [
-  {key:'map', label:'地图', ic:'🗺', need:'geo'},
-  {key:'timeline', label:'时序', ic:'📈', need:'temporal'},
-  {key:'form', label:'表单', ic:'📄', need:null},
-  {key:'card', label:'卡片', ic:'▦', need:null}
+const OBJECT_TYPES=[
+  {key:'IndicatorObservation',label:'指标观测',group:'经济运行',description:'某地区、行业、指标与统计周期下的结构化观测事实。',count:2340,properties:16,relations:8,state:'Active',icon:'IO',color:'c-blue',favorite:true,revision:'indicator-observation@3'},
+  {key:'IndicatorDefinition',label:'指标口径',group:'经济运行',description:'指标含义、单位、计算方法、适用范围与年度版本。',count:76,properties:14,relations:6,state:'Active',icon:'ID',color:'c-green',favorite:true,revision:'indicator-definition@5'},
+  {key:'Industry',label:'行业',group:'经济运行',description:'行业分类节点及其年度有效范围、上位类和对比口径。',count:42,properties:9,relations:5,state:'Active',icon:'IN',color:'c-orange',favorite:false,revision:'industry@2'},
+  {key:'BusinessReport',label:'经济运行报告',group:'经济运行',description:'报告版本、统计周期、发布状态及其结构化事实集合。',count:88,properties:13,relations:9,state:'Active',icon:'BR',color:'c-violet',favorite:true,revision:'business-report@4'},
+  {key:'CauseClaim',label:'原因分析片段',group:'经济运行',description:'对指标变化原因的证据化判断，关联报告片段和对比事实。',count:412,properties:12,relations:7,state:'Experimental',icon:'CC',color:'c-red',favorite:false,revision:'cause-claim@2'},
+  {key:'Task',label:'任务',group:'任务协同',description:'承载下发、协同、催办、办结与责任归属的业务事项。',count:327,properties:18,relations:6,state:'Active',icon:'T',color:'c-blue',favorite:true,revision:'task@1'},
+  {key:'Meeting',label:'会议',group:'任务协同',description:'形成议题、决议和交办事项的正式会议事件。',count:185,properties:11,relations:7,state:'Active',icon:'M',color:'c-violet',favorite:false,revision:'meeting@2'},
+  {key:'Resolution',label:'会议决议',group:'任务协同',description:'会议围绕议题形成的决定、要求和办理结论。',count:541,properties:10,relations:6,state:'Active',icon:'R',color:'c-green',favorite:false,revision:'resolution@2'},
+  {key:'Organization',label:'组织',group:'组织与人员',description:'承接部门、人员、权限与业务归属的组织主体。',count:64,properties:12,relations:8,state:'Active',icon:'O',color:'c-orange',favorite:true,revision:'organization@4'},
+  {key:'Department',label:'部门',group:'组织与人员',description:'组织下的执行单元，用于责任归集、协同和统计。',count:173,properties:10,relations:5,state:'Active',icon:'D',color:'c-green',favorite:false,revision:'department@3'},
+  {key:'Position',label:'职务',group:'组织与人员',description:'人员在组织中承担的正式职务、有效期与分管范围。',count:216,properties:8,relations:4,state:'Active',icon:'P',color:'c-violet',favorite:false,revision:'position@2'},
+  {key:'Document',label:'文档',group:'知识工程',description:'被接入、解析、抽取和发布的受控文档对象。',count:12680,properties:17,relations:10,state:'Active',icon:'DO',color:'c-blue',favorite:true,revision:'document@6'},
+  {key:'EvidenceSpan',label:'证据片段',group:'知识工程',description:'定位到文档版本、页码、区块和字符范围的证据对象。',count:85640,properties:11,relations:7,state:'Active',icon:'ES',color:'c-orange',favorite:false,revision:'evidence-span@5'},
+  {key:'KnowledgeCandidate',label:'知识候选',group:'知识工程',description:'等待业务确认、冲突裁决或发布门禁的候选知识。',count:936,properties:15,relations:9,state:'Experimental',icon:'KC',color:'c-red',favorite:false,revision:'knowledge-candidate@3'},
+  {key:'PolicyBasis',label:'政策依据',group:'政策与规则',description:'支撑任务、判断和行动的政策、法规与制度条款。',count:430,properties:12,relations:6,state:'Active',icon:'PB',color:'c-violet',favorite:false,revision:'policy-basis@4'}
 ];
 
-let curObj='task', curView='map', curInst=0, page=1, pageSize=6;
+const INSTANCE_FIXTURES={
+  IndicatorObservation:[
+    {id:'obs-2026-06-gdp',title:'地区生产总值 · 2026年1-6月',status:'已确认',tone:'good',updated:'2026-07-18 16:42',fields:{统计周期:'2026年1-6月',地区:'示例区',指标:'地区生产总值',累计值:'3124.8 亿元',同比增速:'6.1%',对比结论:'高于全市 0.7 个百分点'},relations:['属于 → 地区生产总值','观测地区 → 示例区','来源报告 → 2026年上半年经济运行分析'],evidence:['第 4 页 / 表 2 / 第 3 行','数据审核单 AUD-2026-0718-02']},
+    {id:'obs-2026-06-retail',title:'社会消费品零售总额 · 2026年1-6月',status:'待复核',tone:'warn',updated:'2026-07-18 15:26',fields:{统计周期:'2026年1-6月',地区:'示例区',指标:'社会消费品零售总额',累计值:'1288.3 亿元',同比增速:'2.4%',对比结论:'低于全市 1.2 个百分点'},relations:['属于 → 社会消费品零售总额','观测地区 → 示例区','原因片段 → 汽车消费承压'],evidence:['第 7 页 / 表 5 / 第 2 行','OCR 坐标 p7:b14']},
+    {id:'obs-2026-05-fixed',title:'固定资产投资 · 2026年1-5月',status:'已确认',tone:'good',updated:'2026-06-20 11:08',fields:{统计周期:'2026年1-5月',地区:'示例区',指标:'固定资产投资',累计值:'不公开',同比增速:'8.7%',对比结论:'连续三个月回升'},relations:['属于 → 固定资产投资','观测地区 → 示例区','来源报告 → 2026年1-5月监测'],evidence:['第 3 页 / 核心指标段落']},
+    {id:'obs-2025-12-gdp',title:'地区生产总值 · 2025年全年',status:'已归档',tone:'neutral',updated:'2026-02-03 09:17',fields:{统计周期:'2025年全年',地区:'示例区',指标:'地区生产总值',累计值:'6028.1 亿元',同比增速:'5.5%',对比结论:'年度口径已锁定'},relations:['属于 → 地区生产总值','使用口径 → GDP-2025-v3','来源报告 → 2025年经济运行年报'],evidence:['年报第 6 页 / 表 1']}
+  ],
+  Industry:[
+    {id:'industry-info',title:'信息传输、软件和信息技术服务业',status:'有效',tone:'good',updated:'2026-01-12 10:20',fields:{年度版本:'2026',行业层级:'门类',代码:'I',上位分类:'第三产业'},relations:['包含 → 软件和信息技术服务业','被观测 → 47 项指标'],evidence:['行业分类目录 2026-v2']},
+    {id:'industry-finance',title:'金融业',status:'有效',tone:'good',updated:'2026-01-12 10:20',fields:{年度版本:'2026',行业层级:'门类',代码:'J',上位分类:'第三产业'},relations:['包含 → 货币金融服务','被观测 → 39 项指标'],evidence:['行业分类目录 2026-v2']},
+    {id:'industry-retail',title:'批发和零售业',status:'有效',tone:'good',updated:'2026-01-12 10:20',fields:{年度版本:'2026',行业层级:'门类',代码:'F',上位分类:'第三产业'},relations:['包含 → 批发业','被观测 → 42 项指标'],evidence:['行业分类目录 2026-v2']}
+  ],
+  BusinessReport:[
+    {id:'report-2026-h1',title:'2026年上半年经济运行分析',status:'已发布',tone:'good',updated:'2026-07-19 18:04',fields:{统计周期:'2026年1-6月',版本:'v1.2',发布单位:'统计分析处',结构化事实:'93 条'},relations:['包含 → 93 条指标观测','引用 → 14 个原因片段','使用口径 → 2026 年口径包'],evidence:['DocumentVersion docv-8f32','Release rel-2026-h1-12']},
+    {id:'report-2026-may',title:'2026年1-5月经济运行监测',status:'已归档',tone:'neutral',updated:'2026-06-22 14:33',fields:{统计周期:'2026年1-5月',版本:'v1.0',发布单位:'统计分析处',结构化事实:'86 条'},relations:['包含 → 86 条指标观测','引用 → 11 个原因片段'],evidence:['DocumentVersion docv-7a12']},
+    {id:'report-2026-apr',title:'2026年1-4月经济运行监测',status:'已归档',tone:'neutral',updated:'2026-05-21 09:42',fields:{统计周期:'2026年1-4月',版本:'v1.1',发布单位:'统计分析处',结构化事实:'82 条'},relations:['包含 → 82 条指标观测','引用 → 9 个原因片段'],evidence:['DocumentVersion docv-682e']}
+  ],
+  Task:[
+    {id:'task-2041',title:'重点项目配套建设协调',status:'执行中',tone:'warn',updated:'2026-07-19 09:32',fields:{责任部门:'重点项目办',负责人:'李宁',期限:'2026-07-28',进度:'62%'},relations:['责任单位 → 重点项目办','依据 → 第 18 次专题会议决议'],evidence:['任务下发单 TASK-2041','会议纪要第 4 条']},
+    {id:'task-2088',title:'片区更新方案复核',status:'待审核',tone:'warn',updated:'2026-07-18 17:10',fields:{责任部门:'城市更新处',负责人:'周敏',期限:'2026-07-25',进度:'80%'},relations:['责任单位 → 城市更新处','关联材料 → 更新方案 v3'],evidence:['审批流 REVIEW-882']},
+    {id:'task-2178',title:'智慧交通设备验收',status:'已办结',tone:'good',updated:'2026-07-16 11:45',fields:{责任部门:'交通处',负责人:'郑刚',期限:'2026-07-18',进度:'100%'},relations:['责任单位 → 交通处','办结材料 → 验收报告'],evidence:['验收报告 doc-7712']}
+  ],
+  Document:[
+    {id:'doc-8f32',title:'2026年上半年经济运行分析.docx',status:'已发布',tone:'good',updated:'2026-07-19 18:04',fields:{文档版本:'v4',页数:'38',Profile:'经济运行报告',访问级别:'内部'},relations:['产出 → 93 条指标观测','产出 → 14 个原因片段'],evidence:['SHA256 58d4…ae21','PipelineRun run-20260719-04']},
+    {id:'doc-7a12',title:'2026年1-5月经济运行监测.pdf',status:'已归档',tone:'neutral',updated:'2026-06-22 14:33',fields:{文档版本:'v2',页数:'24',Profile:'经济运行报告',访问级别:'内部'},relations:['产出 → 86 条指标观测'],evidence:['SHA256 a149…2f08','PipelineRun run-20260621-02']}
+  ],
+  CauseClaim:[
+    {id:'cause-667',title:'汽车消费回落拖累零售增速',status:'待复核',tone:'warn',updated:'2026-07-18 15:31',fields:{方向:'负向',置信度:'0.82',适用周期:'2026年1-6月',分析对象:'社会消费品零售总额'},relations:['解释 → 社会消费品零售总额观测','证据 → 报告第 12 页第 3 段'],evidence:['p12:block-31','候选抽取 cand-8812']},
+    {id:'cause-672',title:'软件业重点企业订单增长形成拉动',status:'已确认',tone:'good',updated:'2026-07-18 16:08',fields:{方向:'正向',置信度:'0.91',适用周期:'2026年1-6月',分析对象:'营利性服务业'},relations:['解释 → 营利性服务业观测','证据 → 报告第 9 页第 2 段'],evidence:['p9:block-22','审核单 AUD-2026-0718-04']}
+  ]
+};
 
-/* 初始化对象下拉 */
-(function initSelect(){
-  if(!objectViewFixture)return;
-  const sel=document.getElementById('objSelect');
-  sel.innerHTML=Object.keys(OBJECTS).map(k=>`<option value="${k}">${OBJECTS[k].name}</option>`).join('');
-})();
+const DEFAULT_RECENTS=[
+  {id:'r1',name:'本月待复核指标',view:'instances',group:'经济运行',query:'待复核',time:'18 分钟前'},
+  {id:'r2',name:'2026 年经济运行对象',view:'types',group:'经济运行',query:'',time:'昨天 16:24'},
+  {id:'r3',name:'文档到指标的证据链',view:'instances',group:'知识工程',query:'报告',time:'7 月 18 日'}
+];
+const CHANGE_FIXTURES=[
+  {time:'2026-07-19 18:04',kind:'实例更新',copy:'Pipeline Run 写入 4 条已确认观测并保留原值快照。',actor:'知识工程 / run-04'},
+  {time:'2026-07-18 16:42',kind:'人工确认',copy:'业务审核人确认同比增速与报告原文一致。',actor:'数据审核组'},
+  {time:'2026-07-17 11:16',kind:'关系修正',copy:'将来源报告从草稿版本切换至已发布 DocumentVersion。',actor:'FDE / chen'}
+];
 
-function objAvailable(view){
-  const f=OBJECTS[curObj].features;
-  if(!view.need) return true;
-  return !!f[view.need];
+const query=new URLSearchParams(location.search);
+const repositorySnapshot=query.get('graph_snapshot_id');
+const releaseId=query.get('release_id');
+const requestedType=query.get('type')||decodeTypeRef(query.get('entity_type_ref'));
+const hasRepositoryContext=Boolean(repositorySnapshot&&releaseId);
+const hasPartialContext=(Boolean(repositorySnapshot||releaseId)||query.get('source')==='entity-workbench')&&!hasRepositoryContext;
+const sampleMode=!hasRepositoryContext;
+let currentView=query.get('view')||'overview';
+let currentGroup=query.get('group')||'全部';
+let selectedType=requestedType||null;
+let typeSubView=query.get('subview')||'instances';
+let cardLayout=localStorage.getItem('cognitive-object-explorer-layout')||'grid';
+let selectedInstance=null;
+let toastTimer=null;
+function buildFactViewUrl(view){
+  const target=new URL('instance-graph.html',location.href);target.search='';
+  if(repositorySnapshot&&releaseId){target.searchParams.set('graph_snapshot_id',repositorySnapshot);target.searchParams.set('release_id',releaseId)}
+  else target.searchParams.set('fixture','instance-graph-demo');
+  if(view)target.searchParams.set('view',view);
+  const scale=query.get('uiScale');if(scale)target.searchParams.set('uiScale',scale);
+  return target.href;
 }
+document.getElementById('ofGraphLink').href=buildFactViewUrl('');
+document.getElementById('ofEvidenceLink').href=buildFactViewUrl('entities');
+document.getElementById('ofChangeLink').href=buildFactViewUrl('changelog');
 
-function selectObject(k){
-  curObj=k; curInst=0; page=1;
-  renderFeatures();
-  // 若当前视图对新对象不可用，自动切到第一个可用视图
-  const cur=VIEWS.find(v=>v.key===curView);
-  if(!objAvailable(cur)){
-    const first=VIEWS.find(v=>objAvailable(v));
-    curView=first.key;
-  }
-  renderViewSwitch();
-  renderView();
+function decodeTypeRef(ref){if(!ref)return null;try{return decodeURIComponent(ref).replace(/^object:\/\//,'')}catch(_){return ref.replace(/^object:\/\//,'')}}
+function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]))}
+function typeByKey(key){return OBJECT_TYPES.find(type=>type.key===key)}
+function instancesFor(type){
+  if(INSTANCE_FIXTURES[type.key])return INSTANCE_FIXTURES[type.key];
+  const count=Math.min(type.count,3);
+  return Array.from({length:count},(_,index)=>({id:`${type.key.toLowerCase()}-${String(index+1).padStart(3,'0')}`,title:`${type.label}样例 ${index+1}`,status:index===0?'有效':'已发布',tone:index===0?'good':'neutral',updated:`2026-07-${String(18-index).padStart(2,'0')} 10:20`,fields:{对象类型:type.label,业务标识:`${type.key}-${index+1}`,所属领域:type.group,版本:type.revision},relations:[`属于 → ${type.group}`,`使用定义 → ${type.revision}`],evidence:[`ObjectSnapshot sample-${type.key.toLowerCase()}-${index+1}`]}));
 }
-
-function renderFeatures(){
-  const f=OBJECTS[curObj].features;
-  const el=document.getElementById('featList');
-  const defs=[
-    {k:'geo', on:f.geo, on_t:'✓ 含地理位置', off_t:'无地理位置'},
-    {k:'temporal', on:f.temporal, on_t:'✓ 含时序', off_t:'无时序'},
-    {k:'form', on:true, on_t:'✓ 基础字段', off_t:''}
-  ];
-  el.innerHTML='<span class="feat-label">数据特征</span>'+defs.map(d=>
-    `<span class="feat ${d.on?'on':'off'}"><span class="fx">${d.on?'●':'○'}</span>${d.on?d.on_t:d.off_t}</span>`
-  ).join('');
+function allInstances(){return OBJECT_TYPES.flatMap(type=>instancesFor(type).map(instance=>({...instance,typeKey:type.key,typeLabel:type.label,typeColor:type.color,typeIcon:type.icon})))}
+function getSaved(){try{return JSON.parse(localStorage.getItem('cognitive-object-explorations-v1')||'[]')}catch(_){return[]}}
+function saveSaved(items){localStorage.setItem('cognitive-object-explorations-v1',JSON.stringify(items))}
+function getRecents(){try{return JSON.parse(localStorage.getItem('cognitive-object-explorer-recents-v1')||'null')||DEFAULT_RECENTS}catch(_){return DEFAULT_RECENTS}}
+function setRecents(items){localStorage.setItem('cognitive-object-explorer-recents-v1',JSON.stringify(items.slice(0,6)))}
+function currentSearch(){return document.getElementById('globalSearch').value.trim()}
+function currentScope(){return document.getElementById('searchScope').value}
+function matchText(value,q){return String(value||'').toLowerCase().includes(q.toLowerCase())}
+function groupTypes(){return currentGroup==='全部'?OBJECT_TYPES:OBJECT_TYPES.filter(type=>type.group===currentGroup)}
+function filteredTypes(){
+  const q=currentSearch(),scope=currentScope();
+  if(scope==='instances')return groupTypes();
+  return groupTypes().filter(type=>!q||[type.key,type.label,type.group,type.description,type.revision].some(value=>matchText(value,q)));
 }
-
-function renderViewSwitch(){
-  const el=document.getElementById('viewSwitch');
-  el.innerHTML=VIEWS.map(v=>{
-    const avail=objAvailable(v);
-    const active=v.key===curView?' active':'';
-    const dis=avail?'':' disabled';
-    const lock=avail?'':'<span class="vt-lock">🔒</span>';
-    const onclick=avail?`onclick="switchView('${v.key}')"`:`onclick="lockHint('${v.need}')"`;
-    return `<button class="view-tab${active}${dis}" ${onclick}><span class="vt-ic">${v.ic}</span>${v.label}${lock}</button>`;
-  }).join('');
+function filteredInstances(){
+  const q=currentSearch(),scope=currentScope();
+  let items=allInstances().filter(instance=>currentGroup==='全部'||typeByKey(instance.typeKey)?.group===currentGroup);
+  if(!q||scope==='types')return scope==='types'&&q?[]:items;
+  return items.filter(instance=>[instance.id,instance.title,instance.status,instance.typeKey,instance.typeLabel,...Object.entries(instance.fields).flat(),...instance.evidence].some(value=>matchText(value,q)));
 }
-
-function lockHint(need){
-  const t=need==='geo'?'该对象无地理位置属性，地图视图不可用':'该对象无时序属性，时序视图不可用';
-  showToast(t);
+function updateCounts(){
+  document.getElementById('typeCount').textContent=OBJECT_TYPES.length;
+  document.getElementById('instanceCount').textContent=allInstances().length;
+  document.getElementById('savedCount').textContent=getSaved().length;
 }
-
-function switchView(k){ curView=k; page=1; renderView(); renderViewSwitch(); }
-
-function renderView(){
-  const o=OBJECTS[curObj];
-  const body=document.getElementById('viewBody');
-  if(curView==='map') body.innerHTML=renderMap(o);
-  else if(curView==='timeline') body.innerHTML=renderTimeline(o);
-  else if(curView==='form') body.innerHTML=renderForm(o);
-  else body.innerHTML=renderCards(o);
+function updateContext(){
+  const sample=document.getElementById('sampleRibbon'),context=document.getElementById('contextRibbon');
+  if(hasRepositoryContext){sample.hidden=true;context.classList.add('visible');document.getElementById('contextCopy').textContent='已绑定不可变图谱快照，静态原型仅呈现查询骨架，不用样例实例覆盖真实数据。';document.getElementById('contextCode').textContent=`${repositorySnapshot} · ${releaseId}`}
+  else if(hasPartialContext){sample.hidden=true;context.classList.add('visible');document.getElementById('contextCopy').textContent='上下文不完整，必须同时提供 graph_snapshot_id 与 release_id。';document.getElementById('contextCode').textContent=`${repositorySnapshot||'—'} · ${releaseId||'—'}`}
 }
-
-/* ── 地图视图 ── */
-function renderMap(o){
-  // 街道聚合
-  const byStreet={};
-  o.instances.forEach(i=>{ if(i.street&&i.street!=='—'){ (byStreet[i.street]=byStreet[i.street]||[]).push(i); } });
-  const regions=Object.keys(STREETS).map(s=>
-    `<div class="map-region" style="left:${STREETS[s].x-10}%;top:${STREETS[s].y-8}%;width:20%;height:16%">${s}</div>`
-  ).join('');
-  const dots=Object.keys(byStreet).map(s=>{
-    const arr=byStreet[s]; const pos=STREETS[s]||{x:50,y:50};
-    const worst=arr.some(i=>i.sev==='danger')?'danger':arr.some(i=>i.sev==='warn')?'warn':'';
-    const sz=18+arr.length*6;
-    return `<div class="map-dot ${worst}" style="left:${pos.x}%;top:${pos.y}%;width:${sz}px;height:${sz}px" title="${s}: ${arr.length} 个实例" onclick="showToast('${s} · ${arr.length} 个${o.name.split(' ')[1]||''}实例')">${arr.length}</div>`;
-  }).join('');
-  const rank=Object.keys(byStreet).sort((a,b)=>byStreet[b].length-byStreet[a].length)
-    .map(s=>`<div class="map-rank-row"><span>${s}</span><b>${byStreet[s].length}</b></div>`).join('');
-  return `<div class="view-note">🗺 <b>地图视图</b> · 按责任街道聚合实例分布，点大小=实例数，颜色=最高风险</div>
-  <div class="map-wrap">
-    <div class="map-canvas">${regions}${dots}</div>
-    <div class="map-side">
-      <h3>图例</h3>
-      <div class="map-legend-item"><span class="map-legend-dot" style="background:rgba(181,122,78,.85)"></span>正常</div>
-      <div class="map-legend-item"><span class="map-legend-dot" style="background:rgba(166,106,46,.9)"></span>需关注</div>
-      <div class="map-legend-item"><span class="map-legend-dot" style="background:rgba(199,107,91,.9)"></span>逾期/催办</div>
-      <div class="map-rank"><h3>街道分布 Top</h3>${rank||'<div class="empty">无数据</div>'}</div>
-    </div>
-  </div>`;
+function updateUrl(){
+  const params=new URLSearchParams();
+  if(selectedType)params.set('type',selectedType);else{if(currentView!=='overview')params.set('view',currentView);if(currentGroup!=='全部')params.set('group',currentGroup)}
+  if(selectedType&&typeSubView!=='instances')params.set('subview',typeSubView);
+  if(repositorySnapshot)params.set('graph_snapshot_id',repositorySnapshot);if(releaseId)params.set('release_id',releaseId);
+  history.replaceState(null,'',`${location.pathname}${params.toString()?`?${params}`:''}${location.hash}`)
 }
-
-/* ── 时序视图 ── */
-function renderTimeline(o){
-  // 以 deadline 排布 4 周（7/07-8/03）
-  const weeks=['7/07–7/13','7/14–7/20','7/21–7/27','7/28–8/03'];
-  const start=new Date('2026-07-07').getTime();
-  const span=28*86400000;
-  const rows=o.instances.filter(i=>i.deadline&&i.deadline!=='—').map(i=>{
-    const d=new Date(i.deadline).getTime();
-    let left=((d-start)/span)*100; left=Math.max(0,Math.min(92,left));
-    const w=8;
-    return `<div class="tl-row"><div class="tl-name">${i.name}</div><div class="tl-track">
-      <div class="tl-bar ${i.sev==='blue'?'blue':i.sev}" style="left:${left}%;width:${w}%" title="${i.name} · 截止 ${i.deadline}" onclick="showToast('${i.name} · 截止 ${i.deadline} · ${i.state}')">${i.deadline.slice(5)}</div>
-    </div></div>`;
-  }).join('');
-  return `<div class="view-note">📈 <b>时序视图</b> · 按截止时间(deadline)在时间轴上排布实例</div>
-  <div class="tl-wrap">
-    <div class="tl-row" style="border:none"><div class="tl-name" style="color:#8A847C;font-size:10px;font-weight:700">实例 / 时间</div>
-      <div class="tl-axis" style="flex:1">${weeks.map(w=>`<span class="tl-week">${w}</span>`).join('')}</div></div>
-    ${rows||'<div class="empty">该对象暂无带时间的实例</div>'}
-  </div>`;
+function updateBreadcrumb(){
+  const crumb=document.getElementById('breadcrumb'),home=document.getElementById('homeBtn');
+  if(selectedType){const type=typeByKey(selectedType);crumb.innerHTML=`<button type="button" onclick="goHome()">对象与事实</button><span>/</span><strong class="page-title">${escapeHtml(type?.label||selectedType)}</strong>`;home.hidden=false;document.title=`${type?.label||selectedType} - 对象与事实 - Cognitive`}
+  else{crumb.innerHTML='<strong class="page-title">对象与事实</strong>';home.hidden=true;document.title='对象与事实 - Cognitive'}
 }
-
-/* ── 表单视图 ── */
-function renderForm(o){
-  const list=o.instances;
-  const inst=list[curInst]||list[0];
-  const picker=list.map((i,idx)=>
-    `<div class="fp-row ${idx===curInst?'active':''}" onclick="curInst=${idx};renderView()">${i.id} · ${i.name}</div>`
-  ).join('');
-  const fields=[
-    ['实例 ID', inst.id, true],['名称', inst.name, false],['所属域', o.domain, false],
-    ['责任街道', inst.street, false],['责任部门', inst.dept, false],['负责人', inst.owner, false],
-    ['业务状态', inst.state, false],['截止日期', inst.deadline, false],
-    ['创建时间', inst.created, false],['进度', inst.progress, false]
-  ];
-  const grid=fields.map(f=>
-    `<div class="form-field"><span class="ff-label">${f[0]}</span><span class="ff-value ${f[2]?'mono':''}">${f[1]}</span></div>`
-  ).join('');
-  return `<div class="view-note">📄 <b>表单视图</b> · 单条实例的完整字段（适用于任意对象）</div>
-  <div class="form-wrap">
-    <div class="form-card">
-      <div class="form-inst-head"><span class="form-inst-title">${inst.name}</span><span class="tag ${inst.sev==='blue'?'':inst.sev}">${inst.state}</span></div>
-      <div class="form-grid">${grid}</div>
-    </div>
-    <div class="form-picker"><h3>选择实例 (${list.length})</h3>${picker}</div>
-  </div>`;
+function renderFacets(){
+  const groups=['全部',...new Set(OBJECT_TYPES.map(type=>type.group))];
+  document.getElementById('groupFilters').innerHTML=groups.map(group=>{const count=group==='全部'?OBJECT_TYPES.length:OBJECT_TYPES.filter(type=>type.group===group).length;return `<button class="facet-item ${currentGroup===group?'active':''}" type="button" onclick="setGroup('${escapeHtml(group)}')"><span class="facet-dot"></span><span>${escapeHtml(group)}</span><b>${count}</b></button>`}).join('');
+  const saved=getSaved();document.getElementById('savedMini').innerHTML=saved.length?saved.slice(0,4).map(item=>`<button class="saved-link" type="button" title="${escapeHtml(item.name)}" onclick="openSaved('${escapeHtml(item.id)}')">${escapeHtml(item.name)}</button>`).join(''):'<span style="padding:6px 7px;color:#99a2a7;font-size:9px">尚未保存探索</span>';
 }
-
-/* ── 卡片视图 ── */
-function renderCards(o){
-  const list=o.instances;
-  const total=list.length, totalPages=Math.ceil(total/pageSize);
-  if(page>totalPages) page=1;
-  const slice=list.slice((page-1)*pageSize, page*pageSize);
-  const cards=slice.map(i=>
-    `<div class="inst-card" onclick="showToast('${i.id} · ${i.name}')">
-      <div class="ic-title">${i.name}</div>
-      <div class="ic-field"><span>ID</span><b>${i.id}</b></div>
-      <div class="ic-field"><span>部门</span><b>${i.dept}</b></div>
-      ${i.deadline!=='—'?`<div class="ic-field"><span>截止</span><b>${i.deadline}</b></div>`:''}
-      <div class="ic-field"><span>状态</span><span class="tag ${i.sev==='blue'?'':i.sev==='active'?'active':i.sev}">${i.state}</span></div>
-    </div>`
-  ).join('');
-  const pagBtns=Array.from({length:totalPages},(_,i)=>
-    `<button class="pag-btn ${i+1===page?'active':''}" onclick="page=${i+1};renderView()">${i+1}</button>`
-  ).join('');
-  return `<div class="view-note">▦ <b>卡片视图</b> · 实例概览（适用于任意对象）</div>
-  <div class="card-grid">${cards}</div>
-  <div class="pagination">
-    <span class="pag-total">共 <b>${total}</b> 个实例</span>
-    <select class="pag-size" onchange="pageSize=+this.value;page=1;renderView()">
-      <option value="6">6 条/页</option><option value="12">12 条/页</option>
-    </select>
-    <button class="pag-btn" ${page<=1?'disabled':''} onclick="if(page>1){page--;renderView()}">‹</button>
-    ${pagBtns}
-    <button class="pag-btn" ${page>=totalPages?'disabled':''} onclick="page++;renderView()">›</button>
-  </div>`;
+function setGroup(group){currentGroup=group;selectedType=null;render();updateUrl()}
+function setMainView(view){selectedType=null;currentView=view;document.querySelectorAll('.view-tab').forEach(tab=>tab.classList.toggle('active',tab.dataset.view===view));render();updateUrl()}
+function setTypeSubView(view){typeSubView=view;render();updateUrl()}
+function setLayout(layout){cardLayout=layout;localStorage.setItem('cognitive-object-explorer-layout',layout);render()}
+function clearSearch(){document.getElementById('globalSearch').value='';applySearch()}
+function applySearch(){
+  const q=currentSearch();document.getElementById('searchClear').classList.toggle('visible',Boolean(q));
+  if(q&&!selectedType&&currentView==='overview')currentView=currentScope()==='instances'?'instances':'types';
+  render();
 }
-
-/* toast */
-function showToast(msg){
-  let t=document.getElementById('ov-toast');
-  if(!t){t=document.createElement('div');t.id='ov-toast';t.style.cssText='position:fixed;right:20px;bottom:20px;background:#FFFFFF;color:#2E2E2E;border:1px solid #E5DFD7;border-radius:10px;padding:9px 14px;font-size:12px;font-weight:700;opacity:0;transition:.2s;z-index:99';document.body.appendChild(t);}
-  t.textContent=msg;t.style.opacity='1';
-  clearTimeout(window.__ovt);window.__ovt=setTimeout(()=>t.style.opacity='0',2200);
+function handleSearchKey(event){if(event.key==='Enter')submitSearch();if(event.key==='Escape')clearSearch()}
+function submitSearch(){
+  const q=currentSearch();if(!q){showToast('输入对象类型、实例名称或业务标识');return}
+  const exact=OBJECT_TYPES.find(type=>type.key.toLowerCase()===q.toLowerCase()||type.label===q);
+  if(exact&&currentScope()!=='instances'){openType(exact.key);return}
+  selectedType=null;currentView=currentScope()==='types'?'types':'instances';render();updateUrl();
 }
-
-/* init */
-if(objectViewFixture){renderFeatures();renderViewSwitch();renderView();}
+function refreshView(){render();showToast(hasRepositoryContext?'已重新提交 Repository 查询':'已刷新可编辑样例')}
+function goHome(){selectedType=null;typeSubView='instances';currentView='overview';render();updateUrl()}
+function openType(key){selectedType=key;typeSubView='instances';const type=typeByKey(key);const recents=getRecents().filter(item=>item.id!==`type-${key}`);recents.unshift({id:`type-${key}`,name:type?`${type.label}实例`:`${key}实例`,type:key,time:'刚刚'});setRecents(recents);render();updateUrl();window.scrollTo({top:0,behavior:'smooth'})}
+function openDefinition(key){
+  const type=typeByKey(key),ref=encodeURIComponent(`object://${key}`),revision=encodeURIComponent(type?.revision||`${key.toLowerCase()}@1`);
+  location.href=`entity-workbench.html?entity_type_ref=${ref}&schema_revision=${revision}&source=object-explorer`;
+}
+function openGlobalGraph(){location.href=`instance-graph.html${repositorySnapshot&&releaseId?`?graph_snapshot_id=${encodeURIComponent(repositorySnapshot)}&release_id=${encodeURIComponent(releaseId)}`:''}`}
+function openCurrentGraph(){if(!selectedType)return;closeInspector();typeSubView='relations';render();updateUrl()}
+function toggleFavorite(event,key){event.stopPropagation();const type=typeByKey(key);if(type){type.favorite=!type.favorite;render();showToast(type.favorite?'已加入收藏':'已取消收藏')}}
+function render(){
+  updateCounts();updateContext();updateBreadcrumb();renderFacets();
+  document.getElementById('mainTabs').style.display=selectedType?'none':'flex';
+  if(!selectedType)document.querySelectorAll('.view-tab').forEach(tab=>tab.classList.toggle('active',tab.dataset.view===currentView));
+  const content=document.getElementById('explorerContent');
+  if(hasRepositoryContext||hasPartialContext){content.innerHTML=renderRepositoryState();return}
+  content.innerHTML=selectedType?renderTypeExplorer():renderHomeView();
+}
+function renderRepositoryState(){
+  const title=hasPartialContext?'Repository 上下文不完整':'等待 Repository 查询结果';
+  const copy=hasPartialContext?'必须同时提供 Graph Snapshot 与 KOS Release，才能进行跨类型实例检索。':'页面已保留真实查询条件与结果容器，不会把静态样例伪装成该快照的数据。';
+  return `<div class="empty"><div><div class="empty-icon">⌕</div><h3>${title}</h3><p>${copy}</p></div></div>`
+}
+function renderHomeView(){
+  if(currentView==='types')return renderTypesView();if(currentView==='instances')return renderInstancesView();if(currentView==='saved')return renderSavedView();return renderOverview();
+}
+function renderOverview(){
+  const q=currentSearch();if(q)return currentScope()==='instances'?renderInstancesView():renderTypesView();
+  const favorites=OBJECT_TYPES.filter(type=>type.favorite&&(currentGroup==='全部'||type.group===currentGroup));
+  const grouped=Object.groupBy?Object.groupBy(groupTypes(),type=>type.group):groupTypes().reduce((map,type)=>((map[type.group]??=[]).push(type),map),{});
+  return `<section class="section"><div class="content-head"><div><h2>继续探索</h2><p>恢复最近使用的类型、筛选与实例查询。</p></div><div class="content-tools"><button class="btn" type="button" onclick="openGlobalGraph()">关系总图</button></div></div><div class="recent-row">${getRecents().slice(0,3).map(renderRecent).join('')}</div></section>
+  ${favorites.length?`<section class="section"><h3 class="section-title">收藏对象类型 <span class="line"></span></h3><div class="type-grid ${cardLayout==='list'?'list':''}">${favorites.map(renderTypeCard).join('')}</div></section>`:''}
+  ${Object.entries(grouped).map(([group,types])=>`<section class="section"><h3 class="section-title">${escapeHtml(group)} <span class="count">${types.length}</span><span class="line"></span></h3><div class="type-grid ${cardLayout==='list'?'list':''}">${types.map(renderTypeCard).join('')}</div></section>`).join('')}`
+}
+function renderRecent(item){return `<button class="recent-item" type="button" onclick="openRecent('${escapeHtml(item.id)}')"><b>${escapeHtml(item.name)}</b><span>${item.type?`对象类型 · ${escapeHtml(item.type)}`:`${escapeHtml(item.group||'全部')} · ${escapeHtml(item.query||'未设置关键词')}`}</span><small>${escapeHtml(item.time||'刚刚')}</small></button>`}
+function openRecent(id){const item=getRecents().find(entry=>entry.id===id);if(!item)return;if(item.type){openType(item.type);return}currentGroup=item.group||'全部';currentView=item.view||'overview';document.getElementById('globalSearch').value=item.query||'';render();updateUrl()}
+function renderTypesView(){
+  const types=filteredTypes();
+  return `<div class="content-head"><div><h2>对象类型</h2><p>选择类型进入实例探索；定义编辑是独立的 Schema 治理动作。</p></div><div class="content-tools"><div class="segmented" aria-label="布局"><button class="${cardLayout==='grid'?'active':''}" type="button" title="网格" onclick="setLayout('grid')">▦</button><button class="${cardLayout==='list'?'active':''}" type="button" title="列表" onclick="setLayout('list')">☷</button></div></div></div><div class="result-summary"><span>显示 <b>${types.length}</b> 个类型${currentGroup!=='全部'?` · ${escapeHtml(currentGroup)}`:''}</span><span>点击类型浏览实例</span></div>${types.length?`<div class="type-grid ${cardLayout==='list'?'list':''}">${types.map(renderTypeCard).join('')}</div>`:renderEmpty('没有匹配的对象类型','调整搜索关键词、检索范围或类型分组。')}`
+}
+function renderTypeCard(type){return `<article class="type-card" tabindex="0" role="link" aria-label="浏览 ${escapeHtml(type.label)} 实例" onclick="openType('${escapeHtml(type.key)}')" onkeydown="if(event.key==='Enter'||event.key===' ')openType('${escapeHtml(type.key)}')"><div class="type-icon ${type.color}">${escapeHtml(type.icon)}</div><div class="type-main"><div class="type-name"><b>${escapeHtml(type.label)}</b><code>${escapeHtml(type.key)}</code></div><div class="type-desc">${escapeHtml(type.description)}</div><div class="type-meta"><span><strong>${type.count.toLocaleString()}</strong> 实例</span><span><strong>${type.properties}</strong> 属性</span><span><strong>${type.relations}</strong> 关系</span></div></div><div class="type-side"><button class="favorite ${type.favorite?'on':''}" type="button" title="${type.favorite?'取消收藏':'收藏对象类型'}" aria-label="${type.favorite?'取消收藏':'收藏对象类型'}" onclick="toggleFavorite(event,'${escapeHtml(type.key)}')">☆</button><span class="open-arrow">›</span></div></article>`}
+function renderInstancesView(){
+  const items=filteredInstances();
+  return `<div class="content-head"><div><h2>对象实例</h2><p>跨类型查询已发布对象；点击结果查看属性、关系和来源证据。</p></div><div class="content-tools"><button class="btn" type="button" onclick="openGlobalGraph()">关系总图</button></div></div><div class="result-summary"><span>显示 <b>${items.length}</b> 条样例结果${currentSearch()?` · 关键词「${escapeHtml(currentSearch())}」`:''}</span><span>仅已发布 / 已确认</span></div>${items.length?renderInstanceTable(items,true):renderEmpty('没有匹配的对象实例','调整搜索关键词、检索范围或类型分组。')}`
+}
+function renderInstanceTable(items,showType){return `<table class="data-table" data-contract="GET /api/cognitive/objects/search?graph_snapshot_id&release_id&q&type_ref&group&cursor" data-mock-only="true"><thead><tr>${showType?'<th>对象类型</th>':''}<th>实例</th><th>状态</th><th>关键字段</th><th>更新时间</th><th aria-label="打开"></th></tr></thead><tbody>${items.map(item=>`<tr tabindex="0" onclick="openInstance('${escapeHtml(item.typeKey||selectedType)}','${escapeHtml(item.id)}')" onkeydown="if(event.key==='Enter')openInstance('${escapeHtml(item.typeKey||selectedType)}','${escapeHtml(item.id)}')">${showType?`<td><span class="type-chip"><i class="type-icon ${item.typeColor}" style="width:18px;height:18px;border-radius:3px;font-size:7px">${escapeHtml(item.typeIcon)}</i>${escapeHtml(item.typeLabel)}</span></td>`:''}<td><div class="instance-id">${escapeHtml(item.id)}</div><div class="instance-title">${escapeHtml(item.title)}</div></td><td><span class="status ${item.tone||'neutral'}">${escapeHtml(item.status)}</span></td><td><div class="key-fields">${Object.entries(item.fields).slice(0,3).map(([key,value])=>`<b>${escapeHtml(key)}</b> ${escapeHtml(value)}`).join(' · ')}</div></td><td>${escapeHtml(item.updated)}</td><td class="row-open">›</td></tr>`).join('')}</tbody></table>`}
+function renderSavedView(){
+  const saved=getSaved();return `<div class="content-head"><div><h2>我的探索</h2><p>保存搜索范围、对象类型组与当前视图，便于重复分析。</p></div><div class="content-tools"><button class="btn primary" type="button" onclick="openSaveDialog()">＋ 保存当前探索</button></div></div>${saved.length?`<table class="data-table"><thead><tr><th>名称</th><th>范围</th><th>关键词</th><th>保存时间</th><th></th></tr></thead><tbody>${saved.map(item=>`<tr><td onclick="openSaved('${escapeHtml(item.id)}')"><div class="instance-title">${escapeHtml(item.name)}</div></td><td>${escapeHtml(item.group)} · ${escapeHtml(viewLabel(item.view))}</td><td>${escapeHtml(item.query||'—')}</td><td>${escapeHtml(item.createdAt)}</td><td><button class="btn quiet" type="button" onclick="event.stopPropagation();deleteSaved('${escapeHtml(item.id)}')">删除</button></td></tr>`).join('')}</tbody></table>`:renderEmpty('尚未保存探索','设置对象类型组、关键词与视图后，使用右上角“保存探索”。')}`
+}
+function renderTypeExplorer(){
+  const type=typeByKey(selectedType);if(!type)return renderEmpty('对象类型不存在',`未在当前样例目录中找到 ${selectedType}。`);
+  const items=instancesFor(type).map(item=>({...item,typeKey:type.key,typeLabel:type.label,typeColor:type.color,typeIcon:type.icon}));
+  return `<section class="type-hero"><div class="type-identity"><div class="type-icon ${type.color}">${escapeHtml(type.icon)}</div><div><h2>${escapeHtml(type.label)} <code>${escapeHtml(type.key)}</code></h2><p>${escapeHtml(type.description)}</p><div class="identity-meta"><span><b>${type.count.toLocaleString()}</b> 个已发布实例</span><span><b>${type.properties}</b> 个属性</span><span><b>${type.relations}</b> 种关系</span><span>Schema <b>${escapeHtml(type.revision)}</b></span></div></div></div><div class="type-actions"><button class="btn" type="button" onclick="openDefinition('${escapeHtml(type.key)}')">编辑对象定义</button><button class="btn primary" type="button" onclick="setTypeSubView('relations')">查看关系</button></div></section>
+  <nav class="type-tabs" aria-label="对象类型视图"><button class="type-tab ${typeSubView==='instances'?'active':''}" type="button" onclick="setTypeSubView('instances')">实例 <span class="count">${items.length}</span></button><button class="type-tab ${typeSubView==='relations'?'active':''}" type="button" onclick="setTypeSubView('relations')">关系邻域</button><button class="type-tab ${typeSubView==='changes'?'active':''}" type="button" onclick="setTypeSubView('changes')">变更记录</button></nav>
+  ${typeSubView==='relations'?renderRelationMap(type):typeSubView==='changes'?renderChanges(type):renderTypeInstances(type,items)}`
+}
+function renderTypeInstances(type,items){return `<div class="filter-bar"><input class="mini-search" id="typeInstanceSearch" placeholder="在 ${escapeHtml(type.label)} 中搜索名称、ID 或字段" oninput="filterTypeRows()"><select id="typeStatus" onchange="filterTypeRows()"><option value="">全部状态</option>${[...new Set(items.map(item=>item.status))].map(status=>`<option>${escapeHtml(status)}</option>`).join('')}</select><button class="btn" type="button" onclick="openSaveDialog()">保存视图</button></div><div class="result-summary"><span id="typeResultCount">显示 <b>${items.length}</b> 条样例结果</span><span>点击实例查看属性、关系和证据</span></div>${items.length?renderInstanceTable(items,false):renderEmpty('当前类型没有实例','已进入对象类型，但当前发布快照中没有可见实例。')}`}
+function filterTypeRows(){const q=(document.getElementById('typeInstanceSearch')?.value||'').toLowerCase(),status=document.getElementById('typeStatus')?.value||'';const rows=[...document.querySelectorAll('.data-table tbody tr')];let count=0;rows.forEach(row=>{const visible=(!q||row.textContent.toLowerCase().includes(q))&&(!status||row.textContent.includes(status));row.hidden=!visible;if(visible)count++});const label=document.getElementById('typeResultCount');if(label)label.innerHTML=`显示 <b>${count}</b> 条样例结果`}
+function renderRelationMap(type){
+  const neighbors=neighborTypes(type);const positions=[[20,25],[80,24],[14,69],[84,70],[50,14],[50,86]];
+  return `<div class="relation-map"><div class="relation-center"><b>${escapeHtml(type.label)}</b><small>${escapeHtml(type.key)} · ${type.count.toLocaleString()} 实例</small></div>${neighbors.map((neighbor,index)=>{const [x,y]=positions[index%positions.length];return `<button class="relation-node" type="button" style="left:${x}%;top:${y}%" onclick="openType('${escapeHtml(neighbor.key)}')"><b>${escapeHtml(neighbor.label)}</b><small>${escapeHtml(neighbor.key)}</small></button><span class="relation-label" style="left:${(x+50)/2}%;top:${(y+50)/2}%">${escapeHtml(relationName(type,neighbor,index))}</span>`}).join('')}</div>`
+}
+function neighborTypes(type){const same=OBJECT_TYPES.filter(item=>item.key!==type.key&&item.group===type.group);const evidence=OBJECT_TYPES.filter(item=>['Document','EvidenceSpan','Organization'].includes(item.key)&&item.key!==type.key);return [...new Map([...same,...evidence].map(item=>[item.key,item])).values()].slice(0,6)}
+function relationName(type,neighbor,index){if(neighbor.key==='Document')return '来源于';if(neighbor.key==='EvidenceSpan')return '有证据';if(neighbor.key==='Organization')return '归属于';return ['属于','解释','关联','产出'][index%4]}
+function renderChanges(type){return `<div class="change-list">${CHANGE_FIXTURES.map(item=>`<div class="change-row"><time>${escapeHtml(item.time)}</time><b>${escapeHtml(item.kind)}</b><p>${escapeHtml(type.label)}：${escapeHtml(item.copy)}</p><span>${escapeHtml(item.actor)}</span></div>`).join('')}</div>`}
+function renderEmpty(title,copy){return `<div class="empty"><div><div class="empty-icon">⌕</div><h3>${escapeHtml(title)}</h3><p>${escapeHtml(copy)}</p></div></div>`}
+function openInstance(typeKey,id){
+  const type=typeByKey(typeKey),instance=instancesFor(type).find(item=>item.id===id);if(!instance)return;selectedInstance={type,instance};
+  document.getElementById('inspectorType').textContent=`${type.label} · ${type.key}`;document.getElementById('inspectorTitle').textContent=instance.title;document.getElementById('inspectorId').textContent=instance.id;
+  document.getElementById('inspectorBody').innerHTML=`<section class="inspector-section"><h3>核心属性</h3><div class="property-list"><div class="property-row"><span>业务状态</span><b><span class="status ${instance.tone||'neutral'}">${escapeHtml(instance.status)}</span></b></div>${Object.entries(instance.fields).map(([key,value])=>`<div class="property-row"><span>${escapeHtml(key)}</span><b>${escapeHtml(value)}</b></div>`).join('')}<div class="property-row"><span>最后更新</span><b>${escapeHtml(instance.updated)}</b></div></div></section><section class="inspector-section"><h3>关系</h3><div class="relation-list">${instance.relations.map(relation=>`<div class="relation-item"><b>${escapeHtml(relation)}</b><span>使用当前 KOS Release 的公开关系契约</span></div>`).join('')}</div></section><section class="inspector-section"><h3>来源证据</h3><div class="evidence-list">${instance.evidence.map((evidence,index)=>`<div class="evidence-item"><b>${escapeHtml(evidence)}</b><code>evidence://${escapeHtml(instance.id)}/${index+1}</code></div>`).join('')}</div></section>`;
+  document.getElementById('inspector').classList.add('open');document.getElementById('inspector').setAttribute('aria-hidden','false');document.getElementById('inspectorBackdrop').classList.add('open')
+}
+function closeInspector(){document.getElementById('inspector').classList.remove('open');document.getElementById('inspector').setAttribute('aria-hidden','true');document.getElementById('inspectorBackdrop').classList.remove('open')}
+function copyObjectRef(){if(!selectedInstance)return;const ref=`object://${selectedInstance.type.key}/${selectedInstance.instance.id}@${releaseId||'sample-v1'}`;navigator.clipboard?.writeText(ref);showToast(`已复制 ${ref}`)}
+function openSaveDialog(){
+  const type=selectedType?typeByKey(selectedType):null;document.getElementById('explorationName').value=type?`${type.label}实例探索`:currentSearch()?`${currentSearch()} 查询`:`${currentGroup==='全部'?'全部对象':currentGroup}探索`;document.getElementById('saveContext').textContent=type?`${type.label} · ${viewLabel(typeSubView)}`:`${currentGroup} · ${viewLabel(currentView)} · ${currentSearch()||'无关键词'}`;document.getElementById('saveModal').classList.add('open');setTimeout(()=>document.getElementById('explorationName').focus(),0)
+}
+function closeSaveDialog(){document.getElementById('saveModal').classList.remove('open')}
+function saveExploration(event){event.preventDefault();const name=document.getElementById('explorationName').value.trim();if(!name)return;const saved=getSaved();saved.unshift({id:`exp-${Date.now()}`,name,type:selectedType||'',subview:typeSubView,view:selectedType?'type':currentView,group:currentGroup,query:currentSearch(),scope:currentScope(),createdAt:new Date().toLocaleString('zh-CN',{hour12:false})});saveSaved(saved.slice(0,20));closeSaveDialog();render();showToast('探索已保存')}
+function openSaved(id){const item=getSaved().find(entry=>entry.id===id);if(!item)return;document.getElementById('globalSearch').value=item.query||'';document.getElementById('searchScope').value=item.scope||'all';currentGroup=item.group||'全部';if(item.type){selectedType=item.type;typeSubView=item.subview||'instances'}else{selectedType=null;currentView=item.view||'overview'}render();updateUrl()}
+function deleteSaved(id){saveSaved(getSaved().filter(item=>item.id!==id));render();showToast('已删除探索')}
+function viewLabel(view){return({overview:'总览',types:'对象类型',instances:'对象实例',saved:'我的探索',type:'类型实例',relations:'关系邻域',changes:'变更记录'})[view]||view}
+function showToast(message){const toast=document.getElementById('toast');toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2200)}
+document.addEventListener('keydown',event=>{if(event.key==='Escape'){closeInspector();closeSaveDialog()}});
+updateCounts();updateContext();render();updateUrl();
 </script>
 </body>
 </html>

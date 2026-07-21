@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>实例图谱 — Cognitive</title>
+<title>对象与事实 · 事实图谱 — Cognitive</title>
 <style>
 :root{
   --ink:#2E2E2E; --ink-2:#6E6862; --ink-3:#8A847C;
@@ -174,6 +174,9 @@ tr.expanded .lv-chev{transform:rotate(90deg)}
 .nd-act.ghost{flex:0 0 auto;background:transparent}
 .nd-prov{margin-top:10px;padding:9px 11px;border-radius:8px;background:rgba(181,122,78,.05);border:1px solid rgba(181,122,78,.12);font-size:11px;color:var(--ink-3);line-height:1.6}
 .nd-prov b{color:var(--ink-2);font-weight:700}
+.lineage-drawer{margin-top:9px;padding:10px;border:1px solid rgba(181,122,78,.2);border-radius:9px;background:#fffaf5;font-size:10px;line-height:1.65;color:var(--ink-3)}.lineage-drawer b{color:var(--graph)}.lineage-step{display:flex;gap:8px;align-items:flex-start;padding:4px 0}.lineage-step:not(:last-child)::after{content:'↓';margin-left:-1px;color:var(--graph)}
+.graph-operation{display:none;align-items:flex-start;justify-content:space-between;gap:16px;margin:0 0 14px;padding:11px 13px;border:1px solid rgba(181,122,78,.25);border-radius:10px;background:#fffaf5;font-size:11px;line-height:1.65;color:var(--ink-3)}.graph-operation.open{display:flex}.graph-operation b{color:var(--graph)}.graph-operation code{font-size:10px;color:var(--ink)}
+.gnode.pending-delete{opacity:.28}.gnode.pending-change .gn-core{filter:drop-shadow(0 0 5px rgba(181,122,78,.75))}
 .nd-locked{margin-top:12px;padding:9px 11px;border-radius:8px;background:rgba(110,104,98,.06);border:1px solid rgba(110,104,98,.15);font-size:11px;color:var(--ink-3);line-height:1.6}
 .nd-locked b{color:var(--ink-2)}
 
@@ -255,6 +258,7 @@ tr.expanded .lv-chev{transform:rotate(90deg)}
 .cl-op.edit{background:rgba(181,122,78,.12);color:#B57A4E}
 .cl-op.add{background:rgba(181,122,78,.12);color:#B57A4E}
 .cl-op.rebuild{background:rgba(167,139,250,.14);color:#a78bfa}
+.cl-op.restore{background:rgba(181,122,78,.14);color:#B57A4E}.cl-state{display:inline-flex;margin-left:6px;padding:1px 6px;border-radius:99px;background:#fff3df;color:#A66A2E;font-size:9px;font-weight:800}
 .cl-obj{font-size:11px;color:#6E6862;margin-top:3px}
 .cl-reason{font-size:11px;color:var(--gap,#A66A2E);margin-top:4px;padding:5px 9px;background:rgba(166,106,46,.06);border-radius:6px;display:inline-block}
 .cl-restore{font-size:11px;font-weight:700;color:#B57A4E;cursor:pointer;background:none;border:0;font-family:inherit;padding:4px 8px;border-radius:6px}
@@ -369,7 +373,7 @@ body:has(.local-nav) main{margin-left:300px!important}
 .ws-exit .ws-exit-ico{font-size:13px}
 .ws-exit .ws-exit-txt{flex:1;line-height:1.3}
 .ws-exit .ws-exit-sub{display:block;font-size:9px;color:#8A847C;font-weight:600;margin-top:1px}
-.graph-context-pending>.g-sidebar,.graph-context-pending>#main{visibility:hidden}.graph-context-missing>.g-sidebar,.graph-context-missing>#main{display:none}.graph-context-gate{display:none;position:fixed;inset:0;z-index:2500;place-items:center;padding:32px;background:var(--bg)}.graph-context-missing>.graph-context-gate{display:grid}.graph-context-card{width:min(660px,100%);padding:30px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 18px 54px rgba(46,46,46,.1)}.graph-context-card small{display:block;margin-bottom:9px;color:var(--graph);font-size:10px;font-weight:900;letter-spacing:.1em}.graph-context-card h1{margin:0 0 9px;font:700 25px Georgia,serif}.graph-context-card p{margin:0 0 17px;color:var(--muted);font-size:12px;line-height:1.75}.graph-context-keys{display:grid;gap:5px;margin-bottom:18px;padding:11px 13px;border:1px solid var(--line);border-radius:8px;background:var(--deep);color:var(--faint);font:10px/1.55 "SFMono-Regular",Consolas,monospace}.graph-context-actions{display:flex;flex-wrap:wrap;gap:8px}.graph-fixture-ribbon{display:none;align-items:center;gap:8px;margin:8px 0 12px;padding:8px 11px;border:1px solid rgba(166,106,46,.24);border-radius:8px;background:#fff8ef;color:var(--gap);font-size:10px}.graph-context-fixture .graph-fixture-ribbon{display:flex}.graph-fixture-ribbon b{font-size:9px;letter-spacing:.08em}
+.graph-context-pending>.g-sidebar,.graph-context-pending>#main{visibility:hidden}.graph-context-missing>.g-sidebar,.graph-context-missing>#main{display:none}.graph-context-gate{display:none;position:fixed;inset:0;z-index:2500;place-items:center;padding:32px;background:var(--bg)}.graph-context-missing>.graph-context-gate{display:grid}.graph-context-card{width:min(660px,100%);padding:30px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 18px 54px rgba(46,46,46,.1)}.graph-context-card small{display:block;margin-bottom:9px;color:var(--graph);font-size:10px;font-weight:900;letter-spacing:.1em}.graph-context-card h1{margin:0 0 9px;font:700 25px Georgia,serif}.graph-context-card p{margin:0 0 17px;color:var(--muted);font-size:12px;line-height:1.75}.graph-context-keys{display:grid;gap:5px;margin-bottom:18px;padding:11px 13px;border:1px solid var(--line);border-radius:8px;background:var(--deep);color:var(--faint);font:10px/1.55 "SFMono-Regular",Consolas,monospace}.graph-context-actions{display:flex;flex-wrap:wrap;gap:8px}.graph-fixture-ribbon{display:none;align-items:center;gap:8px;margin:8px 0 12px;padding:8px 11px;border:1px solid rgba(166,106,46,.24);border-radius:8px;background:#fff8ef;color:var(--gap);font-size:10px}.graph-context-fixture .graph-fixture-ribbon{display:flex}.graph-fixture-ribbon b{font-size:9px;letter-spacing:.08em}.of-nav{height:38px;display:flex;align-items:end;padding:0 24px;border-bottom:1px solid var(--line);background:#FBFAF8}.of-nav-link{height:37px;display:inline-flex;align-items:center;padding:0 13px;border-bottom:2px solid transparent;color:var(--ink-3);text-decoration:none;font-size:10px;font-weight:850}.of-nav-link:hover{color:var(--ink)}.of-nav-link.active{border-bottom-color:var(--graph);color:var(--graph)}
 </style>
 <link rel="stylesheet" href="cognitive-nav.css">
 <script src="cognitive-nav.js" defer></script>
@@ -387,13 +391,13 @@ body:has(.local-nav) main{margin-left:300px!important}
     <a class="g-item" href="metadata-catalog.html"><span class="g-icon">📋</span>元数据中心</a>
     <a class="g-item" href="assembly-canvas.html"><span class="g-icon">⋞</span>数据草图</a>
     <div class="g-section"><span class="g-section-label">知识加工</span></div>
-    <a class="g-item" href="knowledge-modeling.html"><span class="g-icon">◈</span>知识建模</a>
+    <a class="g-item" href="business-map-entity.html"><span class="g-icon">◈</span>企业本体</a>
     <a class="g-item active" href="knowledge-pipeline.html"><span class="g-icon">⋈</span>知识工程</a>
     <a class="g-item" href="knowledge-governance.html"><span class="g-icon">⬡</span>知识工程</a>
     <div class="g-section"><span class="g-section-label">知识应用</span></div>
     <a class="g-item" href="object-view.html"><span class="g-icon">▤</span>对象视图</a>
     <a class="g-item" href="ai-exhibition-hall.html"><span class="g-icon">💬</span>AI 洞察</a>
-    <a class="g-item" href="ai-workbench.html"><span class="g-icon">✦</span>AI 建模</a>
+    <a class="g-item" href="ai-workbench.html"><span class="g-icon">✦</span>知识发现</a>
     <a class="g-item" href="capability-orchestration.html"><span class="g-icon">🔗</span>行动设计</a>
   
   </nav>
@@ -403,30 +407,32 @@ body:has(.local-nav) main{margin-left:300px!important}
 
 <div id="main">
   <div class="graph-fixture-ribbon"><b>UX FIXTURE</b><span>以下实体、关系、timeline、变更记录和删改操作仅为内存样例，不代表已发布实例图谱。</span></div>
-  <nav class="kg-tabs">
-    <a class="kg-tab" href="knowledge-pipeline.html">总览</a>
-    <a class="kg-tab" href="knowledge-into-graph.html">知识入图</a>
-    <a class="kg-tab active" href="instance-graph.html">知识图谱</a>
+  <nav class="of-nav" aria-label="对象与事实视图">
+    <a class="of-nav-link" href="object-view.html">对象浏览</a>
+    <a class="of-nav-link active" data-of-view="graph" href="instance-graph.html">事实图谱</a>
+    <a class="of-nav-link" data-of-view="entities" href="instance-graph.html?view=entities">来源证据</a>
+    <a class="of-nav-link" data-of-view="changelog" href="instance-graph.html?view=changelog">变更治理</a>
   </nav>
   <div class="page-header">
-    <div><h1>知识图谱</h1><div class="sub">图谱实例视图 — 看拓扑/列表查明细，图错了在此删改</div></div>
+    <div><h1>事实图谱</h1><div class="sub">对象与事实视图：浏览已发布 Graph Snapshot；修正先进入工作副本和 ChangeProposal，不直接改写当前发布版本</div></div>
     <div class="ph-filter" data-contract="graph.filters" data-phase="1">
       <input id="filter-q" placeholder="图内搜索" oninput="applyFilters()">
-      <select id="filter-domain" onchange="applyFilters()"><option value="all">全部认知域</option><option value="督办管理域">督办管理域</option><option value="组织域">组织域</option></select>
-      <select id="filter-level" onchange="applyFilters()"><option value="all">全部层级</option><option value="onto">本体</option><option value="inst">实体实例</option><option value="asset">文件集</option><option value="prop">属性值</option></select>
+      <select id="filter-domain" onchange="applyFilters()"><option value="all">全部领域</option><option value="督办管理域">督办管理域</option><option value="组织域">组织域</option></select>
+      <select id="filter-level" onchange="applyFilters()"><option value="all">全部层级</option><option value="onto">对象定义</option><option value="inst">实体实例</option><option value="asset">文件集</option><option value="prop">属性值</option></select>
       <select id="filter-rel" onchange="applyFilters()"><option value="all">全部关系</option><option value="contains">包含</option><option value="assigned_to">分配</option><option value="文件集">文件集</option></select>
       <button id="timeline-toggle" class="time-toggle" data-contract="graph.timeline_toggle" data-phase="1" onclick="toggleTimeline()">查看 timeline</button>
       <div class="kg-menu-wrap">
         <button class="nd-act ghost" style="width:auto;padding:8px 12px" onclick="$('#kgMenu').classList.toggle('open')">⋯</button>
         <div class="kg-menu" id="kgMenu">
-          <div class="kg-menu-item" onclick="$('#kgMenu').classList.remove('open');alert('按数据源清理：选源→删该源全部图谱实例')">按数据源清理</div>
-          <div class="kg-menu-item" onclick="$('#kgMenu').classList.remove('open');alert('按入图任务清理：选任务→删产物')">按入图任务清理</div>
+          <div class="kg-menu-item" onclick="openCleanup('source')">按数据源清理</div>
+          <div class="kg-menu-item" onclick="openCleanup('run')">按 Pipeline Run 清理</div>
           <div class="kg-menu-sep"></div>
           <div class="kg-menu-item danger" onclick="$('#kgMenu').classList.remove('open');openRebuild()">重建图谱（全清 L3）</div>
         </div>
       </div>
     </div>
   </div>
+  <div class="graph-operation" id="graphOperationState" aria-live="polite"></div>
   <div class="view-tabs">
     <button class="view-tab active" data-view="graph" onclick="switchView('graph')">图谱视图</button>
     <button class="view-tab" data-view="entities" onclick="switchView('entities')">对象视图</button>
@@ -514,6 +520,23 @@ body:has(.local-nav) main{margin-left:300px!important}
   </div>
 </div>
 
+<!-- 范围清理提案 -->
+<div class="del-mask" id="cleanupMask" onclick="if(event.target===this)closeCleanup()">
+  <div class="del-box">
+    <div class="del-title" id="cleanupTitle">按数据源清理</div>
+    <div class="del-sub">清理不会立即修改已发布 Snapshot；系统先计算影响范围并生成 ChangeProposal。</div>
+    <div class="del-label" id="cleanupScopeLabel">选择数据源</div>
+    <select class="del-note" id="cleanupScope" style="min-height:38px;margin-bottom:12px"></select>
+    <div class="del-target" id="cleanupImpact">等待选择范围</div>
+    <div class="del-label">清理原因 <span class="req">*</span></div>
+    <textarea class="del-note" id="cleanupReason" placeholder="说明为什么需要清理，以及后续是否重跑 Pipeline"></textarea>
+    <div class="del-foot">
+      <button class="del-btn" onclick="closeCleanup()">取消</button>
+      <button class="del-btn confirm" id="cleanupConfirm" disabled onclick="confirmCleanup()">生成清理 Proposal</button>
+    </div>
+  </div>
+</div>
+
 <!-- 删除确认弹窗 -->
 <div class="del-mask" id="delMask" onclick="if(event.target===this)closeDelete()">
   <div class="del-box">
@@ -527,7 +550,7 @@ body:has(.local-nav) main{margin-left:300px!important}
     <div class="del-warn" id="delWarn"></div>
     <div class="del-foot">
       <button class="del-btn" onclick="closeDelete()">取消</button>
-      <button class="del-btn confirm" id="delConfirm" onclick="confirmDelete()">确认软删除</button>
+      <button class="del-btn confirm" id="delConfirm" onclick="confirmDelete()">提交软删除 Proposal</button>
     </div>
   </div>
 </div>
@@ -536,14 +559,14 @@ body:has(.local-nav) main{margin-left:300px!important}
 <div class="del-mask" id="rebuildMask" onclick="if(event.target===this)closeRebuild()">
   <div class="del-box">
     <div class="del-title" style="color:#C76B5B">重建图谱（全清 L3）</div>
-    <div class="del-sub">将清空全部图谱实例，L2 schema 保留不删。旧图归档为快照可回查对比。清空后需重跑所有入图任务，期间图谱不可用。</div>
+    <div class="del-sub">先生成影响分析和重建 Proposal；批准后归档当前 L3 Snapshot、保留 KOS Schema，并触发相关 Pipeline Run。当前发布版本不会因本操作立即不可用。</div>
     <div class="del-target" id="rebuildTarget" style="color:#A66A2E">⚠️ 影响 4,217 节点 / 8,963 边</div>
     <div class="del-label">请输入 <b style="color:#C76B5B">重建</b> 确认</div>
     <input class="del-note" id="rebuildInput" placeholder="输入 重建 二字" style="min-height:36px;margin-bottom:14px" oninput="document.getElementById('rebuildConfirm').disabled=this.value!=='重建'">
     <div class="del-warn">归档快照将保留 30 天；期间可在变更记录恢复或对比新旧。</div>
     <div class="del-foot">
       <button class="del-btn" onclick="closeRebuild()">取消</button>
-      <button class="del-btn confirm" id="rebuildConfirm" disabled onclick="confirmRebuild()">确认重建</button>
+      <button class="del-btn confirm" id="rebuildConfirm" disabled onclick="confirmRebuild()">生成重建 Proposal</button>
     </div>
   </div>
 </div>
@@ -552,7 +575,7 @@ body:has(.local-nav) main{margin-left:300px!important}
 <div class="del-mask" id="editMask" onclick="if(event.target===this)closeEdit()">
   <div class="del-box" style="width:520px;max-width:96vw">
     <div class="del-title" id="editTitle">改属性</div>
-    <div class="del-sub">人工修正实例属性值 · 旧值留痕 · 进变更记录可回滚 · 自动入图重跑时若源头已改会以新值为准</div>
+    <div class="del-sub">人工修正进入工作副本 · 旧值和依据留痕 · 生成 ChangeProposal · 发布后才替换 active Snapshot</div>
     <div class="del-target" id="editTarget"></div>
     <div id="editBody"></div>
     <div class="del-label">改因 <span class="req">*</span></div>
@@ -562,7 +585,7 @@ body:has(.local-nav) main{margin-left:300px!important}
     <div class="del-warn" id="editWarn"></div>
     <div class="del-foot">
       <button class="del-btn" onclick="closeEdit()">取消</button>
-      <button class="del-btn confirm" id="editConfirm" disabled onclick="confirmEdit()" style="background:linear-gradient(135deg,#2563eb,#1d4ed8);border-color:#1d4ed8">确认修改</button>
+      <button class="del-btn confirm" id="editConfirm" disabled onclick="confirmEdit()" style="background:#B57A4E;border-color:#B57A4E">提交修改 Proposal</button>
     </div>
   </div>
 </div>
@@ -663,7 +686,7 @@ function init(){
 
   buildDOM(svg);
   bindEvents(svg,box);
-  $('#g-legend').innerHTML=`<span><i style="background:var(--onto)"></i>本体</span><span><i style="background:var(--inst)"></i>实体实例（稳定显示）</span><span><i style="background:var(--asset)"></i>文件集属性</span><span><i style="background:var(--prop)"></i>普通属性值</span><span><i style="background:var(--gap)"></i>本帧变化</span><span style="color:var(--ink-3);font-size:10px;margin-top:3px">⟡ 拖动重排 · 滚轮缩放 · 时间轴切换属性/关系</span>`;
+  $('#g-legend').innerHTML=`<span><i style="background:var(--onto)"></i>对象定义</span><span><i style="background:var(--inst)"></i>实体实例（稳定显示）</span><span><i style="background:var(--asset)"></i>文件集属性</span><span><i style="background:var(--prop)"></i>普通属性值</span><span><i style="background:var(--gap)"></i>本帧变化</span><span style="color:var(--ink-3);font-size:10px;margin-top:3px">⟡ 拖动重排 · 滚轮缩放 · 时间轴切换属性/关系</span>`;
   buildTimeRail();
   applyTimeState();
   kick(1);
@@ -921,10 +944,10 @@ function renderDetail(id){
   const prop=(k,v,w)=>`<div class="nd-prop"><span class="pk">${k}</span><span class="pv${w?' warn':''}">${v}</span></div>`;
 
   if(n.type==='onto'){
-    el.innerHTML=`<div class="nd-header"><span class="nd-type onto">本体</span><h3>${n.label}</h3><div class="sub">${n.desc} · ${n.domain}</div></div>
+    el.innerHTML=`<div class="nd-header"><span class="nd-type onto">对象定义</span><h3>${n.label}</h3><div class="sub">${n.desc} · ${n.domain}</div></div>
       <div class="nd-section"><h4>统计</h4>${prop('实例数',n.instances)}${prop('认知定义',n.cognitions)}${prop('技术名',n.api)}${prop('关系定义','—')}</div>
       <button class="nd-cta" onclick="location.href='entity-workbench.html'">进入 Entity Workbench →</button>
-      <div class="nd-locked"><b>L2 类型定义</b>·schema 不在此删改。改对象/关系类型去<a href="knowledge-modeling.html" style="color:var(--graph);font-weight:700">知识建模</a>；删除实例不删 schema。</div>`;
+      <div class="nd-locked"><b>KOS 类型定义</b> · Schema 不在事实视图删改。对象与关系定义请进入<a href="business-map-entity.html" style="color:var(--graph);font-weight:700">企业本体</a>；修正实例不会删除 Schema。</div>`;
   } else if(n.type==='inst'){
     const hc=n.health>=80?'good':n.health>=60?'warn':'miss';
     const ev=eventForDate(TIME_STATE.date);
@@ -938,11 +961,11 @@ function renderDetail(id){
       <div class="sub" style="margin-top:4px"><span class="health-dot ${hc}"></span>${n.quality} · ${n.eType} · 健康度 ${n.health}%</div></div>
       <div class="nd-section"><h4>${TIME_STATE.visible?'当前有效属性':'属性'} (${props.length})</h4>${props.map(propHtml).join('')}</div>
       <div class="nd-section"><h4>${TIME_STATE.visible?'当前有效关系':'关系'} (${rels.length})</h4><ul class="nd-rels">${rels.map(r=>`<li class="${TIME_STATE.visible&&r.changed?'changed':''}"><span class="dir">${r.dir}</span>${r.t}<span class="rname">${r.n}${TIME_STATE.visible&&r.timeline?' · timeline':''}</span></li>`).join('')}</ul></div>
-      <div class="nd-prov"><b>出处</b> ${n.prov||'入图任务 task_8841 · 督查编码系统'}<br><b>实例ID</b> ${n.id}</div>
+      <div class="nd-prov"><b>出处</b> ${n.prov||'Pipeline Run task_8841 · 督查编码系统'}<br><b>实例ID</b> ${n.id}</div>
       <div class="nd-actions">
         <button class="nd-act" onclick="openEdit('${n.id}')">改属性</button>
         <button class="nd-act danger" onclick="openDelete('${n.id}','inst')">删除节点</button>
-        <button class="nd-act ghost" onclick="alert('查看 lineage：该实例的数据血缘')">出处</button>
+        <button class="nd-act ghost" onclick="openLineage('${n.id}',this)">出处</button>
       </div>`;
   } else if(n.type==='asset'){
     // Group files by tag
@@ -957,14 +980,23 @@ function renderDetail(id){
     const qc=n.quality==='已验证'?'good':'warn';
     el.innerHTML=`<div class="nd-header"><span class="nd-type prop">属性值</span><h3>${n.prop}</h3><div class="sub">归属: ${n.owner}</div></div>
       <div class="nd-section"><h4>详情</h4>${prop('当前值',n.value)}${prop('来源',n.src)}${prop('置信度',(n.conf*100).toFixed(0)+'%')}${prop('状态','<span class="health-dot '+qc+'"></span>'+n.quality)}</div>
-      <div class="nd-prov"><b>出处</b> ${n.src||'入图任务 task_8841'}<br><b>属性ID</b> ${n.id}</div>
+      <div class="nd-prov"><b>出处</b> ${n.src||'Pipeline Run task_8841'}<br><b>属性ID</b> ${n.id}</div>
       <div class="nd-actions">
         <button class="nd-act" onclick="openEdit('${n.id}')">改值</button>
         <button class="nd-act danger" onclick="openDelete('${n.id}','prop')">删除属性</button>
-        <button class="nd-act ghost" onclick="alert('查看该属性值的数据血缘')">出处</button>
+        <button class="nd-act ghost" onclick="openLineage('${n.id}',this)">出处</button>
       </div>`;
   }
 }
+
+function showGraphOperation(title,detail,proposal){var box=$('#graphOperationState');box.innerHTML='<span><b>'+escapeGraphContext(title)+'</b><br>'+escapeGraphContext(detail)+'</span><code>'+escapeGraphContext(proposal||'')+'</code>';box.classList.add('open')}
+function openLineage(id,btn){var n=GS.idx[id];if(!n)return;var existing=$('#detail-panel .lineage-drawer');if(existing){existing.remove();btn.textContent='出处';return}var source=n.src||n.prov||'督查编码系统',run='run_doc_20260702_0841',evidence='evidence_snapshot_20260702_r7',drawer=document.createElement('div');drawer.className='lineage-drawer';drawer.innerHTML='<b>事实血缘</b><div class="lineage-step">① 来源记录 · '+escapeGraphContext(source)+'</div><div class="lineage-step">② Pipeline Run · <code>'+run+'</code></div><div class="lineage-step">③ Evidence Snapshot · <code>'+evidence+'</code></div><div class="lineage-step">④ 当前事实 · <code>'+escapeGraphContext(n.id)+'</code></div>';$('#detail-panel').append(drawer);btn.textContent='收起出处'}
+
+let cleanupMode='source';
+function openCleanup(mode){cleanupMode=mode;$('#kgMenu').classList.remove('open');var source=mode==='source',select=$('#cleanupScope');$('#cleanupTitle').textContent=source?'按数据源清理':'按 Pipeline Run 清理';$('#cleanupScopeLabel').textContent=source?'选择数据源':'选择 Pipeline Run';select.innerHTML=source?'<option value="source://supervision">督查编码系统 · 86 个实例</option><option value="source://organization">组织人事 · 19 个实例</option><option value="source://ai-service">AI 服务 · 12 个推断事实</option>':'<option value="run_doc_20260702_0841">run_doc_20260702_0841 · 31 个事实</option><option value="run_struct_20260701_2204">run_struct_20260701_2204 · 54 个事实</option>';$('#cleanupReason').value='';$('#cleanupImpact').textContent=source?'预计影响 86 个实例；关系影响将在预检中计算。':'预计影响 31 个事实；同一来源的其他 Run 不受影响。';$('#cleanupConfirm').disabled=true;$('#cleanupMask').classList.add('open')}
+function closeCleanup(){$('#cleanupMask').classList.remove('open')}
+$('#cleanupReason').addEventListener('input',function(){$('#cleanupConfirm').disabled=!this.value.trim()});
+function confirmCleanup(){var scope=$('#cleanupScope').value,proposal='cp-cleanup-'+Date.now().toString(36),reason=$('#cleanupReason').value.trim();if(!reason)return;CHANGELOG.unshift({t:nowText(),op:'delete',user:'当前用户',obj:(cleanupMode==='source'?'数据源范围 ':'Pipeline Run 范围 ')+scope,reason:reason,prov:'ChangeProposal '+proposal,restorable:false,pending:true});showGraphOperation('清理 Proposal 已创建','等待影响分析与发布确认；当前 Graph Snapshot 未改变。',proposal);closeCleanup();if($('#view-changelog').classList.contains('active'))renderChangelog();cognitiveNotice('清理范围已提交，当前发布图谱未改变。',{tone:'good'})}
 
 function previewFile(assetId,index){
   const asset=GS.idx[assetId];
@@ -979,7 +1011,7 @@ function downloadFile(assetId,index){
   const asset=GS.idx[assetId];
   const f=asset?.files?.[index];
   if(!f?.canDownload)return;
-  alert(`下载原件：${f.name}\n实际实现调用 signed-url / download-token 接口。`);
+  const box=$('#file-preview');if(box)box.innerHTML='<h5>'+escapeGraphContext(f.tag)+' · '+escapeGraphContext(f.name)+'</h5><div class="preview-box">下载授权已签发<br><span style="font-size:10px">token 有效期 60 秒 · 仅限当前用户</span></div><div style="color:var(--ink-3)">生产实现通过 signed URL 返回原件；UX 样例不会伪造客户文件。</div>';cognitiveNotice('原件访问授权已就绪。',{tone:'good'});
 }
 
 function nodeDomain(n){
@@ -1068,6 +1100,7 @@ function lvRelsFor(node){
 }
 function switchView(v){
   document.querySelectorAll('.view-tab').forEach(t=>t.classList.toggle('active',t.dataset.view===v));
+  document.querySelectorAll('[data-of-view]').forEach(t=>t.classList.toggle('active',t.dataset.ofView===v));
   document.getElementById('view-graph').classList.toggle('active',v==='graph');
   document.getElementById('view-entities').classList.toggle('active',v==='entities');
   document.getElementById('view-relations').classList.toggle('active',v==='relations');
@@ -1101,34 +1134,35 @@ function locateInGraph(nodeId){
 const DEL_REASONS=['抽取错误(LLM幻觉)','映射错误(field_map)','重复','过时/已失效','对象不存在','其他'];
 const EDIT_REASONS=['原值错误','补充完整','更正更新','自动入图又改回旧值','其他'];
 let editTarget=null, editReason=null, editChanges={};
+function nowText(){return new Date().toLocaleString('zh-CN',{hour12:false}).replace(/\//g,'-')}
 const CHANGELOG=[
-  {t:'2026-07-02 14:23',op:'delete',user:'张三',obj:'比选记录#128(实体实例)',reason:'抽取错误(LLM幻觉，该对象不存在)',prov:'入图任务 task_8842 · 福田智库OBS',restorable:true},
+  {t:'2026-07-02 14:23',op:'delete',user:'张三',obj:'比选记录#128(实体实例)',reason:'抽取错误(LLM幻觉，该对象不存在)',prov:'Pipeline Run task_8842 · 样例文档源',restorable:true},
   {t:'2026-07-02 11:08',op:'edit',user:'李四',obj:'督办任务#0628 · 责任单位',reason:'映射错误(原分给住建局，应为城管局)',prov:'field_map · 督查编码系统',restorable:true,detail:'责任单位：住建局 → 城管局'},
   {t:'2026-07-01 16:45',op:'add',user:'王五',obj:'四治融合·专项(实体实例)',reason:'人工补录(暂无数据源，先建占位)',prov:'人工',restorable:false},
   {t:'2026-07-01 09:20',op:'rebuild',user:'系统',obj:'全图重建(督办管理域)',reason:'schema 大改：新增 比选记录 EntityDef',prov:'归档快照 snap_20260701',restorable:false},
-  {t:'2026-06-30 17:30',op:'delete',user:'张三',obj:'客户偏好#091(属性值)',reason:'过时/已失效',prov:'入图任务 task_8810 · OA系统',restorable:true},
+  {t:'2026-06-30 17:30',op:'delete',user:'张三',obj:'客户偏好#091(属性值)',reason:'过时/已失效',prov:'Pipeline Run task_8810 · OA系统',restorable:true},
 ];
 let clFilter='all';
 function setCLFilter(f,el){clFilter=f;document.querySelectorAll('.cl-filter').forEach(x=>x.classList.toggle('active',x===el));renderChangelog();}
 function renderChangelog(){
   const list=CHANGELOG.filter(c=>clFilter==='all'||c.op===clFilter);
   $('#clCount').textContent=`${list.length} 条 · 仅人工操作`;
-  const opLabel={delete:'删除',edit:'改属性',add:'人工补录',rebuild:'重建'};
+  const opLabel={delete:'删除',edit:'改属性',add:'人工补录',rebuild:'重建',restore:'恢复'};
   $('#clList').innerHTML=list.length?list.map(c=>`<div class="cl-item">
     <div class="cl-time">${c.t}<br>${c.user}</div>
-    <div class="cl-body"><span class="cl-op ${c.op}">${opLabel[c.op]}</span> ${c.obj}${c.detail?`<br><span style="color:#6E6862">${c.detail}</span>`:''}
+    <div class="cl-body"><span class="cl-op ${c.op}">${opLabel[c.op]||c.op}</span>${c.pending?'<span class="cl-state">Proposal 待发布</span>':''} ${c.obj}${c.detail?`<br><span style="color:#6E6862">${c.detail}</span>`:''}
       <div class="cl-obj">出处 · ${c.prov}</div>
       <div class="cl-reason">原因 · ${c.reason}</div>
     </div>
     <div>${c.restorable?`<button class="cl-restore" onclick="restoreChange('${c.t}')">↩ 恢复</button>`:'<span style="font-size:10px;color:#8A847C">不可恢复</span>'}</div>
   </div>`).join(''):'<div class="cl-empty">无变更记录</div>';
 }
-function restoreChange(t){alert('恢复：'+t+'\n将该变更回滚——恢复删除的节点/还原改前的属性值。\n实际走 ChangeProposal 写闸确认。');}
+function restoreChange(t){var change=CHANGELOG.find(function(x){return x.t===t});if(!change||!change.restorable)return;var proposal='cp-restore-'+Date.now().toString(36),n=change.targetId?GS.idx[change.targetId]:null;if(n&&change.op==='delete'){n.deleted=false;n.el?.classList.remove('pending-delete')}if(n&&change.op==='edit'&&change.changes){if(n.type==='prop'&&change.changes.__single__)n.value=change.changes.__single__.old;else Object.entries(change.changes).forEach(function(entry){var p=n.props?.find(function(x){return x.k===entry[0]});if(p)p.v=entry[1].old});n.el?.classList.remove('pending-change');if(GS.sel===n.id)renderDetail(n.id)}change.restorable=false;CHANGELOG.unshift({t:nowText(),op:'restore',user:'当前用户',obj:change.obj,reason:'基于变更记录创建恢复工作副本',prov:'ChangeProposal '+proposal,restorable:false,pending:true});renderChangelog();showGraphOperation('恢复 Proposal 已创建','工作副本已预览恢复结果，发布前不影响 active Snapshot。',proposal);cognitiveNotice('恢复 Proposal 已创建。',{tone:'good'})}
 
 let delTarget=null, delReason=null;
 function openDelete(id,type){
   const n=GS.idx[id]; if(!n)return;
-  delTarget={id,type,label:n.label||n.prop,prov:n.prov||n.src||'入图任务 task_8841'};
+  delTarget={id,type,label:n.label||n.prop,prov:n.prov||n.src||'Pipeline Run task_8841'};
   delReason=null;
   $('#delTitle').textContent=type==='prop'?'删除属性值':'删除图谱节点';
   $('#delTarget').innerHTML=`<b>${type==='prop'?'属性':'节点'}</b> ${delTarget.label}<br><b>出处</b> ${delTarget.prov}<br><b>ID</b> ${id}<br><b>类型</b> ${type==='prop'?'L3 属性值':'L3 实体实例'} · 软删保留可恢复`;
@@ -1136,22 +1170,22 @@ function openDelete(id,type){
   $('#delNote').value=''; $('#delWarn').textContent=''; $('#delConfirm').disabled=true;
   $('#delMask').classList.add('open');
 }
-function pickReason(el){delReason=el.dataset.r;document.querySelectorAll('.del-reason').forEach(x=>x.classList.toggle('sel',x===el));$('#delConfirm').disabled=false;
-  if(r==='映射错误(field_map)')$('#delWarn').textContent='⚠ 该错误会重复出现，建议同时改 field_map 源头，否则重跑还会错。';
-  else if(r==='抽取错误(LLM幻觉)')$('#delWarn').textContent='⚠ 建议检查该任务的抽取规则/prompt，防止下次同样幻觉。';
+function pickReason(el){delReason=el.dataset.r;document.querySelectorAll('#delReasons .del-reason').forEach(x=>x.classList.toggle('sel',x===el));$('#delConfirm').disabled=false;
+  if(delReason==='映射错误(field_map)')$('#delWarn').textContent='⚠ 该错误会重复出现，建议同时修改 Pipeline 字段映射，否则重跑仍会产生相同候选。';
+  else if(delReason==='抽取错误(LLM幻觉)')$('#delWarn').textContent='⚠ 建议检查对应 Pipeline Run 的抽取 Profile 与验证规则。';
   else $('#delWarn').textContent='';}
 function closeDelete(){$('#delMask').classList.remove('open');}
 function confirmDelete(){
   if(!delTarget||!delReason)return;
   const note=$('#delNote').value.trim();
-  CHANGELOG.unshift({t:new Date().toLocaleString('zh-CN',{hour12:false}).replace(/\//g,'-'),op:'delete',user:'当前用户',obj:delTarget.label+(delTarget.type==='prop'?'(属性值)':'(实体实例)'),reason:delReason+(note?' · '+note:''),prov:delTarget.prov,restorable:true});
-  alert(`已软删除：${delTarget.label}\n原因：${delReason}\n节点标 deleted=true，图上淡出，进变更记录可恢复。`);
-  closeDelete(); if(GS.idx[delTarget.id])GS.idx[delTarget.id].deleted=true; kick(.3);
+  const proposal='cp-delete-'+Date.now().toString(36),n=GS.idx[delTarget.id];
+  CHANGELOG.unshift({t:nowText(),op:'delete',user:'当前用户',obj:delTarget.label+(delTarget.type==='prop'?'(属性值)':'(实体实例)'),reason:delReason+(note?' · '+note:''),prov:delTarget.prov+' · ChangeProposal '+proposal,restorable:true,pending:true,targetId:delTarget.id});
+  closeDelete(); if(n){n.deleted=true;n.el?.classList.add('pending-delete')}kick(.3);showGraphOperation('软删除 Proposal 已创建','工作副本中已淡出 '+delTarget.label+'；active Snapshot 仍保持不变。',proposal);cognitiveNotice('软删除已进入发布门禁。',{tone:'good'});
   if($('#view-changelog').classList.contains('active'))renderChangelog();
 }
 function openEdit(id){
   const n=GS.idx[id]; if(!n)return;
-  editTarget={id,label:n.label||n.prop,prov:n.prov||n.src||'入图任务 task_8841'};
+  editTarget={id,label:n.label||n.prop,prov:n.prov||n.src||'Pipeline Run task_8841'};
   editReason=null; editChanges={};
   if(n.type==='prop'){
     $('#editTitle').textContent='改属性值';
@@ -1214,18 +1248,18 @@ function confirmEdit(){
   const changes=Object.values(editChanges);
   const detail=changes.map(c=>`${c.old} → ${c.new}`).join(' · ');
   const objLabel=n.type==='prop'?`${n.prop}(属性值)`:`${n.label}(实体实例)`;
-  CHANGELOG.unshift({t:new Date().toLocaleString('zh-CN',{hour12:false}).replace(/\//g,'-'),op:'edit',user:'当前用户',obj:objLabel,reason:editReason+(note?' · '+note:''),prov:editTarget.prov,detail:'改 '+changes.length+' 项：'+detail,restorable:true});
+  const proposal='cp-edit-'+Date.now().toString(36),changeSnapshot=JSON.parse(JSON.stringify(editChanges));
+  CHANGELOG.unshift({t:nowText(),op:'edit',user:'当前用户',obj:objLabel,reason:editReason+(note?' · '+note:''),prov:editTarget.prov+' · ChangeProposal '+proposal,detail:'改 '+changes.length+' 项：'+detail,restorable:true,pending:true,targetId:editTarget.id,changes:changeSnapshot});
   if(n.type==='prop'&&editChanges['__single__']){n.value=editChanges['__single__'].new;}
   else if(n.type==='inst'&&n.props){
     Object.entries(editChanges).forEach(([pk,c])=>{const p=n.props.find(x=>x.k===pk);if(p)p.v=c.new;});
   }
-  alert(`已修改：${editTarget.label}\n改因：${editReason}\n改动 ${changes.length} 项，旧值已留痕进变更记录可回滚。`);
-  closeEdit(); renderDetail(editTarget.id);
+  n.el?.classList.add('pending-change');closeEdit(); renderDetail(editTarget.id);showGraphOperation('修改 Proposal 已创建','工作副本已预览 '+changes.length+' 项修改；旧值与修改依据已留痕。',proposal);cognitiveNotice('修改已进入发布门禁。',{tone:'good'});
   if($('#view-changelog').classList.contains('active'))renderChangelog();
 }
 function openRebuild(){$('#rebuildInput').value='';$('#rebuildConfirm').disabled=true;$('#rebuildMask').classList.add('open');}
 function closeRebuild(){$('#rebuildMask').classList.remove('open');}
-function confirmRebuild(){CHANGELOG.unshift({t:new Date().toLocaleString('zh-CN',{hour12:false}).replace(/\//g,'-'),op:'rebuild',user:'当前用户',obj:'全图重建(4217节点/8963边)',reason:'schema 大改 · L2保留 · 旧图归档快照',prov:'归档快照 snap_'+Date.now(),restorable:false});alert('已启动全清重建：L3 实例归档，L2 schema 保留，等待重跑入图任务。');closeRebuild();if($('#view-changelog').classList.contains('active'))renderChangelog();}
+function confirmRebuild(){var proposal='cp-rebuild-'+Date.now().toString(36);CHANGELOG.unshift({t:nowText(),op:'rebuild',user:'当前用户',obj:'全图重建(4217节点/8963边)',reason:'Schema 大改 · KOS 定义保留 · 当前事实归档',prov:'ChangeProposal '+proposal,restorable:false,pending:true});showGraphOperation('重建 Proposal 已创建','正在计算 Pipeline 依赖、归档策略和预计停机窗口；当前 Snapshot 未改变。',proposal);closeRebuild();if($('#view-changelog').classList.contains('active'))renderChangelog();cognitiveNotice('重建影响分析已进入关联知识项目的当前 Release。',{tone:'good'})}
 function initEntitiesView(){
   EV._inited = true;
   initEntityTypeTabs();
@@ -1284,7 +1318,7 @@ function renderEntitiesView(){
 
   const defs = LV_TYPE_DEFS();
   const def = defs[EV.activeType];
-  if(!def){ scroll.innerHTML='<div class="lv-empty"><b>无类型</b>本体未定义任何对象类型</div>'; return; }
+  if(!def){ scroll.innerHTML='<div class="lv-empty"><b>无类型</b>企业本体 尚未定义对象类型</div>'; return; }
   let insts = def.instances||[];
   if(q) insts = insts.filter(n=>{
     const text=[n.label,n.full,n.eType,(n.props||[]).map(p=>p.v).join(' ')].filter(Boolean).join(' ').toLowerCase();
@@ -1318,7 +1352,7 @@ function renderEntitiesView(){
   scroll.innerHTML = '<table class="lv-table" data-contract="GET /api/cognitive/instances?entity_type='+esc(EV.activeType)+'&q&page&page_size" data-phase="1">'
     +'<thead><tr><th></th><th>实例 ID</th><th>名称</th><th>类型</th><th>健康度</th><th>关系 / 质量</th><th>出处</th><th style="width:64px">定位</th></tr></thead>'
     +'<tbody>'+rows+'</tbody></table>'
-    +'<div class="lv-note"><b>对象视图：</b>本体实例的真实数据，与图谱节点同源同构（图谱节点 = 这里的行）。<br><b>查看属性与关系：</b>点行展开。需要看结构时点行尾「↗ 定位」跳到图谱视图高亮该实例。</div>';
+    +'<div class="lv-note"><b>对象视图：</b>KOS 对象实例的事实数据，与图谱节点同源同构（图谱节点 = 这里的行）。<br><b>查看属性与关系：</b>点行展开。需要看结构时点行尾「↗ 定位」跳到图谱视图高亮该实例。</div>';
 }
 function renderInstDetail(n,rels){
   const props = TIME_STATE.visible?activePropsForNode(n,TIME_STATE.date):(n.props||[]);
@@ -1354,7 +1388,7 @@ function renderRelationsView(){
     +'<thead><tr><th>From</th><th>关系类型</th><th>To</th><th>生效区间</th><th style="width:64px">定位</th></tr></thead><tbody>'
     +rels.map(r=>'<tr><td><div class="lv-name">'+esc(r.from)+'</div><div class="lv-src">'+esc(r.fromType)+'</div></td><td><span class="lv-rel-type">'+esc(r.type)+'</span></td><td><div class="lv-name">'+esc(r.to)+'</div><div class="lv-src">'+esc(r.toType)+'</div></td><td><span class="lv-rel-range'+(r.effective?'':' lv-rel-stale')+'">'+r.from+' → '+r.to+(r.timeline?' · timeline':'')+(r.effective?'':' · 已失效')+'</span></td><td><button class="lv-locate" onclick="locateInGraph(\''+r.fromId+'\')" title="在图谱中定位 From 端">↗ From</button></td></tr>').join('')
     +'</tbody></table>'
-    +'<div class="lv-note"><b>关系列表视图：</b>本体实例间关系的真实数据，与图谱连线一一对应。<br><b>筛选：</b>上方按关系类型切换；勾「只看当前生效」隐藏已过时关系。需要看结构点行尾「↗ From」跳到图谱视图定位该关系起点。</div>';
+    +'<div class="lv-note"><b>关系列表视图：</b>KOS 实例间关系事实，与图谱连线一一对应。<br><b>筛选：</b>上方按关系类型切换；勾「只看当前生效」隐藏已过时关系。需要看结构点行尾「↗ From」跳到图谱视图定位该关系起点。</div>';
 }
 function toggleRelActive(){
   RV.onlyActive=!RV.onlyActive;
@@ -1367,6 +1401,8 @@ function toggleEntityRow(id){
 }
 
 init();
+const initialFactView=new URLSearchParams(location.search).get('view');
+if(['graph','entities','relations','changelog'].includes(initialFactView))switchView(initialFactView);
 </script>
 </body>
 </html>

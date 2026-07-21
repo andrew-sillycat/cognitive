@@ -35,6 +35,7 @@ func (s *RegistryStore) Get(_ context.Context, id string) (*registry.Entity, err
 func (s *RegistryStore) Put(_ context.Context, entity *registry.Entity) error {
 	s.mu.Lock()
 	defer s.mu.Unlock()
+	entity.NormalizeFeatureStorage()
 	s.entities[entity.ID] = entity
 	return nil
 }

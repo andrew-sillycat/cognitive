@@ -38,6 +38,9 @@ func TestLogicEvaluatorAdapter_Calculation(t *testing.T) {
 	if got := out["Equipment.remaining_life"]; got != "6800" {
 		t.Errorf("remaining_life = %v, want 6800", got)
 	}
+	if got, want := out["_intent_revision"], schema.LogicIntentRevision("计算设备剩余可用小时"); got != want {
+		t.Errorf("_intent_revision = %v, want %q", got, want)
+	}
 }
 
 func TestLogicEvaluatorAdapter_CalculationGated(t *testing.T) {

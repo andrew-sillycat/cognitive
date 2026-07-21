@@ -32,6 +32,7 @@ type solutionManifestDocument struct {
 		ID      string `yaml:"id"`
 		Name    string `yaml:"name"`
 		Version string `yaml:"version"`
+		Status  string `yaml:"status"`
 		Summary string `yaml:"summary"`
 	} `yaml:"metadata"`
 	Spec struct {
@@ -79,6 +80,16 @@ type solutionAssetEnvelope struct {
 	Kind string `yaml:"kind"`
 }
 
+type solutionSemanticContract struct {
+	Metadata struct {
+		ID      string `yaml:"id"`
+		Version string `yaml:"version"`
+	} `yaml:"metadata"`
+	Spec struct {
+		Exports schema.DomainExportsDef `yaml:"exports"`
+	} `yaml:"spec"`
+}
+
 type solutionObjectCatalog struct {
 	Spec struct {
 		Definitions []solutionObjectDefinition `yaml:"definitions"`
@@ -86,20 +97,35 @@ type solutionObjectCatalog struct {
 }
 
 type solutionObjectDefinition struct {
-	ID            string              `yaml:"id"`
-	Name          string              `yaml:"name"`
-	AggregateRole string              `yaml:"aggregate_role"`
-	Description   string              `yaml:"description"`
-	Identity      []string            `yaml:"identity"`
-	Attributes    []solutionAttribute `yaml:"attributes"`
-	Invariants    []string            `yaml:"invariants"`
+	ID            string                 `yaml:"id"`
+	Name          string                 `yaml:"name"`
+	AggregateRole string                 `yaml:"aggregate_role"`
+	Description   string                 `yaml:"description"`
+	Identity      []string               `yaml:"identity"`
+	Attributes    []solutionAttribute    `yaml:"attributes"`
+	Invariants    []string               `yaml:"invariants"`
+	ObjectViews   []schema.ObjectViewDef `yaml:"object_views,omitempty"`
+	Projections   []schema.ProjectionDef `yaml:"projections,omitempty"`
 }
 
 type solutionAttribute struct {
-	Name        string `yaml:"name"`
-	Type        string `yaml:"type"`
-	Required    bool   `yaml:"required"`
-	Description string `yaml:"description"`
+	Name        string                 `yaml:"name"`
+	Type        string                 `yaml:"type"`
+	Required    bool                   `yaml:"required"`
+	Description string                 `yaml:"description"`
+	Carrier     string                 `yaml:"carrier,omitempty"`
+	Shape       string                 `yaml:"shape,omitempty"`
+	Modality    string                 `yaml:"modality,omitempty"`
+	Cardinality string                 `yaml:"cardinality,omitempty"`
+	Temporality schema.TemporalityDef  `yaml:"temporality,omitempty"`
+	BindingRef  string                 `yaml:"binding_ref,omitempty"`
+	Projections []schema.ProjectionDef `yaml:"projections,omitempty"`
+}
+
+type solutionStorageBindingCatalog struct {
+	Spec struct {
+		Definitions []schema.StorageBindingDef `yaml:"definitions"`
+	} `yaml:"spec"`
 }
 
 type solutionRelationCatalog struct {
@@ -109,15 +135,16 @@ type solutionRelationCatalog struct {
 }
 
 type solutionRelationDefinition struct {
-	ID            string   `yaml:"id"`
-	Name          string   `yaml:"name"`
-	From          string   `yaml:"from"`
-	To            string   `yaml:"to"`
-	Cardinality   string   `yaml:"cardinality"`
-	Semantics     string   `yaml:"semantics"`
-	RelationType  string   `yaml:"relation_type"`
-	RelationTypes []string `yaml:"relation_types"`
-	Invariants    []string `yaml:"invariants"`
+	ID            string                 `yaml:"id"`
+	Name          string                 `yaml:"name"`
+	From          string                 `yaml:"from"`
+	To            string                 `yaml:"to"`
+	Cardinality   string                 `yaml:"cardinality"`
+	Semantics     string                 `yaml:"semantics"`
+	RelationType  string                 `yaml:"relation_type"`
+	RelationTypes []string               `yaml:"relation_types"`
+	Invariants    []string               `yaml:"invariants"`
+	Projections   []schema.ProjectionDef `yaml:"projections,omitempty"`
 }
 
 type solutionLogicCatalog struct {
@@ -127,13 +154,40 @@ type solutionLogicCatalog struct {
 }
 
 type solutionLogicDefinition struct {
-	ID             string   `yaml:"id"`
-	Name           string   `yaml:"name"`
-	Version        string   `yaml:"version"`
-	Status         string   `yaml:"status"`
-	Implementation string   `yaml:"implementation"`
-	Expression     string   `yaml:"expression"`
-	Guards         []string `yaml:"guards"`
+	ID             string              `yaml:"id"`
+	Name           string              `yaml:"name"`
+	Version        string              `yaml:"version"`
+	Status         string              `yaml:"status"`
+	Implementation string              `yaml:"implementation"`
+	Expression     string              `yaml:"expression"`
+	Inputs         []solutionLogicPort `yaml:"inputs"`
+	Input          any                 `yaml:"input"`
+	Output         map[string]any      `yaml:"output"`
+	Outputs        []any               `yaml:"outputs"`
+	Outcomes       []map[string]any    `yaml:"outcomes"`
+	Guards         []string            `yaml:"guards"`
+}
+
+type solutionLogicPort struct {
+	Name        string `yaml:"name"`
+	Type        string `yaml:"type"`
+	Unit        string `yaml:"unit"`
+	Required    *bool  `yaml:"required"`
+	Description string `yaml:"description"`
+}
+
+type solutionPolicyCatalog struct {
+	Spec struct {
+		Definitions []solutionPolicyDefinition `yaml:"definitions"`
+	} `yaml:"spec"`
+}
+
+type solutionPolicyDefinition struct {
+	ID      string   `yaml:"id"`
+	Name    string   `yaml:"name"`
+	Version string   `yaml:"version"`
+	Status  string   `yaml:"status"`
+	Rules   []string `yaml:"rules"`
 }
 
 type solutionActionCatalog struct {
@@ -240,6 +294,10 @@ func LoadSolution(rootPath string) (*LoadedSolution, error) {
 	model := &schema.OntologyModel{
 		Version: manifest.Metadata.Version, Domain: slugify(manifest.Metadata.ID), Description: manifest.Metadata.Summary,
 		EntityTypes: map[string]schema.EntityTypeDef{},
+		Source: &schema.ModelSourceDef{
+			Kind: "solution", SolutionID: manifest.Metadata.ID, SolutionName: manifest.Metadata.Name,
+			SolutionVersion: manifest.Metadata.Version, SolutionStatus: manifest.Metadata.Status,
+		},
 	}
 	tracked := []string{manifestPath, lockPath}
 	hash := sha256.New()
@@ -278,9 +336,20 @@ func LoadSolution(rootPath string) (*LoadedSolution, error) {
 		if err != nil {
 			return nil, err
 		}
+		contract, err := readSolutionSemanticContract(assets)
+		if err != nil {
+			return nil, fmt.Errorf("domain %s: %w", declared.Ref, err)
+		}
+		if contract.Metadata.Version != release.Metadata.Version {
+			return nil, fmt.Errorf("domain %s contract version %s does not match release %s", declared.Ref, contract.Metadata.Version, release.Metadata.Version)
+		}
 		domainKey := slugify(strings.TrimPrefix(declared.Ref, "domain://"))
 		domainLabel := readSolutionDomainLabel(releasePath, domainKey)
 		model.CognitiveDomains = append(model.CognitiveDomains, schema.CognitiveDomainDef{Key: domainKey, Label: domainLabel})
+		model.Source.DomainReleases = append(model.Source.DomainReleases, schema.DomainReleaseDef{
+			Ref: declared.Ref, Domain: domainKey, Version: release.Metadata.Version, Status: release.Metadata.Status,
+			Contract: contract.Metadata.ID, Digest: digest, Exports: contract.Spec.Exports,
+		})
 		if err := compileSolutionDomain(model, domainKey, assets); err != nil {
 			return nil, fmt.Errorf("compile %s@%s: %w", declared.Ref, declared.Version, err)
 		}
@@ -305,9 +374,10 @@ func LoadSolution(rootPath string) (*LoadedSolution, error) {
 	}
 	sort.Strings(tracked)
 	tracked = uniqueSolutionPaths(catalogRoot, tracked)
+	model.Source.ContentHash = hex.EncodeToString(hash.Sum(nil))
 	return &LoadedSolution{
 		RootPath: root, SolutionID: manifest.Metadata.ID, Version: manifest.Metadata.Version, Model: model,
-		ContentHash: hex.EncodeToString(hash.Sum(nil)), Files: tracked,
+		ContentHash: model.Source.ContentHash, Files: tracked,
 	}, nil
 }
 
@@ -397,8 +467,14 @@ func compileSolutionDomain(model *schema.OntologyModel, domainKey string, assets
 				if len(relation.Invariants) > 0 {
 					description += "；约束：" + strings.Join(relation.Invariants, "；")
 				}
-				model.Relations = append(model.Relations, schema.RelationDef{Type: relation.ID, Alias: alias, Description: description, SourceEntity: relation.From, TargetEntity: relation.To, Cardinality: relation.Cardinality, Direction: "directed", Discovery: schema.RelationDiscovery{Mode: "explicit"}})
+				model.Relations = append(model.Relations, schema.RelationDef{Type: relation.ID, Alias: alias, Description: description, SourceEntity: relation.From, TargetEntity: relation.To, Cardinality: relation.Cardinality, Direction: "directed", Discovery: schema.RelationDiscovery{Mode: "explicit"}, Projections: relation.Projections})
 			}
+		case "StorageBindingCatalog":
+			var catalog solutionStorageBindingCatalog
+			if err := yaml.Unmarshal(asset.Data, &catalog); err != nil {
+				return fmt.Errorf("parse %s: %w", asset.Path, err)
+			}
+			model.StorageBindings = append(model.StorageBindings, catalog.Spec.Definitions...)
 		case "LogicCatalog":
 			var catalog solutionLogicCatalog
 			if err := yaml.Unmarshal(asset.Data, &catalog); err != nil {
@@ -409,12 +485,37 @@ func compileSolutionDomain(model *schema.OntologyModel, domainKey string, assets
 				if !ok || binding.AppliesTo == "" || binding.Intent == "" || binding.LogicType == "" || binding.Resolution == "" {
 					return fmt.Errorf("logic %q lacks a complete OntologyProjection binding", logic.ID)
 				}
+				inputs := compileSolutionLogicInputs(logic)
+				output := compileSolutionLogicOutput(logic)
+				reads := make([]string, 0, len(inputs))
+				for _, input := range inputs {
+					reads = append(reads, input.Name)
+				}
+				writes := []string{}
+				if output != nil && output.Name != "" {
+					writes = append(writes, output.Name)
+				}
 				model.Logic = append(model.Logic, schema.LogicDef{
-					ID: logic.ID, Name: logic.Name, Description: strings.Join(logic.Guards, "；"), Intent: binding.Intent, LogicType: binding.LogicType,
+					ID: logic.ID, Name: logic.Name, Version: logic.Version, Status: logic.Status, Description: strings.Join(logic.Guards, "；"), Intent: binding.Intent, LogicType: binding.LogicType,
 					Supply:     schema.SupplyDef{Kind: schema.SupplyDeclared, Descriptor: map[string]string{"domain": domainKey, "version": logic.Version, "status": logic.Status}},
 					Resolution: schema.ResolutionDef{Kind: binding.Resolution}, Expression: logic.Expression, AppliesTo: binding.AppliesTo,
+					Implementation: logic.Implementation, Inputs: inputs, Output: output, Reads: reads, Writes: writes,
 					Scope: &schema.LogicScopeDef{Domain: domainKey}, Strength: schema.StrengthFirm, OnConflict: schema.ConflictRequireHumanReview,
 					Evidence: &schema.LogicEvidenceDef{Required: true, SourceSpanRequired: true},
+				})
+			}
+		case "PolicyCatalog":
+			var catalog solutionPolicyCatalog
+			if err := yaml.Unmarshal(asset.Data, &catalog); err != nil {
+				return fmt.Errorf("parse %s: %w", asset.Path, err)
+			}
+			for _, policy := range catalog.Spec.Definitions {
+				if policy.ID == "" || policy.Name == "" || len(policy.Rules) == 0 {
+					return fmt.Errorf("policy requires id, name and rules")
+				}
+				model.Policies = append(model.Policies, schema.PolicyDef{
+					ID: policy.ID, Name: policy.Name, Version: policy.Version, Status: policy.Status,
+					Domain: domainKey, Rules: policy.Rules,
 				})
 			}
 		case "ActionCatalog":
@@ -436,13 +537,13 @@ func compileSolutionDomain(model *schema.OntologyModel, domainKey string, assets
 					io.Input = &schema.ActionIOPort{Type: "object", SchemaRef: action.Input}
 				}
 				model.Actions = append(model.Actions, schema.ActionDef{
-					ID: action.ID, Name: action.Name, Alias: action.Name, Description: strings.Join(action.Forbidden, "；"),
+					ID: action.ID, Name: action.Name, Version: action.Version, Status: "active", Domain: domainKey, Alias: action.Name, Description: strings.Join(action.Forbidden, "；"),
 					SkillRef: schema.SkillRefDef{SkillID: action.ID, RuntimeOwner: binding.RuntimeOwner}, TargetEntity: binding.TargetEntity,
 					Preconditions: action.Preconditions, Effects: effects, Governance: schema.ActionGovernance{RequiresApproval: true, AuditLevel: "full"},
 					Instruction: strings.Join(action.Effects, "\n"), IO: io,
 				})
 			}
-		case "ObjectCatalog", "SemanticContract", "IndicatorSet", "IndicatorSetEdition", "PolicyCatalog", "OntologyProjection":
+		case "ObjectCatalog", "SemanticContract", "IndicatorSet", "IndicatorSetEdition", "OntologyProjection":
 			// These assets remain first-class solution content. They either govern
 			// the projection or are consumed by solution/runtime services rather
 			// than OntologyModel itself.
@@ -451,6 +552,72 @@ func compileSolutionDomain(model *schema.OntologyModel, domainKey string, assets
 		}
 	}
 	return nil
+}
+
+func compileSolutionLogicInputs(logic solutionLogicDefinition) []schema.LogicPortDef {
+	inputs := make([]schema.LogicPortDef, 0, len(logic.Inputs))
+	for _, input := range logic.Inputs {
+		if input.Name == "" {
+			continue
+		}
+		required := true
+		if input.Required != nil {
+			required = *input.Required
+		}
+		inputs = append(inputs, schema.LogicPortDef{
+			Name: input.Name, Type: solutionPortType(input.Type, input.Unit), Unit: input.Unit,
+			Required: required, Description: input.Description,
+		})
+	}
+	if len(inputs) > 0 || logic.Input == nil {
+		return inputs
+	}
+	return compileLegacySolutionLogicInputs(logic.Input)
+}
+
+func compileLegacySolutionLogicInputs(value any) []schema.LogicPortDef {
+	switch typed := value.(type) {
+	case string:
+		return []schema.LogicPortDef{{Name: "input", Type: typed, Required: true}}
+	case []any:
+		ports := make([]schema.LogicPortDef, 0, len(typed))
+		for _, item := range typed {
+			if name, ok := item.(string); ok && name != "" {
+				ports = append(ports, schema.LogicPortDef{Name: name, Type: "string", Required: true})
+			}
+		}
+		return ports
+	default:
+		return []schema.LogicPortDef{}
+	}
+}
+
+func compileSolutionLogicOutput(logic solutionLogicDefinition) *schema.LogicPortDef {
+	if len(logic.Output) > 0 {
+		name, _ := logic.Output["name"].(string)
+		typeName, _ := logic.Output["type"].(string)
+		unit, _ := logic.Output["unit"].(string)
+		description, _ := logic.Output["description"].(string)
+		if name != "" {
+			return &schema.LogicPortDef{Name: name, Type: solutionPortType(typeName, unit), Unit: unit, Required: true, Description: description}
+		}
+	}
+	for _, output := range logic.Outputs {
+		if name, ok := output.(string); ok && name != "" {
+			return &schema.LogicPortDef{Name: name, Type: "string", Required: true}
+		}
+	}
+	return nil
+}
+
+func solutionPortType(typeName, unit string) string {
+	if typeName != "" {
+		return typeName
+	}
+	if unit != "" {
+		return "number"
+	}
+	return "string"
 }
 
 func compileSolutionObject(model *schema.OntologyModel, domainKey string, object solutionObjectDefinition, binding solutionObjectBinding, projection solutionOntologyProjection) error {
@@ -472,6 +639,9 @@ func compileSolutionObject(model *schema.OntologyModel, domainKey string, object
 		property := schema.PropertyDef{
 			Type: attribute.Type, Required: attribute.Required, Description: attribute.Description, DisplayLabel: attribute.Name,
 			Supply: schema.SupplyDef{Kind: schema.SupplyDeclared}, SemanticRole: schema.SemanticRoleNone,
+			Carrier: attribute.Carrier, Shape: attribute.Shape, Modality: attribute.Modality,
+			Cardinality: attribute.Cardinality, Temporality: attribute.Temporality,
+			BindingRef: attribute.BindingRef, Projections: attribute.Projections,
 		}
 		if strings.HasPrefix(attribute.Type, "enum:") {
 			property.Type = "string"
@@ -485,6 +655,7 @@ func compileSolutionObject(model *schema.OntologyModel, domainKey string, object
 			property.SemanticRole = schema.SemanticRoleLexical + "+" + schema.SemanticRoleEmbedding
 		}
 		property.NormalizeSemanticRole()
+		property.NormalizeFederatedFeature()
 		properties[attribute.Name] = property
 	}
 	description := object.Description
@@ -499,6 +670,7 @@ func compileSolutionObject(model *schema.OntologyModel, domainKey string, object
 		Storage:          schema.StorageDef{Primary: firstNonEmptySolution(defaults.StoragePrimary, "registry"), Attachments: defaults.Attachments},
 		ConflictStrategy: firstNonEmptySolution(defaults.ConflictStrategy, "human_review"), CognitiveDomain: domainKey,
 		LifecycleState: lifecycle, IntentVisibility: firstNonEmptySolution(binding.IntentVisibility, schema.IntentVisibilitySupporting),
+		ObjectViews: object.ObjectViews, Projections: object.Projections,
 	}
 	entity.NormalizeLifecycleState()
 	model.EntityTypes[object.ID] = entity
@@ -537,6 +709,30 @@ func readSolutionReleaseAssets(catalogRoot, releasePath string, release solution
 		assets = append(assets, loadedSolutionAsset{Path: path, Kind: envelope.Kind, Data: data})
 	}
 	return assets, nil
+}
+
+func readSolutionSemanticContract(assets []loadedSolutionAsset) (*solutionSemanticContract, error) {
+	var contract *solutionSemanticContract
+	for _, asset := range assets {
+		if asset.Kind != "SemanticContract" {
+			continue
+		}
+		if contract != nil {
+			return nil, fmt.Errorf("exactly one SemanticContract is required")
+		}
+		var parsed solutionSemanticContract
+		if err := yaml.Unmarshal(asset.Data, &parsed); err != nil {
+			return nil, fmt.Errorf("parse %s: %w", asset.Path, err)
+		}
+		if parsed.Metadata.ID == "" || parsed.Metadata.Version == "" {
+			return nil, fmt.Errorf("SemanticContract id and version are required")
+		}
+		contract = &parsed
+	}
+	if contract == nil {
+		return nil, fmt.Errorf("exactly one SemanticContract is required")
+	}
+	return contract, nil
 }
 
 func solutionDomainReleaseDigest(catalogRoot, releasePath string, release solutionDomainRelease) (string, []string, error) {

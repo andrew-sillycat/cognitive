@@ -204,6 +204,19 @@ body{min-height:100vh;background:var(--bg);background-image:radial-gradient(circ
 .alias-input:focus{outline:none;border-color:var(--graph);background:#FAF9F6;box-shadow:0 0 0 2px rgba(181,122,78,.07)}
 .alias-input::placeholder{color:var(--gap);font-weight:400;font-style:italic}
 
+/* Catalog operation summary */
+.catalog-boundary-note{margin:0 0 12px;padding:9px 11px;border:1px solid rgba(181,122,78,.14);border-radius:8px;background:rgba(181,122,78,.045);color:var(--ink-2);font-size:11px;line-height:1.6}
+.catalog-ops-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.catalog-op-card{border:1px solid var(--line);border-radius:10px;background:#fff;padding:12px;min-height:112px}
+.catalog-op-label{display:block;margin-bottom:7px;font-size:10px;font-weight:800;color:var(--ink-3);text-transform:uppercase;letter-spacing:.04em}
+.catalog-op-value{display:block;font-size:13px;font-weight:850;color:var(--ink);line-height:1.4}
+.catalog-op-card.warn .catalog-op-value{color:var(--gap)}
+.catalog-op-note{display:block;margin-top:8px;color:var(--ink-3);font-size:10px;line-height:1.55}
+.catalog-op-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:2px}
+.catalog-op-link{display:inline-flex;align-items:center;gap:5px;padding:6px 9px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--graph);font-size:10px;font-weight:800;text-decoration:none}
+.catalog-op-link:hover{border-color:rgba(181,122,78,.35);background:rgba(181,122,78,.05)}
+@media(max-width:980px){.catalog-ops-grid{grid-template-columns:1fr}}
+
 /* Enhanced field sub-table */
 .field-sub-table td.sample-cell{font-family:'SF Mono',Menlo,monospace;font-size:10px;color:var(--blue);max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .field-syn-chips{display:flex;gap:4px;flex-wrap:wrap}
@@ -378,11 +391,14 @@ body:has(.local-nav) main{margin-left:300px!important}
 .ws-exit .ws-exit-txt{flex:1;line-height:1.3}
 .ws-exit .ws-exit-sub{display:block;font-size:9px;color:#8A847C;font-weight:600;margin-top:1px}
 </style>
+<style>
+.quality-lineage-panel{margin:0 0 14px;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}.quality-lineage-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 11px;border-bottom:1px solid var(--line);background:#faf9f7}.quality-lineage-head b{font-size:11px}.quality-lineage-head span{color:var(--faint);font-size:9px}.quality-lineage-row{display:grid;grid-template-columns:minmax(180px,1.1fr) minmax(210px,1fr) minmax(260px,1.4fr) auto;gap:10px;align-items:center;padding:10px 11px;border-top:1px solid #eee9e3}.quality-lineage-row:first-of-type{border-top:0}.ql-dataset b,.ql-quality b,.ql-lineage b{display:block;font-size:10px}.ql-dataset span,.ql-quality span,.ql-lineage span{display:block;margin-top:3px;color:var(--faint);font-size:8px;line-height:1.4}.ql-quality.good b{color:#55745f}.ql-quality.warn b{color:#a66a2e}.ql-actions{display:flex;gap:5px}.ql-actions button{padding:5px 7px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--muted);font-size:8px;font-weight:850}@media(max-width:1000px){.quality-lineage-row{grid-template-columns:1fr 1fr}.ql-actions{grid-column:1/-1}}
+</style>
 <link rel="stylesheet" href="cognitive-nav.css">
 <script src="cognitive-nav.js" defer></script>
 <link rel="stylesheet" href="ux-authenticity-guard.css">
 </head>
-<body class="ux-context-pending" data-ux-label="Data Catalog Revision" data-ux-required="registry_snapshot_id,catalog_revision" data-ux-fixture="data-catalog-demo" data-ux-direct-copy="数据目录必须绑定 Data Source Registry Snapshot 与 Catalog Revision。直接打开页面时不会预装数据集、字段、质量分、负责人或使用统计。" data-ux-fixture-copy="数据集、字段、质量、负责人、血缘和使用统计均为合成交互样例；页面动作不修改数据目录。" data-ux-return-href="metadata-base.html" data-ux-return-label="返回数据供给">
+<body class="ux-context-pending" data-ux-label="Data Catalog Revision" data-ux-required="registry_snapshot_id,catalog_revision" data-ux-fixture="data-catalog-demo" data-ux-direct-copy="数据目录必须绑定 Data Source Registry Snapshot 与 Catalog Revision。直接打开页面时不会预装数据集、负责人、质量结果、血缘或使用统计；字段画像、同义词和分类推荐在元数据中心查看。" data-ux-fixture-copy="数据集、质量、负责人、血缘和使用关系均为合成交互样例；页面动作不修改数据目录。" data-ux-return-href="metadata-base.html" data-ux-return-label="返回数据供给">
 
 <aside class="g-sidebar">
   <div class="brand">
@@ -403,7 +419,7 @@ body:has(.local-nav) main{margin-left:300px!important}
     <div class="g-section"><span class="g-section-label">知识应用</span></div>
     <a class="g-item" href="object-view.html"><span class="g-icon">▤</span>对象视图</a>
     <a class="g-item" href="ai-exhibition-hall.html"><span class="g-icon">💬</span>AI 洞察</a>
-    <a class="g-item" href="ai-workbench.html"><span class="g-icon">✦</span>AI 建模</a>
+    <a class="g-item" href="ai-workbench.html"><span class="g-icon">✦</span>知识发现</a>
     <a class="g-item" href="capability-orchestration.html"><span class="g-icon">🔗</span>行动设计</a>
   
   </nav>
@@ -411,13 +427,16 @@ body:has(.local-nav) main{margin-left:300px!important}
   <a class="ws-exit" href="task-workspace.html"><span class="ws-exit-ico">⇄</span><span class="ws-exit-txt">切换到 Workspace<span class="ws-exit-sub">终端用户工作台</span></span></a>
 </aside>
 
-<div class="main">
+<div class="main cn-data-page">
+  <div class="cn-sample-ribbon"><b>可编辑样例</b><span>以下数据集、质量、负责人、血缘与使用关系用于体验目录治理；字段画像与同义词请进入元数据中心。</span><code>data catalog · demo</code></div>
   <div class="page-header">
     <div>
-      <h1>数据目录</h1>
-      <p>同一批元资产，三种浏览维度——来源、分类、技术图谱。切换视角不换数据，换组织方式。</p>
+      <h1>数据目录与血缘</h1>
+      <p>从来源、负责人、质量状态和血缘拓扑查看已治理数据集；Schema、字段画像、样本特征和同义词由元数据中心负责。</p>
     </div>
   </div>
+
+  <section class="quality-lineage-panel" aria-label="数据质量与血缘概况"><header class="quality-lineage-head"><b>数据集质量与血缘</b><span>质量结果和血缘必须绑定 Catalog Revision，不从业务名称推断</span></header><article class="quality-lineage-row"><div class="ql-dataset"><b>月度经济运行文档</b><span>Owner · 经济分析组 · OBS / monthly</span></div><div class="ql-quality warn"><b>3 项通过 · 1 项待处理</b><span>新鲜度正常；67 页扫描件缺少 OCR 抽取结果</span></div><div class="ql-lineage"><b>OBS → Catalog Revision → 文档 Pipeline</b><span>下游：经济运行监测知识项目、经济运行分析方案</span></div><div class="ql-actions"><button onclick="switchView('source')">查看质量</button><button onclick="switchView('topology')">查看血缘</button></div></article><article class="quality-lineage-row"><div class="ql-dataset"><b>指标事实库</b><span>Owner · 数据管理员 · PostgreSQL</span></div><div class="ql-quality good"><b>完整性、唯一性、口径引用通过</b><span>受控写入；DefinitionVersion 必填</span></div><div class="ql-lineage"><b>确认候选 → Fact Submission → 指标事实</b><span>下游：指标 API、MCP、数字推演</span></div><div class="ql-actions"><button onclick="switchView('source')">查看质量</button><button onclick="switchView('topology')">查看血缘</button></div></article><article class="quality-lineage-row"><div class="ql-dataset"><b>企业月度上报数据</b><span>Owner · 客户数据负责人 · 客户专库</span></div><div class="ql-quality warn"><b>用途授权待审批</b><span>Schema 已扫描；企业明细不得进入公共样例</span></div><div class="ql-lineage"><b>客户视图 → 行列权限 → 聚合投影</b><span>下游：规则计算；禁止直接外发</span></div><div class="ql-actions"><button onclick="switchView('source')">查看质量</button><button onclick="switchView('topology')">查看血缘</button></div></article></section>
 
   <div class="cat-prism" id="catPrism">
     <div class="prism-ray r-src active"></div>
@@ -427,7 +446,7 @@ body:has(.local-nav) main{margin-left:300px!important}
   <div class="view-tabs">
     <button class="vtab active" data-view="source" onclick="switchView('source')">来源视角<span class="vsub">从哪来</span></button>
     <button class="vtab" data-view="category" onclick="switchView('category')">分类视角<span class="vsub">是什么</span></button>
-    <button class="vtab" data-view="topology" onclick="switchView('topology')">图谱视角<span class="vsub">怎么连</span></button>
+    <button class="vtab" data-view="topology" onclick="switchView('topology')">血缘视角<span class="vsub">怎么连</span></button>
   </div>
 
   <!-- View-aware filter -->
@@ -437,7 +456,7 @@ body:has(.local-nav) main{margin-left:300px!important}
   <div class="gap-row" id="gapRow">
     <span class="gap-label">治理缺口</span>
     <button class="gpill g-pending" data-gap="pending" onclick="toggleGapFilter('pending')"><span class="gdot"></span>待命名 <b id="gapPending">0</b></button>
-    <button class="gpill g-unmapped" data-gap="unmapped" onclick="toggleGapFilter('unmapped')"><span class="gdot"></span>未映射字段 <b id="gapUnmapped">0</b></button>
+    <button class="gpill g-unmapped" data-gap="unmapped" onclick="toggleGapFilter('unmapped')"><span class="gdot"></span>覆盖缺口 <b id="gapUnmapped">0</b></button>
     <button class="gpill g-unnamed" data-gap="unnamed" onclick="toggleGapFilter('unnamed')"><span class="gdot"></span>无业务名 <b id="gapUnnamed">0</b></button>
     <button class="gpill-clear" id="gapClear" style="display:none" onclick="clearGapFilter()">清除过滤</button>
   </div>
@@ -454,34 +473,19 @@ body:has(.local-nav) main{margin-left:300px!important}
   <div id="topoGraph" class="topo-graph" style="display:none">
     <canvas id="topoCanvas"></canvas>
     <div class="topo-legend">
-      <span class="tl-item"><span class="tl-dot tl-domain"></span>分类</span>
-      <span class="tl-item"><span class="tl-dot tl-src"></span>实体</span>
+      <span class="tl-item"><span class="tl-dot tl-domain"></span>来源类型</span>
+      <span class="tl-item"><span class="tl-dot tl-src"></span>数据集</span>
       <span class="tl-item"><span class="tl-dot tl-unmapped"></span>未命名</span>
-      <span class="tl-item"><span class="tl-synline"></span>同义词</span>
-      <label class="tl-toggle"><input type="checkbox" id="topoShowFields" onchange="toggleFields()">显示字段</label>
     </div>
-    <div class="topo-info" id="topoInfo">点击节点查看详情 · 拖拽节点调整位置</div>
+    <div class="topo-info" id="topoInfo">点击节点查看数据集质量与血缘 · 拖拽节点调整位置</div>
   </div>
 
   <!-- Coverage bar -->
   <div class="coverage" id="coverageBar"></div>
 </div>
 
-  <!-- Tab: 同义词 -->
-  <div class="tab-panel" id="tab-synonym">
-    <div class="sub-tabs">
-      <span class="sub-tab active" onclick="switchSubTab('table-syn',this)">表同义词</span>
-      <span class="sub-tab" onclick="switchSubTab('field-syn',this)">字段同义词</span>
-    </div>
-    <div class="sub-panel active" id="sub-table-syn">
-      <div class="syn-grid" id="synGridTable"></div>
-    </div>
-    <div class="sub-panel" id="sub-field-syn">
-      <div class="syn-grid" id="synGridField"></div>
-    </div>
-  </div>
-
 <script>
+function dataCatalogNotice(message){let node=document.getElementById('dataCatalogToast');if(!node){node=document.createElement('div');node.id='dataCatalogToast';node.style.cssText='position:fixed;right:20px;bottom:20px;z-index:2600;padding:10px 13px;border:1px solid #d8dfe2;border-radius:9px;background:#fff;color:#3f5965;font-size:10px;font-weight:800;box-shadow:0 14px 36px rgba(44,61,68,.16)';document.body.append(node)}node.textContent=message;node.hidden=false;clearTimeout(window.__dataCatalogToast);window.__dataCatalogToast=setTimeout(()=>node.hidden=true,2500)}
 /* ── Data ── */
 const ENTITIES = [
   /* ── 数据表 ── */
@@ -675,7 +679,7 @@ function renderEntities() {
       return g && g.entities.includes(e.id);
     }) : ENTITIES;
   } else if (currentView === 'topology') {
-    const groups = getOntologyGroups();
+    const groups = getLineageGroups();
     list = viewFilter ? ENTITIES.filter(e => {
       const g = groups.find(g => g.key === viewFilter);
       return g && g.entities.includes(e.id);
@@ -755,8 +759,8 @@ function renderCategoryTreeNodes(listIds) {
 }
 
 function renderTopologyTreeNodes(listIds) {
-  /* Build: 本体对象 → 实体 */
-  const groups = getOntologyGroups().filter(g => g.entities.some(id => listIds.has(id)));
+  /* Build: 来源类型 → 数据集 */
+  const groups = getLineageGroups().filter(g => g.entities.some(id => listIds.has(id)));
   if (!groups.length) return '<div style="padding:20px;color:var(--ink-3);font-size:12px;text-align:center">无匹配实体</div>';
 
   return '<ul class="ctree">' + groups.map(group => {
@@ -767,14 +771,14 @@ function renderTopologyTreeNodes(listIds) {
     const mapped = allFields.filter(f => f.status === 'ok' || f.status === 'ai').length;
     const total = allFields.length;
     const pct = total ? Math.round(mapped / total * 100) : 0;
-    const statusColor = group.key === '未映射' ? 'var(--ink-3)' : (pct === 100 ? 'var(--good)' : 'var(--gap)');
+    const statusColor = pct === 100 ? 'var(--good)' : 'var(--gap)';
 
     return `<li class="ctnode expanded">
       <div class="ctnode-row">
         <span class="ct-toggle">▼</span>
         <span class="ct-icon">${group.icon}</span>
-        <span class="ct-name ${group.key !== '未映射' ? 'mono' : ''}">${group.key}</span>
-        <span class="ct-meta" style="color:${statusColor}">${total ? mapped + '/' + total : entities.length + '实体'}</span>
+        <span class="ct-name">${group.key}</span>
+        <span class="ct-meta" style="color:${statusColor}">${total ? Math.round(mapped / total * 100) + '%' : entities.length + '数据集'}</span>
       </div>
       <ul class="ct-children">${entities.map(e => entityLeafHtml(e)).join('')}</ul>
     </li>`;
@@ -807,7 +811,7 @@ function renderEntityList(list) {
       <div class="eli-raw">${icon} ${e.raw}</div>
       <div class="eli-biz${!e.biz?' empty':''}">${e.biz||'待命名...'}</div>
       <div class="eli-meta">
-        <span class="eli-fields">${e.fields} 字段</span>
+        <span class="eli-fields">${e.fields} 项结构</span>
         <div class="eli-bar"><div class="eli-bar-fill" style="width:${pct}%"></div></div>
         <span class="eli-pct">${pct}%</span>
       </div>
@@ -829,7 +833,7 @@ function selectEntity(id) {
   const statusBadge = e.pending
     ? `<span class="fbadge ai">待命名</span>`
     : `<span class="fbadge ok">已命名</span>`;
-  const mappedBadge = `<span class="fbadge${pct>=80?' ok':pct>0?' ai':' none'}">${e.mapped}/${e.fields} 字段已映射</span>`;
+  const mappedBadge = `<span class="fbadge${pct>=80?' ok':pct>0?' ai':' none'}">${e.mapped}/${e.fields} 目录覆盖</span>`;
   const srcTypeLabel = {db:'数据库', api:'API', file:'文件', mq:'消息队列', upload:'本地上传'}[e.srcType] || e.srcType;
   const srcTypeIcon = TYPE_ICON[e.srcType] || '◈';
 
@@ -848,8 +852,8 @@ function selectEntity(id) {
       <div class="eti-item"><span class="eti-label">数据源</span><span class="eti-value">${srcTypeIcon} ${e.src}</span></div>
       <div class="eti-item"><span class="eti-label">来源类型</span><span class="eti-value">${srcTypeLabel}</span></div>
       <div class="eti-item"><span class="eti-label">原始表名</span><span class="eti-value mono">${e.raw}</span></div>
-      <div class="eti-item"><span class="eti-label">字段数</span><span class="eti-value">${e.fields}</span></div>
-      <div class="eti-item"><span class="eti-label">已映射</span><span class="eti-value">${e.mapped} (${pct}%)</span></div>
+      <div class="eti-item"><span class="eti-label">结构规模</span><span class="eti-value">${e.fields} 项</span></div>
+      <div class="eti-item"><span class="eti-label">目录覆盖</span><span class="eti-value">${e.mapped}/${e.fields} (${pct}%)</span></div>
       <div class="eti-item"><span class="eti-label">业务别名</span><span class="eti-value">${(e.aliases||[]).join('、') || '—'}</span></div>
     </div>
     ${renderFieldSub(e)}`;
@@ -871,8 +875,31 @@ function handleBizNameDetail(input) {
 
 function renderFieldSub(e) {
   const eid = e.id;
-  const previewHtml = renderPreview(e);
-  const profileHtml = renderProfile(e);
+  const unmapped = (e.fieldList||[]).filter(f=>f.status==='none').length;
+  const aiMapped = (e.fieldList||[]).filter(f=>f.status==='ai').length;
+  const pct = e.fields ? Math.round(e.mapped/e.fields*100) : 0;
+  const qualityWarn = e.pending || unmapped > 0;
+  const qualityTitle = e.pending ? '待命名 · 不可发布' : (unmapped ? `覆盖缺口 ${unmapped} 项` : '目录质量通过');
+  const qualityNote = e.pending
+    ? '数据集还没有业务名称，不能进入正式血缘和消费授权。'
+    : unmapped
+      ? `${e.mapped}/${e.fields} 项纳入目录覆盖，${aiMapped} 项来自 AI 建议；字段级处理在元数据中心完成。`
+      : '负责人、目录覆盖、Catalog Revision 和基础质量门禁已具备。';
+  const lineageMap = {
+    db:'数据库源 → Catalog Revision → 数据服务',
+    api:'API Gateway → Catalog Revision → 业务应用',
+    file:'文件仓库 → Catalog Revision → 文档 Pipeline',
+    mq:'消息流 → Catalog Revision → 事件消费者',
+    upload:'本地上传 → Catalog Revision → 业务工作台'
+  };
+  const usageMap = {
+    db:['2 个消费场景','指标服务、规则计算'],
+    api:['1 个消费场景','对象视图实时查询'],
+    file:['2 个消费场景','知识项目、分析问答'],
+    mq:['1 个消费场景','任务状态同步'],
+    upload:['1 个消费场景','业务报表草稿']
+  };
+  const usage = usageMap[e.srcType] || ['待登记','暂无已确认消费关系'];
 
   const aliasBanner = `<div class="alias-banner">
     <span class="alias-label">数据集别名</span>
@@ -880,388 +907,36 @@ function renderFieldSub(e) {
     ${(e.aliases||[]).length ? `<span style="font-size:10px;color:var(--ink-3)">${(e.aliases||[]).length} 个别名</span>` : ''}
   </div>`;
 
-  const fieldRows = e.fieldList.length ? `
-    <table class="field-sub-table" style="width:100%">
-      <thead><tr>
-        <th>字段名</th><th>中文名</th><th>类型</th>
-        <th>映射本体</th><th>同义词</th><th>样本值</th><th>状态</th>
-      </tr></thead>
-      <tbody>${e.fieldList.map((f,i)=>{
-        const synChips = f.syns&&f.syns.length
-          ? `<div class="field-syn-chips">${f.syns.map(s=>`<span class="field-syn-chip">${s}</span>`).join('')}</div>`
-          : `<span style="font-size:10px;color:var(--ink-3)">—</span>`;
-        return `<tr>
-          <td style="font-family:'SF Mono',Menlo,monospace;font-size:11px;font-weight:700;color:var(--blue)">${f.n}</td>
-          <td><input class="field-biz-input" value="${f.biz||''}" placeholder="输入中文名..." data-eid="${eid}" data-fi="${i}" onchange="handleFieldBiz(this)"></td>
-          <td style="font-family:'SF Mono',Menlo,monospace;font-size:10px;color:var(--ink-3)">${f.t}</td>
-          <td style="font-size:11px">${f.map?`<span style="color:var(--graph);font-weight:700">→ ${f.map}</span>`:'<span style="color:var(--ink-3)">○ 未关联</span>'}</td>
-          <td>${synChips}</td>
-          <td class="sample-cell">${f.sample||'—'}</td>
-          <td><span class="fbadge ${f.status}">${{ok:'已确认',ai:'AI建议',none:'未关联'}[f.status]}</span></td>
-        </tr>`;
-      }).join('')}</tbody>
-    </table>` : '<div style="font-size:11px;color:var(--ink-3);padding:8px 0">暂无字段详情</div>';
-
   return `
     ${aliasBanner}
-    <div class="detail-tabs" id="dtabs-${eid}">
-      <span class="dtab active" onclick="switchDTab('${eid}','fields',this)">字段详情</span>
-      <span class="dtab" onclick="switchDTab('${eid}','preview',this)">数据预览</span>
-      <span class="dtab" onclick="switchDTab('${eid}','profile',this)">数据特征</span>
+    <div class="catalog-boundary-note">字段级 Schema、画像、样本预览和同义词由元数据中心负责；本页只判断数据集是否可用、从哪来、到哪去。</div>
+    <div class="catalog-ops-grid" id="catalog-ops-${eid}">
+      <article class="catalog-op-card${qualityWarn?' warn':''}">
+        <span class="catalog-op-label">质量状态</span>
+        <b class="catalog-op-value">${qualityTitle}</b>
+        <span class="catalog-op-note">${qualityNote}</span>
+      </article>
+      <article class="catalog-op-card">
+        <span class="catalog-op-label">血缘链路</span>
+        <b class="catalog-op-value">${lineageMap[e.srcType]||'数据源 → Catalog Revision → 下游应用'}</b>
+        <span class="catalog-op-note">来源：${e.src}；目录实体：${e.biz||e.raw}</span>
+      </article>
+      <article class="catalog-op-card">
+        <span class="catalog-op-label">使用关系</span>
+        <b class="catalog-op-value">${usage[0]}</b>
+        <span class="catalog-op-note">${usage[1]}</span>
+      </article>
     </div>
-    <div class="dpanel active" id="dp-${eid}-fields">${fieldRows}${renderMetricHint(e)}</div>
-    <div class="dpanel" id="dp-${eid}-preview">${previewHtml}</div>
-    <div class="dpanel" id="dp-${eid}-profile">${profileHtml}</div>`;
-}
-
-function renderPreview(e) {
-  if(!e.previewRows||!e.previewRows.length)
-    return '<div style="font-size:11px;color:var(--ink-3);padding:16px 0;text-align:center">暂无样本数据</div>';
-  const headers = e.fieldList.slice(0,e.previewRows[0].length).map(f=>f.n);
-  const bizHeaders = e.fieldList.slice(0,e.previewRows[0].length).map(f=>f.biz||f.n);
-  return `<div class="preview-wrap">
-    <table class="preview-table">
-      <thead><tr>
-        <th style="color:var(--ink-3);font-size:9px">#</th>
-        ${bizHeaders.map((h,i)=>`<th title="${headers[i]}">${h}</th>`).join('')}
-      </tr></thead>
-      <tbody>${e.previewRows.map((row,ri)=>`<tr>
-        <td class="preview-row-num">${ri+1}</td>
-        ${row.map(v=>`<td>${v===null||v===''?'<span class="preview-null">null</span>':v}</td>`).join('')}
-      </tr>`).join('')}</tbody>
-    </table>
-  </div>
-  <div style="font-size:10px;color:var(--ink-3);margin-top:6px">显示 ${e.previewRows.length} 条样本行</div>`;
-}
-
-function renderProfile(e) {
-  if(!e.fieldList||!e.fieldList.length)
-    return '<div style="font-size:11px;color:var(--ink-3);padding:16px 0;text-align:center">暂无字段特征数据</div>';
-  return `<div class="profile-grid">${e.fieldList.map(f=>{
-    const topHtml = f.topVals&&f.topVals.length
-      ? `<div class="profile-freq">
-          <div class="profile-freq-title">高频值</div>
-          ${f.topVals.slice(0,3).map(tv=>`<div class="profile-freq-row">
-            <span class="profile-freq-val" title="${tv.v}">${tv.v}</span>
-            <div class="profile-freq-bar"><div class="profile-freq-fill" style="width:${tv.pct}%"></div></div>
-            <span class="profile-freq-pct">${tv.pct}%</span>
-          </div>`).join('')}
-        </div>` : '';
-    return `<div class="profile-card">
-      <div class="profile-fname" title="${f.n}">${f.n}</div>
-      <div class="profile-biz">${f.biz||'未命名'} · ${f.t}</div>
-      <div class="profile-stats">
-        <div class="profile-stat">
-          <div class="profile-stat-num${f.nullPct>10?' warn':''}">${f.nullPct}%</div>
-          <div class="profile-stat-lbl">空值率</div>
-        </div>
-        <div class="profile-stat">
-          <div class="profile-stat-num">${f.unique}</div>
-          <div class="profile-stat-lbl">唯一值</div>
-        </div>
-      </div>
-      ${topHtml}
+    <div class="catalog-op-actions">
+      <a class="catalog-op-link" href="metadata-catalog.html?src=${encodeURIComponent(e.src)}">查看元数据画像</a>
+      <button class="btn sm" onclick="dataCatalogNotice('已记录质量复核请求；静态样例不会修改生产目录')">发起质量复核</button>
     </div>`;
-  }).join('')}</div>`;
-}
-
-function switchDTab(eid, tabId, el) {
-  const container = document.getElementById('dp-'+eid+'-'+tabId)?.closest('.entity-detail') || document.getElementById('entityDetail');
-  container.querySelectorAll('.dtab').forEach(t=>t.classList.remove('active'));
-  el.classList.add('active');
-  container.querySelectorAll('.dpanel').forEach(p=>p.classList.remove('active'));
-  document.getElementById('dp-'+eid+'-'+tabId).classList.add('active');
-}
-
-const metricClosed = new Set();   // user actively collapsed
-const metricForm = new Set();     // form open
-
-function buildMetricCardsHtml(e, eid) {
-  const ms = e.metrics||[];
-  if(!ms.length) return '';
-  const fieldBiz = {};
-  (e.fieldList||[]).forEach(f=>{ fieldBiz[f.n]=f.biz||f.n; });
-  function fmt(f){
-    return f.replace(/\{([A-Za-z0-9_$.]+)\}/g, (m,fn)=>{
-      const b = fieldBiz[fn]||fn;
-      return `<span class="metric-f-field" title="${fn}">${b}</span>`;
-    }).replace(/\b(sum|count|avg|max|min)\b/g, '<span class="metric-fn">$1</span>');
-  }
-  const cards = ms.map((m,i)=>{
-    const roles = (m.roles||[]).map(r=>`<span class="metric-role"><b>${fieldBiz[r.f]||r.f}</b> · ${r.r}</span>`).join('');
-    const stateBadge = m.state==='ai'
-      ? `<span class="fbadge ai" style="margin-left:auto">AI 建议 · ${m.conf||82}%</span>`
-      : `<span class="fbadge ok" style="margin-left:auto">已确认</span>`;
-    const actions = m.state==='ai'
-      ? `<div class="mcard-actions"><button class="btn sm" onclick="confirmMetric('${eid}',${i})">确认</button><button class="btn sm" onclick="rejectMetric('${eid}',${i})">忽略</button></div>` : '';
-    return `<div class="metric-card${m.state==='ai'?' pending':''}">
-      <div class="metric-card-head"><span class="metric-name">${m.name}</span>${stateBadge}</div>
-      <div class="metric-formula">${fmt(m.formula)}</div>
-      ${roles?`<div class="metric-roles">${roles}</div>`:''}
-      ${actions}
-    </div>`;
-  }).join('');
-  return `<div class="metric-grid">${cards}</div>`;
-}
-
-function buildMetricFormHtml(eid) {
-  return `<div class="metric-card metric-form-card">
-    <div class="metric-card-head"><span class="metric-name">录入指标</span></div>
-    <input id="mform-name-${eid}" class="mform-input" placeholder="指标名，如：回款率" onkeydown="if(event.key==='Enter'){event.preventDefault();saveMetric('${eid}')}">
-    <textarea id="mform-formula-${eid}" class="mform-input mform-area" placeholder="sum({actual_amt}) / sum({budget_amt})"></textarea>
-    <div class="mform-hint">用 <code>{字段名}</code> 引用字段，支持 sum / count / avg / max / min</div>
-    <div class="mcard-actions">
-      <button class="btn sm btn-primary" onclick="saveMetric('${eid}')">保存</button>
-      <button class="btn sm" onclick="cancelMetricForm('${eid}')">取消</button>
-    </div>
-  </div>`;
-}
-
-function renderMetricHint(e) {
-  const eid = e.id;
-  const ms = e.metrics||[];
-  const aiCount = ms.filter(m=>m.state==='ai').length;
-  const tail = aiCount ? ` <span class="mhint-tail">· ${aiCount} 项待确认</span>` : '';
-  const names = ms.map((m,i)=>`<span class="mhint-name${m.state==='ai'?' ai':''}" onclick="event.stopPropagation();toggleMetricExpand('${eid}',${i})" title="${m.formula}">${m.name}</span>`).join('');
-  const empty = ms.length ? '' : `<span style="font-size:11px;color:var(--ink-3)">暂无指标</span>`;
-  const open = !metricClosed.has(eid);
-  const body = open ? (metricForm.has(eid)?buildMetricFormHtml(eid):'') + buildMetricCardsHtml(e,eid) : '';
-  return `<div class="mhint" onclick="toggleMetricExpand('${eid}',-1)">
-    <span class="mhint-label">↳ 可算指标</span>
-    ${names||empty}
-    ${tail}
-    <span class="mhint-add" onclick="event.stopPropagation();openMetricForm('${eid}')">+ 录入</span>
-    <div class="mhint-expand${open?' open':''}" id="mexpand-${eid}">${body}</div>
-  </div>`;
-}
-
-function toggleMetricExpand(eid, idx) {
-  if(idx === -1){
-    if(metricClosed.has(eid)) metricClosed.delete(eid); else metricClosed.add(eid);
-    rerenderFields(eid);
-    return;
-  }
-  metricClosed.delete(eid);
-  rerenderFields(eid);
-}
-
-function openMetricForm(eid) {
-  metricClosed.delete(eid);
-  metricForm.add(eid);
-  rerenderFields(eid);
-  setTimeout(()=>{ const n=document.getElementById('mform-name-'+eid); if(n) n.focus(); }, 0);
-}
-function cancelMetricForm(eid) {
-  metricForm.delete(eid);
-  rerenderFields(eid);
-}
-function saveMetric(eid) {
-  const e = ENTITIES.find(x=>x.id===eid);
-  const name = (document.getElementById('mform-name-'+eid).value||'').trim();
-  const formula = (document.getElementById('mform-formula-'+eid).value||'').trim();
-  if(!name || !formula) return;
-  const fields = [...new Set((formula.match(/\{([A-Za-z0-9_$.]+)\}/g)||[]).map(s=>s.slice(1,-1)))];
-  const roles = fields.map(f=>({f, r:'引用'}));
-  e.metrics = e.metrics||[];
-  e.metrics.push({name, state:'ok', formula, fields, roles});
-  metricForm.delete(eid);
-  rerenderFields(eid);
-}
-
-function confirmMetric(eid, idx){
-  const e = ENTITIES.find(x=>x.id===eid);
-  e.metrics[idx].state = 'ok';
-  rerenderFields(eid);
-}
-function rejectMetric(eid, idx){
-  const e = ENTITIES.find(x=>x.id===eid);
-  e.metrics.splice(idx,1);
-  rerenderFields(eid);
-}
-function rerenderFields(eid){
-  const e = ENTITIES.find(x=>x.id===eid);
-  const panel = document.getElementById('dp-'+eid+'-fields');
-  if(!panel) return;
-  const previewHtml = renderPreview(e);
-  const profileHtml = renderProfile(e);
-  // rebuild fields panel content: alias + tabs preserved outer, just swap fields body
-  panel.innerHTML = renderFieldTable(e) + renderMetricHint(e);
-  // re-expand metrics if it was open
-}
-function renderFieldTable(e){
-  const eid = e.id;
-  if(!e.fieldList.length) return '<div style="font-size:11px;color:var(--ink-3);padding:8px 0">暂无字段详情</div>';
-  return `<table class="field-sub-table" style="width:100%">
-    <thead><tr>
-      <th>字段名</th><th>中文名</th><th>类型</th>
-      <th>映射本体</th><th>同义词</th><th>样本值</th><th>状态</th>
-    </tr></thead>
-    <tbody>${e.fieldList.map((f,i)=>{
-      const synChips = f.syns&&f.syns.length
-        ? `<div class="field-syn-chips">${f.syns.map(s=>`<span class="field-syn-chip">${s}</span>`).join('')}</div>`
-        : `<span style="font-size:10px;color:var(--ink-3)">—</span>`;
-      return `<tr>
-        <td style="font-family:'SF Mono',Menlo,monospace;font-size:11px;font-weight:700;color:var(--blue)">${f.n}</td>
-        <td><input class="field-biz-input" value="${f.biz||''}" placeholder="输入中文名..." data-eid="${eid}" data-fi="${i}" onchange="handleFieldBiz(this)"></td>
-        <td style="font-family:'SF Mono',Menlo,monospace;font-size:10px;color:var(--ink-3)">${f.t}</td>
-        <td style="font-size:11px">${f.map?`<span style="color:var(--graph);font-weight:700">→ ${f.map}</span>`:'<span style="color:var(--ink-3)">○ 未关联</span>'}</td>
-        <td>${synChips}</td>
-        <td class="sample-cell">${f.sample||'—'}</td>
-        <td><span class="fbadge ${f.status}">${{ok:'已确认',ai:'AI建议',none:'未关联'}[f.status]}</span></td>
-      </tr>`;
-    }).join('')}</tbody>
-  </table>`;
 }
 
 function handleAlias(eid, input) {
   const e = ENTITIES.find(x=>x.id===eid);
   if(!e) return;
   e.aliases = input.value.split(/[、,，]+/).map(s=>s.trim()).filter(Boolean);
-}
-
-function handleFieldBiz(input) {
-  const eid = input.dataset.eid;
-  const fi = parseInt(input.dataset.fi);
-  const e = ENTITIES.find(x=>x.id===eid);
-  if(!e||!e.fieldList[fi]) return;
-  e.fieldList[fi].biz = input.value.trim();
-}
-
-function toggleAccord(id, btn) {
-  const row = document.getElementById('accord-'+id);
-  const isOpen = row.classList.contains('open');
-  document.querySelectorAll('.accord-row.open').forEach(r=>r.classList.remove('open'));
-  document.querySelectorAll('.entity-table .btn.sm').forEach(b=>b.textContent='展开');
-  if(!isOpen) { row.classList.add('open'); btn.textContent='收起'; }
-}
-
-function handleBizName(input) {
-  const id = input.dataset.id;
-  const e = ENTITIES.find(x=>x.id===id);
-  if(!e) return;
-  const hadPending = e.pending;
-  e.biz = input.value.trim();
-  if(hadPending && e.biz) {
-    e.pending = false;
-    input.closest('tr').className = 'done-row';
-    pendingEntityCount = Math.max(0, pendingEntityCount-1);
-    document.getElementById('cntEntity').textContent = pendingEntityCount;
-  }
-}
-
-/* ── Synonym data — two levels ── */
-
-// 表同义词：不同系统中代表同一业务实体的表
-const TABLE_SYN = [
-  {id:'ts1', term:'督查任务', hasPending:true, newBadge:false, aliases:[
-    {name:'DC_THIRD_SPECIALITEMTASK', entity:'督查任务',  src:'督查编码系统', conf:99, state:'confirmed'},
-    {name:'OA_TASK',                  entity:'OA任务',    src:'OA 系统',     conf:87, state:'pending'},
-    {name:'HR_TASK_LOG',              entity:'任务日志',  src:'组织人事系统', conf:74, state:'pending'},
-  ]},
-  {id:'ts2', term:'部门', hasPending:false, newBadge:false, aliases:[
-    {name:'DC_THIRD_UNITHOLDER', entity:'责任单位', src:'督查编码系统', conf:96, state:'confirmed'},
-    {name:'HR_DEPT',             entity:'部门',     src:'组织人事系统', conf:94, state:'confirmed'},
-  ]},
-  {id:'ts3', term:'供应商', hasPending:true, newBadge:true, aliases:[
-    {name:'supplier_list.xlsx', entity:'供应商列表', src:'本地上传', conf:88, state:'pending'},
-  ]},
-];
-
-// 字段同义词：不同表中代表同一属性的字段，带实体.字段上下文
-const FIELD_SYN = [
-  {id:'fs1', term:'任务名称', hasPending:true, newBadge:false, aliases:[
-    {name:'TASK_NAME',  entity:'DC_THIRD_SPECIALITEMTASK', src:'督查编码系统', conf:98, state:'confirmed'},
-    {name:'事项名称',    entity:'OA_TASK',                  src:'OA 系统',     conf:95, state:'confirmed'},
-    {name:'OA_SUBJECT', entity:'公文流转表',                src:'公文系统',     conf:82, state:'pending'},
-  ]},
-  {id:'fs2', term:'部门名称', hasPending:false, newBadge:false, aliases:[
-    {name:'DEPT_NAME',  entity:'HR_DEPT',    src:'HR 系统',  conf:97, state:'confirmed'},
-    {name:'dept_name',  entity:'budget_q2',  src:'本地上传', conf:94, state:'confirmed'},
-  ]},
-  {id:'fs3', term:'负责人', hasPending:true, newBadge:false, aliases:[
-    {name:'HANDLER_NAME', entity:'DC_THIRD_SPECIALITEMTASK', src:'督查系统', conf:91, state:'confirmed'},
-    {name:'owner_nm',     entity:'supplier_list',            src:'本地上传', conf:76, state:'pending'},
-  ]},
-  {id:'fs4', term:'计划金额', hasPending:true, newBadge:true, aliases:[
-    {name:'amt_plan', entity:'budget_q2', src:'本地上传', conf:88, state:'pending'},
-  ]},
-];
-
-/* ── Sub-tab switch ── */
-function switchSubTab(id, el) {
-  el.closest('.sub-tabs').querySelectorAll('.sub-tab').forEach(t=>t.classList.remove('active'));
-  el.classList.add('active');
-  el.closest('.tab-panel').querySelectorAll('.sub-panel').forEach(p=>p.classList.remove('active'));
-  document.getElementById('sub-'+id).classList.add('active');
-}
-
-/* ── Synonym renderers ── */
-function renderSynCard(g, dataset, showEntity) {
-  return `
-    <div class="syn-card${g.hasPending?' has-pending':''}" id="${dataset}-${g.id}">
-      <div class="syn-card-head">
-        <span class="syn-card-term">${g.term}</span>
-        <span class="syn-count">${g.aliases.length} 个</span>
-        ${g.newBadge?'<span class="syn-new-badge">AI 新建议</span>':''}
-      </div>
-      <div class="syn-body" id="synbody-${dataset}-${g.id}">
-        ${g.aliases.map((a,i)=>renderAliasRow(dataset, g.id, i, a, showEntity)).join('')}
-      </div>
-      <div class="syn-foot">
-        <button class="btn sm" onclick="alert('合并其他组')">合并其他组</button>
-        <button class="btn sm" onclick="alert('拆分此组')">拆分</button>
-      </div>
-    </div>`;
-}
-
-function renderAliasRow(dataset, gid, idx, a, showEntity) {
-  const confColor = a.conf>=95?'#B57A4E':a.conf>=80?'#A66A2E':'#C76B5B';
-  const stateHtml = a.state==='confirmed'
-    ? '<span class="syn-confirmed">✓ 已确认</span>'
-    : a.state==='rejected'
-    ? '<span class="syn-rejected">已拒绝</span>'
-    : `<div class="syn-actions">
-        <button class="btn sm" onclick="confirmAlias('${dataset}','${gid}',${idx})">确认</button>
-        <button class="btn sm" onclick="rejectAlias('${dataset}','${gid}',${idx})">拒绝</button>
-       </div>`;
-  const entityLine = showEntity && a.entity
-    ? `<span class="fsyn-alias-entity">${a.entity}</span>` : '';
-  return `<div class="syn-alias-row" id="alias-${dataset}-${gid}-${idx}">
-    <span class="syn-alias-name">${a.name}</span>
-    ${entityLine}
-    <span class="syn-alias-src">${a.src}</span>
-    <div class="syn-conf-bar"><div class="syn-conf-fill" style="width:${a.conf}%;background:${confColor}"></div></div>
-    <span class="syn-conf-pct">${a.conf}%</span>
-    ${stateHtml}
-  </div>`;
-}
-
-function renderSynonyms() {
-  document.getElementById('synGridTable').innerHTML = TABLE_SYN.map(g=>renderSynCard(g,'ts',false)).join('');
-  document.getElementById('synGridField').innerHTML = FIELD_SYN.map(g=>renderSynCard(g,'fs',true)).join('');
-}
-
-function confirmAlias(dataset, gid, idx) {
-  const data = dataset==='ts' ? TABLE_SYN : FIELD_SYN;
-  const g = data.find(x=>x.id===gid);
-  g.aliases[idx].state = 'confirmed';
-  document.getElementById('alias-'+dataset+'-'+gid+'-'+idx).outerHTML =
-    renderAliasRow(dataset, gid, idx, g.aliases[idx], dataset==='fs');
-  recheckGroupPending(dataset, g);
-}
-
-function rejectAlias(dataset, gid, idx) {
-  const data = dataset==='ts' ? TABLE_SYN : FIELD_SYN;
-  const g = data.find(x=>x.id===gid);
-  g.aliases[idx].state = 'rejected';
-  document.getElementById('alias-'+dataset+'-'+gid+'-'+idx).outerHTML =
-    renderAliasRow(dataset, gid, idx, g.aliases[idx], dataset==='fs');
-  recheckGroupPending(dataset, g);
-}
-
-function recheckGroupPending(dataset, g) {
-  g.hasPending = g.aliases.some(a=>a.state==='pending');
-  document.getElementById(dataset+'-'+g.id)?.classList.toggle('has-pending', g.hasPending);
 }
 
 /* ═══ Catalog view switching ═══ */
@@ -1279,26 +954,23 @@ const DOMAIN_GROUPS = [
   {key:'未分类', icon:'❓', entities:['e7']},
 ];
 
-/* ── Topology: extract ontology entities from field mappings ── */
-function getOntologyGroups() {
+/* ── Topology: dataset-level lineage groups ── */
+function getLineageGroups() {
+  const order = ['db','api','file','mq','upload'];
+  const meta = {
+    db:{key:'数据库源',icon:'🗄️'},
+    api:{key:'API 源',icon:'🔌'},
+    file:{key:'文件仓库',icon:'📁'},
+    mq:{key:'消息流',icon:'📨'},
+    upload:{key:'本地上传',icon:'📤'}
+  };
   const groups = {};
-  const order = [];
   ENTITIES.forEach(e => {
-    const ontoNames = new Set();
-    (e.fieldList || []).forEach(f => {
-      if (f.map) ontoNames.add(f.map.split('.')[0]);
-    });
-    if (ontoNames.size === 0) {
-      if (!groups['未映射']) { groups['未映射'] = []; order.push('未映射'); }
-      groups['未映射'].push(e.id);
-    } else {
-      ontoNames.forEach(name => {
-        if (!groups[name]) { groups[name] = []; order.push(name); }
-        groups[name].push(e.id);
-      });
-    }
+    const type = meta[e.srcType] ? e.srcType : 'upload';
+    if (!groups[type]) groups[type] = {...meta[type], entities:[]};
+    groups[type].entities.push(e.id);
   });
-  return order.map(k => ({key:k, icon: k==='未映射'?'○':'⬢', entities:groups[k]}));
+  return order.map(k => groups[k]).filter(Boolean);
 }
 
 /* ── Switch view ── */
@@ -1350,17 +1022,17 @@ function renderCategoryTree() {
   document.getElementById('viewFilter').innerHTML = html;
 }
 
-/* ── Topology tree (ontology entity chips) ── */
+/* ── Topology tree (source lineage chips) ── */
 function renderTopologyTree() {
-  const groups = getOntologyGroups();
-  const html = '<span style="font-size:11px;font-weight:700;color:var(--ink-3);white-space:nowrap">本体对象</span>' +
+  const groups = getLineageGroups();
+  const html = '<span style="font-size:11px;font-weight:700;color:var(--ink-3);white-space:nowrap">来源链路</span>' +
     groups.map(g => {
       const isActive = viewFilter === g.key;
       const entities = ENTITIES.filter(e => g.entities.includes(e.id));
       const allFields = entities.flatMap(e => e.fieldList || []);
       const mapped = allFields.filter(f => f.status === 'ok' || f.status === 'ai').length;
       const total = allFields.length;
-      const status = g.key === '未映射' ? 'none' : (mapped === total ? 'good' : 'gap');
+      const status = total && mapped === total ? 'good' : 'gap';
       const dotColor = status === 'good' ? 'var(--good)' : status === 'gap' ? 'var(--gap)' : 'var(--ink-3)';
       return `<div class="src-chip${isActive?' active':''}" onclick="setViewFilter('${g.key}')">
         <span class="src-chip-icon">${g.icon}</span>
@@ -1375,22 +1047,12 @@ function renderTopologyTree() {
 /* ═══ Topology force-directed graph ═══ */
 let topoNodes = [], topoEdges = [], topoRaf = null, topoDragging = null;
 let topoMouseX = 0, topoMouseY = 0, topoSelectedNode = null;
-let topoShowFields = false;
 
 const TOPO_COLORS = {
-  domain:  { fill: 'rgba(46,46,46,.9)',     stroke: '#A66A2E', text: '#2E2E2E', label: '分类' },
-  src:     { fill: 'rgba(46,46,46,.9)',     stroke: '#B57A4E', text: '#2E2E2E', label: '实体' },
-  field:   { fill: 'rgba(46,46,46,.6)',     stroke: '#8A847C', text: '#6E6862', label: '字段' },
+  domain:  { fill: 'rgba(46,46,46,.9)',     stroke: '#A66A2E', text: '#2E2E2E', label: '来源类型' },
+  src:     { fill: 'rgba(46,46,46,.9)',     stroke: '#B57A4E', text: '#2E2E2E', label: '数据集' },
   unmapped:{ fill: 'rgba(138,132,124,.05)', stroke: '#8A847C', text: '#8A847C', label: '未命名' },
 };
-
-function toggleFields() {
-  topoShowFields = document.getElementById('topoShowFields').checked;
-  topoSelectedNode = null;
-  document.getElementById('topoInfo').innerHTML = '点击节点查看详情 · 拖拽节点调整位置';
-  buildTopoGraph();
-  startTopoSim();
-}
 
 function renderTopologyGraph() {
   buildTopoGraph();
@@ -1406,7 +1068,7 @@ function buildTopoGraph() {
 
   function addNode(id, type, label, r) {
     const angle = (idx / 25) * Math.PI * 2;
-    const radius = type === 'domain' ? 220 : type === 'field' ? 280 : 180;
+    const radius = type === 'domain' ? 220 : 180;
     topoNodes.push({
       id, type, label, r: r || 18,
       x: W/2 + Math.cos(angle) * radius + (Math.random()-0.5)*50,
@@ -1417,13 +1079,14 @@ function buildTopoGraph() {
     return topoNodes[topoNodes.length-1];
   }
 
-  /* ── 分类节点 ── */
+  /* ── 来源类型节点 ── */
+  const lineageGroups = getLineageGroups();
   const domainNodes = {};
-  DOMAIN_GROUPS.forEach(g => {
+  lineageGroups.forEach(g => {
     domainNodes[g.key] = addNode('domain:' + g.key, 'domain', g.key, 20);
   });
 
-  /* ── 实体节点 + 域→实体 边 ── */
+  /* ── 数据集节点 + 来源类型→数据集 边 ── */
   const srcNodes = {};
   ENTITIES.forEach(e => {
     const type = e.biz ? 'src' : 'unmapped';
@@ -1431,50 +1094,9 @@ function buildTopoGraph() {
     node.entityId = e.id;
     srcNodes[e.id] = node;
 
-    /* 域→实体 边 */
-    const domain = DOMAIN_GROUPS.find(g => g.entities.includes(e.id));
+    const domain = lineageGroups.find(g => g.entities.includes(e.id));
     if (domain) {
       topoEdges.push({ from: 'domain:' + domain.key, to: 'src:' + e.id, kind: 'category' });
-    }
-  });
-
-  /* ── 字段节点 + 实体→字段 边 (勾选时才显示) ── */
-  if (topoShowFields) {
-    ENTITIES.forEach(e => {
-      (e.fieldList || []).forEach(f => {
-        const fid = 'field:' + e.id + ':' + f.n;
-        const fNode = addNode(fid, 'field', f.n, 6);
-        fNode.entityId = e.id;
-        fNode.fieldName = f.n;
-        fNode.fieldType = f.t;
-        fNode.fieldBiz = f.biz;
-        topoEdges.push({ from: 'src:' + e.id, to: fid, kind: 'field' });
-      });
-    });
-  }
-
-  /* ── 同义词边 (实体↔实体) ── */
-  TABLE_SYN.forEach(group => {
-    const nodesInGroup = [];
-    group.aliases.forEach(a => {
-      const entity = ENTITIES.find(e => e.raw === a.name);
-      if (entity) {
-        nodesInGroup.push('src:' + entity.id);
-      } else {
-        const vid = 'syn:' + a.name;
-        if (!topoNodes.find(n => n.id === vid)) {
-          const vNode = addNode(vid, 'src', a.entity || a.name, 14);
-          vNode.virtual = true;
-          vNode.synTerm = group.term;
-          vNode.synSrc = a.src;
-        }
-        nodesInGroup.push(vid);
-      }
-    });
-    for (let i = 0; i < nodesInGroup.length; i++) {
-      for (let j = i+1; j < nodesInGroup.length; j++) {
-        topoEdges.push({ from: nodesInGroup[i], to: nodesInGroup[j], kind: 'synonym' });
-      }
     }
   });
 }
@@ -1526,9 +1148,7 @@ function startTopoSim() {
   const ctx = canvas.getContext('2d');
   const W = canvas.offsetWidth, H = 540;
   const edgeColors = {
-    category:'rgba(166,106,46,.18)',
-    field:   'rgba(138,132,124,.1)',
-    synonym: 'rgba(167,139,250,.3)',
+    category:'rgba(166,106,46,.22)',
   };
 
   function tick() {
@@ -1583,8 +1203,7 @@ function startTopoSim() {
       const b = topoNodes.find(n => n.id === e.to);
       if (!a || !b) return;
       ctx.strokeStyle = edgeColors[e.kind] || 'rgba(181,122,78,.2)';
-      ctx.lineWidth = e.kind === 'synonym' ? 1.5 : 1.2;
-      if (e.kind === 'synonym') { ctx.setLineDash([5,3]); }
+      ctx.lineWidth = 1.2;
       ctx.beginPath();
       ctx.moveTo(a.x, a.y);
       ctx.lineTo(b.x, b.y);
@@ -1632,37 +1251,20 @@ function showTopoNodeInfo(node) {
   if (node.type === 'domain') {
     const linked = topoEdges.filter(e => e.from === node.id && e.kind === 'category');
     const entities = linked.map(e => ENTITIES.find(en => ('src:' + en.id) === e.to)).filter(Boolean);
-    info.innerHTML = `<b style="color:${c.stroke}">◈ ${node.label}</b> · ${entities.length} 个实体` +
+    info.innerHTML = `<b style="color:${c.stroke}">◈ ${node.label}</b> · ${entities.length} 个数据集` +
       entities.map(e => `<br>　${e.biz || e.raw} <span style="color:var(--ink-3)">(${e.src})</span>`).join('');
-  } else if (node.type === 'field') {
-    const entity = ENTITIES.find(e => e.id === node.entityId);
-    info.innerHTML = `<b style="color:${c.stroke}">${node.label}</b> · 字段` +
-      (entity ? `<br>所属实体: ${entity.biz || entity.raw}` : '') +
-      (node.fieldType ? `<br>类型: ${node.fieldType}` : '') +
-      (node.fieldBiz ? `<br>中文名: ${node.fieldBiz}` : '<br><span style="color:var(--gap)">未命名</span>');
   } else if (node.type === 'unmapped') {
     const entity = ENTITIES.find(e => ('src:' + e.id) === node.id);
-    info.innerHTML = `<b style="color:${c.stroke}">${entity?.biz || entity?.raw}</b> · ${entity?.src} · ${entity?.fields}字段 <span style="color:var(--gap)">待命名</span>`;
+    info.innerHTML = `<b style="color:${c.stroke}">${entity?.biz || entity?.raw}</b> · ${entity?.src} <span style="color:var(--gap)">待命名</span>` +
+      '<br>需先补齐数据集业务名和负责人，再进入正式血缘。';
   } else {
-    /* src entity */
     const entity = ENTITIES.find(e => ('src:' + e.id) === node.id);
-    if (!entity) {
-      info.innerHTML = `<b style="color:#a78bfa">${node.label}</b> · 外部系统实体` +
-        (node.synTerm ? `<br>同义概念: <span style="color:#a78bfa;font-weight:600">${node.synTerm}</span>` : '') +
-        (node.synSrc ? `<br>来源系统: ${node.synSrc}` : '');
-      return;
-    }
     const linkedDomain = topoEdges.find(e => e.to === node.id && e.kind === 'category')?.from.replace('domain:', '');
-    const fieldCount = topoEdges.filter(e => e.from === node.id && e.kind === 'field').length;
-    const synEdges = topoEdges.filter(e => (e.from === node.id || e.to === node.id) && e.kind === 'synonym');
-    const synEntities = synEdges.map(e => {
-      const otherId = e.from === node.id ? e.to : e.from;
-      return topoNodes.find(n => n.id === otherId);
-    }).filter(Boolean);
-    info.innerHTML = `<b style="color:${c.stroke}">${entity.biz || entity.raw}</b> · ${entity.fields}字段` +
-      (linkedDomain ? `<br>分类: ${linkedDomain}` : '') +
-      (fieldCount ? `<br>字段: ${fieldCount}个` : '') +
-      (synEntities.length ? `<br>同义词: ${synEntities.map(s => `<span style="color:#a78bfa;font-weight:600">${s.label}</span>`).join('、')}` : '');
+    const pct = entity.fields ? Math.round(entity.mapped/entity.fields*100) : 0;
+    const unmapped = (entity.fieldList||[]).filter(f => f.status === 'none').length;
+    info.innerHTML = `<b style="color:${c.stroke}">${entity.biz || entity.raw}</b> · ${entity.src}` +
+      (linkedDomain ? `<br>来源链路: ${linkedDomain} → Catalog Revision → 数据集` : '') +
+      `<br>质量覆盖: ${pct}%${unmapped ? ` · ${unmapped} 项待处理` : ''}`;
   }
 }
 
@@ -1719,7 +1321,7 @@ function renderCoverageBar() {
   el.innerHTML =
     `<div class="cov-item"><span class="cov-label">采集</span><div class="cov-track"><div class="cov-fill" style="width:100%"></div></div><span class="cov-label" style="margin-left:auto">100%</span></div>` +
     `<div class="cov-item" data-low="${namedPct < 80}"><span class="cov-label">命名</span><div class="cov-track"><div class="cov-fill" style="width:${namedPct}%"></div></div><span class="cov-label" style="margin-left:auto">${namedPct}%</span></div>` +
-    `<div class="cov-item" data-low="${mappedPct < 80}"><span class="cov-label">映射</span><div class="cov-track"><div class="cov-fill" style="width:${mappedPct}%"></div></div><span class="cov-label" style="margin-left:auto">${mappedPct}%</span></div>` +
+    `<div class="cov-item" data-low="${mappedPct < 80}"><span class="cov-label">覆盖</span><div class="cov-track"><div class="cov-fill" style="width:${mappedPct}%"></div></div><span class="cov-label" style="margin-left:auto">${mappedPct}%</span></div>` +
     `<div class="cov-item" data-low="${confirmedPct < 80}"><span class="cov-label">确认</span><div class="cov-track"><div class="cov-fill" style="width:${confirmedPct}%"></div></div><span class="cov-label" style="margin-left:auto">${confirmedPct}%</span></div>`;
 }
 

@@ -14,7 +14,7 @@ func NewProjector(ont *schema.OntologyModel) *Projector {
 
 // SchedulerView 调度器消费视图
 type SchedulerView struct {
-	EntityType   string
+	EntityType    string
 	BoundMappings []schema.SourceMappingDef
 }
 
@@ -31,6 +31,7 @@ type StorageRouterView struct {
 	Primary          string
 	Attachments      string
 	ConflictStrategy string
+	FeatureRoutes    []FeatureStorageRoute
 }
 
 // SchedulerView 生成调度视图
@@ -39,8 +40,11 @@ func (p *Projector) SchedulerView(entityType string) *SchedulerView {
 	if !ok {
 		return nil
 	}
+	if err := et.NormalizeObjectFeatures(); err != nil {
+		return nil
+	}
 	return &SchedulerView{
-		EntityType:   entityType,
+		EntityType:    entityType,
 		BoundMappings: et.BoundMappings,
 	}
 }
@@ -49,6 +53,9 @@ func (p *Projector) SchedulerView(entityType string) *SchedulerView {
 func (p *Projector) ValidatorView(entityType string) *ValidatorView {
 	et, ok := p.ontology.EntityTypes[entityType]
 	if !ok {
+		return nil
+	}
+	if err := et.NormalizeObjectFeatures(); err != nil {
 		return nil
 	}
 	var required []string

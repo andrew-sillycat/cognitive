@@ -33,20 +33,24 @@ func Bootstrap(ctx context.Context, db *sql.DB, modelPackPath string) (*schema.O
 func SyncModelToDB(ctx context.Context, db *sql.DB, m *schema.OntologyModel) error {
 	// entity_type_def — PK name
 	for name, td := range m.EntityTypes {
+		if err := td.NormalizeObjectFeatures(); err != nil {
+			return fmt.Errorf("entity type %s: %w", name, err)
+		}
 		_, err := db.ExecContext(ctx,
-			`INSERT INTO entity_type_def (name,alias,description,domain,identity_fields,conflict_strategy,storage_primary,storage_attachments,schema_version)
-			 VALUES (?,?,?,?,?,?,?,?,?) ON CONFLICT(name) DO UPDATE SET alias=excluded.alias,description=excluded.description,conflict_strategy=excluded.conflict_strategy,schema_version=excluded.schema_version`,
-			name, td.Alias, td.Description, m.Domain, mustJSON(td.IdentityFields), td.ConflictStrategy, td.Storage.Primary, td.Storage.Attachments, m.Version)
+			`INSERT INTO entity_type_def (name,alias,description,domain,identity_fields,conflict_strategy,storage_primary,storage_attachments,object_views,projections,schema_version)
+			 VALUES (?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(name) DO UPDATE SET alias=excluded.alias,description=excluded.description,conflict_strategy=excluded.conflict_strategy,object_views=excluded.object_views,projections=excluded.projections,schema_version=excluded.schema_version`,
+			name, td.Alias, td.Description, m.Domain, mustJSON(td.IdentityFields), td.ConflictStrategy, td.Storage.Primary, td.Storage.Attachments, mustJSON(td.ObjectViews), mustJSON(td.Projections), m.Version)
 		if err != nil {
 			return err
 		}
 
 		// property_def — UNIQUE (entity_type, name)
 		for pname, pdef := range td.Properties {
+			pdef.NormalizeFederatedFeature()
 			_, err := db.ExecContext(ctx,
-				`INSERT INTO property_def (entity_type,name,type,supply_kind,supply_descriptor,carrier,shape,required,description,storage,validation,schema_version)
-				 VALUES (?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(entity_type,name) DO UPDATE SET type=excluded.type,supply_kind=excluded.supply_kind,supply_descriptor=excluded.supply_descriptor,carrier=excluded.carrier,shape=excluded.shape,required=excluded.required,description=excluded.description,validation=excluded.validation,schema_version=excluded.schema_version`,
-				name, pname, pdef.Type, defaultSupplyKind(pdef.Supply.Kind), mustJSON(pdef.Supply.Descriptor), pdef.Carrier, pdef.Shape, pdef.Required, pdef.Description, "registry", mustJSON(pdef.Validation), m.Version)
+				`INSERT INTO property_def (entity_type,name,type,supply_kind,supply_descriptor,carrier,shape,modality,cardinality,temporality,binding_ref,projections,required,description,storage,validation,schema_version)
+				 VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(entity_type,name) DO UPDATE SET type=excluded.type,supply_kind=excluded.supply_kind,supply_descriptor=excluded.supply_descriptor,carrier=excluded.carrier,shape=excluded.shape,modality=excluded.modality,cardinality=excluded.cardinality,temporality=excluded.temporality,binding_ref=excluded.binding_ref,projections=excluded.projections,required=excluded.required,description=excluded.description,validation=excluded.validation,schema_version=excluded.schema_version`,
+				name, pname, pdef.Type, defaultSupplyKind(pdef.Supply.Kind), mustJSON(pdef.Supply.Descriptor), pdef.Carrier, pdef.Shape, pdef.Modality, pdef.Cardinality, mustJSON(pdef.Temporality), pdef.BindingRef, mustJSON(pdef.Projections), pdef.Required, pdef.Description, "registry", mustJSON(pdef.Validation), m.Version)
 			if err != nil {
 				return err
 			}
@@ -68,12 +72,22 @@ func SyncModelToDB(ctx context.Context, db *sql.DB, m *schema.OntologyModel) err
 		}
 	}
 
+	for _, binding := range m.StorageBindings {
+		_, err := db.ExecContext(ctx,
+			`INSERT INTO storage_binding_def (ref,entity_type,feature,connector_ref,locator,freshness,consistency,capabilities,schema_version)
+			 VALUES (?,?,?,?,?,?,?,?,?) ON CONFLICT(ref) DO UPDATE SET entity_type=excluded.entity_type,feature=excluded.feature,connector_ref=excluded.connector_ref,locator=excluded.locator,freshness=excluded.freshness,consistency=excluded.consistency,capabilities=excluded.capabilities,schema_version=excluded.schema_version`,
+			binding.Ref, binding.EntityType, binding.Feature, binding.ConnectorRef, mustJSON(binding.Locator), binding.Freshness, binding.Consistency, mustJSON(binding.Capabilities), m.Version)
+		if err != nil {
+			return err
+		}
+	}
+
 	// relation_type_def — PK type
 	for _, rel := range m.Relations {
 		_, err := db.ExecContext(ctx,
-			`INSERT INTO relation_type_def (type,alias,source_entity,target_entity,cardinality,discovery_mode,discovery_rule,confidence_threshold,properties,schema_version)
-			 VALUES (?,?,?,?,?,?,?,?,?,?) ON CONFLICT(type) DO UPDATE SET alias=excluded.alias,source_entity=excluded.source_entity,target_entity=excluded.target_entity,schema_version=excluded.schema_version`,
-			rel.Type, rel.Alias, rel.SourceEntity, rel.TargetEntity, rel.Cardinality, rel.Discovery.Mode, rel.Discovery.Rule, rel.Discovery.ConfidenceThreshold, mustJSON(rel.Properties), m.Version)
+			`INSERT INTO relation_type_def (type,alias,source_entity,target_entity,cardinality,discovery_mode,discovery_rule,confidence_threshold,properties,projections,schema_version)
+			 VALUES (?,?,?,?,?,?,?,?,?,?,?) ON CONFLICT(type) DO UPDATE SET alias=excluded.alias,source_entity=excluded.source_entity,target_entity=excluded.target_entity,projections=excluded.projections,schema_version=excluded.schema_version`,
+			rel.Type, rel.Alias, rel.SourceEntity, rel.TargetEntity, rel.Cardinality, rel.Discovery.Mode, rel.Discovery.Rule, rel.Discovery.ConfidenceThreshold, mustJSON(rel.Properties), mustJSON(rel.Projections), m.Version)
 		if err != nil {
 			return err
 		}

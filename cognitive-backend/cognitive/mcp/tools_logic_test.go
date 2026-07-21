@@ -62,6 +62,46 @@ func TestBuildLogicTools_FiltersReasoningOnly(t *testing.T) {
 	}
 }
 
+func TestBuildLogicTools_DescriptionUsesIntent(t *testing.T) {
+	model := sampleModel()
+	const (
+		intent            = "INTENT-ONLY: calculate the audited maintenance cost"
+		legacyDescription = "LEGACY-DESCRIPTION: do not expose this as the tool contract"
+	)
+	model.Logic[0].Intent = intent
+	model.Logic[0].Description = legacyDescription
+
+	tools, _ := BuildLogicTools(model, &fakeLogicEval{})
+	for _, tool := range tools {
+		if tool.Name != "logic_calc_cost" {
+			continue
+		}
+		if tool.Description != intent {
+			t.Fatalf("tool description = %q, want LogicDef.Intent %q (legacy Description was %q)", tool.Description, intent, legacyDescription)
+		}
+		if got := tool.Annotations["intentRevision"]; got != schema.LogicIntentRevision(intent) {
+			t.Fatalf("tool intentRevision = %v, want %q", got, schema.LogicIntentRevision(intent))
+		}
+		return
+	}
+	t.Fatal("logic_calc_cost tool not built")
+}
+
+func TestBuildLogicTools_MissingIntentIsNotExposed(t *testing.T) {
+	model := sampleModel()
+	model.Logic[0].Intent = "   "
+	model.Logic[0].Description = "legacy description must not become the tool contract"
+	tools, handlers := BuildLogicTools(model, &fakeLogicEval{})
+	for _, tool := range tools {
+		if tool.Name == "logic_calc_cost" {
+			t.Fatal("Logic without Intent must not be exposed as a tool")
+		}
+	}
+	if _, ok := handlers["logic_calc_cost"]; ok {
+		t.Fatal("Logic without Intent must not have a handler")
+	}
+}
+
 func TestBuildLogicTools_SchemaNoTenant(t *testing.T) {
 	model := sampleModel()
 	model.Logic[0].Reads = append(model.Logic[0].Reads, "tenant_id")
@@ -106,6 +146,13 @@ func TestLogicToolHandler_Executes(t *testing.T) {
 	}
 	if fake.lastInputs["Equipment.base_cost"] != "5000" {
 		t.Errorf("input not passed through: %v", fake.lastInputs)
+	}
+	var output map[string]any
+	if len(res.Content) != 1 || json.Unmarshal([]byte(res.Content[0].Text), &output) != nil {
+		t.Fatalf("unexpected tool output: %#v", res.Content)
+	}
+	if got := output["_intent_revision"]; got != schema.LogicIntentRevision("计算维修成本") {
+		t.Errorf("tool output intent revision = %v, want %q", got, schema.LogicIntentRevision("计算维修成本"))
 	}
 }
 

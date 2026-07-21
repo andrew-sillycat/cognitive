@@ -33,15 +33,36 @@ type DryRunRequest struct {
 
 // DryRunResponse 试跑响应
 type DryRunResponse struct {
-	LogicID      string            `json:"logic_id"`
-	LogicName    string            `json:"logic_name"`
-	Matched      bool              `json:"matched"`
-	Resolution   string            `json:"resolution"`    // 实际走的裁决路径：deterministic/reasoning/hybrid
-	Result       map[string]string `json:"result"`        // writes 对应的输出值
-	EvidenceRefs []string          `json:"evidence_refs"` // 命中的证据片段
-	ReviewFlags  []string          `json:"review_flags"`  // 复核标记
-	Confidence   float64           `json:"confidence"`    // 置信度（reasoning 时由 LLM 给出）
-	Explanation  string            `json:"explanation"`   // 命中/未命中的解释
+	LogicID        string            `json:"logic_id"`
+	LogicName      string            `json:"logic_name"`
+	LogicVersion   string            `json:"logic_version"`
+	IntentRevision string            `json:"intent_revision"`
+	Source         *DryRunSource     `json:"source,omitempty"`
+	Matched        bool              `json:"matched"`
+	Resolution     string            `json:"resolution"`    // 实际走的裁决路径：deterministic/reasoning/hybrid
+	Result         map[string]string `json:"result"`        // writes 对应的输出值
+	EvidenceRefs   []string          `json:"evidence_refs"` // 命中的证据片段
+	ReviewFlags    []string          `json:"review_flags"`  // 复核标记
+	Confidence     float64           `json:"confidence"`    // 置信度（reasoning 时由 LLM 给出）
+	Explanation    string            `json:"explanation"`   // 命中/未命中的解释
+}
+
+type DryRunSource struct {
+	SolutionID      string `json:"solution_id"`
+	SolutionVersion string `json:"solution_version"`
+	DomainRef       string `json:"domain_ref"`
+	DomainVersion   string `json:"domain_version"`
+	ReleaseStatus   string `json:"release_status"`
+	Contract        string `json:"contract"`
+}
+
+type DryRunInputError struct {
+	LogicID string
+	Missing []string
+}
+
+func (e *DryRunInputError) Error() string {
+	return fmt.Sprintf("logic %q missing required inputs: %s", e.LogicID, strings.Join(e.Missing, ", "))
 }
 
 // Run 执行单条规则的 dry-run。
@@ -62,14 +83,24 @@ func (s *LogicDryRunService) Run(ctx context.Context, req DryRunRequest) (*DryRu
 	if logic == nil {
 		return nil, fmt.Errorf("logic %q not found", req.LogicID)
 	}
+	intentRevision := schema.LogicIntentRevision(logic.Intent)
+	if intentRevision == "intent@missing" {
+		return nil, fmt.Errorf("logic %q intent is required", req.LogicID)
+	}
+	if err := validateDryRunInputs(logic, req); err != nil {
+		return nil, err
+	}
 
 	resp := &DryRunResponse{
-		LogicID:      logic.ID,
-		LogicName:    logic.Name,
-		Result:       map[string]string{},
-		EvidenceRefs: []string{},
-		ReviewFlags:  []string{},
-		Confidence:   0,
+		LogicID:        logic.ID,
+		LogicName:      logic.Name,
+		LogicVersion:   logic.Version,
+		IntentRevision: intentRevision,
+		Source:         buildDryRunSource(model, logic),
+		Result:         map[string]string{},
+		EvidenceRefs:   []string{},
+		ReviewFlags:    []string{},
+		Confidence:     0,
 	}
 
 	switch logic.Resolution.Kind {
@@ -96,6 +127,23 @@ func (s *LogicDryRunService) Run(ctx context.Context, req DryRunRequest) (*DryRu
 	}
 
 	return resp, nil
+}
+
+func validateDryRunInputs(logic *schema.LogicDef, req DryRunRequest) error {
+	missing := make([]string, 0)
+	for _, input := range logic.Inputs {
+		if !input.Required {
+			continue
+		}
+		value, ok := req.Context[input.Name]
+		if !ok || strings.TrimSpace(value) == "" {
+			missing = append(missing, input.Name)
+		}
+	}
+	if len(missing) > 0 {
+		return &DryRunInputError{LogicID: logic.ID, Missing: missing}
+	}
+	return nil
 }
 
 // evalDeterministic 确定性评估 condition predicate
@@ -219,8 +267,34 @@ func (s *LogicDryRunService) evalCalculation(logic *schema.LogicDef, req DryRunR
 	}
 	if logic.Evidence != nil && logic.Evidence.SourceSpanRequired && req.Input != "" {
 		resp.EvidenceRefs = append(resp.EvidenceRefs, truncate(req.Input, 200))
+	} else if logic.Evidence != nil && logic.Evidence.Required {
+		resp.ReviewFlags = append(resp.ReviewFlags, "evidence_missing")
 	}
 	return true
+}
+
+func buildDryRunSource(model *schema.OntologyModel, logic *schema.LogicDef) *DryRunSource {
+	if model.Source == nil {
+		return nil
+	}
+	domain := ""
+	if logic.Scope != nil {
+		domain = logic.Scope.Domain
+	}
+	if domain == "" && logic.Supply.Descriptor != nil {
+		domain = logic.Supply.Descriptor["domain"]
+	}
+	for _, release := range model.Source.DomainReleases {
+		if release.Domain != domain {
+			continue
+		}
+		return &DryRunSource{
+			SolutionID: model.Source.SolutionID, SolutionVersion: model.Source.SolutionVersion,
+			DomainRef: release.Ref, DomainVersion: release.Version, ReleaseStatus: release.Status,
+			Contract: release.Contract,
+		}
+	}
+	return &DryRunSource{SolutionID: model.Source.SolutionID, SolutionVersion: model.Source.SolutionVersion}
 }
 
 // evalConditionOnly 只评估 condition 谓词（不写 Writes），供 calculation 的准入门复用。

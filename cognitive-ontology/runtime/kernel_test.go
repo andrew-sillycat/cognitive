@@ -68,6 +68,7 @@ func TestKernelHotReload(t *testing.T) {
 func TestEvolutionElasticAutoApprove(t *testing.T) {
 	k := NewKernel(testModel("1.0.0"))
 	ev := NewEvolver(k)
+	originalSnapshot := k.Current()
 
 	req := &EvolutionRequest{
 		ID:         "evo-001",
@@ -96,6 +97,10 @@ func TestEvolutionElasticAutoApprove(t *testing.T) {
 	prop := snap.Model.EntityTypes["car_model"].Properties["price"]
 	if *prop.Validation.Max != 2000000 {
 		t.Fatalf("expected max=2000000, got %f", *prop.Validation.Max)
+	}
+	original := originalSnapshot.Model.EntityTypes["car_model"].Properties["price"]
+	if *original.Validation.Max != 500000 {
+		t.Fatalf("historical snapshot was mutated, max=%f", *original.Validation.Max)
 	}
 }
 

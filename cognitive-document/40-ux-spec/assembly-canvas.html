@@ -172,7 +172,7 @@ a{color:inherit;text-decoration:none}
     <div class="g-section"><span class="g-section-label">知识应用</span></div>
     <a class="g-item" href="object-view.html"><span class="g-icon">▤</span>对象视图</a>
     <a class="g-item" href="ai-exhibition-hall.html"><span class="g-icon">💬</span>AI 洞察</a>
-    <a class="g-item" href="ai-workbench.html"><span class="g-icon">✦</span>AI 建模</a>
+    <a class="g-item" href="ai-workbench.html"><span class="g-icon">✦</span>知识发现</a>
     <a class="g-item" href="capability-orchestration.html"><span class="g-icon">🔗</span>行动设计</a>
   
   </nav>
@@ -184,7 +184,7 @@ a{color:inherit;text-decoration:none}
   <div class="sketch-fixture-banner" id="sketchFixtureBanner" hidden><b>UX FIXTURE</b><span>Task、数据源、实体、属性、关系与保存结果均为合成交互样例；保存和生成 MD 只显示本地反馈。</span><code>fixture://data-sketch-demo</code></div>
   <header class="topbar">
     <div><h1>数据草图</h1><p>勾选左侧实体与属性加入画布，自动按语义连接入图谱——实体大圈、属性小圈、实体间语义虚线相连。</p></div>
-    <div class="actions"><button class="btn" onclick="alert('已保存 · draft_id=cd_20260625_008')">保存</button><button class="btn primary" onclick="alert('已生成 customer-360-task.md')">生成 MD 文件</button></div>
+    <div class="actions"><span id="sketchSaveState" style="color:var(--muted);font-size:10px">未保存</span><button class="btn" onclick="saveSketch()">保存</button><button class="btn primary" onclick="generateSketchMd()">生成 MD 文件</button></div>
   </header>
 
   <!-- Task 列表（首屏） -->
@@ -392,6 +392,16 @@ a{color:inherit;text-decoration:none}
 </div>
 
 <script>
+function buildSketchDraft(){
+  const name=document.getElementById('backTitle')?.textContent.trim()||'未命名 Task',entities=[...document.querySelectorAll('.ent-row.checked .ent-name')].map(x=>x.textContent.trim()),attributes=[...document.querySelectorAll('.attr-row.checked .a-name')].map(x=>x.textContent.trim());
+  return {id:'data-sketch-'+Date.now().toString(36),name,entities,attributes,updated_at:new Date().toISOString()};
+}
+function saveSketch(){
+  const snapshot=buildSketchDraft();localStorage.setItem('cognitive-data-sketch-draft-v1',JSON.stringify(snapshot));const state=document.getElementById('sketchSaveState');state.textContent='已保存 · '+new Date().toLocaleTimeString('zh-CN',{hour12:false});state.dataset.draftId=snapshot.id;cognitiveNotice('数据草图已保存为本地草稿：'+snapshot.id,{tone:'good'});
+}
+function generateSketchMd(){
+  const snapshot=buildSketchDraft(),md=['# '+snapshot.name,'','- draft_id: `'+snapshot.id+'`','- generated_at: `'+snapshot.updated_at+'`','','## 实体',...snapshot.entities.map(x=>'- '+x),'','## 属性',...snapshot.attributes.map(x=>'- `'+x+'`')].join('\n'),blob=new Blob([md],{type:'text/markdown;charset=utf-8'}),link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download=snapshot.name.replace(/[^\w\u4e00-\u9fa5-]+/g,'-')+'.md';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),500);document.getElementById('sketchSaveState').textContent='MD 已生成';cognitiveNotice('已按当前勾选实体与属性生成 MD 文件。',{tone:'good'});
+}
 const sketchContextQuery=new URLSearchParams(location.search);
 const sketchFixture=sketchContextQuery.get('fixture');
 const sketchWorkspace=sketchContextQuery.get('workspace_id');

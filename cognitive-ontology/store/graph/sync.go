@@ -5,6 +5,7 @@ import (
 	"log"
 
 	"dintal.io/ontology/registry"
+	"dintal.io/ontology/schema"
 )
 
 // SyncConfig 同步配置
@@ -14,6 +15,9 @@ type SyncConfig struct {
 	// SearchableProps 需要同步到图库节点的属性名列表（按 entity_type）
 	// key = entity_type, value = 属性名列表
 	SearchableProps map[string][]string
+	// Ontology makes graph projection policy authoritative. SearchableProps is
+	// retained only as a fallback for legacy snapshots without projections.
+	Ontology *schema.OntologyModel
 }
 
 // Syncer 负责将 MySQL 中 verified 的实体/关系同步到图库
@@ -47,6 +51,9 @@ func (s *Syncer) SyncEntity(ctx context.Context, entityID string) error {
 		// 实体不存在，从图库删除
 		return s.graph.DeleteNode(ctx, entityID)
 	}
+	if !s.projectsEntity(entity.EntityType) {
+		return s.graph.DeleteNode(ctx, entityID)
+	}
 	if entity.LifecycleState != registry.LifecycleActive {
 		// 非 verified 不入图
 		return nil
@@ -63,6 +70,9 @@ func (s *Syncer) SyncEntity(ctx context.Context, entityID string) error {
 
 // SyncRelation 同步单条关系到图库
 func (s *Syncer) SyncRelation(ctx context.Context, rel *registry.RelationInstance) error {
+	if !s.projectsRelation(rel.RelationType) {
+		return s.graph.DeleteEdge(ctx, rel.ID)
+	}
 	if rel.LifecycleState != registry.LifecycleActive {
 		return nil
 	}
@@ -78,10 +88,10 @@ func (s *Syncer) SyncRelation(ctx context.Context, rel *registry.RelationInstanc
 func (s *Syncer) BulkSync(ctx context.Context, entityType string, tenantID string) (synced int, err error) {
 	verified := registry.LifecycleActive
 	entities, err := s.registry.Query(ctx, registry.EntityFilter{
-		EntityType:   entityType,
-		TenantID:     tenantID,
+		EntityType:     entityType,
+		TenantID:       tenantID,
 		LifecycleState: &verified,
-		Limit:        10000,
+		Limit:          10000,
 	})
 	if err != nil {
 		return 0, err
@@ -90,6 +100,9 @@ func (s *Syncer) BulkSync(ctx context.Context, entityType string, tenantID strin
 	// 批量写节点
 	nodes := make([]*Node, 0, len(entities))
 	for _, e := range entities {
+		if !s.projectsEntity(e.EntityType) {
+			continue
+		}
 		nodes = append(nodes, s.entityToNode(e))
 	}
 	if err := s.graph.BulkUpsertNodes(ctx, nodes); err != nil {
@@ -98,13 +111,16 @@ func (s *Syncer) BulkSync(ctx context.Context, entityType string, tenantID strin
 
 	// 同步所有相关关系
 	for _, e := range entities {
+		if !s.projectsEntity(e.EntityType) {
+			continue
+		}
 		if err := s.syncRelationsForEntity(ctx, e.ID); err != nil {
 			log.Printf("graph sync: relations for %s: %v", e.ID, err)
 			// 继续处理其他实体
 		}
 	}
 
-	return len(entities), nil
+	return len(nodes), nil
 }
 
 // RemoveEntity 从图库移除实体（当 lifecycle_state 降级或删除时调用）
@@ -122,12 +138,11 @@ func (s *Syncer) entityToNode(e *registry.Entity) *Node {
 		props[k] = v
 	}
 
-	// 再放 searchable 属性子集
-	if keys, ok := s.config.SearchableProps[e.EntityType]; ok {
-		for _, k := range keys {
-			if v, exists := e.Props[k]; exists {
-				props[k] = v
-			}
+	// 再放由本体 graph projection 声明的属性子集。旧模型没有声明时
+	// 才回退 SearchableProps。
+	for _, key := range s.graphFeatureKeys(e.EntityType) {
+		if value, exists := e.InlineFeature(key); exists {
+			props[key] = value.Value
 		}
 	}
 
@@ -137,6 +152,105 @@ func (s *Syncer) entityToNode(e *registry.Entity) *Node {
 		TenantID:   e.TenantID,
 		Props:      props,
 	}
+}
+
+func (s *Syncer) projectsEntity(entityType string) bool {
+	if s.config.Ontology == nil {
+		return true
+	}
+	entity, ok := s.config.Ontology.EntityTypes[entityType]
+	if !ok {
+		return false
+	}
+	for _, projection := range entity.Projections {
+		if projection.Target == schema.ProjectionGraph {
+			return projection.Mode != schema.ProjectionNone
+		}
+	}
+	// Backward-compatible default: identity skeleton enters the graph.
+	return true
+}
+
+func (s *Syncer) projectsRelation(relationType string) bool {
+	if s.config.Ontology == nil {
+		return true
+	}
+	for _, relation := range s.config.Ontology.Relations {
+		if relation.Type != relationType {
+			continue
+		}
+		for _, projection := range relation.Projections {
+			if projection.Target == schema.ProjectionGraph {
+				return projection.Mode != schema.ProjectionNone
+			}
+		}
+		return true
+	}
+	return false
+}
+
+func (s *Syncer) graphFeatureKeys(entityType string) []string {
+	if s.config.Ontology == nil {
+		return s.config.SearchableProps[entityType]
+	}
+	entity, ok := s.config.Ontology.EntityTypes[entityType]
+	if !ok {
+		return nil
+	}
+	if err := entity.NormalizeObjectFeatures(); err != nil {
+		return nil
+	}
+	seen := map[string]struct{}{}
+	var keys []string
+	add := func(name string) {
+		feature, exists := entity.Properties[name]
+		if !exists {
+			return
+		}
+		feature.NormalizeFederatedFeature()
+		if feature.Carrier != schema.CarrierInline {
+			return
+		}
+		if _, duplicate := seen[name]; duplicate {
+			return
+		}
+		seen[name] = struct{}{}
+		keys = append(keys, name)
+	}
+	explicit := false
+	for _, projection := range entity.Projections {
+		if projection.Target != schema.ProjectionGraph {
+			continue
+		}
+		explicit = true
+		if projection.Mode == schema.ProjectionNone {
+			continue
+		}
+		if projection.Mode == schema.ProjectionFullFact && len(projection.Fields) == 0 {
+			for name := range entity.Properties {
+				add(name)
+			}
+			continue
+		}
+		for _, field := range projection.Fields {
+			add(field)
+		}
+	}
+	for name, feature := range entity.Properties {
+		for _, projection := range feature.Projections {
+			if projection.Target != schema.ProjectionGraph {
+				continue
+			}
+			explicit = true
+			if projection.Mode == schema.ProjectionSummary || projection.Mode == schema.ProjectionFullFact || projection.Mode == "" {
+				add(name)
+			}
+		}
+	}
+	if !explicit {
+		return s.config.SearchableProps[entityType]
+	}
+	return keys
 }
 
 func (s *Syncer) relationToEdge(r *registry.RelationInstance) *Edge {
@@ -160,7 +274,7 @@ func (s *Syncer) syncRelationsForEntity(ctx context.Context, entityID string) er
 		return err
 	}
 	for _, rel := range outRels {
-		if rel.LifecycleState == registry.LifecycleActive && rel.Confidence >= s.config.MinConfidence {
+		if rel.LifecycleState == registry.LifecycleActive && rel.Confidence >= s.config.MinConfidence && s.projectsRelation(rel.RelationType) {
 			if err := s.graph.UpsertEdge(ctx, s.relationToEdge(rel)); err != nil {
 				return err
 			}
@@ -175,7 +289,7 @@ func (s *Syncer) syncRelationsForEntity(ctx context.Context, entityID string) er
 		return err
 	}
 	for _, rel := range inRels {
-		if rel.LifecycleState == registry.LifecycleActive && rel.Confidence >= s.config.MinConfidence {
+		if rel.LifecycleState == registry.LifecycleActive && rel.Confidence >= s.config.MinConfidence && s.projectsRelation(rel.RelationType) {
 			if err := s.graph.UpsertEdge(ctx, s.relationToEdge(rel)); err != nil {
 				return err
 			}

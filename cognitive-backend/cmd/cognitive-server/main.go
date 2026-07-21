@@ -164,6 +164,7 @@ func main() {
 	if graphStore != nil {
 		syncer := graphsync.NewSyncer(graphStore, regStore, regStore, graphsync.SyncConfig{
 			MinConfidence: 0.5,
+			Ontology:      model,
 		})
 		for entityType := range model.EntityTypes {
 			synced, err := syncer.BulkSync(ctx, entityType, "default")
@@ -655,6 +656,7 @@ func main() {
 		InstanceTimeline:   instanceTimeline,
 		LogicList:          cognitive.NewLogicListService(snap),
 		LogicDryRun:        cognitive.NewLogicDryRunService(snap, chatClient),
+		RuleShelf:          cognitive.NewRuleShelfService(snap),
 		CapabilityDryRun:   capabilityDryRun,
 		AIWorkbench:        cognitive.NewAIWorkbenchService(snap, aiWorkbenchStore, cardRouter, capabilityDryRun).WithVocab(cognitive.NewVocabTermLookup(vocabularyService)).WithRecommendCache(recommendCache).WithEngine(recommendEngine),
 		LineageView:        lineageView,

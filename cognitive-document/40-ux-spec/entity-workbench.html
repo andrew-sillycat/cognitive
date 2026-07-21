@@ -42,6 +42,7 @@ body { min-height:100vh; background:#FAF9F6; background-image:radial-gradient(ci
 
 .back-link { font-size:12px; color:#6E6862; text-decoration:none; display:inline-flex; align-items:center; gap:4px; margin-bottom:16px; }
 .back-link:hover { color:#B57A4E; }
+.entity-modebar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.entity-modebar .back-link{margin:0}.entity-mode-actions{display:flex;align-items:center;gap:6px}.entity-mode-link{padding:6px 9px;border:1px solid #B8D1DA;border-radius:5px;background:#EEF7F9;color:#176B87;text-decoration:none;font-size:10px;font-weight:800}.entity-mode-label{margin-bottom:6px;color:#8A847C;font-size:9px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
 
 /* Entity header */
 .entity-header { margin-bottom:20px; }
@@ -551,7 +552,7 @@ body:has(.local-nav) main{margin-left:300px!important}
       <span>Schema 修订</span><code id="entitySchemaRevisionValue">schema_revision 未提供</code>
     </div>
     <div class="entity-context-actions">
-      <a class="secondary" href="knowledge-modeling.html">返回企业 KOS</a>
+      <a class="secondary" href="knowledge-modeling.html">返回企业本体</a>
     </div>
   </div>
 </section>
@@ -573,7 +574,7 @@ body:has(.local-nav) main{margin-left:300px!important}
     <div class="g-section"><span class="g-section-label">知识应用</span></div>
     <a class="g-item" href="object-view.html"><span class="g-icon">▤</span>对象视图</a>
     <a class="g-item" href="ai-exhibition-hall.html"><span class="g-icon">💬</span>AI 洞察</a>
-    <a class="g-item" href="ai-workbench.html"><span class="g-icon">✦</span>AI 建模</a>
+    <a class="g-item" href="ai-workbench.html"><span class="g-icon">✦</span>知识发现</a>
     <a class="g-item" href="capability-orchestration.html"><span class="g-icon">🔗</span>行动设计</a>
   
   </nav>
@@ -589,9 +590,10 @@ body:has(.local-nav) main{margin-left:300px!important}
 
 <div class="entity-fixture-banner" id="entityFixtureBanner" hidden><b>UX FIXTURE</b><span>Task 类型、属性、关系、5 个实例与血缘运行均为交互样例；保存只修改当前页面内存。</span><code>fixture://task-entity-workbench</code></div>
 
-<a class="back-link" href="business-map-entity.html">← 返回对象列表</a>
+<div class="entity-modebar"><a class="back-link" href="business-map-entity.html">← 返回对象定义目录</a><div class="entity-mode-actions"><a class="entity-mode-link" id="browseEntityInstances" href="object-view.html?type=Task">浏览对象实例</a></div></div>
 
 <header class="entity-header">
+  <div class="entity-mode-label">Object Type Definition · 对象定义工作台</div>
   <h1>Task 任务</h1>
   <p class="desc" data-contract="EntityTypeDef.NLDefinition">督办任务的完整画像 — 交办主体、进度追踪和责任链路的聚合对象</p>
   <div class="semantic-row" data-contract="EntityTypeDef.Aliases" data-phase="phase-1-edit">
@@ -860,6 +862,8 @@ const entityContextQuery=new URLSearchParams(location.search);
 const entityFixture=entityContextQuery.get('fixture');
 const entityTypeRef=entityContextQuery.get('entity_type_ref');
 const entitySchemaRevision=entityContextQuery.get('schema_revision');
+const entityTypeKey=(entityTypeRef||'object://Task').replace(/^object:\/\//,'');
+const browseEntityUrl=new URL('object-view.html',location.href);browseEntityUrl.search='';browseEntityUrl.searchParams.set('type',entityTypeKey);if(entityContextQuery.get('uiScale'))browseEntityUrl.searchParams.set('uiScale',entityContextQuery.get('uiScale'));if(!entityFixture){browseEntityUrl.searchParams.set('source','entity-workbench');if(entitySchemaRevision)browseEntityUrl.searchParams.set('schema_revision',entitySchemaRevision)}document.getElementById('browseEntityInstances').href=browseEntityUrl.href;
 const entityContextTitle=document.getElementById('entityContextTitle');
 const entityContextMessage=document.getElementById('entityContextMessage');
 document.getElementById('entityTypeRefValue').textContent=entityTypeRef||'entity_type_ref 未提供';
@@ -1221,8 +1225,8 @@ function togglePipelineEdit(){
 }
 // Schedule mode toggle (no longer needed - using dropdown now)
 
-// Add data source
-function openAddSource(){ alert('数据源映射已移至知识工程（入图 pipeline）。\n在知识建模层只定义对象是什么，字段映射在入图任务里配置。'); }
+// 数据源与字段映射属于知识工程；KOS 对象工作台只维护语义定义。
+function openAddSource(){ location.href='knowledge-into-graph.html?view=pipelines&from=entity-workbench'; }
 
 function showNmMode(mode){
   document.getElementById('nm-fk').style.display = mode==='fk' ? 'block' : 'none';

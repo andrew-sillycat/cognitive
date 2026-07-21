@@ -13,14 +13,23 @@ type Service struct {
 	ontology  *schema.OntologyModel
 	registry  registry.RegistryStore
 	relations registry.RelationStore
+	resolvers map[string]FeatureResolver
 }
 
 func NewService(ontology *schema.OntologyModel, registryStore registry.RegistryStore, relationStore registry.RelationStore) *Service {
-	return &Service{ontology: ontology, registry: registryStore, relations: relationStore}
+	return &Service{ontology: ontology, registry: registryStore, relations: relationStore, resolvers: map[string]FeatureResolver{}}
 }
 
 func (s *Service) Query(ctx context.Context, req QueryRequest) (*OAGQueryResult, error) {
 	req = normalizeRequest(req)
+	if err := validateQueryConstraints(req.Constraints); err != nil {
+		return nil, err
+	}
+	if req.ReleaseRef != "" && s.ontology != nil {
+		if err := s.validateReleaseRef(req.ReleaseRef); err != nil {
+			return nil, err
+		}
+	}
 	switch req.QueryType {
 	case QueryObjectLookup, QueryObjectSearch, QueryReviewQuery:
 		return s.queryObjects(ctx, req)
@@ -39,6 +48,20 @@ func (s *Service) Query(ctx context.Context, req QueryRequest) (*OAGQueryResult,
 	}
 }
 
+func validateQueryConstraints(constraints Constraints) error {
+	switch constraints.PartialResultPolicy {
+	case PartialAllowWithWarnings, PartialRequireComplete:
+	default:
+		return &QueryError{Code: ErrInvalidConstraint, Message: fmt.Sprintf("partial_result_policy %q is invalid", constraints.PartialResultPolicy)}
+	}
+	switch constraints.Consistency {
+	case schema.ConsistencyStrong, schema.ConsistencySnapshot, schema.ConsistencyEventual:
+	default:
+		return &QueryError{Code: ErrInvalidConstraint, Message: fmt.Sprintf("consistency %q is invalid", constraints.Consistency)}
+	}
+	return nil
+}
+
 func normalizeRequest(req QueryRequest) QueryRequest {
 	if req.Constraints.Limit <= 0 {
 		req.Constraints.Limit = 20
@@ -49,6 +72,12 @@ func normalizeRequest(req QueryRequest) QueryRequest {
 	if req.Constraints.PermissionScope == "" {
 		req.Constraints.PermissionScope = ScopeAgentDefault
 	}
+	if req.Constraints.PartialResultPolicy == "" {
+		req.Constraints.PartialResultPolicy = PartialAllowWithWarnings
+	}
+	if req.Constraints.Consistency == "" {
+		req.Constraints.Consistency = schema.ConsistencySnapshot
+	}
 	return req
 }
 
@@ -57,9 +86,11 @@ func (s *Service) queryObjects(ctx context.Context, req QueryRequest) (*OAGQuery
 	if err != nil {
 		return nil, err
 	}
-	var objects []BusinessObjectView
+	var entities []*registry.Entity
+	var warnings []Warning
+	resultSetPartial := false
 	entityTypes := req.Target.EntityTypes
-	if len(entityTypes) == 0 && req.QueryType == QueryObjectLookup {
+	if req.QueryType == QueryObjectLookup && len(req.Target.ObjectIDs) > 0 {
 		for _, id := range req.Target.ObjectIDs {
 			entity, err := s.registry.Get(ctx, id)
 			if err != nil {
@@ -68,28 +99,89 @@ func (s *Service) queryObjects(ctx context.Context, req QueryRequest) (*OAGQuery
 			if !lifecycleAllowed(entity.LifecycleState, states) || !tenantAllowed(entity.TenantID, req.Constraints.TenantID) {
 				continue
 			}
-			objects = append(objects, objectView(entity))
-		}
-		return &OAGQueryResult{Objects: capObjects(objects, req.Constraints.Limit)}, nil
-	}
-	for _, entityType := range entityTypes {
-		for _, state := range states {
-			entities, err := s.registry.Query(ctx, registry.EntityFilter{EntityType: entityType, TenantID: req.Constraints.TenantID, LifecycleState: &state, Limit: req.Constraints.Limit})
-			if err != nil {
-				return nil, &QueryError{Code: ErrRegistryUnavailable, Message: err.Error()}
+			if len(entityTypes) > 0 && !containsString(entityTypes, entity.EntityType) {
+				continue
 			}
-			for _, entity := range entities {
-				if !matchesFilters(entity, req.Query.Filters) {
-					continue
-				}
-				if req.Query.Text != "" && !matchesText(entity, req.Query.Text) {
-					continue
-				}
-				objects = append(objects, objectView(entity))
+			if !s.matchesInlineFilters(entity, req.Query.Filters) {
+				continue
+			}
+			entities = append(entities, entity)
+		}
+	} else {
+		candidateLimit := req.Constraints.Limit
+		externalFilters := s.hasExternalFilters(req)
+		if externalFilters {
+			candidateLimit *= 10
+			if candidateLimit < 100 {
+				candidateLimit = 100
+			}
+			if candidateLimit > 1000 {
+				candidateLimit = 1000
 			}
 		}
+		for _, entityType := range entityTypes {
+			for _, state := range states {
+				queryLimit := candidateLimit
+				if externalFilters {
+					queryLimit++ // one extra row tells us whether the bounded window truncated
+				}
+				candidates, err := s.registry.Query(ctx, registry.EntityFilter{EntityType: entityType, TenantID: req.Constraints.TenantID, LifecycleState: &state, Limit: queryLimit})
+				if err != nil {
+					return nil, &QueryError{Code: ErrRegistryUnavailable, Message: err.Error()}
+				}
+				if externalFilters && len(candidates) > candidateLimit {
+					if req.Constraints.PartialResultPolicy == PartialRequireComplete {
+						return nil, &QueryError{Code: ErrLimitExceeded, Message: fmt.Sprintf("external filters require more than %d registry candidates for %s/%s", candidateLimit, entityType, state)}
+					}
+					candidates = candidates[:candidateLimit]
+					resultSetPartial = true
+				}
+				for _, entity := range candidates {
+					if !s.matchesInlineFilters(entity, req.Query.Filters) {
+						continue
+					}
+					if req.Query.Text != "" && !matchesText(entity, req.Query.Text) {
+						continue
+					}
+					entities = append(entities, entity)
+				}
+			}
+		}
+		if resultSetPartial {
+			warnings = append(warnings, Warning{Code: "federated_filter_candidate_window", Message: fmt.Sprintf("external filters evaluated over at most %d registry candidates per type/state", candidateLimit)})
+		}
 	}
-	return &OAGQueryResult{Objects: capObjects(objects, req.Constraints.Limit)}, nil
+
+	plan, err := s.BuildQueryPlan(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+	objects, federationWarnings, err := s.executeFederatedPlan(ctx, req, plan, entities)
+	if err != nil {
+		return nil, err
+	}
+	warnings = append(warnings, federationWarnings...)
+	objects = capObjects(objects, req.Constraints.Limit)
+	for _, object := range objects {
+		if object.Partial {
+			resultSetPartial = true
+			break
+		}
+	}
+	result := &OAGQueryResult{Objects: objects, Warnings: warnings, Partial: resultSetPartial}
+	if req.Output.IncludeQueryPlan {
+		result.QueryPlan = plan
+	}
+	return result, nil
+}
+
+func containsString(values []string, wanted string) bool {
+	for _, value := range values {
+		if value == wanted {
+			return true
+		}
+	}
+	return false
 }
 
 func (s *Service) queryRelations(ctx context.Context, req QueryRequest) (*OAGQueryResult, error) {
@@ -154,31 +246,29 @@ func matchesText(entity *registry.Entity, text string) bool {
 	return false
 }
 
-func matchesFilters(entity *registry.Entity, filters map[string]any) bool {
-	if len(filters) == 0 {
-		return true
-	}
-	for key, expected := range filters {
-		if strings.HasSuffix(key, "__gte") {
-			propKey := strings.TrimSuffix(key, "__gte")
-			if toString(entity.Props[propKey]) < toString(expected) {
-				return false
-			}
-			continue
-		}
-		if toString(entity.Props[key]) != toString(expected) {
-			return false
-		}
-	}
-	return true
-}
-
 func toString(value any) string {
 	return strings.ToLower(fmt.Sprint(value))
 }
 
-func objectView(entity *registry.Entity) BusinessObjectView {
-	return BusinessObjectView{ObjectID: entity.ID, ObjectType: entity.EntityType, PrimaryProps: entity.Props, LifecycleState: entity.LifecycleState}
+func objectView(entity *registry.Entity, selected map[string]struct{}, explicitSelection bool) BusinessObjectView {
+	view := BusinessObjectView{
+		ObjectID: entity.ID, ObjectType: entity.EntityType, LifecycleState: entity.LifecycleState,
+		PrimaryProps: map[string]any{}, SchemaReleaseRef: entity.SchemaReleaseRef,
+	}
+	if !explicitSelection {
+		for name, value := range entity.InlineValues {
+			view.PrimaryProps[name] = value.Value
+			ensureFeatures(&view)[name] = value
+		}
+		return view
+	}
+	for name := range selected {
+		if value, ok := entity.InlineFeature(name); ok {
+			view.PrimaryProps[name] = value.Value
+			ensureFeatures(&view)[name] = value
+		}
+	}
+	return view
 }
 
 func relationView(relation *registry.RelationInstance) BusinessRelationView {

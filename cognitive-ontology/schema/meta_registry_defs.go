@@ -5,17 +5,21 @@ func entityTypeMetaDef() MetaModelDef {
 	return MetaModelDef{
 		Name:        "entity_type",
 		Alias:       "实体类型",
-		Description: "业务聚合对象的类型定义 — N个技术字段聚合成1个业务对象",
+		Description: "有稳定身份的业务对象定义；多模态特征通过对象视图组合，物理数据可联邦存储",
 		Category:    MetaCategoryReasoning,
 		Fields: []MetaFieldDef{
 			{Name: "object_kind", Alias: "对象类别", Type: "enum", Required: false, Description: "统一对象底座行为分档：决定治理重量与推理行为", EnumValues: []string{"entity", "domain", "dict"}, DefaultValue: "entity"},
 			{Name: "alias", Alias: "别名", Type: "string", Required: true, Description: "实体类型的中文名称"},
 			{Name: "natural_language_definition", Alias: "自然语言定义", Type: "string", Required: true, Description: "用自然语言描述这个实体类型是什么"},
 			{Name: "description", Alias: "描述", Type: "string", Required: false, Description: "补充描述"},
-			{Name: "identity_fields", Alias: "身份字段", Type: "array", Required: true, Description: "唯一标识该实体的属性列表"},
-			{Name: "properties", Alias: "属性集合", Type: "map", Required: true, Description: "属性定义 map[key]PropertyDef", RefTarget: "property"},
+			{Name: "identity_fields", Alias: "身份特征", Type: "array", Required: true, Description: "唯一标识对象的 inline、单值特征列表"},
+			{Name: "primary_display", Alias: "主显示特征", Type: "string", Required: false, Description: "对象在人机界面中的首要可读标识"},
+			{Name: "features", Alias: "特征集合", Type: "map", Required: true, Description: "规范化的多模态特征定义 map[key]FeatureDef", RefTarget: "feature"},
+			{Name: "properties", Alias: "属性集合(兼容)", Type: "map", Required: false, Description: "旧模型兼容入口；加载后归一到 features 语义", RefTarget: "property"},
 			{Name: "bound_mappings", Alias: "绑定数据源", Type: "array", Required: false, Description: "技术数据源绑定列表", RefTarget: "source_mapping"},
-			{Name: "storage", Alias: "存储路由", Type: "object", Required: true, Description: "主存储和附件存储路由"},
+			{Name: "storage", Alias: "旧存储路由", Type: "object", Required: false, Description: "对象级主存储/附件存储兼容配置；新模型优先使用特征级 binding_ref"},
+			{Name: "object_views", Alias: "对象视图", Type: "array", Required: false, Description: "按场景组合一组有界特征，避免构造无边界大对象"},
+			{Name: "projections", Alias: "消费投影", Type: "array", Required: false, Description: "由本体声明 graph/search/vector/timeseries/object 可重建投影"},
 			{Name: "conflict_strategy", Alias: "冲突策略", Type: "string", Required: false, Description: "多源冲突时的解决策略"},
 			{Name: "affordances", Alias: "可行动性", Type: "array", Required: false, Description: "该实体上可触发的行动声明", RefTarget: "affordance"},
 			{Name: "cognitive_rules", Alias: "认知规则", Type: "array", Required: false, Description: "Agent 行为治理的元规则"},
@@ -23,28 +27,37 @@ func entityTypeMetaDef() MetaModelDef {
 			{Name: "cognitive_domain", Alias: "认知域", Type: "string", Required: false, Description: "业务版图分区归属，合法值由行业包 manifest.cognitive_domains 声明"},
 		},
 		References: []MetaRefDef{
-			{Field: "properties", Target: "property", Cardinality: "1:N", Description: "一个实体类型拥有多个属性"},
+			{Field: "features", Target: "feature", Cardinality: "1:N", Description: "一个对象类型拥有多个模态特征"},
+			{Field: "properties", Target: "property", Cardinality: "1:N", Description: "旧模型的属性兼容入口"},
 			{Field: "bound_mappings", Target: "source_mapping", Cardinality: "1:N", Description: "一个实体可绑定多个数据源"},
 			{Field: "affordances", Target: "affordance", Cardinality: "1:N", Description: "一个实体可声明多个可行动性"},
 		},
 		Constraints: []string{
-			"identity_fields 中的字段必须在 properties 中存在",
+			"identity_fields 中的特征必须存在，且 carrier=inline、cardinality=one",
+			"features 与 properties 不得声明同名项；加载器会将两者归一到统一运行时视图",
+			"object_views 只引用本对象已声明的特征",
 			"bound_mappings[].binds_entity 必须等于本实体 key",
 			"cognitive_domain 决定在版图视图中的分区位置",
 		},
 	}
 }
 
-// propertyMetaDef Property 元模型的自描述
-func propertyMetaDef() MetaModelDef {
+// featureMetaDef Feature 元模型的自描述。
+func featureMetaDef() MetaModelDef {
 	return MetaModelDef{
-		Name:        "property",
-		Alias:       "属性",
-		Description: "实体类型中单个属性的定义 — 四正交轴: type/supply/carrier/shape + scope/semantic/asset_meta",
+		Name:        "feature",
+		Alias:       "对象特征",
+		Description: "对象的一项可寻址认知：语义、模态、基数、时态与物理承载彼此正交",
 		Category:    MetaCategoryInert,
 		Fields: []MetaFieldDef{
-			{Name: "type", Alias: "类型", Type: "string", Required: true, Description: "标量类型: string/integer/float/boolean/date/datetime/enum/object/array/asset_set/file"},
-			{Name: "required", Alias: "必填", Type: "bool", Required: false, Description: "该属性是否必须有值"},
+			{Name: "type", Alias: "逻辑类型", Type: "string", Required: true, Description: "值的逻辑结构: string/integer/float/boolean/date/datetime/enum/object/array/asset_set/file"},
+			{Name: "modality", Alias: "模态", Type: "enum", Required: false, Description: "特征的感知或检索模态", EnumValues: []string{"structured", "text", "image", "audio", "video", "timeseries", "vector"}, DefaultValue: "structured"},
+			{Name: "cardinality", Alias: "基数", Type: "enum", Required: false, Description: "每个对象拥有该特征值的数量约束", EnumValues: []string{"one", "optional", "many"}, DefaultValue: "optional"},
+			{Name: "temporality", Alias: "时态", Type: "object", Required: false, Description: "特征随时间变化的语义，不指定物理数据库"},
+			{Name: "temporality.mode", Alias: "时态模式", Type: "enum", Required: false, Description: "当前值、有效时间、双时态或事件流", EnumValues: []string{"static", "current", "valid_time", "bitemporal", "event_stream"}, DefaultValue: "current"},
+			{Name: "temporality.valid_time_field", Alias: "有效时间字段", Type: "string", Required: false, Description: "双时态或有效时间的业务时间字段"},
+			{Name: "temporality.recorded_at_field", Alias: "记录时间字段", Type: "string", Required: false, Description: "双时态的系统记录时间字段"},
+			{Name: "required", Alias: "必填", Type: "bool", Required: false, Description: "该特征是否必须有值"},
 			{Name: "description", Alias: "描述(deprecated)", Type: "string", Required: false, Description: "属性语义描述 — deprecated，迁移到 semantic.description"},
 			{Name: "display_label", Alias: "显示标签(deprecated)", Type: "string", Required: false, Description: "UI 展示用的标签 — deprecated，迁移到 semantic.alias"},
 			{Name: "scope", Alias: "作用域", Type: "enum", Required: false, Description: "实例级(instance)还是类型级(type)知识", EnumValues: []string{"instance", "type"}, DefaultValue: "instance"},
@@ -56,8 +69,10 @@ func propertyMetaDef() MetaModelDef {
 			{Name: "supply.schedule", Alias: "调度声明", Type: "object", Required: false, Description: "调度频率和同步方式 — 仅 supply.kind=sourced 时有效"},
 			{Name: "supply.schedule.frequency", Alias: "调度频率", Type: "enum", Required: false, Description: "数据刷新频率", EnumValues: []string{"realtime", "5min", "15min", "hourly", "6h", "daily", "weekly"}},
 			{Name: "supply.schedule.sync_mode", Alias: "同步方式", Type: "enum", Required: false, Description: "增量/全量 — 仅 shape=point 时有效", EnumValues: []string{"incremental", "full"}},
-			{Name: "carrier", Alias: "承载方式", Type: "enum", Required: false, Description: "inline=进语义层是事实; ref=只回钻", EnumValues: []string{"inline", "ref"}},
+			{Name: "carrier", Alias: "承载方式", Type: "enum", Required: false, Description: "inline=注册表内联事实；ref=不透明引用；query=按需联邦查询", EnumValues: []string{"inline", "ref", "query"}, DefaultValue: "inline"},
+			{Name: "binding_ref", Alias: "存储绑定", Type: "string", Required: false, Description: "ref/query 特征引用的部署中立 StorageBinding", RefTarget: "storage_binding"},
 			{Name: "shape", Alias: "值形态", Type: "enum", Required: false, Description: "点值/窗口/时序引用/对象引用", EnumValues: []string{"point", "windowed", "series_ref", "object_ref"}},
+			{Name: "projections", Alias: "消费投影", Type: "array", Required: false, Description: "该特征进入 graph/search/vector/timeseries/object 投影的声明"},
 			{Name: "asset_meta", Alias: "资产元数据", Type: "object", Required: false, Description: "type=asset_set 时必填 — 子属性/存储约定/管线配置"},
 			{Name: "asset_meta.media_type", Alias: "媒体类型", Type: "enum", Required: false, Description: "决定走哪条预处理管线", EnumValues: []string{"image", "document", "audio_video"}},
 			{Name: "asset_meta.sub_properties", Alias: "子属性", Type: "array", Required: false, Description: "子属性定义列表（key/label/description/required）"},
@@ -69,13 +84,58 @@ func propertyMetaDef() MetaModelDef {
 			{Name: "vectorized", Alias: "向量化", Type: "bool", Required: false, Description: "是否进入向量索引"},
 			{Name: "validation", Alias: "校验规则", Type: "object", Required: false, Description: "值的校验约束（min/max/pattern/enum/plasticity）"},
 		},
+		References: []MetaRefDef{
+			{Field: "binding_ref", Target: "storage_binding", Cardinality: "1:1", Description: "外部承载特征由一个逻辑存储绑定解析"},
+		},
 		Constraints: []string{
 			"supply.kind 决定值的变更权威来源",
-			"carrier=inline 的属性会被 OAG 索引; carrier=ref 只在回钻时取",
+			"carrier=inline 的值由对象注册表承载；carrier=ref/query 必须通过 binding_ref 闭合到 StorageBinding",
+			"StorageBinding 只保存逻辑 connector_ref 与 locator，不保存 endpoint 或凭据",
+			"temporality.mode=bitemporal 时 valid_time_field 与 recorded_at_field 必填",
+			"投影是可重建副本，不改变特征事实的权威来源",
 			"validation.plasticity 控制 Agent 对规则的可挑战程度(rigid/firm/elastic)",
 			"scope=type 时: type 必须为 string, carrier=inline, shape=point, supply.kind∈{sourced,declared}",
 			"type=asset_set 时: asset_meta 必填, carrier=ref, shape=object_ref, scope=instance",
 			"supply.schedule 仅 supply.kind=sourced 时有效; shape=series_ref 时 sync_mode 无意义",
+		},
+	}
+}
+
+// propertyMetaDef 保留旧 UI/API 的 Property 元模型名称；新的建模界面应
+// 优先展示 Feature。
+func propertyMetaDef() MetaModelDef {
+	definition := featureMetaDef()
+	definition.Name = "property"
+	definition.Alias = "属性（兼容）"
+	definition.Description = "FeatureDef 的兼容名称；旧 properties 写法加载后归一为对象特征"
+	return definition
+}
+
+// storageBindingMetaDef StorageBinding 元模型的自描述。
+func storageBindingMetaDef() MetaModelDef {
+	return MetaModelDef{
+		Name:        "storage_binding",
+		Alias:       "特征存储绑定",
+		Description: "把对象特征路由到外部存储连接器的部署中立契约，与采集 SourceMapping 分离",
+		Category:    MetaCategoryInert,
+		Fields: []MetaFieldDef{
+			{Name: "ref", Alias: "绑定标识", Type: "string", Required: true, Description: "版本快照内唯一的逻辑引用"},
+			{Name: "entity_type", Alias: "对象类型", Type: "string", Required: true, Description: "绑定所属对象类型", RefTarget: "entity_type"},
+			{Name: "feature", Alias: "对象特征", Type: "string", Required: true, Description: "绑定所属特征", RefTarget: "feature"},
+			{Name: "connector_ref", Alias: "连接器引用", Type: "string", Required: true, Description: "运行时注入的逻辑连接器名，不是 endpoint"},
+			{Name: "locator", Alias: "逻辑定位", Type: "map", Required: false, Description: "measurement/bucket/index/collection 等非敏感定位参数"},
+			{Name: "freshness", Alias: "新鲜度", Type: "string", Required: false, Description: "查询可接受的新鲜度目标"},
+			{Name: "consistency", Alias: "一致性", Type: "enum", Required: false, Description: "读取一致性要求", EnumValues: []string{"strong", "snapshot", "eventual"}},
+			{Name: "capabilities", Alias: "能力", Type: "array", Required: false, Description: "连接器必须提供的 filter/range/vector/content 等能力"},
+		},
+		References: []MetaRefDef{
+			{Field: "entity_type", Target: "entity_type", Cardinality: "N:1", Description: "多个特征绑定可属于同一对象类型"},
+			{Field: "feature", Target: "feature", Cardinality: "1:1", Description: "每个外部特征在一个快照中只有一个绑定"},
+		},
+		Constraints: []string{
+			"(entity_type, feature) 在一个快照内唯一",
+			"目标特征的 binding_ref 必须反向引用本 ref",
+			"connector_ref 与 locator 不得包含 endpoint、token、password 或 secret",
 		},
 	}
 }
@@ -97,6 +157,7 @@ func relationMetaDef() MetaModelDef {
 			{Name: "discovery", Alias: "发现方式", Type: "object", Required: false, Description: "关系如何被发现（显式声明/推导/AI发现）"},
 			{Name: "derivation", Alias: "推导规则", Type: "object", Required: false, Description: "从属性值推导关系的规则"},
 			{Name: "properties", Alias: "关系属性", Type: "array", Required: false, Description: "关系自身携带的属性"},
+			{Name: "projections", Alias: "消费投影", Type: "array", Required: false, Description: "关系是否进入 graph 等可重建投影"},
 		},
 		References: []MetaRefDef{
 			{Field: "source_entity", Target: "entity_type", Cardinality: "N:1", Description: "多个关系可从同一实体出发"},
@@ -119,11 +180,16 @@ func logicMetaDef() MetaModelDef {
 		Fields: []MetaFieldDef{
 			{Name: "id", Alias: "标识", Type: "string", Required: true, Description: "事理唯一ID"},
 			{Name: "name", Alias: "名称", Type: "string", Required: true, Description: "事理名称"},
+			{Name: "version", Alias: "版本", Type: "string", Required: false, Description: "Logic 实现版本"},
+			{Name: "status", Alias: "状态", Type: "string", Required: false, Description: "Logic 资产治理状态"},
 			{Name: "intent", Alias: "判断意图", Type: "string", Required: true, Description: "自然语言判断意图 — 一等真相"},
 			{Name: "logic_type", Alias: "事理类型", Type: "enum", Required: true, Description: "事理的分类", EnumValues: []string{"validation", "calculation", "inference", "risk", "trigger"}},
 			{Name: "supply", Alias: "来历轴", Type: "object", Required: true, Description: "事理知识由谁供给: declared/expert/learned/sourced"},
 			{Name: "resolution", Alias: "裁决方式", Type: "object", Required: true, Description: "如何做出判断: reasoning(基线)/deterministic(结晶)/hybrid/model/orchestrated"},
+			{Name: "implementation", Alias: "实现形态", Type: "string", Required: false, Description: "expression/decision_table/pipeline/sort 等运行实现"},
 			{Name: "expression", Alias: "确定性表达式", Type: "string", Required: false, Description: "Intent 稳定后结晶出的确定性表达式"},
+			{Name: "inputs", Alias: "函数输入", Type: "array", Required: false, Description: "类型化 Logic Function 输入契约"},
+			{Name: "output", Alias: "函数输出", Type: "object", Required: false, Description: "类型化 Logic Function 返回契约"},
 			{Name: "model_ref", Alias: "模型引用", Type: "string", Required: false, Description: "resolution=model 时引用的 ModelVersionDef", RefTarget: "model_version"},
 			{Name: "workflow_ref", Alias: "工作流引用", Type: "string", Required: false, Description: "resolution=orchestrated 时引用的运行时 Workflow"},
 			{Name: "applies_to", Alias: "作用实体", Type: "string", Required: true, Description: "该事理作用于哪个实体类型", RefTarget: "entity_type"},
@@ -140,6 +206,28 @@ func logicMetaDef() MetaModelDef {
 			"resolution.kind=deterministic 时 expression 必须有值",
 			"resolution.kind=model 时 model_ref 必须有值",
 			"supply.kind=expert 时 descriptor 应包含专家归属信息",
+		},
+	}
+}
+
+// policyMetaDef Policy 元模型的自描述。
+func policyMetaDef() MetaModelDef {
+	return MetaModelDef{
+		Name:        "policy",
+		Alias:       "策略",
+		Description: "约束 Logic、Action 与发布消费边界的治理规则集合",
+		Category:    MetaCategoryGovernance,
+		Fields: []MetaFieldDef{
+			{Name: "id", Alias: "标识", Type: "string", Required: true, Description: "Policy 唯一 ID"},
+			{Name: "name", Alias: "名称", Type: "string", Required: true, Description: "Policy 名称"},
+			{Name: "version", Alias: "版本", Type: "string", Required: false, Description: "Policy 版本"},
+			{Name: "status", Alias: "状态", Type: "string", Required: false, Description: "Policy 资产治理状态"},
+			{Name: "domain", Alias: "所属领域", Type: "string", Required: false, Description: "Policy 的领域语义所有权"},
+			{Name: "rules", Alias: "约束条款", Type: "array", Required: true, Description: "可审计的治理约束"},
+		},
+		Constraints: []string{
+			"id、name 和至少一条 rules 必填",
+			"Policy 只表达治理约束，不替代可执行 Logic 或 Action",
 		},
 	}
 }

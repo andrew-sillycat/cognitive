@@ -40,6 +40,7 @@ type Deps struct {
 	InstanceTimeline   *cognitive.InstanceTimelineService
 	LogicList          *cognitive.LogicListService
 	LogicDryRun        *cognitive.LogicDryRunService
+	RuleShelf          *cognitive.RuleShelfService
 	CapabilityDryRun   *cognitive.CapabilityDryRunService
 	AIWorkbench        *cognitive.AIWorkbenchService
 	LineageView        *cognitive.LineageViewService
@@ -113,6 +114,7 @@ func NewHandler(deps Deps) http.Handler {
 	mux.HandleFunc("/api/cognitive/meta-models-topology", s.handleMetaModelTopology)
 	mux.HandleFunc("/api/cognitive/logic/", s.handleLogicDryRun)
 	mux.HandleFunc("/api/cognitive/logic", s.handleLogicList)
+	mux.HandleFunc("/api/cognitive/rule-shelf", s.handleRuleShelf)
 	mux.HandleFunc("/api/cognitive/business-map/summary", s.handleBusinessMapSummary)
 	mux.HandleFunc("/api/cognitive/business-map/entities", s.handleBusinessMapEntities)
 	mux.HandleFunc("/api/cognitive/business-map/relations", s.handleBusinessMapRelations)

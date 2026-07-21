@@ -23,7 +23,9 @@ func Parse(data []byte) (*schema.OntologyModel, error) {
 	if err := yaml.Unmarshal(data, &model); err != nil {
 		return nil, fmt.Errorf("parse ontology yaml: %w", err)
 	}
-	normalizeModel(&model)
+	if err := normalizeModel(&model); err != nil {
+		return nil, err
+	}
 	if err := validate(&model); err != nil {
 		return nil, err
 	}
@@ -32,11 +34,15 @@ func Parse(data []byte) (*schema.OntologyModel, error) {
 
 // normalizeModel 加载后归一：把零散的检索开关（Vectorized/Searchable）收敛到 semantic_role，
 // 向后兼容旧 pack。map 值是拷贝，归一后写回。
-func normalizeModel(m *schema.OntologyModel) {
+func normalizeModel(m *schema.OntologyModel) error {
 	for etName, et := range m.EntityTypes {
+		if err := et.NormalizeObjectFeatures(); err != nil {
+			return fmt.Errorf("entity_type %s: %w", etName, err)
+		}
 		et.NormalizeLifecycleState()
 		for pName, prop := range et.Properties {
 			prop.NormalizeSemanticRole()
+			prop.NormalizeFederatedFeature()
 			if prop.Semantic != nil {
 				prop.Semantic.NormalizeSemanticState()
 			}
@@ -45,6 +51,7 @@ func normalizeModel(m *schema.OntologyModel) {
 		m.EntityTypes[etName] = et
 	}
 	normalizeDictionaries(m)
+	return nil
 }
 
 // normalizeDictionaries 归一字典值状态：空或非法 state 一律归 active。
@@ -77,8 +84,70 @@ func validate(m *schema.OntologyModel) error {
 			return err
 		}
 	}
+	if err := validateStorageBindings(m); err != nil {
+		return err
+	}
 	if err := validateDictionaries(m); err != nil {
 		return err
+	}
+	return nil
+}
+
+func validateStorageBindings(m *schema.OntologyModel) error {
+	seen := make(map[string]schema.StorageBindingDef, len(m.StorageBindings))
+	targets := make(map[string]string, len(m.StorageBindings))
+	for _, binding := range m.StorageBindings {
+		if binding.Ref == "" {
+			return fmt.Errorf("storage_binding: ref is required")
+		}
+		if _, duplicate := seen[binding.Ref]; duplicate {
+			return fmt.Errorf("storage_binding %q: duplicate ref", binding.Ref)
+		}
+		if binding.ConnectorRef == "" {
+			return fmt.Errorf("storage_binding %q: connector_ref is required", binding.Ref)
+		}
+		if err := binding.ValidateDeploymentNeutral(); err != nil {
+			return fmt.Errorf("storage_binding %q: %w", binding.Ref, err)
+		}
+		switch binding.Consistency {
+		case "", schema.ConsistencyStrong, schema.ConsistencySnapshot, schema.ConsistencyEventual:
+		default:
+			return fmt.Errorf("storage_binding %q: invalid consistency %q", binding.Ref, binding.Consistency)
+		}
+		entity, ok := m.EntityTypes[binding.EntityType]
+		if !ok {
+			return fmt.Errorf("storage_binding %q: entity_type %q not found", binding.Ref, binding.EntityType)
+		}
+		feature, ok := entity.Properties[binding.Feature]
+		if !ok {
+			return fmt.Errorf("storage_binding %q: feature %q not found on %s", binding.Ref, binding.Feature, binding.EntityType)
+		}
+		target := binding.EntityType + "." + binding.Feature
+		if previous, duplicate := targets[target]; duplicate {
+			return fmt.Errorf("storage_binding %q: target %s is already bound by %q", binding.Ref, target, previous)
+		}
+		targets[target] = binding.Ref
+		feature.NormalizeFederatedFeature()
+		if feature.Carrier == schema.CarrierInline {
+			return fmt.Errorf("storage_binding %q: target %s is inline and cannot use a federated binding", binding.Ref, target)
+		}
+		if feature.BindingRef != binding.Ref {
+			return fmt.Errorf("storage_binding %q: target %s declares binding_ref %q", binding.Ref, target, feature.BindingRef)
+		}
+		seen[binding.Ref] = binding
+	}
+	for entityName, entity := range m.EntityTypes {
+		for featureName, feature := range entity.Properties {
+			if feature.BindingRef != "" {
+				binding, ok := seen[feature.BindingRef]
+				if !ok {
+					return fmt.Errorf("entity_type %s feature %s: binding_ref %q not found", entityName, featureName, feature.BindingRef)
+				}
+				if binding.EntityType != entityName || binding.Feature != featureName {
+					return fmt.Errorf("entity_type %s feature %s: binding_ref %q targets %s.%s", entityName, featureName, feature.BindingRef, binding.EntityType, binding.Feature)
+				}
+			}
+		}
 	}
 	return nil
 }

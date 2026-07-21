@@ -20,7 +20,7 @@ type MetaModelCategory string
 const (
 	MetaCategoryReasoning  MetaModelCategory = "reasoning"  // 推理侧：进图、可挂关系、参与运行时推理 — EntityType, Relation, EvidenceNode, Logic, Action, EventType, Capability
 	MetaCategoryGovernance MetaModelCategory = "governance" // 治理型：假设验证、模型版本管理
-	MetaCategoryInert      MetaModelCategory = "inert"      // 惰性辅助：不进推理图、纯声明/映射/门控 — Property, Interface, SourceMapping, Affordance
+	MetaCategoryInert      MetaModelCategory = "inert"      // 惰性辅助：不进推理图、纯声明/映射/门控 — Feature, StorageBinding, Interface, SourceMapping, Affordance
 )
 
 // MetaFieldDef 元模型中单个字段的自描述
@@ -56,19 +56,22 @@ var MetaModelRegistry = buildRegistry()
 
 func buildRegistry() map[string]MetaModelDef {
 	registry := map[string]MetaModelDef{
-		"entity_type":    entityTypeMetaDef(),
-		"property":       propertyMetaDef(),
-		"relation":       relationMetaDef(),
-		"logic":          logicMetaDef(),
-		"action":         actionMetaDef(),
-		"event_type":     eventTypeMetaDef(),
-		"interface":      interfaceMetaDef(),
-		"hypothesis":     hypothesisMetaDef(),
-		"model_version":  modelVersionMetaDef(),
-		"capability":     capabilityMetaDef(),
-		"source_mapping": sourceMappingMetaDef(),
-		"affordance":     affordanceMetaDef(),
-		"evidence_node":  evidenceNodeMetaDef(),
+		"entity_type":     entityTypeMetaDef(),
+		"feature":         featureMetaDef(),
+		"property":        propertyMetaDef(),
+		"storage_binding": storageBindingMetaDef(),
+		"relation":        relationMetaDef(),
+		"logic":           logicMetaDef(),
+		"policy":          policyMetaDef(),
+		"action":          actionMetaDef(),
+		"event_type":      eventTypeMetaDef(),
+		"interface":       interfaceMetaDef(),
+		"hypothesis":      hypothesisMetaDef(),
+		"model_version":   modelVersionMetaDef(),
+		"capability":      capabilityMetaDef(),
+		"source_mapping":  sourceMappingMetaDef(),
+		"affordance":      affordanceMetaDef(),
+		"evidence_node":   evidenceNodeMetaDef(),
 	}
 	return registry
 }

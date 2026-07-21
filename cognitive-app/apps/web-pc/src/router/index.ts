@@ -31,6 +31,21 @@ const routes: RouteRecordRaw[] = [
         component: () => import('@/features/cognitive/views/BusinessMapView.vue')
       },
       {
+        path: 'object-explorer',
+        name: 'CognitiveObjectExplorer',
+        component: () => import('@/features/cognitive/views/ObjectExplorerView.vue')
+      },
+      {
+        path: 'rule-center',
+        name: 'CognitiveRuleCenter',
+        component: () => import('@/features/cognitive/views/RuleCenterView.vue')
+      },
+      {
+        path: 'experience-center',
+        name: 'CognitiveExperienceCenter',
+        component: () => import('@/features/cognitive/views/BusinessScenariosView.vue')
+      },
+      {
         path: 'metamodel',
         name: 'CognitiveMetamodel',
         component: () => import('@/features/cognitive/views/MetamodelBaseView.vue')

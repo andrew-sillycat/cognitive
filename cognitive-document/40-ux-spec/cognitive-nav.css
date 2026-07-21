@@ -132,8 +132,8 @@ body.knowledge-center-nav-ready.knowledge-overview-page .model-heading{
 }
 
 /* Global product navigation: grouped, collapsible left rail. */
-:root{--dintal-dock-height:0px;--dintal-global-nav-width:206px}
-body.dintal-nav-collapsed{--dintal-global-nav-width:58px}
+:root{--dintal-dock-height:0px;--dintal-global-nav-width:148px}
+body.dintal-nav-collapsed{--dintal-global-nav-width:54px}
 #dintal-cognitive-nav{inset:0 auto 0 0!important;width:var(--dintal-global-nav-width)!important;height:100vh!important;display:grid!important;grid-template-rows:auto minmax(0,1fr) auto!important;align-items:stretch!important;overflow:visible!important;border:0!important;border-right:1px solid #ded7cf!important;background:rgba(248,246,242,.98)!important;box-shadow:7px 0 25px rgba(55,42,31,.055)!important;transition:width .18s ease!important}
 .dn-brand{width:100%!important;height:64px!important;display:flex!important;align-items:center!important;flex:none!important;padding:9px!important;border:0!important;border-bottom:1px solid #e5ded6!important}
 .dn-product-trigger{height:44px!important;padding:5px 6px!important;border-radius:9px!important}.dn-brand-mark{width:30px!important;height:30px!important;flex-basis:30px!important;border-radius:8px!important}.dn-brand-name{font-size:12px!important}.dn-brand-sub{display:block!important}.dn-product-caret{display:block!important}
@@ -211,8 +211,8 @@ body.knowledge-center-nav-ready.knowledge-overview-page .fg-graph-head p{
   white-space:nowrap!important
 }
 
-/* Compact hierarchy: major functions with always-visible sub-functions. */
-:root{--dintal-global-nav-width:176px}
+/* Compact hierarchy: major functions with collapsible sub-functions. */
+:root{--dintal-global-nav-width:148px}
 .dn-brand{height:56px!important;padding:7px 8px!important}.dn-product-trigger{height:40px!important}.dn-brand-mark{width:28px!important;height:28px!important;flex-basis:28px!important}.dn-brand-name{font-size:11px!important}.dn-brand-sub{font-size:6px!important}
 .dn-scroll{padding:6px 7px 8px!important}.dn-domain-group{gap:1px!important;padding:2px 0 5px!important}.dn-group-label{padding:4px 8px!important;font-size:6px!important}.dn-group-items{gap:1px!important}.dn-group-sep{margin:2px 8px 3px!important}
 .dn-nav-item{width:100%!important;padding:0 0 3px!important;border-radius:8px!important}.dn-domain-link,.dn-domain-link.core{height:34px!important;gap:8px!important;padding:0 8px!important;border-radius:7px!important}.dn-domain-icon,.dn-domain-link.core .dn-domain-icon{width:22px!important;height:22px!important;flex-basis:22px!important;border-radius:6px!important;font-size:10px!important}.dn-domain-label,.dn-domain-link.core .dn-domain-label{font-size:9px!important}.dn-domain-link.active:after,.dn-domain-link.core.active:after{top:7px!important;bottom:7px!important}
@@ -246,3 +246,13 @@ body.dintal-nav-ready.knowledge-overview-page .kc-layout.shared-side>.kc-content
   overflow:auto!important
 }
 body[class*="context-pending"]>#dintal-cognitive-nav{display:none!important}
+
+.cn-runtime-notices{position:fixed!important;z-index:2600!important;right:18px!important;bottom:18px!important;width:min(390px,calc(100vw - 36px))!important;display:grid!important;gap:7px!important;pointer-events:none!important}.cn-runtime-notice{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:10px!important;align-items:start!important;padding:10px 11px!important;border:1px solid #d7cdc3!important;border-radius:9px!important;background:#2e2b28!important;color:#fff!important;box-shadow:0 16px 40px rgba(37,30,25,.2)!important;font:10px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif!important;white-space:pre-line!important;opacity:0!important;transform:translateY(7px)!important;transition:.18s!important;pointer-events:auto!important}.cn-runtime-notice.show{opacity:1!important;transform:none!important}.cn-runtime-notice.good{border-color:#78917f!important;background:#3e5a48!important}.cn-runtime-notice.warn{border-color:#c29a61!important;background:#7d572b!important}.cn-runtime-notice.danger{border-color:#c6877f!important;background:#7e443d!important}.cn-runtime-notice button{width:20px!important;height:20px!important;display:grid!important;place-items:center!important;padding:0!important;border:0!important;background:transparent!important;color:rgba(255,255,255,.72)!important;font-size:15px!important;cursor:pointer!important}
+
+/* Static HTML prototypes may preload editable content, but must never look like
+   a live Repository projection. Keep this compact and consistent across centers. */
+.cn-sample-ribbon{min-height:30px;display:flex!important;align-items:center!important;gap:8px!important;margin:0 0 10px!important;padding:6px 10px!important;border:1px solid #dfc6b1!important;border-radius:8px!important;background:#fff7ef!important;color:#855432!important;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif!important;font-size:9px!important;line-height:1.45!important}
+.cn-sample-ribbon b{flex:none!important;padding:2px 5px!important;border-radius:4px!important;background:#f1ddca!important;color:#7d4928!important;font-size:8px!important;font-weight:950!important;letter-spacing:.06em!important}.cn-sample-ribbon code{margin-left:auto!important;color:#857970!important;font:8px "SFMono-Regular",Consolas,monospace!important;white-space:nowrap!important}
+
+/* The temporary third data rail was folded into the shared second level. */
+body.dintal-nav-ready>.cn-data-page{padding-left:0!important}.cn-data-side{display:none!important}

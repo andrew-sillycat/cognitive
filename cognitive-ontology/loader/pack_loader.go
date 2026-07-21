@@ -80,6 +80,19 @@ func LoadPack(rootPath string) (*LoadedPack, error) {
 		return nil, err
 	}
 
+	// Feature-level storage bindings are versioned separately from source
+	// mappings. The manifest points at the resolved catalog embedded in this
+	// runtime snapshot.
+	if manifest.StorageBindingsFile != "" {
+		bytes, err := os.ReadFile(filepath.Join(rootPath, manifest.StorageBindingsFile))
+		if err != nil {
+			return nil, fmt.Errorf("read storage bindings: %w", err)
+		}
+		if err := mergeStorageBindingsFile(bytes, model); err != nil {
+			return nil, fmt.Errorf("%s: %w", manifest.StorageBindingsFile, err)
+		}
+	}
+
 	// 加载 relations
 	if manifest.RelationsFile != "" {
 		bytes, err := os.ReadFile(filepath.Join(rootPath, manifest.RelationsFile))
@@ -223,22 +236,34 @@ type entitiesFile struct {
 	Entities map[string]rawEntity `yaml:"entities"`
 }
 
+func mergeStorageBindingsFile(b []byte, model *schema.OntologyModel) error {
+	catalog, err := ParseStorageBindingCatalog(b)
+	if err != nil {
+		return err
+	}
+	model.StorageBindings = append(model.StorageBindings, catalog.Bindings...)
+	return nil
+}
+
 type rawEntity struct {
-	Alias            string             `yaml:"alias"`
-	CognitiveDomain  string             `yaml:"cognitive_domain"`
-	NLDefinition     string             `yaml:"natural_language_definition"`
-	Description      string             `yaml:"description"`
-	Identity         rawIdentity        `yaml:"identity"`
-	LifecycleState   string             `yaml:"lifecycle_state,omitempty"` // 类型成熟度: experimental/active/deprecated（缺省 experimental）
-	Lifecycle        any                `yaml:"lifecycle,omitempty"`       // 兼容旧 lifecycle: 块（保留解析，不再消费）
-	States           rawStates          `yaml:"states,omitempty"`          // 实例级 business_state 枚举声明
-	Invariants       []any              `yaml:"invariants,omitempty"`
-	Properties       map[string]rawProp `yaml:"properties"`
-	BoundMappings    []rawBoundSource   `yaml:"bound_mappings,omitempty"`
-	BoundSources     []rawBoundSource   `yaml:"bound_sources,omitempty"` // 向后兼容旧 YAML，优先 bound_mappings
-	Relations        []any              `yaml:"relations,omitempty"`
-	Storage          map[string]string  `yaml:"storage,omitempty"`
-	ConflictStrategy string             `yaml:"conflict_strategy,omitempty"`
+	Alias            string                 `yaml:"alias"`
+	CognitiveDomain  string                 `yaml:"cognitive_domain"`
+	NLDefinition     string                 `yaml:"natural_language_definition"`
+	Description      string                 `yaml:"description"`
+	Identity         rawIdentity            `yaml:"identity"`
+	LifecycleState   string                 `yaml:"lifecycle_state,omitempty"` // 类型成熟度: experimental/active/deprecated（缺省 experimental）
+	Lifecycle        any                    `yaml:"lifecycle,omitempty"`       // 兼容旧 lifecycle: 块（保留解析，不再消费）
+	States           rawStates              `yaml:"states,omitempty"`          // 实例级 business_state 枚举声明
+	Invariants       []any                  `yaml:"invariants,omitempty"`
+	Properties       map[string]rawProp     `yaml:"properties"`
+	Features         map[string]rawProp     `yaml:"features,omitempty"`
+	BoundMappings    []rawBoundSource       `yaml:"bound_mappings,omitempty"`
+	BoundSources     []rawBoundSource       `yaml:"bound_sources,omitempty"` // 向后兼容旧 YAML，优先 bound_mappings
+	Relations        []any                  `yaml:"relations,omitempty"`
+	Storage          map[string]string      `yaml:"storage,omitempty"`
+	ConflictStrategy string                 `yaml:"conflict_strategy,omitempty"`
+	ObjectViews      []schema.ObjectViewDef `yaml:"object_views,omitempty"`
+	Projections      []schema.ProjectionDef `yaml:"projections,omitempty"`
 }
 
 type rawStates struct {
@@ -252,19 +277,24 @@ type rawIdentity struct {
 }
 
 type rawProp struct {
-	Type         string         `yaml:"type"`
-	Supply       rawSupply      `yaml:"supply,omitempty"`
-	Carrier      string         `yaml:"carrier,omitempty"`
-	Shape        string         `yaml:"shape,omitempty"`
-	Storage      string         `yaml:"storage,omitempty"`
-	Validation   *rawValidation `yaml:"validation,omitempty"`
-	Display      *rawDisplay    `yaml:"display,omitempty"`
-	Values       []string       `yaml:"values,omitempty"`
-	Description  string         `yaml:"description,omitempty"`
-	SemanticRole string         `yaml:"semantic_role,omitempty"`
-	Searchable   bool           `yaml:"searchable,omitempty"`
-	Vectorized   bool           `yaml:"vectorized,omitempty"`
-	VectorIndex  string         `yaml:"vector_index,omitempty"`
+	Type         string                 `yaml:"type"`
+	Supply       rawSupply              `yaml:"supply,omitempty"`
+	Carrier      string                 `yaml:"carrier,omitempty"`
+	Shape        string                 `yaml:"shape,omitempty"`
+	Storage      string                 `yaml:"storage,omitempty"`
+	Validation   *rawValidation         `yaml:"validation,omitempty"`
+	Display      *rawDisplay            `yaml:"display,omitempty"`
+	Values       []string               `yaml:"values,omitempty"`
+	Description  string                 `yaml:"description,omitempty"`
+	SemanticRole string                 `yaml:"semantic_role,omitempty"`
+	Searchable   bool                   `yaml:"searchable,omitempty"`
+	Vectorized   bool                   `yaml:"vectorized,omitempty"`
+	VectorIndex  string                 `yaml:"vector_index,omitempty"`
+	Modality     string                 `yaml:"modality,omitempty"`
+	Cardinality  string                 `yaml:"cardinality,omitempty"`
+	Temporality  schema.TemporalityDef  `yaml:"temporality,omitempty"`
+	BindingRef   string                 `yaml:"binding_ref,omitempty"`
+	Projections  []schema.ProjectionDef `yaml:"projections,omitempty"`
 }
 
 type rawSupply struct {
@@ -302,8 +332,18 @@ func mergeEntitiesFile(b []byte, model *schema.OntologyModel, industry string, l
 		if _, dup := model.EntityTypes[name]; dup {
 			return fmt.Errorf("entity %q declared in multiple files", name)
 		}
-		props := map[string]schema.PropertyDef{}
+		declaredFeatures := make(map[string]rawProp, len(raw.Properties)+len(raw.Features))
 		for pname, rp := range raw.Properties {
+			declaredFeatures[pname] = rp
+		}
+		for pname, feature := range raw.Features {
+			if _, duplicate := declaredFeatures[pname]; duplicate {
+				return fmt.Errorf("entity %q feature %q declared in both features and properties", name, pname)
+			}
+			declaredFeatures[pname] = feature
+		}
+		props := map[string]schema.PropertyDef{}
+		for pname, rp := range declaredFeatures {
 			pd := schema.PropertyDef{
 				Type:         rp.Type,
 				Required:     rp.Validation != nil && rp.Validation.Required,
@@ -317,8 +357,14 @@ func mergeEntitiesFile(b []byte, model *schema.OntologyModel, industry string, l
 				Vectorized:   rp.Vectorized,
 				VectorIndex:  rp.VectorIndex,
 				Validation:   convertValidation(rp.Validation),
+				Modality:     rp.Modality,
+				Cardinality:  rp.Cardinality,
+				Temporality:  rp.Temporality,
+				BindingRef:   rp.BindingRef,
+				Projections:  rp.Projections,
 			}
 			pd.NormalizeSemanticRole()
+			pd.NormalizeFederatedFeature()
 			props[pname] = pd
 		}
 		boundRaw := raw.BoundMappings
@@ -348,6 +394,8 @@ func mergeEntitiesFile(b []byte, model *schema.OntologyModel, industry string, l
 			BoundMappings:    bound,
 			Storage:          schema.StorageDef{Primary: raw.Storage["primary"], Attachments: raw.Storage["attachments"]},
 			ConflictStrategy: raw.ConflictStrategy,
+			ObjectViews:      raw.ObjectViews,
+			Projections:      raw.Projections,
 			CognitiveDomain:  raw.CognitiveDomain,
 			LifecycleState:   raw.LifecycleState,
 			States:           schema.EntityStatesDef{Values: raw.States.Values, Default: raw.States.Default},
@@ -636,7 +684,7 @@ func checkCrossRefs(m *schema.OntologyModel) error {
 			}
 		}
 	}
-	return nil
+	return validateStorageBindings(m)
 }
 
 // === manifest.entities = loaded check ===

@@ -2,6 +2,7 @@ package oag
 
 import (
 	"fmt"
+	"time"
 
 	"dintal.io/ontology/registry"
 )
@@ -22,9 +23,11 @@ const (
 )
 
 const (
-	ScopeAgentDefault = "agent_default"
-	ScopeReviewer     = "reviewer"
-	ScopeAdmin        = "admin"
+	ScopeAgentDefault        = "agent_default"
+	ScopeReviewer            = "reviewer"
+	ScopeAdmin               = "admin"
+	PartialAllowWithWarnings = "allow_with_warnings"
+	PartialRequireComplete   = "require_complete"
 )
 
 type ErrorCode string
@@ -35,6 +38,11 @@ const (
 	ErrRegistryUnavailable ErrorCode = "registry_unavailable"
 	ErrUnsupportedQuery    ErrorCode = "unsupported_query"
 	ErrLimitExceeded       ErrorCode = "limit_exceeded"
+	ErrInvalidFeature      ErrorCode = "invalid_feature"
+	ErrBindingUnavailable  ErrorCode = "binding_unavailable"
+	ErrResolverUnavailable ErrorCode = "resolver_unavailable"
+	ErrReleaseMismatch     ErrorCode = "release_mismatch"
+	ErrInvalidConstraint   ErrorCode = "invalid_constraint"
 )
 
 type QueryError struct {
@@ -47,6 +55,7 @@ func (e *QueryError) Error() string {
 }
 
 type QueryRequest struct {
+	ReleaseRef  string         `json:"release_ref,omitempty"`
 	QueryType   QueryType      `json:"query_type"`
 	Target      Target         `json:"target"`
 	Query       Query          `json:"query"`
@@ -61,7 +70,8 @@ type Target struct {
 	EntityTypes   []string `json:"entity_types,omitempty"`
 	RelationTypes []string `json:"relation_types,omitempty"`
 	PropertyPaths []string `json:"property_paths,omitempty"`
-	MetaConcept   string   `json:"meta_concept,omitempty"` // schema_meta 用: EntityTypes / Relations / BoundMappings / Properties / Capabilities
+	FeaturePaths  []string `json:"feature_paths,omitempty"`
+	MetaConcept   string   `json:"meta_concept,omitempty"` // schema_meta: EntityTypes / Relations / BoundMappings / Features / StorageBindings / Capabilities
 }
 
 type Query struct {
@@ -72,19 +82,25 @@ type Query struct {
 }
 
 type Constraints struct {
-	TenantID             string                  `json:"tenant_id,omitempty"`
-	LifecycleStates        []registry.LifecycleState `json:"lifecycle_states,omitempty"`
-	PermissionScope      string                  `json:"permission_scope,omitempty"`
-	MaxDepth             int                     `json:"max_depth,omitempty"`
-	Limit                int                     `json:"limit,omitempty"`
-	RelationLimitPerNode int                     `json:"relation_limit_per_node,omitempty"`
-	RelationFilter       string                  `json:"relation_filter,omitempty"` // 限定关系目标实体类型
+	TenantID             string                    `json:"tenant_id,omitempty"`
+	LifecycleStates      []registry.LifecycleState `json:"lifecycle_states,omitempty"`
+	PermissionScope      string                    `json:"permission_scope,omitempty"`
+	MaxDepth             int                       `json:"max_depth,omitempty"`
+	Limit                int                       `json:"limit,omitempty"`
+	RelationLimitPerNode int                       `json:"relation_limit_per_node,omitempty"`
+	RelationFilter       string                    `json:"relation_filter,omitempty"` // 限定关系目标实体类型
+	AsOf                 *time.Time                `json:"as_of,omitempty"`
+	ValidAt              *time.Time                `json:"valid_at,omitempty"`
+	Freshness            map[string]string         `json:"freshness,omitempty"`
+	Consistency          string                    `json:"consistency,omitempty"`
+	PartialResultPolicy  string                    `json:"partial_result_policy,omitempty"`
 }
 
 type Output struct {
 	Evidence             string `json:"evidence,omitempty"`
 	IncludeSourceSummary bool   `json:"include_source_summary,omitempty"`
 	IncludeExplanation   bool   `json:"include_explanation,omitempty"`
+	IncludeQueryPlan     bool   `json:"include_query_plan,omitempty"`
 }
 
 type OAGQueryResult struct {
@@ -95,42 +111,48 @@ type OAGQueryResult struct {
 	Evidence     []EvidenceSummary      `json:"evidence,omitempty"`
 	Explanations []Explanation          `json:"explanations,omitempty"`
 	Warnings     []Warning              `json:"warnings,omitempty"`
+	QueryPlan    *FederatedQueryPlan    `json:"query_plan,omitempty"`
+	Partial      bool                   `json:"partial,omitempty"`
 }
 
 // SchemaResult schema_lookup / schema_meta 查询结果。
 type SchemaResult struct {
-	Concept    string           `json:"concept,omitempty"`     // meta 概念：EntityTypes / Relations 等
-	Answer     string           `json:"answer"`                // 可读文本（与实例查询保持统一输出格式）
-	Items      []SchemaItem     `json:"items,omitempty"`       // 结构化列表
-	Source     string           `json:"source"`                // "ontology_model"
+	Concept string       `json:"concept,omitempty"` // meta 概念：EntityTypes / Relations 等
+	Answer  string       `json:"answer"`            // 可读文本（与实例查询保持统一输出格式）
+	Items   []SchemaItem `json:"items,omitempty"`   // 结构化列表
+	Source  string       `json:"source"`            // "ontology_model"
 }
 
 // SchemaItem schema 查询中的单条条目。
 type SchemaItem struct {
 	Name        string         `json:"name"`
 	Alias       string         `json:"alias,omitempty"`
-	Type        string         `json:"type,omitempty"`        // 属性类型 or 实体类型
+	Type        string         `json:"type,omitempty"` // 属性类型 or 实体类型
 	Description string         `json:"description,omitempty"`
-	Extra       map[string]any `json:"extra,omitempty"`       // 自由扩展字段
+	Extra       map[string]any `json:"extra,omitempty"` // 自由扩展字段
 }
 
 type BusinessObjectView struct {
-	ObjectID     string                `json:"object_id"`
-	ObjectType   string                `json:"object_type"`
-	PrimaryProps map[string]any        `json:"primary_props,omitempty"`
-	LifecycleState registry.LifecycleState `json:"lifecycle_state"`
+	ObjectID         string                           `json:"object_id"`
+	ObjectType       string                           `json:"object_type"`
+	PrimaryProps     map[string]any                   `json:"primary_props,omitempty"`
+	LifecycleState   registry.LifecycleState          `json:"lifecycle_state"`
+	Features         map[string]registry.FeatureValue `json:"features,omitempty"`
+	FeatureRefs      map[string][]registry.FeatureRef `json:"feature_refs,omitempty"`
+	SchemaReleaseRef string                           `json:"schema_release_ref,omitempty"`
+	Partial          bool                             `json:"partial,omitempty"`
 }
 
 type BusinessRelationView struct {
-	RelationID     string                `json:"relation_id"`
-	RelationType   string                `json:"relation_type"`
-	FromObjectID   string                `json:"from_object_id"`
-	ToObjectID     string                `json:"to_object_id"`
-	RunID          string                `json:"run_id,omitempty"`
-	ReviewState    string                `json:"review_state,omitempty"`
-	LifecycleState   registry.LifecycleState `json:"lifecycle_state"`
-	Confidence     float64               `json:"confidence,omitempty"`
-	ProvenanceRefs []int64               `json:"provenance_refs,omitempty"`
+	RelationID     string                  `json:"relation_id"`
+	RelationType   string                  `json:"relation_type"`
+	FromObjectID   string                  `json:"from_object_id"`
+	ToObjectID     string                  `json:"to_object_id"`
+	RunID          string                  `json:"run_id,omitempty"`
+	ReviewState    string                  `json:"review_state,omitempty"`
+	LifecycleState registry.LifecycleState `json:"lifecycle_state"`
+	Confidence     float64                 `json:"confidence,omitempty"`
+	ProvenanceRefs []int64                 `json:"provenance_refs,omitempty"`
 }
 
 type EvidenceSummary struct {

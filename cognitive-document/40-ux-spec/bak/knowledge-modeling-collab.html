@@ -22,7 +22,7 @@
   .sub{color:var(--mut);font-size:13.5px;margin-bottom:24px;line-height:1.65;}
   .sub b{color:var(--ink)}
 
-  /* ── 协同环：业务范围→知识中心→本体中心→经验中心→业务演进 ── */
+  /* ── 协同环：业务范围→知识中心→企业本体→经验中心→业务演进 ── */
   .cycle{position:relative;margin-bottom:8px;}
 
   /* 管线行 */
@@ -113,7 +113,7 @@
 <script src="cognitive-nav.js" defer></script>
 <link rel="stylesheet" href="ux-authenticity-guard.css">
 </head>
-<body class="ux-context-pending" data-ux-label="KOS Collaboration Projection" data-ux-required="kos_id,release_id" data-ux-fixture="kos-collaboration-demo" data-ux-direct-copy="协同模型必须绑定 KOS Release。直接打开页面时不会预装三中心、政务对象、规则数量或协作状态。" data-ux-fixture-copy="三中心、对象、规则数量和协作状态均为合成交互样例；页面仅用于说明协同关系。" data-ux-return-href="knowledge-modeling.html" data-ux-return-label="返回企业 KOS">
+<body class="ux-context-pending" data-ux-label="KOS Collaboration Projection" data-ux-required="kos_id,release_id" data-ux-fixture="kos-collaboration-demo" data-ux-direct-copy="协同模型必须绑定 KOS Release。直接打开页面时不会预装三中心、政务对象、规则数量或协作状态。" data-ux-fixture-copy="三中心、对象、规则数量和协作状态均为合成交互样例；页面仅用于说明协同关系。" data-ux-return-href="knowledge-modeling.html" data-ux-return-label="返回企业本体">
 <div class="slide">
   <div class="title">知识建模 × 三中心 · 协同模型（政务·福田督办）</div>
   <div class="rule-line"></div>
@@ -150,9 +150,9 @@
         <div class="m-mech">外规 → <b>翻译成可执行内规</b></div>
       </div>
 
-      <!-- 本体中心 -->
+      <!-- 企业本体 -->
       <div class="node n-rule">
-        <div class="nm">本体中心</div>
+        <div class="nm">企业本体</div>
         <div class="role">结构化 · 可执行 · 当前生效</div>
         <div class="ex">术语 / 对象关系 / Logic / Action<br>（超期预警·退回重办）</div>
       </div>
@@ -186,7 +186,7 @@
   <!-- 执行边界提示 -->
   <div class="boundary">
     <span class="dot d-know"></span><b>知识中心</b>只引用不可执行 ·
-    <span class="dot d-rule"></span><b>本体中心</b>提供当前生效的结构与规则 ·
+    <span class="dot d-rule"></span><b>企业本体</b>提供当前生效的对象、关系与规则 ·
     Agent 上下文从本体版本按任务范围装填，知识中心只提供带证据的外规引用
   </div>
 
@@ -203,21 +203,21 @@
     <div class="act">
       <div class="badge">②</div>
       <div class="body">
-        <span class="from-to">知识中心 → 本体中心</span>
+        <span class="from-to">知识中心 → 企业本体</span>
         <b>内化建模</b>：知识中心的外规是“引用”不可执行 → 把外规翻译成术语、对象关系、Logic、Action 与 Policy（超期几天预警、退回后怎么重办）。<b>执行边界 = 内化的分界线</b>。
       </div>
     </div>
     <div class="act">
       <div class="badge">③</div>
       <div class="body">
-        <span class="from-to">本体中心 → 经验中心</span>
+        <span class="from-to">企业本体 → 经验中心</span>
         <b>提炼建模</b>：本体能力执行产生行为留痕（这任务催了3次才办、退回后2天重办）× 场景 → 聚合成“这类督办通常这么催”的经验模式。<b>真实执行 = 经验的原料</b>。
       </div>
     </div>
     <div class="act">
       <div class="badge">④</div>
       <div class="body">
-        <span class="from-to">经验中心 → 本体中心</span>
+        <span class="from-to">经验中心 → 企业本体</span>
         <b>演进建模</b>：运行中发现新对象类型（如"跨部门协办"）、新操作（如"自动催办"）、新场景 → 本体补充定义 → 下一轮收录/内化/提炼有了新着力点。<b>三中心 = 本体的传感器</b>。
       </div>
     </div>
@@ -241,7 +241,7 @@
 
   <!-- 底部 -->
   <div class="foot">
-    <b>一句话：</b>知识工程 = 收录外规 + 内化本体 + 提炼经验 + 反馈演进。业务范围先定方向，知识中心保留依据，本体中心形成可执行结构，经验中心沉淀可复用做法；运行反馈再推动业务范围与本体演进。
+    <b>一句话：</b>知识工程通过项目对话与 Pipeline 形成可验证候选，在当前 Release 内完成确权和发布；知识中心消费正式知识，企业本体 承载对象、关系与可执行规则，运行反馈回到对应项目或 Pipeline Run。
   </div>
 </div>
 <script src="ux-authenticity-guard.js"></script>

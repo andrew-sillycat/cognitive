@@ -13,7 +13,7 @@
 
 ---
 
-## Goal 1: 企业 KOS — 领域发布视图
+## Goal 1: 企业本体 — 领域发布视图
 
 ### 要证明的能力
 
@@ -42,7 +42,7 @@
 
 ### 交付物
 
-更新 `domain-modeling.html`（对应页面入口"企业 KOS"）：
+更新 `domain-modeling.html`（对应页面入口"企业本体"）：
 
 1. 领域卡片：显示 domain name、version、bounded_context.owns（3 句话）
 2. 对象列表（分页）：从 3 个 objects YAML 解析，按 definition / fact / analysis 分 tab

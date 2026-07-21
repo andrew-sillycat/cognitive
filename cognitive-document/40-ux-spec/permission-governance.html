@@ -1,16 +1,238 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>权限与授权 — Cognitive</title>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>权限管理 — Cognitive</title>
 <style>
-:root{--ink:#2e2e2e;--muted:#6e6862;--faint:#908980;--bg:#faf9f6;--card:#fff;--line:#e5dfd7;--brand:#b57a4e;--soft:#f4e9df;--green:#54735e;--green-soft:#e8f0ea;--amber:#a66a2e;--amber-soft:#f7ebd9;--red:#ad5f55;--red-soft:#f6e7e4}*{box-sizing:border-box;margin:0;padding:0}body{min-height:100vh;background:radial-gradient(circle at 13% 5%,rgba(181,122,78,.09),transparent 28%),var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}.main{margin-left:180px;min-height:100vh;padding:25px 32px 60px}.head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:20px}.eyebrow{margin-bottom:6px;color:var(--brand);font-size:9px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}h1{font-family:Georgia,"Songti SC",serif;font-size:30px;font-weight:650;color:var(--ink)}.sub{max-width:830px;margin-top:7px;color:var(--muted);font-size:12px;line-height:1.7}.btn{border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--muted);padding:8px 12px;font-size:11px;font-weight:800}.btn.primary{border-color:var(--brand);background:var(--brand);color:#fff}.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}.metric{padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--card)}.metric b{display:block;font-family:Georgia,serif;font-size:24px;color:var(--brand)}.metric span{display:block;margin-top:3px;color:var(--faint);font-size:9px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px}.panel{margin-bottom:14px;border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;border-bottom:1px solid var(--line)}.panel-title{font-size:12px;font-weight:900}.panel-note{margin-top:3px;color:var(--faint);font-size:9px}.panel-body{padding:14px 15px}.policy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.policy{padding:12px;border:1px solid var(--line);border-radius:12px;background:#fbfaf8}.policy-icon{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--soft);color:var(--brand);font-size:13px}.policy b{display:block;margin-top:8px;font-size:11px}.policy p{margin-top:5px;color:var(--muted);font-size:9px;line-height:1.55}.policy em{display:inline-block;margin-top:8px;padding:3px 6px;border-radius:5px;background:var(--green-soft);color:var(--green);font-size:8px;font-style:normal;font-weight:800}table{width:100%;border-collapse:collapse;font-size:10px}th{text-align:left;padding:8px;color:var(--faint);font-size:8px;border-bottom:1px solid var(--line)}td{padding:9px 8px;border-bottom:1px solid #f0ece7}.yes{color:var(--green);font-weight:900}.limited{color:var(--amber);font-weight:800}.no{color:#b2aaa2}.scope-card{margin-bottom:8px;padding:11px;border:1px solid var(--line);border-radius:11px;background:#fbfaf8}.scope-card b{font-size:10px}.scope-card p{margin-top:5px;color:var(--muted);font-size:9px;line-height:1.55}.scope-card.warn{border-color:#ecd5ba;background:var(--amber-soft)}.scope-card.danger{border-color:#e8c5c0;background:var(--red-soft)}.rule{display:flex;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:9px;line-height:1.5}.rule:last-child{border-bottom:0}.rule span:first-child{flex:0 0 64px;color:var(--faint)}.rule b{color:var(--ink)}@media(max-width:1050px){.summary,.policy-grid{grid-template-columns:1fr 1fr}.layout{grid-template-columns:1fr}}@media(max-width:860px){.main{margin-left:0;padding:20px}.summary,.policy-grid{grid-template-columns:1fr}}
-</style><link rel="stylesheet" href="cognitive-nav.css"><script src="cognitive-nav.js" defer></script></head><body>
+:root{--ink:#2e2a26;--muted:#6f6962;--faint:#968f87;--bg:#faf8f4;--card:#fff;--line:#e6ded4;--brand:#b57a4e;--brand-soft:#f5e9dd;--green:#55745f;--green-soft:#e8f0ea;--amber:#a66a2e;--amber-soft:#f7ebd9;--red:#ad5f55;--red-soft:#f6e7e4;--shadow:0 14px 36px rgba(56,42,31,.08)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:radial-gradient(circle at 12% 8%,rgba(181,122,78,.08),transparent 28%),var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.main{margin-left:180px;min-height:100vh;padding:26px 32px 60px}
+.head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:18px}
+.eyebrow{margin-bottom:6px;color:var(--brand);font-size:9px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+h1{font-family:Georgia,"Songti SC",serif;font-size:30px;font-weight:650;color:var(--ink)}
+.sub{max-width:860px;margin-top:7px;color:var(--muted);font-size:12px;line-height:1.7}
+.scope{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:7px 10px;border:1px solid rgba(181,122,78,.18);border-radius:8px;background:rgba(181,122,78,.05);color:var(--muted);font-size:11px;line-height:1.5}
+.scope b{color:var(--ink)}
+.head-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.btn{min-height:34px;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--muted);font-size:12px;font-weight:850;text-decoration:none}
+.btn:hover{border-color:var(--brand);color:var(--brand)}
+.btn.primary{border-color:var(--brand);background:var(--brand);color:#fff}
+.summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.metric{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.metric b{display:block;font-family:Georgia,serif;font-size:24px;color:var(--brand);line-height:1}
+.metric span{display:block;margin-top:4px;color:var(--faint);font-size:9px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px}
+.panel{margin-bottom:14px;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden;box-shadow:var(--shadow)}
+.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:13px 15px;border-bottom:1px solid var(--line)}
+.panel-title{font-size:12px;font-weight:900}
+.panel-note{margin-top:3px;color:var(--faint);font-size:9px;line-height:1.45}
+.panel-body{padding:14px 15px}
+.matrix{width:100%;border-collapse:collapse;font-size:11px}
+.matrix th{text-align:left;padding:8px 8px 9px;color:var(--faint);font-size:8px;border-bottom:1px solid var(--line);text-transform:uppercase;letter-spacing:.06em}
+.matrix td{padding:10px 8px;border-bottom:1px solid #f1ebe3;vertical-align:top;font-size:11px;line-height:1.45}
+.matrix tr:last-child td{border-bottom:0}
+.matrix tr:hover td{background:rgba(181,122,78,.025)}
+.res-name b{display:block;font-size:12px}
+.res-name small{display:block;margin-top:4px;color:var(--faint);font-size:10px}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:5px 7px;border-radius:999px;font-size:10px;font-weight:900;white-space:nowrap}
+.badge:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.badge.allow{background:var(--green-soft);color:var(--green)}
+.badge.limit{background:var(--amber-soft);color:var(--amber)}
+.badge.block{background:var(--red-soft);color:var(--red)}
+.row-actions{display:flex;gap:6px;flex-wrap:wrap}
+.tiny{padding:5px 8px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--muted);font-size:10px;font-weight:850;text-decoration:none}
+.tiny:hover{border-color:var(--brand);color:var(--brand)}
+.policy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.policy{padding:12px;border:1px solid var(--line);border-radius:12px;background:#fbfaf8}
+.policy-icon{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--brand-soft);color:var(--brand);font-size:13px}
+.policy b{display:block;margin-top:8px;font-size:11px}
+.policy p{margin-top:5px;color:var(--muted);font-size:9px;line-height:1.55}
+.policy em{display:inline-block;margin-top:8px;padding:3px 6px;border-radius:5px;background:var(--green-soft);color:var(--green);font-size:8px;font-style:normal;font-weight:800}
+.rule{display:flex;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:9px;line-height:1.5}
+.rule:last-child{border-bottom:0}
+.rule span:first-child{flex:0 0 64px;color:var(--faint)}
+.rule b{color:var(--ink)}
+.scope-card{margin-bottom:8px;padding:11px;border:1px solid var(--line);border-radius:11px;background:#fbfaf8}
+.scope-card b{font-size:10px}
+.scope-card p{margin-top:5px;color:var(--muted);font-size:9px;line-height:1.55}
+.scope-card.warn{border-color:#ecd5ba;background:var(--amber-soft)}
+.scope-card.danger{border-color:#e8c5c0;background:var(--red-soft)}
+.audit-list{display:grid;gap:8px}
+.audit-item{display:flex;align-items:flex-start;gap:8px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.audit-item i{width:20px;height:20px;display:grid;place-items:center;border-radius:50%;background:var(--green-soft);color:var(--green);font-style:normal;font-size:10px;font-weight:900;flex:0 0 20px}
+.audit-item i.warn{background:var(--amber-soft);color:var(--amber)}
+.audit-item b{display:block;font-size:11px}
+.audit-item small{display:block;margin-top:3px;color:var(--faint);font-size:10px;line-height:1.45}
+@media(max-width:1080px){.summary,.policy-grid{grid-template-columns:1fr 1fr}.layout{grid-template-columns:1fr}}
+@media(max-width:760px){.main{margin-left:0;padding:20px}.head{flex-direction:column}.summary,.policy-grid{grid-template-columns:1fr}}
+</style>
+<link rel="stylesheet" href="cognitive-nav.css">
+<script src="cognitive-nav.js" defer></script>
+</head>
+<body>
 <main class="main">
-  <header class="head"><div><div class="eyebrow">Platform Governance · Authorization</div><h1>权限与授权</h1><p class="sub">统一管理知识生命周期、运行调用、数据上下文和 Action 执行边界。权限默认从组织与业务域继承，用户只处理需要收紧或放宽的例外。</p></div><button class="btn primary">＋ 新建权限策略</button></header>
-  <section class="summary"><div class="metric"><b>24</b><span>生效策略</span></div><div class="metric"><b>6</b><span>业务角色</span></div><div class="metric"><b>3</b><span>待确认例外</span></div><div class="metric"><b>11</b><span>本周授权拒绝</span></div></section>
-  <div class="layout"><div>
-    <section class="panel"><div class="panel-head"><div><div class="panel-title">四层授权边界</div><div class="panel-note">有权查看知识，不代表有权读取全部事实或执行 Action</div></div></div><div class="panel-body"><div class="policy-grid"><article class="policy"><span class="policy-icon">◇</span><b>知识工程权限</b><p>控制查看、提出变更、审核、发布、废弃和回滚。</p><em>Knowledge Lifecycle</em></article><article class="policy"><span class="policy-icon">▥</span><b>数据与证据权限</b><p>控制 FactSnapshot 投影、敏感字段和证据原文展示。</p><em>Data Scope</em></article><article class="policy"><span class="policy-icon">⌘</span><b>运行与 Action 权限</b><p>控制 Logic 调用、人工确认、工具执行和正式写入。</p><em>Runtime Authorization</em></article></div></div></section>
-    <section class="panel"><div class="panel-head"><div><div class="panel-title">福田拟办 · 默认角色权限</div><div class="panel-note">组织 → 业务域 → 知识版本继承；特殊知识和 Action 可以覆盖</div></div><button class="btn">编辑矩阵</button></div><div class="panel-body"><table><thead><tr><th>角色</th><th>查看知识</th><th>提出修改</th><th>业务审核</th><th>发布</th><th>运行 Logic</th><th>执行 Action</th></tr></thead><tbody><tr><td><b>业务科室</b></td><td class="yes">允许</td><td class="limited">提交纠错</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="no">—</td></tr><tr><td><b>办公室拟办人员</b></td><td class="yes">允许</td><td class="yes">允许</td><td class="no">—</td><td class="no">—</td><td class="yes">允许</td><td class="limited">仅草稿</td></tr><tr><td><b>办公室负责人</b></td><td class="yes">允许</td><td class="yes">允许</td><td class="yes">允许</td><td class="no">—</td><td class="yes">允许</td><td class="limited">确认提交</td></tr><tr><td><b>知识发布管理员</b></td><td class="yes">允许</td><td class="no">—</td><td class="no">—</td><td class="yes">允许</td><td class="no">—</td><td class="no">—</td></tr></tbody></table></div></section>
-  </div><aside>
-    <section class="panel"><div class="panel-head"><div><div class="panel-title">当前适用范围</div><div class="panel-note">PolicySet · futian-drafting-auth v2.0</div></div></div><div class="panel-body"><div class="rule"><span>组织</span><b>福田区</b></div><div class="rule"><span>业务域</span><b>政务拟办</b></div><div class="rule"><span>知识范围</span><b>福田拟办 Knowledge Release</b></div><div class="rule"><span>运行场景</span><b>责任归属、拟办生成、人工复核</b></div><div class="rule"><span>有效期</span><b>2026-07-01 起</b></div></div></section>
-    <section class="panel"><div class="panel-head"><div><div class="panel-title">需要确认的例外</div><div class="panel-note">发布前必须处理</div></div></div><div class="panel-body"><div class="scope-card warn"><b>跨部门责任归属</b><p>建议提升为处级负责人确认，当前仍继承办公室负责人权限。</p></div><div class="scope-card danger"><b>正式 OA 写入</b><p>当前没有任何 Agent 获得自动写入权限；仅允许人工确认后提交。</p></div><div class="scope-card"><b>敏感证据展示</b><p>业务科室只能查看依据摘要，原文仅办公室和审计人员可见。</p></div></div></section>
-  </aside></div>
-</main></body></html>
+  <header class="head">
+    <div>
+      <div class="eyebrow">业务资源 · Access Management</div>
+      <h1>权限管理</h1>
+      <p class="sub">统一管理业务资源的读取、写入、证据展示和运行门禁。权限从组织、业务域和资源类型继承，资源例外单独登记并可追溯。</p>
+      <div class="scope" id="resourceScope" hidden><b>当前资源</b><span id="resourceScopeText"></span></div>
+    </div>
+    <div class="head-actions">
+      <a class="btn" href="data-context.html">返回资源目录</a>
+      <button class="btn primary">＋ 新建权限策略</button>
+    </div>
+  </header>
+
+  <section class="summary">
+    <div class="metric"><b>18</b><span>生效策略</span></div>
+    <div class="metric"><b>5</b><span>受控资源</span></div>
+    <div class="metric"><b>4</b><span>待确认例外</span></div>
+    <div class="metric"><b>9</b><span>本周授权拒绝</span></div>
+  </section>
+
+  <div class="layout">
+    <div>
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title">资源权限矩阵</div>
+            <div class="panel-note">按资源实例授权，读取、证据原文、写入和运行门禁分别控制</div>
+          </div>
+        </div>
+        <div class="panel-body">
+          <table class="matrix">
+            <thead>
+              <tr><th>资源</th><th>读取</th><th>证据原文</th><th>写入 / 运行</th><th>当前状态</th><th>操作</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="res-name"><b>月度经济运行文档源</b><small>OBS / monthly-docs</small></td>
+                <td><span class="badge allow">知识项目 + 分析人员</span></td>
+                <td><span class="badge limit">仅摘要 + 锚点</span></td>
+                <td><span class="badge block">禁止直接写入</span></td>
+                <td><span class="badge limit">OCR 待补齐</span></td>
+                <td><div class="row-actions"><a class="tiny" href="data-context.html?type=data">查看资源</a><a class="tiny" href="metadata-catalog.html?src=OBS">看画像</a></div></td>
+              </tr>
+              <tr>
+                <td class="res-name"><b>指标事实库</b><small>PostgreSQL / facts-db</small></td>
+                <td><span class="badge allow">报告编排 + 推演</span></td>
+                <td><span class="badge allow">事实证据可见</span></td>
+                <td><span class="badge limit">仅确认后写入</span></td>
+                <td><span class="badge allow">已受控</span></td>
+                <td><div class="row-actions"><a class="tiny" href="data-context.html?type=data">查看资源</a><a class="tiny" href="capability-orchestration.html?view=list">看编排</a></div></td>
+              </tr>
+              <tr>
+                <td class="res-name"><b>企业月度上报数据</b><small>客户专库 / enterprise-feed</small></td>
+                <td><span class="badge allow">客户域角色</span></td>
+                <td><span class="badge block">禁止原文外发</span></td>
+                <td><span class="badge block">禁止自动写入</span></td>
+                <td><span class="badge limit">待授权</span></td>
+                <td><div class="row-actions"><a class="tiny" href="data-context.html?type=data">查看资源</a></div></td>
+              </tr>
+              <tr>
+                <td class="res-name"><b>事实提交 API</b><small>POST /v1/fact-submissions</small></td>
+                <td><span class="badge allow">审核人员</span></td>
+                <td><span class="badge block">不返回原文</span></td>
+                <td><span class="badge limit">仅人工确认</span></td>
+                <td><span class="badge allow">审核门禁开启</span></td>
+                <td><div class="row-actions"><a class="tiny" href="data-context.html?type=api">查看资源</a></div></td>
+              </tr>
+              <tr>
+                <td class="res-name"><b>文档证据 MCP</b><small>mcp://evidence</small></td>
+                <td><span class="badge allow">项目成员</span></td>
+                <td><span class="badge limit">返回片段锚点</span></td>
+                <td><span class="badge block">禁止越权摘要</span></td>
+                <td><span class="badge allow">可用</span></td>
+                <td><div class="row-actions"><a class="tiny" href="data-context.html?type=mcp">查看资源</a></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title">授权模型</div>
+            <div class="panel-note">身份投影、资源 ACL、行列权限和写入门禁分层处理</div>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="policy-grid">
+            <article class="policy"><span class="policy-icon">▣</span><b>身份投影</b><p>用户、组织、角色和项目范围取交集，先收窄到可见资源，再决定可读内容。</p><em>Identity Projection</em></article>
+            <article class="policy"><span class="policy-icon">▥</span><b>资源 ACL</b><p>继承源端 ACL、平台受控和组织内公开三种模式，按资源实例覆盖。</p><em>Resource ACL</em></article>
+            <article class="policy"><span class="policy-icon">◧</span><b>行列权限</b><p>对数据集和事实投影执行列级脱敏与行级过滤，证据原文另行控制。</p><em>Row / Column Scope</em></article>
+            <article class="policy"><span class="policy-icon">⌘</span><b>写入门禁</b><p>Logic、Action、API 和 MCP 的写入路径必须带审批角色，不允许直接绕过审核。</p><em>Write Gate</em></article>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <aside>
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title">当前适用范围</div>
+            <div class="panel-note" id="policySetName">PolicySet · resource-access-v1.4</div>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="rule"><span>组织</span><b>福田区</b></div>
+          <div class="rule"><span>业务域</span><b>业务资源</b></div>
+          <div class="rule"><span>资源范围</span><b id="policyResource">全部资源</b></div>
+          <div class="rule"><span>默认边界</span><b>读取、证据、写入分离</b></div>
+          <div class="rule"><span>有效期</span><b>2026-07-01 起</b></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title">需要确认的例外</div>
+            <div class="panel-note">发布前必须处理</div>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="scope-card warn"><b>跨部门读取</b><p>项目外成员申请查看文档原文时，必须降级为摘要或锚点。</p></div>
+          <div class="scope-card danger"><b>正式写入</b><p>任何 Agent 都没有自动写入权限；事实库和资源登记必须经过人工确认。</p></div>
+          <div class="scope-card"><b>敏感导出</b><p>企业明细、证据原文和资源凭据不得进入公共样例或公开下载。</p></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title">审计摘要</div>
+            <div class="panel-note">最近 24 小时</div>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="audit-list">
+            <div class="audit-item"><i>✓</i><div><b>月度经济运行文档源通过权限校验</b><small>已对齐资源 ACL 与项目范围，证据原文仍受限。</small></div></div>
+            <div class="audit-item"><i class="warn">!</i><div><b>企业月度上报数据待补充授权</b><small>需要客户数据负责人和办公室负责人共同确认。</small></div></div>
+            <div class="audit-item"><i>✓</i><div><b>事实提交 API 保持写入门禁</b><small>只有审核角色可以触发正式提交。</small></div></div>
+          </div>
+        </div>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<script>
+const permissionParams=new URL(location.href).searchParams;
+const resourceName=permissionParams.get('resource_name');
+const resourceType=permissionParams.get('resource_type');
+const resourceVersion=permissionParams.get('resource_version');
+if(resourceName){
+  const scope=document.getElementById('resourceScope');
+  scope.hidden=false;
+  document.getElementById('resourceScopeText').textContent=`${resourceName}${resourceType?` · ${resourceType}`:''}${resourceVersion?` · ${resourceVersion}`:''}`;
+  document.getElementById('policyResource').textContent=resourceName;
+  document.getElementById('policySetName').textContent=`PolicySet · ${resourceType||'resource'}-access-v1.4`;
+}
+</script>
+</body>
+</html>

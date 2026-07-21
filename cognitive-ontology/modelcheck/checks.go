@@ -2,6 +2,7 @@ package modelcheck
 
 import (
 	"fmt"
+	"strings"
 
 	"dintal.io/ontology/schema"
 )
@@ -32,8 +33,8 @@ func checkLogic(m *schema.OntologyModel, r *ModelValidationReport) map[string]st
 			ids[l.ID] = struct{}{}
 			loc = "logic." + l.ID
 		}
-		if l.Intent == "" {
-			r.add(SeverityWarning, "logic.intent_missing", loc, "intent is empty; intent is the first-class judgment, expression is only its crystallization")
+		if strings.TrimSpace(l.Intent) == "" {
+			r.add(SeverityError, "logic.intent_missing", loc, "intent is required; intent is the first-class judgment, expression is only its crystallization")
 		}
 		if l.AppliesTo == "" {
 			r.add(SeverityError, "logic.applies_to_missing", loc, "applies_to is required")
@@ -55,8 +56,48 @@ func checkLogic(m *schema.OntologyModel, r *ModelValidationReport) map[string]st
 		if l.Resolution.Kind == schema.ResolutionOrchestrated && l.WorkflowRef == "" {
 			r.add(SeverityWarning, "logic.workflow_ref_missing", loc, "resolution.kind=orchestrated but workflow_ref is empty")
 		}
+		inputNames := map[string]struct{}{}
+		for inputIndex, input := range l.Inputs {
+			inputLoc := fmt.Sprintf("%s.inputs[%d]", loc, inputIndex)
+			if strings.TrimSpace(input.Name) == "" {
+				r.add(SeverityError, "logic.input_name_missing", inputLoc, "input name is required")
+				continue
+			}
+			if _, duplicate := inputNames[input.Name]; duplicate {
+				r.add(SeverityError, "logic.input_name_duplicate", inputLoc, "duplicate input name %q", input.Name)
+			}
+			inputNames[input.Name] = struct{}{}
+			if strings.TrimSpace(input.Type) == "" {
+				r.add(SeverityWarning, "logic.input_type_missing", inputLoc, "input type is empty")
+			}
+		}
+		if l.Output != nil && strings.TrimSpace(l.Output.Name) == "" {
+			r.add(SeverityError, "logic.output_name_missing", loc+".output", "output name is required")
+		}
 	}
 	return ids
+}
+
+func checkPolicies(m *schema.OntologyModel, r *ModelValidationReport) {
+	ids := make(map[string]struct{}, len(m.Policies))
+	for i, policy := range m.Policies {
+		loc := fmt.Sprintf("policies[%d]", i)
+		if policy.ID == "" {
+			r.add(SeverityError, "policy.id_missing", loc, "policy id is required")
+		} else {
+			if _, duplicate := ids[policy.ID]; duplicate {
+				r.add(SeverityError, "policy.id_duplicate", "policy."+policy.ID, "duplicate policy id %q", policy.ID)
+			}
+			ids[policy.ID] = struct{}{}
+			loc = "policy." + policy.ID
+		}
+		if strings.TrimSpace(policy.Name) == "" {
+			r.add(SeverityError, "policy.name_missing", loc, "policy name is required")
+		}
+		if len(policy.Rules) == 0 {
+			r.add(SeverityError, "policy.rules_missing", loc, "at least one policy rule is required")
+		}
+	}
 }
 
 func checkRelations(m *schema.OntologyModel, r *ModelValidationReport) {

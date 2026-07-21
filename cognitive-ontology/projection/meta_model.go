@@ -127,6 +127,8 @@ func (p *Projector) countInstances(metaModelName string) int {
 		return len(p.ontology.Relations)
 	case "logic":
 		return len(p.ontology.Logic)
+	case "policy":
+		return len(p.ontology.Policies)
 	case "action":
 		return len(p.ontology.Actions)
 	case "event_type":
@@ -139,6 +141,10 @@ func (p *Projector) countInstances(metaModelName string) int {
 		return len(p.ontology.ModelVersions)
 	case "capability":
 		return len(p.ontology.Capabilities)
+	case "storage_binding":
+		return len(p.ontology.StorageBindings)
+	case "evidence_node":
+		return len(p.ontology.EvidenceNodes)
 	case "source_mapping":
 		count := 0
 		for _, et := range p.ontology.EntityTypes {
@@ -151,15 +157,26 @@ func (p *Projector) countInstances(metaModelName string) int {
 			count += len(et.Affordances)
 		}
 		return count
-	case "property":
+	case "feature", "property":
 		count := 0
 		for _, et := range p.ontology.EntityTypes {
-			count += len(et.Properties)
+			count += countEntityFeatures(et)
 		}
 		return count
 	default:
 		return 0
 	}
+}
+
+func countEntityFeatures(entity schema.EntityTypeDef) int {
+	names := make(map[string]struct{}, len(entity.Properties)+len(entity.Features))
+	for name := range entity.Properties {
+		names[name] = struct{}{}
+	}
+	for name := range entity.Features {
+		names[name] = struct{}{}
+	}
+	return len(names)
 }
 
 // buildTopologyEdges 构建某元模型在拓扑中的所有边（出边 + 入边）
@@ -243,6 +260,15 @@ func (p *Projector) buildStats(name string) MetaModelStats {
 				}
 				stats.ByCategory[binds]++
 			}
+		}
+	case "storage_binding":
+		stats.ByCategory = make(map[string]int)
+		for _, binding := range p.ontology.StorageBindings {
+			connector := binding.ConnectorRef
+			if connector == "" {
+				connector = "(unassigned)"
+			}
+			stats.ByCategory[connector]++
 		}
 	}
 

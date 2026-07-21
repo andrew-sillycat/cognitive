@@ -2,6 +2,7 @@ package cognitive
 
 import (
 	"context"
+	"strings"
 	"testing"
 
 	"dintal.io/ontology/schema"
@@ -9,10 +10,30 @@ import (
 
 type mockChat struct {
 	response string
+	query    string
 }
 
 func (m *mockChat) Chat(ctx context.Context, query string) (string, error) {
+	m.query = query
 	return m.response, nil
+}
+
+func assertReasoningPromptUsesIntent(t *testing.T, chat *mockChat, intent, legacyDescription string) {
+	t.Helper()
+	want := "规则 Intent: " + intent
+	if !strings.Contains(chat.query, want) {
+		t.Fatalf("reasoning prompt does not contain exact LogicDef.Intent %q:\n%s", want, chat.query)
+	}
+	if legacyDescription != "" && strings.Contains(chat.query, legacyDescription) {
+		t.Fatalf("reasoning prompt unexpectedly contains legacy Description %q:\n%s", legacyDescription, chat.query)
+	}
+}
+
+func assertIntentRevision(t *testing.T, resp *DryRunResponse, intent string) {
+	t.Helper()
+	if got, want := resp.IntentRevision, schema.LogicIntentRevision(intent); got != want {
+		t.Fatalf("IntentRevision = %q, want %q", got, want)
+	}
 }
 
 func TestDryRunDeterministicMatched(t *testing.T) {
@@ -70,6 +91,7 @@ func TestDryRunDeterministicNotMatched(t *testing.T) {
 			{
 				ID:         "rule_deadline",
 				Name:       "明确反馈日期生成时限",
+				Intent:     "只有明确日期的来文才生成办理时限",
 				LogicType:  "calculation",
 				Resolution: schema.ResolutionDef{Kind: "deterministic"},
 				AppliesTo:  "IncomingDocument",
@@ -99,17 +121,22 @@ func TestDryRunDeterministicNotMatched(t *testing.T) {
 }
 
 func TestDryRunReasoningWithLLM(t *testing.T) {
+	const (
+		intent            = "INTENT-REASONING-EXACT: 判断来文是否涉及本单位职责"
+		legacyDescription = "LEGACY-REASONING-DESCRIPTION"
+	)
 	model := &schema.OntologyModel{
 		Logic: []schema.LogicDef{
 			{
-				ID:         "rule_inference",
-				Name:       "职责匹配推理",
-				Intent:     "判断来文是否涉及本单位职责",
-				LogicType:  "inference",
-				Resolution: schema.ResolutionDef{Kind: "reasoning"},
-				AppliesTo:  "Task",
-				Reads:      []string{"IncomingDocument.body"},
-				Writes:     []string{"RoutingPlan.departments"},
+				ID:          "rule_inference",
+				Name:        "职责匹配推理",
+				Intent:      intent,
+				Description: legacyDescription,
+				LogicType:   "inference",
+				Resolution:  schema.ResolutionDef{Kind: "reasoning"},
+				AppliesTo:   "Task",
+				Reads:       []string{"IncomingDocument.body"},
+				Writes:      []string{"RoutingPlan.departments"},
 			},
 		},
 	}
@@ -133,6 +160,8 @@ func TestDryRunReasoningWithLLM(t *testing.T) {
 	if resp.Confidence != 0.8 {
 		t.Errorf("Confidence = %f, want 0.8", resp.Confidence)
 	}
+	assertIntentRevision(t, resp, intent)
+	assertReasoningPromptUsesIntent(t, chat, intent, legacyDescription)
 }
 
 func TestDryRunReasoningNoLLM(t *testing.T) {
@@ -141,6 +170,7 @@ func TestDryRunReasoningNoLLM(t *testing.T) {
 			{
 				ID:         "rule_inference",
 				Name:       "推理规则",
+				Intent:     "判断输入是否满足推理规则",
 				LogicType:  "inference",
 				Resolution: schema.ResolutionDef{Kind: "reasoning"},
 				AppliesTo:  "Task",
@@ -164,20 +194,37 @@ func TestDryRunReasoningNoLLM(t *testing.T) {
 	if len(resp.ReviewFlags) == 0 || resp.ReviewFlags[0] != "no_llm_configured" {
 		t.Errorf("ReviewFlags = %v, want [no_llm_configured]", resp.ReviewFlags)
 	}
+	assertIntentRevision(t, resp, "判断输入是否满足推理规则")
+}
+
+func TestDryRunRejectsMissingIntent(t *testing.T) {
+	model := &schema.OntologyModel{Logic: []schema.LogicDef{{
+		ID: "missing_intent", Name: "缺失 Intent", Intent: "   ", LogicType: "inference",
+		Resolution: schema.ResolutionDef{Kind: schema.ResolutionReasoning},
+	}}}
+	svc := NewLogicDryRunService(&mockLogicSnapshot{model: model}, &mockChat{response: `{}`})
+	if _, err := svc.Run(context.Background(), DryRunRequest{LogicID: "missing_intent", Input: "test"}); err == nil || !strings.Contains(err.Error(), "intent is required") {
+		t.Fatalf("Run error = %v, want missing Intent rejection", err)
+	}
 }
 
 func TestDryRunHybridFallsBackToReasoning(t *testing.T) {
+	const (
+		intent            = "INTENT-HYBRID-EXACT: 条件失败后执行受约束的推理兜底"
+		legacyDescription = "LEGACY-HYBRID-DESCRIPTION"
+	)
 	model := &schema.OntologyModel{
 		Logic: []schema.LogicDef{
 			{
-				ID:         "rule_hybrid",
-				Name:       "混合规则",
-				Intent:     "测试 hybrid fallback",
-				LogicType:  "inference",
-				Resolution: schema.ResolutionDef{Kind: "hybrid"},
-				AppliesTo:  "Task",
-				Reads:      []string{"Task.content"},
-				Writes:     []string{"RoutingPlan.departments"},
+				ID:          "rule_hybrid",
+				Name:        "混合规则",
+				Intent:      intent,
+				Description: legacyDescription,
+				LogicType:   "inference",
+				Resolution:  schema.ResolutionDef{Kind: "hybrid"},
+				AppliesTo:   "Task",
+				Reads:       []string{"Task.content"},
+				Writes:      []string{"RoutingPlan.departments"},
 				Condition: &schema.LogicConditionDef{
 					All: []schema.LogicPredicateDef{
 						{Fact: "Task.content", Operator: "contains_any", Value: []interface{}{"绝对不会出现的词"}},
@@ -203,6 +250,8 @@ func TestDryRunHybridFallsBackToReasoning(t *testing.T) {
 	if resp.Resolution != "hybrid" {
 		t.Errorf("Resolution = %q", resp.Resolution)
 	}
+	assertIntentRevision(t, resp, intent)
+	assertReasoningPromptUsesIntent(t, chat, intent, legacyDescription)
 }
 
 func TestParseReasoningVerdict(t *testing.T) {

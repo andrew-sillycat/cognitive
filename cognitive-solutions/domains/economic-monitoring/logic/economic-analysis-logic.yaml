@@ -15,9 +15,9 @@ spec:
       implementation: deterministic_expression
       expression: current_growth_rate - baseline_growth_rate
       inputs:
-        - {name: current_growth_rate, unit: percent}
-        - {name: baseline_growth_rate, unit: percent}
-      output: {name: growth_delta_pp, unit: percentage_point}
+        - {name: current_growth_rate, type: number, unit: percent, required: true, description: 当前期间已确认的增长率}
+        - {name: baseline_growth_rate, type: number, unit: percent, required: true, description: 可比基线期间已确认的增长率}
+      output: {name: growth_delta_pp, type: number, unit: percentage_point, description: 当前增速相对可比基线的百分点变化}
       guards:
         - comparability-gate 必须通过
         - 两个输入必须属于同一指标概念、地区和主体
@@ -30,9 +30,9 @@ spec:
       implementation: deterministic_expression
       expression: growth_delta_pp * pulling_coefficient
       inputs:
-        - {name: growth_delta_pp, unit: percentage_point}
-        - {name: pulling_coefficient, unit: coefficient}
-      output: {name: contribution_score, unit: percentage_point}
+        - {name: growth_delta_pp, type: number, unit: percentage_point, required: true, description: 已通过可比性门禁的增速变化}
+        - {name: pulling_coefficient, type: number, unit: coefficient, required: true, description: 已确认期间和量纲的拉动系数}
+      output: {name: contribution_score, type: number, unit: percentage_point, description: 指标对目标指标的贡献分值}
       governance:
         evidence: 客户访谈口径和历年核算指标表
         publish_requires: 业务方确认系数期间、量纲、精度和正负方向
@@ -47,13 +47,14 @@ spec:
       status: active
       implementation: decision_table
       inputs:
-        - from_indicator_version
-        - to_indicator_version
-        - region_level
-        - period_type
-        - unit
-        - statistic_state
-        - approved_bridge
+        - {name: from_indicator_version, type: indicator-definition-version, required: true}
+        - {name: to_indicator_version, type: indicator-definition-version, required: true}
+        - {name: region_level, type: string, required: true}
+        - {name: period_type, type: string, required: true}
+        - {name: unit, type: string, required: true}
+        - {name: statistic_state, type: string, required: true}
+        - {name: approved_bridge, type: boolean, required: true}
+      output: {name: comparability, type: string, description: direct、bridged、restated 或 broken}
       outcomes:
         - {when: same_definition_and_context, result: direct}
         - {when: approved_bridge_exists, result: bridged}
@@ -67,8 +68,9 @@ spec:
       version: 1.0.0
       status: active
       implementation: deterministic_pipeline
-      input: indicator-fact[]
-      output: trend-segment[]
+      inputs:
+        - {name: facts, type: "indicator-fact[]", required: true}
+      output: {name: segments, type: "trend-segment[]"}
       steps:
         - 按指标概念、地区、主体和 measure_type 分组
         - 按 period 排序
@@ -81,7 +83,9 @@ spec:
       version: 1.0.0
       status: active
       implementation: deterministic_sort
-      input: contribution-result[]
+      inputs:
+        - {name: contributions, type: "contribution-result[]", required: true}
+      output: {name: ranked_contributions, type: "contribution-result[]"}
       outputs:
         - top_pull
         - top_drag
@@ -97,10 +101,11 @@ spec:
       version: 1.0.0
       status: active
       implementation: decision_table
-      input:
-        - growth_delta_pp
-        - preferred_direction
-        - tolerance_pp
+      inputs:
+        - {name: growth_delta_pp, type: number, unit: percentage_point, required: true}
+        - {name: preferred_direction, type: string, required: true}
+        - {name: tolerance_pp, type: number, unit: percentage_point, required: true}
+      output: {name: movement_assessment, type: assessment}
       outcomes:
         - {when: abs(growth_delta_pp) <= tolerance_pp, movement: flat, assessment: stable}
         - {when: preferred_direction == higher_better and growth_delta_pp > tolerance_pp, movement: up, assessment: improving}
@@ -108,4 +113,3 @@ spec:
         - {when: preferred_direction == lower_better and growth_delta_pp < -tolerance_pp, movement: down, assessment: improving}
         - {when: preferred_direction == lower_better and growth_delta_pp > tolerance_pp, movement: up, assessment: deteriorating}
         - {when: otherwise, movement: unknown, assessment: unknown}
-

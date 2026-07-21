@@ -43,6 +43,7 @@ type LogicListItem struct {
 	ID                   string              `json:"id"`
 	Name                 string              `json:"name"`
 	Intent               string              `json:"intent"`
+	IntentRevision       string              `json:"intent_revision"`
 	LogicType            string              `json:"logic_type"`
 	LogicTypeLabel       string              `json:"logic_type_label"`
 	AbilityRef           *LogicAbilityRef    `json:"ability_ref"`
@@ -284,6 +285,7 @@ func buildLogicItem(l schema.LogicDef, model *schema.OntologyModel, capByLogic m
 		ID:                   l.ID,
 		Name:                 l.Name,
 		Intent:               l.Intent,
+		IntentRevision:       schema.LogicIntentRevision(l.Intent),
 		LogicType:            l.LogicType,
 		LogicTypeLabel:       logicTypeLabel(l.LogicType),
 		AbilityRef:           abilityRef,

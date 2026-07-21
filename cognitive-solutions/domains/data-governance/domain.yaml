@@ -1,0 +1,35 @@
+api_version: cognitive.io/v1alpha1
+kind: Domain
+
+metadata:
+  id: data-governance
+  name: 数据标准与术语治理
+  version: 0.1.0
+  status: preview
+  owner: data-governance-domain
+  summary: 管理业务术语与同义词、数据标准、码表值域，以及它们对对象属性的约束
+
+spec:
+  bounded_context:
+    owns:
+      - 业务术语的标准名称、同义词与定义
+      - 数据标准的类型、长度、格式、值域、口径与来源
+      - 码表与码值项版本
+      - 数据标准对对象属性的约束绑定
+    excludes:
+      - 术语所属的领域分类体系实现
+      - 对象与关系的完整本体定义
+      - 数据质量稽核与血缘运行时
+      - 实例数据本身
+  aggregate_roots:
+    - business-term
+    - data-standard
+    - code-set
+  assets:
+    objects:
+      - objects/data-standard-objects.yaml
+    relations:
+      - relations/data-governance-relations.yaml
+    tests:
+      - tests/domain-invariants.yaml
+  current_release: null

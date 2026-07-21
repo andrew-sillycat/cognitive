@@ -1,0 +1,44 @@
+api_version: cognitive.io/v1alpha1
+kind: ContractTestSuite
+
+metadata:
+  id: data-governance-domain-invariants
+  domain_ref: domain://data-governance
+  version: 0.1.0
+
+spec:
+  cases:
+    - id: reject-data-standard-without-term
+      given: 一个数据标准没有绑定 term_ref
+      expect: rejected
+      invariant: 数据标准必须落地一个业务术语
+
+    - id: reject-synonyms-on-data-standard
+      given: 数据标准上直接登记 synonyms 字段
+      expect: rejected
+      invariant: 同义词归术语，数据标准不得复制命名
+
+    - id: reject-codeset-domain-without-codeset-ref
+      given: value_domain_type 为 codeset 但缺少 codeset_ref
+      expect: rejected
+      invariant: 码表型值域必须引用码表版本
+
+    - id: reject-codeset-ref-on-free-domain
+      given: value_domain_type 为 free 却填写了 codeset_ref
+      expect: rejected
+      invariant: 非码表型值域不得引用码表
+
+    - id: reject-active-standard-overwrite
+      given: 原位修改 active 数据标准的 data_type 或 value_domain_type
+      expect: rejected
+      invariant: 发布后类型与值域变更必须新增 version
+
+    - id: synonym-lookup-resolves-to-standard
+      given: 用同义词“顾客”检索客户编号数据标准
+      expect: resolved_via_term
+      invariant: 通过 术语→同义词 反查数据标准，而非在标准上匹配别名
+
+    - id: distinguish-synonym-from-related-term
+      given: 两个不同概念用 related_to 关联
+      expect: not_treated_as_synonym
+      invariant: related_to 连接不同概念，不等同于同义词

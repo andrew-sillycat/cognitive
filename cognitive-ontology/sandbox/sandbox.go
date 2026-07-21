@@ -49,10 +49,10 @@ import (
 type Sandbox struct {
 	mu       sync.RWMutex
 	id       string
-	base     *runtime.Snapshot      // 只读引用生产快照
-	overlay  *schema.OntologyModel  // 可写叠加层
+	base     *runtime.Snapshot       // 只读引用生产快照
+	overlay  *schema.OntologyModel   // 可写叠加层
 	registry *memstore.RegistryStore // 沙箱内临时实例
-	trace    *Trace                 // 推演轨迹
+	trace    *Trace                  // 推演轨迹
 	created  time.Time
 	sealed   bool // Commit/Discard 后不可再用
 }
@@ -255,7 +255,7 @@ type SimulationInput struct {
 
 // SimulationEffect 模拟产生的效果。
 type SimulationEffect struct {
-	EffectType  string `json:"effect_type"`  // trigger_logic | create_entity | update_entity | create_relation
+	EffectType  string `json:"effect_type"` // trigger_logic | create_entity | update_entity | create_relation
 	TargetID    string `json:"target_id"`
 	Description string `json:"description"`
 	Triggered   bool   `json:"triggered"`
@@ -354,11 +354,11 @@ func (s *Sandbox) Diff() []DiffEntry {
 
 // CommitResult 提交结果。
 type CommitResult struct {
-	SandboxID          string                    `json:"sandbox_id"`
-	BaseVersion        string                    `json:"base_version"`
-	Diffs              []DiffEntry               `json:"diffs"`
-	EvolutionRequests  []*runtime.EvolutionRequest `json:"evolution_requests"`
-	Trace              *Trace                    `json:"trace"`
+	SandboxID         string                      `json:"sandbox_id"`
+	BaseVersion       string                      `json:"base_version"`
+	Diffs             []DiffEntry                 `json:"diffs"`
+	EvolutionRequests []*runtime.EvolutionRequest `json:"evolution_requests"`
+	Trace             *Trace                      `json:"trace"`
 }
 
 // Commit 将沙箱推演结果转化为 EvolutionRequest 列表。
@@ -457,27 +457,7 @@ func (t *Trace) addStep(step TraceStep) {
 // ──────────────────────────────────────────────────────────────────────────────
 
 func deepCopyModel(src *schema.OntologyModel) *schema.OntologyModel {
-	dst := &schema.OntologyModel{
-		Version:     src.Version,
-		Domain:      src.Domain,
-		Description: src.Description,
-		EntityTypes: make(map[string]schema.EntityTypeDef, len(src.EntityTypes)),
-		Relations:   append([]schema.RelationDef(nil), src.Relations...),
-		Logic:       append([]schema.LogicDef(nil), src.Logic...),
-		Actions:     append([]schema.ActionDef(nil), src.Actions...),
-		EventTypes:  append([]schema.EventTypeDef(nil), src.EventTypes...),
-	}
-	for k, v := range src.EntityTypes {
-		copied := v
-		if v.Properties != nil {
-			copied.Properties = make(map[string]schema.PropertyDef, len(v.Properties))
-			for pk, pv := range v.Properties {
-				copied.Properties[pk] = pv
-			}
-		}
-		dst.EntityTypes[k] = copied
-	}
-	return dst
+	return schema.CloneOntologyModel(src)
 }
 
 func findLogic(model *schema.OntologyModel, id string) *schema.LogicDef {

@@ -1,12 +1,19 @@
 package projection
 
-import "dintal.io/ontology/registry"
+import (
+	"dintal.io/ontology/registry"
+	"dintal.io/ontology/schema"
+)
 
 type QueryField struct {
 	Name        string
 	Type        string
 	Label       string
 	VectorIndex string
+	Modality    string
+	Carrier     string
+	BindingRef  string
+	Temporality schema.TemporalityDef
 }
 
 type QueryView struct {
@@ -25,7 +32,7 @@ type RelationViewDef struct {
 	SourceEntity   string
 	TargetEntity   string
 	Direction      string
-	DiscoveryMode string
+	DiscoveryMode  string
 	SourceProperty string
 	TargetProperty string
 }
@@ -35,12 +42,16 @@ func (p *Projector) QueryView(entityType string) *QueryView {
 	if !ok {
 		return nil
 	}
+	if err := et.NormalizeObjectFeatures(); err != nil {
+		return nil
+	}
 	view := &QueryView{
 		EntityType:     entityType,
 		DefaultQuality: []registry.LifecycleState{registry.LifecycleActive},
 	}
 	for name, prop := range et.Properties {
-		field := QueryField{Name: name, Type: prop.Type, Label: prop.DisplayLabel, VectorIndex: prop.VectorIndex}
+		prop.NormalizeFederatedFeature()
+		field := QueryField{Name: name, Type: prop.Type, Label: prop.DisplayLabel, VectorIndex: prop.VectorIndex, Modality: prop.Modality, Carrier: prop.Carrier, BindingRef: prop.BindingRef, Temporality: prop.Temporality}
 		if prop.Searchable {
 			view.SearchableFields = append(view.SearchableFields, field)
 		}
@@ -75,7 +86,7 @@ func (p *Projector) RelationViews(entityType string) []RelationViewDef {
 			SourceEntity:   rel.SourceEntity,
 			TargetEntity:   rel.TargetEntity,
 			Direction:      rel.Direction,
-			DiscoveryMode: mode,
+			DiscoveryMode:  mode,
 			SourceProperty: rel.Derivation.SourceProperty,
 			TargetProperty: rel.Derivation.TargetProperty,
 		})

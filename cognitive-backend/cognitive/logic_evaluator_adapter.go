@@ -55,13 +55,14 @@ func (a *LogicEvaluatorAdapter) Eval(ctx context.Context, logicRef string, input
 		return nil, fmt.Errorf("logic evaluator: %w", err)
 	}
 
-	out := make(map[string]any, len(resp.Result)+4)
+	out := make(map[string]any, len(resp.Result)+5)
 	for k, v := range resp.Result {
 		out[k] = v
 	}
 	out["_matched"] = resp.Matched
 	out["_confidence"] = resp.Confidence
 	out["_resolution"] = resp.Resolution
+	out["_intent_revision"] = resp.IntentRevision
 	out["_explanation"] = resp.Explanation
 	return out, nil
 }

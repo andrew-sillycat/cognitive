@@ -559,7 +559,7 @@ body:has(.local-nav) main{margin-left:300px!important}
     <div class="g-section"><span class="g-section-label">知识应用</span></div>
     <a class="g-item" href="object-view.html"><span class="g-icon">▤</span>对象视图</a>
     <a class="g-item" href="ai-exhibition-hall.html"><span class="g-icon">💬</span>AI 洞察</a>
-    <a class="g-item" href="ai-workbench.html"><span class="g-icon">✦</span>AI 建模</a>
+    <a class="g-item" href="ai-workbench.html"><span class="g-icon">✦</span>知识发现</a>
     <a class="g-item" href="capability-orchestration.html"><span class="g-icon">🔗</span>行动设计</a>
   
   </nav>
@@ -567,12 +567,13 @@ body:has(.local-nav) main{margin-left:300px!important}
   <a class="ws-exit" href="task-workspace.html"><span class="ws-exit-ico">⇄</span><span class="ws-exit-txt">切换到 Workspace<span class="ws-exit-sub">终端用户工作台</span></span></a>
 </aside>
 
-<div class="main">
+<div class="main cn-data-page">
   <div class="catalog-fixture-banner" id="catalogFixtureBanner" hidden><b>UX FIXTURE</b><span>元实体、字段画像、分类推荐、同义词、覆盖率及待办数量均为合成交互样例。</span><code>fixture://metadata-catalog-demo</code></div>
+  <div class="cn-sample-ribbon"><b>可编辑样例</b><span>以下 Schema、字段画像、同义词和分类推荐用于体验元数据治理；修改只保存在当前原型。</span><code>metadata profile · demo</code></div>
   <div class="page-header">
     <div>
-      <h1>元数据中心</h1>
-      <p>同一批元资产，三种浏览维度——来源、分类、技术图谱。切换视角不换数据，换组织方式。</p>
+      <h1>元数据与画像</h1>
+      <p>查看 Schema、表与字段画像、样本特征、命名状态和分类推荐；所有结果绑定同一次 Profile Revision。</p>
     </div>
   </div>
 
@@ -674,6 +675,7 @@ const catalogContextQuery=new URLSearchParams(location.search);
 const metadataCatalogFixture=catalogContextQuery.get('fixture');
 const metadataRegistrySnapshot=catalogContextQuery.get('registry_snapshot_id');
 const metadataProfileRevision=catalogContextQuery.get('profile_revision');
+function catalogNotice(message){let node=document.getElementById('metadataCatalogToast');if(!node){node=document.createElement('div');node.id='metadataCatalogToast';node.style.cssText='position:fixed;right:20px;bottom:20px;z-index:2600;padding:10px 13px;border:1px solid #d8dfe2;border-radius:9px;background:#fff;color:#3f5965;font-size:10px;font-weight:800;box-shadow:0 14px 36px rgba(44,61,68,.16)';document.body.append(node)}node.textContent=message;node.hidden=false;clearTimeout(window.__metadataToast);window.__metadataToast=setTimeout(()=>node.hidden=true,2500)}
 document.getElementById('catalogSnapshotValue').textContent=metadataRegistrySnapshot||'registry_snapshot_id 未提供';
 document.getElementById('catalogProfileValue').textContent=metadataProfileRevision||'profile_revision 未提供';
 if(metadataCatalogFixture==='metadata-catalog-demo'){document.body.classList.remove('catalog-context-pending');document.getElementById('catalogFixtureBanner').hidden=false;document.title='[UX 样例] 元数据中心 — Cognitive'}
@@ -1491,8 +1493,8 @@ function renderSynCard(g, dataset, showEntity) {
         ${g.aliases.map((a,i)=>renderAliasRow(dataset, g.id, i, a, showEntity)).join('')}
       </div>
       <div class="syn-foot">
-        <button class="btn sm" onclick="alert('合并其他组')">合并其他组</button>
-        <button class="btn sm" onclick="alert('拆分此组')">拆分</button>
+        <button class="btn sm" onclick="catalogNotice('已创建同义词组合并草稿；发布前需要影响检查')">提出合并</button>
+        <button class="btn sm" onclick="catalogNotice('已创建拆分草稿；现有字段引用不会立即变化')">提出拆分</button>
       </div>
     </div>`;
 }
@@ -1873,7 +1875,7 @@ function closeOvRule(){document.getElementById('ovRuleMask').classList.remove('o
 function submitOvFix(){
   var reasonEl=document.querySelector('#ovFixReason input:checked');
   var reason=reasonEl?reasonEl.value:'';var other=document.getElementById('ovFixOther').value.trim();if(other)reason=other;
-  if(!reason){alert('请选择或填写修正原因');return;}
+  if(!reason){catalogNotice('请选择或填写修正原因');return;}
   var to=document.getElementById('ovFixTo').value;
   OV_DECIDED[OV_FIX_ID]={verdict:'change',to:to,reason:reason};
   closeOvFix();renderOverview();

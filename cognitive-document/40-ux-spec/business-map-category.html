@@ -123,7 +123,7 @@ h1{font-family:Georgia,serif;font-size:28px;color:#B57A4E;margin-bottom:4px}
 <script src="cognitive-nav.js" defer></script>
 <link rel="stylesheet" href="ux-authenticity-guard.css">
 </head>
-<body class="ux-context-pending" data-ux-label="KOS Category Catalog" data-ux-required="kos_id,release_id" data-ux-fixture="government-kos-category-catalog" data-ux-direct-copy="分类目录是 KOS Release 的受控对象投影。直接打开页面时不会预装分类树、对象数量、规则或待定项。" data-ux-fixture-copy="分类树、对象数量、归类规则和待定项均为合成交互样例；编辑不写入 KOS Repository。" data-ux-return-href="knowledge-modeling.html" data-ux-return-label="返回企业 KOS">
+<body class="ux-context-pending" data-ux-label="KOS Category Catalog" data-ux-required="kos_id,release_id" data-ux-fixture="government-kos-category-catalog" data-ux-direct-copy="分类目录是 KOS Release 的受控对象投影。直接打开页面时不会预装分类树、对象数量、规则或待定项。" data-ux-fixture-copy="分类树、对象数量、归类规则和待定项均为合成交互样例；编辑不写入 KOS Repository。" data-ux-return-href="knowledge-modeling.html" data-ux-return-label="返回企业本体">
 <aside class="g-sidebar">
   <div class="brand"><div class="brand-icon">N</div><div class="brand-text">Cognitive<div class="brand-sub">知识工作台</div></div></div>
   <nav>
@@ -140,7 +140,7 @@ h1{font-family:Georgia,serif;font-size:28px;color:#B57A4E;margin-bottom:4px}
     <div class="g-section"><span class="g-section-label">知识应用</span></div>
     <a class="g-item" href="object-view.html"><span class="g-icon">▤</span>对象视图</a>
     <a class="g-item" href="ai-exhibition-hall.html"><span class="g-icon">💬</span>AI 洞察</a>
-    <a class="g-item" href="ai-workbench.html"><span class="g-icon">✦</span>AI 建模</a>
+    <a class="g-item" href="ai-workbench.html"><span class="g-icon">✦</span>知识发现</a>
     <a class="g-item" href="capability-orchestration.html"><span class="g-icon">🔗</span>行动设计</a>
   </nav>
     <div class="g-people"><span class="gp-av">用</span><span class="gp-name">业务用户</span><span class="gp-org">福田区</span></div>
@@ -171,6 +171,7 @@ h1{font-family:Georgia,serif;font-size:28px;color:#B57A4E;margin-bottom:4px}
     <button class="btn" style="padding:2px 10px" onclick="closeNewCatModal()">×</button>
   </div>
   <div style="margin-bottom:12px"><div class="d-label">分类名称</div><input class="cat-input" id="newCatName" placeholder="如 海洋金融" style="font-size:12px;padding:8px 10px"></div>
+  <div style="margin-bottom:12px"><div class="d-label">所属领域</div><select class="cat-select" id="newCatDomain" style="width:100%;padding:8px 10px;font-size:12px"><option value="">选择治理领域</option><option>经济运行监测</option><option>产业发展</option><option>城市治理</option><option>组织治理</option></select></div>
   <div style="margin-bottom:12px"><div class="d-label">父级分类</div>
     <select class="cat-select" id="newCatParent" style="width:100%;padding:8px 10px;font-size:12px">
       <option value="">— 根节点 —</option>
@@ -395,7 +396,7 @@ function renderCatDetail(key){
         +'<span style="flex:1;color:var(--ink)">'+esc(p.item)+'</span>'
         +'<span style="color:var(--faint)">'+esc(p.reason)+'</span>'
         +'<span style="color:var(--gap);font-weight:800;font-family:monospace">'+p.conf+'</span>'
-        +'<button class="btn" style="font-size:10px;padding:2px 7px" onclick="alert(\'裁定 → 回流补 boundary\')">裁定</button></div>';
+        +'<button class="btn" style="font-size:10px;padding:2px 7px" onclick="adjudicateCategory(\''+key+'\','+i+')">归入并回流</button></div>';
     }).join(''):'')+'</div>'
     +'</div>'
 
@@ -461,14 +462,16 @@ function openNewCatModal(){
   m.classList.add('show');
   var sel=document.getElementById('newCatParent');
   sel.innerHTML='<option value="">— 根节点 —</option>'+CAT_TREE.map(function(g){return '<option value="'+esc(g.name)+'">'+esc(g.name)+'</option>'}).join('');
-  ['newCatName','newCatDef','newCatInc','newCatExc','newCatIntent'].forEach(function(id){document.getElementById(id).value=''});
+  ['newCatName','newCatDomain','newCatDef','newCatInc','newCatExc','newCatIntent'].forEach(function(id){document.getElementById(id).value=''});
   sel.value='';
   document.getElementById('newCatName').focus();
 }
 function closeNewCatModal(){document.getElementById('newCatModal').classList.remove('show')}
 function saveNewCat(){
   var name=document.getElementById('newCatName').value.trim();
-  if(!name){alert('请输入分类名称');return}
+  if(!name){document.getElementById('newCatName').focus();cognitiveNotice('请输入分类名称。',{tone:'warn'});return}
+  var domain=document.getElementById('newCatDomain').value;
+  if(!domain){document.getElementById('newCatDomain').focus();cognitiveNotice('请选择分类所属领域。',{tone:'warn'});return}
   var parent=document.getElementById('newCatParent').value;
   var def=document.getElementById('newCatDef').value.trim();
   var inc=document.getElementById('newCatInc').value.split(/[,，]/).map(function(s){return s.trim()}).filter(Boolean);
@@ -476,7 +479,7 @@ function saveNewCat(){
   var intent=document.getElementById('newCatIntent').value.trim();
   var key='cat_'+name;
   CAT_NODES[key]={
-    path:(parent?parent+' › ':''),name:name,id:'domain/'+name,
+    path:(parent?parent+' › ':''),name:name,id:'category/'+name,domain_ref:domain,
     definition:def||'（待补充）',
     boundary:{includes:inc,excludes:exc},
     examples:{positive:[],negative:[]},
@@ -497,6 +500,11 @@ function saveNewCat(){
   tree.appendChild(node);
   closeNewCatModal();
   selectCat(node);
+  cognitiveNotice('分类草稿已创建，所属领域：'+domain+'。',{tone:'good'});
+}
+function adjudicateCategory(key,index){
+  var d=CAT_NODES[key],candidate=d&&d.pending[index];if(!candidate)return;
+  d.pending.splice(index,1);if(!d.classified.includes(candidate.item))d.classified.push(candidate.item);if(!d.examples.positive.includes(candidate.item))d.examples.positive.push(candidate.item);renderCatDetail(key);cognitiveNotice('已归入“'+d.name+'”，并把人工裁定回流为正例。',{tone:'good'});
 }
 renderCatTree();
 </script>

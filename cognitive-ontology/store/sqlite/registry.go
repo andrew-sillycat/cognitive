@@ -21,20 +21,23 @@ func NewRegistryStore(db *sql.DB) *RegistryStore {
 }
 
 func (s *RegistryStore) Get(ctx context.Context, id string) (*registry.Entity, error) {
-	row := s.db.QueryRowContext(ctx, "SELECT id,entity_type,tenant_id,source_id,identity_fields,props,content_hash,seq,lifecycle_state,sync_state,business_state,schema_version,oss_refs,rag_refs FROM entity WHERE id=?", id)
+	row := s.db.QueryRowContext(ctx, "SELECT id,entity_type,tenant_id,source_id,identity_fields,props,inline_values,feature_refs,schema_release_ref,content_hash,seq,lifecycle_state,sync_state,business_state,schema_version,oss_refs,rag_refs FROM entity WHERE id=?", id)
 	return scanEntity(row)
 }
 
 func (s *RegistryStore) Put(ctx context.Context, e *registry.Entity) error {
+	e.NormalizeFeatureStorage()
 	identity, _ := json.Marshal(e.IdentityFields)
 	props, _ := json.Marshal(e.Props)
+	inlineValues, _ := json.Marshal(e.InlineValues)
+	featureRefs, _ := json.Marshal(e.FeatureRefs)
 	ossRefs, _ := json.Marshal(e.OSSRefs)
 	ragRefs, _ := json.Marshal(e.RagRefs)
 	_, err := s.db.ExecContext(ctx,
-		`INSERT INTO entity (id,entity_type,tenant_id,source_id,identity_fields,props,content_hash,seq,lifecycle_state,sync_state,business_state,schema_version,oss_refs,rag_refs)
-		 VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)
-		 ON CONFLICT(id) DO UPDATE SET source_id=excluded.source_id,identity_fields=excluded.identity_fields,props=excluded.props,content_hash=excluded.content_hash,seq=excluded.seq,lifecycle_state=excluded.lifecycle_state,sync_state=excluded.sync_state,business_state=excluded.business_state,schema_version=excluded.schema_version,oss_refs=excluded.oss_refs,rag_refs=excluded.rag_refs`,
-		e.ID, e.EntityType, e.TenantID, nullStr(e.SourceID), identity, props, e.ContentHash, e.Seq, e.LifecycleState, e.SyncState, e.BusinessState, e.SchemaVersion, ossRefs, ragRefs)
+		`INSERT INTO entity (id,entity_type,tenant_id,source_id,identity_fields,props,inline_values,feature_refs,schema_release_ref,content_hash,seq,lifecycle_state,sync_state,business_state,schema_version,oss_refs,rag_refs)
+		 VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+		 ON CONFLICT(id) DO UPDATE SET source_id=excluded.source_id,identity_fields=excluded.identity_fields,props=excluded.props,inline_values=excluded.inline_values,feature_refs=excluded.feature_refs,schema_release_ref=excluded.schema_release_ref,content_hash=excluded.content_hash,seq=excluded.seq,lifecycle_state=excluded.lifecycle_state,sync_state=excluded.sync_state,business_state=excluded.business_state,schema_version=excluded.schema_version,oss_refs=excluded.oss_refs,rag_refs=excluded.rag_refs`,
+		e.ID, e.EntityType, e.TenantID, nullStr(e.SourceID), identity, props, inlineValues, featureRefs, nullStr(e.SchemaReleaseRef), e.ContentHash, e.Seq, e.LifecycleState, e.SyncState, e.BusinessState, e.SchemaVersion, ossRefs, ragRefs)
 	return err
 }
 
@@ -48,7 +51,7 @@ func (s *RegistryStore) FindByIdentity(ctx context.Context, entityType string, i
 }
 
 func (s *RegistryStore) Query(ctx context.Context, filter registry.EntityFilter) ([]*registry.Entity, error) {
-	q := "SELECT id,entity_type,tenant_id,source_id,identity_fields,props,content_hash,seq,lifecycle_state,sync_state,business_state,schema_version,oss_refs,rag_refs FROM entity WHERE 1=1"
+	q := "SELECT id,entity_type,tenant_id,source_id,identity_fields,props,inline_values,feature_refs,schema_release_ref,content_hash,seq,lifecycle_state,sync_state,business_state,schema_version,oss_refs,rag_refs FROM entity WHERE 1=1"
 	var args []any
 	if filter.EntityType != "" {
 		q += " AND entity_type=?"
@@ -162,37 +165,45 @@ func (s *RegistryStore) QueryRelations(ctx context.Context, filter registry.Rela
 
 func scanEntity(row *sql.Row) (*registry.Entity, error) {
 	var e registry.Entity
-	var identityJSON, propsJSON []byte
+	var identityJSON, propsJSON, inlineValuesJSON, featureRefsJSON []byte
 	var ossRefsJSON, ragRefsJSON []byte
-	var sourceID, bizState sql.NullString
-	err := row.Scan(&e.ID, &e.EntityType, &e.TenantID, &sourceID, &identityJSON, &propsJSON, &e.ContentHash, &e.Seq, &e.LifecycleState, &e.SyncState, &bizState, &e.SchemaVersion, &ossRefsJSON, &ragRefsJSON)
+	var sourceID, bizState, schemaReleaseRef sql.NullString
+	err := row.Scan(&e.ID, &e.EntityType, &e.TenantID, &sourceID, &identityJSON, &propsJSON, &inlineValuesJSON, &featureRefsJSON, &schemaReleaseRef, &e.ContentHash, &e.Seq, &e.LifecycleState, &e.SyncState, &bizState, &e.SchemaVersion, &ossRefsJSON, &ragRefsJSON)
 	if err != nil {
 		return nil, err
 	}
 	json.Unmarshal(identityJSON, &e.IdentityFields)
 	json.Unmarshal(propsJSON, &e.Props)
+	json.Unmarshal(inlineValuesJSON, &e.InlineValues)
+	json.Unmarshal(featureRefsJSON, &e.FeatureRefs)
 	json.Unmarshal(ossRefsJSON, &e.OSSRefs)
 	json.Unmarshal(ragRefsJSON, &e.RagRefs)
 	e.BusinessState = bizState.String
 	e.SourceID = sourceID.String
+	e.SchemaReleaseRef = schemaReleaseRef.String
+	e.NormalizeFeatureStorage()
 	return &e, nil
 }
 
 func scanEntityRows(rows *sql.Rows) (*registry.Entity, error) {
 	var e registry.Entity
-	var identityJSON, propsJSON []byte
+	var identityJSON, propsJSON, inlineValuesJSON, featureRefsJSON []byte
 	var ossRefsJSON, ragRefsJSON []byte
-	var sourceID, bizState sql.NullString
-	err := rows.Scan(&e.ID, &e.EntityType, &e.TenantID, &sourceID, &identityJSON, &propsJSON, &e.ContentHash, &e.Seq, &e.LifecycleState, &e.SyncState, &bizState, &e.SchemaVersion, &ossRefsJSON, &ragRefsJSON)
+	var sourceID, bizState, schemaReleaseRef sql.NullString
+	err := rows.Scan(&e.ID, &e.EntityType, &e.TenantID, &sourceID, &identityJSON, &propsJSON, &inlineValuesJSON, &featureRefsJSON, &schemaReleaseRef, &e.ContentHash, &e.Seq, &e.LifecycleState, &e.SyncState, &bizState, &e.SchemaVersion, &ossRefsJSON, &ragRefsJSON)
 	if err != nil {
 		return nil, err
 	}
 	json.Unmarshal(identityJSON, &e.IdentityFields)
 	json.Unmarshal(propsJSON, &e.Props)
+	json.Unmarshal(inlineValuesJSON, &e.InlineValues)
+	json.Unmarshal(featureRefsJSON, &e.FeatureRefs)
 	json.Unmarshal(ossRefsJSON, &e.OSSRefs)
 	json.Unmarshal(ragRefsJSON, &e.RagRefs)
 	e.BusinessState = bizState.String
 	e.SourceID = sourceID.String
+	e.SchemaReleaseRef = schemaReleaseRef.String
+	e.NormalizeFeatureStorage()
 	return &e, nil
 }
 

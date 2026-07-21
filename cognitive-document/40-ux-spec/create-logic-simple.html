@@ -14,6 +14,7 @@ body{min-height:100vh;background:radial-gradient(circle at 14% 8%,rgba(181,122,7
 .title{font-family:Georgia,serif;font-size:26px;color:var(--green);margin-bottom:8px}
 .sub{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:22px}
 .q{font-size:15px;font-weight:800;margin-bottom:10px}
+.scope{width:100%;height:42px;margin-bottom:16px;padding:0 12px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);font:13px inherit}.scope:focus{outline:0;border-color:var(--green)}
 .rule{width:100%;border:1px solid var(--line);border-radius:14px;background:var(--sand);color:var(--ink);font-size:15px;line-height:1.8;padding:16px;resize:vertical;font-family:inherit;min-height:110px}
 .rule:focus{outline:0;border-color:var(--green);background:#fff}
 .rule::placeholder{color:var(--faint);line-height:1.8}
@@ -39,40 +40,43 @@ body{min-height:100vh;background:radial-gradient(circle at 14% 8%,rgba(181,122,7
 <script src="cognitive-nav.js" defer></script>
 <link rel="stylesheet" href="ux-authenticity-guard.css">
 </head>
-<body class="ux-context-pending" data-ux-label="Logic Draft Editor" data-ux-required="domain_release_id,logic_draft_id" data-ux-fixture="logic-simple-editor-demo" data-ux-direct-copy="规则录入必须由领域版本与 Logic Draft 进入。直接打开页面时不会预填业务判断、输入对象、条件或结论。" data-ux-fixture-copy="判断、输入、条件和结论均为合成交互样例；保存只产生本地草稿反馈。" data-ux-return-href="business-map-logic.html" data-ux-return-label="返回 Logic / Policy">
+<body class="ux-context-pending" data-ux-label="Logic Draft Editor" data-ux-required="kos_workspace_id,logic_draft_id" data-ux-fixture="logic-simple-editor-demo" data-ux-direct-copy="Logic 草稿在企业本体 工作区中创建；所属领域在录入时选择，不要求先进入独立领域建模页。" data-ux-fixture-copy="判断、所属领域、输入、条件和结论均为合成交互样例；保存只产生本地草稿反馈。" data-ux-return-href="business-map-logic.html" data-ux-return-label="返回 Logic">
 <div class="wrap">
-  <div class="kicker">福田两办 · 拟办 &nbsp;·&nbsp; <b>自己写一条</b></div>
+  <div class="kicker">企业本体 · Logic 候选 &nbsp;·&nbsp; <b>自己写一条</b></div>
 
   <div class="card" id="card">
     <div class="title">写一条你想让平台记住的判断</div>
-    <div class="sub">不用填表、不用懂技术。用一句人话说清楚就行——平台自己变成规则。</div>
+    <div class="sub">先用一句话记录值得复用的业务判断。它只是候选，不会自动变成可运行规则；输入输出、证据、正反例和验证结果需要继续补齐。</div>
+
+    <div class="q">属于哪个领域？</div>
+    <input class="scope" id="logicDomain" placeholder="例如：客户运营、供应链或经济分析">
 
     <div class="q">这条判断是什么？</div>
-    <textarea class="rule" id="rule" placeholder="例：市里发来“征求意见”的函，是请我们回意见、不是派人干活。这类件落到局、不落领导，督的是“按时反馈”。"></textarea>
+    <textarea class="rule" id="rule" placeholder="例如：客户连续两期未使用核心功能且合同将在 30 天内到期时，进入人工流失风险复核。"></textarea>
 
     <div class="tags-label">大概管哪一类？<span>（可跳过，平台先替你猜）</span></div>
     <div class="tags" id="tags">
-      <button class="tag" aria-pressed="false" type="button">归口分派</button>
-      <button class="tag" aria-pressed="false" type="button">摘要</button>
-      <button class="tag" aria-pressed="false" type="button">格式</button>
-      <button class="tag" aria-pressed="false" type="button">时限</button>
-      <button class="tag" aria-pressed="false" type="button">识别件型</button>
+      <button class="tag" aria-pressed="false" type="button">校验</button>
+      <button class="tag" aria-pressed="false" type="button">计算</button>
+      <button class="tag" aria-pressed="false" type="button">分类</button>
+      <button class="tag" aria-pressed="false" type="button">决策</button>
+      <button class="tag" aria-pressed="false" type="button">适用边界</button>
     </div>
 
     <div class="actions">
-      <button class="btn save" onclick="save()">存为候选</button>
-      <a class="adv" href="create-logic.html">展开细节（高级）↗</a>
+      <button class="btn save" onclick="save()">保存 Logic 候选</button>
+      <a class="adv" href="create-logic.html?new=1">展开细节（高级）↗</a>
     </div>
   </div>
 
   <div class="card done" id="done">
     <div class="tick">✓</div>
-    <div class="dtitle">存好了，现在是「待验证」</div>
-    <div class="dsub">平台已经把你这句话变成一条规则，那 15 项设置（怎么裁、优先级、证据、留痕…）自动填好了。<br><br>接下来拿几件真来文试跑一下，跑对了就能升成「已固化」，以后自动用。</div>
+    <div class="dtitle">Logic 候选已保存</div>
+    <div class="dsub" id="savedSummary"></div>
   </div>
 
   <div class="foot">
-    你只写了一句话。这条规则和"从打回里长出来的"（<a href="confirm-logic.html">看确认页 ↗</a>）最后是同一行数据——只是这条是你主动写的。
+    Logic 只沉淀重复使用、频繁变化或必须统一口径的判断。一次性页面条件不必进入企业本体。
   </div>
 </div>
 
@@ -83,10 +87,15 @@ document.querySelectorAll('#tags .tag').forEach(function(b){
   });
 });
 function save(){
-  var v=document.getElementById('rule').value.trim();
+  var v=document.getElementById('rule').value.trim(),domain=document.getElementById('logicDomain').value.trim();
+  if(!domain){document.getElementById('logicDomain').focus();document.getElementById('logicDomain').style.borderColor='#C76B5B';return}
   if(!v){document.getElementById('rule').focus();document.getElementById('rule').style.borderColor='#C76B5B';return;}
+  var selected=[...document.querySelectorAll('#tags .tag[aria-pressed="true"]')].map(function(tag){return tag.textContent.trim()}),candidate={id:'logic-candidate-'+Date.now().toString(36),domain:domain,statement:v,kinds:selected,state:'candidate',created_at:new Date().toISOString()};
+  try{var drafts=JSON.parse(localStorage.getItem('cognitive-logic-candidate-drafts-v1')||'[]');drafts.unshift(candidate);localStorage.setItem('cognitive-logic-candidate-drafts-v1',JSON.stringify(drafts))}catch(_){}
   document.getElementById('card').style.display='none';
   document.getElementById('done').style.display='block';
+  document.getElementById('savedSummary').innerHTML='领域：<b>'+escapeHtml(domain)+'</b> · 候选编号：<code>'+candidate.id+'</code><br><br>下一步补充输入输出、适用边界、证据与正反例，并在知识项目的当前 Release 中确认后发布到规则中心。<br><br><a href="ai-workbench.html?candidate='+encodeURIComponent(candidate.id)+'">进入知识项目 →</a>　<a href="business-map-logic.html">返回 Logic →</a>';
 }
+function escapeHtml(value){var node=document.createElement('span');node.textContent=value;return node.innerHTML}
 </script>
 <script src="ux-authenticity-guard.js"></script></body></html>

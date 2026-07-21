@@ -81,16 +81,7 @@ func (e *Evolver) resolveFieldPlasticity(et *schema.EntityTypeDef, field string)
 }
 
 func deepCopyModel(src *schema.OntologyModel) *schema.OntologyModel {
-	dst := &schema.OntologyModel{
-		Version:     src.Version,
-		Domain:      src.Domain,
-		Description: src.Description,
-		EntityTypes: make(map[string]schema.EntityTypeDef, len(src.EntityTypes)),
-	}
-	for k, v := range src.EntityTypes {
-		dst.EntityTypes[k] = v
-	}
-	return dst
+	return schema.CloneOntologyModel(src)
 }
 
 func applyChange(model *schema.OntologyModel, req *EvolutionRequest) error {

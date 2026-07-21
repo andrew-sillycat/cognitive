@@ -148,6 +148,9 @@ func Install(ctx context.Context, db *sql.DB, in *InstallInput, dryRun bool) (*I
 	if err := writeSourceMappings(ctx, tx, d, in.Model, m.Version); err != nil {
 		return nil, fmt.Errorf("source_mapping_def: %w", err)
 	}
+	if err := writeStorageBindings(ctx, tx, d, in.Model, m.Version); err != nil {
+		return nil, fmt.Errorf("storage_binding_def: %w", err)
+	}
 	if err := writeActions(ctx, tx, d, in.Model, m.Version); err != nil {
 		return nil, fmt.Errorf("action_def: %w", err)
 	}
@@ -198,25 +201,30 @@ func writeModelPack(ctx context.Context, tx *sql.Tx, d dialect, r *InstallReport
 
 func writeEntityTypes(ctx context.Context, tx *sql.Tx, d dialect, m *schema.OntologyModel, version string) error {
 	entityUpsert := upsertClause(d, "name",
-		[]string{"alias", "description", "nl_definition", "identity_fields", "conflict_strategy", "storage_primary", "storage_attachments", "schema_version"})
+		[]string{"alias", "description", "nl_definition", "identity_fields", "conflict_strategy", "storage_primary", "storage_attachments", "object_views", "projections", "schema_version"})
 	propUpsert := upsertClause(d, "entity_type,name",
-		[]string{"type", "supply_kind", "supply_descriptor", "carrier", "shape", "required", "description", "display_label", "validation", "schema_version"})
+		[]string{"type", "supply_kind", "supply_descriptor", "carrier", "shape", "modality", "cardinality", "temporality", "binding_ref", "projections", "required", "description", "display_label", "validation", "schema_version"})
 	for name, td := range m.EntityTypes {
+		if err := td.NormalizeObjectFeatures(); err != nil {
+			return fmt.Errorf("entity %s: %w", name, err)
+		}
 		_, err := tx.ExecContext(ctx,
-			`INSERT INTO entity_type_def (name, alias, description, nl_definition, domain, identity_fields, conflict_strategy, storage_primary, storage_attachments, schema_version)
-			 VALUES (?,?,?,?,?,?,?,?,?,?) `+entityUpsert,
+			`INSERT INTO entity_type_def (name, alias, description, nl_definition, domain, identity_fields, conflict_strategy, storage_primary, storage_attachments, object_views, projections, schema_version)
+			 VALUES (?,?,?,?,?,?,?,?,?,?,?,?) `+entityUpsert,
 			name, td.Alias, td.Description, td.NLDefinition, m.Domain,
 			mustJSON(td.IdentityFields), td.ConflictStrategy,
-			td.Storage.Primary, td.Storage.Attachments, version,
+			td.Storage.Primary, td.Storage.Attachments, mustJSON(td.ObjectViews), mustJSON(td.Projections), version,
 		)
 		if err != nil {
 			return fmt.Errorf("entity %s: %w", name, err)
 		}
 		for pname, pd := range td.Properties {
+			pd.NormalizeFederatedFeature()
 			_, err := tx.ExecContext(ctx,
-				`INSERT INTO property_def (entity_type, name, type, supply_kind, supply_descriptor, carrier, shape, required, description, display_label, validation, schema_version)
-				 VALUES (?,?,?,?,?,?,?,?,?,?,?,?) `+propUpsert,
-				name, pname, pd.Type, pd.Supply.Kind, mustJSON(pd.Supply.Descriptor), pd.Carrier, pd.Shape, pd.Required,
+				`INSERT INTO property_def (entity_type, name, type, supply_kind, supply_descriptor, carrier, shape, modality, cardinality, temporality, binding_ref, projections, required, description, display_label, validation, schema_version)
+				 VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) `+propUpsert,
+				name, pname, pd.Type, pd.Supply.Kind, mustJSON(pd.Supply.Descriptor), pd.Carrier, pd.Shape,
+				pd.Modality, pd.Cardinality, mustJSON(pd.Temporality), pd.BindingRef, mustJSON(pd.Projections), pd.Required,
 				pd.Description, pd.DisplayLabel, mustJSON(pd.Validation), version,
 			)
 			if err != nil {
@@ -229,16 +237,16 @@ func writeEntityTypes(ctx context.Context, tx *sql.Tx, d dialect, m *schema.Onto
 
 func writeRelations(ctx context.Context, tx *sql.Tx, d dialect, m *schema.OntologyModel, version string) error {
 	upsert := upsertClause(d, "type",
-		[]string{"alias", "description", "source_entity", "target_entity", "cardinality", "direction", "discovery_mode", "discovery_rule", "schema_version"})
+		[]string{"alias", "description", "source_entity", "target_entity", "cardinality", "direction", "discovery_mode", "discovery_rule", "projections", "schema_version"})
 	for _, r := range m.Relations {
 		_, err := tx.ExecContext(ctx,
-			`INSERT INTO relation_type_def (type, alias, description, source_entity, target_entity, cardinality, direction, discovery_mode, discovery_rule, schema_version)
-			 VALUES (?,?,?,?,?,?,?,?,?,?) `+upsert,
+			`INSERT INTO relation_type_def (type, alias, description, source_entity, target_entity, cardinality, direction, discovery_mode, discovery_rule, projections, schema_version)
+			 VALUES (?,?,?,?,?,?,?,?,?,?,?) `+upsert,
 			r.Type, r.Alias, r.Description,
 			r.SourceEntity, r.TargetEntity, r.Cardinality,
 			defaultStr(r.Direction, "outgoing"),
 			defaultStr(r.Discovery.Mode, "explicit"),
-			r.Discovery.Rule, version,
+			r.Discovery.Rule, mustJSON(r.Projections), version,
 		)
 		if err != nil {
 			return fmt.Errorf("relation %s: %w", r.Type, err)
@@ -282,6 +290,23 @@ func writeSourceMappings(ctx context.Context, tx *sql.Tx, d dialect, m *schema.O
 			if err != nil {
 				return fmt.Errorf("source_mapping %s.%s: %w", ename, bs.Key, err)
 			}
+		}
+	}
+	return nil
+}
+
+func writeStorageBindings(ctx context.Context, tx *sql.Tx, d dialect, m *schema.OntologyModel, version string) error {
+	upsert := upsertClause(d, "ref",
+		[]string{"entity_type", "feature", "connector_ref", "locator", "freshness", "consistency", "capabilities", "schema_version"})
+	for _, binding := range m.StorageBindings {
+		_, err := tx.ExecContext(ctx,
+			`INSERT INTO storage_binding_def (ref, entity_type, feature, connector_ref, locator, freshness, consistency, capabilities, schema_version)
+			 VALUES (?,?,?,?,?,?,?,?,?) `+upsert,
+			binding.Ref, binding.EntityType, binding.Feature, binding.ConnectorRef,
+			mustJSON(binding.Locator), binding.Freshness, binding.Consistency, mustJSON(binding.Capabilities), version,
+		)
+		if err != nil {
+			return fmt.Errorf("storage_binding %s: %w", binding.Ref, err)
 		}
 	}
 	return nil

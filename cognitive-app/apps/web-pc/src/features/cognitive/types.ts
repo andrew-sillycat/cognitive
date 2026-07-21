@@ -352,6 +352,12 @@ export interface BusinessMapEntityContract {
   source_summary: string
   source_summaries?: string[]
   source_labels?: string[]
+  display_config?: {
+    title_field?: string
+    summary_fields?: string[]
+    primary_facts?: string[]
+    display_columns?: string[]
+  }
 }
 
 export interface BusinessMapEntityListContract {
@@ -572,6 +578,106 @@ export interface BusinessMapLogicSummaryContract {
 export interface BusinessMapLogicListContract {
   summary: BusinessMapLogicSummaryContract
   items: BusinessMapLogicContract[]
+}
+
+export type RuleAssetType = 'logic' | 'policy' | 'action'
+
+export interface RuleShelfSolutionSourceContract {
+  id: string
+  name: string
+  version: string
+  status: string
+  content_hash: string
+}
+
+export interface RuleShelfDomainSourceContract {
+  ref: string
+  domain: string
+  version: string
+  status: string
+  contract: string
+  digest: string
+}
+
+export interface RuleShelfPortContract {
+  name: string
+  type?: string
+  unit?: string
+  required: boolean
+  description?: string
+}
+
+export interface RuleShelfItemContract {
+  asset_type: RuleAssetType
+  asset_ref: string
+  id: string
+  name: string
+  version: string
+  status: string
+  domain: string
+  domain_ref: string
+  domain_version: string
+  release_status: string
+  contract: string
+  intent?: string
+  intent_revision?: string
+  implementation?: string
+  resolution?: string
+  expression?: string
+  inputs?: RuleShelfPortContract[]
+  output?: RuleShelfPortContract
+  applies_to?: string
+  runnable: boolean
+  runnable_reason?: string
+  rules?: string[]
+  target_entity?: string
+  preconditions?: string[]
+  effects?: string[]
+  requires_approval?: boolean
+}
+
+export interface RuleShelfResponseContract {
+  source: {
+    solution: RuleShelfSolutionSourceContract
+    domains: RuleShelfDomainSourceContract[]
+  }
+  summary: {
+    logic: number
+    policies: number
+    actions: number
+    total: number
+  }
+  items: RuleShelfItemContract[]
+  total: number
+  page: number
+  page_size: number
+}
+
+export interface LogicDryRunRequestContract {
+  input: string
+  context: Record<string, string>
+}
+
+export interface LogicDryRunResponseContract {
+  logic_id: string
+  logic_name: string
+  logic_version: string
+  intent_revision: string
+  source?: {
+    solution_id: string
+    solution_version: string
+    domain_ref: string
+    domain_version: string
+    release_status: string
+    contract: string
+  }
+  matched: boolean
+  resolution: string
+  result: Record<string, string>
+  evidence_refs: string[]
+  review_flags: string[]
+  confidence: number
+  explanation: string
 }
 
 export interface BusinessMapActionContract {
@@ -1142,6 +1248,38 @@ export interface InstanceGraphContract {
   total_nodes?: number
   total_links?: number
   hidden_nodes_by_type?: Partial<Record<InstanceGraphNode['type'], number>>
+}
+
+export interface InstanceTimelineEvidenceRef {
+  id: string
+  name: string
+  type: string
+}
+
+export interface InstanceTimelineEvent {
+  id: string
+  type: 'property_changed' | 'relation_added' | 'relation_removed' | 'asset_changed' | string
+  occurred_at: string
+  source?: string
+  title?: string
+  property_key?: string
+  previous_value?: unknown
+  current_value?: unknown
+  relation_key?: string
+  target_instance_id?: string
+  target_label?: string
+  asset_id?: string
+  file_name?: string
+  status?: string
+  evidence_refs?: InstanceTimelineEvidenceRef[]
+}
+
+export interface InstanceTimelineContract {
+  instance_id: string
+  entity_type_key: string
+  events: InstanceTimelineEvent[]
+  next_cursor?: string | null
+  total: number
 }
 
 // --- T-005: Data Supply Contracts ---

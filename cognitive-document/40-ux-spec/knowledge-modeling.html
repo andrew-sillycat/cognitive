@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>企业 KOS — Cognitive</title>
+<title>企业本体 — Cognitive</title>
 <style>
 :root{--ink:#2E2E2E;--muted:#6E6862;--faint:#8A847C;--bg:#FAF9F6;--card:#FFFFFF;--deep:#FAF9F6;--line:#E5DFD7;--graph:#B57A4E;--good:#B57A4E;--gap:#A66A2E;--danger:#C76B5B;--purple:#a78bfa;--radius:12px}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -237,8 +237,8 @@ a{color:inherit;text-decoration:none}
     <div class="g-section"><span class="g-section-label">知识应用</span></div>
     <a class="g-item" href="object-view.html"><span class="g-icon">▤</span>对象视图</a>
     <a class="g-item" href="ai-exhibition-hall.html"><span class="g-icon">💬</span>AI 洞察</a>
-    <a class="g-item" href="ai-workbench.html"><span class="g-icon">✦</span>AI 建模</a>
-    <a class="g-item" href="capability-orchestration.html"><span class="g-icon">🔗</span>AI 编排</a>
+    <a class="g-item" href="ai-workbench.html"><span class="g-icon">✦</span>知识发现</a>
+    <a class="g-item" href="capability-orchestration.html"><span class="g-icon">🔗</span>业务构建</a>
   </nav>
     <div class="g-people"><span class="gp-av">用</span><span class="gp-name">业务用户</span><span class="gp-org">福田区</span></div>
   <a class="ws-exit" href="task-workspace.html"><span class="ws-exit-ico">▷</span><span class="ws-exit-txt">进入数字推演<span class="ws-exit-sub">对话走场景 · 孪生仿真</span></span></a>
@@ -246,10 +246,10 @@ a{color:inherit;text-decoration:none}
 
 <main class="main">
 <div class="kc-layout shared-side"><section class="kc-content">
-<div class="kos-fixture-ribbon"><b>UX FIXTURE</b><span>以下政务公文本体、实例图谱、版本号和 AI 建议仅用于设计评审，不代表当前企业 KOS Repository。</span></div>
+<div class="kos-fixture-ribbon"><b>UX FIXTURE</b><span>以下政务公文本体、实例图谱、版本号和 AI 建议仅用于设计评审，不代表当前企业本体 Repository。</span></div>
 
 <div class="overview-toolbar">
-<div class="model-heading"><div><h1 class="page-title">企业 KOS · 政务公文本体</h1>
+<div class="model-heading"><div><h1 class="page-title">企业本体 · 政务公文本体</h1>
 <p class="page-sub">把外规与经验内化为术语、分类、对象关系、Logic、Action 和能力，并以版本化本体支撑场景推演与自动化仿真。</p></div><div class="model-actions"><span class="model-version">当前草稿 v2.3 · 已发布 v2.2</span><a class="model-btn" href="knowledge-validation-space.html">送推演验证</a><a class="model-btn primary" href="knowledge-pack.html">版本与发布</a></div></div>
 
 <div class="sub-tabs">
@@ -314,7 +314,7 @@ a{color:inherit;text-decoration:none}
 
 <script>
 function escapeKosContext(value){return String(value||'—').replace(/[&<>"']/g,function(char){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]})}
-function resolveKosContext(){var params=new URLSearchParams(location.search),fixture=params.get('fixture')||'',kosId=params.get('kos_id')||'',releaseId=params.get('release_id')||'',title=document.getElementById('kosContextTitle'),message=document.getElementById('kosContextMessage'),keys=document.getElementById('kosContextKeys');if(fixture==='government-document-kos'){document.body.className='knowledge-overview-page kos-context-fixture';document.title='[UX 样例] 企业 KOS · 政务公文本体 — Cognitive';return}document.body.className='knowledge-overview-page kos-context-missing';keys.innerHTML='<span>kos_id: '+escapeKosContext(kosId)+'</span><span>release_id: '+escapeKosContext(releaseId)+'</span>';if(fixture){title.textContent='未知的 KOS 样例';message.textContent='fixture 未在建模页注册，因此不会加载其他本体与实例图谱。'}else if(kosId&&releaseId){title.textContent='未找到 KOS Release';message.textContent='KOS 标识已接收，但静态原型未解析到对应 Release。页面不会使用政务公文样例替代。'}else if(kosId||releaseId){title.textContent='KOS 上下文不完整';message.textContent='建模页需要同时锁定 kos_id 和 release_id，避免对象、规则、实例和版本来自不同快照。'}else{title.textContent='缺少 KOS 上下文';message.textContent='请从企业 KOS 目录选择一个草稿或 Release；直接打开页面时不会预装行业本体。'}}
+function resolveKosContext(){var params=new URLSearchParams(location.search),fixture=params.get('fixture')||'',kosId=params.get('kos_id')||'',releaseId=params.get('release_id')||'',title=document.getElementById('kosContextTitle'),message=document.getElementById('kosContextMessage'),keys=document.getElementById('kosContextKeys');if(fixture==='government-document-kos'){document.body.className='knowledge-overview-page kos-context-fixture';document.title='[UX 样例] 企业本体 · 政务公文本体 — Cognitive';return}document.body.className='knowledge-overview-page kos-context-missing';keys.innerHTML='<span>kos_id: '+escapeKosContext(kosId)+'</span><span>release_id: '+escapeKosContext(releaseId)+'</span>';if(fixture){title.textContent='未知的 KOS 样例';message.textContent='fixture 未在建模页注册，因此不会加载其他本体与实例图谱。'}else if(kosId&&releaseId){title.textContent='未找到 KOS Release';message.textContent='KOS 标识已接收，但静态原型未解析到对应 Release。页面不会使用政务公文样例替代。'}else if(kosId||releaseId){title.textContent='KOS 上下文不完整';message.textContent='建模页需要同时锁定 kos_id 和 release_id，避免对象、规则、实例和版本来自不同快照。'}else{title.textContent='缺少 KOS 上下文';message.textContent='请从企业本体目录选择一个草稿或 Release；直接打开页面时不会预装行业本体。'}}
 resolveKosContext();
 // ── 元模型骨架关系图 数据 (12 元类型, 名字用后端原样) ──
 // 组色: skeleton=蓝graph(骨架三件套) exec=紫purple(可执行) seam=橙gap(接缝演化) gov=灰faint(治理版本)

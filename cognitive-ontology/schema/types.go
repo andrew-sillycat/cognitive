@@ -1,17 +1,23 @@
 package schema
 
-import "strings"
+import (
+	"fmt"
+	"strings"
+)
 
 // OntologyModel 本体顶层容器 — 一个行业领域的完整知识定义
 type OntologyModel struct {
 	Version          string                   `yaml:"version"`
 	Domain           string                   `yaml:"domain"`
 	Description      string                   `yaml:"description"`
+	Source           *ModelSourceDef          `yaml:"source,omitempty"`
 	Governance       *GovernanceDef           `yaml:"governance,omitempty"`
 	CognitiveDomains []CognitiveDomainDef     `yaml:"cognitive_domains,omitempty"`
 	EntityTypes      map[string]EntityTypeDef `yaml:"entity_types"`
+	StorageBindings  []StorageBindingDef      `yaml:"storage_bindings,omitempty"`
 	Relations        []RelationDef            `yaml:"relations,omitempty"`
 	Logic            []LogicDef               `yaml:"logic,omitempty"`
+	Policies         []PolicyDef              `yaml:"policies,omitempty"`
 	Actions          []ActionDef              `yaml:"actions,omitempty"`
 	EventTypes       []EventTypeDef           `yaml:"event_types,omitempty"`
 	Interfaces       []InterfaceDef           `yaml:"interfaces,omitempty"`
@@ -23,6 +29,41 @@ type OntologyModel struct {
 	Provenance       []ProvenanceEntry        `yaml:"provenance,omitempty"`
 	Dictionaries     []DictionaryDef          `yaml:"dictionaries,omitempty"` // 术语库受控编码表(每包自带一份) — 见 [本体契约/术语库整改]
 	EvidenceNodes    []EvidenceNodeDef        `yaml:"evidence_nodes,omitempty"`
+}
+
+// ModelSourceDef records the immutable declarative source compiled into a
+// runtime ontology snapshot. Runtime services use this metadata for release
+// provenance; they must not reopen the source repository to reconstruct it.
+type ModelSourceDef struct {
+	Kind            string             `yaml:"kind,omitempty" json:"kind,omitempty"`
+	SolutionID      string             `yaml:"solution_id,omitempty" json:"solution_id,omitempty"`
+	SolutionName    string             `yaml:"solution_name,omitempty" json:"solution_name,omitempty"`
+	SolutionVersion string             `yaml:"solution_version,omitempty" json:"solution_version,omitempty"`
+	SolutionStatus  string             `yaml:"solution_status,omitempty" json:"solution_status,omitempty"`
+	ContentHash     string             `yaml:"content_hash,omitempty" json:"content_hash,omitempty"`
+	DomainReleases  []DomainReleaseDef `yaml:"domain_releases,omitempty" json:"domain_releases,omitempty"`
+}
+
+// DomainReleaseDef identifies one verified DomainRelease locked by a
+// Solution. Digest is the content hash verified by the solution loader.
+type DomainReleaseDef struct {
+	Ref      string           `yaml:"ref" json:"ref"`
+	Domain   string           `yaml:"domain" json:"domain"`
+	Version  string           `yaml:"version" json:"version"`
+	Status   string           `yaml:"status" json:"status"`
+	Contract string           `yaml:"contract" json:"contract"`
+	Digest   string           `yaml:"digest" json:"digest"`
+	Exports  DomainExportsDef `yaml:"exports,omitempty" json:"exports,omitempty"`
+}
+
+// DomainExportsDef is the public surface declared by a SemanticContract.
+// A release may include internal assets that are intentionally absent here.
+type DomainExportsDef struct {
+	Objects   []string `yaml:"objects,omitempty" json:"objects,omitempty"`
+	Relations []string `yaml:"relations,omitempty" json:"relations,omitempty"`
+	Logic     []string `yaml:"logic,omitempty" json:"logic,omitempty"`
+	Policies  []string `yaml:"policies,omitempty" json:"policies,omitempty"`
+	Actions   []string `yaml:"actions,omitempty" json:"actions,omitempty"`
 }
 
 // DictionaryDef 受控编码表 — 如行政区划码、证件类型、状态码。
@@ -164,14 +205,18 @@ type RuleSetDef struct {
 
 // EntityTypeDef 实体类型定义
 type EntityTypeDef struct {
-	ObjectKind       string                 `yaml:"object_kind,omitempty"`    // entity(默认) / domain / dict — 决定治理重量与推理行为
-	Alias            string                 `yaml:"alias"`
-	NLDefinition     string                 `yaml:"natural_language_definition"`
-	Description      string                 `yaml:"description"`
-	IdentityFields   []string               `yaml:"identity_fields"`
-	PrimaryDisplay   string                 `yaml:"primary_display,omitempty"` // 人可读主标识字段
-	Properties       map[string]PropertyDef `yaml:"properties"`
-	BoundMappings     []SourceMappingDef     `yaml:"bound_mappings,omitempty"`
+	ObjectKind     string   `yaml:"object_kind,omitempty"` // entity(默认) / domain / dict — 决定治理重量与推理行为
+	Alias          string   `yaml:"alias"`
+	NLDefinition   string   `yaml:"natural_language_definition"`
+	Description    string   `yaml:"description"`
+	IdentityFields []string `yaml:"identity_fields"`
+	PrimaryDisplay string   `yaml:"primary_display,omitempty"` // 人可读主标识字段
+	// Features is the canonical source vocabulary for multimodal object
+	// definitions. Loaders normalize it into Properties for compatibility with
+	// existing runtime consumers.
+	Features         map[string]FeatureDef  `yaml:"features,omitempty"`
+	Properties       map[string]PropertyDef `yaml:"properties,omitempty"`
+	BoundMappings    []SourceMappingDef     `yaml:"bound_mappings,omitempty"`
 	Storage          StorageDef             `yaml:"storage"`
 	ConflictStrategy string                 `yaml:"conflict_strategy"`
 	Affordances      []AffordanceDef        `yaml:"affordances,omitempty"`
@@ -181,6 +226,34 @@ type EntityTypeDef struct {
 	States           EntityStatesDef        `yaml:"states,omitempty"`
 	LifecycleState   string                 `yaml:"lifecycle_state,omitempty"` // 类型级成熟度: experimental/active/deprecated（实例级 lifecycle 在 registry，二者同名不同层）
 	AnswerView       *AnswerViewDef         `yaml:"answer_view,omitempty"`
+	ObjectViews      []ObjectViewDef        `yaml:"object_views,omitempty"`
+	Projections      []ProjectionDef        `yaml:"projections,omitempty"`
+}
+
+// NormalizeObjectFeatures merges the new features vocabulary into the legacy
+// runtime property map. Defining the same key in both vocabularies is rejected
+// because there is no deterministic source of truth.
+func (e *EntityTypeDef) NormalizeObjectFeatures() error {
+	for name := range e.Features {
+		if _, duplicate := e.Properties[name]; duplicate {
+			return fmt.Errorf("feature %q is declared in both features and properties", name)
+		}
+	}
+	// Build a fresh map so normalizing a copied EntityTypeDef cannot mutate the
+	// source definition through a shared map header. It also makes the merge
+	// atomic: a vocabulary conflict never leaves Properties partially updated.
+	merged := make(map[string]PropertyDef, len(e.Properties)+len(e.Features))
+	for name, property := range e.Properties {
+		merged[name] = property
+	}
+	for name, feature := range e.Features {
+		merged[name] = feature
+	}
+	e.Properties = merged
+	// Features is a source-level alias. Clearing it prevents duplicate output
+	// when a normalized runtime snapshot is serialized again.
+	e.Features = nil
+	return nil
 }
 
 // ObjectKind 常量 — 统一对象底座的行为分档（MM-002）。
@@ -243,23 +316,192 @@ const (
 
 // PropertyDef 属性定义
 type PropertyDef struct {
-	Type         string         `yaml:"type"`
-	Required     bool           `yaml:"required"`
-	Description  string         `yaml:"description"`          // Deprecated: 迁移到 Semantic.Description，保留兼容读取
-	DisplayLabel string         `yaml:"display_label"`        // Deprecated: 迁移到 Semantic.Alias，保留兼容读取
-	Scope        string         `yaml:"scope,omitempty"`      // instance(默认)/type — 实例级值 vs 类型级知识
-	Semantic     *SemanticDef   `yaml:"semantic,omitempty"`   // 语义身份（描述/AI用途/别名）
-	Supply       SupplyDef      `yaml:"supply"`               // 来历轴: declared/sourced/derived/relational/stateful/none
-	Carrier      string         `yaml:"carrier,omitempty"`    // inline=进语义层是事实; ref=只回钻
-	Shape        string         `yaml:"shape,omitempty"`      // point/windowed/series_ref/object_ref
-	AssetMeta    *AssetMetaDef  `yaml:"asset_meta,omitempty"` // type=asset_set 时必填
-	Searchable   bool           `yaml:"searchable,omitempty"`
-	Filterable   bool           `yaml:"filterable,omitempty"`
-	Sortable     bool           `yaml:"sortable,omitempty"`
-	Vectorized   bool           `yaml:"vectorized,omitempty"`
-	VectorIndex  string         `yaml:"vector_index,omitempty"`
-	SemanticRole string         `yaml:"semantic_role,omitempty"` // 检索语义角色: lexical/embedding/lexical+embedding/none，收敛 Searchable/Vectorized 零散开关（见 [本体契约·语义检索与混合召回]）
-	Validation   *ValidationDef `yaml:"validation,omitempty"`
+	Type         string          `yaml:"type"`
+	Required     bool            `yaml:"required"`
+	Description  string          `yaml:"description"`          // Deprecated: 迁移到 Semantic.Description，保留兼容读取
+	DisplayLabel string          `yaml:"display_label"`        // Deprecated: 迁移到 Semantic.Alias，保留兼容读取
+	Scope        string          `yaml:"scope,omitempty"`      // instance(默认)/type — 实例级值 vs 类型级知识
+	Semantic     *SemanticDef    `yaml:"semantic,omitempty"`   // 语义身份（描述/AI用途/别名）
+	Supply       SupplyDef       `yaml:"supply"`               // 来历轴: declared/sourced/derived/relational/stateful/none
+	Carrier      string          `yaml:"carrier,omitempty"`    // inline=进语义层是事实; ref=只回钻
+	Shape        string          `yaml:"shape,omitempty"`      // point/windowed/series_ref/object_ref
+	AssetMeta    *AssetMetaDef   `yaml:"asset_meta,omitempty"` // type=asset_set 时必填
+	Searchable   bool            `yaml:"searchable,omitempty"`
+	Filterable   bool            `yaml:"filterable,omitempty"`
+	Sortable     bool            `yaml:"sortable,omitempty"`
+	Vectorized   bool            `yaml:"vectorized,omitempty"`
+	VectorIndex  string          `yaml:"vector_index,omitempty"`
+	SemanticRole string          `yaml:"semantic_role,omitempty"` // 检索语义角色: lexical/embedding/lexical+embedding/none，收敛 Searchable/Vectorized 零散开关（见 [本体契约·语义检索与混合召回]）
+	Validation   *ValidationDef  `yaml:"validation,omitempty"`
+	Modality     string          `yaml:"modality,omitempty"`
+	Cardinality  string          `yaml:"cardinality,omitempty"`
+	Temporality  TemporalityDef  `yaml:"temporality,omitempty"`
+	BindingRef   string          `yaml:"binding_ref,omitempty"`
+	Projections  []ProjectionDef `yaml:"projections,omitempty"`
+}
+
+// FeatureDef is the federated-object name for PropertyDef. The alias keeps
+// existing model packs and consumers source compatible while properties evolve
+// from inline scalar fields into modality-aware features.
+type FeatureDef = PropertyDef
+
+const (
+	ModalityStructured = "structured"
+	ModalityText       = "text"
+	ModalityImage      = "image"
+	ModalityAudio      = "audio"
+	ModalityVideo      = "video"
+	ModalityTimeSeries = "timeseries"
+	ModalityVector     = "vector"
+
+	CardinalityOne      = "one"
+	CardinalityOptional = "optional"
+	CardinalityMany     = "many"
+
+	CarrierInline = "inline"
+	CarrierRef    = "ref"
+	CarrierQuery  = "query"
+
+	TemporalStatic      = "static"
+	TemporalCurrent     = "current"
+	TemporalValidTime   = "valid_time"
+	TemporalBitemporal  = "bitemporal"
+	TemporalEventStream = "event_stream"
+
+	ProjectionGraph      = "graph"
+	ProjectionSearch     = "search"
+	ProjectionTimeSeries = "timeseries"
+	ProjectionObject     = "object"
+	ProjectionVector     = "vector"
+
+	ProjectionNone                = "none"
+	ProjectionIdentity            = "identity"
+	ProjectionIdentityAndRelation = "identity_and_relation"
+	ProjectionSummary             = "summary"
+	ProjectionFullFact            = "full_fact"
+
+	ConsistencyStrong   = "strong"
+	ConsistencySnapshot = "snapshot"
+	ConsistencyEventual = "eventual"
+)
+
+// TemporalityDef describes how a feature changes without prescribing its
+// physical store. Mode is static/current/valid_time/bitemporal/event_stream.
+type TemporalityDef struct {
+	Mode            string `yaml:"mode,omitempty" json:"mode,omitempty"`
+	ValidTimeField  string `yaml:"valid_time_field,omitempty" json:"valid_time_field,omitempty"`
+	RecordedAtField string `yaml:"recorded_at_field,omitempty" json:"recorded_at_field,omitempty"`
+}
+
+// ProjectionDef declares a rebuildable consumer projection. Mode is
+// none/identity/identity_and_relation/summary/full_fact for graph targets.
+type ProjectionDef struct {
+	Target string   `yaml:"target" json:"target"`
+	Mode   string   `yaml:"mode,omitempty" json:"mode,omitempty"`
+	Fields []string `yaml:"fields,omitempty" json:"fields,omitempty"`
+	Index  string   `yaml:"index,omitempty" json:"index,omitempty"`
+}
+
+// ObjectViewDef declares a bounded composition of features for a use case.
+type ObjectViewDef struct {
+	Name     string   `yaml:"name" json:"name"`
+	Features []string `yaml:"features" json:"features"`
+}
+
+// StorageBindingDef is deployment-neutral routing metadata. Connector secrets
+// and endpoints live outside the ontology; this contract only names them.
+type StorageBindingDef struct {
+	Ref          string            `yaml:"ref" json:"ref"`
+	EntityType   string            `yaml:"entity_type" json:"entity_type"`
+	Feature      string            `yaml:"feature" json:"feature"`
+	ConnectorRef string            `yaml:"connector_ref" json:"connector_ref"`
+	Locator      map[string]string `yaml:"locator,omitempty" json:"locator,omitempty"`
+	Freshness    string            `yaml:"freshness,omitempty" json:"freshness,omitempty"`
+	Consistency  string            `yaml:"consistency,omitempty" json:"consistency,omitempty"`
+	Capabilities []string          `yaml:"capabilities,omitempty" json:"capabilities,omitempty"`
+}
+
+// ValidateDeploymentNeutral rejects runtime connection details from ontology
+// content. Endpoints and credentials belong to the connector registry or a
+// secret manager; StorageBindingDef contains only logical routing metadata.
+func (b StorageBindingDef) ValidateDeploymentNeutral() error {
+	if strings.Contains(b.ConnectorRef, "://") {
+		return fmt.Errorf("connector_ref must be a logical name, not an endpoint URI")
+	}
+	for key := range b.Locator {
+		normalized := strings.ToLower(strings.ReplaceAll(strings.ReplaceAll(key, "-", "_"), ".", "_"))
+		switch normalized {
+		case "endpoint", "endpoint_url", "url", "host", "hostname", "dsn",
+			"user", "username", "password", "passwd", "token", "access_token",
+			"secret", "api_key", "apikey", "access_key", "secret_key",
+			"credential", "credentials":
+			return fmt.Errorf("locator key %q contains runtime endpoint or credential material", key)
+		}
+		for _, component := range strings.Split(normalized, "_") {
+			switch component {
+			case "endpoint", "url", "host", "hostname", "dsn", "user", "username",
+				"password", "passwd", "token", "secret", "credential", "credentials":
+				return fmt.Errorf("locator key %q contains runtime endpoint or credential material", key)
+			}
+		}
+	}
+	return nil
+}
+
+// StorageBindingCatalog is versioned independently from business semantics.
+// OntologyModel.StorageBindings is the resolved snapshot embedded for runtime
+// convenience; authoring systems should manage this catalog separately.
+type StorageBindingCatalog struct {
+	Version     string              `yaml:"version" json:"version"`
+	Environment string              `yaml:"environment,omitempty" json:"environment,omitempty"`
+	Bindings    []StorageBindingDef `yaml:"storage_bindings" json:"storage_bindings"`
+}
+
+// NormalizeFederatedFeature fills semantic defaults only. It does not invent a
+// binding: legacy bound_mappings remain the source adapter until migrated.
+func (p *PropertyDef) NormalizeFederatedFeature() {
+	if p.Modality == "" {
+		switch {
+		case p.Type == "asset_set" && p.AssetMeta != nil:
+			switch p.AssetMeta.MediaType {
+			case AssetMediaImage:
+				p.Modality = ModalityImage
+			case AssetMediaAudioVideo:
+				p.Modality = ModalityVideo
+			default:
+				p.Modality = ModalityText
+			}
+		case p.Shape == "series_ref":
+			p.Modality = ModalityTimeSeries
+		case p.HasEmbedding() && p.Carrier == CarrierRef:
+			p.Modality = ModalityVector
+		default:
+			p.Modality = ModalityStructured
+		}
+	}
+	if p.Cardinality == "" {
+		if p.Type == "asset_set" {
+			p.Cardinality = CardinalityMany
+		} else if p.Required {
+			p.Cardinality = CardinalityOne
+		} else {
+			p.Cardinality = CardinalityOptional
+		}
+	}
+	if p.Carrier == "" {
+		if p.Shape == "series_ref" || p.Shape == "object_ref" || p.Type == "asset_set" {
+			p.Carrier = CarrierRef
+		} else {
+			p.Carrier = CarrierInline
+		}
+	}
+	if p.Temporality.Mode == "" {
+		if p.Shape == "series_ref" {
+			p.Temporality.Mode = TemporalValidTime
+		} else {
+			p.Temporality.Mode = TemporalCurrent
+		}
+	}
 }
 
 // semantic_role 常量 — 属性在检索中扮演的角色（声明侧，引擎据此派生索引）。

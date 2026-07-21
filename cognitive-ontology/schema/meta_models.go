@@ -14,6 +14,7 @@ type RelationDef struct {
 	Derivation   RelationDerivationDef `yaml:"derivation,omitempty"`
 	Properties   []RelationPropDef     `yaml:"properties,omitempty"`
 	AnswerView   *RelationAnswerView   `yaml:"answer_view,omitempty"`
+	Projections  []ProjectionDef       `yaml:"projections,omitempty"`
 }
 
 // RelationAnswerView 关系的答案输出契约
@@ -49,25 +50,30 @@ type RelationPropDef struct {
 // deterministic 是事理稳定后可结晶出的廉价子集。每条事理先声明 Intent(判断意图,一等真相),
 // Expression 仅是 Intent 稳定后的确定性结晶。
 type LogicDef struct {
-	ID          string        `yaml:"id"`
-	Name        string        `yaml:"name"`
-	Description string        `yaml:"description,omitempty"`
-	Intent      string        `yaml:"intent"`                 // [必填] 自然语言判断意图 — 一等真相
-	LogicType   string        `yaml:"logic_type"`             // validation/calculation/inference/risk/trigger/constraint
-	Supply      SupplyDef     `yaml:"supply"`                 // 来历轴: declared/expert/learned/sourced
-	Resolution  ResolutionDef `yaml:"resolution"`             // 裁决方式: reasoning(基线)/deterministic/hybrid/model/orchestrated
-	Expression  string        `yaml:"expression,omitempty"`   // Intent 结晶后的确定性表达式
-	ModelRef    string        `yaml:"model_ref,omitempty"`    // resolution.kind=model → ModelVersionDef
-	WorkflowRef string        `yaml:"workflow_ref,omitempty"` // resolution.kind=orchestrated → 运行时 Workflow(A5 接缝)
-	AppliesTo   string        `yaml:"applies_to"`
-	TriggerOn   string        `yaml:"trigger_on,omitempty"`
-	OnConflict  string        `yaml:"on_conflict,omitempty"`
-	Anomaly     *AnomalyDef   `yaml:"anomaly,omitempty"` // logic_type=risk 时可选
-	ActionRef   string        `yaml:"action_ref,omitempty"`
+	ID             string        `yaml:"id"`
+	Name           string        `yaml:"name"`
+	Version        string        `yaml:"version,omitempty"`
+	Status         string        `yaml:"status,omitempty"`
+	Description    string        `yaml:"description,omitempty"`
+	Intent         string        `yaml:"intent"`                   // [必填] 自然语言判断意图 — 一等真相
+	LogicType      string        `yaml:"logic_type"`               // validation/calculation/inference/risk/trigger/constraint
+	Supply         SupplyDef     `yaml:"supply"`                   // 来历轴: declared/expert/learned/sourced
+	Resolution     ResolutionDef `yaml:"resolution"`               // 裁决方式: reasoning(基线)/deterministic/hybrid/model/orchestrated
+	Implementation string        `yaml:"implementation,omitempty"` // expression/decision_table/pipeline/sort 等实现形态
+	Expression     string        `yaml:"expression,omitempty"`     // Intent 结晶后的确定性表达式
+	ModelRef       string        `yaml:"model_ref,omitempty"`      // resolution.kind=model → ModelVersionDef
+	WorkflowRef    string        `yaml:"workflow_ref,omitempty"`   // resolution.kind=orchestrated → 运行时 Workflow(A5 接缝)
+	AppliesTo      string        `yaml:"applies_to"`
+	TriggerOn      string        `yaml:"trigger_on,omitempty"`
+	OnConflict     string        `yaml:"on_conflict,omitempty"`
+	Anomaly        *AnomalyDef   `yaml:"anomaly,omitempty"` // logic_type=risk 时可选
+	ActionRef      string        `yaml:"action_ref,omitempty"`
 
 	// ── 以下为 PLM 评审采纳的治理增强字段 ──
 
 	Scope     *LogicScopeDef     `yaml:"scope,omitempty"`     // 适用边界: domain/unit_ref/scenario
+	Inputs    []LogicPortDef     `yaml:"inputs,omitempty"`    // Logic Function 的类型化输入契约
+	Output    *LogicPortDef      `yaml:"output,omitempty"`    // Logic Function 的类型化返回契约
 	Reads     []string           `yaml:"reads,omitempty"`     // 读取声明: EntityType.Property 或 RelationType
 	Writes    []string           `yaml:"writes,omitempty"`    // 写入声明: EntityType.Property 或 RelationType
 	Condition *LogicConditionDef `yaml:"condition,omitempty"` // [可选] 结晶态条件 — 仅 deterministic/hybrid 时有意义
@@ -75,6 +81,27 @@ type LogicDef struct {
 	Strength  string             `yaml:"strength,omitempty"`  // hard/firm/soft/advisory
 	Evidence  *LogicEvidenceDef  `yaml:"evidence,omitempty"`  // 单条事理证据要求
 	Trace     *LogicTraceDef     `yaml:"trace,omitempty"`     // 运行留痕声明
+}
+
+// LogicPortDef is a typed Logic Function input or output. Object references
+// use their published KOS object id as Type; arrays use the "type[]" form.
+type LogicPortDef struct {
+	Name        string `yaml:"name" json:"name"`
+	Type        string `yaml:"type,omitempty" json:"type,omitempty"`
+	Unit        string `yaml:"unit,omitempty" json:"unit,omitempty"`
+	Required    bool   `yaml:"required,omitempty" json:"required"`
+	Description string `yaml:"description,omitempty" json:"description,omitempty"`
+}
+
+// PolicyDef is a governed rule constraint published by a domain. Policies
+// govern Logic/Action usage and are not executable Logic implementations.
+type PolicyDef struct {
+	ID      string   `yaml:"id" json:"id"`
+	Name    string   `yaml:"name" json:"name"`
+	Version string   `yaml:"version,omitempty" json:"version,omitempty"`
+	Status  string   `yaml:"status,omitempty" json:"status,omitempty"`
+	Domain  string   `yaml:"domain,omitempty" json:"domain,omitempty"`
+	Rules   []string `yaml:"rules,omitempty" json:"rules,omitempty"`
 }
 
 // ResolutionDef 裁决方式 — 智能是基线,确定性是结晶。
@@ -157,6 +184,9 @@ const (
 type ActionDef struct {
 	ID            string            `yaml:"id"`
 	Name          string            `yaml:"name"`
+	Version       string            `yaml:"version,omitempty"`
+	Status        string            `yaml:"status,omitempty"`
+	Domain        string            `yaml:"domain,omitempty"`
 	Alias         string            `yaml:"alias"`
 	Description   string            `yaml:"description,omitempty"`
 	SkillRef      SkillRefDef       `yaml:"skill_ref"`

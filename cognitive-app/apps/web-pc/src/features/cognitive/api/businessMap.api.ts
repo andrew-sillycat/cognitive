@@ -54,6 +54,7 @@ import type {
   GlossaryTermPolishResponse,
   HomeTwinContract,
   InstanceGraphContract,
+  InstanceTimelineContract,
   LineageGraphContract,
   MappingTargetsResponse,
   ObjectDetailContract,
@@ -160,7 +161,7 @@ export function getPlatformCapabilities(): Promise<BackendResult<PlatformCapabil
 
 // --- T-001-B: Create Entity & Preview APIs ---
 
-async function requestJsonWithBody<T>(path: string, body: unknown): Promise<BackendResult<T>> {
+export async function requestJsonWithBody<T>(path: string, body: unknown): Promise<BackendResult<T>> {
   try {
     const response = await fetch(path, {
       method: 'POST',
@@ -232,6 +233,17 @@ export function getInstanceGraph(params?: { domain?: string; entity_type?: strin
     relation: params?.relation
   })
   return requestJson<InstanceGraphContract>(`/api/cognitive/instance-graph${query}`)
+}
+
+/** D-02: GET /api/cognitive/instance-graph/timeline */
+export function getInstanceTimeline(params: { instance_id: string; entity_type_key: string; event_type?: string; limit?: number }): Promise<BackendResult<InstanceTimelineContract>> {
+  const query = buildQuery({
+    instance_id: params.instance_id,
+    entity_type_key: params.entity_type_key,
+    event_type: params.event_type,
+    limit: params.limit != null ? String(params.limit) : undefined
+  })
+  return requestJson<InstanceTimelineContract>(`/api/cognitive/instance-graph/timeline${query}`)
 }
 
 // --- T-005: Data Supply APIs ---

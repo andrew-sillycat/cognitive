@@ -294,28 +294,22 @@ body:has(.local-nav) main{margin-left:300px!important}
     <div class="g-section"><span class="g-section-label">知识应用</span></div>
     <a class="g-item" href="object-view.html"><span class="g-icon">▤</span>对象视图</a>
     <a class="g-item" href="ai-exhibition-hall.html"><span class="g-icon">💬</span>AI 洞察</a>
-    <a class="g-item" href="ai-workbench.html"><span class="g-icon">✦</span>AI 建模</a>
+    <a class="g-item" href="ai-workbench.html"><span class="g-icon">✦</span>知识发现</a>
     <a class="g-item" href="capability-orchestration.html"><span class="g-icon">🔗</span>行动设计</a>
   
   </nav>
     <div class="g-people"><span class="gp-av">用</span><span class="gp-name">业务用户</span><span class="gp-org">当前空间</span></div>
   <a class="ws-exit" href="task-workspace.html"><span class="ws-exit-ico">⇄</span><span class="ws-exit-txt">切换到 Workspace<span class="ws-exit-sub">终端用户工作台</span></span></a>
 </aside>
-<div class="main">
+<div class="main cn-data-page">
   <div class="supply-context-banner" id="supplyContextBanner"><div><b>REGISTRY EMPTY</b><br>尚未连接 Data Source Registry；默认没有数据源、字段、样本值或调度任务。接入动作在静态原型中只定义表单，不会伪造扫描结果。</div><code>0 registry records</code></div>
   <!-- Page header -->
   <div class="page-header">
     <div class="page-title">
-      <h1>数据供给</h1>
-      <p id="pageSub">管理数据源接入与文件上传。接入即扫描并对元数据建 profile；连接完成后前往<a href="metadata-catalog.html" style="color:var(--graph);font-weight:700">元数据</a>命名实体、整理同义词。</p>
+      <h1>数据源接入与采集</h1>
+      <p id="pageSub">管理 Connector、凭据引用、扫描范围和采集调度。连接成功后生成 Schema/Profile Revision，再进入元数据与画像。</p>
     </div>
   </div>
-
-  <!-- Tab bar -->
-  <nav class="top-tabs" id="pageTabs">
-    <button class="top-tab active" data-tab="sources" onclick="switchMainTab('sources')">数据注册</button>
-    <button class="top-tab" data-tab="schedule" onclick="switchMainTab('schedule')">采集调度</button>
-  </nav>
 
   <!-- TAB 1: 数据源 -->
   <div class="tab-pane active" id="pane-sources">
@@ -380,7 +374,7 @@ body:has(.local-nav) main{margin-left:300px!important}
       </div>
     </div>
 
-    <div class="sched-warning"><b>边界：</b>采集调度只配 per-source 的元数据采集（metadata_harvest）、数据画像（source_profile）与分类画像（category_profile）——这是数据进入的入口。分类画像按字段画像推荐数据源归属哪些分类（CategoryDef），推荐结果进知识建模·分类的待定区。下游的知识入图、能力运行由各自域注册运维，<b>不在此画 DAG</b>。触发链是 per-source 声明式线性链（采集→画像→分类推荐），跨源编排、条件分支、worker 池为 Phase 2。</div>
+    <div class="sched-warning"><b>边界：</b>采集调度只配置单一数据源的元数据采集（metadata_harvest）、数据画像（source_profile）与分类画像（category_profile）。分类推荐进入企业本体“分类”的待定区；后续文档/结构化知识加工由知识工程 Pipeline 负责，业务能力运行由业务编排负责，<b>这里不画跨源 DAG</b>。</div>
   </div>
 </div>
 
@@ -993,7 +987,9 @@ function runProfileNow(id,name){
   harvestSource(id,name);
 }
 function harvestSource(id,name){
-  alert('立即执行一次采集任务（默认 profile）：'+name+'\n重新扫描 catalog/schema + 重建字段画像…\n完成后刷新列表。');
+  var source=SOURCES.find(x=>x.id===id);if(!source)return;
+  source.status='pending';source.refreshed='采集排队中';render();showToast('已创建 profile 采集运行：'+name+' · 锁定当前连接版本');
+  setTimeout(function(){source.status='ok';source.refreshed='刚刚 · Profile Revision +1';render();showToast(name+' 已完成 Schema 扫描与字段画像，结果可进入元数据治理。')},900);
 }
 function showToast(msg){
   var t=document.getElementById('mb-toast');
@@ -1024,7 +1020,7 @@ function testConn(id){
 }
 function deleteSource(id,name){
   if(!confirm('删除数据源「'+name+'」？\n按 spec §9.5 删除保护：已治理/已绑定入图任务的源不可直接删，需先解绑。')) return;
-  alert('已加入删除队列（删除保护校验通过后生效）。');
+  var source=SOURCES.find(x=>x.id===id);if(source){source.status='pending';source.refreshed='删除影响检查中'}render();showToast(name+' 已进入受控删除队列；依赖解除前不会移除。');
 }
 
 // 「…」操作菜单：开合 + 点外部收起
@@ -1196,8 +1192,9 @@ function saveEditSource(){
   const name=document.getElementById('editName').value;
   const host=document.getElementById('editHost').value;
   const pass=document.getElementById('editPass').value;
-  alert('已保存 '+name+'\nhost='+host+'\n'+(pass?'密码已更新':''));
+  const source=SOURCES.find(item=>item.id===editingSourceId);if(source){source.name=name||source.name;source.host=host||source.host;source.status='pending';source.refreshed='连接草稿刚刚更新'}
   closeEditModal();
+  render();showToast((name||'数据源')+' 已保存为连接草稿'+(pass?'；凭据引用已更新':'')+'，重新检查前不会覆盖可用版本。');
 }
 
 /* === Discover Modal === */
@@ -1607,7 +1604,7 @@ function goSchedPage(p){schedCurPage=p;renderSched();}
 function changeSchedPageSize(v){schedPageSize=parseInt(v)||10;schedCurPage=1;renderSched();}
 function jumpSchedPage(v,max){let p=parseInt(v);if(isNaN(p)||p<1)p=1;if(p>max)p=max;schedCurPage=p;renderSched();}
 
-function runSchedNow(id){const s=SCHEDULES.find(x=>x.id===id);alert(`已触发：${s.srcName} · ${s.taskName}\n将在 worker 空闲时排队执行，运行记录见各任务最近运行。`);}
+function runSchedNow(id){const s=SCHEDULES.find(x=>x.id===id);if(!s)return;s.lastRun='刚刚 · 排队中';s.nextRun='本次运行完成后重算';renderSchedStats();renderSched();showToast(`已创建采集运行：${s.srcName} · ${s.taskName}`);}
 function toggleSchedEnable(id){const s=SCHEDULES.find(x=>x.id===id);s.enabled=!s.enabled;renderSchedStats();renderSched();}
 
 function openSchedModal(){schedEditingId=null;document.getElementById('schedModalTitle').textContent='新建采集调度';schedDraft={srcId:'',taskName:'元数据采集',taskType:'metadata_harvest',mode:'cron',cron:'每日 02:00',incr:'incremental',cursor:'updated_at',event:'object_created',eventDesc:'',range:[],profile:true,driftCheck:true,onFail:'retry',retryMax:3,catScope:'all',confThresh:'0.7'};renderSchedModal();}
@@ -1703,8 +1700,8 @@ function toggleSchedRange(o,checked){
 }
 
 function saveSched(){
-  if(!schedDraft.srcId){alert('请选择数据源');return;}
-  if(schedDraft.mode==='cron'&&!schedDraft.cron){alert('请选择执行时间');return;}
+  if(!schedDraft.srcId){showToast('请选择数据源');return;}
+  if(schedDraft.mode==='cron'&&!schedDraft.cron){showToast('请选择执行时间');return;}
   const srcObj=SCHED_SRC_OPTIONS.find(x=>x.id===schedDraft.srcId);
   const base={srcName:srcObj.name,srcCat:srcObj.cat,srcType:srcObj.type,host:srcObj.host||'',srcStatus:'ok'};
   if(schedEditingId){
@@ -1713,7 +1710,7 @@ function saveSched(){
   }else{
     SCHEDULES.push(Object.assign({id:'sc'+(SCHEDULES.length+1),nextRun:schedDraft.mode==='manual'?'手动触发':(schedDraft.mode==='event'?'事件触发':'待计算'),lastRun:'—',enabled:true},schedDraft,base));
   }
-  closeSchedModal();renderSchedStats();schedCurPage=1;renderSched();
+  closeSchedModal();renderSchedStats();schedCurPage=1;renderSched();showToast(schedEditingId?'采集调度已保存为新 revision':'采集调度草稿已创建');
 }
 
 function initSchedTab(){
@@ -1726,6 +1723,8 @@ function initSchedTab(){
 /* ── main tab switch (sources / schedule) ── */
 function switchMainTab(key){
   document.querySelectorAll('#pageTabs .top-tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===key));
+  document.getElementById('dataGovernanceSources')?.classList.toggle('active',key==='sources');
+  document.getElementById('dataGovernanceSchedule')?.classList.toggle('active',key==='schedule');
   document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));
   const target=document.getElementById('pane-'+key);
   if(target) target.classList.add('active');
@@ -1743,6 +1742,9 @@ render();
   var h=location.hash.replace('#','');
   if(h==='schedule'){switchMainTab('schedule');}
 })();
+window.addEventListener('hashchange',function(){
+  switchMainTab(location.hash==='#schedule'?'schedule':'sources');
+});
 
 </script>
 </body>

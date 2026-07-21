@@ -266,7 +266,10 @@
               </h1>
               <p class="page-subtitle">对象定义业务世界的本源。这里管理 EntityType 级成熟度；实例业务阶段由 business_state 表达。</p>
             </div>
-            <n-button class="filter-action" type="primary" @click="router.push({ name: 'CognitiveCreateEntity' })">+ 创建对象</n-button>
+            <div class="page-actions">
+              <n-button class="filter-action" secondary @click="router.push({ name: 'CognitiveObjectExplorer' })">对象浏览器</n-button>
+              <n-button class="filter-action" type="primary" @click="router.push({ name: 'CognitiveCreateEntity' })">+ 创建对象</n-button>
+            </div>
           </div>
           <div class="filter-row">
             <n-input v-model:value="entityKeyword" class="filter-search" clearable placeholder="搜索对象名称..." />
@@ -282,7 +285,7 @@
         <template v-else>
           <table class="index-table object-table">
             <thead>
-              <tr><th>对象</th><th>域</th><th>生命周期</th><th>认知 / 关系</th><th>来源</th></tr>
+              <tr><th>对象定义</th><th>域</th><th>生命周期</th><th>属性 / 关系</th><th>来源</th><th>操作</th></tr>
             </thead>
             <tbody>
               <tr v-for="entity in displayedEntities" :key="entity.name" @click="openEntity(entity.name)">
@@ -299,6 +302,10 @@
                     <span v-for="source in getEntitySources(entity)" :key="source" class="source-chip">{{ source }}</span>
                   </div>
                   <span v-else class="table-muted">—</span>
+                </td>
+                <td class="object-actions" @click.stop>
+                  <button type="button" class="object-action primary" @click="openEntity(entity.name)">浏览实例</button>
+                  <button type="button" class="object-action" @click="editEntity(entity.name)">编辑定义</button>
                 </td>
               </tr>
             </tbody>
@@ -584,7 +591,7 @@ import { usePagination } from '@dintal/common'
 import type { UsePaginationOffsetReturn } from '@dintal/common'
 import { NButton, NDrawer, NDrawerContent, NInput, NSelect } from 'naive-ui'
 import { computed, nextTick, ref, watch } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import {
   getBusinessMapActions,
   getBusinessMapEntities,
@@ -626,7 +633,9 @@ const businessMapTabs: { key: BusinessMapPage; label: string }[] = [
 ]
 
 const router = useRouter()
-const activePage = ref<BusinessMapPage>('overview')
+const route = useRoute()
+const requestedPage = String(route.query.page || '') as BusinessMapPage
+const activePage = ref<BusinessMapPage>(businessMapTabs.some(tab => tab.key === requestedPage) ? requestedPage : 'overview')
 const overviewSub = ref<'biz' | 'base'>('biz')
 
 // ── 总览 Force Graph refs ──
@@ -959,6 +968,10 @@ function navigateToPage(page: string) {
 }
 
 function openEntity(entityType: string) {
+  router.push({ name: 'CognitiveObjectExplorer', query: { type: entityType } })
+}
+
+function editEntity(entityType: string) {
   router.push({ name: 'CognitiveEntityWorkbench', params: { entityType } })
 }
 
@@ -994,6 +1007,7 @@ function selectRelation(relation: BusinessMapRelationContract) {
 }
 
 watch([entityKeyword, selectedDomain, selectedLifecycle], () => { entityPg.setPage(1); void loadEntities() })
+watch(() => route.query.page, (page) => { if (businessMapTabs.some(tab => tab.key === page)) activePage.value = page as BusinessMapPage })
 watch([relationKeyword, selectedRelationMode], () => { relationPg.setPage(1); void loadRelations() })
 watch([logicKeyword, selectedLogicStatus, selectedLogicStrength], () => { logicPg.setPage(1); void loadLogics() })
 watch([() => entityPg.offset.value, () => entityPg.limit.value], () => { void loadEntities() })
@@ -1210,6 +1224,7 @@ void loadBizGraph()
   gap: var(--spacing-16);
   margin-bottom: var(--spacing-6);
 }
+.page-actions { display: flex; align-items: center; gap: var(--spacing-6); margin-left: auto; }
 
 .page-title {
   display: flex;
@@ -1294,6 +1309,7 @@ void loadBizGraph()
 .index-table td { padding: 12px; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
 .index-table tbody tr { cursor: pointer; transition: background 0.1s; &:hover { background: var(--line-soft); } }
 .object-table { min-width: 920px; }
+.object-actions { min-width: 140px; white-space: nowrap; }.object-action { padding: 5px 7px; border: 1px solid var(--color-border-default); border-radius: var(--radius-sm); background: var(--color-bg-container); color: var(--muted); font-size: var(--font-size-10); font-weight: var(--font-weight-bold); cursor: pointer; }.object-action+.object-action { margin-left: 4px; }.object-action.primary { border-color: #b8d1da; background: #eef7f9; color: #176b87; }.object-action:hover { border-color: #9eabb3; }
 .table-name { color: var(--ink); font-weight: 700; }
 .table-alias { margin-left: 6px; color: var(--muted); font-size: 11px; }
 .table-desc { margin-top: 4px; color: var(--muted); font-size: 12px; line-height: 1.5; }

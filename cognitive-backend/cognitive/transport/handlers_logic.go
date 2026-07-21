@@ -2,6 +2,7 @@ package transport
 
 import (
 	"encoding/json"
+	"errors"
 	"net/http"
 	"strings"
 
@@ -83,5 +84,10 @@ func (s *server) handleLogicDryRunExec(w http.ResponseWriter, r *http.Request, l
 	req.LogicID = logicID
 
 	result, err := s.deps.LogicDryRun.Run(r.Context(), req)
+	var inputErr *cognitive.DryRunInputError
+	if errors.As(err, &inputErr) {
+		http.Error(w, inputErr.Error(), http.StatusBadRequest)
+		return
+	}
 	writeCognitiveResponse(w, result, err)
 }

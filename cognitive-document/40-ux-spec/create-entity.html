@@ -97,17 +97,8 @@ body:has(.local-nav) main{margin-left:300px!important}
 <script src="cognitive-nav.js" defer></script>
 <link rel="stylesheet" href="ux-authenticity-guard.css">
 </head>
-<body class="ux-context-pending" data-ux-label="Entity Type Draft" data-ux-required="domain_release_id,entity_draft_id" data-ux-fixture="entity-editor-demo" data-ux-direct-copy="创建对象必须绑定 Domain Release 与 Entity Draft。直接打开页面时不会预填对象名称、属性、身份规则、状态或来源映射。" data-ux-fixture-copy="对象名称、属性、身份规则、状态和来源映射均为合成交互样例；创建不写入 KOS Repository。" data-ux-return-href="business-map-entity.html" data-ux-return-label="返回对象目录">
-<aside class="local-nav"><div class="local-title">业务版图</div><a class="local-item active" href="business-map-entity.html">对象</a><a class="local-item" href="business-map-relation.html">关系</a><a class="local-item" href="business-map-logic.html">逻辑</a><a class="local-item" href="business-map-action.html">行动</a></aside>
+<body class="ux-context-pending" data-ux-label="Entity Type Draft" data-ux-required="kos_workspace_id,entity_draft_id" data-ux-fixture="entity-editor-demo" data-ux-direct-copy="对象草稿在企业本体 工作区中创建；所属领域在本表单选择，不要求先进入独立领域建模页。" data-ux-fixture-copy="对象名称、所属领域、主键与描述均为合成交互样例；创建只保存本地草稿，不写入 KOS Repository。" data-ux-return-href="business-map-entity.html" data-ux-return-label="返回对象目录">
 <main>
-<nav class="ont-tabs">
-  <a class="ont-tab" href="domain-modeling.html">领域</a>
-  <a class="ont-tab" href="business-map-category.html">分类</a>
-  <a class="ont-tab active" href="business-map-entity.html">对象</a>
-  <a class="ont-tab" href="business-map-relation.html">关系</a>
-  <a class="ont-tab" href="business-map-logic.html">逻辑</a>
-  <a class="ont-tab" href="business-map-action.html">行动</a>
-</nav>
 <a class="back" href="business-map-entity.html">← 返回对象列表</a>
 <section class="hero">
   <div class="hero-badge">Object Shell</div>
@@ -119,20 +110,20 @@ body:has(.local-nav) main{margin-left:300px!important}
 <section class="panel">
   <div class="panel-title"><span class="step">1</span>对象信息</div>
   <div class="grid">
-    <div class="field"><label>对象 key *</label><input placeholder="英文 PascalCase，如 Task"></div>
-    <div class="field"><label>中文名 *</label><input placeholder="如 任务"></div>
-    <div class="field full"><label>所属领域 *</label><select required><option value="">选择语义所有领域</option><option>经济运行监测</option><option selected>督办管理</option><option>政务公文办理</option></select><small>对象只能有一个 domain_ref owner；跨领域对象通过已发布语义契约引用，不复制定义。</small></div>
+    <div class="field"><label>对象 key *</label><input id="objectKey" placeholder="英文 PascalCase，如 Task"></div>
+    <div class="field"><label>中文名 *</label><input id="objectName" placeholder="如 任务"></div>
+    <div class="field full"><label>所属领域 *</label><select id="objectDomain" required><option value="">选择语义所有领域</option><option>经济运行监测</option><option selected>督办管理</option><option>政务公文办理</option><option>组织治理</option></select><small>领域只是对象的 domain_ref 与治理 owner。跨领域对象通过公开对象契约引用，不复制定义。</small></div>
     <div class="field full"><label>对象别名 · 同义词</label><div class="chips"><span class="chip">督办事项</span><input class="chip-input" placeholder="回车添加同义词"></div></div>
-    <div class="field full"><label>对象描述</label><textarea placeholder="一句话说明这个对象代表什么"></textarea></div>
+    <div class="field full"><label>对象描述</label><textarea id="objectDescription" placeholder="一句话说明这个对象代表什么"></textarea></div>
   </div>
 </section>
 
 <section class="panel">
   <div class="panel-title"><span class="step">2</span>主键信息</div>
   <div class="grid">
-    <div class="field"><label>主键 key *</label><input placeholder="如 GUID0"></div>
-    <div class="field"><label>主键名称 *</label><input placeholder="如 全局唯一编号"></div>
-    <div class="field full"><label>主键类型 *</label><select><option value="string">string</option><option value="int">int</option><option value="number">number</option><option value="uuid">uuid</option></select></div>
+    <div class="field"><label>主键 key *</label><input id="primaryKey" placeholder="如 GUID0"></div>
+    <div class="field"><label>主键名称 *</label><input id="primaryKeyName" placeholder="如 全局唯一编号"></div>
+    <div class="field full"><label>主键类型 *</label><select id="primaryKeyType"><option value="string">string</option><option value="int">int</option><option value="number">number</option><option value="uuid">uuid</option></select></div>
     <div class="field full"><label>主键别名 · 同义词</label><div class="chips"><input class="chip-input" placeholder="回车添加同义词"></div></div>
     <div class="field full"><label>业务描述</label><textarea placeholder="说明主键的业务含义与生成规则"></textarea><small class="reminder">平台只支持单主键，一个对象只有一个主键，决定实例唯一性。lifecycle_state 默认为 Experimental，无需在此选择。</small></div>
   </div>
@@ -152,7 +143,19 @@ body:has(.local-nav) main{margin-left:300px!important}
 
 <div class="actions">
   <button class="btn" onclick="location.href='business-map-entity.html'">取消</button>
-  <button class="btn primary" onclick="location.href='entity-workbench.html'">创建并进入详情补充</button>
+  <button class="btn primary" onclick="createObjectDraft()">创建对象草稿</button>
 </div>
 </main>
+<script>
+function createObjectDraft(){
+  const key=document.getElementById('objectKey').value.trim(),name=document.getElementById('objectName').value.trim(),domain=document.getElementById('objectDomain').value,pk=document.getElementById('primaryKey').value.trim(),pkName=document.getElementById('primaryKeyName').value.trim();
+  if(!/^[A-Z][A-Za-z0-9]*$/.test(key)){document.getElementById('objectKey').focus();cognitiveNotice('对象 key 必须使用 PascalCase，例如 IndicatorFact。',{tone:'warn'});return}
+  if(!name){document.getElementById('objectName').focus();cognitiveNotice('请填写对象中文名。',{tone:'warn'});return}
+  if(!domain){document.getElementById('objectDomain').focus();cognitiveNotice('请选择对象所属领域。',{tone:'warn'});return}
+  if(!pk||!pkName){document.getElementById(!pk?'primaryKey':'primaryKeyName').focus();cognitiveNotice('请完整定义对象主键。',{tone:'warn'});return}
+  const draft={id:'entity-draft-'+Date.now().toString(36),key,name,domain,description:document.getElementById('objectDescription').value.trim(),primary_key:{key:pk,name:pkName,type:document.getElementById('primaryKeyType').value},lifecycle_state:'Experimental',created_at:new Date().toISOString()};
+  let drafts=[];try{drafts=JSON.parse(localStorage.getItem('cognitive-kos-object-drafts-v1')||'[]')}catch(_){}drafts.unshift(draft);localStorage.setItem('cognitive-kos-object-drafts-v1',JSON.stringify(drafts));
+  cognitiveNotice('对象草稿已保存，所属领域：'+domain+'。',{tone:'good'});setTimeout(function(){location.href='business-map-entity.html?draft_id='+encodeURIComponent(draft.id)},420);
+}
+</script>
 <script src="ux-authenticity-guard.js"></script></body></html>

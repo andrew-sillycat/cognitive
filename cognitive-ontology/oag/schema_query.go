@@ -2,7 +2,10 @@ package oag
 
 import (
 	"fmt"
+	"sort"
 	"strings"
+
+	"dintal.io/ontology/schema"
 )
 
 // querySchemaLookup 查某实体类型的属性定义。
@@ -20,6 +23,9 @@ func (s *Service) querySchemaLookup(req QueryRequest) (*OAGQueryResult, error) {
 	if !ok {
 		return nil, &QueryError{Code: ErrInvalidQueryType, Message: fmt.Sprintf("entity type %q not found in schema", entityType)}
 	}
+	if err := et.NormalizeObjectFeatures(); err != nil {
+		return nil, &QueryError{Code: ErrInvalidFeature, Message: err.Error()}
+	}
 
 	alias := et.Alias
 	if alias == "" {
@@ -29,35 +35,52 @@ func (s *Service) querySchemaLookup(req QueryRequest) (*OAGQueryResult, error) {
 	var items []SchemaItem
 	var lines []string
 	lines = append(lines, fmt.Sprintf("## %s（%s）\n", alias, entityType))
-	lines = append(lines, "| 属性 | 字段名 | 类型 | 数据来源 | 说明 |")
-	lines = append(lines, "|------|--------|------|----------|------|")
+	lines = append(lines, "| 特征 | 字段名 | 类型 / 模态 | 承载 | 数据来源 | 说明 |")
+	lines = append(lines, "|------|--------|-------------|------|----------|------|")
 
-	for key, prop := range et.Properties {
+	featureNames := make([]string, 0, len(et.Properties))
+	for name := range et.Properties {
+		featureNames = append(featureNames, name)
+	}
+	sort.Strings(featureNames)
+	for _, key := range featureNames {
+		prop := et.Properties[key]
+		prop.NormalizeFederatedFeature()
 		label := prop.DisplayLabel
+		if prop.Semantic != nil && prop.Semantic.Alias != "" {
+			label = prop.Semantic.Alias
+		}
 		if label == "" {
 			label = key
 		}
 		typStr := localizeType(prop.Type)
 		supply := localizeSupply(prop.Supply.Kind)
 		desc := prop.Description
+		if prop.Semantic != nil && prop.Semantic.Description != "" {
+			desc = prop.Semantic.Description
+		}
 		if desc == "" {
 			desc = "-"
 		}
-		lines = append(lines, fmt.Sprintf("| %s | %s | %s | %s | %s |", label, key, typStr, supply, desc))
+		lines = append(lines, fmt.Sprintf("| %s | %s | %s / %s | %s | %s | %s |", label, key, typStr, prop.Modality, prop.Carrier, supply, desc))
 
 		items = append(items, SchemaItem{
 			Name:  key,
 			Alias: label,
 			Type:  prop.Type,
-			Extra: map[string]any{"supply": prop.Supply.Kind, "description": prop.Description},
+			Extra: map[string]any{
+				"supply": prop.Supply.Kind, "description": desc, "required": prop.Required,
+				"modality": prop.Modality, "cardinality": prop.Cardinality, "carrier": prop.Carrier,
+				"temporality": prop.Temporality, "binding_ref": prop.BindingRef, "projections": prop.Projections,
+			},
 		})
 	}
 
-	lines = append(lines, fmt.Sprintf("\n共 %d 个属性。", len(et.Properties)))
+	lines = append(lines, fmt.Sprintf("\n共 %d 个对象特征。", len(et.Properties)))
 
 	return &OAGQueryResult{
 		Schema: &SchemaResult{
-			Concept: "Properties",
+			Concept: "Features",
 			Answer:  strings.Join(lines, "\n"),
 			Items:   items,
 			Source:  "ontology_model",
@@ -110,7 +133,8 @@ func localizeSupply(s string) string {
 }
 
 // querySchemaMeta 查系统元本体概念。
-// Target.MetaConcept 指定概念: EntityTypes / Relations / BoundMappings / Properties / Capabilities
+// Target.MetaConcept 指定概念: EntityTypes / Relations / BoundMappings /
+// Features / Properties(兼容) / StorageBindings / Capabilities。
 func (s *Service) querySchemaMeta(req QueryRequest) (*OAGQueryResult, error) {
 	if s.ontology == nil {
 		return nil, &QueryError{Code: ErrRegistryUnavailable, Message: "ontology model not loaded"}
@@ -126,16 +150,15 @@ func (s *Service) querySchemaMeta(req QueryRequest) (*OAGQueryResult, error) {
 	switch concept {
 	case "EntityTypes":
 		lines = append(lines, fmt.Sprintf("当前本体模型（%s@%s）共定义了 %d 个业务实体类型：\n", s.ontology.Domain, s.ontology.Version, len(s.ontology.EntityTypes)))
-		i := 0
-		for name, td := range s.ontology.EntityTypes {
-			i++
+		for i, name := range sortedEntityTypeNames(s.ontology.EntityTypes) {
+			td := s.ontology.EntityTypes[name]
 			alias := td.Alias
 			if alias == "" {
 				alias = name
 			}
-			propCount := len(td.Properties)
+			featureCount := ontologyFeatureCount(td)
 			domain := td.CognitiveDomain
-			line := fmt.Sprintf("%d. **%s**（%s）— %d 个属性", i, alias, name, propCount)
+			line := fmt.Sprintf("%d. **%s**（%s）— %d 个对象特征", i+1, alias, name, featureCount)
 			if domain != "" {
 				line += "，领域: " + domain
 			}
@@ -143,7 +166,7 @@ func (s *Service) querySchemaMeta(req QueryRequest) (*OAGQueryResult, error) {
 				line += "，" + td.Description
 			}
 			lines = append(lines, line)
-			items = append(items, SchemaItem{Name: name, Alias: alias, Type: "entity_type", Extra: map[string]any{"prop_count": propCount, "domain": domain}})
+			items = append(items, SchemaItem{Name: name, Alias: alias, Type: "entity_type", Extra: map[string]any{"feature_count": featureCount, "prop_count": featureCount, "domain": domain}})
 		}
 
 	case "Relations":
@@ -172,27 +195,55 @@ func (s *Service) querySchemaMeta(req QueryRequest) (*OAGQueryResult, error) {
 			}
 		}
 		lines = append(lines, fmt.Sprintf("当前本体模型共接入 %d 个数据源：\n", len(sources)))
-		i := 0
-		for name, types := range sources {
-			i++
-			line := fmt.Sprintf("%d. **%s** — 供给实体: %s", i, name, strings.Join(types, ", "))
+		sourceNames := make([]string, 0, len(sources))
+		for name := range sources {
+			sourceNames = append(sourceNames, name)
+		}
+		sort.Strings(sourceNames)
+		for i, name := range sourceNames {
+			types := sources[name]
+			sort.Strings(types)
+			line := fmt.Sprintf("%d. **%s** — 供给实体: %s", i+1, name, strings.Join(types, ", "))
 			lines = append(lines, line)
 			items = append(items, SchemaItem{Name: name, Type: "bound_source", Extra: map[string]any{"entity_types": types}})
 		}
 
-	case "Properties":
-		totalProps := 0
+	case "Features", "Properties":
+		totalFeatures := 0
 		for _, td := range s.ontology.EntityTypes {
-			totalProps += len(td.Properties)
+			totalFeatures += ontologyFeatureCount(td)
 		}
-		lines = append(lines, fmt.Sprintf("当前本体模型共定义了 %d 个属性（分布在 %d 个实体类型中）：\n", totalProps, len(s.ontology.EntityTypes)))
-		for name, td := range s.ontology.EntityTypes {
+		lines = append(lines, fmt.Sprintf("当前本体模型共定义了 %d 个对象特征（分布在 %d 个对象类型中）：\n", totalFeatures, len(s.ontology.EntityTypes)))
+		for _, name := range sortedEntityTypeNames(s.ontology.EntityTypes) {
+			td := s.ontology.EntityTypes[name]
 			alias := td.Alias
 			if alias == "" {
 				alias = name
 			}
-			lines = append(lines, fmt.Sprintf("- **%s**（%s）：%d 个属性", alias, name, len(td.Properties)))
-			items = append(items, SchemaItem{Name: name, Alias: alias, Type: "entity_type", Extra: map[string]any{"prop_count": len(td.Properties)}})
+			count := ontologyFeatureCount(td)
+			lines = append(lines, fmt.Sprintf("- **%s**（%s）：%d 个对象特征", alias, name, count))
+			items = append(items, SchemaItem{Name: name, Alias: alias, Type: "entity_type", Extra: map[string]any{"feature_count": count, "prop_count": count}})
+		}
+
+	case "StorageBindings":
+		bindings := append([]schema.StorageBindingDef(nil), s.ontology.StorageBindings...)
+		sort.Slice(bindings, func(i, j int) bool { return bindings[i].Ref < bindings[j].Ref })
+		lines = append(lines, fmt.Sprintf("当前本体模型共声明了 %d 个特征存储绑定：\n", len(bindings)))
+		for i, binding := range bindings {
+			line := fmt.Sprintf("%d. **%s** — %s.%s → %s", i+1, binding.Ref, binding.EntityType, binding.Feature, binding.ConnectorRef)
+			if binding.Freshness != "" {
+				line += "，freshness: " + binding.Freshness
+			}
+			if binding.Consistency != "" {
+				line += "，consistency: " + binding.Consistency
+			}
+			lines = append(lines, line)
+			items = append(items, SchemaItem{Name: binding.Ref, Type: "storage_binding", Extra: map[string]any{
+				"entity_type": binding.EntityType, "feature": binding.Feature,
+				"connector_ref": binding.ConnectorRef, "locator": binding.Locator,
+				"freshness": binding.Freshness, "consistency": binding.Consistency,
+				"capabilities": binding.Capabilities,
+			}})
 		}
 
 	case "Capabilities":
@@ -218,4 +269,24 @@ func (s *Service) querySchemaMeta(req QueryRequest) (*OAGQueryResult, error) {
 			Source:  "ontology_model",
 		},
 	}, nil
+}
+
+func sortedEntityTypeNames(entityTypes map[string]schema.EntityTypeDef) []string {
+	names := make([]string, 0, len(entityTypes))
+	for name := range entityTypes {
+		names = append(names, name)
+	}
+	sort.Strings(names)
+	return names
+}
+
+func ontologyFeatureCount(entity schema.EntityTypeDef) int {
+	names := make(map[string]struct{}, len(entity.Properties)+len(entity.Features))
+	for name := range entity.Properties {
+		names[name] = struct{}{}
+	}
+	for name := range entity.Features {
+		names[name] = struct{}{}
+	}
+	return len(names)
 }

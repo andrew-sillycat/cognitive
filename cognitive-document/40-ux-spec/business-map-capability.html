@@ -73,7 +73,7 @@ body:has(.local-nav) main{margin-left:300px!important}
 <script src="cognitive-nav.js" defer></script>
 <link rel="stylesheet" href="ux-authenticity-guard.css">
 </head>
-<body class="ux-context-pending" data-ux-label="Domain Capability Projection" data-ux-required="domain_release_id,registry_snapshot_id" data-ux-fixture="domain-capability-catalog" data-ux-direct-copy="领域能力是 Domain Release 与 Capability Registry 的装配投影。直接打开页面时不会预装能力、依赖资产、健康状态或运行统计。" data-ux-fixture-copy="能力、依赖资产、健康状态和运行统计均为合成交互样例；页面动作不发布能力。" data-ux-return-href="domain-modeling.html" data-ux-return-label="返回领域">
+<body class="ux-context-pending" data-ux-label="Domain Capability Projection" data-ux-required="domain_release_id,registry_snapshot_id" data-ux-fixture="domain-capability-catalog" data-ux-direct-copy="领域能力是已发布 KOS 资产与 Capability Registry 的装配投影。直接打开页面时不会预装能力、依赖资产、健康状态或运行统计。" data-ux-fixture-copy="能力、依赖资产、健康状态和运行统计均为合成交互样例；页面动作不发布能力。" data-ux-return-href="business-map-entity.html" data-ux-return-label="返回企业本体">
 <aside class="g-sidebar">
   <div class="brand">Cognitive<div class="brand-sub">知识工作台</div></div>
   <nav>
@@ -90,7 +90,7 @@ body:has(.local-nav) main{margin-left:300px!important}
     <div class="g-section"><span class="g-section-label">知识应用</span></div>
     <a class="g-item" href="object-view.html"><span class="g-icon">▤</span>对象视图</a>
     <a class="g-item" href="ai-exhibition-hall.html"><span class="g-icon">💬</span>AI 洞察</a>
-    <a class="g-item" href="ai-workbench.html"><span class="g-icon">✦</span>AI 建模</a>
+    <a class="g-item" href="ai-workbench.html"><span class="g-icon">✦</span>知识发现</a>
     <a class="g-item" href="capability-orchestration.html"><span class="g-icon">🔗</span>行动设计</a>
   
   </nav>
@@ -99,18 +99,11 @@ body:has(.local-nav) main{margin-left:300px!important}
 </aside>
 
 <main class="main">
-<nav class="ont-tabs">
-  <a class="ont-tab" href="domain-modeling.html">领域</a>
-  <a class="ont-tab" href="business-map-category.html">分类</a>
-  <a class="ont-tab" href="business-map-entity.html">对象</a>
-  <a class="ont-tab" href="business-map-relation.html">关系</a>
-  <a class="ont-tab" href="business-map-logic.html">逻辑</a>
-  <a class="ont-tab" href="business-map-action.html">行动</a>
-</nav>
+<div class="cn-sample-ribbon"><b>可编辑样例</b><span>以下能力装配用于体验已发布领域资产与资源契约的组合校验；本页不发布或执行能力。</span><code>capability registry · demo</code></div>
   <section class="page-head">
     <div>
-      <div class="title-row"><h1>业务能力</h1><div class="map-stats" aria-label="业务版图统计"><span>对象 <span class="num">10</span></span><span>关系 <span class="num">10</span></span><span>逻辑 <span class="num">4</span></span><span>行动 <span class="num">3</span></span><span>术语 <span class="num">18</span></span><span class="active">业务能力 <span class="num">3</span></span></div></div>
-      <p class="subtitle">业务能力是只读验证页：验证触发词、目标对象、可见上下文、确定性统计、LLM 归因判断、输出 schema、证据要求和 propose-only 行动出口是否完整。这里不编辑、不执行、不自动写回。</p>
+      <div class="title-row"><h1>能力装配</h1><div class="map-stats" aria-label="当前装配引用"><span>对象 <span class="num">10</span></span><span>关系 <span class="num">10</span></span><span>Logic <span class="num">4</span></span><span>Action <span class="num">3</span></span><span>资源 <span class="num">6</span></span><span class="active">Capability <span class="num">3</span></span></div></div>
+      <p class="subtitle">检查 Capability 对已发布对象、关系、Logic、Policy、Action 与技术资源的引用是否闭合，并验证输入输出、证据、权限和 propose-only 副作用边界。编辑流程进入“流程设计”，本页不直接执行或写回。</p>
     </div>
     <div class="readonly-badge">只读验证</div>
   </section>

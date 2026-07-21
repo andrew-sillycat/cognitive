@@ -3,6 +3,8 @@ package loader
 import (
 	"strings"
 	"testing"
+
+	"dintal.io/ontology/schema"
 )
 
 const baseOntology = `
@@ -35,6 +37,89 @@ func TestParseAcceptsValidCognitiveDomain(t *testing.T) {
 				t.Fatalf("cognitive_domain = %q, want %q", got, domain)
 			}
 		})
+	}
+}
+
+func TestParseNormalizesFeaturesVocabulary(t *testing.T) {
+	model, err := Parse([]byte(`
+version: "1.0"
+domain: telemetry
+entity_types:
+  Sensor:
+    identity_fields: [id]
+    features:
+      id:
+        type: string
+        required: true
+      temperature:
+        type: number
+        modality: timeseries
+        carrier: query
+        temporality:
+          mode: event_stream
+        binding_ref: sensor-temperature
+storage_bindings:
+  - ref: sensor-temperature
+    entity_type: Sensor
+    feature: temperature
+    connector_ref: connector.telemetry
+    locator:
+      measurement: sensor_temperature
+`))
+	if err != nil {
+		t.Fatalf("parse features: %v", err)
+	}
+	entity := model.EntityTypes["Sensor"]
+	if entity.Features != nil {
+		t.Fatalf("source-level features should be cleared after normalization: %#v", entity.Features)
+	}
+	feature, ok := entity.Properties["temperature"]
+	if !ok {
+		t.Fatal("normalized properties does not contain temperature")
+	}
+	if feature.Modality != schema.ModalityTimeSeries || feature.Carrier != schema.CarrierQuery || feature.Temporality.Mode != schema.TemporalEventStream {
+		t.Fatalf("multimodal feature fields were not preserved: %#v", feature)
+	}
+	if id := entity.Properties["id"]; id.Cardinality != schema.CardinalityOne || id.Carrier != schema.CarrierInline {
+		t.Fatalf("identity defaults were not normalized: %#v", id)
+	}
+}
+
+func TestParseRejectsDuplicateFeatureVocabulary(t *testing.T) {
+	_, err := Parse([]byte(`
+version: "1.0"
+domain: d
+entity_types:
+  Sensor:
+    identity_fields: [id]
+    properties:
+      id: {type: string}
+    features:
+      id: {type: string}
+`))
+	if err == nil || !strings.Contains(err.Error(), `declared in both features and properties`) {
+		t.Fatalf("expected vocabulary conflict, got %v", err)
+	}
+}
+
+func TestParseRejectsStorageBindingWithoutFeatureBackReference(t *testing.T) {
+	_, err := Parse([]byte(`
+version: "1.0"
+domain: d
+entity_types:
+  Sensor:
+    identity_fields: [id]
+    features:
+      id: {type: string, required: true}
+      temperature: {type: number, carrier: query}
+storage_bindings:
+  - ref: sensor-temperature
+    entity_type: Sensor
+    feature: temperature
+    connector_ref: connector.telemetry
+`))
+	if err == nil || !strings.Contains(err.Error(), `declares binding_ref ""`) {
+		t.Fatalf("expected bidirectional binding closure error, got %v", err)
 	}
 }
 

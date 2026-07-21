@@ -4,669 +4,306 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>业务编排设计器 — Cognitive</title>
-<style>
-:root{
-  --ink:#2E2E2E;--ink-2:#6E6862;--ink-3:#8A847C;
-  --bg:#FAF9F6;--card:#FFFFFF;
-  --line:rgba(229,223,215,.1);--line-2:rgba(229,223,215,.06);
-  --graph:#B57A4E;--good:#B57A4E;--gap:#A66A2E;--danger:#C76B5B;
-  --det:#8A847C;--llm:#B57A4E;--val-color:#B57A4E;
-  --shadow:0 2px 8px rgba(229,223,215,.06);
-  --shadow-lg:0 8px 24px rgba(229,223,215,.10);
-  --radius:12px;--radius-sm:8px;
-  --font:"Avenir Next","Gill Sans",system-ui,sans-serif;
-  --mono:"SF Mono",Menlo,Consolas,monospace;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;background:var(--bg);color:var(--ink);font-family:var(--font);display:flex}
-.g-sidebar{position:fixed;top:0;left:0;bottom:0;width:180px;z-index:50;background:rgba(181,122,78,.97);display:flex;flex-direction:column}
-.g-sidebar .brand{height:56px;display:flex;align-items:center;gap:12px;padding:0 16px;border-bottom:1px solid rgba(255,248,233,.1)}
-.g-sidebar .brand-icon{width:24px;height:24px;border-radius:6px;background:rgba(255,248,233,.15);display:flex;align-items:center;justify-content:center;font-size:14px;color:#FFFFFF}
-.g-sidebar .brand-text{font-size:13px;font-weight:700;color:#FFFFFF}
-.g-sidebar nav{flex:1;padding:12px 0;display:flex;flex-direction:column;gap:2px;overflow-y:auto}
-.g-item{display:flex;align-items:center;gap:12px;padding:10px 16px;margin:0 8px;border-radius:10px;color:rgba(255,248,233,.55);text-decoration:none;white-space:nowrap;transition:all .12s;font-size:13px;font-weight:600}
-.g-item:hover{background:rgba(255,248,233,.08);color:rgba(255,248,233,.9)}
-.g-item.active{background:rgba(255,248,233,.12);color:#FFFFFF}
-.g-icon{width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
-.g-section{padding:12px 16px 4px}.g-section-label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:rgba(255,248,233,.25)}
-.main-wrap{margin-left:180px;flex:1;display:flex;flex-direction:column;min-height:100vh}
-.topbar{display:flex;align-items:center;gap:16px;padding:12px 24px;background:var(--card);border-bottom:1px solid var(--line);flex-shrink:0}
-.topbar .logo{font-family:Georgia,serif;font-size:17px;font-weight:700;color:var(--graph)}
-.topbar .sep{width:1px;height:20px;background:var(--line)}
-.topbar .crumb{font-size:12px;font-weight:700;color:var(--ink-3)}
-.topbar .crumb.here{color:var(--ink)}
-.topbar .spacer{flex:1}
-.topbar .phase-badge{font-size:10px;font-weight:800;padding:3px 10px;border-radius:6px;background:rgba(166,106,46,.1);color:var(--gap);border:1px solid rgba(166,106,46,.25)}
-.toolbar{display:flex;align-items:center;gap:12px;padding:12px 24px;border-bottom:1px solid var(--line);background:var(--card);flex-shrink:0}
-.toolbar .field{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800}
-.toolbar input{padding:7px 11px;border:1px solid var(--line);border-radius:8px;font-size:12px;font-weight:700;color:var(--ink);background:var(--bg);min-width:180px}
-.toolbar input:focus{outline:none;border-color:var(--graph);box-shadow:0 0 0 2px rgba(181,122,78,.1)}
-.toolbar .spacer{flex:1}
-.canvas-wrap{flex:1;overflow-y:auto;padding:24px 40px;display:flex;flex-direction:column;align-items:center}
-.pipe-wrap{width:560px;max-width:100%}
-
-.io-chip{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:10px;border:1.5px dashed var(--line);background:rgba(181,122,78,.02);font-size:11px;font-family:var(--mono)}
-.io-chip .io-tag{font-size:9px;font-weight:900;color:#fff;padding:3px 9px;border-radius:5px;letter-spacing:.5px}
-.io-chip.input .io-tag{background:var(--ink-3)}
-.io-chip.input .io-val{font-weight:700;color:var(--ink);flex:1}
-.io-chip.input .io-hint{font-size:9px;color:var(--ink-3)}
-.io-chip.output{border-color:rgba(181,122,78,.35);background:rgba(181,122,78,.04)}
-.io-chip.output .io-tag{background:var(--val-color)}
-.io-chip.output .io-val{font-weight:700;color:var(--val-color);flex:1}
-.io-chip.output .io-hint{font-size:9px;color:var(--ink-3)}
-
-.b-block{border-radius:var(--radius);background:var(--card);border:1.5px solid var(--line);box-shadow:var(--shadow);overflow:hidden;transition:box-shadow .15s}
-.b-block:hover{box-shadow:var(--shadow-lg)}
-.b-block.llm{border-left:4px solid var(--llm)}
-.b-block.det{border-left:4px solid var(--det)}
-.b-block.val{border-left:4px solid var(--val-color)}
-.b-block-head{display:flex;align-items:center;gap:12px;padding:11px 15px;border-bottom:1px solid var(--line-2);cursor:pointer}
-.b-block-head:hover{background:rgba(181,122,78,.02)}
-.b-step{font-size:11px;font-weight:900;color:var(--graph);background:rgba(181,122,78,.07);padding:3px 9px;border-radius:6px;font-family:var(--mono)}
-.b-name-input{border:none;font-size:14px;font-weight:800;color:var(--ink);background:transparent;flex:1;font-family:var(--font);min-width:80px}
-.b-name-input:focus{outline:none}
-.b-name-input::placeholder{color:var(--ink-3);font-weight:600}
-.b-eval-select{font-size:10px;font-weight:800;padding:4px 8px;border-radius:5px;border:1px solid var(--line);background:var(--card);color:var(--ink-2);cursor:pointer;font-family:var(--font)}
-.b-eval-select:focus{outline:none;border-color:var(--graph)}
-.b-eval-select.det{color:var(--det);border-color:rgba(138,132,124,.3);background:rgba(138,132,124,.06)}
-.b-eval-select.llm{color:var(--llm);border-color:rgba(181,122,78,.3);background:rgba(181,122,78,.06)}
-.b-eval-select.val{color:var(--val-color);border-color:rgba(181,122,78,.3);background:rgba(181,122,78,.06)}
-.b-ctrls{display:flex;gap:4px}
-.b-ctrl{width:26px;height:26px;border-radius:6px;border:1px solid var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:12px;font-weight:800;color:var(--ink-3);transition:all .1s}
-.b-ctrl:hover{border-color:var(--graph);color:var(--graph);background:rgba(181,122,78,.04)}
-.b-ctrl:disabled{opacity:.25;cursor:not-allowed}
-.b-ctrl.rm:hover{border-color:var(--danger);color:var(--danger);background:rgba(199,107,91,.06)}
-.b-expand{font-size:9px;color:var(--ink-3);margin-left:4px;transition:transform .15s}
-.b-block.expanded .b-expand{transform:rotate(180deg)}
-.b-config{display:none;padding:0 15px 14px}
-.b-block.expanded .b-config{display:block}
-.b-config-section{margin-top:12px}
-.b-config-label{font-size:10px;font-weight:900;color:var(--ink);margin-bottom:5px;display:flex;align-items:center;gap:6px}
-.b-config-label .num{font-size:9px;color:var(--graph);background:rgba(181,122,78,.08);padding:1px 6px;border-radius:4px}
-.b-config-label .tag{font-size:8px;font-weight:800;padding:1px 5px;border-radius:3px;margin-left:auto}
-.b-config-label .tag.ro{background:rgba(138,132,124,.15);color:var(--det)}
-.b-config-label .tag.edit{background:rgba(166,106,46,.14);color:var(--gap)}
-.b-config input[type=text],.b-config textarea,.b-config select{width:100%;border:1px solid var(--line);border-radius:7px;padding:7px 10px;font-size:11px;color:var(--ink);background:var(--bg);font-family:var(--mono)}
-.b-config input[type=text]:focus,.b-config textarea:focus,.b-config select:focus{outline:none;border-color:var(--graph);box-shadow:0 0 0 2px rgba(181,122,78,.08)}
-.b-config textarea{min-height:54px;resize:vertical}
-.b-config .os-name{margin-bottom:6px;font-weight:700}
-.b-config .os-json{min-height:120px;line-height:1.55;background:rgba(181,122,78,.03)}
-.os-status{font-size:9px;font-weight:800;margin-top:4px;min-height:12px}
-.os-status.ok{color:var(--val-color)}
-.os-status.bad{color:var(--danger)}
-.os-status.empty{color:var(--ink-3);font-weight:600}
-.check-row{display:flex;gap:8px;flex-wrap:wrap}
-.check-chip{font-size:10px;font-weight:700;padding:4px 9px;border-radius:6px;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink-2);transition:all .1s}
-.check-chip.on{color:var(--graph);border-color:rgba(181,122,78,.3);background:rgba(181,122,78,.06)}
-.check-chip:hover{border-color:var(--graph)}
-
-.b-ports{padding:8px 15px;display:flex;gap:16px;align-items:center;font-family:var(--mono);border-top:1px solid var(--line-2)}
-.b-port{display:inline-flex;align-items:center;gap:5px;font-size:9.5px;font-weight:800}
-.b-port .pt{font-size:7.5px;font-weight:900;color:#fff;background:var(--ink-3);padding:1px 5px;border-radius:3px;letter-spacing:.5px}
-.b-port .pv{color:var(--ink);min-width:40px}
-.b-port.out .pt{background:var(--val-color)}
-.b-port-hint{font-size:8.5px;color:var(--ink-3);font-family:var(--font);font-weight:700;flex:1}
-
-.b-ctx{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 12px;margin:10px 0 0;border-radius:8px;background:rgba(181,122,78,.05);border:1px dashed rgba(181,122,78,.3);font-size:9.5px;line-height:1.6}
-.b-ctx .ctx-tag{font-size:8.5px;font-weight:900;color:#fff;background:var(--llm);padding:2px 8px;border-radius:4px;white-space:nowrap}
-.b-ctx .ctx-vis{color:var(--good);font-weight:700}
-.b-ctx .ctx-iso{color:var(--danger);font-weight:700}
-.b-ctx .ctx-sep{color:var(--ink-3);opacity:.5}
-.b-gate{margin-top:8px;font-size:9px;font-weight:800;color:var(--val-color);background:rgba(181,122,78,.07);padding:4px 9px;border-radius:5px;border:1px solid rgba(181,122,78,.2)}
-.na-hint{font-size:9px;color:var(--ink-3);font-style:italic;padding:7px 0}
-
-.b-conn{display:flex;flex-direction:column;align-items:center;padding:1px 0}
-.b-conn-pipe{width:5px;height:22px;border-radius:3px;background:var(--line)}
-.b-conn.ok .b-conn-pipe{background:var(--good)}
-.b-conn.bad .b-conn-pipe{background:var(--gap)}
-.b-conn-chip{font-size:10px;font-weight:800;font-family:var(--mono);padding:6px 14px;border-radius:9px;display:inline-flex;align-items:center;gap:8px;margin:2px 0;box-shadow:0 1px 3px rgba(229,223,215,.08)}
-.b-conn-chip.ok{color:var(--good);background:rgba(181,122,78,.08);border:1px solid rgba(181,122,78,.28)}
-.b-conn-chip.bad{color:var(--gap);background:rgba(166,106,46,.1);border:1px solid rgba(166,106,46,.3)}
-.b-conn-chip .arr{opacity:.5;font-size:11px}
-.b-conn-chip .hf{font-weight:900}
-
-.add-block-area{text-align:center;padding:8px 0}
-.btn-add{display:inline-flex;align-items:center;gap:6px;padding:10px 20px;border-radius:10px;border:1.5px dashed var(--line);background:transparent;color:var(--ink-3);font-size:12px;font-weight:800;cursor:pointer;transition:all .12s}
-.btn-add:hover{border-color:var(--graph);color:var(--graph);background:rgba(181,122,78,.03)}
-.pipe-empty{text-align:center;padding:64px 24px;color:var(--ink-3);font-size:13px;line-height:2.2}
-.pipe-empty b{color:var(--ink);font-weight:800}
-
-.status-bar{display:flex;align-items:center;gap:12px;padding:12px 24px;border-top:1px solid var(--line);background:var(--card);flex-shrink:0}
-.status-msg{font-size:11px;font-weight:700;flex:1}
-.status-msg.block{color:var(--gap)}
-.status-msg.go{color:var(--good)}
-.status-hint{font-size:10px;color:var(--ink-3)}
-
-.btn{padding:9px 16px;border-radius:8px;font-size:12px;font-weight:800;border:1px solid var(--line);background:var(--card);color:var(--ink-2);cursor:pointer;transition:all .12s;display:inline-flex;align-items:center;gap:6px}
-.btn:hover{border-color:var(--graph);color:var(--graph)}
-.btn.primary{background:var(--graph);color:#fff;border-color:var(--graph)}
-.btn.primary:hover{background:rgba(181,122,78,.88)}
-.btn:disabled{opacity:.35;cursor:not-allowed}
-
-.modal-overlay{position:fixed;inset:0;background:rgba(229,223,215,.35);z-index:200;display:none;align-items:center;justify-content:center}
-.modal-overlay.show{display:flex}
-.modal{width:480px;max-width:92vw;background:var(--card);border-radius:14px;border:1px solid var(--line);box-shadow:0 12px 40px rgba(229,223,215,.2);overflow:hidden}
-.modal-head{padding:14px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
-.modal-head h3{font-size:14px;font-weight:800;flex:1}
-.modal-body{padding:16px 18px;font-size:12px;color:var(--ink-2);line-height:1.8;max-height:50vh;overflow-y:auto}
-.modal-body b{color:var(--ink)}
-.modal-body pre{background:rgba(181,122,78,.03);border:1px solid var(--line);border-radius:8px;padding:10px;margin:8px 0;font-size:10px;font-family:var(--mono);line-height:1.6;white-space:pre-wrap}
-.os-divider{height:1px;background:var(--line);margin:14px 0}
-.os-preview-title{font-size:11px;font-weight:900;color:var(--ink);margin-bottom:8px}
-.os-preview{margin-bottom:10px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.os-preview-head{display:flex;align-items:center;gap:8px;padding:6px 10px;background:rgba(181,122,78,.05);border-bottom:1px solid var(--line)}
-.os-preview-step{font-size:9px;font-weight:900;color:#fff;background:var(--graph);padding:2px 7px;border-radius:5px;font-family:var(--mono)}
-.os-preview-name{font-size:11px;font-weight:800;color:var(--ink)}
-.os-preview-ref{margin-left:auto;font-size:9px;font-weight:700;color:var(--ink-3);font-family:var(--mono)}
-.os-preview pre{margin:0;border:0;border-radius:0;background:rgba(181,122,78,.02);font-size:10px}
-.os-preview-empty{font-size:11px;color:var(--ink-3);font-style:italic;padding:8px 0}
-.os-foot{font-size:10px;color:var(--ink-3);line-height:1.7;margin-top:6px}
-.modal-foot{padding:12px 18px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end}
-.modal-close{width:26px;height:26px;border-radius:6px;border:1px solid var(--line);background:var(--card);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;color:var(--ink-3)}
-
-.dag-teaser{margin-top:24px;padding:14px 18px;border-radius:var(--radius);border:1.5px dashed rgba(166,106,46,.3);background:rgba(166,106,46,.03);text-align:center;font-size:11px;color:var(--gap);line-height:1.8}
-
-/* ②a object→property selector */
-.ds-summary{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
-.ds-obj-tag{display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:7px;font-size:10px;font-weight:700;border:1px solid var(--line);background:rgba(181,122,78,.03)}
-.ds-obj-tag .obj-name{color:var(--ink)}
-.ds-obj-tag .obj-props{color:var(--ink-3);font-size:9px;font-weight:600;margin-left:2px}
-.ds-obj-tag .obj-remove{color:var(--ink-3);cursor:pointer;font-size:12px;font-weight:800;margin-left:2px;line-height:1}
-.ds-obj-tag .obj-remove:hover{color:var(--danger)}
-.ds-add-obj{position:relative;display:inline-block}
-.ds-add-btn{padding:5px 10px;border-radius:7px;font-size:10px;font-weight:700;border:1px dashed var(--line);background:transparent;color:var(--ink-3);cursor:pointer;transition:all .12s}
-.ds-add-btn:hover{border-color:var(--graph);color:var(--graph);background:rgba(181,122,78,.03)}
-.ds-pick-dropdown{display:none;position:absolute;top:100%;left:0;z-index:50;margin-top:4px;width:260px;max-height:240px;overflow-y:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow-lg);padding:6px}
-.ds-pick-dropdown.show{display:block}
-.ds-pick-obj{padding:8px 10px;border-radius:7px;cursor:pointer;font-size:11px;font-weight:700;color:var(--ink);transition:background .1s}
-.ds-pick-obj:hover{background:rgba(181,122,78,.05)}
-.ds-pick-obj .pick-name{color:var(--ink)}
-.ds-pick-obj .pick-props{display:block;font-size:9px;color:var(--ink-3);font-weight:600;margin-top:2px}
-.ds-pick-obj.used{opacity:.4;pointer-events:none}
-.ds-props-row{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
-.ds-prop-chip{font-size:9px;font-weight:700;padding:2px 7px;border-radius:5px;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink-3);transition:all .1s}
-.ds-prop-chip.on{color:var(--graph);border-color:rgba(181,122,78,.3);background:rgba(181,122,78,.06)}
-.ds-prop-chip:hover{border-color:var(--graph)}
-.ds-rel-hint{font-size:8.5px;color:var(--ink-3);margin-top:4px;font-weight:600}
-
-/* system prompt */
-.sys-prompt-section{margin-top:12px;padding:10px 12px;border-radius:10px;background:rgba(181,122,78,.04);border:1px solid rgba(181,122,78,.15)}
-.sys-prompt-label{font-size:10px;font-weight:900;color:var(--llm);margin-bottom:5px;display:flex;align-items:center;gap:6px}
-.sys-prompt-label .hint{font-size:9px;color:var(--ink-3);font-weight:600}
-
-/* ── orchestration list ── */
-.orch-list{display:flex;flex-direction:column;gap:12px;margin:0}
-.orch-row{padding:16px 18px;border-radius:var(--radius);background:var(--card);border:1px solid var(--line);cursor:pointer;transition:all .12s}
-.orch-row:hover{border-color:rgba(181,122,78,.3);box-shadow:var(--shadow)}
-.orch-row-head{display:flex;align-items:center;gap:12px;margin-bottom:8px;flex-wrap:wrap}
-.orch-name{font-size:15px;font-weight:800}
-.orch-meta{font-size:11px;color:var(--ink-3);font-family:var(--mono)}
-.orch-stat{font-size:11px;font-weight:700;color:var(--ink-2);background:rgba(181,122,78,.05);padding:3px 9px;border-radius:6px}
-.orch-chain{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0 10px}
-.mini-cap{font-size:10px;font-weight:700;padding:3px 8px;border-radius:6px;background:rgba(181,122,78,.05);color:var(--ink-2);border:1px solid var(--line);white-space:nowrap}
-.mini-cap.det{background:rgba(138,132,124,.1);color:var(--det);border-color:rgba(138,132,124,.25)}
-.mini-cap.llm{background:rgba(181,122,78,.08);color:var(--llm);border-color:rgba(181,122,78,.25)}
-.mini-cap.val{background:rgba(181,122,78,.08);color:var(--val-color);border-color:rgba(181,122,78,.25)}
-.arrow{color:var(--ink-3);font-size:10px}
-.orch-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.orch-last{font-size:11px;color:var(--ink-3)}
-.orch-last .ok{color:var(--good);font-weight:800}.orch-last .run{color:var(--gap);font-weight:800}.orch-last .new{color:var(--ink-3);font-weight:800}
-.summary-bar{display:flex;align-items:center;gap:16px;padding:14px 20px;border-radius:var(--radius);background:var(--card);border:1px solid var(--line);margin-bottom:18px;flex-wrap:wrap}
-.sum-stat{font-size:12px;color:var(--ink-2)}.sum-stat b{font-size:18px;font-weight:800;color:var(--ink);margin-right:2px}
-.sum-sep{width:1px;height:24px;background:var(--line)}
-
-
-/* Unified left navigation geometry */
-.g-sidebar,.sidebar,.global-nav{width:180px!important;box-sizing:border-box}
-.g-sidebar .brand,.sidebar .brand,.global-nav .brand{min-height:56px;box-sizing:border-box}
-.g-sidebar nav,.sidebar .nav,.global-nav{box-sizing:border-box}
-.g-item,.nav a,.nav-item{font-size:13px!important;font-weight:650!important;padding:10px 12px!important;margin:2px 8px!important;border-radius:10px!important;gap:12px!important;line-height:1.25!important;box-sizing:border-box}
-.g-icon,.nav-icon{width:24px!important;min-width:24px!important;height:24px!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:16px!important;line-height:1!important;flex-shrink:0!important}
-.g-section,.nav-sec,.nav-section{padding:12px 16px 4px!important}
-.g-section-label,.nav-sec,.nav-section{font-size:9px!important;font-weight:800!important;letter-spacing:1px!important;text-transform:uppercase!important}
-.main,#main,main{margin-left:180px}
-@media(max-width:860px){.main,#main,main{margin-left:0}}
-
-
-
-/* Unified left navigation placement */
-.g-sidebar,.sidebar,.global-nav{position:fixed!important;top:0!important;left:0!important;bottom:0!important;height:100vh!important;z-index:50!important;display:flex!important;flex-direction:column!important;background:#FAF9F6!important;border-right:1px solid #FFFFFF!important;color:#2E2E2E!important}
-.g-sidebar nav,.sidebar .nav{flex:1!important;padding:12px 0!important;display:flex!important;flex-direction:column!important;gap:2px!important;overflow:auto!important}
-.main,#main,main,.shell{margin-left:180px!important}
-@media(max-width:860px){.g-sidebar,.sidebar,.global-nav{display:none!important}.main,#main,main,.shell{margin-left:0!important}}
-
-
-
-/* Unified left navigation typography */
-.g-sidebar .brand,.sidebar .brand,.global-nav .brand{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif!important;font-size:18px!important;font-weight:700!important;letter-spacing:1px!important;color:#2E2E2E!important;line-height:1!important}
-.g-sidebar .brand-text,.sidebar .brand-text,.global-nav .brand-text{font-size:18px!important;font-weight:700!important;color:#2E2E2E!important}
-
-
-
-/* Compact left navigation */
-.g-sidebar,.sidebar,.global-nav{width:180px!important;min-width:180px!important}
-.g-item,.nav a,.nav-item{gap:10px!important;padding:9px 18px!important;margin:0!important;font-size:13px!important;border-left:2px solid transparent!important}
-.g-icon,.nav-icon{width:20px!important;min-width:20px!important;height:20px!important;font-size:16px!important;text-align:center!important}
-.g-section,.nav-sec,.nav-section{padding:8px 18px 4px!important}
-.main,#main,main,.shell{margin-left:180px!important}
-.local-nav{left:180px!important;inset:0 auto 0 180px!important}
-body:has(.local-nav) main{margin-left:300px!important}
-@media(max-width:860px){.main,#main,main,.shell{margin-left:0!important}body:has(.local-nav) main{margin-left:0!important}}
-
-
-
-/* Larger group labels */
-.g-section-label,.nav-sec,.nav-section{font-size:10px!important;font-weight:800!important;letter-spacing:.04em!important;color:#8A847C!important}
-
-
-
-.g-people{margin:6px 8px 4px;padding:8px 10px;border-radius:9px;background:#F3EFEA;border:1px solid #FFFFFF;display:flex;align-items:center;gap:8px;font-size:11px;color:#6E6862;flex-shrink:0}
-.g-people .gp-av{width:22px;height:22px;border-radius:50%;background:rgba(181,122,78,.18);color:#B57A4E;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0}
-.g-people .gp-name{color:#2E2E2E;font-weight:700}
-.g-people .gp-org{margin-left:auto;color:#8A847C;font-size:10px}
-
-.ws-exit{margin:6px 8px 12px;padding:8px 10px;border-radius:9px;background:rgba(181,122,78,.08);border:1px solid rgba(181,122,78,.25);display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;color:#B57A4E;text-decoration:none;flex-shrink:0;transition:.12s}
-.ws-exit:hover{background:rgba(181,122,78,.16)}
-.ws-exit .ws-exit-ico{font-size:13px}
-.ws-exit .ws-exit-txt{flex:1;line-height:1.3}
-.ws-exit .ws-exit-sub{display:block;font-size:9px;color:#8A847C;font-weight:600;margin-top:1px}
-.builder-context-gate{display:none;position:fixed;inset:0;z-index:1000;place-items:center;padding:28px;background:#F7F4EF}.builder-context-pending .builder-context-gate{display:grid}.builder-context-pending>.main-wrap{display:none!important}.builder-context-card{width:min(660px,100%);padding:30px;border:1px solid #DDD5CC;border-radius:18px;background:#FFFEFC;box-shadow:0 24px 70px rgba(58,45,35,.12)}.builder-context-card small{color:#9B6A43;font-size:10px;font-weight:900;letter-spacing:.12em}.builder-context-card h1{margin:9px 0 7px;font-size:24px}.builder-context-card p{color:#746D66;font-size:12px;line-height:1.7}.builder-context-contract{display:grid;grid-template-columns:156px 1fr;margin:20px 0;border:1px solid #E6DFD7;border-radius:10px;overflow:hidden}.builder-context-contract span,.builder-context-contract code{padding:9px 11px;border-top:1px solid #EEE8E1;font-size:10px}.builder-context-contract span:nth-child(1),.builder-context-contract code:nth-child(2){border-top:0}.builder-context-contract span{color:#8A827A;background:#F5F1EC}.builder-context-contract code{background:#FFF;font-family:"SFMono-Regular",Consolas,monospace;word-break:break-all}.builder-context-actions{display:flex;gap:8px}.builder-context-actions a{padding:8px 11px;border:1px solid #D8C4B2;border-radius:8px;background:#FFF9F3;color:#9B6238;text-decoration:none;font-size:10px;font-weight:850}.builder-context-actions a.secondary{border-color:#DED7D0;background:#FFF;color:#706961}
-</style>
 <link rel="stylesheet" href="cognitive-nav.css">
 <script src="cognitive-nav.js" defer></script>
+<style>
+:root{
+  --bg:#efede8;--paper:#fffefb;--ink:#282724;--muted:#746f68;--faint:#9e978f;
+  --line:#ddd7cf;--line-strong:#c8c0b7;--accent:#a45f32;--accent-soft:#f6e7da;
+  --blue:#35677f;--blue-soft:#e7f0f4;--purple:#765382;--purple-soft:#f1e9f3;
+  --green:#326b55;--green-soft:#e5f1eb;--amber:#95631b;--amber-soft:#faedd5;
+  --red:#a14a43;--red-soft:#f7e5e2;--graph:#737b7a;--shadow:0 18px 44px rgba(51,42,33,.11)
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:"PingFang SC","Noto Sans CJK SC",sans-serif;color:var(--ink);background:var(--bg);overflow:hidden}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.shell{height:var(--dintal-viewport-height,100vh);margin-left:176px;display:grid;grid-template-rows:45px 48px minmax(0,1fr)}
+.topbar{display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:1px solid var(--line);background:rgba(255,254,251,.96)}
+.crumb{color:var(--faint);font-size:9px}.crumb b{color:var(--accent)}.spacer{flex:1}
+.source-badge,.revision-badge{padding:3px 7px;border-radius:5px;background:var(--accent-soft);color:var(--accent);font-size:8px;font-weight:900}
+.revision-badge{background:#eeece7;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:7px 10px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--muted);font-size:9px;font-weight:850;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:#bc9577;color:var(--accent)}.btn.primary{border-color:var(--ink);background:var(--ink);color:#fff}.btn.danger{color:var(--red)}.btn.icon{width:29px;padding:7px}
+.context-strip{display:grid;grid-template-columns:minmax(210px,1.3fr) repeat(5,minmax(112px,.72fr));border-bottom:1px solid var(--line);background:var(--paper)}
+.context-cell{min-width:0;padding:7px 11px;border-right:1px solid var(--line)}.context-cell:last-child{border-right:0}
+.context-cell small{display:block;color:var(--faint);font-size:7px;font-weight:900;letter-spacing:.08em}.context-cell b,.context-cell input{display:block;width:100%;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9px}
+.context-cell input{padding:2px 0;border:0;border-bottom:1px dashed #c9c0b7;background:transparent;color:var(--ink);outline:0}.context-cell .good{color:var(--green)}.context-cell .warn{color:var(--amber)}
+.workspace{position:relative;min-height:0;display:grid;grid-template-columns:214px minmax(0,1fr)}.workspace.library-closed{grid-template-columns:0 minmax(0,1fr)}
+.library{min-width:0;overflow:auto;border-right:1px solid var(--line);background:#f7f4ef;transition:.18s}.library.closed{overflow:hidden;border:0;opacity:0}
+.library-head{position:sticky;top:0;z-index:2;padding:11px 11px 8px;border-bottom:1px solid var(--line);background:rgba(247,244,239,.96)}
+.library-head h2{margin:0;font-size:11px}.library-head p{margin:4px 0 0;color:var(--muted);font-size:8px;line-height:1.5}
+.library-body{padding:4px 9px 18px}.lib-group{margin:12px 2px 6px;color:var(--faint);font-size:7px;font-weight:950;letter-spacing:.1em}
+.lib-item{display:grid;grid-template-columns:27px minmax(0,1fr) auto;gap:7px;align-items:center;width:100%;margin-bottom:5px;padding:7px;border:1px solid var(--line);border-radius:8px;background:#fff;text-align:left;cursor:grab}
+.lib-item:hover{border-color:#c49a7b;transform:translateY(-1px);box-shadow:0 5px 12px rgba(54,42,31,.06)}.lib-item:active{cursor:grabbing}
+.lib-icon{width:27px;height:27px;display:grid;place-items:center;border-radius:7px;background:#efebe5;color:var(--muted);font-size:9px;font-weight:950}
+.lib-item.logic .lib-icon{background:var(--purple-soft);color:var(--purple)}.lib-item.action .lib-icon{background:var(--red-soft);color:var(--red)}.lib-item.human .lib-icon{background:var(--amber-soft);color:var(--amber)}.lib-item.service .lib-icon{background:var(--blue-soft);color:var(--blue)}.lib-item.input .lib-icon,.lib-item.output .lib-icon{background:var(--green-soft);color:var(--green)}
+.lib-copy b{display:block;font-size:9px}.lib-copy span{display:block;margin-top:2px;color:var(--faint);font-size:7px;line-height:1.35}.lib-plus{color:var(--faint);font-size:12px}
+.stage{position:relative;min-width:0;min-height:0;overflow:hidden;background:#fbfaf7}
+.stage-toolbar{position:absolute;z-index:15;top:9px;left:10px;right:10px;display:flex;align-items:center;gap:6px;pointer-events:none}
+.toolbar-cluster{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:9px;background:rgba(255,254,251,.94);box-shadow:0 7px 20px rgba(51,42,33,.07);pointer-events:auto}.stage-toolbar .status{margin-left:auto;padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:rgba(255,254,251,.94);color:var(--muted);font-size:8px;box-shadow:0 7px 20px rgba(51,42,33,.07);pointer-events:auto}
+.tool-btn{height:28px;padding:0 8px;border:0;border-radius:6px;background:transparent;color:var(--muted);font-size:8px;font-weight:850}.tool-btn:hover,.tool-btn.active{background:var(--accent-soft);color:var(--accent)}.tool-btn.danger:hover{background:var(--red-soft);color:var(--red)}
+.canvas-viewport{position:absolute;inset:0;overflow:auto}.canvas-world{position:relative;width:1800px;height:980px;transform-origin:0 0;background-color:#fbfaf7;background-image:radial-gradient(circle,#d7d1ca 1px,transparent 1.1px);background-size:22px 22px}
+.edge-layer{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}.edge{fill:none;stroke:var(--graph);stroke-width:1.7}.edge.pending{stroke:var(--accent);stroke-dasharray:5 4}.edge-hit{fill:none;stroke:transparent;stroke-width:12;pointer-events:stroke;cursor:pointer}.edge-group.selected .edge{stroke:var(--accent);stroke-width:2.4}.edge-label{font:700 8px "PingFang SC",sans-serif;fill:#706a63}.edge-label-bg{fill:#fffefb;stroke:#d9d2ca;stroke-width:1}
+.graph-node{position:absolute;width:218px;border:1px solid var(--line-strong);border-left:4px solid #898783;border-radius:10px;background:var(--paper);box-shadow:0 8px 20px rgba(51,42,33,.08);user-select:none}.graph-node.selected{border-color:#b9825a;box-shadow:0 0 0 3px rgba(164,95,50,.13),0 12px 26px rgba(51,42,33,.11)}.graph-node.debugging{border-color:var(--green);box-shadow:0 0 0 4px rgba(50,107,85,.16),0 12px 26px rgba(51,42,33,.11)}
+.graph-node.logic{border-left-color:var(--purple)}.graph-node.action{border-left-color:var(--red)}.graph-node.human{border-left-color:var(--amber)}.graph-node.service{border-left-color:var(--blue)}.graph-node.input,.graph-node.output{border-left-color:var(--green)}
+.node-head{display:grid;grid-template-columns:31px minmax(0,1fr) auto;gap:8px;align-items:center;padding:9px 9px 8px;cursor:grab}.node-head:active{cursor:grabbing}
+.node-icon{width:31px;height:31px;display:grid;place-items:center;border-radius:8px;background:#efebe5;color:var(--muted);font-size:9px;font-weight:950}.graph-node.logic .node-icon{background:var(--purple-soft);color:var(--purple)}.graph-node.action .node-icon{background:var(--red-soft);color:var(--red)}.graph-node.human .node-icon{background:var(--amber-soft);color:var(--amber)}.graph-node.service .node-icon{background:var(--blue-soft);color:var(--blue)}.graph-node.input .node-icon,.graph-node.output .node-icon{background:var(--green-soft);color:var(--green)}
+.node-title b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9px}.node-title small{display:block;margin-top:2px;color:var(--faint);font-size:7px}.node-menu{width:23px;height:23px;border:0;border-radius:5px;background:transparent;color:var(--faint);font-weight:900}.node-menu:hover{background:var(--red-soft);color:var(--red)}
+.node-body{padding:7px 10px 9px;border-top:1px solid #ebe6df}.asset-line{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font:7px "SF Mono",Menlo,monospace}.node-io{display:flex;justify-content:space-between;gap:6px;margin-top:7px}.node-io span{max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:2px 5px;border-radius:4px;background:#f1eee9;color:var(--muted);font:7px "SF Mono",Menlo,monospace}
+.port{position:absolute;z-index:4;width:13px;height:13px;padding:0;border:2px solid #fff;border-radius:50%;background:#6f7775;box-shadow:0 0 0 1px #8a928f}.port:hover,.port.connecting{background:var(--accent);box-shadow:0 0 0 3px rgba(164,95,50,.18)}.port.in{left:-9px;top:50%;transform:translateY(-50%)}.port.out{right:-9px;top:50%;transform:translateY(-50%)}.port.true{right:-9px;top:35%;background:var(--green)}.port.false{right:-9px;top:70%;background:var(--amber)}.port-label{position:absolute;right:7px;color:var(--faint);font-size:6px;font-weight:900}.port-label.yes{top:29%}.port-label.no{top:65%}
+.empty-state{position:absolute;inset:100px 20px 20px;display:grid;place-items:center;text-align:center;color:var(--muted);pointer-events:none}.empty-state b{display:block;font:700 18px Georgia,"Times New Roman",serif;color:var(--ink)}.empty-state p{max-width:440px;margin:7px 0 0;font-size:9px;line-height:1.7}
+.connection-banner{position:absolute;z-index:18;left:50%;bottom:16px;display:none;align-items:center;gap:8px;transform:translateX(-50%);padding:8px 11px;border-radius:8px;background:#2b2c2b;color:#fff;font-size:8px;box-shadow:var(--shadow)}.connection-banner.open{display:flex}.connection-banner button{border:0;background:transparent;color:#e6bb91;font-size:8px}
+.dock{position:absolute;z-index:30;top:0;right:0;bottom:0;width:350px;display:grid;grid-template-rows:auto minmax(0,1fr);border-left:1px solid var(--line);background:var(--paper);box-shadow:-18px 0 40px rgba(51,42,33,.10);transform:translateX(101%);transition:transform .2s ease}.dock.open{transform:translateX(0)}
+.dock-head{display:flex;align-items:flex-start;gap:9px;padding:12px;border-bottom:1px solid var(--line)}.dock-head small{display:block;color:var(--accent);font-size:7px;font-weight:950;letter-spacing:.09em}.dock-head h2{margin:3px 0 0;font-size:14px}.dock-head p{margin:3px 0 0;color:var(--muted);font-size:8px;line-height:1.45}.dock-close{margin-left:auto;width:27px;height:27px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--muted)}.dock-body{overflow:auto;padding:12px}
+.dock-tabs{display:flex;gap:3px;margin-bottom:11px;padding:3px;border-radius:7px;background:#f0ece6}.dock-tab{flex:1;padding:5px;border:0;border-radius:5px;background:transparent;color:var(--muted);font-size:8px;font-weight:850}.dock-tab.active{background:#fff;color:var(--ink);box-shadow:0 2px 5px rgba(51,42,33,.08)}
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:10px;color:var(--muted);font-size:8px;font-weight:800}.field input,.field textarea,.field select{width:100%;padding:7px 8px;border:1px solid var(--line);border-radius:7px;background:#fffefb;color:var(--ink);font-size:9px;outline:0}.field textarea{min-height:65px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:#bd8d68}
+.object-list{display:flex;gap:4px;flex-wrap:wrap;margin:5px 0 11px}.chip{padding:3px 6px;border:0;border-radius:5px;background:#f0ece6;color:var(--muted);font-size:7px;font-weight:850}.chip:hover{background:var(--red-soft);color:var(--red)}
+.section-label{margin:14px 0 7px;padding-top:10px;border-top:1px solid var(--line);color:var(--faint);font-size:7px;font-weight:950;letter-spacing:.1em}.note{padding:8px 9px;border-left:3px solid var(--blue);background:var(--blue-soft);color:#526f7f;font-size:8px;line-height:1.55}.note.danger{border-color:var(--red);background:var(--red-soft);color:#8d4b46}.logic-entry{padding:10px;border:1px solid #dacbdd;border-radius:8px;background:#faf6fb}.logic-entry b{font-size:9px}.logic-entry p{margin:4px 0 8px;color:var(--muted);font-size:8px;line-height:1.5}.logic-entry .btn{width:100%}
+.feedback{margin-bottom:10px;padding:8px 9px;border-radius:7px;background:#f4f1ec;color:var(--muted);font-size:8px;line-height:1.55}.feedback.good{background:var(--green-soft);color:var(--green)}.feedback.bad{background:var(--red-soft);color:var(--red)}
+.debug-input{min-height:100px!important;font-family:"SF Mono",Menlo,monospace}.debug-actions{display:flex;gap:6px;margin-bottom:10px}.trace-list{display:grid;gap:6px}.trace-row{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:7px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:7px}.trace-row i{width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:var(--green-soft);color:var(--green);font-style:normal;font-size:7px;font-weight:950}.trace-row.pending i{background:#f0ece6;color:var(--faint)}.trace-row.active i{background:var(--amber-soft);color:var(--amber)}.trace-row b{display:block;font-size:8px}.trace-row small{display:block;margin-top:2px;color:var(--faint);font-size:7px}.trace-row code{color:var(--muted);font-size:7px}
+.version-card{margin-bottom:7px;padding:9px;border:1px solid var(--line);border-radius:8px}.version-card b{display:block;font-size:9px}.version-card p{margin:4px 0 0;color:var(--muted);font-size:8px;line-height:1.5}
+.toast{position:fixed;z-index:999;right:18px;bottom:18px;padding:9px 12px;border-radius:8px;background:#292825;color:#fff;font-size:9px;box-shadow:var(--shadow)}
+@media(max-width:1100px){.shell{margin-left:58px}.context-strip{grid-template-columns:1.3fr repeat(3,.8fr)}.context-cell:nth-child(5),.context-cell:nth-child(6){display:none}.dock{width:320px}}
+</style>
 </head>
-<body class="builder-context-pending">
-<section class="builder-context-gate" aria-live="polite"><div class="builder-context-card">
-  <small>ORCHESTRATION DEFINITION BUILDER</small><h1 id="builderContextTitle">缺少编排资产上下文</h1>
-  <p id="builderContextMessage">编排设计器只能消费已发布 Domain Release 和不可变 Capability Registry Snapshot。直接打开页面时不会预装本体对象、工具、模型或业务步骤。</p>
-  <div class="builder-context-contract"><span>Domain Release</span><code id="builderDomainValue">domain_release_id 未提供</code><span>Capability Registry</span><code id="builderRegistryValue">registry_snapshot_id 未提供</code></div>
-  <div class="builder-context-actions"><a class="secondary" href="capability-orchestration.html">返回业务编排</a></div>
-</div></section>
+<body>
+<main class="shell">
+  <header class="topbar">
+    <span class="crumb"><b>业务构建</b> / 业务编排 / ServiceGraph</span>
+    <span class="source-badge" id="sourceBadge">人工创建 · 本地草稿</span>
+    <span class="revision-badge" id="revisionBadge">DRAFT · r1</span>
+    <span class="spacer"></span>
+    <a class="btn" href="capability-orchestration.html">返回业务编排</a>
+    <button class="btn" onclick="openDock('versions')">版本 Diff</button>
+    <button class="btn" onclick="openDock('debugger')">调试</button>
+    <button class="btn primary" onclick="saveDraft()">保存编排草稿</button>
+  </header>
 
-<div class="main-wrap">
+  <section class="context-strip" aria-label="流程输入输出与运行边界">
+    <div class="context-cell"><small>BUSINESS FLOW</small><input id="projectName" aria-label="业务流程名称" placeholder="未命名业务流程" oninput="renderContract()"></div>
+    <div class="context-cell"><small>TRIGGER / INPUT</small><b id="contractInput">待流程推导</b></div>
+    <div class="context-cell"><small>OUTPUT</small><b id="contractOutput">待流程推导</b></div>
+    <div class="context-cell"><small>KOS OBJECTS</small><b id="contractObjects">尚未引用</b></div>
+    <div class="context-cell"><small>DEPENDENCIES</small><b id="contractDeps">尚未引用</b></div>
+    <div class="context-cell"><small>READINESS</small><b class="warn" id="contractState">草稿允许不完整</b></div>
+  </section>
 
-<div class="topbar">
-  <span class="crumb">业务编排</span><span class="sep"></span>
-  <span class="crumb here">业务编排设计器</span>
-  <span class="spacer"></span>
-  <span class="phase-badge" id="builderFixtureBadge">UX fixture · 本地草稿</span>
-</div>
+  <section class="workspace" id="workspace">
+    <aside class="library" id="library">
+      <div class="library-head"><h2>业务步骤</h2><p>这里装配ServiceNode，不创建Pipeline Operator，也不直接展开LogicBlock。拖到画布，或单击加入。</p></div>
+      <div class="library-body" id="stepLibrary"></div>
+    </aside>
 
-<div class="toolbar">
-  <div class="field">编排名 <input id="buildName" value="" oninput="updateReady()" placeholder="给编排起个名字…" autofocus></div>
-  <div class="field">入口 input schema <input id="buildInput" value="" oninput="renderPipe()" placeholder="从首能力 input_schema 选择或填写引用"></div>
-  <span class="spacer"></span>
-  <button class="btn" onclick="demoKG()">示例：知识入图</button>
-  <button class="btn" onclick="demoDucha()">示例：来文拟办</button>
-  <button class="btn" onclick="resetAll()">清空重来</button>
-  <span class="sep"></span>
-  <button class="btn" onclick="foldAllBuilder()">全部折叠</button>
-  <button class="btn" onclick="unfoldAllBuilder()">全部展开</button>
-</div>
+    <section class="stage" id="stage">
+      <div class="stage-toolbar">
+        <div class="toolbar-cluster">
+          <button class="tool-btn" id="libraryToggle" onclick="toggleLibrary()">☰ 步骤库</button>
+          <button class="tool-btn" onclick="suggestSteps()">✦ AI 建议</button>
+          <button class="tool-btn" onclick="validateServiceGraph()">✓ 校验</button>
+        </div>
+        <div class="toolbar-cluster">
+          <button class="tool-btn" onclick="zoomCanvas(-.1)">－</button>
+          <button class="tool-btn" id="zoomLabel" onclick="fitCanvas()">100%</button>
+          <button class="tool-btn" onclick="zoomCanvas(.1)">＋</button>
+        </div>
+        <div class="toolbar-cluster">
+          <button class="tool-btn" onclick="autoLayout()">自动排布</button>
+          <button class="tool-btn danger" onclick="clearSteps()">清空</button>
+        </div>
+        <span class="status" id="canvasHint">从输出端口连接到下一个步骤；选择节点后才打开属性。</span>
+      </div>
 
-<div class="canvas-wrap">
-  <div class="pipe-wrap" id="pipeWrap"></div>
-</div>
+      <div class="canvas-viewport" id="canvasViewport">
+        <div class="canvas-world" id="canvasWorld" ondragover="allowDrop(event)" ondrop="dropLibraryStep(event)">
+          <svg class="edge-layer" id="edgeLayer" aria-label="业务步骤连线"></svg>
+          <div id="nodeLayer"></div>
+          <div class="empty-state" id="emptyState"><div><b>从一个业务事件开始</b><p>把“输入事件”拖到画布，再连接 Logic、人工任务、条件、等待或 Action。PRD 可以生成草案，但不是开始编排的门槛。</p></div></div>
+        </div>
+      </div>
+      <div class="connection-banner" id="connectionBanner"><span id="connectionCopy">正在选择目标输入端口</span><button onclick="cancelConnection()">取消</button></div>
 
-<div class="status-bar">
-  <span class="status-msg block" id="buildReady"></span>
-  <span class="status-hint" id="buildHint"></span>
-  <span class="spacer" style="flex:1"></span>
-  <button class="btn primary" id="saveBtn" disabled onclick="openSave()">保存 · 产出 YAML</button>
-</div>
-
-<div class="modal-overlay" id="saveModal">
-  <div class="modal">
-    <div class="modal-head"><h3>保存编排 · 产出 YAML</h3><button class="modal-close" onclick="closeSave()">×</button></div>
-    <div class="modal-body" id="saveBody"></div>
-    <div class="modal-foot">
-      <button class="btn" onclick="closeSave()">取消</button>
-      <button class="btn primary" onclick="confirmSave()">确认保存</button>
-    </div>
-  </div>
-</div>
+      <aside class="dock" id="dock">
+        <header class="dock-head"><div><small id="dockEyebrow">SERVICE NODE</small><h2 id="dockTitle">步骤属性</h2><p id="dockDesc">编辑业务语义和受控资产引用。</p></div><button class="dock-close" onclick="closeDock()">×</button></header>
+        <div class="dock-body" id="dockBody"></div>
+      </aside>
+    </section>
+  </section>
+</main>
 
 <script>
-const builderContextQuery=new URLSearchParams(location.search);
-const builderFixture=builderContextQuery.get('fixture')==='orchestration-builder-demo';
-const builderFixtureKey=builderContextQuery.get('fixture');
-const builderDomainRelease=builderContextQuery.get('domain_release_id');
-const builderRegistrySnapshot=builderContextQuery.get('registry_snapshot_id');
-document.getElementById('builderDomainValue').textContent=builderDomainRelease||'domain_release_id 未提供';
-document.getElementById('builderRegistryValue').textContent=builderRegistrySnapshot||'registry_snapshot_id 未提供';
-if(builderFixture){document.body.classList.remove('builder-context-pending');document.title='[UX 样例] 业务编排设计器 — Cognitive'}
-else if(builderFixtureKey){document.getElementById('builderContextTitle').textContent='无法识别编排构建样例';document.getElementById('builderContextMessage').textContent=`fixture=${builderFixtureKey} 未注册，页面不会回退到政务编排模板。`}
-else if(builderDomainRelease&&builderRegistrySnapshot){document.getElementById('builderContextTitle').textContent='等待资产 Repository';document.getElementById('builderContextMessage').textContent='已收到 Domain Release 与 Registry Snapshot，但静态 UX 页面无法解析对象、Logic、Action、工具和 Skill，因此不会用内置目录替代。'}
-else if(builderDomainRelease||builderRegistrySnapshot){document.getElementById('builderContextTitle').textContent='编排资产上下文不完整';document.getElementById('builderContextMessage').textContent='必须同时提供 domain_release_id 与 registry_snapshot_id，避免把不同发布版本的能力装配在一起。'}
-// ── Ontology catalog ──
-const ONTOLOGY = {
-  Task:       {props:['name','status','owner','deadline','description','created_at','priority'], rels:['分配给','属于','包含','引用']},
-  Project:    {props:['name','status','owner','description','members','start_date'], rels:['包含','属于','分配给']},
-  Feedback:   {props:['content','date','source','reviewer','status','result'], rels:['引用','属于']},
-  Unit:       {props:['name','type','parent_unit','manager'], rels:['属于','包含']},
-  Department: {props:['name','keywords','members','manager'], rels:['属于','包含','分配给']},
-  IncomingDocument: {props:['title','sender','body','document_date','doc_type'], rels:['引用','分配给']},
-  Person:     {props:['name','status','department','title'], rels:['属于','分配给','负责']},
-  RoutingPlan:{props:['departments','route_sequence','created_at'], rels:['引用']},
-  DraftingOpinion:{props:['opinion','deadline','generated_at','review_flags'], rels:['引用','属于']},
-  Evidence:   {props:['source_span','confidence','matched_rule'], rels:['引用']}
+const query=new URLSearchParams(location.search),mode=query.get('from')||'manual',PRD_KEY='cognitive-business-build-prd-draft-v1',ORCH_KEY='cognitive-orchestration-local-drafts-v1',WORK_KEY='cognitive-business-servicegraph-working-v2',LOGIC_DEF_KEY='cognitive-logic-definitions-v1',LOGIC_IMPL_KEY='cognitive-logic-implementation-drafts-v1';
+const KINDS={
+  input:{label:'输入事件',icon:'IN',group:'事件与接口',desc:'由对象事件、API 或人工操作启动流程'},
+  logic:{label:'调用 Logic',icon:'LG',group:'判断与能力',desc:'调用已发布业务 Logic；不在这里重写 Prompt'},
+  service:{label:'调用业务服务',icon:'SV',group:'判断与能力',desc:'组合另一个已发布 Business Service'},
+  human:{label:'人工任务',icon:'人',group:'人机协同',desc:'人工确认、补录、审批或异常处理'},
+  decision:{label:'条件路由',icon:'IF',group:'控制流',desc:'依据受控表达式分出“是 / 否”路径'},
+  wait:{label:'等待事件',icon:'EV',group:'控制流',desc:'挂起实例，等待对象事件或超时'},
+  action:{label:'执行 Action',icon:'AC',group:'改变业务状态',desc:'通过 ActionDef 与 Policy 受控修改 Object'},
+  output:{label:'输出结果',icon:'OUT',group:'事件与接口',desc:'结束流程并声明返回结果或完成事件'}
 };
-const TOOL_CATALOG = ['OAG','字典匹配','NER','知识库检索','正则','文档解析','术语归一'];
+const KOS_TYPES=['ServiceTicket','Customer','Department','RoutingDecision','IndicatorObservation','DocumentVersion','BusinessReport'];
+const SAMPLE_GRAPH={name:'客户工单智能分派',nodes:[
+  {kind:'input',name:'工单已确认',x:80,y:210,inS:'ObjectEvent<ServiceTicket>',outS:'ticket',objectTypes:['ServiceTicket'],assetRef:'event://service-ticket/confirmed@2',permissionScopes:['permission://service-ticket/read@2']},
+  {kind:'logic',name:'形成分派建议',x:350,y:210,inS:'ticket',outS:'routing_candidate',objectTypes:['ServiceTicket','Department'],assetRef:'logic://service-routing/recommend@2',dependencies:['skill://service-routing/classifier@3','api://workforce/capacity@2'],permissionScopes:['permission://service-ticket/read@2','permission://department/read@1']},
+  {kind:'decision',name:'置信度足够？',x:620,y:210,inS:'routing_candidate',outS:'routing_candidate',config:'routing_candidate.confidence >= 0.85'},
+  {kind:'human',name:'主管确认',x:885,y:360,inS:'routing_candidate',outS:'routing_candidate',objectTypes:['RoutingDecision'],assetRef:'role://service-supervisor@1',humanGate:true,config:'确认责任团队；必要时修正分派理由。'},
+  {kind:'action',name:'写入工单分派',x:1150,y:210,inS:'routing_candidate',outS:'assigned_ticket',objectTypes:['ServiceTicket'],assetRef:'action://service-ticket/assign@3',policyRef:'policy://service-ticket/write@2',sideEffect:'internal_state',permissionScopes:['permission://service-ticket/write@2'],humanGate:false},
+  {kind:'output',name:'返回分派结果',x:1410,y:210,inS:'assigned_ticket',outS:'ObjectRef<ServiceTicket>',objectTypes:['ServiceTicket']}
+],edges:[[0,'out',1],[1,'out',2],[2,'true',4],[2,'false',3],[3,'out',4],[4,'out',5]]};
 
-var blocks = [];
-var nextId = 1;
-
-function newBlock(){
-  var id = 'b'+(nextId++);
-  return {id:id, name:'', eval:'llm', inS:'', outS:'',
-    outSchema:'',
-    dataScope:{selections:[]},
-    prompt:'', tools:[], steps:'', model:'GLM-4', writeGate:false};
+let steps=[],edges=[],selectedId=null,selectedEdgeId=null,connection=null,dockMode=null,debugCursor=-1,debugTrace=[],dragState=null,prd=null,sourceId=query.get('source_id')||'',revision=1,zoom=1;
+function uid(prefix='step'){return prefix+'_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,6)}
+function esc(value){return String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]))}
+function slug(value){return String(value||'logic').trim().replace(/\s+/g,'-').toLowerCase()}
+function readLogicDefs(){try{const value=JSON.parse(localStorage.getItem(LOGIC_DEF_KEY)||'[]');return Array.isArray(value)?value:[]}catch(_){return[]}}
+function readLogicImpls(){try{const value=JSON.parse(localStorage.getItem(LOGIC_IMPL_KEY)||'[]');return Array.isArray(value)?value:[]}catch(_){return[]}}
+function logicIntentFor(ref){const def=readLogicDefs().find(item=>item.logic_ref===ref),latest=readLogicImpls().filter(item=>item.logic_ref===ref).at(-1);return latest?.intent||latest?.logic_def?.intent||def?.intent||def?.description||''}
+function matchObjects(value){const text=String(value||'').toLowerCase();return KOS_TYPES.filter(type=>text.includes(type.toLowerCase()))}
+function newStep(kind,name,x=120,y=140){const def=KINDS[kind];return{id:uid(),kind,name:name||def.label,x,y,inS:'',outS:'',objectTypes:[],dependencies:[],permissionScopes:[],sideEffect:'none',assetRef:'',policyRef:'',humanGate:false,config:'',timeout:'24h',assignee:'',retry:'none'}}
+function newEdge(from,fromPort,to){return{id:uid('edge'),from,fromPort:fromPort||'out',to,toPort:'in'}}
+function readDrafts(){try{return JSON.parse(localStorage.getItem(ORCH_KEY)||'[]')}catch(_){return[]}}
+function normalizeGraph(rawSteps=[],rawEdges=[]){
+  steps=(rawSteps||[]).map((item,index)=>({...newStep(item.kind||kindFromEval(item.eval),item.name,100+index*265,190),...item,id:item.id||uid(),x:Number.isFinite(item.x)?item.x:100+index*265,y:Number.isFinite(item.y)?item.y:190}));
+  const ids=new Set(steps.map(item=>item.id));
+  edges=(rawEdges||[]).filter(edge=>ids.has(edge.from)&&ids.has(edge.to)).map(edge=>({...edge,id:edge.id||uid('edge')}));
+  if(!edges.length&&steps.length>1)edges=steps.slice(1).map((step,index)=>newEdge(steps[index].id,'out',step.id));
 }
-
-function linkOk(prev, cur){
-  if(!prev||!cur) return true;
-  if(!cur.inS||cur.inS==='*'||cur.inS==='any') return true;
-  if(prev.outS===cur.inS) return true;
-  if(prev.outS&&cur.inS&&prev.outS.includes(cur.inS)) return true;
-  return false;
+function loadSample(){
+  normalizeGraph(SAMPLE_GRAPH.nodes.map(node=>({...node,id:uid()})),[]);
+  edges=SAMPLE_GRAPH.edges.map(([from,port,to])=>newEdge(steps[from].id,port,steps[to].id));
+  document.getElementById('projectName').value=SAMPLE_GRAPH.name;
+  document.getElementById('sourceBadge').textContent='可编辑样例 · 不写 Repository';
 }
-
-function renderPipe(){
-  var el = document.getElementById('pipeWrap');
-  var inputVal = document.getElementById('buildInput').value||'未声明';
-  if(!blocks.length){
-    el.innerHTML = '<div class="pipe-empty">每个块当场定义它的 6 部分：input/output schema、eval_kind、数据范围、提示词…<br>保存时能力块内联在编排 pipeline 里产出 YAML</div><div class="add-block-area"><button class="btn-add" onclick="addBlock()">＋ 加能力块</button></div>';
-    updateReady(); return;
-  }
-  var h = [];
-  h.push('<div class="io-chip input"><span class="io-tag">INPUT</span><span class="io-val">'+inputVal+'</span><span class="io-hint">编排入口 · 首能力 input</span></div>');
-  blocks.forEach(function(b,i){
-    var prev = i===0?null:blocks[i-1];
-    var ok = linkOk(prev,b);
-    if(i===0){
-      h.push('<div class="b-conn ok"><div class="b-conn-pipe"></div><div class="b-conn-chip ok"><span class="arr">▼</span><span class="hf">入口</span> '+inputVal+' <span class="arr">▶</span> in:<span class="hf">'+(b.inS||'(未填)')+'</span></div><div class="b-conn-pipe"></div></div>');
-    } else {
-      h.push('<div class="b-conn '+(ok?'ok':'bad')+'"><div class="b-conn-pipe"></div><div class="b-conn-chip '+(ok?'ok':'bad')+'"><span class="arr">▼</span><span class="hf">out:'+(prev.outS||'(未填)')+'</span> <span class="arr">──▶</span> <span class="hf">in:'+(b.inS||'(未填)')+'</span> '+(ok?'⊇ 衔接成立':'⊉ 断链')+'</div><div class="b-conn-pipe"></div></div>');
+function loadContext(){
+  if(mode==='demo'){loadSample();return}
+  try{const working=JSON.parse(sessionStorage.getItem(WORK_KEY)||'null');if(working&&query.get('resume')==='1'){normalizeGraph(working.steps,working.edges);document.getElementById('projectName').value=working.name||'';revision=working.revision||1;return}}catch(_){}
+  if(mode==='prd'){
+    try{prd=JSON.parse(localStorage.getItem(PRD_KEY)||'null')}catch(_){}
+    if(prd){document.getElementById('projectName').value=prd.name||'';const compiled=compilePrd(prd);normalizeGraph(compiled.steps,compiled.edges);document.getElementById('sourceBadge').textContent='PRD 驱动 · AI 草稿'}
+  }else if(mode==='copy'){
+    const source=readDrafts().find(item=>item.id===sourceId);
+    if(source){
+      document.getElementById('projectName').value=source.name+' · 副本';
+      const oldSteps=source.steps||source.blocks||[],idMap=new Map(oldSteps.map(item=>[item.id,uid()]));
+      const clonedSteps=oldSteps.map(item=>({...item,id:idMap.get(item.id)}));
+      const clonedEdges=(source.edges||[]).map(edge=>({...edge,id:uid('edge'),from:idMap.get(edge.from),to:idMap.get(edge.to)}));
+      normalizeGraph(clonedSteps,clonedEdges);document.getElementById('sourceBadge').textContent='复制流程 · 派生草稿';
     }
-    var up=i>0, down=i<blocks.length-1;
-    h.push('<div class="b-block '+b.eval+' expanded" id="block-'+b.id+'">'+
-      '<div class="b-block-head" onclick="toggleBlock(\''+b.id+'\')">'+
-        '<span class="b-step">S'+(i+1)+'</span>'+
-        '<input class="b-name-input" value="'+esc(b.name)+'" placeholder="输入能力名…" onclick="event.stopPropagation()" oninput="updateBlock(\''+b.id+'\',\'name\',this.value)">'+
-        '<select class="b-eval-select '+b.eval+'" onclick="event.stopPropagation()" onchange="updateBlockEval(\''+b.id+'\',this.value)">'+
-          '<option value="det" '+(b.eval==='det'?'selected':'')+'>deterministic · 零 LLM</option>'+
-          '<option value="llm" '+(b.eval==='llm'?'selected':'')+'>llm · 调 LLM</option>'+
-          '<option value="val" '+(b.eval==='val'?'selected':'')+'>validate · 写闸</option>'+
-        '</select><span class="b-expand">▼</span>'+
-        '<div class="b-ctrls">'+
-          '<button class="b-ctrl" '+(up?'':'disabled')+' title="上移" onclick="event.stopPropagation();moveBlock('+i+',-1)">↑</button>'+
-          '<button class="b-ctrl" '+(down?'':'disabled')+' title="下移" onclick="event.stopPropagation();moveBlock('+i+',1)">↓</button>'+
-          '<button class="b-ctrl rm" title="移除" onclick="event.stopPropagation();removeBlock('+i+')">×</button>'+
-        '</div>'+
-      '</div>'+
-      '<div class="b-ports">'+
-        '<span class="b-port"><span class="pt">in</span><span class="pv">'+(b.inS||'(未填)')+'</span></span>'+
-        '<span class="b-port-hint">'+(i===0?'← 编排入口':'')+'</span>'+
-        '<span class="b-port out"><span class="pt">out</span><span class="pv">'+(b.outS||'(未填)')+'</span></span>'+
-        '<span class="b-port-hint">'+(down?'→ S'+(i+2)+' input':'')+'</span>'+
-      '</div>'+
-      renderConfig(b,i)+
-    '</div>');
-  });
-  var last = blocks[blocks.length-1];
-  h.push('<div class="b-conn ok"><div class="b-conn-pipe"></div><div class="b-conn-chip ok"><span class="arr">▼</span><span class="hf">末块 out:'+(last.outS||'(未填)')+'</span> <span class="arr">▶</span> 编排产出</div><div class="b-conn-pipe"></div></div>');
-  h.push('<div class="io-chip output"><span class="io-tag">OUTPUT</span><span class="io-val">'+(last.outS||'(未填)')+'</span><span class="io-hint">'+(last.eval==='val'?'写闸产出 · 经确认入库':'编排产出')+'</span></div>');
-  h.push('<div class="add-block-area"><button class="btn-add" onclick="addBlock()">＋ 加能力块</button></div>');
-  h.push('<div class="dag-teaser"><b>Phase 2</b> · DAG 分支汇聚 / 条件跳转（守"判断不上连线"）</div>');
-  el.innerHTML = h.join('');
-  updateReady();
+  }else if(mode==='experience'||mode==='rule-center'||query.get('asset_ref')){
+    const assetKind=query.get('asset_kind'),kind=assetKind==='action'?'action':assetKind==='service'?'service':'logic',step=newStep(kind,query.get('asset_name')||query.get('asset_ref')||KINDS[kind].label,180,180);
+    step.assetRef=query.get('asset_ref')||'';step.inS='input';step.outS='asset_result';normalizeGraph([step],[]);document.getElementById('projectName').value='使用'+step.name+'的业务流程';document.getElementById('sourceBadge').textContent='资产引用 · 本地草稿';
+  }else document.getElementById('sourceBadge').textContent='人工创建 · 本地草稿';
+}
+function kindFromEval(value){return value==='llm'?'logic':value==='val'?'human':'service'}
+function compilePrd(item){
+  const nodes=[];let input=newStep('input','接收业务输入',80,210);input.outS=item.input||'business_input';input.objectTypes=matchObjects(item.input);nodes.push(input);
+  let logic=newStep('logic','形成业务判断',350,210);logic.inS=input.outS;logic.outS='decision_candidate';logic.assetRef='logic://draft/'+slug(item.name);logic.objectTypes=[...new Set([...input.objectTypes,...matchObjects(item.assets)])];logic.config=`场景：${item.scenario||''}\n目标：${item.outcome||''}\n边界：${item.guard||''}`;nodes.push(logic);
+  if(/人工|确认|审批/.test(item.guard||'')){let human=newStep('human','人工确认',620,210);human.inS=logic.outS;human.outS='confirmed_result';human.humanGate=true;human.config=item.guard||'';nodes.push(human)}
+  let output=newStep('output','返回业务结果',80+nodes.length*270,210);output.inS=nodes[nodes.length-1].outS;output.outS=item.output||'business_output';output.objectTypes=matchObjects(item.output);nodes.push(output);
+  return{steps:nodes,edges:nodes.slice(1).map((node,index)=>newEdge(nodes[index].id,'out',node.id))};
 }
 
-function renderConfig(b,i){
-  var isDet = b.eval==='det';
-  var isLlm = b.eval==='llm';
-  var prevBlock = i>0?blocks[i-1]:null;
-  var inHint = i===0 ? ('管道入口: '+(document.getElementById('buildInput').value||'未声明')) : ('上一步 out: '+(prevBlock.outS||'(未填)'));
+function renderLibrary(){const groups=[...new Set(Object.values(KINDS).map(item=>item.group))];document.getElementById('stepLibrary').innerHTML=groups.map(group=>`<div class="lib-group">${group}</div>${Object.entries(KINDS).filter(([,item])=>item.group===group).map(([kind,item])=>`<button class="lib-item ${kind}" draggable="true" ondragstart="startLibraryDrag(event,'${kind}')" onclick="addStep('${kind}')"><span class="lib-icon">${item.icon}</span><span class="lib-copy"><b>${item.label}</b><span>${item.desc}</span></span><span class="lib-plus">＋</span></button>`).join('')}`).join('')}
+function startLibraryDrag(event,kind){event.dataTransfer.effectAllowed='copy';event.dataTransfer.setData('application/x-cognitive-service-node',kind)}
+function dropLibraryStep(event){event.preventDefault();const kind=event.dataTransfer.getData('application/x-cognitive-service-node');if(!KINDS[kind])return;const rect=document.getElementById('canvasWorld').getBoundingClientRect(),x=(event.clientX-rect.left)/zoom,y=(event.clientY-rect.top)/zoom;addStep(kind,x,y)}
+function allowDrop(event){event.preventDefault()}
+function addStep(kind,x,y){const viewport=document.getElementById('canvasViewport'),step=newStep(kind,undefined,x??(viewport.scrollLeft+viewport.clientWidth/2-109)/zoom,y??(viewport.scrollTop+viewport.clientHeight/2-65)/zoom);const nearest=steps.at(-1);if(nearest)step.inS=nearest.outS||'';steps.push(step);selectedId=step.id;selectedEdgeId=null;render();openDock('inspector');toast('已加入'+KINDS[kind].label)}
+function removeStep(id){steps=steps.filter(item=>item.id!==id);edges=edges.filter(edge=>edge.from!==id&&edge.to!==id);if(selectedId===id){selectedId=null;closeDock()}render()}
+function clearSteps(){if(!steps.length)return;steps=[];edges=[];selectedId=null;selectedEdgeId=null;connection=null;closeDock();render();toast('画布已清空，尚未保存')}
 
-  // selected objects summary tags
-  var summaryTags = b.dataScope.selections.map(function(s){
-    var props = s.properties.length ? s.properties.join(', ') : '全部属性';
-    return '<span class="ds-obj-tag"><span class="obj-name">'+s.object+'</span><span class="obj-props">: '+props+'</span><span class="obj-remove" onclick="event.stopPropagation();removeDSObj(\''+b.id+'\',\''+s.object+'\')">×</span></span>';
-  }).join('') || '<span style="font-size:10px;color:var(--ink-3)">未选对象</span>';
-
-  // expanded property selectors
-  var expandedHtml = b.dataScope.selections.map(function(s){
-    var objDef = ONTOLOGY[s.object]; if(!objDef) return '';
-    var pc = objDef.props.map(function(p){
-      var on = s.properties.includes(p);
-      return '<span class="ds-prop-chip '+(on?'on':'')+'" onclick="event.stopPropagation();toggleDSProp(\''+b.id+'\',\''+s.object+'\',\''+p+'\')">'+(on?'☑':'☐')+' '+p+'</span>';
-    }).join('');
-    return '<div style="padding:6px 0;border-top:1px solid var(--line-2)"><div style="font-size:10px;font-weight:800;color:var(--ink);margin-bottom:3px">'+s.object+'</div><div class="ds-props-row">'+pc+'</div><div class="ds-rel-hint">关系自动带入: '+objDef.rels.join(', ')+'</div></div>';
-  }).join('');
-
-  // available objects
-  var usedObjects = b.dataScope.selections.map(function(s){return s.object;});
-  var availObjects = Object.keys(ONTOLOGY).filter(function(o){return !usedObjects.includes(o);});
-  var dropdownHtml = availObjects.map(function(o){
-    return '<div class="ds-pick-obj" onclick="event.stopPropagation();addDSObj(\''+b.id+'\',\''+o+'\')"><span class="pick-name">'+o+'</span><span class="pick-props">'+ONTOLOGY[o].props.join(', ')+'</span></div>';
-  }).join('') || '<div style="padding:8px;font-size:10px;color:var(--ink-3)">全部对象已选</div>';
-
-  var addObjBtn = availObjects.length ? '<div class="ds-add-obj"><button class="ds-add-btn" onclick="event.stopPropagation();var dd=this.nextElementSibling;dd.classList.toggle(\'show\');if(dd.classList.contains(\'show\')){dd.querySelector(\'input\').focus()}">+ 添加对象</button><div class="ds-pick-dropdown" onclick="event.stopPropagation()"><input class="pool-search" style="width:100%;margin-bottom:4px" placeholder="搜索对象…" oninput="var q=this.value.toLowerCase();var items=this.parentElement.querySelectorAll(\'.ds-pick-obj\');items.forEach(function(el){el.style.display=!q||el.textContent.toLowerCase().includes(q)?\'\':\'none\'})">'+dropdownHtml+'</div></div>' : '';
-
-  // auto relations
-  var allRels = [...new Set(b.dataScope.selections.flatMap(function(s){return ONTOLOGY[s.object]?ONTOLOGY[s.object].rels:[];}))];
-  var relHint = allRels.length ? '<div class="ds-rel-hint" style="margin-top:6px">关系自动带入: '+allRels.join(', ')+'</div>' : '';
-
-  // tools
-  var toolChips = TOOL_CATALOG.map(function(t){
-    var on = b.tools.includes(t);
-    return '<span class="check-chip '+(on?'on':'')+'" onclick="event.stopPropagation();toggleTool(\''+b.id+'\',\''+t+'\')">'+(on?'☑':'☐')+' '+t+'</span>';
-  }).join('');
-
-  var llmConfig = isDet ? '<div class="na-hint">deterministic 零 LLM · 任务描述/④/⑤ 不适用（声明期校验必空）</div>' : (
-    '<div class="b-config-section"><div class="b-config-label">任务描述 <span class="tag edit">可改</span></div>'+
-    '<textarea placeholder="定义本步的身份、任务和输出格式…" oninput="updateBlock(\''+b.id+'\',\'prompt\',this.value)">'+esc(b.prompt)+'</textarea></div>'+
-    '<div class="b-config-section"><div class="b-config-label"><span class="num">②a</span> 数据范围 <span class="tag edit">选对象→属性·减少上下文</span></div>'+
-    '<div class="ds-summary">'+summaryTags+'</div>'+expandedHtml+addObjBtn+relHint+'</div>'+
-    '<div class="b-config-section"><div class="b-config-label"><span class="num">③</span> 工具 <span class="tag edit">可改</span>'+(b.dataScope.selections.length?' <span style="font-size:8px;color:var(--llm);font-weight:700">· 选了对象,OAG 已自动带入</span>':'')+'</div>'+
-    '<div class="check-row">'+toolChips+'</div></div>'+
-    '<div class="b-config-section"><div class="b-config-label"><span class="num">④</span> 语义步骤 <span class="tag edit">可改</span></div>'+
-    '<textarea placeholder="step-by-step 推理步骤…" oninput="updateBlock(\''+b.id+'\',\'steps\',this.value)">'+esc(b.steps)+'</textarea></div>'+
-    '<div class="b-config-section"><div class="b-config-label"><span class="num">⑤</span> 执行模型 <span class="tag edit">可改</span></div>'+
-    '<select onchange="updateBlock(\''+b.id+'\',\'model\',this.value)">'+
-    '<option '+(b.model==='GLM-4'?'selected':'')+'>GLM-4</option><option '+(b.model==='Claude 4'?'selected':'')+'>Claude 4</option><option '+(b.model==='GPT-5'?'selected':'')+'>GPT-5</option></select></div>'
-  );
-
-  var ctxStrip = isLlm ? '<div class="b-ctx"><span class="ctx-tag">切上下文 · 防幻觉</span><span class="ctx-vis">✓ 仅见: input + ②a 所选属性投影</span><span class="ctx-sep">|</span><span class="ctx-iso">✕ 隔离: 原始文件 · 别步中间态 · 对话历史</span></div>' : '';
-  var gate = b.eval==='val' ? '<div class="b-gate">▲ 写闸 · 本步产出经 ChangeProposal 确认才入库</div>' : '';
-
-  return '<div class="b-config">'+
-    // ① input: auto from pipeline, display only
-    '<div class="b-config-section"><div class="b-config-label"><span class="num">①</span> input <span class="tag ro">上一步 output 自动注入</span></div>'+
-    '<div style="padding:7px 10px;border:1px solid var(--line);border-radius:7px;font-size:11px;color:var(--ink);font-family:var(--mono);background:rgba(181,122,78,.02)">'+(b.inS|| inHint)+'</div></div>'+
-    llmConfig+
-    '<div class="b-config-section"><div class="b-config-label"><span class="num">⑥</span> output schema <span class="tag ro">声明期定</span></div>'+
-    '<input type="text" class="os-name" value="'+esc(b.outS)+'" placeholder="产出命名引用(管道衔接用)，如: matter_analysis" oninput="updateBlock(\''+b.id+'\',\'outS\',this.value)">'+
-    '<textarea class="os-json" rows="6" placeholder=\'{\n  "matter_summary": "string · 事由概述",\n  "domain": "enum · 业务领域",\n  "related_tasks": ["ref · 关联任务+关系类型"],\n  "conflicts": [{"task":"ref","reason":"string","severity":"enum"}],\n  "priority": "enum · 高/中/低",\n  "deadline_suggest": "date · 建议时限",\n  "dept_suggest": ["ref · 建议参与部门+理由"]\n}\' oninput="updateBlock(\''+b.id+'\',\'outSchema\',this.value);validateOutSchema(this,\''+b.id+'\')">'+esc(b.outSchema)+'</textarea>'+
-    '<div class="os-status" id="os-status-'+b.id+'"></div></div>'+
-    ctxStrip+gate+'</div>';
+function startStepDrag(event,index){
+  if(event.button!==0||event.target.closest('button'))return;event.preventDefault();const step=steps[index],startX=event.clientX,startY=event.clientY,originX=step.x,originY=step.y;dragState={id:step.id};selectedId=step.id;selectedEdgeId=null;renderNodes();openDock('inspector');
+  function move(moveEvent){step.x=Math.max(14,originX+(moveEvent.clientX-startX)/zoom);step.y=Math.max(76,originY+(moveEvent.clientY-startY)/zoom);const el=document.querySelector(`[data-node-id="${step.id}"]`);if(el){el.style.left=step.x+'px';el.style.top=step.y+'px'}renderEdges()}
+  function end(){dragState=null;document.removeEventListener('pointermove',move);document.removeEventListener('pointerup',end)}
+  document.addEventListener('pointermove',move);document.addEventListener('pointerup',end,{once:true});
 }
+function beginConnection(event,id,port='out'){event.stopPropagation();connection={from:id,fromPort:port};document.getElementById('connectionCopy').textContent=`${steps.find(item=>item.id===id)?.name||'步骤'} · ${port==='true'?'是':port==='false'?'否':'输出'} → 选择目标输入端口`;document.getElementById('connectionBanner').classList.add('open');renderNodes()}
+function finishConnection(event,to){event.stopPropagation();if(!connection){toast('请先选择一个输出端口');return}if(connection.from===to){toast('步骤不能连接自己');return}if(edges.some(edge=>edge.from===connection.from&&edge.fromPort===connection.fromPort&&edge.to===to)){toast('这条连线已存在');cancelConnection();return}edges.push(newEdge(connection.from,connection.fromPort,to));connection=null;document.getElementById('connectionBanner').classList.remove('open');render();toast('业务步骤已连接')}
+function cancelConnection(){connection=null;document.getElementById('connectionBanner').classList.remove('open');renderNodes()}
+function toggleConnection(index){const edge=edges[index];if(!edge)return;selectedEdgeId=edge.id;selectedId=null;openDock('inspector');render()}
+function removeEdge(id){edges=edges.filter(edge=>edge.id!==id);if(selectedEdgeId===id){selectedEdgeId=null;closeDock()}render()}
 
-// ── block ops ──
-function addBlock(){ blocks.push(newBlock()); renderPipe(); }
-function removeBlock(i){ blocks.splice(i,1); renderPipe(); }
-function moveBlock(i,dir){ var j=i+dir; if(j<0||j>=blocks.length) return; var t=blocks[i];blocks[i]=blocks[j];blocks[j]=t; renderPipe(); }
-function toggleBlock(id){ document.getElementById('block-'+id).classList.toggle('expanded'); }
-function foldAllBuilder(){ document.querySelectorAll('#pipeWrap .b-block').forEach(function(el){ el.classList.remove('expanded'); }); }
-function unfoldAllBuilder(){ document.querySelectorAll('#pipeWrap .b-block').forEach(function(el){ el.classList.add('expanded'); }); }
-function updateBlock(id,key,val){ var b=blocks.find(function(x){return x.id===id;}); if(!b) return; b[key]=val; if(key==='inS'||key==='outS') renderPipe(); }
-function validateOutSchema(ta,id){
-  var st=document.getElementById('os-status-'+id); if(!st) return;
-  var v=(ta.value||'').trim();
-  if(!v){ st.className='os-status empty'; st.textContent='未声明字段结构(可选，但建议填)'; return; }
-  try{ JSON.parse(v); st.className='os-status ok'; st.textContent='✓ JSON 合法'; }
-  catch(e){ st.className='os-status bad'; st.textContent='✕ JSON 解析失败: '+e.message; }
+function render(){renderNodes();renderContract();requestAnimationFrame(renderEdges)}
+function renderNodes(){
+  const layer=document.getElementById('nodeLayer');document.getElementById('emptyState').style.display=steps.length?'none':'grid';
+  layer.innerHTML=steps.map((step,index)=>`<article class="graph-node ${step.kind} ${selectedId===step.id?'selected':''} ${debugCursor===index?'debugging':''}" data-node-id="${step.id}" style="left:${step.x}px;top:${step.y}px" onclick="selectNode(event,'${step.id}')">
+    ${step.kind!=='input'?`<button class="port in" title="连接到此输入" onclick="finishConnection(event,'${step.id}')"></button>`:''}
+    <div class="node-head" onpointerdown="startStepDrag(event,${index})"><span class="node-icon">${KINDS[step.kind]?.icon||'ST'}</span><span class="node-title"><b>${esc(step.name)}</b><small>${esc(KINDS[step.kind]?.label||step.kind)}</small></span><button class="node-menu" title="删除" onclick="event.stopPropagation();removeStep('${step.id}')">×</button></div>
+    <div class="node-body"><div class="asset-line">${esc(step.assetRef||nodeSummary(step))}</div><div class="node-io"><span>IN ${esc(step.inS||'—')}</span><span>OUT ${esc(step.outS||'—')}</span></div></div>
+    ${step.kind!=='output'&&step.kind!=='decision'?`<button class="port out ${connection?.from===step.id?'connecting':''}" title="连接输出" onclick="beginConnection(event,'${step.id}','out')"></button>`:''}
+    ${step.kind==='decision'?`<span class="port-label yes">是</span><button class="port true ${connection?.from===step.id&&connection.fromPort==='true'?'connecting':''}" title="连接‘是’路径" onclick="beginConnection(event,'${step.id}','true')"></button><span class="port-label no">否</span><button class="port false ${connection?.from===step.id&&connection.fromPort==='false'?'connecting':''}" title="连接‘否’路径" onclick="beginConnection(event,'${step.id}','false')"></button>`:''}
+  </article>`).join('');
 }
-function updateBlockEval(id,val){
-  var b=blocks.find(function(x){return x.id===id;}); if(!b) return;
-  b.eval=val;
-  if(val==='det'){ b.prompt=''; b.steps=''; b.tools=[]; }
-  if(val==='val'){ b.writeGate=true; }
-  if(val==='llm'){ b.writeGate=false; }
-  renderPipe();
+function nodeSummary(step){if(step.kind==='decision')return step.config||'尚未配置条件';if(step.kind==='human')return step.assignee||'尚未配置责任角色';if(step.kind==='wait')return step.timeout?`等待 · ${step.timeout}`:'尚未配置事件';return KINDS[step.kind]?.desc||''}
+function selectNode(event,id){if(event.target.classList.contains('port'))return;selectedId=id;selectedEdgeId=null;openDock('inspector');renderNodes();renderEdges()}
+function renderEdges(){
+  const svg=document.getElementById('edgeLayer');if(!svg)return;svg.setAttribute('viewBox','0 0 1800 980');svg.innerHTML=`<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#737b7a"/></marker></defs>`+edges.map((edge,index)=>{
+    const from=steps.find(item=>item.id===edge.from),to=steps.find(item=>item.id===edge.to);if(!from||!to)return'';const start=portPoint(from,edge.fromPort),end={x:to.x-4,y:to.y+64},dx=Math.max(60,Math.abs(end.x-start.x)*.48),path=`M ${start.x} ${start.y} C ${start.x+dx} ${start.y}, ${end.x-dx} ${end.y}, ${end.x} ${end.y}`,label=edge.fromPort==='true'?'是':edge.fromPort==='false'?'否':'';return`<g class="edge-group ${selectedEdgeId===edge.id?'selected':''}" onclick="toggleConnection(${index})"><path class="edge-hit" d="${path}"/><path class="edge" d="${path}" marker-end="url(#arrow)"/>${label?edgeLabel((start.x+end.x)/2,(start.y+end.y)/2,label):''}</g>`}).join('');
 }
-function addDSObj(blockId, objName){
-  var b=blocks.find(function(x){return x.id===blockId;}); if(!b) return;
-  if(b.dataScope.selections.find(function(s){return s.object===objName;})) return;
-  b.dataScope.selections.push({object:objName, properties:[], rels:[]});
-  if(!b.tools.includes('OAG')) b.tools.push('OAG');
-  renderPipe();
-}
-function removeDSObj(blockId, objName){
-  var b=blocks.find(function(x){return x.id===blockId;}); if(!b) return;
-  b.dataScope.selections = b.dataScope.selections.filter(function(s){return s.object!==objName;});
-  renderPipe();
-}
-function toggleDSProp(blockId, objName, prop){
-  var b=blocks.find(function(x){return x.id===blockId;}); if(!b) return;
-  var sel = b.dataScope.selections.find(function(s){return s.object===objName;}); if(!sel) return;
-  var idx = sel.properties.indexOf(prop);
-  if(idx>=0) sel.properties.splice(idx,1); else sel.properties.push(prop);
-  renderPipe();
-}
-function toggleTool(id,item){
-  var b=blocks.find(function(x){return x.id===id;}); if(!b) return;
-  var idx = b.tools.indexOf(item);
-  if(idx>=0) b.tools.splice(idx,1); else b.tools.push(item);
-  renderPipe();
-}
-function resetAll(){ blocks=[]; renderPipe(); }
+function portPoint(step,port){return{x:step.x+218,y:step.y+(port==='true'?45:port==='false'?89:64)}}
+function edgeLabel(x,y,label){return`<rect class="edge-label-bg" x="${x-11}" y="${y-9}" width="22" height="16" rx="5"/><text class="edge-label" x="${x}" y="${y+3}" text-anchor="middle">${label}</text>`}
 
-// ── ready ──
-function updateReady(){
-  var name = document.getElementById('buildName').value.trim();
-  var el = document.getElementById('buildReady');
-  var hint = document.getElementById('buildHint');
-  var btn = document.getElementById('saveBtn');
-  var blockers = [];
-  if(blocks.length<2) blockers.push('至少定义 2 个能力块');
-  if(blocks.length>=2){
-    for(var i=1;i<blocks.length;i++){ if(!linkOk(blocks[i-1],blocks[i])){ blockers.push('衔接断链'); break; } }
-  }
-  if(blocks.some(function(b){return !b.name.trim();})) blockers.push('有未命名能力块');
-  if(blocks.some(function(b){return !b.outS.trim();})) blockers.push('有未填 output schema 的能力块');
-  if(!name) blockers.push('编排名为空');
-  if(blockers.length){
-    el.className='status-msg block'; el.textContent='⚠ '+blockers.join(' · ');
-    hint.textContent = blocks.length+' 个能力块 · 未就绪'; btn.disabled=true;
-  } else {
-    el.className='status-msg go'; el.textContent='✓ 就绪 · '+blocks.length+' 个能力块 · 衔接全通过';
-    hint.textContent='可保存'; btn.disabled=false;
-  }
+function openDock(modeName){dockMode=modeName;document.getElementById('dock').classList.add('open');renderDock()}
+function closeDock(){dockMode=null;document.getElementById('dock').classList.remove('open')}
+function renderDock(){
+  const eyebrow=document.getElementById('dockEyebrow'),title=document.getElementById('dockTitle'),desc=document.getElementById('dockDesc'),body=document.getElementById('dockBody');
+  if(dockMode==='debugger'){eyebrow.textContent='SAFE DEBUGGER';title.textContent='测试一次业务流程';desc.textContent='使用样本 Object 快照；Action 只生成沙箱提案。';body.innerHTML=debuggerView();return}
+  if(dockMode==='versions'){eyebrow.textContent='VERSION DIFF';title.textContent='编排版本差异';desc.textContent='比较当前工作区与上一次保存的 ServiceGraph。';body.innerHTML=versionView();return}
+  const edge=edges.find(item=>item.id===selectedEdgeId);if(edge){eyebrow.textContent='SERVICE EDGE';title.textContent='步骤连接';desc.textContent='连线表达业务控制流，不搬运 Pipeline 数据。';body.innerHTML=edgeInspector(edge);return}
+  const step=steps.find(item=>item.id===selectedId);if(!step){eyebrow.textContent='SERVICE GRAPH';title.textContent='选择业务步骤';desc.textContent='选择节点后编辑业务语义和资产引用。';body.innerHTML='<div class="note">Logic Block 在“业务逻辑”中定义。这里仅组织跨步骤流程。</div>';return}
+  eyebrow.textContent='SERVICE NODE · '+step.kind.toUpperCase();title.textContent=step.name;desc.textContent=KINDS[step.kind].desc;body.innerHTML=nodeInspector(step);
 }
+function nodeInspector(step){step.objectTypes=step.objectTypes||[];step.dependencies=step.dependencies||[];step.permissionScopes=step.permissionScopes||[];return`<label class="field">步骤名称<input value="${esc(step.name)}" oninput="updateStep('${step.id}','name',this.value)"></label><label class="field">步骤类型<select onchange="changeKind('${step.id}',this.value)">${Object.entries(KINDS).map(([kind,item])=>`<option value="${kind}" ${kind===step.kind?'selected':''}>${item.label}</option>`).join('')}</select></label><div class="section-label">INPUT / OUTPUT</div><label class="field">输入变量或类型<input value="${esc(step.inS)}" placeholder="ObjectRef&lt;T&gt; 或上一步变量" oninput="updateStep('${step.id}','inS',this.value)"></label><label class="field">输出变量或类型<input value="${esc(step.outS)}" placeholder="ObjectRef&lt;T&gt; 或受控结构" oninput="updateStep('${step.id}','outS',this.value)"></label><div class="section-label">ONTOLOGY CONTEXT</div><label class="field">KOS Object 类型<select onchange="addObject('${step.id}',this.value);this.value='' "><option value="">＋ 绑定对象类型</option>${KOS_TYPES.filter(type=>!step.objectTypes.includes(type)).map(type=>`<option>${type}</option>`).join('')}</select></label><div class="object-list">${step.objectTypes.map(type=>`<button class="chip" onclick="removeObject('${step.id}','${type}')">${type} ×</button>`).join('')||'<span class="chip">尚未绑定</span>'}</div>${renderKindConfig(step)}${renderCommonConfig(step)}`}
+function renderKindConfig(step){
+  if(step.kind==='logic'){const intent=logicIntentFor(step.assetRef);return`<div class="section-label">BUSINESS LOGIC</div><div class="logic-entry"><b>引用 Logic，不复制实现</b><p>编排节点只引用 LogicDef；调用方用 LogicDef.Intent 判断这个 Logic 何时可用，Ontology 查询、Use LLM、控制流和 Apply Action 都属于 LogicImplementation。</p><label class="field">LogicDef 引用<input value="${esc(step.assetRef)}" placeholder="logic://domain/name@version" oninput="updateStep('${step.id}','assetRef',this.value);renderDock()"></label><div class="note ${intent?'':'danger'}"><b>LogicDef.Intent</b><br>${esc(intent||'尚未在 Logic Definition 中声明 Intent；打开实现后必须补齐。')}</div><button class="btn primary" onclick="openLogicBuilder('${step.id}')">打开 Logic 实现 →</button></div>`}
+  if(step.kind==='action')return`<div class="section-label">CONTROLLED WRITE</div><label class="field">ActionDef 引用<input value="${esc(step.assetRef)}" placeholder="action://domain/name@version" oninput="updateStep('${step.id}','assetRef',this.value)"></label><label class="field">Policy 引用<input value="${esc(step.policyRef)}" placeholder="policy://domain/write-guard@version" oninput="updateStep('${step.id}','policyRef',this.value)"></label><label class="field">业务副作用<select onchange="updateStep('${step.id}','sideEffect',this.value)">${[['internal_state','修改内部 Object'],['external_api','调用外部系统'],['notification','发送通知'],['financial','资金或额度变更']].map(([value,label])=>`<option value="${value}" ${step.sideEffect===value?'selected':''}>${label}</option>`).join('')}</select></label><label class="field">人工门禁<select onchange="updateStep('${step.id}','humanGate',this.value==='true')"><option value="false" ${!step.humanGate?'selected':''}>由 Policy 决定</option><option value="true" ${step.humanGate?'selected':''}>强制人工确认</option></select></label><div class="note danger">Action 是正式修改 Object 的唯一通道；LLM 只能生成 Action 参数候选。</div>`;
+  if(step.kind==='service')return`<div class="section-label">BUSINESS SERVICE</div><label class="field">业务服务引用<input value="${esc(step.assetRef)}" placeholder="service://domain/name@release" oninput="updateStep('${step.id}','assetRef',this.value)"></label>`;
+  if(step.kind==='human')return`<div class="section-label">HUMAN TASK</div><label class="field">责任角色<input value="${esc(step.assignee||step.assetRef)}" placeholder="role://domain-owner@version" oninput="updateStep('${step.id}','assignee',this.value);updateStep('${step.id}','assetRef',this.value)"></label><label class="field">完成要求<textarea oninput="updateStep('${step.id}','config',this.value)">${esc(step.config)}</textarea></label><label class="field">超时<select onchange="updateStep('${step.id}','timeout',this.value)">${['4h','24h','3d','7d','不超时'].map(value=>`<option ${step.timeout===value?'selected':''}>${value}</option>`).join('')}</select></label>`;
+  if(step.kind==='decision')return`<div class="section-label">ROUTING</div><label class="field">受控条件表达式<textarea placeholder="只引用输入、Object 属性或 Logic 结果" oninput="updateStep('${step.id}','config',this.value)">${esc(step.config)}</textarea></label><div class="note">“是 / 否”使用两个独立输出端口连接后续步骤。</div>`;
+  if(step.kind==='wait')return`<div class="section-label">WAIT EVENT</div><label class="field">等待对象事件<input value="${esc(step.assetRef)}" placeholder="event://ticket/assigned@version" oninput="updateStep('${step.id}','assetRef',this.value)"></label><label class="field">超时后继续<select onchange="updateStep('${step.id}','timeout',this.value)">${['1h','4h','24h','3d','7d'].map(value=>`<option ${step.timeout===value?'selected':''}>${value}</option>`).join('')}</select></label>`;
+  if(step.kind==='input')return`<div class="section-label">TRIGGER</div><label class="field">触发事件<input value="${esc(step.assetRef)}" placeholder="event://object/event@version 或 api://…" oninput="updateStep('${step.id}','assetRef',this.value)"></label>`;
+  return`<div class="section-label">BUSINESS SEMANTICS</div><label class="field">说明<textarea oninput="updateStep('${step.id}','config',this.value)">${esc(step.config)}</textarea></label>`;
+}
+function renderCommonConfig(step){return`<div class="section-label">RUNTIME BOUNDARY</div><label class="field">外部能力依赖<input value="${esc(step.dependencies.join(', '))}" placeholder="api://…、mcp://…、skill://…、tool://…" oninput="updateList('${step.id}','dependencies',this.value)"></label><label class="field">权限范围<input value="${esc(step.permissionScopes.join(', '))}" placeholder="permission://domain/scope@version" oninput="updateList('${step.id}','permissionScopes',this.value)"></label>`}
+function edgeInspector(edge){const from=steps.find(item=>item.id===edge.from),to=steps.find(item=>item.id===edge.to);return`<div class="feedback"><b>${esc(from?.name||'—')}</b> · ${edge.fromPort==='true'?'是':edge.fromPort==='false'?'否':'输出'}<br>↓<br><b>${esc(to?.name||'—')}</b> · 输入</div><div class="note">连接只表达控制流；数据类型由上游 Output 与下游 Input 校验。</div><div style="height:10px"></div><button class="btn danger" onclick="removeEdge('${edge.id}')">删除这条连接</button>`}
 
-// ── save → YAML ──
-function openSave(){
-  if(document.getElementById('saveBtn').disabled) return;
-  var name = document.getElementById('buildName').value.trim();
-  var input = document.getElementById('buildInput').value.trim();
-  var pipelineYaml = blocks.map(function(b,i){
-    var dsObjs = b.dataScope.selections.map(function(s){
-      return '          - '+s.object+': ['+(s.properties.length?s.properties.join(', '):'*')+']';
-    }).join('\n');
-    var blk = '      - step: '+(i+1)+'\n        block:\n          name: '+(b.name||'(未命名)')+'\n          eval_kind: '+b.eval+'\n          io:\n            input: { '+(b.inS||'(未填)')+' }\n            output: { '+(b.outS||'(未填)')+' }';
-    if(b.eval==='llm'){
-      blk += '\n          prompt: |\n            '+(b.prompt||'(未填)')+'\n          tools: ['+b.tools.join(', ')+']\n          semantic_steps: |\n            '+(b.steps||'(未填)')+'\n          model: '+b.model;
-    }
-    if(b.dataScope.selections.length){ blk += '\n          data_scope:\n'+dsObjs; }
-    if(b.eval==='det') blk += '\n          # ②b/④/⑤ 必空（零 LLM，声明期静态校验）';
-    if(b.eval==='val') blk += '\n          write_gate: change_proposal';
-    return blk;
-  }).join('\n\n');
-  var orchId = 'orch_'+name.replace(/\\s/g,'_').toLowerCase()+'_v0.1';
-  var orchYaml = 'orchestrations:\n  - id: '+orchId+'\n    name: '+name+'\n    initial_input_schema: { '+input+' }\n    on_block_fail: halt\n    governance:\n      write_gate: change_proposal\n    pipeline:\n'+pipelineYaml;
+function updateStep(id,key,value){const step=steps.find(item=>item.id===id);if(!step)return;step[key]=value;renderNodes();renderContract();requestAnimationFrame(renderEdges);if(dockMode==='inspector'&&key==='name'){document.getElementById('dockTitle').textContent=value||KINDS[step.kind].label}}
+function updateList(id,key,value){updateStep(id,key,value.split(',').map(item=>item.trim()).filter(Boolean))}
+function changeKind(id,kind){const step=steps.find(item=>item.id===id);if(!step)return;step.kind=kind;step.name=KINDS[kind].label;render();renderDock()}
+function addObject(id,type){if(!type)return;const step=steps.find(item=>item.id===id);if(!step.objectTypes.includes(type))step.objectTypes.push(type);render();renderDock()}
+function removeObject(id,type){const step=steps.find(item=>item.id===id);step.objectTypes=step.objectTypes.filter(item=>item!==type);render();renderDock()}
 
-  // output schema JSON 预览：每个声明了字段结构的 block 单独成段，pretty-print
-  var schemaHtml = '';
-  blocks.forEach(function(b,i){
-    if(!b.outSchema || !b.outSchema.trim()) return;
-    var pretty;
-    try{ pretty = JSON.stringify(JSON.parse(b.outSchema), null, 2); }
-    catch(e){ pretty = b.outSchema; }
-    schemaHtml += '<div class="os-preview">'
-      +'<div class="os-preview-head"><span class="os-preview-step">S'+(i+1)+'</span><span class="os-preview-name">'+esc(b.name||'(未命名)')+'</span><span class="os-preview-ref">output: '+esc(b.outS||'(未填)')+'</span></div>'
-      +'<pre>'+esc(pretty)+'</pre>'
-      +'</div>';
-  });
-  var schemaSection = schemaHtml
-    ? '<div class="os-preview-title">⑥ output schema · 各能力产出字段结构（JSON）</div>'+schemaHtml
-    : '<div class="os-preview-empty">未声明任何 output schema 字段结构</div>';
+function graphDegrees(){const incoming=new Map(steps.map(step=>[step.id,0])),outgoing=new Map(steps.map(step=>[step.id,0]));edges.forEach(edge=>{incoming.set(edge.to,(incoming.get(edge.to)||0)+1);outgoing.set(edge.from,(outgoing.get(edge.from)||0)+1)});return{incoming,outgoing}}
+function contractSnapshot(){
+  const inputs=steps.filter(step=>step.kind==='input'),outputs=steps.filter(step=>step.kind==='output'),objects=[...new Set(steps.flatMap(step=>step.objectTypes||[]))],dependencies=[...new Set(steps.flatMap(step=>step.dependencies||[]))],permissions=[...new Set(steps.flatMap(step=>step.permissionScopes||[]))],actions=steps.filter(step=>step.kind==='action'),executables=steps.filter(step=>['logic','service','action'].includes(step.kind)),degrees=graphDegrees();
+  const disconnected=steps.filter(step=>(step.kind!=='input'&&!degrees.incoming.get(step.id))||(step.kind!=='output'&&!degrees.outgoing.get(step.id))),missingAssets=executables.filter(step=>!step.assetRef||!/@[^/]+$/.test(step.assetRef)),missingActions=actions.filter(step=>!step.policyRef||!/@[^/]+$/.test(step.policyRef)),unsafeActions=actions.filter(step=>['external_api','financial'].includes(step.sideEffect)&&!step.humanGate),ioIssues=edges.filter(edge=>{const from=steps.find(step=>step.id===edge.from),to=steps.find(step=>step.id===edge.to);return from?.outS&&to?.inS&&from.outS!==to.inS});
+  const kosBound=!executables.length||objects.length>0,complete=!!(inputs.length&&outputs.length&&!disconnected.length&&!missingAssets.length&&!missingActions.length&&!unsafeActions.length&&!ioIssues.length&&kosBound&&(!objects.length||permissions.length));return{inputs,outputs,objects,dependencies,permissions,actions,disconnected,missingAssets,missingActions,unsafeActions,ioIssues,kosBound,complete};
+}
+function renderContract(){const c=contractSnapshot(),first=c.inputs[0],last=c.outputs[0];document.getElementById('contractInput').textContent=first?.outS||first?.inS||'待流程推导';document.getElementById('contractOutput').textContent=last?.outS||'待流程推导';document.getElementById('contractObjects').textContent=c.objects.join('、')||'尚未引用';document.getElementById('contractDeps').textContent=c.dependencies.length?c.dependencies.length+' 个已锁定':'尚未引用';const state=document.getElementById('contractState');state.className=c.complete?'good':'warn';state.textContent=c.complete?'可进入 Eval':'草稿允许不完整';document.getElementById('revisionBadge').textContent=`DRAFT · r${revision} · ${steps.length}N/${edges.length}E`}
+function validateServiceGraph(){const c=contractSnapshot(),issues=[];if(!steps.length)issues.push('画布为空');if(!c.inputs.length)issues.push('缺少输入事件');if(!c.outputs.length)issues.push('缺少输出结果');c.disconnected.forEach(step=>issues.push(`${step.name} 尚未完整连接`));c.ioIssues.forEach(edge=>issues.push(`${steps.find(item=>item.id===edge.from)?.name} 与 ${steps.find(item=>item.id===edge.to)?.name} 的 IO 不一致`));if(!c.kosBound)issues.push('Logic、业务服务或 Action 尚未绑定 KOS Object');if(c.missingAssets.length)issues.push(`${c.missingAssets.length} 个执行节点缺少不可变资产引用`);if(c.missingActions.length)issues.push(`${c.missingActions.length} 个 Action 缺少 Policy`);if(c.unsafeActions.length)issues.push(`${c.unsafeActions.length} 个高风险 Action 缺少人工门禁`);if(c.objects.length&&!c.permissions.length)issues.push('使用 KOS Object 但尚未声明权限范围');openDock('debugger');const node=document.getElementById('validationFeedback');if(node){node.className='feedback '+(issues.length?'bad':'good');node.innerHTML=issues.length?`<b>校验未通过</b><br>${issues.map(esc).join('<br>')}`:'<b>ServiceGraph 校验通过</b><br>输入输出、连接、KOS、资产引用和 Action 门禁闭合。'}return issues}
 
-  document.getElementById('saveBody').innerHTML = '保存后将产出编排 YAML——block 内联在 pipeline 里，无独立 capability 引用：<pre>'+orchYaml+'</pre><div class="os-divider"></div>'+schemaSection+'<div class="os-foot">编排号 <b>'+orchId+'</b> · YAML 可 git diff、PR 评审、CI 校验。block 不是独立实体，是编排的组成部分。output schema 以独立 JSON 文件随 YAML 一并入库。</div>';
-  document.getElementById('saveModal').classList.add('show');
-}
-function closeSave(){ document.getElementById('saveModal').classList.remove('show'); }
-function confirmSave(){
-  closeSave();
-  var name = document.getElementById('buildName').value.trim();
-  var input = document.getElementById('buildInput').value.trim();
-  var orchId = 'orch_'+name.replace(/\s/g,'_').toLowerCase()+'_v0.1';
-  var entry = {
-    id: orchId, name: name, capCount: blocks.length, runCount: 0,
-    last: {status:'new', text:'刚创建 · 未跑过'},
-    pipeView: true,
-    blocks: blocks.map(function(b,i){
-      var ds = b.dataScope.selections.map(function(s){
-        return s.object+':'+(s.properties.length?s.properties.join(','):'*');
-      }).join('·');
-      return {
-        step: 'S'+(i+1), name: b.name||'(未命名)',
-        eval: b.eval, inS: b.inS, outS: b.outS,
-        desc: b.desc||'', dataScope: ds,
-        prompt: b.prompt||'', tools: b.tools.join(', '),
-        model: b.model||'', writeGate: b.writeGate||false,
-        outSchema: b.outSchema||''
-      };
-    })
-  };
-  var orchList = JSON.parse(localStorage.getItem('cognitive-orchestration-fixture-v1')||'[]');
-  var idx = orchList.findIndex(function(o){return o.id===entry.id;});
-  if(idx>=0) orchList[idx] = entry; else orchList.push(entry);
-  localStorage.setItem('cognitive-orchestration-fixture-v1', JSON.stringify(orchList));
-  alert('已保存编排「'+name+'」\n编排号: '+orchId+'\n'+blocks.length+' 能力块内联在 pipeline\n可在 行动设计列表查看');
-}
-function esc(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function debuggerView(){const c=contractSnapshot();return`<div class="dock-tabs"><button class="dock-tab active">测试运行</button><button class="dock-tab" onclick="openDock('versions')">版本差异</button></div><div class="feedback ${c.complete?'good':''}" id="validationFeedback">${c.complete?'<b>运行前校验已通过</b><br>可以使用样本 Object Snapshot 调试。':'<b>运行前尚有门禁</b><br>可以继续保存草稿；调试会标出缺失项。'}</div><label class="field">样本输入 Snapshot<textarea class="debug-input" id="debugInput">${esc(sampleInput())}</textarea></label><div class="debug-actions"><button class="btn primary" onclick="runDebug()">运行安全调试</button><button class="btn" onclick="debugNextStep()">单步执行</button></div><div class="section-label">EXECUTION TRACE</div><div class="trace-list" id="traceList">${traceMarkup()}</div><div class="note">调试只读样本快照；Logic 使用指定版本。Action 只生成沙箱提案，不执行正式写入。</div>`}
+function sampleInput(){const input=steps.find(step=>step.kind==='input');return JSON.stringify({snapshot_ref:'object-snapshot://debug/'+(input?.objectTypes?.[0]||'BusinessObject')+'@sample-1',trigger:input?.assetRef||'manual',payload:{id:'sample-001'}},null,2)}
+function traceMarkup(){if(!debugTrace.length)return'<div class="feedback">尚未运行。执行后会展示每个 ServiceNode 的输入、资产版本、耗时和门禁结果。</div>';return debugTrace.map((trace,index)=>`<div class="trace-row ${index===debugCursor?'active':trace.status==='pending'?'pending':''}"><i>${trace.status==='done'?'✓':index===debugCursor?'→':'·'}</i><span><b>${esc(trace.name)}</b><small>${esc(trace.detail)}</small></span><code>${trace.ms??'—'}ms</code></div>`).join('')}
+function executionOrder(){const result=[],seen=new Set(),inputs=steps.filter(step=>step.kind==='input');function visit(id){if(seen.has(id))return;seen.add(id);const step=steps.find(item=>item.id===id);if(step)result.push(step);edges.filter(edge=>edge.from===id).forEach(edge=>visit(edge.to))}inputs.forEach(step=>visit(step.id));steps.forEach(step=>{if(!seen.has(step.id))result.push(step)});return result}
+function runDebug(){const issues=validateServiceGraph();debugCursor=-1;debugTrace=executionOrder().map((step,index)=>({id:step.id,name:step.name,status:'done',ms:34+index*17,detail:step.kind==='logic'?`logic=${step.assetRef||'missing'}`:step.kind==='action'?`policy=${step.policyRef||'missing'} · sandbox proposal only`:step.kind==='human'?'模拟为 approved':step.kind==='decision'?`条件：${step.config||'missing'}`:KINDS[step.kind].label}));dockMode='debugger';renderDock();toast(issues.length?'已完成带门禁的沙箱调试':'安全调试通过；没有执行正式 Action')}
+function debugNextStep(){if(!debugTrace.length)debugTrace=executionOrder().map(step=>({id:step.id,name:step.name,status:'pending',detail:KINDS[step.kind].label}));if(!debugTrace.length){toast('画布为空，无法调试');return}debugCursor=(debugCursor+1)%debugTrace.length;debugTrace.forEach((trace,index)=>trace.status=index<debugCursor?'done':'pending');debugTrace[debugCursor].status='active';selectedId=debugTrace[debugCursor].id;renderNodes();openDock('debugger')}
 
-// ── demo ──
-function demoKG(){
-  document.getElementById('buildName').value = '知识入图';
-  document.getElementById('buildInput').value = 'raw_document';
-  blocks = [
-    {id:'b1',name:'解析',eval:'det',inS:'raw_document',outS:'parsed_doc',dataScope:{selections:[]},prompt:'',tools:[],steps:'',model:'',writeGate:false},
-    {id:'b2',name:'结构抽取',eval:'det',inS:'parsed_doc',outS:'doc_structure',dataScope:{selections:[]},prompt:'',tools:[],steps:'',model:'',writeGate:false},
-    {id:'b3',name:'实体识别',eval:'llm',inS:'doc_structure',outS:'entities[]',dataScope:{selections:[{object:'Task',properties:['name','status','owner'],rels:[]},{object:'Feedback',properties:['content','date'],rels:[]}]},prompt:'你是一位资深的政务公文分析师，擅长从非结构化文档中抽取结构化业务事实。请从来文段落中识别业务实体：任务、专项、反馈节点。输出结构化 JSON。',tools:['OAG','NER'],steps:'1. 逐段扫描\n2. 字典匹配候选实体\n3. NER 补充识别\n4. 去重合并',model:'GLM-4',writeGate:false},
-    {id:'b4',name:'映射预览',eval:'det',inS:'entities[]',outS:'mapping_preview',dataScope:{selections:[]},prompt:'',tools:[],steps:'',model:'',writeGate:false},
-    {id:'b5',name:'确认入图',eval:'val',inS:'mapping_preview',outS:'ingest_batch',dataScope:{selections:[]},prompt:'',tools:[],steps:'',model:'',writeGate:true}
-  ];
-  renderPipe();
-}
-function demoDucha(){
-  document.getElementById('buildName').value = '来文拟办';
-  document.getElementById('buildInput').value = 'raw_document';
-  blocks = [
-    {id:'b1',name:'来文解析',eval:'det',inS:'raw_document',outS:'parsed_doc',dataScope:{selections:[{object:'IncomingDocument',properties:['title','sender','body','document_date','doc_type'],rels:[]}]},prompt:'',tools:['文档解析','正则'],steps:'',model:'',writeGate:false},
-    {id:'b2',name:'要素抽取',eval:'det',inS:'parsed_doc',outS:'doc_elements',dataScope:{selections:[{object:'Task',properties:['name','status','owner','deadline'],rels:[]},{object:'Project',properties:['name','owner'],rels:[]},{object:'Unit',properties:['name','type'],rels:[]},{object:'Person',properties:['name','department'],rels:[]}]},prompt:'',tools:['NER','字典匹配','OAG'],steps:'',model:'',writeGate:false},
-    {id:'b3',name:'事理分析',eval:'llm',inS:'doc_elements',outS:'matter_analysis',dataScope:{selections:[{object:'Task',properties:['name','status','owner','deadline','priority'],rels:[]},{object:'Project',properties:['name','status','owner'],rels:[]},{object:'Feedback',properties:['content','date','source'],rels:[]},{object:'IncomingDocument',properties:['title','sender','body'],rels:[]}]},prompt:'你是政府机关的资深办文秘书。请根据来文要素和当前业务上下文,分析:\n1. 来文事由与涉及的业务领域\n2. 与现有任务/专项的关联与冲突\n3. 建议的办理优先级和时限要求\n4. 需要参与办理的部门及理由\n输出结构化分析结果。',tools:['OAG','知识库检索'],steps:'1. 识别来文事由与业务领域\n2. 检索关联任务与专项\n3. 分析冲突与依赖\n4. 评估优先级与时限\n5. 推荐办理部门',model:'GLM-4',writeGate:false,outSchema:'{\n  "matter_summary": "string · 事由概述",\n  "domain": "enum · 业务领域",\n  "related_tasks": ["ref · 关联任务+关系类型"],\n  "conflicts": [{"task":"ref","reason":"string","severity":"enum"}],\n  "priority": "enum · 高/中/低",\n  "deadline_suggest": "date · 建议时限",\n  "dept_suggest": ["ref · 建议参与部门+理由"]\n}'},
-    {id:'b4',name:'拟办生成',eval:'llm',inS:'matter_analysis',outS:'draft_opinions',dataScope:{selections:[{object:'DraftingOpinion',properties:['opinion','deadline'],rels:[]},{object:'RoutingPlan',properties:['departments','route_sequence'],rels:[]},{object:'Unit',properties:['name','type','parent_unit'],rels:[]},{object:'Department',properties:['name','keywords'],rels:[]},{object:'Person',properties:['name','department','title'],rels:[]}]},prompt:'你是政府机关的资深拟办秘书。请根据事理分析结果,草拟办理意见:\n1. 拟办意见正文(含办理建议、依据)\n2. 牵头部门及理由\n3. 协办部门及分工\n4. 办理时限建议\n5. 需要关注的风险点\n输出结构化拟办意见。',tools:['OAG','知识库检索','术语归一'],steps:'1. 确定办理方向与依据\n2. 选定牵头部门\n3. 分配协办部门与分工\n4. 设定办理时限\n5. 标注风险点与注意事项',model:'Claude 4',writeGate:false},
-    {id:'b5',name:'路径编排',eval:'det',inS:'draft_opinions',outS:'routing_plan',dataScope:{selections:[{object:'RoutingPlan',properties:['departments','route_sequence'],rels:[]},{object:'Unit',properties:['name','parent_unit'],rels:[]},{object:'Department',properties:['name'],rels:[]}]},prompt:'',tools:['OAG'],steps:'',model:'',writeGate:false},
-    {id:'b6',name:'审核定稿',eval:'val',inS:'routing_plan',outS:'finalized_batch',dataScope:{selections:[{object:'DraftingOpinion',properties:['opinion','deadline','review_flags'],rels:[]},{object:'RoutingPlan',properties:['departments','route_sequence'],rels:[]},{object:'Evidence',properties:['source_span','confidence','matched_rule'],rels:[]}]},prompt:'',tools:[],steps:'',model:'',writeGate:true}
-  ];
-  renderPipe();
-}
-renderPipe();
+function versionView(){const diff=versionDiff();return`<div class="dock-tabs"><button class="dock-tab" onclick="openDock('debugger')">测试运行</button><button class="dock-tab active">版本差异</button></div><div class="version-card"><b>当前工作区 vs ${diff.base}</b><p>新增 ${diff.added} 个节点 · 修改/移动 ${diff.changed} 个 · 删除 ${diff.removed} 个 · 连线变化 ${diff.edgeDelta} 条</p></div><div class="version-card"><b>发布时会冻结</b><p>ServiceGraph、Logic 版本、KOS Object 类型、Action/Policy、资源依赖、权限范围、EvalSet 与数据快照。</p></div><button class="btn" onclick="showVersionDiff()">重新计算 Diff</button>`}
+function versionDiff(){const id=query.get('draft_id')||sourceId,saved=readDrafts().find(item=>item.id===id),before=saved?.steps||saved?.blocks||[],signature=item=>JSON.stringify({kind:item.kind,name:item.name,inS:item.inS,outS:item.outS,assetRef:item.assetRef,policyRef:item.policyRef,x:item.x,y:item.y}),changed=steps.filter((step,index)=>before[index]&&signature(step)!==signature(before[index])).length,added=Math.max(0,steps.length-before.length),removed=Math.max(0,before.length-steps.length),edgeDelta=Math.abs(edges.length-(saved?.edges?.length||Math.max(0,before.length-1)));return{base:saved?'draft revision '+(saved.revision||1):'空白',changed,added,removed,edgeDelta}}
+function showVersionDiff(){openDock('versions');toast('已重新计算工作区差异')}
+
+function suggestSteps(){if(steps.length){toast('AI 建议只补充空白画布，避免覆盖人工编排');return}const input=newStep('input','接收业务输入',90,220),logic=newStep('logic','形成业务建议',370,220),human=newStep('human','人工确认',650,220),output=newStep('output','返回业务结果',930,220);input.outS='business_input';logic.inS='business_input';logic.outS='decision_candidate';human.inS='decision_candidate';human.outS='confirmed_result';output.inS='confirmed_result';output.outS='business_output';steps=[input,logic,human,output];edges=[newEdge(input.id,'out',logic.id),newEdge(logic.id,'out',human.id),newEdge(human.id,'out',output.id)];render();toast('已生成通用草案，资产引用和业务条件仍需人工补齐')}
+function autoLayout(){const order=executionOrder();order.forEach((step,index)=>{step.x=80+index*265;step.y=step.kind==='human'?330:210});render();toast('已按主执行路径自动排布')}
+function toggleLibrary(){const library=document.getElementById('library'),workspace=document.getElementById('workspace'),closed=library.classList.toggle('closed');workspace.classList.toggle('library-closed',closed);document.getElementById('libraryToggle').classList.toggle('active',!closed);setTimeout(renderEdges,220)}
+function zoomCanvas(delta){zoom=Math.min(1.2,Math.max(.6,Math.round((zoom+delta)*10)/10));document.getElementById('canvasWorld').style.transform=`scale(${zoom})`;document.getElementById('zoomLabel').textContent=Math.round(zoom*100)+'%'}
+function fitCanvas(){zoom=.8;document.getElementById('canvasWorld').style.transform='scale(.8)';document.getElementById('zoomLabel').textContent='80%';document.getElementById('canvasViewport').scrollTo({left:0,top:80,behavior:'smooth'})}
+function openLogicBuilder(id){const step=steps.find(item=>item.id===id);if(!step)return;sessionStorage.setItem(WORK_KEY,JSON.stringify({name:document.getElementById('projectName').value,steps,edges,revision}));const url=new URL('business-logic-builder.html',location.href);url.searchParams.set('logic_ref',step.assetRef||'logic://draft/'+slug(step.name));url.searchParams.set('service_step_id',step.id);url.searchParams.set('input',step.inS||'input');url.searchParams.set('output',step.outS||'output');url.searchParams.set('objects',step.objectTypes.join(','));const intent=logicIntentFor(step.assetRef);if(intent)url.searchParams.set('intent',intent);window.open(url.href,'_blank')}
+function saveDraft(){const name=document.getElementById('projectName').value.trim()||'未命名业务流程',list=readDrafts(),id=query.get('draft_id')||'servicegraph_'+slug(name),contract=contractSnapshot(),entry={id,name,kind:'BusinessServiceDraft',revision,capCount:steps.length,runCount:0,last:{status:'new',text:'本地草稿 · 未评测'},pipeView:true,steps:steps.map((step,index)=>({...step,step:'S'+(index+1),connected:true})),edges:edges.map(edge=>({...edge})),blocks:steps.map((step,index)=>({...step,step:'S'+(index+1),eval:step.kind==='logic'?'llm':step.kind==='human'||step.kind==='action'?'val':'det'})),serviceContract:contract,sourceMode:mode,scenarioRevision:prd?`scenario://${slug(name)}@${prd.revision||'draft-1'}`:null,prdRef:prd?.id||null};const at=list.findIndex(item=>item.id===id);if(at>=0)list[at]=entry;else list.push(entry);localStorage.setItem(ORCH_KEY,JSON.stringify(list));sessionStorage.removeItem(WORK_KEY);toast('业务编排草稿已保存；未通过门禁时仍可继续编辑');setTimeout(()=>location.href='capability-orchestration.html?view=list&created='+encodeURIComponent(id),500)}
+function toast(message){document.querySelector('.toast')?.remove();const node=document.createElement('div');node.className='toast';node.textContent=message;document.body.append(node);setTimeout(()=>node.remove(),2600)}
+
+loadContext();renderLibrary();render();
 </script>
-
-</div><!-- /main-wrap -->
 </body>
 </html>

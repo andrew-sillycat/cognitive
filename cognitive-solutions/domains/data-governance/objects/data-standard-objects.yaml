@@ -1,0 +1,88 @@
+api_version: cognitive.io/v1alpha1
+kind: ObjectCatalog
+
+metadata:
+  id: data-governance-data-standard
+  owner_domain: domain://data-governance
+  version: 0.1.0
+
+spec:
+  definitions:
+    - id: business-term
+      name: 业务术语
+      aggregate_role: definition
+      description: 一个业务概念的规范命名与含义；同义词是术语的属性，回答“这个概念还能怎么叫”。
+      identity: [term_code]
+      attributes:
+        - {name: term_code, type: "string", required: true}
+        - {name: preferred_label, type: "string", required: true}
+        - {name: synonyms, type: "list:string", required: false}
+        - {name: english_label, type: "string", required: false}
+        - {name: definition, type: "string", required: true}
+        - {name: category_ref, type: "ref:term-category", required: false}
+        - {name: status, type: "enum:draft|active|deprecated", required: true}
+      invariants:
+        - preferred_label 不得同时出现在 synonyms 列表中
+        - 同义词只登记在术语上，不复制到数据标准或对象属性
+
+    - id: data-standard
+      name: 数据标准
+      aggregate_role: definition_version
+      description: 对一个数据元素的规范定义，落地某个业务术语并补充类型、长度、格式、值域、口径与来源；不拥有同义词，命名从术语继承。
+      identity: [standard_code, version]
+      attributes:
+        - {name: standard_code, type: "string", required: true}
+        - {name: version, type: "semver", required: true}
+        - {name: term_ref, type: "ref:business-term", required: true}
+        - {name: english_name, type: "string", required: false}
+        - {name: data_type, type: "enum:string|integer|decimal|boolean|date|datetime|enum", required: true}
+        - {name: max_length, type: "integer", required: false}
+        - {name: precision, type: "integer", required: false}
+        - {name: format_pattern, type: "string", required: false}
+        - {name: unit, type: "string", required: false}
+        - {name: value_domain_type, type: "enum:free|range|codeset", required: true}
+        - {name: codeset_ref, type: "ref:code-set", required: false}
+        - {name: value_range, type: "string", required: false}
+        - {name: nullable, type: "boolean", required: true}
+        - {name: business_rule, type: "string", required: false}
+        - {name: source_authority, type: "string", required: true}
+        - {name: security_level, type: "enum:public|internal|confidential|secret", required: true}
+        - {name: status, type: "enum:draft|active|deprecated|superseded", required: true}
+      invariants:
+        - 数据标准必须绑定唯一 term_ref，命名与同义词从该术语读取
+        - value_domain_type 为 codeset 时 codeset_ref 必填，其它取值时必须为空
+        - data_type 为 string 时才允许设置 max_length 与 format_pattern
+        - active 数据标准不得原位修改类型或值域，变更必须新增 version
+        - 同一 standard_code 同一 version 全局唯一
+
+    - id: code-set
+      name: 码表
+      aggregate_role: definition_version
+      description: 一组受控取值的版本化集合，被数据标准的值域引用。
+      identity: [codeset_code, version]
+      attributes:
+        - {name: codeset_code, type: "string", required: true}
+        - {name: version, type: "semver", required: true}
+        - {name: name, type: "string", required: true}
+        - {name: description, type: "string", required: false}
+        - {name: maintainer, type: "string", required: true}
+        - {name: status, type: "enum:draft|active|deprecated|superseded", required: true}
+      invariants:
+        - 发布后只能由新版本替代，不可原位增删码值
+
+    - id: code-set-item
+      name: 码值项
+      aggregate_role: value_object
+      parent: code-set
+      description: 码表中的单个受控取值。
+      identity: [codeset_code, code]
+      attributes:
+        - {name: codeset_code, type: "ref:code-set", required: true}
+        - {name: code, type: "string", required: true}
+        - {name: label, type: "string", required: true}
+        - {name: description, type: "string", required: false}
+        - {name: sort_order, type: "integer", required: false}
+        - {name: valid_from, type: "date", required: false}
+        - {name: valid_to, type: "date", required: false}
+      invariants:
+        - 同一码表内 code 唯一

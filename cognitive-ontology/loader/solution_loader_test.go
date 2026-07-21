@@ -18,8 +18,14 @@ func TestLoadSolutionProjectsEconomicDomainIntoRuntimeModel(t *testing.T) {
 	if loaded.SolutionID != "futian-economic-analysis" || loaded.Version != "0.6.1" || loaded.Model.Domain != "futian_economic_analysis" {
 		t.Fatalf("unexpected solution identity: %#v model=%#v", loaded, loaded.Model)
 	}
-	if len(loaded.Model.EntityTypes) != 25 || len(loaded.Model.Relations) != 24 || len(loaded.Model.Logic) != 6 || len(loaded.Model.Actions) != 5 {
-		t.Fatalf("unexpected projection counts: entities=%d relations=%d logic=%d actions=%d", len(loaded.Model.EntityTypes), len(loaded.Model.Relations), len(loaded.Model.Logic), len(loaded.Model.Actions))
+	if len(loaded.Model.EntityTypes) != 25 || len(loaded.Model.Relations) != 24 || len(loaded.Model.Logic) != 6 || len(loaded.Model.Policies) != 5 || len(loaded.Model.Actions) != 5 {
+		t.Fatalf("unexpected projection counts: entities=%d relations=%d logic=%d policies=%d actions=%d", len(loaded.Model.EntityTypes), len(loaded.Model.Relations), len(loaded.Model.Logic), len(loaded.Model.Policies), len(loaded.Model.Actions))
+	}
+	if loaded.Model.Source == nil || loaded.Model.Source.SolutionID != "futian-economic-analysis" || loaded.Model.Source.SolutionVersion != "0.6.1" {
+		t.Fatalf("solution source metadata is missing: %#v", loaded.Model.Source)
+	}
+	if len(loaded.Model.Source.DomainReleases) != 1 || loaded.Model.Source.DomainReleases[0].Version != "0.2.0" || len(loaded.Model.Source.DomainReleases[0].Exports.Logic) != 6 {
+		t.Fatalf("domain release provenance is incomplete: %#v", loaded.Model.Source.DomainReleases)
 	}
 	indicatorFact := loaded.Model.EntityTypes["indicator-fact"]
 	if indicatorFact.Alias != "指标事实" || indicatorFact.PrimaryDisplay != "indicator_version_id" {
@@ -36,7 +42,9 @@ func TestLoadSolutionProjectsEconomicDomainIntoRuntimeModel(t *testing.T) {
 	foundLogic := false
 	for _, logic := range loaded.Model.Logic {
 		if logic.ID == "period-growth-delta" {
-			foundLogic = logic.AppliesTo == "indicator-fact" && logic.Intent != "" && logic.Resolution.Kind == "deterministic"
+			foundLogic = logic.AppliesTo == "indicator-fact" && logic.Intent != "" && logic.Resolution.Kind == "deterministic" &&
+				logic.Implementation == "deterministic_expression" && len(logic.Inputs) == 2 && logic.Inputs[0].Type == "number" &&
+				logic.Output != nil && logic.Output.Name == "growth_delta_pp" && len(logic.Reads) == 2 && len(logic.Writes) == 1
 		}
 	}
 	if !foundLogic {
@@ -50,6 +58,9 @@ func TestLoadSolutionProjectsEconomicDomainIntoRuntimeModel(t *testing.T) {
 	}
 	if !foundAction {
 		t.Fatalf("action projection is incomplete")
+	}
+	if loaded.Model.Policies[0].Domain != "economic_monitoring" || len(loaded.Model.Policies[0].Rules) == 0 {
+		t.Fatalf("policy projection is incomplete: %#v", loaded.Model.Policies[0])
 	}
 	if loaded.ContentHash == "" || len(loaded.Files) < 10 {
 		t.Fatalf("solution provenance is incomplete: hash=%q files=%d", loaded.ContentHash, len(loaded.Files))

@@ -3,7 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>知识工程 — Cognitive</title>
+<title>候选审查详情 — Cognitive</title>
+<script>
+(()=>{const q=new URL(location.href).searchParams;if(!q.get('fixture')&&!q.get('queue_id')){const target=new URL('ai-workbench.html',location.href);target.searchParams.set('from','legacy-candidate-review');location.replace(target.href)}})();
+</script>
 <style>
 :root{--ink:#2E2E2E;--muted:#6E6862;--faint:#8A847C;--bg:#FAF9F6;--card:#FFFFFF;--deep:#FAF9F6;--line:#E5DFD7;--graph:#B57A4E;--good:#B57A4E;--gap:#A66A2E;--danger:#C76B5B;--purple:#a78bfa;--radius:12px}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -199,7 +202,7 @@ a{color:inherit;text-decoration:none}
     <h1 id="reviewContextTitle">正在解析审查队列</h1>
     <p id="reviewContextMessage">候选、证据与裁决状态必须由 Review Repository 的不可变队列快照提供。</p>
     <div class="review-context-keys" id="reviewContextKeys"><span>queue_id: —</span><span>queue_revision: —</span></div>
-    <div class="review-context-actions"><a class="btn primary" href="knowledge-into-graph.html">返回知识加工</a><a class="btn" href="knowledge-governance.html?view=todo">查看工程待办</a></div>
+    <div class="review-context-actions"><a class="btn primary" href="ai-workbench.html">返回知识项目</a><a class="btn" href="knowledge-into-graph.html">查看 Pipeline</a></div>
   </div>
 </section>
 <aside class="g-sidebar">
@@ -218,7 +221,7 @@ a{color:inherit;text-decoration:none}
     <div class="g-section"><span class="g-section-label">知识应用</span></div>
     <a class="g-item" href="object-view.html"><span class="g-icon">▤</span>对象视图</a>
     <a class="g-item" href="ai-exhibition-hall.html"><span class="g-icon">💬</span>AI 洞察</a>
-    <a class="g-item" href="ai-workbench.html"><span class="g-icon">✦</span>AI 建模</a>
+    <a class="g-item" href="ai-workbench.html"><span class="g-icon">✦</span>知识发现</a>
     <a class="g-item" href="capability-orchestration.html"><span class="g-icon">🔗</span>行动设计</a>
   </nav>
     <div class="g-people"><span class="gp-av">用</span><span class="gp-name">业务用户</span><span class="gp-org">福田区</span></div>
@@ -227,21 +230,15 @@ a{color:inherit;text-decoration:none}
 
 <main class="main">
   <div class="review-fixture-ribbon"><b>UX FIXTURE</b><span>候选、证据及裁决仅保存在当前页面内存，用于评审交互，不会写入图谱或 changelog。</span></div>
-  <nav class="ont-tabs">
-    <a class="ont-tab active" href="knowledge-pipeline.html">总览</a>
-    <a class="ont-tab" href="knowledge-into-graph.html">知识入图 ↗</a>
-    <a class="ont-tab" href="instance-graph.html">知识图谱 ↗</a>
-  </nav>
-
   <div id="pane-overview">
     <div class="page-title" id="knowledgeEngineeringTitle">知识工程</div>
-    <p class="page-sub" id="knowledgeEngineeringSub">各种入图候选的人工确认——LLM 从文档抽出的候选实体 / 关系 / 属性 / 事理，经你确认后才落入图谱。结构化源 field_map 映射是确定性直接入图，不在此裁决（去<a href="knowledge-into-graph.html?view=mapping" style="color:var(--graph)">数据映射</a>看映射任务）。</p>
+    <p class="page-sub" id="knowledgeEngineeringSub">文档 Pipeline 产生的实体、关系、属性与事理候选，经人工确认后才能写入对象与事实。结构化 field_map 属于确定性映射，不在此重复裁决（去<a href="knowledge-into-graph.html?view=mapping" style="color:var(--graph)">知识加工</a>查看映射任务）。</p>
 
-    <div class="cfm-head"><h2>入图确认日报</h2><span class="cfm-date">由入图流水抽取生成 · 待人裁</span></div>
+    <div class="cfm-head"><h2>候选确认日报</h2><span class="cfm-date">由知识加工 Pipeline 生成 · 待人工门禁</span></div>
     <div class="cfm-stats" id="cfmStats" data-contract="GET /api/knowledge-evolution/into-graph/pending-stats" data-phase="1"></div>
     <div id="cfmPane" data-contract="GET /api/knowledge-evolution/into-graph/candidates" data-phase="1"></div>
 
-    <div class="cfm-tip">推荐来自入图流水的 LLM 抽取，结构化映射已确定性入图不在此列。确认 = 落图谱 L3 节点/边并挂 provenance；驳回/修正记 changelog，回流校正抽取。每条可「查看详情」进入图 lineage。</div>
+    <div class="cfm-tip">推荐来自文档 Pipeline 的模型抽取，结构化映射已确定性处理，不在此重复列出。确认后形成受控写入候选并挂 provenance；驳回与修正进入 changelog，并回流校正抽取。</div>
   </div>
 
   <!-- 修正弹窗 -->
@@ -397,7 +394,7 @@ function closeKgFix(){document.getElementById('kgFixMask').classList.remove('ope
 function submitKgFix(){
   var el=document.querySelector('#kgFixReason input:checked');
   var reason=el?el.value:'';var other=document.getElementById('kgFixOther').value.trim();if(other)reason=other;
-  if(!reason){alert('请选择或填写修正原因');return;}
+  if(!reason){cognitiveNotice('请选择或填写修正原因。',{tone:'warn'});return;}
   KG_DECIDED[KG_FIX_ID]={verdict:'no',reason:reason};
   KG_LOG.push({claim_id:KG_FIX_ID,verdict:'no',reason:reason,ts:new Date().toISOString()});
   closeKgFix();renderCfm();

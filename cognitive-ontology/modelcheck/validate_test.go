@@ -64,6 +64,21 @@ func TestValidateModel_DanglingRelationAndLogic(t *testing.T) {
 	}
 }
 
+func TestValidateModel_RejectsWhitespaceIntent(t *testing.T) {
+	m := &schema.OntologyModel{
+		Version: "1.0",
+		Domain:  "d",
+		EntityTypes: map[string]schema.EntityTypeDef{
+			"Task": {IdentityFields: []string{"id"}, Properties: map[string]schema.PropertyDef{"id": {Type: "string"}}},
+		},
+		Logic: []schema.LogicDef{{ID: "l1", Intent: "  ", LogicType: "inference", AppliesTo: "Task"}},
+	}
+	r := ValidateModel(m)
+	if r.OK || codes(r)["logic.intent_missing"] != 1 {
+		t.Fatalf("whitespace Intent must be a blocking error: %+v", r.Issues)
+	}
+}
+
 func TestValidateModel_IdentityNotClosed(t *testing.T) {
 	m := &schema.OntologyModel{
 		Version: "1.0", Domain: "d",
