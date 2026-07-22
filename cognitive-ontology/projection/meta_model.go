@@ -143,6 +143,8 @@ func (p *Projector) countInstances(metaModelName string) int {
 		return len(p.ontology.Capabilities)
 	case "storage_binding":
 		return len(p.ontology.StorageBindings)
+	case "business_resource":
+		return len(p.ontology.BusinessResources)
 	case "evidence_node":
 		return len(p.ontology.EvidenceNodes)
 	case "source_mapping":
@@ -269,6 +271,11 @@ func (p *Projector) buildStats(name string) MetaModelStats {
 				connector = "(unassigned)"
 			}
 			stats.ByCategory[connector]++
+		}
+	case "business_resource":
+		stats.ByCategory = make(map[string]int)
+		for _, resource := range p.ontology.BusinessResources {
+			stats.ByCategory[resource.Type]++
 		}
 	}
 

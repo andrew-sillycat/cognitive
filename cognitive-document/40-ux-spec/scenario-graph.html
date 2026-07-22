@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>场景图详情 — 业务设计</title>
+  <link rel="stylesheet" href="digital-rehearsal.css">
+  <link rel="stylesheet" href="cognitive-nav.css">
+  <link rel="stylesheet" href="ux-authenticity-guard.css">
+  <script src="cognitive-nav.js" defer></script>
+</head>
+<body class="ux-context-pending" data-ux-label="Vertex Graph Definition" data-ux-required="vertex_definition_id,vertex_revision" data-ux-fixture="economic-attribution-vertex-demo" data-ux-direct-copy="直接打开可以体验本地场景视图设计器，但不会连接企业数据或运行真实模型。" data-ux-fixture-copy="本体候选、数据绑定、Logic、知识依据和模板均为合成交互样例；保存只生成本地 VertexRevision 草稿。" data-ux-return-href="rehearsal-scenarios.html" data-ux-return-label="返回场景">
+<main class="dr-app compact dr-view-designer-page">
+  <header class="dr-header">
+    <div class="dr-title-wrap"><span class="dr-title-mark">图</span><div><div class="dr-eyebrow">Vertex / Executable analysis definition</div><h1 class="dr-title">场景图详情</h1><p class="dr-subtitle">Vertex 保存可复用的分析定义；每次运行由它创建独立 Experiment。</p></div></div>
+    <div class="dr-actions"><a class="dr-btn" href="rehearsal-scenarios.html">返回列表</a><span class="dr-mode-badge" id="viewModeBadge">只读预览</span><button class="dr-btn primary" id="editViewButton" onclick="enterEditMode()">编辑草稿</button><button class="dr-btn" onclick="createExperiment()">创建实验</button><button class="dr-btn dr-edit-only" onclick="validateGraph()">检查可运行性</button><button class="dr-btn dr-edit-only" onclick="saveRevision()">保存草稿</button><button class="dr-btn dr-edit-only" onclick="submitRevision()">提交修订</button></div>
+  </header>
+
+  <section class="dr-contextbar">
+    <div class="dr-breadcrumb"><a href="rehearsal-scenarios.html">场景</a><span>/</span><b id="viewNameBreadcrumb">GDP 增速压力视图</b><span>/</span><code class="dr-code" id="viewRevisionCode">VertexRevision 0.6.0-draft.1</code></div>
+    <div class="dr-statuses"><span class="dr-badge info">设计者：经济分析组</span><span class="dr-badge good" id="selectedCountBadge">已选 1 个角色</span><span class="dr-badge warn" id="graphReadiness">尚无计算路径</span></div>
+  </section>
+
+  <nav class="dr-lifecycle-tabs" id="vertexLifecycle" aria-label="场景生命周期">
+    <button class="active" data-lifecycle="overview" onclick="showVertexLifecycle('overview')"><i>01</i><span><b>概览</b><small>状态与使用情况</small></span></button>
+    <button data-lifecycle="design" onclick="showVertexLifecycle('design')"><i>02</i><span><b>设计</b><small>场景图与契约</small></span></button>
+    <button data-lifecycle="publish" onclick="showVertexLifecycle('publish')"><i>03</i><span><b>发布</b><small>版本与检查</small></span></button>
+    <a href="task-workspace.html?vertex_definition_id=vertex-economic-monthly&amp;vertex_revision=0.5.0"><i>04</i><span><b>推演</b><small>实验与结果</small></span></a>
+    <a href="rehearsal-calibration.html?vertex_definition_id=vertex-economic-monthly"><i>05</i><span><b>复盘</b><small>实际与偏差</small></span></a>
+  </nav>
+
+  <section class="dr-usage-strip" id="vertexUsage" aria-label="Vertex 使用方">
+    <div><small>这个 Vertex 给谁用</small><b>由下游创建 Experiment，Vertex 本身不执行</b></div>
+    <span><i>人</i><b>分析人员</b><small>手工发起</small></span>
+    <span><i>报</i><b>报告任务</b><small>生成归因材料</small></span>
+    <span><i>监</i><b>监测规则</b><small>事件触发</small></span>
+    <span><i>AI</i><b>Agent</b><small>授权调用</small></span>
+    <button class="dr-btn" onclick="openUsageDetails()">查看使用关系</button>
+  </section>
+
+  <section class="dr-view-brief" id="vertexBrief" aria-label="场景视图起点">
+    <div class="dr-view-origin dr-edit-only">
+      <label>开始方式</label>
+      <div class="dr-segments" id="originSegments"><button class="dr-segment active" data-origin="question" onclick="startView('question',this)">围绕问题</button><button class="dr-segment" data-origin="blank" onclick="startView('blank',this)">空白画布</button><button class="dr-segment" data-origin="template" onclick="startView('template',this)">使用模板</button></div>
+      <span id="viewOriginNote">当前只放入分析目标，其他内容由你决定是否加入。</span>
+    </div>
+    <div class="dr-view-question">
+      <select class="dr-select" id="scenarioType" onchange="setScenarioType(this.value)"><option value="attribution">归因分析</option><option value="whatif">What-if 推演</option><option value="stress" selected>压力测试</option><option value="validation">关系验证</option></select>
+      <input class="dr-input" id="questionInput" value="金融市场冲击会让 GDP 增速跌破目标吗？">
+      <span id="templateNote">需要用户选择传播路径、Logic、冲击和阈值</span>
+    </div>
+    <div class="dr-view-foundations"><button onclick="openAssetPicker('data')"><small>本次数据</small><b>6/7 字段</b></button><button onclick="openAssetPicker('logic')"><small>Logic</small><b>2 个可选</b></button><button onclick="openAssetPicker('knowledge')"><small>知识依据</small><b>4 项候选</b></button><em>运行时自动保存本次输入版本</em></div>
+  </section>
+
+  <section class="dr-main flush" id="vertexWorkspace">
+    <div class="dr-view-shell">
+      <aside class="dr-candidate-panel dr-edit-only" aria-label="可加入场景的内容">
+        <header><div><div class="dr-eyebrow">Candidate library</div><h2>可加入内容</h2></div><button class="dr-icon-btn" title="创建本体提案" onclick="openOntologyProposal()">＋</button></header>
+        <div class="dr-candidate-search"><input id="candidateSearch" placeholder="搜索对象或知识..." oninput="renderCandidates()"></div>
+        <div class="dr-candidate-tabs" data-select-scope><button class="active" data-kind="all" onclick="setCandidateKind(this,'all')">全部</button><button data-kind="ontology" onclick="setCandidateKind(this,'ontology')">本体</button><button data-kind="knowledge" onclick="setCandidateKind(this,'knowledge')">知识</button></div>
+        <div class="dr-candidate-list" id="candidateList"></div>
+        <footer><span>候选不会自动进入视图</span><button onclick="openTemplatePicker()">查看推荐模板</button></footer>
+      </aside>
+
+      <section class="dr-view-stage">
+        <div class="dr-toolbar spread">
+          <div class="dr-toolbar-group"><button class="dr-btn primary dr-edit-only" onclick="openAddContent()">＋ 新增内容</button><strong id="viewSourceLabel">围绕问题开始</strong><span class="dr-code">基于 economic-kos@2026.07</span></div>
+          <div class="dr-toolbar-group dr-edit-only"><button class="dr-btn" onclick="arrangeGraph()">整理布局</button><button class="dr-btn" onclick="startView('blank')">清空</button></div>
+        </div>
+
+        <div class="dr-view-canvas-wrap" id="graphWorkspace">
+          <div class="dr-view-canvas" id="graphCanvas" ondragover="event.preventDefault()" ondrop="dropCandidate(event)">
+            <div class="dr-view-zone ontology"><span>正式本体对象与关系</span></div>
+            <div class="dr-view-zone hypothesis"><span>当前场景假设与知识</span></div>
+            <svg class="dr-view-edges" id="viewEdges" viewBox="0 0 920 520" aria-label="场景视图关系"></svg>
+            <div id="relationLayer"></div>
+            <div id="viewNodes"></div>
+            <div class="dr-view-empty" id="viewEmpty" hidden><b>这是你的空白场景视图</b><span>从左侧加入本体对象或知识候选，也可以拖到画布中。</span></div>
+          </div>
+        </div>
+
+        <footer class="dr-view-stage-foot">
+          <div class="dr-legend"><span><i class="solid"></i>本体正式关系</span><span><i class="dashed"></i>场景假设</span><span>布局与选择属于当前 Vertex</span></div>
+          <div class="dr-actions"><span class="dr-run-confidence" id="runConfidence">请选择至少一条计算路径</span><button class="dr-btn primary" id="createExperimentButton" onclick="createExperiment()" disabled>创建压力实验</button></div>
+        </footer>
+      </section>
+
+      <aside class="dr-view-inspector" aria-label="场景视图检查器">
+        <div class="dr-inspector-head"><div><div class="dr-eyebrow" id="inspectorKind">ONTOLOGY · INDICATOR</div><h2 id="inspectorTitle">地区生产总值增速</h2></div><span class="dr-state active" id="inspectorState">已加入</span></div>
+        <div class="dr-inspector-body" id="inspectorBody"></div>
+        <div class="dr-inspector-foot dr-edit-only"><button class="dr-btn" id="removeNodeButton" onclick="removeSelected()">移出视图</button><button class="dr-btn primary" onclick="saveSceneConfig()">保存配置</button></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="dr-publish-workspace" id="vertexPublish" hidden>
+    <div class="dr-publish-main">
+      <div class="dr-section-head"><div><div class="dr-section-title">版本与发布</div><div class="dr-section-note">发布会冻结 VertexRevision；后续修改必须创建新草稿。</div></div><button class="dr-btn" onclick="drToast('已比较当前草稿与 0.4.0')">比较版本</button></div>
+      <div class="dr-version-list">
+        <article class="active"><span><i>草稿</i><b>0.6.0-draft.1</b><small>李明 · 今天 10:32</small></span><p>增加金融市场冲击变量，调整 GDP 观察阈值，补充两项知识依据。</p><em>当前编辑</em></article>
+        <article><span><i class="published">已发布</i><b>0.5.0</b><small>经济分析组 · 2026-06-18</small></span><p>月度经济运行归因基线版本，已被 12 次实验引用。</p><em>实验使用</em></article>
+        <article><span><i class="archived">已归档</i><b>0.3.0</b><small>经济分析组 · 2026-05-20</small></span><p>首次引入行业贡献路径和 Excel 字段映射。</p><em>7 次实验</em></article>
+      </div>
+    </div>
+    <aside class="dr-publish-side">
+      <div class="dr-panel-head"><div><div class="dr-panel-title">发布检查</div><div class="dr-panel-note">草稿 0.6.0-draft.1</div></div><span class="dr-badge warn">1 项待确认</span></div>
+      <div class="dr-publish-checks"><span class="good"><i>✓</i><b>分析目标已确认</b><small>地区生产总值增速</small></span><span class="good"><i>✓</i><b>计算路径可运行</b><small>2 条 Logic 已绑定</small></span><span class="good"><i>✓</i><b>输入契约完整</b><small>7 个字段，允许运行时绑定</small></span><span class="warn"><i>!</i><b>业务确认待完成</b><small>金融市场冲击阈值需要负责人确认</small></span></div>
+      <div class="dr-detail-band"><div class="dr-prop-row"><span>发布后状态</span><b>VertexRevision 0.6.0</b></div><div class="dr-prop-row"><span>已有实验</span><b>保持原版本</b></div><div class="dr-prop-row"><span>生产副作用</span><b>关闭</b></div></div>
+      <div class="dr-review-action"><p>提交后进入业务负责人审核，通过后才能用于新实验。</p><button class="dr-btn primary" onclick="submitRevision()">提交发布审核</button></div>
+    </aside>
+  </section>
+</main>
+
+<div class="dr-drawer-mask" id="drDrawerMask" onclick="drCloseDrawer()"></div>
+<aside class="dr-drawer dr-grounded-drawer" id="drDrawer" aria-hidden="true"><header class="dr-drawer-head"><div><div class="dr-eyebrow">Vertex setup</div><h2 data-drawer-title>配置场景视图</h2></div><button class="dr-icon-btn" aria-label="关闭" onclick="drCloseDrawer()">×</button></header><div class="dr-drawer-body" data-drawer-body></div><footer class="dr-drawer-foot"><button class="dr-btn" onclick="drCloseDrawer()">取消</button><button class="dr-btn primary" data-drawer-context-action id="confirmCreateViewButton" onclick="createNewView()" hidden>确认新建</button></footer></aside>
+
+<script src="digital-rehearsal.js"></script>
+<script>
+const SCENARIO_TEMPLATES={
+  attribution:{question:'GDP 增速为什么比目标低？',note:'用户选择比较对象、贡献路径和解释证据',action:'创建归因实验'},
+  whatif:{question:'如果证券交易额恢复，GDP 增速会怎样？',note:'用户选择允许变量、传播路径和 Logic',action:'创建 What-if 实验'},
+  stress:{question:'金融市场冲击会让 GDP 增速跌破目标吗？',note:'需要用户选择传播路径、Logic、冲击和阈值',action:'创建压力实验'},
+  validation:{question:'市场活跃度下降真的能解释金融业承压吗？',note:'用户选择待验证关系、历史数据和判断标准',action:'创建验证实验'}
+};
+
+const NODES={
+  gdp:{id:'gdp',kind:'ontology',group:'本体直接相关',title:'地区生产总值增速',type:'Indicator',domain:'统计监测',relationHint:'分析目标',description:'年度和月度经济运行观察指标',role:'analysis_target',data:'Excel.GDP增速 · 5.2%',logic:'gdp-contribution@2.0',knowledge:'2026 年经济增长目标',status:'verified',x:682,y:88,tone:'target',value:'5.2%'},
+  industry:{id:'industry',kind:'ontology',group:'本体直接相关',title:'金融业运行表现',type:'IndustryPerformance',domain:'产业运行',relationHint:'contributes_to GDP',description:'金融业增加值与运行状态',role:'primary_contributor',data:'Excel.金融业增速 · 3.2%',logic:'gdp-contribution@2.0',knowledge:'金融业核算方法',status:'verified',x:438,y:88,tone:'industry',value:'3.2%'},
+  indicator:{id:'indicator',kind:'ontology',group:'相似场景常用',title:'证券交易额增速',type:'Indicator',domain:'统计监测',relationHint:'affects 金融业',description:'反映证券市场交易活跃度',role:'shock_target',data:'Excel.证券成交额同比 · -8.1%',logic:'finance-growth-elasticity@1.2',knowledge:'指标口径说明',status:'verified',x:194,y:88,tone:'data-node',value:'-8.1%'},
+  enterprise:{id:'enterprise',kind:'ontology',group:'相似场景常用',title:'重点企业业务量变化',type:'EnterpriseObservation',domain:'企业经营',relationHint:'observed_from',description:'重点金融企业经营观测',role:'supporting_observation',data:'现有数据集 · 覆盖 3/4 家',logic:'aggregation@2.0',knowledge:'重点企业名单',status:'partial',x:194,y:300,tone:'',value:'3/4'},
+  claim:{id:'claim',kind:'knowledge',group:'知识中发现',title:'市场活跃度下降',type:'AnalysisClaim',domain:'分析治理',relationHint:'may_explain 金融业',description:'来自行业材料的原因候选',role:'explanation',data:'—',logic:'claim-support-check@0.4',knowledge:'行业报告第 12 页 + 专家意见',status:'candidate',x:438,y:300,tone:'claim',value:''},
+  evidence:{id:'evidence',kind:'knowledge',group:'知识中发现',title:'金融业月度运行材料',type:'EvidenceSet',domain:'知识治理',relationHint:'supported_by',description:'报告、目标文件和专家意见',role:'supporting_evidence',data:'—',logic:'—',knowledge:'4 项可追溯引用',status:'source-bound',x:64,y:300,tone:'evidence-node',value:''}
+};
+
+const EDGES=[
+  {id:'industry-gdp',source:'industry',target:'gdp',type:'contributes_to',formal:true,logic:'gdp-contribution@2.0'},
+  {id:'indicator-industry',source:'indicator',target:'industry',type:'affects',formal:true,logic:'finance-growth-elasticity@1.2'},
+  {id:'enterprise-indicator',source:'enterprise',target:'indicator',type:'observed_from',formal:true,logic:'aggregation@2.0'},
+  {id:'claim-industry',source:'claim',target:'industry',type:'may_explain',formal:false,logic:'claim-support-check@0.4'},
+  {id:'evidence-claim',source:'evidence',target:'claim',type:'supported_by',formal:false,logic:'—'}
+];
+
+let selectedRoles=new Set(['gdp']);
+let selectedNodeId='gdp';
+let analysisTargetId='gdp';
+let candidateKind='all';
+let suppressNodeClick=false;
+let isEditMode=false;
+
+function setDesignerMode(edit){isEditMode=edit;document.body.classList.toggle('is-preview',!edit);document.getElementById('viewModeBadge').textContent=edit?'草稿编辑':'只读预览';document.getElementById('editViewButton').hidden=edit;document.getElementById('scenarioType').disabled=!edit;document.getElementById('questionInput').disabled=!edit}
+function showVertexLifecycle(view,{updateUrl=true}={}){const valid=['overview','design','publish'];view=valid.includes(view)?view:'overview';document.querySelectorAll('#vertexLifecycle [data-lifecycle]').forEach(item=>item.classList.toggle('active',item.dataset.lifecycle===view));document.body.classList.toggle('is-publish-view',view==='publish');document.getElementById('vertexPublish').hidden=view!=='publish';document.getElementById('vertexUsage').hidden=view==='publish';document.getElementById('vertexBrief').hidden=view==='publish';document.getElementById('vertexWorkspace').hidden=view==='publish';setDesignerMode(view==='design');if(view==='publish'){document.getElementById('viewModeBadge').textContent='发布检查';document.getElementById('editViewButton').hidden=true}if(updateUrl){const url=new URL(location.href);url.searchParams.set('view',view);if(view==='design')url.searchParams.set('mode','edit');else url.searchParams.delete('mode');history.replaceState(history.state,'',url.href)}}
+function enterEditMode(){const revision=document.getElementById('viewRevisionCode');if(!revision.textContent.includes('draft'))revision.textContent=`${revision.textContent} → draft.1`;showVertexLifecycle('design');drToast('已从当前版本创建草稿修订，已发布版本保持不变')}
+function openUsageDetails(){drOpenDrawer('Vertex 使用关系',`<div class="dr-drawer-intro"><b>Vertex 不自行运行。</b><p>下游使用方引用不可变 VertexRevision，并为本次数据和参数创建独立 Experiment。</p></div><div class="dr-usage-list"><button onclick="createExperiment()"><span><b>分析人员</b><small>手工选择数据和实验参数</small></span><i>12 次实验</i></button><button onclick="drToast('已打开报告任务引用')"><span><b>经济分析报告</b><small>报告任务调用归因定义</small></span><i>3 个任务</i></button><button onclick="drToast('已打开监测规则引用')"><span><b>指标异常监测</b><small>事件满足条件后创建实验</small></span><i>2 条规则</i></button><button onclick="drToast('已打开 Agent 授权记录')"><span><b>经济分析 Agent</b><small>在权限与审批范围内调用</small></span><i>已授权</i></button></div>`)}
+
+function setScenarioType(type){const template=SCENARIO_TEMPLATES[type];document.getElementById('questionInput').value=template.question;document.getElementById('templateNote').textContent=template.note;document.getElementById('createExperimentButton').textContent=template.action;updateReadiness()}
+function startView(mode,button){if(mode==='question')return openCreateView();if(mode==='template')return openTemplatePicker();if(mode==='copy')return openExistingPicker();document.querySelectorAll('#originSegments .dr-segment').forEach(item=>item.classList.toggle('active',item.dataset.origin===mode));analysisTargetId='';selectedRoles=new Set();selectedNodeId='';document.getElementById('viewSourceLabel').textContent='空白场景视图';document.getElementById('viewOriginNote').textContent='没有预置对象。请从左侧选择或拖入内容。';renderAll();renderEmptyInspector()}
+function setCandidateKind(button,kind){candidateKind=kind;drSelectInGroup(button,'button');renderCandidates()}
+function renderCandidates(){const query=(document.getElementById('candidateSearch')?.value||'').trim().toLowerCase();const items=Object.values(NODES).filter(node=>(candidateKind==='all'||node.kind===candidateKind)&&(!query||`${node.title}${node.type}${node.domain}`.toLowerCase().includes(query)));const groups=[...new Set(items.map(item=>item.group))];document.getElementById('candidateList').innerHTML=groups.map(group=>`<section class="dr-candidate-group"><h3>${group}</h3>${items.filter(item=>item.group===group).map(renderCandidate).join('')}</section>`).join('')||'<div class="dr-candidate-none">没有匹配的候选内容</div>'}
+function renderCandidate(node){const added=selectedRoles.has(node.id);return `<button class="dr-candidate-item ${added?'added':''}" draggable="true" ondragstart="dragCandidate(event,'${node.id}')" onclick="toggleCandidate('${node.id}')"><span class="dr-candidate-mark ${node.kind}">${node.kind==='ontology'?'O':'K'}</span><span><b>${node.title}</b><small>${node.type} · ${node.domain}</small><em>${node.relationHint}</em></span><i>${added?'已加入':'加入'}</i></button>`}
+function toggleCandidate(id){if(!isEditMode)return inspectNodeById(id);if(selectedRoles.has(id)){if(id===analysisTargetId)return drToast('分析目标可在右侧更换；当前不能直接移除');selectedRoles.delete(id);if(selectedNodeId===id)selectedNodeId=''}else{selectedRoles.add(id);selectedNodeId=id}renderAll();if(selectedRoles.has(id))renderInspector(NODES[id]);else renderEmptyInspector()}
+function dragCandidate(event,id){if(!isEditMode)return event.preventDefault();event.dataTransfer.setData('text/plain',id);event.dataTransfer.effectAllowed='copy'}
+function dropCandidate(event){event.preventDefault();if(!isEditMode)return;const id=event.dataTransfer.getData('text/plain');if(!NODES[id])return;const rect=document.getElementById('graphCanvas').getBoundingClientRect();NODES[id].x=Math.max(16,Math.min(728,event.clientX-rect.left-88));NODES[id].y=Math.max(54,Math.min(394,event.clientY-rect.top-48));selectedRoles.add(id);selectedNodeId=id;renderAll();renderInspector(NODES[id])}
+
+function renderAll(){renderCandidates();renderGraph();updateReadiness()}
+function renderGraph(){const host=document.getElementById('viewNodes');host.innerHTML=[...selectedRoles].map(id=>renderNode(NODES[id])).join('');document.getElementById('viewEmpty').hidden=selectedRoles.size>0;renderEdges();enableNodeDrag();document.getElementById('selectedCountBadge').textContent=`已选 ${selectedRoles.size} 个角色`}
+function renderNode(node){const tone=node.id===analysisTargetId?'target':node.tone;return `<article class="dr-view-node ${tone} ${selectedNodeId===node.id?'active':''}" data-node-id="${node.id}" style="left:${node.x}px;top:${node.y}px" onclick="inspectNodeById('${node.id}')"><small>${node.kind==='ontology'?'ONTOLOGY OBJECT':'KNOWLEDGE CANDIDATE'}</small><b>${node.title}</b><p>${node.description}</p><div class="dr-node-tags"><span>${node.role}</span><span>${node.kind==='ontology'?'本体定义只读':'场景假设'}</span></div>${node.value?`<i>${node.value}</i>`:''}</article>`}
+function renderEdges(){const svg=document.getElementById('viewEdges'),layer=document.getElementById('relationLayer');svg.innerHTML='<defs><marker id="viewArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#14766f"></path></marker><marker id="viewHypothesisArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#ae7624"></path></marker></defs>';layer.innerHTML='';EDGES.filter(edge=>selectedRoles.has(edge.source)&&selectedRoles.has(edge.target)).forEach(edge=>{const source=NODES[edge.source],target=NODES[edge.target],x1=source.x+176,y1=source.y+48,x2=target.x,y2=target.y+48,midX=(x1+x2)/2,midY=(y1+y2)/2;svg.insertAdjacentHTML('beforeend',`<path class="dr-view-edge ${edge.formal?'formal':'hypothesis'}" d="M${x1} ${y1} C${midX} ${y1} ${midX} ${y2} ${x2} ${y2}" marker-end="url(#${edge.formal?'viewArrow':'viewHypothesisArrow'})"></path>`);layer.insertAdjacentHTML('beforeend',`<button class="dr-view-relation ${edge.formal?'formal':'hypothesis'}" style="left:${midX-42}px;top:${midY-10}px" onclick="inspectRelation('${edge.id}')">${edge.type}</button>`)})}
+function enableNodeDrag(){if(!isEditMode)return;document.querySelectorAll('.dr-view-node').forEach(node=>{node.addEventListener('pointerdown',event=>{if(event.button!==0)return;const id=node.dataset.nodeId,startX=event.clientX,startY=event.clientY,originX=NODES[id].x,originY=NODES[id].y;let moved=false;node.setPointerCapture(event.pointerId);const move=e=>{const dx=e.clientX-startX,dy=e.clientY-startY;if(Math.abs(dx)+Math.abs(dy)>5)moved=true;NODES[id].x=Math.max(16,Math.min(728,originX+dx));NODES[id].y=Math.max(54,Math.min(394,originY+dy));node.style.left=`${NODES[id].x}px`;node.style.top=`${NODES[id].y}px`;renderEdges()};const up=()=>{node.removeEventListener('pointermove',move);node.removeEventListener('pointerup',up);if(moved){suppressNodeClick=true;setTimeout(()=>suppressNodeClick=false,0)}};node.addEventListener('pointermove',move);node.addEventListener('pointerup',up)})})}
+function arrangeGraph(){const order=['evidence','enterprise','indicator','claim','industry','gdp'];const positions={evidence:[24,300],enterprise:[194,300],indicator:[194,88],claim:[438,300],industry:[438,88],gdp:[682,88]};order.forEach(id=>{if(positions[id]){NODES[id].x=positions[id][0];NODES[id].y=positions[id][1]}});renderGraph();drToast('已按关系方向整理当前视图')}
+
+function inspectNodeById(id){if(suppressNodeClick)return;selectedNodeId=id;renderGraph();renderInspector(NODES[id])}
+function renderInspector(node){document.getElementById('inspectorKind').textContent=node.kind==='ontology'?`ONTOLOGY · ${node.type}`:'KNOWLEDGE · CANDIDATE';document.getElementById('inspectorTitle').textContent=node.title;document.getElementById('inspectorState').textContent=node.kind==='ontology'?'已加入':'场景候选';document.getElementById('removeNodeButton').disabled=node.id===analysisTargetId;document.getElementById('inspectorBody').innerHTML=`<section class="dr-inspector-section"><h3>本体定义 · 只读</h3><div class="dr-prop-row"><span>对象类型</span><b>${node.type}</b></div><div class="dr-prop-row"><span>所属领域</span><b>${node.domain}</b></div><div class="dr-prop-row"><span>正式语义</span><b>${node.description}</b></div></section><section class="dr-inspector-section editable"><h3>场景配置 · 可编辑</h3><label class="dr-field-label">在本视图中的角色</label><select class="dr-select"><option>${node.role}</option><option>analysis_target</option><option>primary_contributor</option><option>shock_target</option><option>supporting_evidence</option></select><div class="dr-switch-row"><span>允许作为实验变量</span><input type="checkbox" ${node.role==='shock_target'?'checked':''}></div><div class="dr-switch-row"><span>作为观察输出</span><input type="checkbox" ${node.id===analysisTargetId?'checked':''}></div></section><section class="dr-inspector-section"><h3>本次绑定</h3><button class="dr-inspector-link" onclick="openAssetPicker('data')"><span>数据</span><b>${node.data}</b></button><button class="dr-inspector-link" onclick="openAssetPicker('logic')"><span>Logic</span><b>${node.logic}</b></button><button class="dr-inspector-link" onclick="openAssetPicker('knowledge')"><span>知识</span><b>${node.knowledge}</b></button></section><section class="dr-inspector-section"><h3>边界</h3><p>${node.kind==='ontology'?'正式定义和关系来自企业本体；当前视图只保存选择、角色、布局和绑定。':'这是当前场景的知识候选或解释假设，不会自动升级为正式本体关系。'}</p></section>`}
+function renderEmptyInspector(){document.getElementById('inspectorKind').textContent='VERTEX VIEW';document.getElementById('inspectorTitle').textContent='尚未选择内容';document.getElementById('inspectorState').textContent='空白';document.getElementById('removeNodeButton').disabled=true;document.getElementById('inspectorBody').innerHTML='<div class="dr-inspector-empty"><b>场景视图由你设计</b><p>从左侧选择本体对象或知识候选。企业本体只提供可用语义和约束，不替你决定分析路径。</p></div>'}
+function inspectRelation(id){const edge=EDGES.find(item=>item.id===id);selectedNodeId='';renderGraph();document.getElementById('inspectorKind').textContent=edge.formal?'ONTOLOGY RELATION':'SCENARIO HYPOTHESIS';document.getElementById('inspectorTitle').textContent=edge.type;document.getElementById('inspectorState').textContent=edge.formal?'正式关系':'待验证';document.getElementById('removeNodeButton').disabled=true;document.getElementById('inspectorBody').innerHTML=`<section class="dr-inspector-section"><h3>${edge.formal?'本体关系 · 只读':'场景假设 · 可编辑'}</h3><div class="dr-prop-row"><span>来源</span><b>${NODES[edge.source].title}</b></div><div class="dr-prop-row"><span>关系</span><b>${edge.type}</b></div><div class="dr-prop-row"><span>目标</span><b>${NODES[edge.target].title}</b></div></section><section class="dr-inspector-section editable"><h3>场景配置 · 可编辑</h3><div class="dr-prop-row"><span>Logic / 模型</span><b>${edge.logic}</b></div><button class="dr-btn" onclick="openAssetPicker('logic')">更换 Logic</button></section><section class="dr-inspector-section"><h3>边界</h3><p>${edge.formal?'场景不能修改正式关系，只能决定是否在当前视图中使用它。':'该关系仅属于当前场景；验证通过后才能提交本体或知识 Proposal。'}</p></section>`}
+
+function openTemplatePicker(){drOpenDrawer('推荐场景模板',`<div class="dr-drawer-intro"><b>模板是可复制的参考，不是企业事实。</b><p>使用后会生成你的场景视图副本，可以删除对象、更换 Logic 和调整布局。</p></div><article class="dr-template-card"><small>区域经济 / 压力测试</small><h3>金融市场冲击压力视图</h3><p>包含 GDP、金融业、证券交易指标、企业观测和两项知识候选。</p><div><span>设计者</span><b>经济分析解决方案组</b><span>业务确认</span><b class="warn">未确认</b><span>本体版本</span><b>economic-kos@2026.07</b><span>最近验证</span><b>2026-06</b></div><button class="dr-btn primary dr-full-button" onclick="applyTemplateCopy()">复制为我的场景视图</button></article>`)}
+function applyTemplateCopy(){selectedRoles=new Set(Object.keys(NODES));selectedNodeId='gdp';document.getElementById('viewSourceLabel').textContent='模板副本 · 可自由编辑';document.getElementById('viewOriginNote').textContent='已复制模板，不会修改原模板；当前选择和布局归你所有。';document.querySelectorAll('#originSegments .dr-segment').forEach(item=>item.classList.toggle('active',item.dataset.origin==='template'));drCloseDrawer();renderAll();renderInspector(NODES.gdp);drToast('模板已复制为你的场景视图')}
+function openExistingPicker(){drOpenDrawer('复制已有场景',`<div class="dr-drawer-intro"><b>复制不会继承运行数据。</b><p>只复制对象选择、关系使用、场景角色、Logic 和布局。</p></div><article class="dr-template-card"><small>我的团队 · 已验证</small><h3>2026 年 5 月经济运行归因</h3><p>设计者：李明 · 最近使用：2026-06-08</p><button class="dr-btn primary dr-full-button" onclick="copyExistingView()">复制并编辑</button></article>`)}
+function copyExistingView(){selectedRoles=new Set(['gdp','industry','indicator','claim']);selectedNodeId='gdp';document.getElementById('viewSourceLabel').textContent='已有场景副本 · 可自由编辑';document.querySelectorAll('#originSegments .dr-segment').forEach(item=>item.classList.toggle('active',item.dataset.origin==='copy'));drCloseDrawer();renderAll();renderInspector(NODES.gdp)}
+function openOntologyProposal(){drOpenDrawer('申请新的本体内容',`<div class="dr-drawer-intro"><b>找不到需要的对象或正式关系？</b><p>场景视图不会直接修改企业本体。你可以提交 Proposal，由领域负责人审核。</p></div><label class="dr-field-label">需要的业务概念</label><input class="dr-input dr-full" placeholder="例如：资本市场活跃度"><label class="dr-field-label">为什么当前本体不够用</label><textarea class="dr-input dr-full" style="height:90px" placeholder="说明分析场景和证据..."></textarea><button class="dr-btn primary dr-full-button" onclick="drToast('本体 Proposal 草稿已创建')">创建 Proposal 草稿</button>`)}
+
+function openCreateView(){pendingCreateMode='question';pendingCreateSource='';pendingCreateQuestion='';drOpenDrawer('新建场景推演',`<div class="dr-drawer-intro"><b>先说清楚业务问题，再确认分析目标。</b><p>系统只从本体、指标目录和知识中返回候选，不会替你决定目标。</p></div><label class="dr-field-label">视图名称</label><input class="dr-input dr-full" id="newViewName" placeholder="例如：金融市场冲击影响分析"><label class="dr-field-label">分析方式</label><select class="dr-select dr-full" id="newViewType"><option value="attribution">归因分析</option><option value="whatif">What-if 推演</option><option value="stress" selected>压力测试</option><option value="validation">关系验证</option></select><div class="dr-create-starts three"><button class="selected" data-create-mode="question" onclick="selectCreateMode(this,'question')"><b>围绕问题</b><span>输入问题并确认目标</span></button><button data-create-mode="blank" onclick="selectCreateMode(this,'blank')"><b>空白画布</b><span>不加入预置对象</span></button><button data-create-mode="template" onclick="selectCreateMode(this,'template')"><b>使用模板</b><span>在本页选择模板</span></button></div><div class="dr-create-source" id="createSourceOptions">${createSourceOptionsHtml('question')}</div><button class="dr-btn primary dr-full-button" id="confirmCreateViewInline" onclick="createNewView()">确认新建场景</button>`);document.getElementById('confirmCreateViewButton').hidden=false;setTimeout(()=>document.getElementById('newViewName')?.focus(),0)}
+let pendingCreateMode='question';
+let pendingCreateSource='';
+let pendingCreateQuestion='';
+function createTargetCandidatesHtml(query=pendingCreateQuestion){if(!query)return '<div class="dr-target-awaiting">输入业务问题后，候选目标会显示在这里。</div>';const normalized=query.toLowerCase(),order=normalized.includes('金融')&&!normalized.includes('gdp')?['industry','gdp','indicator']:['gdp','industry','indicator'];return `<label class="dr-field-label">分析目标候选</label><div class="dr-target-candidates">${order.map((id,index)=>{const node=NODES[id],source=id==='indicator'?'指标目录':'企业本体';return `<button class="${pendingCreateSource===id?'selected':''}" data-create-source="${id}" onclick="selectCreateSource(this,'${id}')"><span class="dr-candidate-mark ontology">O</span><span><b>${node.title}</b><small>${node.type} · ${node.domain}</small><em>来源：${source}</em></span><i>${index===0?'最相关':'候选'}</i></button>`}).join('')}</div><div class="dr-target-missing"><span>没有合适目标？</span><button onclick="openOntologyProposal()">创建临时目标 / 本体 Proposal</button></div>`}
+function createSourceOptionsHtml(mode){if(mode==='blank')return '<div class="dr-create-source-note"><b>从空白画布开始</b><span>不加入对象、关系或知识候选，创建后从“新增内容”开始。</span></div>';if(mode==='question')return `<label class="dr-field-label">你想分析什么</label><div class="dr-question-capture"><input class="dr-input" id="createQuestionInput" placeholder="例如：金融市场冲击会让 GDP 增速跌破目标吗？" onkeydown="if(event.key==='Enter')recognizeCreateQuestion()"><button class="dr-btn" onclick="recognizeCreateQuestion()">识别目标</button></div><div id="createTargetCandidates">${createTargetCandidatesHtml()}</div>`;if(mode==='template')return `<label class="dr-field-label">选择模板</label><div class="dr-create-source-list"><button class="selected" data-create-source="market-stress" onclick="selectCreateSource(this,'market-stress')"><span><b>金融市场冲击压力视图</b><small>解决方案组设计 · 业务未确认 · 最近验证 2026-06</small></span><i>6 个角色</i></button><button data-create-source="annual-target" onclick="selectCreateSource(this,'annual-target')"><span><b>年度目标达成分析</b><small>经济分析组设计 · 组织推荐 · 最近验证 2026-05</small></span><i>3 个角色</i></button></div>`;return `<label class="dr-field-label">选择已有场景</label><div class="dr-create-source-list"><button class="selected" data-create-source="may-attribution" onclick="selectCreateSource(this,'may-attribution')"><span><b>2026 年 5 月经济运行归因</b><small>李明 · 已验证 · 团队可见</small></span><i>最近使用</i></button><button data-create-source="enterprise-risk" onclick="selectCreateSource(this,'enterprise-risk')"><span><b>重点企业波动传导</b><small>产业分析组 · 已发布 · 团队可见</small></span><i>7 次运行</i></button></div>`}
+function recognizeCreateQuestion(){pendingCreateQuestion=document.getElementById('createQuestionInput')?.value.trim()||'';if(!pendingCreateQuestion)return drToast('请先输入业务问题');pendingCreateSource='';document.getElementById('createTargetCandidates').innerHTML=createTargetCandidatesHtml(pendingCreateQuestion);drToast('已从企业本体和指标目录找到目标候选，请确认一个目标')}
+function selectCreateMode(button,mode){pendingCreateMode=mode;pendingCreateSource={question:'',blank:'',template:'market-stress',copy:'may-attribution'}[mode];document.querySelectorAll('[data-create-mode]').forEach(item=>item.classList.toggle('selected',item===button));document.getElementById('createSourceOptions').innerHTML=createSourceOptionsHtml(mode)}
+function selectCreateSource(button,source){pendingCreateSource=source;document.querySelectorAll('[data-create-source]').forEach(item=>item.classList.toggle('selected',item===button))}
+function applyCreateSelection(mode,source){NODES.gdp.role='analysis_target';NODES.industry.role='primary_contributor';NODES.indicator.role='shock_target';analysisTargetId=mode==='blank'?'':mode==='question'?(source||'gdp'):'gdp';if(analysisTargetId)NODES[analysisTargetId].role='analysis_target';if(mode==='blank')selectedRoles=new Set();else if(mode==='question')selectedRoles=new Set([analysisTargetId]);else if(mode==='template')selectedRoles=new Set(source==='annual-target'?['gdp','industry','indicator']:Object.keys(NODES));else selectedRoles=new Set(source==='enterprise-risk'?['gdp','industry','enterprise']:['gdp','industry','indicator','claim']);selectedNodeId=analysisTargetId||([...selectedRoles][0]||'');document.getElementById('viewSourceLabel').textContent={question:'围绕问题开始',blank:'空白场景视图',template:'模板副本 · 可自由编辑',copy:'已有场景副本 · 可自由编辑'}[mode];document.getElementById('viewOriginNote').textContent=mode==='template'?'已复制所选模板，当前选择和布局归你所有。':mode==='copy'?'已复制所选场景，不继承原运行数据。':'其他内容由你决定是否加入。';document.querySelectorAll('#originSegments .dr-segment').forEach(item=>item.classList.toggle('active',item.dataset.origin===mode));renderAll();if(selectedNodeId)renderInspector(NODES[selectedNodeId]);else renderEmptyInspector()}
+function createNewView(){const name=document.getElementById('newViewName')?.value.trim();if(!name)return drToast('请输入视图名称');const type=document.getElementById('newViewType')?.value||'stress';if(pendingCreateMode==='question'){pendingCreateQuestion=document.getElementById('createQuestionInput')?.value.trim()||pendingCreateQuestion;if(!pendingCreateQuestion)return drToast('请先输入业务问题');if(!pendingCreateSource)return drToast('请从识别结果中确认一个分析目标')}document.getElementById('viewNameBreadcrumb').textContent=name;document.getElementById('scenarioType').value=type;document.getElementById('questionInput').value=pendingCreateQuestion;drCloseDrawer();showVertexLifecycle('design');setScenarioType(type);if(pendingCreateMode==='question')document.getElementById('questionInput').value=pendingCreateQuestion;applyCreateSelection(pendingCreateMode,pendingCreateSource);drToast('新的场景视图已创建')}
+function openAddContent(){drOpenDrawer('新增内容',`<div class="dr-drawer-intro"><b>选择要加入当前视图的内容类型。</b><p>本体对象和正式关系保持只读；知识和假设只属于当前场景。</p></div><div class="dr-add-entry-list"><button onclick="focusCandidates('ontology')"><span class="dr-candidate-mark ontology">O</span><span><b>从企业本体选择</b><small>加入现有对象类型和正式关系</small></span><i>进入选择</i></button><button onclick="focusCandidates('knowledge')"><span class="dr-candidate-mark knowledge">K</span><span><b>从知识中选择</b><small>加入证据、原因主张和业务依据</small></span><i>进入选择</i></button><button onclick="openHypothesisForm()"><span class="dr-candidate-mark knowledge">H</span><span><b>新增场景假设</b><small>只进入当前视图，后续需要验证</small></span><i>创建</i></button><button onclick="openOntologyProposal()"><span class="dr-candidate-mark ontology">P</span><span><b>申请新的本体内容</b><small>找不到需要的正式对象或关系</small></span><i>Proposal</i></button></div>`)}
+function focusCandidates(kind){candidateKind=kind;document.querySelectorAll('.dr-candidate-tabs button').forEach(item=>item.classList.toggle('active',item.dataset.kind===kind));drCloseDrawer();renderCandidates();document.getElementById('candidateSearch')?.focus();drToast(kind==='ontology'?'请选择要加入的本体对象':'请选择要加入的知识候选')}
+function openHypothesisForm(){drOpenDrawer('新增场景假设',`<div class="dr-drawer-intro"><b>假设不是正式本体关系。</b><p>它只属于当前 Vertex，验证通过后才能提交知识或本体 Proposal。</p></div><label class="dr-field-label">原因主张</label><input class="dr-input dr-full" id="newHypothesisTitle" placeholder="例如：市场活跃度下降"><label class="dr-field-label">可能解释</label><select class="dr-select dr-full"><option>金融业运行表现</option><option>地区生产总值增速</option></select><label class="dr-field-label">初始依据</label><textarea class="dr-input dr-full" style="height:80px" placeholder="引用报告、访谈或专家意见..."></textarea><button class="dr-btn primary dr-full-button" onclick="addHypothesis()">加入当前视图</button>`)}
+function addHypothesis(){const title=document.getElementById('newHypothesisTitle')?.value.trim();if(!title)return drToast('请输入原因主张');NODES.claim.title=title;selectedRoles.add('claim');selectedRoles.add('industry');selectedNodeId='claim';drCloseDrawer();renderAll();renderInspector(NODES.claim);drToast('场景假设已加入，当前状态为待验证')}
+
+function openAssetPicker(kind='data'){const views={data:dataPanel,logic:logicPanel,knowledge:knowledgePanel};const titles={data:'绑定本次分析数据',logic:'选择 Logic / 模型',knowledge:'引用业务知识'};drOpenDrawer(titles[kind],views[kind]())}
+function dataPanel(){return `<div class="dr-drawer-intro"><b>不要求企业预建快照。</b><p>上传 Excel、选择现有数据集或执行一次只读获取。运行时自动保存本次输入版本。</p></div><div class="dr-source-actions"><button class="dr-source-action" onclick="drToast('已选择 Excel 文件')"><b>上传 Excel</b><small>适合报表和临时分析</small></button><button class="dr-source-action" onclick="drToast('已打开数据集目录')"><b>选择已有数据集</b><small>复用现有数据资产</small></button><button class="dr-source-action" onclick="drToast('已创建一次性只读获取')"><b>一次性读取</b><small>只取当前视图所需字段</small></button></div><div class="dr-data-file" style="margin-top:12px"><span><b>2026年6月经济运行.xlsx</b><small>6/7 字段已匹配 · 1 项覆盖缺口</small></span><i>可用</i></div>`}
+function logicPanel(){return `<div class="dr-drawer-intro"><b>本体关系不等于计算模型。</b><p>What-if 和压力测试只有绑定 Logic 后才能计算。工具实现在 Logic 内部，不进入场景图。</p></div><div class="dr-logic-row ready"><span><small>金融业 → GDP</small><b>gdp-contribution@2.0</b><em>正式核算公式</em></span><i>可选</i></div><div class="dr-logic-row ready"><span><small>证券交易额 → 金融业</small><b>finance-growth-elasticity@1.2</b><em>经验弹性规则 · 可信度中</em></span><i>可选</i></div><div class="dr-callout warn">没有 Logic 的关系可以留在视图中，但不能生成数量推演结果。</div>`}
+function knowledgePanel(){return `<div class="dr-drawer-intro"><b>知识提供依据，不替代数量计算。</b><p>知识可以支持对象选择、原因假设、冲击范围和阈值来源。</p></div><div class="dr-knowledge-row"><span><small>核算方法</small><b>地区生产总值行业贡献核算说明</b><em>支持 contributes_to</em></span><i>候选</i></div><div class="dr-knowledge-row"><span><small>目标文件</small><b>2026 年经济增长目标</b><em>支持 GDP 低于 5% 阈值</em></span><i>候选</i></div><div class="dr-knowledge-row"><span><small>专家意见</small><b>金融市场压力情景讨论纪要</b><em>冲击只作用于实验分支，不改真实事实</em></span><i>候选</i></div>`}
+
+function removeSelected(){if(!selectedNodeId||selectedNodeId===analysisTargetId)return;selectedRoles.delete(selectedNodeId);selectedNodeId='';renderAll();renderEmptyInspector()}
+function saveSceneConfig(){drToast('视图角色、布局和绑定已保存；本体定义保持不变')}
+function updateReadiness(){const usableEdges=EDGES.filter(edge=>edge.formal&&edge.logic!=='—'&&selectedRoles.has(edge.source)&&selectedRoles.has(edge.target));const ready=usableEdges.length>0;document.getElementById('graphReadiness').className=`dr-badge ${ready?'good':'warn'}`;document.getElementById('graphReadiness').textContent=ready?`${usableEdges.length} 条计算路径`:'尚无计算路径';document.getElementById('runConfidence').textContent=ready?'可以创建实验 · 结果保留数据和模型边界':'请选择至少一条计算路径';document.getElementById('createExperimentButton').disabled=!ready}
+function validateGraph(){const formalEdges=EDGES.filter(edge=>edge.formal&&selectedRoles.has(edge.source)&&selectedRoles.has(edge.target));if(!formalEdges.length)return drOpenDrawer('可运行性检查','<div class="dr-check-result"><b>尚不能运行</b><span>当前只有分析目标。请从左侧加入至少一个与目标相连的本体对象，并检查 Logic。</span></div>');drOpenDrawer('可运行性检查',`<div class="dr-check-result good"><b>当前视图可以创建实验</b><span>已选择 ${selectedRoles.size} 个角色、${formalEdges.length} 条正式关系和 ${formalEdges.filter(edge=>edge.logic!=='—').length} 条计算路径。</span></div><div class="dr-callout info">系统只检查你设计的当前视图，不会自动补入其他业务对象。</div>`)}
+function createExperiment(){if(document.getElementById('createExperimentButton').disabled)return validateGraph();drOpenDrawer('创建实验',`<div class="dr-check-result good"><b>从最近已发布版本创建实验</b><span>草稿不能直接运行。Experiment 将引用 VertexRevision 0.5.0，并为本次数据和参数自动留版。</span></div><div class="dr-prop-row"><span>当前设计</span><b>${document.getElementById('viewSourceLabel').textContent}</b></div><div class="dr-prop-row"><span>运行版本</span><b>VertexRevision 0.5.0 · 已发布</b></div><div class="dr-prop-row"><span>生产副作用</span><b>关闭</b></div><a class="dr-btn primary dr-full-button" href="task-workspace.html?vertex_definition_id=vertex-economic-monthly&amp;vertex_revision=0.5.0&amp;experiment_id=EXP-2026-073&amp;vertex_snapshot_id=snapshot-vertex-economic-monthly-0.5.0">进入实验工作台</a>`)}
+function saveRevision(){try{localStorage.setItem('cognitive-vertex-draft','0.5.0-draft.1')}catch(_){ }drToast('VertexRevision 草稿已保存到本地')}
+function submitRevision(){drOpenDrawer('提交 VertexRevision','<div class="dr-drawer-intro"><b>提交的是你设计的场景视图。</b><p>包括本体对象选择、关系使用、场景角色、布局、数据绑定、Logic 和知识依据；不修改企业本体。</p></div><div class="dr-callout info">新的对象类型或正式关系必须单独提交本体 Proposal。</div>')}
+
+function loadVertexDefinition(id){const previews={
+  'econ-monthly':{type:'attribution',question:'本月 GDP 增速为什么比目标低？',roles:['gdp','industry','indicator','enterprise','claim','evidence']},
+  'market-stress':{type:'stress',question:'金融市场冲击会让 GDP 增速跌破目标吗？',roles:['gdp','industry','indicator','claim','evidence']},
+  'enterprise-risk':{type:'attribution',question:'重点企业波动如何传导至总体经济运行？',roles:['gdp','industry','indicator','enterprise']},
+  'annual-target':{type:'whatif',question:'如果金融业增速恢复，年度 GDP 目标能否达成？',roles:['gdp','industry','indicator']}
+};const preview=previews[id]||previews['econ-monthly'];document.getElementById('scenarioType').value=preview.type;setScenarioType(preview.type);document.getElementById('questionInput').value=preview.question;selectedRoles=new Set(preview.roles);analysisTargetId='gdp';selectedNodeId='gdp';document.getElementById('viewSourceLabel').textContent='已保存的 VertexRevision';document.getElementById('viewOriginNote').textContent='当前展示不可变版本；编辑会创建新的草稿修订。';renderAll();renderInspector(NODES.gdp)}
+
+renderCandidates();
+renderGraph();
+renderInspector(NODES.gdp);
+const viewQuery=new URLSearchParams(location.search);
+const requestedDefinition=viewQuery.get('vertex_definition_id');
+const requestedName=viewQuery.get('name');
+const requestedStart=viewQuery.get('start');
+const requestedSource=viewQuery.get('source');
+const requestedQuestion=viewQuery.get('question');
+const requestedRevision=viewQuery.get('vertex_revision');
+const requestedMode=viewQuery.get('mode');
+const requestedView=viewQuery.get('view');
+const requestedType=viewQuery.get('type');
+if(requestedName){document.getElementById('viewNameBreadcrumb').textContent=requestedName;document.getElementById('viewNameBreadcrumb').title=requestedName}
+if(requestedRevision)document.getElementById('viewRevisionCode').textContent=`VertexRevision ${requestedRevision}`;
+if(['question','blank','template','copy'].includes(requestedStart))applyCreateSelection(requestedStart,requestedSource);else loadVertexDefinition(requestedDefinition||'econ-monthly');
+if(['attribution','whatif','stress','validation'].includes(requestedType)){document.getElementById('scenarioType').value=requestedType;setScenarioType(requestedType)}
+if(requestedQuestion)document.getElementById('questionInput').value=requestedQuestion;
+showVertexLifecycle(requestedView||(requestedMode==='edit'||requestedStart?'design':'overview'),{updateUrl:false});
+renderGraph();
+</script>
+<script src="ux-authenticity-guard.js"></script>
+</body>
+</html>

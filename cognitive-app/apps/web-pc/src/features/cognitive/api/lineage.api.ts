@@ -1,5 +1,6 @@
 import type { BackendResult } from '../types'
 import { BackendStateEnum } from '../types'
+import { cognitiveFetch } from './cognitiveFetch'
 
 // 知识溯源 3 端点契约(后端 LineageViewService 投影层)
 export interface LineageFieldSource {
@@ -107,7 +108,7 @@ function buildLineageQuery(params?: LineagePageParams): string {
 // 后端返回 { items, total },沿用 BackendResult 状态约定
 async function requestPage<T>(path: string): Promise<BackendResult<LineagePage<T>>> {
   try {
-    const response = await fetch(path, { headers: { Accept: 'application/json' } })
+    const response = await cognitiveFetch(path, { headers: { Accept: 'application/json' } })
 
     if (response.status === 204) return { state: BackendStateEnum.Empty, data: { items: [], total: 0 }, message: 'empty response', status: response.status }
     if (response.status === 403) return { state: BackendStateEnum.Forbidden, data: null, message: 'no permission', status: response.status }

@@ -3,26 +3,14 @@
     <!-- Page header -->
     <div class="page-header">
       <div class="page-title">
-        <h1>{{ t('cognitive.nav.dataSupply') }}</h1>
+        <h1>{{ t('cognitive.nav.shell.dataSourceAccess') }}</h1>
         <p>{{ t('cognitive.dataSupply.headerSubtitle') }}</p>
       </div>
       <div class="header-actions">
-        <n-button size="small" secondary @click="goCollector">📁 采集器配置</n-button>
-        <n-button size="small" secondary @click="openFileImport">📊 上传文件</n-button>
-        <n-button size="small" type="primary" @click="registerVisible = true">🗄️ 注册数据源</n-button>
+        <n-button size="small" secondary @click="goCollector">▣ 采集器配置</n-button>
+        <n-button size="small" secondary @click="openFileImport">⇧ 上传文件</n-button>
+        <n-button size="small" type="primary" @click="registerVisible = true">＋ 注册数据源</n-button>
       </div>
-    </div>
-
-    <!-- 子页 tab -->
-    <div class="sub-tabs">
-      <button
-        v-for="tab in subTabs"
-        :key="tab.routeName"
-        type="button"
-        :class="['sub-tab', { active: activeSubTab === tab.routeName }]"
-        @click="goSubTab(tab.routeName)">
-        {{ t(tab.label) }}
-      </button>
     </div>
 
     <!-- Summary bar -->
@@ -384,7 +372,7 @@ import { t } from '@dintal/i18n'
 import { NButton, NDropdown, NInput, NInputNumber, NModal, NSelect, NUpload, useDialog, useMessage } from 'naive-ui'
 import type { UploadFileInfo } from 'naive-ui'
 import { computed, onMounted, ref } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { useRouter } from 'vue-router'
 import { analyzeDatasourceFile, bindDataSupplyDraftSource, confirmDataSupplyDraftImport, createDataSupplyImportJob, createDatasource, deleteDatasource, getDataSupplyDraftAssets, getDatasourcePermissions, getDatasourcesList, getDatasourcesSummary, testDatasourceConnection, updateDatasource } from '../api/businessMap.api'
 import { BackendStateEnum } from '../types'
 import type { DataSupplyBindSourceResponse, DataSupplyConfirmImportResponse, DataSupplyDraftAsset, DataSupplyImportJobResponse, DatasourceAnalyzeResponse, DatasourceCreateRequest, DatasourceDeleteConflict, DatasourceDraftTable, DatasourceItemContract, DatasourcePermissionContract, DatasourcesSummaryContract, DatasourceUpdateRequest } from '../types'
@@ -392,19 +380,6 @@ import type { DataSupplyBindSourceResponse, DataSupplyConfirmImportResponse, Dat
 const message = useMessage()
 const dialog = useDialog()
 const router = useRouter()
-const route = useRoute()
-
-const subTabs = [
-  { routeName: 'CognitiveMetamodel', label: 'cognitive.nav.dataSupply' },
-  { routeName: 'CognitiveCollectionSchedule', label: 'cognitive.nav.collectionSchedule' }
-] as const
-
-const activeSubTab = computed(() => route.name as string)
-
-function goSubTab(routeName: string): void {
-  if (routeName === activeSubTab.value) return
-  void router.push({ name: routeName })
-}
 
 function goGovernance(srcName: string) {
   void router.push({ name: 'CognitiveMetaGovernance', query: { src: srcName } })
@@ -860,12 +835,6 @@ onMounted(() => { void loadSummary(); void loadList(); void loadDraftAssets() })
 .page-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; margin-bottom: 20px; }
 .page-title { h1 { font-family: Georgia, serif; font-size: 26px; line-height: 1.1; margin: 0; } p { font-size: 12px; color: var(--muted); max-width: 600px; line-height: 1.7; margin-top: 6px; margin-bottom: 0; } }
 .header-actions { display: flex; gap: 8px; flex-shrink: 0; }
-
-.sub-tabs { display: flex; gap: 0; border-bottom: 2px solid rgba(127, 140, 141, 0.14); margin-bottom: 18px; }
-.sub-tab { padding: 10px 18px; border: 0; background: none; color: var(--muted); font-size: 13px; font-weight: 700; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -2px; font-family: inherit; transition: color 0.12s;
-  &:hover { color: var(--graph); }
-  &.active { color: var(--graph); border-bottom-color: var(--graph); }
-}
 
 /* Summary bar */
 .summary-bar { display: flex; align-items: center; gap: 16px; padding: 14px 20px; border-radius: 12px; background: var(--panel); border: 1px solid rgba(127, 140, 141, 0.1); margin-bottom: 20px; flex-wrap: wrap; }

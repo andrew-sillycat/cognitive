@@ -1,5 +1,48 @@
 package schema
 
+// businessResourceMetaDef describes governed data and executable resources.
+// It is an inert catalog declaration and does not enter the business fact graph.
+func businessResourceMetaDef() MetaModelDef {
+	return MetaModelDef{
+		Name:        "business_resource",
+		Alias:       "业务资源",
+		Description: "可发现、可授权、可运行和可供给的数据、API、MCP、工具或 Skill 声明",
+		Category:    MetaCategoryInert,
+		Fields: []MetaFieldDef{
+			{Name: "id", Alias: "声明标识", Type: "string", Required: true, Description: "模型内稳定且唯一的资源声明 ID"},
+			{Name: "name", Alias: "名称", Type: "string", Required: true, Description: "人可读资源名称"},
+			{Name: "description", Alias: "描述", Type: "string", Required: false, Description: "资源用途与边界"},
+			{Name: "type", Alias: "资源类型", Type: "enum", Required: true, Description: "统一目录类型", EnumValues: []string{"data", "api", "mcp", "tool", "skill"}},
+			{Name: "resource_ref", Alias: "资源引用", Type: "string", Required: true, Description: "稳定、部署中立的逻辑引用"},
+			{Name: "version", Alias: "版本", Type: "string", Required: true, Description: "不可变资源版本"},
+			{Name: "status", Alias: "声明状态", Type: "enum", Required: true, Description: "声明治理状态", EnumValues: []string{"draft", "active", "deprecated", "blocked"}},
+			{Name: "lifecycle_stage", Alias: "生命周期阶段", Type: "enum", Required: true, Description: "资源六阶段门禁位置", EnumValues: []string{"register", "acquire", "parse", "organize", "classify", "supply"}},
+			{Name: "owner_ref", Alias: "责任方", Type: "string", Required: true, Description: "责任主体逻辑引用"},
+			{Name: "access", Alias: "访问边界", Type: "object", Required: true, Description: "public/internal/restricted 与允许角色"},
+			{Name: "connector_ref", Alias: "连接器", Type: "string", Required: false, Description: "部署中立连接器逻辑名"},
+			{Name: "implementation_ref", Alias: "运行实现", Type: "string", Required: false, Description: "API/MCP/Tool/Skill 运行时逻辑引用"},
+			{Name: "capability_refs", Alias: "能力引用", Type: "array", Required: false, Description: "资源支撑的已声明业务能力", RefTarget: "capability"},
+			{Name: "metadata", Alias: "补充元数据", Type: "map", Required: false, Description: "非敏感、部署中立的受控元数据"},
+		},
+		References: []MetaRefDef{
+			{Field: "capability_refs", Target: "capability", Cardinality: "N:M", Description: "资源支撑的业务能力"},
+		},
+		Lifecycle: &MetaLifecycle{
+			States:    []string{"register", "acquire", "parse", "organize", "classify", "supply"},
+			InitState: "register",
+			Transitions: []string{
+				"register -> acquire", "acquire -> parse", "parse -> organize",
+				"organize -> classify", "classify -> supply",
+			},
+		},
+		Constraints: []string{
+			"resource_ref 在模型内唯一且必须携带不可变 version",
+			"本体声明不得保存 endpoint、host 或凭据",
+			"只有运行时注册表确认已装配后，前台才可显示为可使用",
+		},
+	}
+}
+
 // entityTypeMetaDef EntityType 元模型的自描述
 func entityTypeMetaDef() MetaModelDef {
 	return MetaModelDef{

@@ -5,14 +5,10 @@ import { defineConfig, mergeConfig } from 'vite'
 export default defineConfig(({ command, mode }) => {
   // 获取基础配置 + 性能优化配置
   const baseConfig = createViteConfig({ command, mode })
-  // 生产身份由已鉴权的 nexus bridge 注入，浏览器代码不持有这些 Header。
-  // 本地 dev 没有 bridge，因此仅在 Vite 代理侧模拟一个稳定的租户身份。
+  // 身份由浏览器 Bearer Token 与后端 OIDC 验签建立；代理不再伪造用户/组织 Header。
   const localBackendProxy = {
     target: process.env.COGNITIVE_LOCAL_BACKEND || 'http://127.0.0.1:9902',
-    changeOrigin: true,
-    ...(mode === 'dev'
-      ? { headers: { 'X-User-Id': 'local-fde', 'X-Org-Id': 'local-organization' } }
-      : {})
+    changeOrigin: true
   }
 
   // Web PC 专属配置
@@ -33,7 +29,6 @@ export default defineConfig(({ command, mode }) => {
         ...baseConfig.server?.proxy,
         '/api/cognitive': localBackendProxy,
         '/api/ai-workbench': localBackendProxy,
-        '/api/workspaces': localBackendProxy,
         '/api/knowledge-evolution': localBackendProxy
       }
     },
@@ -59,7 +54,6 @@ export default defineConfig(({ command, mode }) => {
       '/api/source': localBackendProxy,
       '/api/harvest': localBackendProxy,
       '/api/ai-workbench': localBackendProxy,
-      '/api/workspaces': localBackendProxy,
       '/api/knowledge-evolution': localBackendProxy,
       '/api/ask': localBackendProxy,
       '/api/ingest': localBackendProxy,

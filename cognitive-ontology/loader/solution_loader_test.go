@@ -4,6 +4,7 @@ import (
 	"os"
 	"path/filepath"
 	"testing"
+	"unicode"
 )
 
 func TestLoadSolutionProjectsEconomicDomainIntoRuntimeModel(t *testing.T) {
@@ -20,6 +21,38 @@ func TestLoadSolutionProjectsEconomicDomainIntoRuntimeModel(t *testing.T) {
 	}
 	if len(loaded.Model.EntityTypes) != 25 || len(loaded.Model.Relations) != 24 || len(loaded.Model.Logic) != 6 || len(loaded.Model.Policies) != 5 || len(loaded.Model.Actions) != 5 {
 		t.Fatalf("unexpected projection counts: entities=%d relations=%d logic=%d policies=%d actions=%d", len(loaded.Model.EntityTypes), len(loaded.Model.Relations), len(loaded.Model.Logic), len(loaded.Model.Policies), len(loaded.Model.Actions))
+	}
+	foundClaimSubjectRelation := false
+	for _, relation := range loaded.Model.Relations {
+		hasChineseName := false
+		for _, character := range relation.Alias {
+			if unicode.Is(unicode.Han, character) {
+				hasChineseName = true
+				break
+			}
+		}
+		if !hasChineseName {
+			t.Fatalf("relation %q lacks a Chinese display name: %q", relation.Type, relation.Alias)
+		}
+		if relation.Type == "claim-explains-subject" {
+			foundClaimSubjectRelation = relation.Alias == "分析主张解释观察主体"
+		}
+	}
+	if !foundClaimSubjectRelation {
+		t.Fatalf("claim-explains-subject Chinese name is missing")
+	}
+	if len(loaded.Model.BusinessResources) != 8 {
+		t.Fatalf("solution business resources = %d, want 8", len(loaded.Model.BusinessResources))
+	}
+	resourceTypes := map[string]int{}
+	for _, resource := range loaded.Model.BusinessResources {
+		resourceTypes[resource.Type]++
+		if resource.Status != "active" || resource.ImplementationRef == "" || resource.OwnerRef == "" {
+			t.Fatalf("solution resource is incomplete: %#v", resource)
+		}
+	}
+	if resourceTypes["skill"] != 1 || resourceTypes["tool"] != 7 {
+		t.Fatalf("solution resource types = %#v", resourceTypes)
 	}
 	if loaded.Model.Source == nil || loaded.Model.Source.SolutionID != "futian-economic-analysis" || loaded.Model.Source.SolutionVersion != "0.6.1" {
 		t.Fatalf("solution source metadata is missing: %#v", loaded.Model.Source)

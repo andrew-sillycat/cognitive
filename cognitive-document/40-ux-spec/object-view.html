@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<title>对象与事实 - Cognitive</title>
+<title>对象浏览 - Cognitive</title>
 <style>
 :root{
   --bg:#f4f5f6;--surface:#fff;--surface-2:#f8f9fa;--line:#dfe3e6;--line-strong:#cbd2d7;
@@ -48,14 +48,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[t
 .search-clear{display:none;position:absolute;right:8px;top:5px;width:28px;height:28px;border:0;background:transparent;color:#77838b;cursor:pointer;font-size:16px}.search-clear.visible{display:block}
 .search-submit{height:38px;padding:0 16px;border:1px solid var(--accent);border-radius:0 6px 6px 0;background:var(--accent);color:#fff;font-size:11px;font-weight:800;cursor:pointer}
 .search-hint{max-width:1240px;margin:7px auto 0;color:var(--faint);font-size:9px}
-.of-nav{height:38px;display:flex;align-items:end;padding:0 20px;background:#fbfcfd;border-bottom:1px solid var(--line)}
-.of-nav-inner{width:100%;max-width:1240px;margin:0 auto;display:flex;align-items:end;gap:3px}
-.of-nav-link{height:37px;display:inline-flex;align-items:center;padding:0 13px;border-bottom:2px solid transparent;color:#65727a;text-decoration:none;font-size:10px;font-weight:850}
-.of-nav-link:hover{color:var(--ink)}
-.of-nav-link.active{border-bottom-color:var(--accent);color:var(--accent)}
-.view-tabs{height:39px;display:flex;align-items:end;gap:3px;padding:0 20px;background:var(--surface);border-bottom:1px solid var(--line)}
-.view-tabs-inner{width:100%;max-width:1240px;margin:0 auto;display:flex;align-items:end;gap:3px}
-.view-tab{height:38px;padding:0 13px;border:0;border-bottom:2px solid transparent;background:transparent;color:#65727a;font-size:11px;font-weight:760;cursor:pointer}.view-tab:hover{color:var(--ink)}.view-tab.active{border-bottom-color:var(--accent);color:var(--accent)}
+.view-tabs{margin-bottom:2px}
+.view-tabs-inner{display:grid;gap:2px}
+.view-tab{width:100%;min-height:32px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:5px 7px;border:1px solid transparent;border-left:2px solid transparent;border-radius:4px;background:transparent;color:#65727a;font-size:10px;font-weight:800;text-align:left;cursor:pointer}.view-tab:hover{background:#fff;color:var(--ink)}.view-tab.active{border-color:#c9dce3;border-left-color:var(--accent);background:#edf5f7;color:var(--accent)}
 .count{display:inline-flex;min-width:18px;justify-content:center;margin-left:4px;padding:1px 5px;border-radius:9px;background:#eef1f3;color:#647079;font-size:9px}.view-tab.active .count{background:var(--accent-soft);color:var(--accent)}
 .workspace{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:188px minmax(0,1fr);min-height:calc(100vh - 167px);padding:14px 20px 28px;gap:18px}
 .facets{border-right:1px solid var(--line);padding:4px 14px 0 0}
@@ -78,7 +73,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[t
 .data-table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:6px;background:#fff;overflow:hidden}.data-table th{height:32px;padding:7px 10px;border-bottom:1px solid var(--line);background:#f8fafb;color:#68757d;font-size:9px;font-weight:850;text-align:left;white-space:nowrap}.data-table td{height:48px;padding:8px 10px;border-bottom:1px solid #ebedef;color:#4a575f;font-size:10px;vertical-align:middle}.data-table tr:last-child td{border-bottom:0}.data-table tbody tr{cursor:pointer}.data-table tbody tr:hover{background:#f5fafb}.instance-id{color:#879299;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:8px}.instance-title{margin-top:2px;color:#263139;font-size:10px;font-weight:800}.type-chip{display:inline-flex;align-items:center;gap:5px;padding:3px 6px;border-radius:4px;background:#eef2f4;color:#53616a;font-size:8px;font-weight:750}.status{display:inline-flex;align-items:center;gap:5px;font-size:9px}.status:before{content:"";width:6px;height:6px;border-radius:50%;background:#7c898f}.status.good:before{background:#3f8a63}.status.warn:before{background:#c07935}.status.bad:before{background:#b65353}.status.neutral:before{background:#7b8790}.key-fields{max-width:350px;color:#647179;line-height:1.45}.key-fields b{color:#39464e;font-weight:700}.row-open{color:var(--accent);font-size:14px;text-align:right}
 .empty{min-height:300px;display:grid;place-items:center;padding:40px;border:1px dashed var(--line-strong);border-radius:6px;background:rgba(255,255,255,.5);text-align:center}.empty-icon{width:42px;height:42px;display:grid;place-items:center;margin:0 auto 10px;border-radius:8px;background:#e8edef;color:#6f7c84;font-size:18px}.empty h3{margin:0;font-size:12px}.empty p{max-width:440px;margin:6px auto 0;color:var(--muted);font-size:10px;line-height:1.6}
 .type-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;padding:5px 0 14px;border-bottom:1px solid var(--line)}.type-identity{display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px}.type-identity .type-icon{width:44px;height:44px;font-size:14px}.type-identity h2{display:flex;align-items:center;gap:8px;margin:0;font-size:17px}.type-identity h2 code{color:#748087;font-size:10px;font-weight:600}.type-identity p{max-width:680px;margin:5px 0 0;color:#647179;font-size:10px;line-height:1.55}.identity-meta{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px;color:#7d888f;font-size:9px}.identity-meta b{color:#445159}.type-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
-.type-tabs{height:39px;display:flex;align-items:end;gap:3px;border-bottom:1px solid var(--line);margin-bottom:11px}.type-tab{height:38px;padding:0 12px;border:0;border-bottom:2px solid transparent;background:transparent;color:#69767e;font-size:10px;font-weight:800;cursor:pointer}.type-tab.active{border-color:var(--accent);color:var(--accent)}
+.type-workspace{display:grid;grid-template-columns:132px minmax(0,1fr);gap:15px;margin-top:12px}.type-tabs{display:flex;flex-direction:column;align-self:start;gap:2px;padding-right:12px;border-right:1px solid var(--line)}.type-tab{min-height:33px;padding:6px 8px;border:1px solid transparent;border-left:2px solid transparent;border-radius:4px;background:transparent;color:#69767e;font-size:10px;font-weight:800;text-align:left;cursor:pointer}.type-tab:hover{background:#fff;color:var(--ink)}.type-tab.active{border-color:#c9dce3;border-left-color:var(--accent);background:#edf5f7;color:var(--accent)}.type-pane{min-width:0}
 .filter-bar{display:flex;align-items:center;gap:7px;margin-bottom:9px}.filter-bar .mini-search{min-width:220px;flex:1;height:31px;padding:0 10px;border:1px solid var(--line-strong);border-radius:5px;background:#fff;font-size:10px}.filter-bar select{height:31px;padding:0 24px 0 8px;border:1px solid var(--line-strong);border-radius:5px;background:#fff;color:#526069;font-size:9px}
 .relation-map{position:relative;min-height:440px;border:1px solid var(--line);border-radius:6px;background-color:#fff;background-image:linear-gradient(#edf0f2 1px,transparent 1px),linear-gradient(90deg,#edf0f2 1px,transparent 1px);background-size:24px 24px;overflow:hidden}.relation-center,.relation-node{position:absolute;min-width:124px;padding:10px;border:1px solid var(--line-strong);border-radius:6px;background:#fff;box-shadow:0 5px 16px rgba(38,50,57,.08);text-align:center}.relation-center{left:50%;top:50%;transform:translate(-50%,-50%);border-color:#7eafbf;background:#eff7f9}.relation-node{transform:translate(-50%,-50%)}.relation-center b,.relation-node b{display:block;font-size:10px}.relation-center small,.relation-node small{display:block;margin-top:4px;color:#758088;font-size:8px}.relation-line{position:absolute;height:1px;background:#aeb8bd;transform-origin:left center}.relation-label{position:absolute;padding:2px 5px;border-radius:3px;background:#fff;color:#69757d;font-size:8px;box-shadow:0 1px 4px rgba(30,40,46,.08)}
 .change-list{border-top:1px solid var(--line)}.change-row{display:grid;grid-template-columns:90px 100px minmax(0,1fr) 110px;gap:12px;padding:11px 4px;border-bottom:1px solid var(--line);font-size:9px}.change-row time{color:#7b878e}.change-row b{color:#3f4c54}.change-row p{margin:0;color:#606d75;line-height:1.5}.change-row span{text-align:right;color:#7a868e}
@@ -86,7 +81,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[t
 .modal-backdrop{position:fixed;inset:0;z-index:90;display:none;place-items:center;padding:20px;background:rgba(20,28,33,.32)}.modal-backdrop.open{display:grid}.modal{width:min(440px,100%);border:1px solid var(--line-strong);border-radius:7px;background:#fff;box-shadow:var(--shadow)}.modal-head{display:flex;align-items:center;justify-content:space-between;padding:13px 14px;border-bottom:1px solid var(--line)}.modal-head h2{margin:0;font-size:13px}.modal-body{padding:14px}.field{display:grid;gap:5px;margin-bottom:12px}.field label{color:#5f6c74;font-size:9px;font-weight:800}.field input{height:34px;padding:0 9px;border:1px solid var(--line-strong);border-radius:5px;font-size:11px}.field small{color:#879299;font-size:8px}.modal-foot{display:flex;justify-content:flex-end;gap:7px;padding:10px 14px;border-top:1px solid var(--line)}
 .toast{position:fixed;right:18px;bottom:18px;z-index:120;max-width:360px;padding:9px 12px;border:1px solid #cbd3d7;border-radius:5px;background:#26343b;color:#fff;box-shadow:0 9px 24px rgba(25,34,39,.18);font-size:10px;opacity:0;transform:translateY(8px);pointer-events:none;transition:.16s}.toast.show{opacity:1;transform:translateY(0)}
 @media(max-width:1050px){.type-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.recent-row{grid-template-columns:repeat(2,minmax(0,1fr))}.workspace{grid-template-columns:160px minmax(0,1fr)}.type-grid.list .type-card{grid-template-columns:32px minmax(160px,1fr) auto}.type-grid.list .type-desc{display:none}}
-@media(max-width:760px){.topbar{padding:0 12px}.top-actions .btn span{display:none}.sample-ribbon,.context-ribbon{padding:6px 12px}.sample-ribbon code{display:none}.search-band{padding:12px}.search-line{grid-template-columns:88px minmax(0,1fr) 44px}.search-submit{padding:0;font-size:0}.search-submit:after{content:"↵";font-size:14px}.view-tabs{padding:0 12px;overflow:auto}.workspace{grid-template-columns:1fr;padding:10px 12px 24px}.facets{display:none}.type-grid,.recent-row{grid-template-columns:1fr}.type-grid.list .type-card{grid-template-columns:32px minmax(0,1fr) auto}.type-hero{display:grid}.type-actions{justify-content:flex-start}.filter-bar{flex-wrap:wrap}.filter-bar .mini-search{min-width:100%}.data-table{display:block;overflow:auto}.change-row{grid-template-columns:82px minmax(0,1fr)}.change-row b,.change-row span{display:none}}
+@media(max-width:760px){.topbar{padding:0 12px}.top-actions .btn span{display:none}.sample-ribbon,.context-ribbon{padding:6px 12px}.sample-ribbon code{display:none}.search-band{padding:12px}.search-line{grid-template-columns:88px minmax(0,1fr) 44px}.search-submit{padding:0;font-size:0}.search-submit:after{content:"↵";font-size:14px}.workspace{grid-template-columns:1fr;padding:10px 12px 24px}.facets{padding:0 0 12px;border-right:0;border-bottom:1px solid var(--line)}.type-grid,.recent-row{grid-template-columns:1fr}.type-grid.list .type-card{grid-template-columns:32px minmax(0,1fr) auto}.type-hero{display:grid}.type-actions{justify-content:flex-start}.type-workspace{grid-template-columns:1fr}.type-tabs{padding:0 0 10px;border-right:0;border-bottom:1px solid var(--line)}.filter-bar{flex-wrap:wrap}.filter-bar .mini-search{min-width:100%}.data-table{display:block;overflow:auto}.change-row{grid-template-columns:82px minmax(0,1fr)}.change-row b,.change-row span{display:none}}
 </style>
 <link rel="stylesheet" href="cognitive-nav.css">
 <script src="cognitive-nav.js" defer></script>
@@ -97,8 +92,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[t
     <div class="title-cluster">
       <div class="product-mark" aria-hidden="true">OF</div>
       <div>
-        <div class="eyebrow">Object & Fact Explorer</div>
-        <div class="breadcrumb" id="breadcrumb"><strong class="page-title">对象与事实</strong></div>
+        <div class="eyebrow">Object Explorer</div>
+        <div class="breadcrumb" id="breadcrumb"><strong class="page-title">对象浏览</strong></div>
       </div>
     </div>
     <div class="top-actions">
@@ -109,18 +104,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[t
   </header>
 
   <div class="sample-ribbon cn-sample-ribbon" id="sampleRibbon">
-    <b>可编辑样例</b><span>对象类型、实例数量、关系与证据均为对象与事实交互样例，不代表生产 Repository。</span><code>sample://object-explorer-v1</code>
+    <b>可编辑样例</b><span>对象类型、实例数量、关系与证据均为对象浏览交互样例，不代表生产 Repository。</span><code>sample://object-explorer-v1</code>
   </div>
   <div class="context-ribbon" id="contextRibbon"><b>Repository 上下文</b><span id="contextCopy"></span><code id="contextCode"></code></div>
-
-  <nav class="of-nav" aria-label="对象与事实视图">
-    <div class="of-nav-inner">
-      <a class="of-nav-link active" href="object-view.html">对象浏览</a>
-      <a class="of-nav-link" id="ofGraphLink" href="instance-graph.html">事实图谱</a>
-      <a class="of-nav-link" id="ofEvidenceLink" href="instance-graph.html?view=entities">来源证据</a>
-      <a class="of-nav-link" id="ofChangeLink" href="instance-graph.html?view=changelog">变更治理</a>
-    </div>
-  </nav>
 
   <section class="search-band" aria-label="对象全局检索">
     <div class="search-line">
@@ -133,17 +119,18 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[t
     <div class="search-hint" id="searchHint">可检索对象名称、类型 Key、业务标识、关键字段与来源证据。</div>
   </section>
 
-  <nav class="view-tabs" aria-label="对象浏览视图">
-    <div class="view-tabs-inner" id="mainTabs">
-      <button class="view-tab active" type="button" data-view="overview" onclick="setMainView('overview')">总览</button>
-      <button class="view-tab" type="button" data-view="types" onclick="setMainView('types')">对象类型<span class="count" id="typeCount">0</span></button>
-      <button class="view-tab" type="button" data-view="instances" onclick="setMainView('instances')">对象实例<span class="count" id="instanceCount">0</span></button>
-      <button class="view-tab" type="button" data-view="saved" onclick="setMainView('saved')">我的探索<span class="count" id="savedCount">0</span></button>
-    </div>
-  </nav>
-
   <div class="workspace">
     <aside class="facets" aria-label="对象类型分组">
+      <div class="facet-head"><span>浏览视图</span></div>
+      <nav class="view-tabs" aria-label="对象浏览视图">
+        <div class="view-tabs-inner" id="mainTabs">
+          <button class="view-tab active" type="button" data-view="overview" onclick="setMainView('overview')">浏览总览</button>
+          <button class="view-tab" type="button" data-view="types" onclick="setMainView('types')">对象类型<span class="count" id="typeCount">0</span></button>
+          <button class="view-tab" type="button" data-view="instances" onclick="setMainView('instances')">对象实例<span class="count" id="instanceCount">0</span></button>
+          <button class="view-tab" type="button" data-view="saved" onclick="setMainView('saved')">我的探索<span class="count" id="savedCount">0</span></button>
+        </div>
+      </nav>
+      <div class="facet-divider"></div>
       <div class="facet-head"><span>对象类型组</span><button class="facet-clear" type="button" onclick="setGroup('全部')">清除</button></div>
       <div class="facet-list" id="groupFilters"></div>
       <div class="facet-divider"></div>
@@ -254,10 +241,6 @@ function buildFactViewUrl(view){
   const scale=query.get('uiScale');if(scale)target.searchParams.set('uiScale',scale);
   return target.href;
 }
-document.getElementById('ofGraphLink').href=buildFactViewUrl('');
-document.getElementById('ofEvidenceLink').href=buildFactViewUrl('entities');
-document.getElementById('ofChangeLink').href=buildFactViewUrl('changelog');
-
 function decodeTypeRef(ref){if(!ref)return null;try{return decodeURIComponent(ref).replace(/^object:\/\//,'')}catch(_){return ref.replace(/^object:\/\//,'')}}
 function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]))}
 function typeByKey(key){return OBJECT_TYPES.find(type=>type.key===key)}
@@ -305,8 +288,8 @@ function updateUrl(){
 }
 function updateBreadcrumb(){
   const crumb=document.getElementById('breadcrumb'),home=document.getElementById('homeBtn');
-  if(selectedType){const type=typeByKey(selectedType);crumb.innerHTML=`<button type="button" onclick="goHome()">对象与事实</button><span>/</span><strong class="page-title">${escapeHtml(type?.label||selectedType)}</strong>`;home.hidden=false;document.title=`${type?.label||selectedType} - 对象与事实 - Cognitive`}
-  else{crumb.innerHTML='<strong class="page-title">对象与事实</strong>';home.hidden=true;document.title='对象与事实 - Cognitive'}
+  if(selectedType){const type=typeByKey(selectedType);crumb.innerHTML=`<button type="button" onclick="goHome()">对象浏览</button><span>/</span><strong class="page-title">${escapeHtml(type?.label||selectedType)}</strong>`;home.hidden=false;document.title=`${type?.label||selectedType} - 对象浏览 - Cognitive`}
+  else{crumb.innerHTML='<strong class="page-title">对象浏览</strong>';home.hidden=true;document.title='对象浏览 - Cognitive'}
 }
 function renderFacets(){
   const groups=['全部',...new Set(OBJECT_TYPES.map(type=>type.group))];
@@ -342,7 +325,7 @@ function openCurrentGraph(){if(!selectedType)return;closeInspector();typeSubView
 function toggleFavorite(event,key){event.stopPropagation();const type=typeByKey(key);if(type){type.favorite=!type.favorite;render();showToast(type.favorite?'已加入收藏':'已取消收藏')}}
 function render(){
   updateCounts();updateContext();updateBreadcrumb();renderFacets();
-  document.getElementById('mainTabs').style.display=selectedType?'none':'flex';
+  document.getElementById('mainTabs').hidden=Boolean(selectedType);
   if(!selectedType)document.querySelectorAll('.view-tab').forEach(tab=>tab.classList.toggle('active',tab.dataset.view===currentView));
   const content=document.getElementById('explorerContent');
   if(hasRepositoryContext||hasPartialContext){content.innerHTML=renderRepositoryState();return}
@@ -383,8 +366,8 @@ function renderTypeExplorer(){
   const type=typeByKey(selectedType);if(!type)return renderEmpty('对象类型不存在',`未在当前样例目录中找到 ${selectedType}。`);
   const items=instancesFor(type).map(item=>({...item,typeKey:type.key,typeLabel:type.label,typeColor:type.color,typeIcon:type.icon}));
   return `<section class="type-hero"><div class="type-identity"><div class="type-icon ${type.color}">${escapeHtml(type.icon)}</div><div><h2>${escapeHtml(type.label)} <code>${escapeHtml(type.key)}</code></h2><p>${escapeHtml(type.description)}</p><div class="identity-meta"><span><b>${type.count.toLocaleString()}</b> 个已发布实例</span><span><b>${type.properties}</b> 个属性</span><span><b>${type.relations}</b> 种关系</span><span>Schema <b>${escapeHtml(type.revision)}</b></span></div></div></div><div class="type-actions"><button class="btn" type="button" onclick="openDefinition('${escapeHtml(type.key)}')">编辑对象定义</button><button class="btn primary" type="button" onclick="setTypeSubView('relations')">查看关系</button></div></section>
-  <nav class="type-tabs" aria-label="对象类型视图"><button class="type-tab ${typeSubView==='instances'?'active':''}" type="button" onclick="setTypeSubView('instances')">实例 <span class="count">${items.length}</span></button><button class="type-tab ${typeSubView==='relations'?'active':''}" type="button" onclick="setTypeSubView('relations')">关系邻域</button><button class="type-tab ${typeSubView==='changes'?'active':''}" type="button" onclick="setTypeSubView('changes')">变更记录</button></nav>
-  ${typeSubView==='relations'?renderRelationMap(type):typeSubView==='changes'?renderChanges(type):renderTypeInstances(type,items)}`
+  <div class="type-workspace"><nav class="type-tabs" aria-label="对象类型视图"><button class="type-tab ${typeSubView==='instances'?'active':''}" type="button" onclick="setTypeSubView('instances')">实例数据 <span class="count">${items.length}</span></button><button class="type-tab ${typeSubView==='relations'?'active':''}" type="button" onclick="setTypeSubView('relations')">关系邻域</button><button class="type-tab ${typeSubView==='changes'?'active':''}" type="button" onclick="setTypeSubView('changes')">变更记录</button></nav><div class="type-pane">
+  ${typeSubView==='relations'?renderRelationMap(type):typeSubView==='changes'?renderChanges(type):renderTypeInstances(type,items)}</div></div>`
 }
 function renderTypeInstances(type,items){return `<div class="filter-bar"><input class="mini-search" id="typeInstanceSearch" placeholder="在 ${escapeHtml(type.label)} 中搜索名称、ID 或字段" oninput="filterTypeRows()"><select id="typeStatus" onchange="filterTypeRows()"><option value="">全部状态</option>${[...new Set(items.map(item=>item.status))].map(status=>`<option>${escapeHtml(status)}</option>`).join('')}</select><button class="btn" type="button" onclick="openSaveDialog()">保存视图</button></div><div class="result-summary"><span id="typeResultCount">显示 <b>${items.length}</b> 条样例结果</span><span>点击实例查看属性、关系和证据</span></div>${items.length?renderInstanceTable(items,false):renderEmpty('当前类型没有实例','已进入对象类型，但当前发布快照中没有可见实例。')}`}
 function filterTypeRows(){const q=(document.getElementById('typeInstanceSearch')?.value||'').toLowerCase(),status=document.getElementById('typeStatus')?.value||'';const rows=[...document.querySelectorAll('.data-table tbody tr')];let count=0;rows.forEach(row=>{const visible=(!q||row.textContent.toLowerCase().includes(q))&&(!status||row.textContent.includes(status));row.hidden=!visible;if(visible)count++});const label=document.getElementById('typeResultCount');if(label)label.innerHTML=`显示 <b>${count}</b> 条样例结果`}

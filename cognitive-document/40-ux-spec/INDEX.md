@@ -1,7 +1,7 @@
 # Cognitive UX 索引
 
 > 当前产品信息架构以 [PRODUCT-UX-MAP.md](PRODUCT-UX-MAP.md) 为唯一基线。<br>
-> 一级导航固定为三个资产中心与六个智能工作台；每个中心在同一左侧栏展开稳定的二级能力目录。横向 Tab 只表达能力内部视图或状态，旧任务分组只用于追踪历史，不再定义产品结构。
+> 一级导航固定为三个资产中心与六个智能工作台；每个中心在同一左侧栏展开稳定的二级能力目录。内容区不得以顶部横向 Tab 复制功能级导航；旧任务分组只用于追踪历史，不再定义产品结构。
 
 # Task Packs
 
@@ -10,11 +10,12 @@ Task Pack replaces legacy inbox / action-ledger startup flow. Agents read this i
 ## 目录结构
 
 ```
-cognitive-center/
+40-ux-spec/
   {slug}.html          — HTML UX page
-  {slug}-spec.md       — 规格文档
-T-xxx-slug/
-  evidence.md          — 实现证据（如有）
+  spec/
+    {slug}-spec.md     — UX 规格与跨页面设计决策
+  T-xxx-slug/
+    evidence.md        — 实现证据（如有）
 ```
 
 ## 产品结构（资产中心与智能工作台）
@@ -24,9 +25,8 @@ T-xxx-slug/
 ├─ 知识中心：知识与证据          ├─ 业务资源：接入、盘点与治理
 ├─ 规则中心：可执行资产          ├─ 知识工程：对话确权与 Pipeline
 └─ 经验中心：实践与方案          ├─ 企业本体：知识组织与持续演进
-                                 ├─ 业务构建：业务逻辑、业务编排、Eval 与服务发布
-                                 ├─ 解决方案：行业方案目录与环境启用
-                                 └─ 数字推演：场景与仿真
+                                 ├─ 业务设计：业务逻辑与场景推演
+                                 └─ 解决方案：行业方案目录与环境启用
 
 知识中心
   Wiki 知识、知识文库、来源与血缘。内容可以检索和引用，但不能直接执行。
@@ -38,26 +38,27 @@ T-xxx-slug/
   个人经验、团队实践和解决方案。未经知识工程与规则形式化，不进入受控执行。
 
 业务资源
-  管理数据、API、MCP、工具和 Skill 等技术资源，为知识工程与数字推演提供受控调用能力。
+  管理数据、API、MCP、工具和 Skill 等技术资源，为知识工程与场景推演提供受控调用能力。
+  跨层对象、接口与真实性约束见 `business-resource-capability-spec.md`；内容型资源的六阶段门禁见 `business-resource-lifecycle-spec.md`。
 
 企业本体
-  二级目录为术语、分类、对象与关系、对象与事实、Logic / Policy、Action。以领域作为语义所有权和发布边界，在领域内共同组织对象、关系、Logic、Policy、Action 与事实 Schema；跨领域通过语义契约和链接交换。对象与关系负责 EntityDef / RelationDef Schema 定义治理；对象与事实统一承载对象类型与已发布实例检索、实例详情、事实图谱、证据与变更治理。
+  左侧只保留 AI 辅助设计、定义库、对象浏览、事实图谱、权限治理五个稳定入口。AI 辅助设计从业务问题与设计依据形成可审阅 Design ChangeSet，只产生 Proposal；定义库统一管理术语、数据标准、对象、关系、Logic 与 Action 六类可发布定义，以类型筛选进入各自的确定性编辑器。术语内部保留“术语目录 / 治理待办 / 术语设置”三个任务 Tab，编码字典归入数据标准的码表。对象浏览读取已发布对象与实例，事实图谱观察事实网络，权限治理冻结授权范围与审计证据。
+  对象的多模态与联邦数据访问统一遵循 [对象联邦建模 UX 改造方案](spec/object-federation-ux-refactor-spec.md)：查询视图归业务资源，对象定义只维护身份、属性与映射，对象浏览负责按权限组合，事实图谱只保存稳定语义投影。
 
 知识工程
   只保留知识项目与 Pipeline 两个入口。知识发现降为项目内对话能力；项目绑定 KOS Slice、来源和当前 Release，Pipeline 批量生产检索知识与结构化候选，Run、质量、冲突、审核和回填均回到具体项目或 Pipeline。
 
-业务构建
-  默认先进入业务逻辑目录，查看已有 LogicDef、存放位置和实现版本；新建时先声明名称、用途、命名空间与 Repository 路径，再用类型化 Inputs、有序 Blocks 和 Output 定义判断。只有需要人工任务、等待事件或跨 Logic / 服务运行时才进入业务编排；PRD 是可选草案来源，不是前置门槛。
+业务设计
+  默认进入业务逻辑目录，查看已有 LogicDef、存放位置和实现版本；新建时声明名称、用途、命名空间与 Repository 路径，再用类型化 Inputs、有序 Blocks 和 Output 定义判断。Logic 的测试与 Eval 保留在具体 Logic 工作区。
+  场景推演以 Vertex 组织局部分析世界，始终关闭生产副作用。流程编排、人工任务、等待事件和长事务暂不进入当前产品，待 Workflow 或 Agent Runtime 底座明确后再设计。
 
 解决方案
   从 `cognitive-solutions` 声明目录发现累计形成的行业方案；解析领域、Pipeline、Skill、MCP 与工具依赖，按环境启用、升级和回退，不通过上传导入。
 
-数字推演
-  今天：LUI + 卡片 → 对话式走场景 → 显性呈现角色、事实、规则、分支与后果
-  明天：数字孪生 → 自动生成实验 → 批量仿真 → 比较归因与持续校准
-  验证、Trace、模型装载与运行反馈作为推演底座，不再单独构成一级中心。
+场景推演
+  “场景”是业务设计的一个二级入口。场景列表管理可复用的 Vertex 定义；进入详情后按“概览 → 设计 → 发布 → 推演 → 复盘”流转。推演从不可变 VertexRevision 创建独立 Experiment，复盘把当时结果与后来实际对照并形成改进 Proposal。孪生仿真只是 Experiment 的可选执行器。
 
-六个工作台会读取三个资产中心，并把本体、治理、编排和推演反馈持续回写到相应环节。
+五个工作台会读取三个资产中心，并把本体、治理、编排和推演反馈持续回写到相应环节。
 ```
 
 ### 页面入口
@@ -68,11 +69,10 @@ T-xxx-slug/
 | 规则中心 | `rule-center.html` | Logic、Policy、Action 与业务服务 |
 | 经验中心 | `experience-center.html` | 个人经验、团队实践和解决方案候选 |
 | 业务资源 | `data-context.html` | 数据、API、MCP、工具和 Skill 资源及其连接、权限与运行状态 |
-| 企业本体 | `business-map-entity.html` / `object-view.html` / `instance-graph.html` | Schema 定义治理、对象与事实探索、Logic / Policy / Action、事实快照与证据；领域作为资产的治理边界字段 |
+| 企业本体 | `ontology-ai-design.html` / `ontology-definition-library.html` / `object-view.html` / `instance-graph.html` / `permission-governance.html` | AI 设计会话和 ChangeSet、六类定义的统一目录与确定性编辑器、对象实例浏览、事实快照和授权治理 |
 | 知识工程 | `ai-workbench.html` / `knowledge-into-graph.html` | 知识项目、当前 Release、内嵌检索服务与 Pipeline |
-| 业务构建 | `business-logic.html` / `business-logic-builder.html` / `capability-orchestration.html?view=list` / `capability-evaluation.html` | 带一等 Intent 的 Logic 目录、业务 Logic、跨步骤编排、多版本 Eval 报告与业务服务 |
+| 业务设计 | `business-logic.html` / `business-logic-builder.html` / `rehearsal-scenarios.html` / `scenario-graph.html` / `task-workspace.html` / `rehearsal-calibration.html` | 业务 Logic、Logic Eval、场景 Vertex、实验与复盘 |
 | 解决方案 | `model-pack-loading.html` | 声明式方案目录、依赖锁、环境启用与回退 |
-| 数字推演 | `task-workspace.html` | 场景、角色、变量、推演分支、仿真实验与结果归因 |
 
 ## 历史任务索引（不作为产品导航）
 
@@ -136,7 +136,7 @@ T-xxx-slug/
 
 | Task | 规格 | Mock | Evidence | Status |
 |------|------|------|----------|--------|
-| T-040 任务空间 | `task-workspace-spec.md`（待建） | `task-workspace.html` | — | draft |
+| T-040 数字推演 | `task-workspace-spec.md`（待建） | `rehearsal-scenarios.html` / `scenario-graph.html` / `task-workspace.html` / `attribution-results.html` / `rehearsal-calibration.html` | — | draft |
 | T-041 场景发布 | `scenario-publish-spec.md`（待建） | `scenario-publish.html` | — | draft |
 
 ### AI 熔炉坊（FDE 专属）
@@ -160,7 +160,7 @@ T-xxx-slug/
 
 ## Rules
 
-- 一个页面 = `{slug}.html` + `{slug}-spec.md`，统一放 `cognitive-center/`。
+- 一个页面 = 根目录 `{slug}.html` + `spec/{slug}-spec.md`；新增 UX 规格与跨页面设计决策统一放在 `40-ux-spec/spec/`。
 - Evidence 保留在 `T-xxx-slug/` 目录。
 - 开发启动只读 `INDEX.md` + 对应 `{slug}-spec.md`。
-- Legacy 文件仅存档。
+- 根目录已有 Markdown 规格按 Legacy 处理，后续修改时再迁入 `spec/`，本次不批量搬迁。

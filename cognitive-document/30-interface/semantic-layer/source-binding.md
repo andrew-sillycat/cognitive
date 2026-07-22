@@ -47,6 +47,29 @@ Rules:
 - Entity-level source omits `attr`; property-level source fills all three layers.
 - `system` / `object` / `attr` are uniform key+name nodes reused at all granularity levels.
 
+## Federated Storage Binding
+
+`StorageBindingDef` is the deployment-neutral route used by a federated
+`FeatureDef`. It names a logical connector and non-sensitive locator only:
+
+```json
+{
+  "ref": "binding.device.temperature",
+  "entity_type": "Device",
+  "feature": "temperature",
+  "connector_ref": "connector.telemetry",
+  "locator": {"measurement": "device_temperature"},
+  "freshness": "5m",
+  "consistency": "eventual",
+  "capabilities": ["filter", "aggregate"]
+}
+```
+
+Runtime endpoints, credentials and secret-manager handles are resolved by the
+connector registry and must not be authored in the ontology or returned by a
+workbench projection. A feature with `carrier: ref|query` is incomplete until
+its `binding_ref` resolves to one of these definitions.
+
 ## GET /api/cognitive/source-bindings/entity-types/{entityType}
 
 Return all source bindings for an entity type.

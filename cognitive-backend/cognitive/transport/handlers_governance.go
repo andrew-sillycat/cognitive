@@ -2,6 +2,7 @@ package transport
 
 import (
 	"encoding/json"
+	"io"
 	"net/http"
 	"strings"
 
@@ -17,6 +18,8 @@ import (
 //	POST .../metadata-governance/entities/{id}/metrics/{mid}/confirm 指标确认
 //	POST .../metadata-governance/entities/{id}/metrics/{mid}/reject  指标驳回
 //	GET  .../metadata-governance/overview/classify-report           总览日报
+//	POST .../metadata-governance/overview/classification-runs       生成持久化分类运行
+//	POST .../metadata-governance/overview/decisions                 确认/驳回分类卡片
 //	POST .../metadata-governance/overview/fix                       问答修正回流
 //	GET  .../metadata-governance/domains                            域/分类列表（复用 Vocabulary.ListDomains）
 //
@@ -41,6 +44,31 @@ func (s *server) handleProjectionMetadataGovernance(w http.ResponseWriter, r *ht
 }
 
 func (s *server) handleGovernancePost(w http.ResponseWriter, r *http.Request, rest string) {
+	if rest == "overview/classification-runs" {
+		var req cognitive.GovernanceClassificationRunRequest
+		if err := json.NewDecoder(io.LimitReader(r.Body, 1<<20)).Decode(&req); err != nil && err != io.EOF {
+			http.Error(w, "invalid json: "+err.Error(), http.StatusBadRequest)
+			return
+		}
+		result, err := s.deps.Governance.RunClassification(r.Context(), req)
+		writeEWResponse(w, result, err)
+		return
+	}
+
+	if rest == "overview/decisions" {
+		var req cognitive.GovernanceClassificationDecisionRequest
+		if err := json.NewDecoder(io.LimitReader(r.Body, 1<<20)).Decode(&req); err != nil {
+			http.Error(w, "invalid json: "+err.Error(), http.StatusBadRequest)
+			return
+		}
+		if req.Actor == "" {
+			req.Actor = UserID(r.Context())
+		}
+		result, err := s.deps.Governance.DecideClassification(r.Context(), req)
+		writeEWResponse(w, result, err)
+		return
+	}
+
 	// overview/fix
 	if rest == "overview/fix" {
 		var req cognitive.GovernanceFixRequest

@@ -15,8 +15,9 @@ Entity Workbench 是单个 EntityType 的建模视图。按数据来源分组展
 
 ## Composed From
 
-- Ontology Model: profile, properties, relations, rules, semantic metadata
+- Ontology Model: profile, features, object views, consumer projections, relations, rules, semantic metadata
 - Source Binding: system/object/attr mapping, identity map, schedule
+- Storage Binding: deployment-neutral connector, locator, freshness, consistency and capabilities
 - Intent Mapping: aliases, synonyms, templates
 
 ## Endpoint
@@ -44,7 +45,9 @@ curl http://localhost:9902/api/cognitive/projections/entity-workbench/Task
     "semantic": {
       "aliases": ["任务"]
     },
-    "identity_fields": ["GUID0"]
+    "identity_fields": ["GUID0"],
+    "domain": "supervision_management",
+    "lifecycle_state": "active"
   },
   "cognitions": [
     {
@@ -57,6 +60,11 @@ curl http://localhost:9902/api/cognitive/projections/entity-workbench/Task
         {
           "attr": {"key": "TASK_NAME", "alias": "任务名称"},
           "type": "string",
+          "modality": "structured",
+          "cardinality": "one",
+          "temporality": {"mode": "static"},
+          "carrier": "inline",
+          "projections": [{"target": "graph", "mode": "identity"}],
           "level": "instance",
           "supply_kind": "sourced",
           "source_attr": {"key": "TASK_NAME", "alias": "任务名称"},
@@ -65,6 +73,12 @@ curl http://localhost:9902/api/cognitive/projections/entity-workbench/Task
         {
           "attr": {"key": "TASK_CONTENT", "alias": "任务清单"},
           "type": "text",
+          "modality": "text",
+          "cardinality": "optional",
+          "temporality": {"mode": "current"},
+          "carrier": "query",
+          "binding_ref": "binding.task.content",
+          "projections": [{"target": "search", "mode": "summary"}],
           "level": "instance",
           "ai_usage": "提取任务要点、生成进展摘要",
           "supply_kind": "sourced",
@@ -141,6 +155,21 @@ curl http://localhost:9902/api/cognitive/projections/entity-workbench/Task
       ]
     }
   ],
+  "storage_bindings": [
+    {
+      "ref": "binding.task.content",
+      "entity_type": "Task",
+      "feature": "TASK_CONTENT",
+      "connector_ref": "connector.document",
+      "locator": {"collection": "task_documents"},
+      "freshness": "15m",
+      "consistency": "eventual",
+      "capabilities": ["filter", "full_text"]
+    }
+  ],
+  "object_views": [
+    {"name": "任务摘要", "features": ["GUID0", "STATUS0"], "audience": "operator", "completeness": "partial"}
+  ],
   "relations": [
     {
       "direction": "incoming",
@@ -216,7 +245,21 @@ curl http://localhost:9902/api/cognitive/projections/entity-workbench/Task
 | `supply_kind` | string | 供给种类：sourced/declared/derived/expert/relational/stateful/none |
 | `source_attr` | SourceNode? | 源端字段/参数 key+name（仅 sourced 有值） |
 | `is_identity_field` | bool | 是否主键 |
+| `modality` | string | structured/text/image/audio/video/timeseries/vector |
+| `cardinality` | string | one/optional/many |
+| `temporality` | object | mode 以及可选的 valid/recorded time 字段 |
+| `carrier` | string | inline/ref/query；不代表具体物理数据库 |
+| `binding_ref` | string? | 指向 `StorageBindingDef.ref`；未声明时省略 |
+| `projections` | []object | 面向 graph/search/timeseries/object/vector 的可重建副本声明 |
 | `expert` | ExpertBlock? | 专家经验块（仅 supply_kind=expert） |
+
+## Federated contract fields
+
+`storage_bindings[]` 是 `StorageBindingDef` 的只读投影，包含逻辑 `connector_ref` 和非敏感 `locator`。部署地址、账号、密钥等运行时配置不出现在接口中。
+
+`object_views[]` 来自 `EntityTypeDef.object_views`，至少表达视图名称和属性集合；`audience`、`completeness`、`description` 未声明时不由投影层推测。
+
+`actions[]` 只返回目标对象为当前 EntityType 的 `ActionDef` 引用，工作台不得在此处编辑 Action。
 
 ## ExpertBlock
 
@@ -246,7 +289,11 @@ curl http://localhost:9902/api/cognitive/projections/entity-workbench/Task
 | `cognitions[].attrs[].attr/type/level/description/ai_usage` | Ontology Model | `ontology-model.md` |
 | `cognitions[].attrs[].aliases` | Intent Mapping | `intent-mapping.md` |
 | `cognitions[].attrs[].source_attr` | Source Binding | `source-binding.md` |
+| `cognitions[].attrs[].modality/cardinality/temporality/carrier/binding_ref/projections` | Ontology Model | `ontology-model.md` |
 | `cognitions[].attrs[].expert` | Ontology Model (expert supply) | `ontology-model.md` |
+| `storage_bindings[]` | Storage Binding | `source-binding.md` |
+| `object_views[]` | Ontology Model | `ontology-model.md` |
+| `actions[]` | Ontology Model / Action Definition | `ontology-model.md` |
 | `relations[]` | Ontology Model | `ontology-model.md` |
 | `rules[]` | Ontology Model / Reasoning Semantics | `ontology-model.md`, `reasoning-semantics.md` |
 | `intent_hints` | Intent Mapping | `intent-mapping.md` |

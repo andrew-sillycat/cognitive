@@ -48,6 +48,24 @@ func (s *MemDataSupplyStore) Create(_ context.Context, rec *DataSourceRecord) er
 	return nil
 }
 
+func (s *MemDataSupplyStore) Update(_ context.Context, rec *DataSourceRecord) error {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if _, exists := s.records[rec.ID]; !exists {
+		return fmt.Errorf("datasource %q not found", rec.ID)
+	}
+	s.records[rec.ID] = rec
+	return nil
+}
+
+func (s *MemDataSupplyStore) Delete(_ context.Context, id string) error {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	delete(s.records, id)
+	delete(s.permissions, id)
+	return nil
+}
+
 func (s *MemDataSupplyStore) UpdateStatus(_ context.Context, id, status string) error {
 	s.mu.Lock()
 	defer s.mu.Unlock()

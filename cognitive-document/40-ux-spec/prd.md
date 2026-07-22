@@ -26,14 +26,17 @@ Cognitive 是面向政企客户的**企业语义驱动知识工程平台**。它
 |---|---|
 | 业务资源 | 数据、API、MCP、工具、Skill 的接入与治理 |
 | 知识工程 | 知识项目通过对话确权当前 Release；Pipeline 批量生产检索知识和结构化候选 |
-| 企业本体 | 领域本体建模：对象、关系、Logic、Policy、Action |
+| 企业本体 | 以术语与数据标准统一语言，分别定义对象、关系、Logic、Action，并治理对象事实投影与权限 |
 | 业务构建 | 直接定义业务 Logic；需要长流程时再编排人工任务、等待与 Action，并经多版本 Eval 发布 |
 | 解决方案 | 声明式行业方案目录：依赖解析、环境启用、回退 |
-| 数字推演 | 对话式场景走查与数字孪生仿真 |
+| 数字推演 | 场景图设计、分支实验、结果归因与历史校准 |
 
 **数字推演**面向终端用户：
-- 今天：对话式场景走查（LUI + 状态卡片），显性呈现角色、事实、规则、分支与后果
-- 明天：数字孪生 → 自动生成实验 → 批量仿真 → 比较归因
+- 场景库：管理可复用场景资产及其不可变修订
+- 场景图：以业务目标为边界，组织跨领域对象、关系、Logic、Process、Action 和变量
+- 推演实验：从场景图快照创建基线与分支，以手工、对话、规则或仿真模式运行
+- 结果归因：区分数量贡献、原因主张和证据，解释不同分支之间的差异
+- 验证校准：用历史真实结果回放并生成参数、关系或 Logic 修订 Proposal
 
 ### 1.3 技术架构分层
 
@@ -104,8 +107,9 @@ source artifact received → extract candidates → methodology gate
 **旅程 C：终端用户数字推演**
 
 ```
-选择业务场景 → 设定角色 → 对话式走查 → 展示决策分支
-→ 查看事实、规则、后果卡片 → 记录经验到经验中心
+选择场景资产 → 查看或修订跨领域场景图 → 冻结基线快照
+→ 创建情景分支 → 选择运行模式并执行 → 比较结果与生成归因图
+→ 用历史真实结果回放 → 形成校准 Proposal
 ```
 
 ---
@@ -222,11 +226,15 @@ draft → active → retired
 
 | 核心功能 | 关键交互 | 数据来源 |
 |---|---|---|
-| 术语与字典 | 维护词条、同义词、字典及领域标签 | glossary + domain catalog |
-| 分类 | 定义分类边界、正反例与归类规则 | CategoryDef |
-| 对象与关系 | 创建和治理 EntityDef / RelationDef Schema；维护属性、关系端点、约束、领域归属与兼容性；对象行默认进入 `entity-workbench.html` 编辑 Schema，浏览实例使用独立动作进入对象与事实 | EntityDef + RelationDef |
-| 对象与事实 | 统一检索所有已发布对象类型和全量实例；按类型进入实例探索、查看实例详情并保存探索；同时承载事实图谱、证据、来源、版本差异和变更记录 | KOS Release + Object Index + Fact Snapshot + evidence |
-| Logic / Policy / Action | 创建草稿时选择所属领域和作用对象 | LogicDef + PolicyDef + ActionDef |
+| 术语管理 | 维护词条、同义归一、编码字典、分类边界和领域目录；分类管理与领域治理使用页内纵向工作区 | Glossary + CategoryDef + Domain Catalog |
+| 数据标准 | 定义数据元素的类型、长度、格式、值域、口径和来源；通过 `term_ref` 复用术语命名 | DataStandardDef + CodeSet |
+| 对象定义 | 创建和治理 EntityDef Schema；业务界面仍称“属性”，底层以 Feature 表达数据形态、数量、时间变化、取得方式和用途投影；身份使用字段集合 | EntityDef + FeatureDef + ProjectionDef |
+| 关系定义 | 创建和治理 RelationDef；维护端点、方向、基数、关系属性、时间语义和跨领域引用 | RelationDef |
+| 逻辑定义 | 按领域维护 LogicDef、Policy 引用、优先级、测试验证和变更记录 | LogicDef + PolicyDef |
+| 行动定义 | 定义目标对象、输入输出、副作用、授权门禁和实现绑定 | ActionDef |
+| 对象浏览 | 检索全部已发布对象类型与可见实例；按类型进入实例探索、查看详情并保存探索 | KOS Release + Object Index |
+| 事实图谱 | 围绕 Release / Snapshot 查看事实网络、证据、来源、版本差异和变更记录 | Fact Snapshot + Evidence |
+| 权限治理 | 维护本体授权快照、Policy Revision、对象与属性可见范围、行级权限和例外审计 | Authorization Snapshot + Policy Revision |
 
 #### 知识工程 (`ai-workbench.html` / `knowledge-into-graph.html`)
 
@@ -292,16 +300,15 @@ draft → active → retired
 | 版本回退 | 一键回退到上一版本 | 版本历史 |
 | 升级计划 | 版本差异比对和影响分析 | release diff |
 
-### 4.3 数字推演 (`task-workspace.html`)
+### 4.3 数字推演
 
 | 核心功能 | 说明 |
 |---|---|
-| 场景选择 | 从场景库选择业务场景 |
-| 角色设定 | 选择本次推演涉及的角色 |
-| 对话式走查 | LUI 对话 + 状态卡片（事实/规则/分支/后果） |
-| 决策分支 | 可视化分支树和分支结果 |
-| 经验记录 | 推演结论一键存入经验中心 |
-| 仿真实验（未来） | 数字孪生 + 批量仿真 + 比较归因 |
+| 场景库 | 管理场景资产、版本、领域依赖和运行统计 |
+| 场景图 | 用对象角色、关系、Logic、流程与治理边界定义跨领域 Vertex Graph |
+| 推演实验 | 从不可变场景图快照创建基线与分支；对话和孪生仿真均为实验运行模式 |
+| 结果归因 | 比较基线与分支，分别展示确定性贡献、解释主张、证据和风险 |
+| 验证校准 | 历史回放、命中评估、偏差分类、参数比较和修订 Proposal |
 
 ---
 
@@ -315,11 +322,11 @@ draft → active → retired
 | 规则中心 | `rule-center.html` | — | Logic、Policy、Action、业务服务 |
 | 经验中心 | `experience-center.html` | — | 个人经验、团队实践、方案候选 |
 | 业务资源 | `data-context.html` | `metadata-base-spec.md` | 资源注册、连接、采集状态 |
-| 企业本体 | `business-map-entity.html` / `object-view.html` / `instance-graph.html` | `domain-modeling-spec.md` | EntityDef / RelationDef Schema、对象类型与已发布实例探索、Logic / Policy / Action、事实快照与证据；领域是治理边界字段 |
+| 企业本体 | `glossary.html` / `business-map-data-standard.html` / `business-map-entity.html` / `business-map-relation.html` / `business-map-logic.html` / `business-map-action.html` / `object-view.html` / `instance-graph.html` / `permission-governance.html` | `domain-modeling-spec.md` | 术语与数据标准、EntityDef / RelationDef Schema、Logic / Action、对象实例、事实快照与授权治理；领域是治理边界字段 |
 | 知识工程 | `ai-workbench.html` / `knowledge-into-graph.html` | `ai-workbench-spec.md` / `knowledge-into-graph-spec.md` | 知识项目、当前 Release、内嵌检索服务与 Pipeline |
 | 业务构建 | `business-logic-builder.html` / `capability-orchestration.html` / `capability-evaluation.html` | `capability-orchestration-spec.md` | 业务 Logic、业务编排、Eval 报告与业务服务 |
 | 解决方案 | `model-pack-loading.html` | `model-pack-loading-spec.md` | 方案目录、环境启用、回退 |
-| 数字推演 | `task-workspace.html` | — | 场景、对话、分支、仿真 |
+| 数字推演 | `rehearsal-scenarios.html` / `scenario-graph.html` / `task-workspace.html` / `attribution-results.html` / `rehearsal-calibration.html` | — | 场景资产、场景图、实验分支、归因图和校准 Proposal |
 
 ### 5.2 导航结构
 
@@ -346,7 +353,9 @@ draft → active → retired
 └───────────┴─────────────────────────────────────────┘
 ```
 
-企业本体二级目录固定为：术语、分类、对象与关系、对象与事实、Logic / Policy、Action。“对象与事实”是 Object & Fact Explorer 的独立入口，不使用“对象与关系”的属性定义列表代替。
+企业本体二级目录固定按以下顺序排列：术语管理、数据标准、对象定义、关系定义、逻辑定义、行动定义、对象浏览、事实图谱、权限治理。九个入口全部使用四字中文；分类管理和领域治理归入术语管理的页内纵向工作区。对象浏览与事实图谱是独立入口，不使用对象定义的属性列表代替。
+
+页面内容区不得再用顶部横向 Tab 复制这九项功能。一个功能包含多个持续工作区时使用内容区左侧的纵向工作区导航；列表/画布、全部/我的、时间粒度和布局模式等局部选择可以使用工具栏分段控件、筛选器或菜单，但不得伪装成功能导航。
 
 FDE 侧边栏底部有"切换到终端用户工作台"入口。终端用户只看到数字推演入口。
 
@@ -363,12 +372,17 @@ FDE 侧边栏底部有"切换到终端用户工作台"入口。终端用户只�
 **企业本体 — 对象定义、探索与事实治理分流**
 
 ```
-对象与关系 → 编辑 EntityDef / RelationDef Schema → 校验并随 KOS Release 发布
-对象与事实 → 搜索已发布对象类型或实例 → 类型探索 → 实例详情 → 保存探索
-对象与事实 → 选择 Release / Snapshot → 查看事实图谱、证据、差异与变更记录
+创建对象 → 业务边界 + 自治判断 + 最小主身份 → 生成 Experimental 草稿
+对象定义 → 对象边界 → 身份契约 → 属性定义 → 联邦绑定 → 对象视图 → 消费投影 → 发布检查 → 冻结 Schema Revision
+关系定义 → 编辑 RelationDef、端点、基数和时间语义 → 校验并随 KOS Release 发布
+对象浏览 → 搜索已发布对象类型或实例 → 类型探索 → 实例详情 → 保存探索
+事实图谱 → 选择 Release / Snapshot → 查看事实网络、证据、差异与变更记录
+权限治理 → 选择授权快照 / Policy Revision → 检查对象、属性和行级权限 → 发布授权修订
 ```
 
-对象与关系中的对象行主点击目标必须是 `entity-workbench.html`，用于编辑 EntityDef / RelationDef Schema；“浏览实例”使用独立操作进入对象与事实。实例详情不得以属性定义列表作为首屏，避免用户误判仍停留在对象目录。
+对象定义中的对象行主点击目标必须是 `entity-workbench.html`，用于编辑 EntityDef Schema；“浏览实例”使用独立操作进入对象浏览。工作台用纵向流程组织七项对象契约，界面继续称“属性”，底层映射为 `FeatureDef`。关系、Logic、Action 使用独立目录和创建页，不作为对象定义的顶部 Tab，也不在对象工作台内重复编辑；这里只展示不可变引用和发布影响。实例详情不得以属性定义列表作为首屏，避免用户误判仍停留在对象定义。
+
+每项属性至少声明 `type/modality`、`cardinality`、`temporality`、`carrier`、`supply` 与消费用途。`ref/query` 属性必须引用 `StorageBindingDef`；绑定只包含逻辑 Connector、非敏感 Locator、Freshness、Consistency 与 Capabilities，部署地址和凭据由运行环境解析。对象视图声明角色、任务、属性集合和完整性要求。图谱投影禁止直接携带原始时序、文档正文、图片音视频或向量，只接收稳定身份、关系、当前摘要及经确认的物化事实。
 
 **知识工程 — 知识项目与 Pipeline 闭环**
 
@@ -397,8 +411,9 @@ trigger: 收到已批准来源文件
 ### 5.4 UX 设计原则
 
 1. **列表必须分页** — 默认每页 10 条，可选 10/20/30。服务端分页，请求携带 page/page_size/筛选/排序
-2. **内容优先** — 顶部导航扁平紧凑，页面标题+上下文+操作合并一行，原理说明放帮助抽屉
+2. **导航唯一** — 左侧栏唯一承载功能级导航；页面标题、上下文与操作紧凑排列，不出现功能级顶部横向 Tab
 3. **分页可交互** — 搜索/筛选/新增后重新计算并回到第一页，翻页保留筛选条件
+4. **工作区纵向** — 当前功能有多个持续工作区时使用纵向导航；局部模式仅使用工具栏分段控件、筛选器或菜单
 
 ---
 

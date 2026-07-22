@@ -95,12 +95,11 @@
       {key:'experience',icon:'↺',name:'经验中心',desc:'沉淀个人经验、团队实践、SOP 和复盘案例',href:'experience-center.html',children:[['我的经验','experience-center.html'],['团队实践','experience-center.html?view=team'],['SOP 与案例','experience-center.html?view=sop']]}
     ]},
     {name:'智能工作台',items:[
-      {key:'resources',icon:'⛁',name:'业务资源',desc:'管理数据、API、MCP、工具和 Skill 等技术资源',href:'data-context.html',children:[['资源目录','data-context.html'],['数据源接入','metadata-base.html'],['采集调度','metadata-base.html#schedule'],['元数据与画像','metadata-catalog.html'],['质量与血缘','data-catalog.html']]},
+      {key:'resources',icon:'⛁',name:'业务资源',desc:'管理数据、API、MCP、工具和 Skill 等技术资源',href:'data-context.html',children:[['资源目录','data-context.html'],['数据源接入','metadata-base.html'],['采集调度','harvest-schedule.html'],['元数据与画像','metadata-catalog.html'],['质量与血缘','data-catalog.html']]},
       {key:'governance',icon:'◇',name:'知识工程',desc:'通过知识项目对话确权，通过 Pipeline 批量生产可发布知识',href:'ai-workbench.html',children:[['知识项目','ai-workbench.html'],['Pipeline','knowledge-into-graph.html?view=pipelines']]},
-      {key:'ontology',icon:'◈',name:'企业本体',desc:'以领域作为治理边界，定义术语、分类、对象、关系、Logic、Action 与事实',href:'business-map-entity.html',children:[['术语','glossary.html'],['数据标准','business-map-data-standard.html'],['分类','business-map-category.html'],['对象与关系','business-map-entity.html'],['对象与事实','object-view.html'],['Logic','business-map-logic.html'],['Action','business-map-action.html'],['权限管理','permission-governance.html']]},
-      {key:'orchestration',icon:'⋈',name:'业务构建',desc:'先在目录中管理业务 Logic，再按需编排人机流程，并通过 Eval 发布',href:'business-logic.html',children:[['业务逻辑','business-logic.html'],['业务编排','capability-orchestration.html?view=list'],['Eval 评测','capability-evaluation.html']]},
+      {key:'ontology',icon:'◈',name:'企业本体',desc:'以领域作为治理边界，统一管理定义、对象实例、事实网络与授权',href:'ontology-ai-design.html',children:[['AI 辅助设计','ontology-ai-design.html'],['定义库','ontology-definition-library.html'],['对象浏览','object-view.html'],['事实图谱','instance-graph.html'],['权限治理','permission-governance.html']]},
+      {key:'orchestration',icon:'⋈',name:'业务设计',desc:'定义可复用业务逻辑，并在无生产副作用的场景中验证变化与后果',href:'business-logic.html',children:[['业务逻辑','business-logic.html'],['场景推演','rehearsal-scenarios.html']]},
       {key:'solutions',icon:'▦',name:'解决方案',desc:'从声明目录启用累计形成的行业解决方案，并管理依赖、版本与回退',href:'model-pack-loading.html',children:[['方案目录','model-pack-loading.html'],['当前环境','model-pack-loading.html?view=active'],['版本与回退','model-pack-loading.html?view=versions']]},
-      {key:'runtime',icon:'▷',name:'数字推演',desc:'今天用 LUI 和卡片走场景，明天用数字孪生自动化仿真',href:'task-workspace.html',children:[['对话推演','task-workspace.html'],['验证工作区','knowledge-validation-space.html'],['孪生仿真','twin-simulation.html']]}
     ]}
   ];
 
@@ -108,11 +107,10 @@
     knowledge:['knowledge-center.html','knowledge-lineage.html'],
     rules:['rule-center.html'],
     resources:['data-context.html','business-resource-futian-thinktank.html','business-resource-futian-oa.html','business-resource-knowledge-source.html','business-resource-object-viewer.html','metadata-base.html','file-directory-collector.html','harvest-schedule.html','data-catalog.html','metadata-catalog.html','ability-library.html'],
-    ontology:['domain-modeling.html','knowledge-modeling.html','glossary.html','business-map-data-standard.html','business-map-category.html','create-entity.html','create-relation.html','entity-workbench.html','business-map-entity.html','business-map-relation.html','object-view.html','cognitive.html','ontology-three-centers-onepager.html','instance-graph.html','business-map-logic.html','create-logic.html','create-logic-simple.html','business-map-action.html'],
-    governance:['ai-workbench.html','knowledge-governance.html','conflict-center.html','knowledge-into-graph.html','knowledge-pipeline.html','knowledge-graph-design-doc.html','knowledge-graph-detail-doc.html','knowledge-graph-detail-struct.html','assembly-canvas.html'],
-    orchestration:['capability-orchestration.html','capability-orchestration-builder.html','business-logic.html','business-logic-builder.html','capability-evaluation.html','business-map-capability.html'],
+    ontology:['ontology-ai-design.html','ontology-definition-library.html','domain-modeling.html','knowledge-modeling.html','glossary.html','business-map-data-standard.html','business-map-category.html','create-entity.html','create-relation.html','entity-workbench.html','entity-workbench-old.html','business-map-entity.html','business-map-relation.html','object-view.html','cognitive.html','ontology-three-centers-onepager.html','instance-graph.html','business-map-logic.html','create-logic.html','create-logic-simple.html','business-map-action.html','permission-governance.html'],
+    governance:['ai-workbench.html','knowledge-governance.html','conflict-center.html','knowledge-into-graph.html','knowledge-pipeline.html','knowledge-graph-design-doc.html','knowledge-graph-detail-doc.html','knowledge-graph-detail-struct.html','assembly-canvas.html','knowledge-validation-space.html','confirm-logic.html'],
+    orchestration:['capability-orchestration.html','capability-orchestration-builder.html','business-logic.html','business-logic-builder.html','capability-evaluation.html','business-map-capability.html','rehearsal-scenarios.html','scenario-graph.html','task-workspace.html','attribution-results.html','rehearsal-calibration.html','ai-exhibition-hall.html','reasoning-trace.html','inference-center.html','twin-simulation.html'],
     solutions:['model-pack-loading.html','scenario-publish.html'],
-    runtime:['task-workspace.html','ai-exhibition-hall.html','knowledge-validation-space.html','confirm-logic.html','reasoning-trace.html','inference-center.html','twin-simulation.html'],
     experience:['experience-center.html','business-scenarios.html','scenario-publish.html']
   };
 
@@ -139,8 +137,11 @@
         return !view&&!location.hash;
       }
       const families={
+        'ontology-ai-design.html':['ontology-ai-design.html'],
+        'ontology-definition-library.html':['ontology-definition-library.html','domain-modeling.html','knowledge-modeling.html','glossary.html','business-map-data-standard.html','business-map-category.html','create-entity.html','create-relation.html','entity-workbench.html','entity-workbench-old.html','business-map-entity.html','business-map-relation.html','business-map-logic.html','create-logic.html','create-logic-simple.html','business-map-action.html'],
         'data-context.html':['data-context.html','business-resource-futian-thinktank.html','business-resource-futian-oa.html','business-resource-knowledge-source.html','business-resource-object-viewer.html'],
-        'metadata-base.html':['metadata-base.html','file-directory-collector.html','harvest-schedule.html'],
+        'metadata-base.html':['metadata-base.html','file-directory-collector.html'],
+        'harvest-schedule.html':['harvest-schedule.html'],
         'metadata-catalog.html':['metadata-catalog.html'],
         'data-catalog.html':['data-catalog.html'],
         'permission-governance.html':['permission-governance.html'],
@@ -148,18 +149,41 @@
         'business-logic.html':['business-logic.html','business-logic-builder.html'],
         'capability-orchestration.html':['capability-orchestration.html','capability-orchestration-builder.html','business-map-capability.html'],
         'capability-evaluation.html':['capability-evaluation.html'],
-        'glossary.html':['glossary.html'],
+        'glossary.html':['glossary.html','business-map-category.html'],
         'business-map-data-standard.html':['business-map-data-standard.html'],
-        'business-map-entity.html':['domain-modeling.html','knowledge-modeling.html','cognitive.html','ontology-three-centers-onepager.html','business-map-entity.html','business-map-relation.html','create-entity.html','create-relation.html','entity-workbench.html'],
-        'object-view.html':['object-view.html','instance-graph.html'],
-        'ai-workbench.html':['ai-workbench.html','knowledge-governance.html','knowledge-pipeline.html','conflict-center.html'],
+        'business-map-entity.html':['domain-modeling.html','knowledge-modeling.html','cognitive.html','ontology-three-centers-onepager.html','business-map-entity.html','create-entity.html','entity-workbench.html'],
+        'business-map-relation.html':['business-map-relation.html','create-relation.html'],
+        'object-view.html':['object-view.html'],
+        'instance-graph.html':['instance-graph.html'],
+        'business-map-action.html':['business-map-action.html'],
+        'ai-workbench.html':['ai-workbench.html','knowledge-governance.html','knowledge-pipeline.html','conflict-center.html','knowledge-validation-space.html','confirm-logic.html'],
         'knowledge-into-graph.html':['knowledge-into-graph.html','knowledge-graph-design-doc.html','knowledge-graph-detail-doc.html','knowledge-graph-detail-struct.html','assembly-canvas.html'],
-        'knowledge-validation-space.html':['knowledge-validation-space.html','confirm-logic.html','reasoning-trace.html'],
-        'twin-simulation.html':['twin-simulation.html','inference-center.html']
+        'rehearsal-scenarios.html':['rehearsal-scenarios.html','scenario-graph.html','task-workspace.html','attribution-results.html','reasoning-trace.html','twin-simulation.html','inference-center.html','rehearsal-calibration.html']
       };
       if(families[targetPage]?.includes(page)) return true;
       return false;
     }catch(_){return false}
+  }
+
+  const definitionPageFamilies = [
+    {label:'术语管理',pages:['glossary.html','business-map-category.html']},
+    {label:'数据标准',pages:['business-map-data-standard.html']},
+    {label:'对象定义',pages:['business-map-entity.html','create-entity.html','entity-workbench.html','entity-workbench-old.html']},
+    {label:'关系定义',pages:['business-map-relation.html','create-relation.html']},
+    {label:'逻辑定义',pages:['business-map-logic.html','create-logic.html','create-logic-simple.html']},
+    {label:'行动定义',pages:['business-map-action.html']}
+  ];
+
+  function injectDefinitionReturn(page){
+    const family=definitionPageFamilies.find(item=>item.pages.includes(page));
+    if(!family||document.querySelector('.dn-definition-crumb'))return;
+    const host=document.querySelector('body > main, body > .main, body > #main, body > .shell, body > .main-wrap, body > .wrap');
+    if(!host)return;
+    const crumb=document.createElement('nav');
+    crumb.className='dn-definition-crumb';
+    crumb.setAttribute('aria-label','定义库路径');
+    crumb.innerHTML=`<a href="ontology-definition-library.html"><span>←</span> 定义库</a><i>/</i><b>${family.label}</b>`;
+    host.prepend(crumb);
   }
 
   function utilityMenu(){
@@ -256,6 +280,7 @@
     document.body.prepend(nav);
     if([...document.body.classList].some(name=>name.includes('context-pending'))) nav.style.setProperty('display','none','important');
     document.body.classList.add('dintal-nav-ready');
+    injectDefinitionReturn(page);
     let globalCollapsed=false;
     try{globalCollapsed=localStorage.getItem('dintal-global-nav-collapsed')==='1'}catch(_){}
     globalCollapsed=false;
@@ -268,7 +293,8 @@
       try{localStorage.setItem('dintal-global-nav-collapsed',globalCollapsed?'1':'0')}catch(_){}
     });
     globalCollapse.querySelector('b').textContent=globalCollapsed?'展开导航':'收起导航';
-    syncOpenNavItemState(nav,readOpenNavItem());
+    const compactNavigation=window.matchMedia?.('(max-width:760px)').matches;
+    syncOpenNavItemState(nav,compactNavigation?'':(readOpenNavItem()||active));
     nav.addEventListener('click',event=>{
       const toggle=event.target.closest('[data-nav-toggle]');
       if(toggle){

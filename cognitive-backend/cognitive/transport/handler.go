@@ -29,6 +29,7 @@ type Deps struct {
 	DataSource         *cognitive.DataSourceService
 	InstanceGraph      *cognitive.InstanceGraphService
 	DataSupply         *cognitive.DataSupplyService
+	BusinessResource   *cognitive.BusinessResourceService
 	SourceGlossary     *cognitive.SourceGlossaryService
 	Asset              *cognitive.AssetService
 	CapEngine          *cognitive.CapabilityEngine
@@ -85,6 +86,8 @@ func NewHandler(deps Deps) http.Handler {
 	mux.HandleFunc("/api/cognitive/datasources/summary", s.handleDatasourcesSummary)
 	mux.HandleFunc("/api/cognitive/datasources", s.handleDatasources)
 	mux.HandleFunc("/api/cognitive/datasources/", s.handleDatasourcesDetail)
+	mux.HandleFunc("/api/cognitive/resources/summary", s.handleBusinessResourcesSummary)
+	mux.HandleFunc("/api/cognitive/resources", s.handleBusinessResources)
 	// 源域术语库 (Glossary, T-029)
 	mux.HandleFunc("/api/source/glossary/stats", s.handleGlossaryStats)
 	mux.HandleFunc("/api/source/glossary/terms", s.handleGlossaryTerms)
@@ -150,6 +153,6 @@ func NewHandler(deps Deps) http.Handler {
 	mux.HandleFunc("/api/cognitive/evidence/nodes", s.handleEvidenceNodes)
 	mux.HandleFunc("/api/cognitive/evidence/link", s.handleEvidenceLink)
 	mux.HandleFunc("/api/cognitive/evidence/", s.handleEvidenceQuery)
-	// 所有请求先经身份中间件,把上游注入的 X-User-Id / X-Org-Id 放入 context。
+	// 将宿主已验证的 Principal 投影为 user/org/tenant；trusted_header 模式才读旧 Header。
 	return withIdentity(mux)
 }

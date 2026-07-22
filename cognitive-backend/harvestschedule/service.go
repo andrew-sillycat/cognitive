@@ -16,12 +16,40 @@ import (
 //
 // 不改 jobcenter 包（它是通用作业中心）；本包是采集调度对 jobcenter 的领域封装。
 type Service struct {
-	store     ScheduleStore
-	jc        *jobcenter.Center
-	jcStore   jobcenter.Store
-	info      DataSourceInfoProvider
-	idGen     func() string
-	now       func() time.Time
+	store   ScheduleStore
+	jc      *jobcenter.Center
+	jcStore jobcenter.Store
+	info    DataSourceInfoProvider
+	idGen   func() string
+	now     func() time.Time
+	runner  *CronRunner
+}
+
+// WithCronRunner attaches process-local cron execution to the persisted
+// schedule service. It is optional for tests and embedded callers.
+func (s *Service) WithCronRunner(runner *CronRunner) *Service {
+	s.runner = runner
+	return s
+}
+
+// Restore reloads persisted plans after process startup and rebuilds both the
+// jobcenter schedule projection and the local cron timers.
+func (s *Service) Restore(ctx context.Context) error {
+	items, err := s.store.List(ctx)
+	if err != nil {
+		return err
+	}
+	for _, item := range items {
+		if err := s.syncToJobCenter(ctx, item); err != nil {
+			return fmt.Errorf("restore schedule %s: %w", item.ID, err)
+		}
+		if s.runner != nil {
+			if err := s.runner.Sync(item); err != nil {
+				return err
+			}
+		}
+	}
+	return nil
 }
 
 // NewService 构造采集调度服务。
@@ -76,6 +104,16 @@ func (s *Service) Get(ctx context.Context, id string) (*ScheduleItem, error) {
 // Create 新建调度。从 DataSourceInfoProvider 补 src_* 衍生字段，存 store；
 // 若 mode=cron 且 enabled，同步建一条 jobcenter.Schedule 让 cron 引擎接管。
 func (s *Service) Create(ctx context.Context, p SchedulePayload) (ScheduleItem, error) {
+	if err := validateSchedulePayload(p); err != nil {
+		return ScheduleItem{}, err
+	}
+	if s.info == nil {
+		return ScheduleItem{}, fmt.Errorf("schedule data source provider is not configured")
+	}
+	info, err := s.info.Info(ctx, p.SrcID)
+	if err != nil {
+		return ScheduleItem{}, fmt.Errorf("schedule source: %w", err)
+	}
 	id := s.idGen()
 	item := ScheduleItem{
 		ID:         id,
@@ -98,14 +136,12 @@ func (s *Service) Create(ctx context.Context, p SchedulePayload) (ScheduleItem, 
 		NextRun:    computeNextRun(p.Mode, p.Cron, true),
 		LastRun:    "—",
 	}
-	if info, err := s.info.Info(ctx, p.SrcID); err == nil {
-		item.SrcName = info.Name
-		item.SrcType = info.Type
-		item.SrcCat = info.Category
-		item.Host = info.Host
-		item.DB = info.DB
-		item.SrcStatus = info.Status
-	}
+	item.SrcName = info.Name
+	item.SrcType = info.Type
+	item.SrcCat = info.Category
+	item.Host = info.Host
+	item.DB = info.DB
+	item.SrcStatus = info.Status
 	if err := s.store.Save(ctx, item); err != nil {
 		return ScheduleItem{}, err
 	}
@@ -114,17 +150,34 @@ func (s *Service) Create(ctx context.Context, p SchedulePayload) (ScheduleItem, 
 		// trigger 时若 job_type 未注册会再报错。
 		_ = err
 	}
+	if s.runner != nil {
+		_ = s.runner.Sync(item)
+	}
 	return item, nil
 }
 
 // Update 编辑调度。merge payload 到现有 item，保留 id/src_* 衍生字段。
 func (s *Service) Update(ctx context.Context, id string, p SchedulePayload) (ScheduleItem, error) {
+	if err := validateSchedulePayload(p); err != nil {
+		return ScheduleItem{}, err
+	}
 	existing, err := s.store.Get(ctx, id)
 	if err != nil {
 		return ScheduleItem{}, err
 	}
 	if existing == nil {
 		return ScheduleItem{}, fmt.Errorf("schedule %s not found", id)
+	}
+	if p.SrcID != existing.SrcID {
+		if s.info == nil {
+			return ScheduleItem{}, fmt.Errorf("schedule data source provider is not configured")
+		}
+		info, infoErr := s.info.Info(ctx, p.SrcID)
+		if infoErr != nil {
+			return ScheduleItem{}, fmt.Errorf("schedule source: %w", infoErr)
+		}
+		existing.SrcID, existing.SrcName, existing.SrcType, existing.SrcCat = p.SrcID, info.Name, info.Type, info.Category
+		existing.Host, existing.DB, existing.SrcStatus = info.Host, info.DB, info.Status
 	}
 	existing.TaskName = p.TaskName
 	existing.TaskType = p.TaskType
@@ -145,6 +198,9 @@ func (s *Service) Update(ctx context.Context, id string, p SchedulePayload) (Sch
 		return ScheduleItem{}, err
 	}
 	_ = s.syncToJobCenter(ctx, *existing)
+	if s.runner != nil {
+		_ = s.runner.Sync(*existing)
+	}
 	return *existing, nil
 }
 
@@ -163,6 +219,9 @@ func (s *Service) Toggle(ctx context.Context, id string, enabled bool) (Schedule
 		return ScheduleItem{}, err
 	}
 	_ = s.syncToJobCenter(ctx, *existing)
+	if s.runner != nil {
+		_ = s.runner.Sync(*existing)
+	}
 	return *existing, nil
 }
 
@@ -236,7 +295,47 @@ func (s *Service) countTodayRuns(ctx context.Context, items []ScheduleItem) int 
 
 // Objects 数据源对象列表（采集范围勾选用）。
 func (s *Service) Objects(ctx context.Context, srcID string) ([]string, error) {
+	if s.info == nil {
+		return nil, fmt.Errorf("schedule data source provider is not configured")
+	}
 	return s.info.Objects(ctx, srcID)
+}
+
+func validateSchedulePayload(p SchedulePayload) error {
+	if p.SrcID == "" {
+		return fmt.Errorf("schedule: src_id is required")
+	}
+	if p.TaskName == "" {
+		return fmt.Errorf("schedule: task_name is required")
+	}
+	switch p.TaskType {
+	case TaskTypeMetadataHarvest, TaskTypeSourceProfile:
+	default:
+		return fmt.Errorf("schedule: unsupported task_type %q", p.TaskType)
+	}
+	switch p.Mode {
+	case ModeCron:
+		if p.Cron == "" {
+			return fmt.Errorf("schedule: cron is required for cron mode")
+		}
+	case ModeEvent, ModeManual:
+	default:
+		return fmt.Errorf("schedule: unsupported mode %q", p.Mode)
+	}
+	switch p.Incr {
+	case IncrFull, IncrIncremental:
+	default:
+		return fmt.Errorf("schedule: unsupported incr %q", p.Incr)
+	}
+	switch p.OnFail {
+	case OnFailRetry, OnFailSkip, OnFailHalt:
+	default:
+		return fmt.Errorf("schedule: unsupported on_fail %q", p.OnFail)
+	}
+	if p.RetryMax < 0 || p.RetryMax > 20 {
+		return fmt.Errorf("schedule: retry_max must be between 0 and 20")
+	}
+	return nil
 }
 
 // syncToJobCenter 同步调度到 jobcenter。
@@ -248,14 +347,14 @@ func (s *Service) syncToJobCenter(ctx context.Context, item ScheduleItem) error 
 		return nil
 	}
 	js := jobcenter.Schedule{
-		ID:       item.ID,
-		JobType:  string(item.TaskType),
-		Mode:     jobcenter.ModeCron,
-		Cron:     item.Cron,
-		Params:   buildJobParams(item),
-		Enabled:  item.Enabled,
-		Retry:    item.RetryMax,
-		NextRun:  item.NextRun,
+		ID:      item.ID,
+		JobType: string(item.TaskType),
+		Mode:    jobcenter.ModeCron,
+		Cron:    item.Cron,
+		Params:  buildJobParams(item),
+		Enabled: item.Enabled,
+		Retry:   item.RetryMax,
+		NextRun: item.NextRun,
 	}
 	_, err := s.jc.CreateSchedule(ctx, js)
 	return err
@@ -265,16 +364,16 @@ func (s *Service) syncToJobCenter(ctx context.Context, item ScheduleItem) error 
 // job_type executor（如 collector）从 params 取 src_id/range 等。
 func buildJobParams(it ScheduleItem) map[string]any {
 	return map[string]any{
-		"src_id":       it.SrcID,
-		"task_name":    it.TaskName,
-		"incr":         string(it.Incr),
-		"cursor":       it.Cursor,
-		"range":        it.Range,
-		"scope":        it.Scope,
-		"profile":      it.Profile,
-		"drift_check":  it.DriftCheck,
-		"on_fail":      string(it.OnFail),
-		"retry_max":    it.RetryMax,
+		"src_id":      it.SrcID,
+		"task_name":   it.TaskName,
+		"incr":        string(it.Incr),
+		"cursor":      it.Cursor,
+		"range":       it.Range,
+		"scope":       it.Scope,
+		"profile":     it.Profile,
+		"drift_check": it.DriftCheck,
+		"on_fail":     string(it.OnFail),
+		"retry_max":   it.RetryMax,
 	}
 }
 

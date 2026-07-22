@@ -7,28 +7,29 @@ import (
 
 // OntologyModel 本体顶层容器 — 一个行业领域的完整知识定义
 type OntologyModel struct {
-	Version          string                   `yaml:"version"`
-	Domain           string                   `yaml:"domain"`
-	Description      string                   `yaml:"description"`
-	Source           *ModelSourceDef          `yaml:"source,omitempty"`
-	Governance       *GovernanceDef           `yaml:"governance,omitempty"`
-	CognitiveDomains []CognitiveDomainDef     `yaml:"cognitive_domains,omitempty"`
-	EntityTypes      map[string]EntityTypeDef `yaml:"entity_types"`
-	StorageBindings  []StorageBindingDef      `yaml:"storage_bindings,omitempty"`
-	Relations        []RelationDef            `yaml:"relations,omitempty"`
-	Logic            []LogicDef               `yaml:"logic,omitempty"`
-	Policies         []PolicyDef              `yaml:"policies,omitempty"`
-	Actions          []ActionDef              `yaml:"actions,omitempty"`
-	EventTypes       []EventTypeDef           `yaml:"event_types,omitempty"`
-	Interfaces       []InterfaceDef           `yaml:"interfaces,omitempty"`
-	Hypotheses       []HypothesisDef          `yaml:"hypotheses,omitempty"`
-	ModelVersions    []ModelVersionDef        `yaml:"model_versions,omitempty"`
-	IntentHints      *IntentHintsDef          `yaml:"intent_hints,omitempty"`
-	Capabilities     []CapabilityDef          `yaml:"capabilities,omitempty"`
-	Orchestrations   []OrchestrationDef       `yaml:"orchestrations,omitempty"`
-	Provenance       []ProvenanceEntry        `yaml:"provenance,omitempty"`
-	Dictionaries     []DictionaryDef          `yaml:"dictionaries,omitempty"` // 术语库受控编码表(每包自带一份) — 见 [本体契约/术语库整改]
-	EvidenceNodes    []EvidenceNodeDef        `yaml:"evidence_nodes,omitempty"`
+	Version           string                   `yaml:"version"`
+	Domain            string                   `yaml:"domain"`
+	Description       string                   `yaml:"description"`
+	Source            *ModelSourceDef          `yaml:"source,omitempty"`
+	Governance        *GovernanceDef           `yaml:"governance,omitempty"`
+	CognitiveDomains  []CognitiveDomainDef     `yaml:"cognitive_domains,omitempty"`
+	EntityTypes       map[string]EntityTypeDef `yaml:"entity_types"`
+	BusinessResources []BusinessResourceDef    `yaml:"business_resources,omitempty"`
+	StorageBindings   []StorageBindingDef      `yaml:"storage_bindings,omitempty"`
+	Relations         []RelationDef            `yaml:"relations,omitempty"`
+	Logic             []LogicDef               `yaml:"logic,omitempty"`
+	Policies          []PolicyDef              `yaml:"policies,omitempty"`
+	Actions           []ActionDef              `yaml:"actions,omitempty"`
+	EventTypes        []EventTypeDef           `yaml:"event_types,omitempty"`
+	Interfaces        []InterfaceDef           `yaml:"interfaces,omitempty"`
+	Hypotheses        []HypothesisDef          `yaml:"hypotheses,omitempty"`
+	ModelVersions     []ModelVersionDef        `yaml:"model_versions,omitempty"`
+	IntentHints       *IntentHintsDef          `yaml:"intent_hints,omitempty"`
+	Capabilities      []CapabilityDef          `yaml:"capabilities,omitempty"`
+	Orchestrations    []OrchestrationDef       `yaml:"orchestrations,omitempty"`
+	Provenance        []ProvenanceEntry        `yaml:"provenance,omitempty"`
+	Dictionaries      []DictionaryDef          `yaml:"dictionaries,omitempty"` // 术语库受控编码表(每包自带一份) — 见 [本体契约/术语库整改]
+	EvidenceNodes     []EvidenceNodeDef        `yaml:"evidence_nodes,omitempty"`
 }
 
 // ModelSourceDef records the immutable declarative source compiled into a
@@ -404,8 +405,11 @@ type ProjectionDef struct {
 
 // ObjectViewDef declares a bounded composition of features for a use case.
 type ObjectViewDef struct {
-	Name     string   `yaml:"name" json:"name"`
-	Features []string `yaml:"features" json:"features"`
+	Name         string   `yaml:"name" json:"name"`
+	Features     []string `yaml:"features" json:"features"`
+	Audience     string   `yaml:"audience,omitempty" json:"audience,omitempty"`
+	Completeness string   `yaml:"completeness,omitempty" json:"completeness,omitempty"`
+	Description  string   `yaml:"description,omitempty" json:"description,omitempty"`
 }
 
 // StorageBindingDef is deployment-neutral routing metadata. Connector secrets

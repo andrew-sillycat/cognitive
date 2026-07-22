@@ -60,6 +60,7 @@ actions_file: ontology/actions.yaml
 provenance_file: ontology/provenance.yaml
 capabilities_file: capabilities.yaml
 orchestrations_file: orchestrations.yaml
+business_resources_file: business-resources.yaml
 seed_data:
   - ontology/seed/futian-oa-seed.yaml
 phase1_acceptance:

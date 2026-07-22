@@ -1,11 +1,9 @@
 import { createRouter, createWebHashHistory, type RouteRecordRaw } from 'vue-router'
 
-const WorkspacePlaceholder = () => import('@/features/workspace/views/WorkspacePlaceholderView.vue')
-
 const routes: RouteRecordRaw[] = [
   {
     path: '/',
-    redirect: '/workspace/overview'
+    redirect: '/cognitive/home'
   },
   {
     path: '/cognitive',
@@ -24,6 +22,11 @@ const routes: RouteRecordRaw[] = [
         path: 'glossary',
         name: 'CognitiveGlossary',
         component: () => import('@/features/cognitive/views/GlossaryView.vue')
+      },
+      {
+        path: 'data-standards',
+        name: 'CognitiveDataStandards',
+        component: () => import('@/features/cognitive/views/DataStandardsView.vue')
       },
       {
         path: 'business-map',
@@ -46,9 +49,19 @@ const routes: RouteRecordRaw[] = [
         component: () => import('@/features/cognitive/views/BusinessScenariosView.vue')
       },
       {
+        path: 'resource-catalog',
+        name: 'CognitiveResourceCatalog',
+        component: () => import('@/features/cognitive/views/ResourceCatalogView.vue')
+      },
+      {
+        path: 'data-source-access',
+        name: 'CognitiveDataSourceAccess',
+        component: () => import('@/features/cognitive/views/MetamodelBaseView.vue')
+      },
+      {
         path: 'metamodel',
         name: 'CognitiveMetamodel',
-        component: () => import('@/features/cognitive/views/MetamodelBaseView.vue')
+        redirect: { name: 'CognitiveDataSourceAccess' }
       },
       {
         path: 'collection-schedule',
@@ -116,6 +129,11 @@ const routes: RouteRecordRaw[] = [
         component: () => import('@/features/cognitive/views/InstanceGraphView.vue')
       },
       {
+        path: 'permission-governance',
+        name: 'CognitivePermissionGovernance',
+        component: () => import('@/features/cognitive/views/PermissionGovernanceView.vue')
+      },
+      {
         path: 'map/entity/:entityType',
         name: 'CognitiveEntityWorkbench',
         component: () => import('@/features/cognitive/views/EntityWorkbenchPlaceholderView.vue')
@@ -148,79 +166,8 @@ const routes: RouteRecordRaw[] = [
     ]
   },
   {
-    path: '/workspace',
-    component: () => import('@/features/workspace/layout/WorkspaceLayout.vue'),
-    children: [
-      {
-        path: '',
-        redirect: 'overview'
-      },
-      {
-        path: 'overview',
-        name: 'WorkspaceOverview',
-        component: () => import('@/features/workspace/views/WorkspaceOverviewView.vue')
-      },
-      {
-        path: 'data',
-        name: 'WorkspaceData',
-        component: WorkspacePlaceholder,
-        meta: { titleKey: 'cognitive.workspace.nav.data' }
-      },
-      {
-        path: 'tools',
-        name: 'WorkspaceTools',
-        component: WorkspacePlaceholder,
-        meta: { titleKey: 'cognitive.workspace.nav.tools' }
-      },
-      {
-        path: 'knowledge',
-        name: 'WorkspaceKnowledge',
-        component: WorkspacePlaceholder,
-        meta: { titleKey: 'cognitive.workspace.nav.knowledge' }
-      },
-      {
-        path: 'skills',
-        name: 'WorkspaceSkills',
-        component: WorkspacePlaceholder,
-        meta: { titleKey: 'cognitive.workspace.nav.skills' }
-      },
-      {
-        path: 'scripts',
-        name: 'WorkspaceScripts',
-        component: WorkspacePlaceholder,
-        meta: { titleKey: 'cognitive.workspace.nav.scripts' }
-      },
-      {
-        path: 'rules',
-        name: 'WorkspaceRules',
-        component: WorkspacePlaceholder,
-        meta: { titleKey: 'cognitive.workspace.nav.rules' }
-      },
-      {
-        path: 'agent-define',
-        name: 'WorkspaceAgentDefine',
-        component: WorkspacePlaceholder,
-        meta: { titleKey: 'cognitive.workspace.nav.agentDefine' }
-      },
-      {
-        path: 'agent-test',
-        name: 'WorkspaceAgentTest',
-        component: WorkspacePlaceholder,
-        meta: { titleKey: 'cognitive.workspace.nav.agentTest' }
-      },
-      {
-        path: 'tasks',
-        name: 'WorkspaceTasks',
-        component: WorkspacePlaceholder,
-        meta: { titleKey: 'cognitive.workspace.nav.tasks' }
-      },
-      {
-        path: 'apps',
-        name: 'WorkspaceApps',
-        component: WorkspacePlaceholder,
-        meta: { titleKey: 'cognitive.workspace.nav.apps' }
-      }
-    ]
+    path: '/workspace/:pathMatch(.*)*',
+    redirect: '/cognitive/home'
   },
   {
     path: '/explore/ai-workbench',

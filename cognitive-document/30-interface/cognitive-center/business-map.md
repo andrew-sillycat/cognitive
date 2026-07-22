@@ -15,7 +15,7 @@
 {
   "cards": [
     { "key": "entities", "label": "实体", "value": 27, "coverage": "74%", "gap_label": "7 缺口", "severity": "warning" },
-    { "key": "relations", "label": "关系", "value": 41, "coverage": "68%", "gap_label": "4 缺口", "severity": "warning" },
+    { "key": "relations", "label": "关系", "value": 41 },
     { "key": "logic", "label": "事理", "value": 8, "coverage": "25%", "gap_label": "6 待结晶", "severity": "danger" },
     { "key": "actions", "label": "行动", "value": 3, "coverage": "67%", "gap_label": "1 未实现", "severity": "danger" }
   ],
@@ -32,6 +32,8 @@
 |------|------|------|
 | `cards[].severity` | string | `normal` / `warning` / `danger` |
 | `attention[].severity` | string | `warning` / `danger` |
+
+关系卡只返回定义数量。关系是否“覆盖”必须由实例、发现规则与证据校验共同证明；当前没有这套验证口径，因此不返回 `coverage`、`gap_label` 或 `severity`。
 
 ---
 
@@ -90,17 +92,19 @@
 {
   "items": [
     {
-      "name": "下单",
-      "source": "Customer",
-      "target": "Order",
-      "cardinality": "1:N",
+      "name": "分析主张解释观察主体",
+      "source": "分析主张",
+      "target": "经济观察主体",
+      "cardinality": "many_to_many",
       "discovery_mode": "declared",
-      "coverage": "100%"
+      "discovery_mode_label": "显式声明"
     }
   ],
   "total": 15
 }
 ```
+
+`discovery_mode` 是稳定枚举，供筛选和程序判断；`discovery_mode_label` 是后端提供的中文显示名。关系定义列表不返回无验证口径的覆盖率。
 
 ---
 

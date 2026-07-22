@@ -73,6 +73,21 @@ func (e *Engine) Packs() map[string]*SkillPack {
 	return e.packs
 }
 
+// RuntimeReady reports whether a loaded Skill has all explicitly required
+// native runtime bindings. Declarative step-based Skills are ready once loaded;
+// a Skill naming runtime.handler is ready only after that handler is registered.
+func (e *Engine) RuntimeReady(skillID string) bool {
+	pack, ok := e.packs[skillID]
+	if !ok {
+		return false
+	}
+	if strings.TrimSpace(pack.Runtime.Handler) == "" {
+		return true
+	}
+	_, ok = e.handlers[pack.Runtime.Handler]
+	return ok
+}
+
 // Match 检查查询文本是否命中某个技能的 triggers。
 // 返回匹配的 skillID、置信度和是否命中。
 func (e *Engine) Match(query string) (skillID string, confidence float64, ok bool) {

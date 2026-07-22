@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>对象与事实 · 事实图谱 — Cognitive</title>
+<title>事实图谱 — Cognitive</title>
 <style>
 :root{
   --ink:#2E2E2E; --ink-2:#6E6862; --ink-3:#8A847C;
@@ -34,69 +34,23 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
 .g-section-label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#8A847C}
 
 /* === Main === */
-#main{flex:1;display:flex;flex-direction:column;height:100vh;overflow:hidden}
-.kg-tabs{display:flex;gap:0;border-bottom:1px solid var(--line);padding:0 24px;background:#FAF9F6}
-.kg-tab{padding:12px 18px;font-size:13px;font-weight:700;color:var(--muted,#6E6862);text-decoration:none;border-bottom:2px solid transparent;margin-bottom:-1px;transition:.12s;white-space:nowrap}
-.kg-tab:hover{color:#2E2E2E}
-.kg-tab.active{color:#B57A4E;border-bottom-color:#B57A4E}
+#main{flex:1;min-width:0;display:flex;flex-direction:column;height:100vh;overflow:hidden}
 .page-header{display:flex;align-items:center;gap:16px;padding:16px 24px;border-bottom:1px solid var(--line);background:#FAF9F6}
+.page-header>div:first-child{min-width:0}
 .page-header h1{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-size:20px;font-weight:700;letter-spacing:-.02em;color:#2E2E2E}
-.page-header .sub{font-size:12px;color:var(--ink-3)}
-.ph-filter{margin-left:auto;display:flex;gap:8px}
+.page-header .sub{font-size:12px;color:var(--ink-3);overflow-wrap:anywhere}
+.ph-filter{min-width:0;max-width:100%;margin-left:auto;display:grid;gap:7px;justify-items:end}
+.graph-controls{display:flex;gap:8px;min-width:0}
 .ph-filter select,.ph-filter input,.time-select,.time-date{padding:5px 10px;border:1px solid var(--line);border-radius:8px;background:#FFFFFF;font-size:12px;color:var(--ink);font-family:inherit}
 .ph-filter input{width:130px}
-/* === View tabs (graph / list) === */
-.view-tabs{display:flex;gap:0;border-bottom:2px solid var(--line);padding:0 24px;background:#FAF9F6}
-.view-tab{padding:11px 18px;font-size:13px;font-weight:700;color:var(--ink-3);text-decoration:none;border-bottom:2px solid transparent;margin-bottom:-2px;cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;font-family:inherit;transition:color .12s}
-.view-tab:hover{color:var(--graph)}
-.view-tab.active{color:var(--graph);border-bottom-color:var(--graph)}
+.graph-primary-actions{display:flex;align-items:stretch;justify-content:flex-end;gap:7px}.graph-command{min-width:128px;min-height:42px;display:grid;grid-template-columns:24px 1fr auto;gap:7px;align-items:center;padding:6px 9px;border:1px solid #ddd5cc;border-radius:10px;background:#fff;color:var(--ink-2);font-family:inherit;text-align:left;cursor:pointer;box-shadow:0 3px 12px rgba(62,46,32,.04);transition:.14s}.graph-command:hover{transform:translateY(-1px);border-color:#cda98c;color:#8b5734;box-shadow:0 6px 18px rgba(62,46,32,.08)}.graph-command .command-icon{width:24px;height:24px;display:grid;place-items:center;border-radius:7px;background:#f2e7dc;color:#9a6036;font-size:13px}.graph-command .command-copy{min-width:0;display:grid;gap:1px}.graph-command .command-label{color:var(--ink);font-size:11px;font-weight:900;line-height:1.15}.graph-command small{color:var(--ink-3);font-size:8px;font-weight:650;line-height:1.2}.graph-command .command-caret{color:#aa9f95;font-size:10px}.graph-command.cleanup .command-icon{background:#f7ead9;color:#9a692e}.graph-command.changes .command-icon{background:#e8f0f2;color:#567887}.graph-command.active,.graph-command[aria-pressed="true"]{border-color:#b57a4e;background:#fff8f1}.graph-command.active .command-icon{background:#b57a4e;color:#fff}
+.fact-command{white-space:nowrap}
+#main.changelog-mode .graph-controls{display:none}
+#main.changelog-mode .graph-command.timeline,#main.changelog-mode .graph-primary-actions>.kg-menu-wrap{display:none}
+.graph-workspace,.graph-view-stack{display:flex;flex:1;min-width:0;min-height:0;overflow:hidden}
 .view-panel{display:none;flex:1;overflow:hidden;flex-direction:column}
 .view-panel.active{display:flex}
-/* === List view === */
-.lv-bar{display:flex;align-items:center;gap:10px;padding:12px 24px;border-bottom:1px solid var(--line);background:#FAF9F6;flex-wrap:wrap}
-.lv-type-tabs{display:flex;gap:0;flex-wrap:wrap}
-.lv-type-tab{padding:5px 12px;font-size:12px;font-weight:700;color:var(--ink-3);background:none;border:1px solid var(--line);border-radius:7px;cursor:pointer;font-family:inherit;transition:.12s}
-.lv-type-tab:hover{color:var(--graph);border-color:rgba(181,122,78,.3)}
-.lv-type-tab.active{background:var(--graph);color:#FFFFFF;border-color:var(--graph)}
-.lv-type-tab .cnt{font-size:10px;opacity:.7;margin-left:3px}
-.lv-search{padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#FFFFFF;font-size:12px;width:180px;font-family:inherit;margin-left:auto;color:var(--ink)}
-.lv-scroll{flex:1;overflow:auto;padding:12px 24px 40px}
-.lv-table{width:100%;border-collapse:collapse;font-size:12px;background:var(--card);border-radius:12px;overflow:hidden;box-shadow:none}
-.lv-table thead th{text-align:left;padding:9px 12px;font-size:10px;color:var(--ink-3);font-weight:700;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid var(--line);background:rgba(181,122,78,.05);white-space:nowrap}
-.lv-table tbody td{padding:9px 12px;border-bottom:1px solid rgba(229,223,215,.4);vertical-align:top}
-.lv-table tbody tr{cursor:pointer}
-.lv-table tbody tr:hover{background:rgba(181,122,78,.05)}
-.lv-table tbody tr.expanded{background:rgba(181,122,78,.07)}
-.lv-id{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:10px;color:var(--ink-3)}
-.lv-name{font-weight:700;color:var(--ink)}
-.lv-etype{font-size:9px;font-weight:700;padding:2px 7px;border-radius:5px;background:rgba(181,122,78,.14);color:var(--onto);white-space:nowrap}
-.lv-health{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700}
-.lv-prop-cell{font-size:11px;color:var(--ink-2);max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.lv-src{font-size:10px;color:var(--ink-3);white-space:nowrap}
-.lv-chev{font-size:10px;color:var(--ink-3);transition:transform .15s}
-tr.expanded .lv-chev{transform:rotate(90deg)}
-.lv-rel-row td{padding:0;border:0}
-.lv-rel-inner{padding:6px 12px 12px 48px}
-.lv-rel-title{font-size:10px;font-weight:800;color:var(--graph);margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em}
-.lv-rel-table{width:100%;border-collapse:collapse;font-size:11px}
-.lv-rel-table th{text-align:left;padding:5px 10px;font-size:9px;color:var(--ink-3);font-weight:700;border-bottom:1px solid var(--line);text-transform:uppercase;letter-spacing:.04em}
-.lv-rel-table td{padding:6px 10px;border-bottom:1px solid rgba(229,223,215,.3);vertical-align:top}
-.lv-rel-dir{font-family:"SF Mono",Menlo,monospace;font-weight:700;color:var(--graph)}
-.lv-rel-type{font-size:9px;font-weight:700;padding:1px 6px;border-radius:4px;background:rgba(181,122,78,.14);color:var(--graph);white-space:nowrap}
-.lv-rel-range{font-size:10px;color:var(--ink-3);font-family:"SF Mono",Menlo,monospace}
-.lv-locate{padding:4px 9px;border:1px solid rgba(181,122,78,.3);border-radius:6px;background:transparent;color:var(--graph);font-size:10px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap}
-.lv-locate:hover{background:rgba(181,122,78,.1)}
-.lv-locate-mini{background:none;border:0;color:var(--graph);font-size:10px;cursor:pointer;font-family:inherit;padding:0 2px;vertical-align:baseline}
-.lv-locate-mini:hover{color:#B57A4E}
-.lv-active-toggle{padding:5px 12px;font-size:11px;font-weight:700;color:var(--ink-3);background:none;border:1px solid var(--line);border-radius:7px;cursor:pointer;font-family:inherit;white-space:nowrap}
-.lv-active-toggle:hover{border-color:rgba(181,122,78,.3);color:var(--graph)}
-.lv-active-toggle.active{background:rgba(181,122,78,.12);border-color:rgba(181,122,78,.4);color:var(--graph)}
-.lv-rel-stale{opacity:.5}
-.lv-empty{padding:48px 24px;text-align:center;color:var(--ink-3);font-size:13px}
-.lv-empty b{display:block;font-size:14px;color:var(--ink-2);margin-bottom:6px}
-.lv-note{margin-top:14px;padding:11px 14px;border-radius:11px;background:rgba(181,122,78,.06);font-size:11px;color:var(--ink-2);line-height:1.7}
-.lv-note b{color:var(--graph)}
-.timebar{position:absolute;left:18px;right:18px;bottom:16px;z-index:6;display:none;height:206px;padding:12px 14px;border:1px solid rgba(181,122,78,.16);border-radius:16px;background:rgba(46,46,46,.95);box-shadow:none;backdrop-filter:blur(10px);overflow:hidden}
+.timebar{position:absolute;left:18px;right:18px;bottom:16px;z-index:6;display:none;height:206px;padding:12px 14px;border:1px solid #d7c1ae;border-radius:16px;background:rgba(255,253,250,.97);box-shadow:0 16px 42px rgba(59,44,32,.14);backdrop-filter:blur(12px);overflow:hidden}
 .timebar.open{display:grid;grid-template-rows:42px 1fr;gap:10px}
 .timebar-strip{display:grid;grid-template-columns:210px 178px minmax(240px,1fr) 238px 86px;gap:10px;align-items:center;min-height:42px}
 .timebar-title{font-size:12px;font-weight:900;color:var(--graph);white-space:nowrap}
@@ -119,21 +73,23 @@ tr.expanded .lv-chev{transform:rotate(90deg)}
 .time-now{font-size:12px;color:var(--ink-2);font-weight:800;white-space:nowrap;text-align:right}
 .time-now b{color:var(--graph)}
 .time-copy{font-size:10px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.timeline-diff{display:grid;grid-template-columns:.9fr 1.25fr;gap:10px;border-top:1px solid rgba(181,122,78,.1);padding-top:10px;font-size:11px;color:var(--ink-2);min-height:0;overflow:hidden}
+.timeline-diff{display:grid;grid-template-columns:.9fr 1.25fr;gap:10px;border-top:1px solid #e8ddd3;padding-top:10px;font-size:11px;color:var(--ink-2);min-height:0;overflow:hidden}
 .timeline-diff-title{font-weight:900;color:var(--graph);margin-bottom:4px}
 .timeline-diff>div{min-height:0;overflow:auto}
 .timeline-diff ul{list-style:none;display:grid;gap:3px}
-.timeline-diff li{padding:5px 8px;border-radius:7px;background:rgba(181,122,78,.045)}
+.timeline-diff li{padding:5px 8px;border-radius:7px;background:#f8f3ee}
 .timeline-diff .add{color:var(--graph)}
 .timeline-diff .end{color:var(--danger)}
 .timeline-diff .change{color:#A66A2E;background:rgba(166,106,46,.08)}
 
-/* === Graph + Detail split === */
-#content{flex:1;display:flex;overflow:hidden}
-
-/* Left detail */
-#detail-panel{width:340px;min-width:340px;border-right:1px solid var(--line);overflow-y:auto;padding:20px;background:#FAF9F6}
-.nd-empty{color:var(--ink-3);text-align:center;padding:60px 14px;font-size:12.5px}
+/* === Full graph + on-demand inspector === */
+#content{position:relative;flex:1;display:flex;min-width:0;overflow:hidden}
+#detail-panel{position:absolute;inset:0 0 0 auto;z-index:12;width:min(360px,calc(100% - 32px));min-width:0;overflow:hidden;border-left:1px solid var(--line);background:rgba(250,249,246,.98);box-shadow:-12px 0 28px rgba(46,46,46,.08);transform:translateX(calc(100% + 14px));visibility:hidden;pointer-events:none;transition:transform .18s ease,visibility 0s linear .18s}
+#detail-panel.open{transform:translateX(0);visibility:visible;pointer-events:auto;transition-delay:0s}
+.detail-panel-head{height:42px;display:flex;align-items:center;justify-content:space-between;padding:0 12px 0 16px;border-bottom:1px solid var(--line);background:#F7F4EF;color:var(--ink-3);font-size:10px;font-weight:850;letter-spacing:.04em}
+.detail-close{width:28px;height:28px;display:grid;place-items:center;border:0;border-radius:6px;background:transparent;color:var(--ink-2);font-family:inherit;font-size:20px;font-weight:400;line-height:1;cursor:pointer}
+.detail-close:hover{background:#FFFFFF;color:var(--graph)}
+#detail-content{height:calc(100% - 42px);overflow-y:auto;padding:18px 20px 24px}
 .nd-header{margin-bottom:14px}
 .nd-type{display:inline-block;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;padding:3px 8px;border-radius:5px;margin-bottom:5px}
 .nd-type.onto{background:rgba(181,122,78,.14);color:var(--onto)}
@@ -236,9 +192,10 @@ tr.expanded .lv-chev{transform:rotate(90deg)}
 
 /* ⋯ 菜单 */
 .kg-menu-wrap{position:relative}
-.kg-menu{display:none;position:absolute;right:0;top:34px;background:#FFFFFF;border:1px solid #E5DFD7;border-radius:10px;padding:5px;min-width:180px;z-index:30;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.kg-menu{display:none;position:absolute;right:0;top:48px;background:#FFFFFF;border:1px solid #ded4ca;border-radius:11px;padding:5px;min-width:220px;z-index:30;box-shadow:0 14px 36px rgba(50,38,28,.16)}
 .kg-menu.open{display:block}
-.kg-menu-item{display:flex;align-items:center;justify-content:space-between;padding:8px 11px;border-radius:7px;font-size:12px;color:#6E6862;cursor:pointer;gap:10px}
+.kg-menu-item{width:100%;display:flex;align-items:center;justify-content:space-between;padding:8px 11px;border:0;border-radius:7px;background:transparent;font-family:inherit;text-align:left;font-size:12px;color:#6E6862;cursor:pointer;gap:10px}
+.kg-menu-item small{color:#9a9188;font-size:8px;font-weight:750}
 .kg-menu-item:hover{background:rgba(181,122,78,.08);color:#2E2E2E}
 .kg-menu-item.danger{color:#C76B5B}
 .kg-menu-item.danger:hover{background:rgba(199,107,91,.08)}
@@ -246,6 +203,7 @@ tr.expanded .lv-chev{transform:rotate(90deg)}
 
 /* 变更记录面板 */
 .cl-toolbar{display:flex;align-items:center;gap:10px;padding:14px 24px;border-bottom:1px solid var(--line,#E5DFD7);flex-wrap:wrap}
+.cl-title{margin-right:4px;color:var(--ink);font-size:13px;font-weight:800}
 .cl-filter{padding:6px 12px;border-radius:7px;border:1px solid #E5DFD7;background:#FFFFFF;color:#6E6862;font-size:11px;font-weight:600;cursor:pointer;font-family:inherit}
 .cl-filter.active{background:rgba(181,122,78,.1);border-color:rgba(181,122,78,.3);color:#B57A4E}
 .cl-list{flex:1;overflow-y:auto;padding:8px 24px 24px}
@@ -266,7 +224,7 @@ tr.expanded .lv-chev{transform:rotate(90deg)}
 .cl-empty{padding:60px 24px;text-align:center;color:#8A847C;font-size:13px}
 .health-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:3px}
 .health-dot.good{background:var(--good)} .health-dot.warn{background:var(--gap)} .health-dot.miss{background:var(--missing)}
-.time-state{margin-bottom:14px;border:1px solid rgba(181,122,78,.12);border-radius:14px;background:rgba(46,46,46,.74);padding:12px 13px;font-size:12px;color:var(--ink-2)}
+.time-state{margin-bottom:14px;border:1px solid #dfc9b6;border-radius:14px;background:#fffaf5;padding:12px 13px;font-size:12px;color:var(--ink-2)}
 .time-state h4{font-size:10px;font-weight:900;color:var(--graph);letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
 .time-state-row{display:flex;justify-content:space-between;gap:8px;padding:3px 0}
 .time-change{border-radius:9px;background:rgba(166,106,46,.08);padding:7px 9px;margin-top:6px;color:#A66A2E;font-size:11px;line-height:1.45}
@@ -279,8 +237,9 @@ tr.expanded .lv-chev{transform:rotate(90deg)}
 @keyframes pulseLine{50%{stroke-opacity:.42}}
 
 /* Right graph */
-#graph-box{flex:1;position:relative;overflow:hidden;background:radial-gradient(circle at 30% 35%,rgba(181,122,78,.04),transparent 40%),radial-gradient(circle at 75% 65%,rgba(181,122,78,.03),transparent 40%),#FAF9F6}
+#graph-box{flex:1;position:relative;overflow:hidden;background-image:radial-gradient(circle at 30% 35%,rgba(181,122,78,.05),transparent 40%),radial-gradient(circle at 75% 65%,rgba(88,120,135,.04),transparent 40%),radial-gradient(#ddd5cc 0.65px,transparent 0.65px);background-size:auto,auto,18px 18px;background-color:#FAF9F6}
 #graph-box svg{width:100%;height:100%;display:block;cursor:grab}
+#graph-box.timeline-open .g-legend,#graph-box.timeline-open .domain-focus{display:none}
 
 /* Graph styles */
 .gnode{cursor:grab}
@@ -303,12 +262,13 @@ tr.expanded .lv-chev{transform:rotate(90deg)}
 @keyframes gpop{from{opacity:0;transform:translateY(6px) scale(.88)}to{opacity:1;transform:none}}
 
 /* Legend */
-.g-legend{position:absolute;bottom:14px;right:14px;width:210px;background:rgba(46,46,46,.94);border:1px solid var(--line);
-  border-radius:10px;padding:10px 14px;font-size:11px;display:flex;flex-direction:column;gap:5px}
+.g-legend{position:absolute;bottom:14px;right:14px;width:220px;background:rgba(255,255,255,.96);border:1px solid #ddd5cc;color:var(--ink-2);
+  border-radius:12px;padding:11px 13px;font-size:11px;display:flex;flex-direction:column;gap:6px;box-shadow:0 10px 28px rgba(55,42,31,.1);backdrop-filter:blur(10px)}
+.g-legend-title{margin-bottom:1px;color:var(--ink);font-size:10px;font-weight:900;letter-spacing:.05em}
 .g-legend span{display:flex;align-items:center;gap:7px}
 .g-legend i{width:10px;height:10px;border-radius:50%;display:inline-block}
-.domain-focus{position:absolute;right:14px;bottom:148px;width:210px;background:rgba(46,46,46,.94);border:1px solid var(--line);
-  border-radius:12px;padding:12px 14px;box-shadow:none;font-size:11px}
+.domain-focus{position:absolute;right:14px;bottom:172px;width:220px;background:rgba(255,255,255,.96);border:1px solid #ddd5cc;color:var(--ink-2);
+  border-radius:12px;padding:12px 13px;box-shadow:0 10px 28px rgba(55,42,31,.1);font-size:11px;backdrop-filter:blur(10px)}
 .domain-focus h4{font-size:11px;font-weight:800;margin-bottom:8px;color:var(--ink);letter-spacing:.02em}
 .domain-row{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid rgba(229,223,215,.4);cursor:pointer;border-radius:6px}
 .domain-row:hover{background:rgba(181,122,78,.06)}
@@ -317,6 +277,7 @@ tr.expanded .lv-chev{transform:rotate(90deg)}
 .domain-name{font-weight:700;flex:1}
 .domain-meta{color:var(--ink-3);font-size:10px}
 .domain-row.active .domain-name{color:var(--graph)}
+.canvas-tools{position:absolute;left:14px;bottom:14px;z-index:5;display:flex;overflow:hidden;border:1px solid #ddd5cc;border-radius:10px;background:rgba(255,255,255,.96);box-shadow:0 8px 22px rgba(55,42,31,.08)}.canvas-tools button{width:34px;height:32px;border:0;border-right:1px solid #e5dfd8;background:transparent;color:#716a63;font-size:13px;font-weight:850;cursor:pointer}.canvas-tools button:last-child{width:auto;min-width:48px;padding:0 9px;border-right:0;font-size:9px}.canvas-tools button:hover{background:#f5ece4;color:#965e37}
 
 
 /* Unified left navigation geometry */
@@ -373,7 +334,38 @@ body:has(.local-nav) main{margin-left:300px!important}
 .ws-exit .ws-exit-ico{font-size:13px}
 .ws-exit .ws-exit-txt{flex:1;line-height:1.3}
 .ws-exit .ws-exit-sub{display:block;font-size:9px;color:#8A847C;font-weight:600;margin-top:1px}
-.graph-context-pending>.g-sidebar,.graph-context-pending>#main{visibility:hidden}.graph-context-missing>.g-sidebar,.graph-context-missing>#main{display:none}.graph-context-gate{display:none;position:fixed;inset:0;z-index:2500;place-items:center;padding:32px;background:var(--bg)}.graph-context-missing>.graph-context-gate{display:grid}.graph-context-card{width:min(660px,100%);padding:30px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 18px 54px rgba(46,46,46,.1)}.graph-context-card small{display:block;margin-bottom:9px;color:var(--graph);font-size:10px;font-weight:900;letter-spacing:.1em}.graph-context-card h1{margin:0 0 9px;font:700 25px Georgia,serif}.graph-context-card p{margin:0 0 17px;color:var(--muted);font-size:12px;line-height:1.75}.graph-context-keys{display:grid;gap:5px;margin-bottom:18px;padding:11px 13px;border:1px solid var(--line);border-radius:8px;background:var(--deep);color:var(--faint);font:10px/1.55 "SFMono-Regular",Consolas,monospace}.graph-context-actions{display:flex;flex-wrap:wrap;gap:8px}.graph-fixture-ribbon{display:none;align-items:center;gap:8px;margin:8px 0 12px;padding:8px 11px;border:1px solid rgba(166,106,46,.24);border-radius:8px;background:#fff8ef;color:var(--gap);font-size:10px}.graph-context-fixture .graph-fixture-ribbon{display:flex}.graph-fixture-ribbon b{font-size:9px;letter-spacing:.08em}.of-nav{height:38px;display:flex;align-items:end;padding:0 24px;border-bottom:1px solid var(--line);background:#FBFAF8}.of-nav-link{height:37px;display:inline-flex;align-items:center;padding:0 13px;border-bottom:2px solid transparent;color:var(--ink-3);text-decoration:none;font-size:10px;font-weight:850}.of-nav-link:hover{color:var(--ink)}.of-nav-link.active{border-bottom-color:var(--graph);color:var(--graph)}
+.graph-context-pending>.g-sidebar,.graph-context-pending>#main{visibility:hidden}.graph-context-missing>.g-sidebar,.graph-context-missing>#main{display:none}.graph-context-gate{display:none;position:fixed;inset:0;z-index:2500;place-items:center;padding:32px;background:var(--bg)}.graph-context-missing>.graph-context-gate{display:grid}.graph-context-card{width:min(660px,100%);padding:30px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:0 18px 54px rgba(46,46,46,.1)}.graph-context-card small{display:block;margin-bottom:9px;color:var(--graph);font-size:10px;font-weight:900;letter-spacing:.1em}.graph-context-card h1{margin:0 0 9px;font:700 25px Georgia,serif}.graph-context-card p{margin:0 0 17px;color:var(--muted);font-size:12px;line-height:1.75}.graph-context-keys{display:grid;gap:5px;margin-bottom:18px;padding:11px 13px;border:1px solid var(--line);border-radius:8px;background:var(--deep);color:var(--faint);font:10px/1.55 "SFMono-Regular",Consolas,monospace}.graph-context-actions{display:flex;flex-wrap:wrap;gap:8px}.graph-fixture-ribbon{display:none;align-items:center;gap:8px;margin:8px 0 12px;padding:8px 11px;border:1px solid rgba(166,106,46,.24);border-radius:8px;background:#fff8ef;color:var(--gap);font-size:10px}.graph-context-fixture .graph-fixture-ribbon{display:flex}.graph-fixture-ribbon b{font-size:9px;letter-spacing:.08em}
+@media(max-width:1100px){
+  .page-header{align-items:flex-start;flex-wrap:wrap}
+  .ph-filter{width:100%;display:flex;align-items:flex-start;flex-direction:column;margin-left:0;padding-bottom:2px}
+  .graph-primary-actions{width:100%;justify-content:flex-start;overflow-x:auto}
+  .graph-controls{width:100%;overflow-x:auto}
+  .timebar{height:min(290px,calc(100% - 16px));left:8px;right:8px;bottom:8px;overflow:auto}
+  .timebar.open{display:block}
+  .timebar-strip{display:flex;flex-wrap:wrap;gap:8px}
+  .timebar-strip>div:first-child,.time-rail{width:100%}
+  .time-rail{order:3;flex-basis:100%}
+  .timebar-actions{order:4;flex-wrap:wrap;justify-content:flex-start}
+  .time-now{order:5;margin-left:auto}
+  .timeline-diff{margin-top:10px}
+}
+@media(max-width:760px){
+  .page-header{padding:10px 12px}
+  .ph-filter{gap:6px}
+  .graph-controls{gap:6px;scrollbar-width:none}
+  .graph-command{min-width:118px}
+  .graph-controls::-webkit-scrollbar{display:none}
+  .ph-filter select,.ph-filter input{max-width:116px}
+  #detail-panel{width:100%}
+  .nd-actions{display:grid;grid-template-columns:1fr 1fr}
+  .nd-actions .nd-act.ghost{grid-column:1/-1}
+  .domain-focus{display:none}
+  .g-legend{right:8px;bottom:8px;width:178px;max-height:145px;overflow:auto}
+  .cl-toolbar,.cl-list{padding-left:12px;padding-right:12px}
+  .cl-item{grid-template-columns:72px minmax(0,1fr);gap:10px}
+  .cl-item>div:last-child{grid-column:2}
+  .timeline-diff{grid-template-columns:1fr}
+}
 </style>
 <link rel="stylesheet" href="cognitive-nav.css">
 <script src="cognitive-nav.js" defer></script>
@@ -407,48 +399,43 @@ body:has(.local-nav) main{margin-left:300px!important}
 
 <div id="main">
   <div class="graph-fixture-ribbon"><b>UX FIXTURE</b><span>以下实体、关系、timeline、变更记录和删改操作仅为内存样例，不代表已发布实例图谱。</span></div>
-  <nav class="of-nav" aria-label="对象与事实视图">
-    <a class="of-nav-link" href="object-view.html">对象浏览</a>
-    <a class="of-nav-link active" data-of-view="graph" href="instance-graph.html">事实图谱</a>
-    <a class="of-nav-link" data-of-view="entities" href="instance-graph.html?view=entities">来源证据</a>
-    <a class="of-nav-link" data-of-view="changelog" href="instance-graph.html?view=changelog">变更治理</a>
-  </nav>
   <div class="page-header">
-    <div><h1>事实图谱</h1><div class="sub">对象与事实视图：浏览已发布 Graph Snapshot；修正先进入工作副本和 ChangeProposal，不直接改写当前发布版本</div></div>
-    <div class="ph-filter" data-contract="graph.filters" data-phase="1">
-      <input id="filter-q" placeholder="图内搜索" oninput="applyFilters()">
-      <select id="filter-domain" onchange="applyFilters()"><option value="all">全部领域</option><option value="督办管理域">督办管理域</option><option value="组织域">组织域</option></select>
-      <select id="filter-level" onchange="applyFilters()"><option value="all">全部层级</option><option value="onto">对象定义</option><option value="inst">实体实例</option><option value="asset">文件集</option><option value="prop">属性值</option></select>
-      <select id="filter-rel" onchange="applyFilters()"><option value="all">全部关系</option><option value="contains">包含</option><option value="assigned_to">分配</option><option value="文件集">文件集</option></select>
-      <button id="timeline-toggle" class="time-toggle" data-contract="graph.timeline_toggle" data-phase="1" onclick="toggleTimeline()">查看 timeline</button>
-      <div class="kg-menu-wrap">
-        <button class="nd-act ghost" style="width:auto;padding:8px 12px" onclick="$('#kgMenu').classList.toggle('open')">⋯</button>
-        <div class="kg-menu" id="kgMenu">
-          <div class="kg-menu-item" onclick="openCleanup('source')">按数据源清理</div>
-          <div class="kg-menu-item" onclick="openCleanup('run')">按 Pipeline Run 清理</div>
-          <div class="kg-menu-sep"></div>
-          <div class="kg-menu-item danger" onclick="$('#kgMenu').classList.remove('open');openRebuild()">重建图谱（全清 L3）</div>
+    <div><h1>事实图谱</h1><div class="sub">只遍历稳定对象身份、业务关系与可解释摘要；完整属性、文档和媒体回到对象浏览查看</div></div>
+    <div class="ph-filter">
+      <div class="graph-primary-actions" aria-label="图谱治理能力">
+        <button id="timeline-toggle" class="graph-command timeline" data-contract="graph.timeline_toggle" data-phase="1" onclick="toggleTimeline()"><span class="command-icon" aria-hidden="true">◷</span><span class="command-copy"><b class="command-label">时间回放</b><small>查看历史状态</small></span></button>
+        <div class="kg-menu-wrap">
+          <button class="graph-command cleanup" type="button" aria-expanded="false" onclick="toggleCleanupMenu(this)"><span class="command-icon" aria-hidden="true">⌫</span><span class="command-copy"><b class="command-label">清理图谱</b><small>按来源或 Run</small></span><span class="command-caret">⌄</span></button>
+          <div class="kg-menu" id="kgMenu" role="menu" aria-label="清理图谱方式">
+            <button class="kg-menu-item" type="button" role="menuitem" onclick="openCleanup('source')"><span>按数据源清理</span><small>生成 Proposal</small></button>
+            <button class="kg-menu-item" type="button" role="menuitem" onclick="openCleanup('run')"><span>按 Pipeline Run 清理</span><small>生成 Proposal</small></button>
+            <div class="kg-menu-sep"></div>
+            <button class="kg-menu-item danger" type="button" role="menuitem" onclick="closeCleanupMenu();openRebuild()"><span>重建图谱（全清 L3）</span><small>影响分析</small></button>
+          </div>
         </div>
+        <button id="changelog-command" class="graph-command changes fact-command" type="button" aria-pressed="false" onclick="toggleFactView()"><span class="command-icon" aria-hidden="true">↺</span><span class="command-copy"><b class="command-label">变更记录</b><small>审计与恢复</small></span></button>
+      </div>
+      <div class="graph-controls" data-contract="graph.filters" data-phase="1">
+        <input id="filter-q" placeholder="图内搜索" oninput="applyFilters()">
+        <select id="filter-domain" onchange="applyFilters()"><option value="all">全部领域</option><option value="督办管理域">督办管理域</option><option value="组织域">组织域</option></select>
+        <select id="filter-level" onchange="applyFilters()"><option value="all">全部层级</option><option value="onto">对象定义</option><option value="inst">对象实例</option></select>
+        <select id="filter-rel" onchange="applyFilters()"><option value="all">全部关系</option><option value="contains">包含</option><option value="assigned_to">分配</option></select>
       </div>
     </div>
   </div>
   <div class="graph-operation" id="graphOperationState" aria-live="polite"></div>
-  <div class="view-tabs">
-    <button class="view-tab active" data-view="graph" onclick="switchView('graph')">图谱视图</button>
-    <button class="view-tab" data-view="entities" onclick="switchView('entities')">对象视图</button>
-    <button class="view-tab" data-view="relations" onclick="switchView('relations')">关系列表视图</button>
-    <button class="view-tab" data-view="changelog" onclick="switchView('changelog')">变更记录</button>
-  </div>
+  <div class="graph-workspace">
+  <div class="graph-view-stack">
   <div id="view-graph" class="view-panel active">
   <div id="content">
-    <div id="detail-panel"><div class="nd-empty">⬢<br><br>点击图谱节点<br>查看 360° 视图</div></div>
     <div id="graph-box">
       <svg id="graph-svg"></svg>
+      <div class="canvas-tools" aria-label="图谱画布控制"><button type="button" onclick="zoomGraph(.15)" title="放大">＋</button><button type="button" onclick="zoomGraph(-.15)" title="缩小">−</button><button type="button" onclick="resetGraphView()" title="复位图谱">复位</button></div>
       <div class="domain-focus" data-contract="graph.business_domains[]" data-phase="1">
         <h4>业务域聚焦</h4>
         <div class="domain-row active" data-domain="督办管理域" onclick="focusDomain('督办管理域')"><span class="domain-dot" style="background:#B57A4E"></span><span class="domain-name">督办管理域</span><span class="domain-meta">3 实例</span></div>
         <div class="domain-row" data-domain="组织域" onclick="focusDomain('组织域')"><span class="domain-dot" style="background:#B57A4E"></span><span class="domain-name">组织域</span><span class="domain-meta">3 实例</span></div>
-        <div style="margin-top:8px;color:var(--ink-3);font-size:10px;line-height:1.45">当前聚焦：企业与动力电池供应关系</div>
+        <div style="margin-top:8px;color:var(--ink-3);font-size:10px;line-height:1.45">当前聚焦：督办事项与责任单位</div>
       </div>
       <div class="g-legend" id="g-legend"></div>
       <div id="timebar" class="timebar" data-contract="graph.timeline_player" data-phase="1">
@@ -488,35 +475,27 @@ body:has(.local-nav) main{margin-left:300px!important}
         </div>
       </div>
     </div>
+    <aside id="detail-panel" aria-label="事实图谱节点检查器" aria-hidden="true">
+      <div class="detail-panel-head"><span>节点检查器</span><button class="detail-close" type="button" aria-label="关闭节点检查器" title="关闭" onclick="closeDetailPanel()">×</button></div>
+      <div id="detail-content"></div>
+    </aside>
   </div>
-  </div>
-  <div id="view-entities" class="view-panel">
-    <div class="lv-bar">
-      <div class="lv-type-tabs" id="lv-type-tabs"></div>
-      <input class="lv-search" id="lv-search-entities" placeholder="搜索实例…" oninput="renderEntitiesView()">
-    </div>
-    <div class="lv-scroll" id="lv-scroll-entities"></div>
-  </div>
-  <div id="view-relations" class="view-panel">
-    <div class="lv-bar">
-      <div class="lv-type-tabs" id="lv-reltype-tabs"></div>
-      <button class="lv-active-toggle" id="lv-active-toggle" onclick="toggleRelActive()">只看当前生效</button>
-      <input class="lv-search" id="lv-search-relations" placeholder="搜索关系…" oninput="renderRelationsView()">
-    </div>
-    <div class="lv-scroll" id="lv-scroll-relations"></div>
   </div>
 
   <!-- 变更记录 view -->
   <div id="view-changelog" class="view-panel">
     <div class="cl-toolbar">
-      <span class="cl-filter active" data-clf="all" onclick="setCLFilter('all',this)">全部</span>
-      <span class="cl-filter" data-clf="delete" onclick="setCLFilter('delete',this)">删除</span>
-      <span class="cl-filter" data-clf="edit" onclick="setCLFilter('edit',this)">改属性</span>
-      <span class="cl-filter" data-clf="add" onclick="setCLFilter('add',this)">人工补录</span>
-      <span class="cl-filter" data-clf="rebuild" onclick="setCLFilter('rebuild',this)">重建</span>
+      <span class="cl-title">变更记录</span>
+      <button type="button" class="cl-filter active" data-clf="all" onclick="setCLFilter('all',this)">全部</button>
+      <button type="button" class="cl-filter" data-clf="delete" onclick="setCLFilter('delete',this)">删除</button>
+      <button type="button" class="cl-filter" data-clf="edit" onclick="setCLFilter('edit',this)">改属性</button>
+      <button type="button" class="cl-filter" data-clf="add" onclick="setCLFilter('add',this)">人工补录</button>
+      <button type="button" class="cl-filter" data-clf="rebuild" onclick="setCLFilter('rebuild',this)">重建</button>
       <span style="margin-left:auto;font-size:11px;color:#8A847C" id="clCount"></span>
     </div>
     <div class="cl-list" id="clList" data-contract="GET /api/graph/changelog?manual_only=true" data-phase="1"></div>
+  </div>
+  </div>
   </div>
 </div>
 
@@ -592,7 +571,7 @@ body:has(.local-nav) main{margin-left:300px!important}
 
 <script>
 function escapeGraphContext(value){return String(value||'—').replace(/[&<>"']/g,function(char){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]})}
-function resolveGraphContext(){var params=new URLSearchParams(location.search),fixture=params.get('fixture')||'',snapshotId=params.get('graph_snapshot_id')||'',releaseId=params.get('release_id')||'',title=document.getElementById('graphContextTitle'),message=document.getElementById('graphContextMessage'),keys=document.getElementById('graphContextKeys');if(fixture==='instance-graph-demo'){document.body.className='graph-context-fixture';document.title='[UX 样例] 实例图谱 — Cognitive';return}document.body.className='graph-context-missing';keys.innerHTML='<span>graph_snapshot_id: '+escapeGraphContext(snapshotId)+'</span><span>release_id: '+escapeGraphContext(releaseId)+'</span>';if(fixture){title.textContent='未知的实例图谱样例';message.textContent='fixture 未在实例图谱页注册，因此不会加载其他演示实体与关系。'}else if(snapshotId&&releaseId){title.textContent='未找到 Graph Snapshot';message.textContent='图谱标识已接收，但静态原型未解析到对应 Snapshot。页面不会使用内置实体替代。'}else if(snapshotId||releaseId){title.textContent='图谱上下文不完整';message.textContent='必须同时锁定 graph_snapshot_id 和 release_id，才能保证事实、血缘、timeline 与变更记录一致。'}else{title.textContent='缺少实例图谱上下文';message.textContent='请从知识加工运行或已发布知识视图进入；直接打开页面时不会预装实例。'}}
+function resolveGraphContext(){var params=new URLSearchParams(location.search),fixture=params.get('fixture')||'',snapshotId=params.get('graph_snapshot_id')||'',releaseId=params.get('release_id')||'',title=document.getElementById('graphContextTitle'),message=document.getElementById('graphContextMessage'),keys=document.getElementById('graphContextKeys');if(fixture==='instance-graph-demo'){document.body.className='graph-context-fixture';document.title='[UX 样例] 事实图谱 — Cognitive';return}document.body.className='graph-context-missing';keys.innerHTML='<span>graph_snapshot_id: '+escapeGraphContext(snapshotId)+'</span><span>release_id: '+escapeGraphContext(releaseId)+'</span>';if(fixture){title.textContent='未知的事实图谱样例';message.textContent='fixture 未在事实图谱页注册，因此不会加载其他演示实体与关系。'}else if(snapshotId&&releaseId){title.textContent='未找到 Graph Snapshot';message.textContent='图谱标识已接收，但静态原型未解析到对应 Snapshot。页面不会使用内置实体替代。'}else if(snapshotId||releaseId){title.textContent='图谱上下文不完整';message.textContent='必须同时锁定 graph_snapshot_id 和 release_id，才能保证事实、血缘、timeline 与变更记录一致。'}else{title.textContent='缺少事实图谱上下文';message.textContent='请从知识加工运行或已发布知识视图进入；直接打开页面时不会预装实例。'}}
 resolveGraphContext();
 const $=s=>document.querySelector(s);
 
@@ -672,21 +651,25 @@ function init(){
   const svg=$('#graph-svg'), box=$('#graph-box');
   GS.W=Math.max(box.clientWidth||0,600); GS.H=Math.max(box.clientHeight||0,500);
   svg.setAttribute('viewBox',`0 0 ${GS.W} ${GS.H}`);
+  const factNodes=NODES.filter(n=>n.type==='onto'||n.type==='inst');
+  const factNodeIds=new Set(factNodes.map(n=>n.id));
+  const factLinks=LINKS.filter(l=>factNodeIds.has(l.s)&&factNodeIds.has(l.t));
 
-  NODES.forEach((n,i)=>{
+  factNodes.forEach((n,i)=>{
     const a=i*2.399+0.5, rr=80+Math.sqrt(i+1)*42;
     n.x=GS.W/2+Math.cos(a)*rr; n.y=GS.H/2+Math.sin(a)*rr*0.65;
     n.vx=0; n.vy=0;
     n.lw=Math.min(n.label.length,6)*12+10;
   });
-  GS.nodes=NODES; GS.links=LINKS;
-  GS.idx=Object.fromEntries(NODES.map(n=>[n.id,n]));
+  GS.nodes=factNodes; GS.links=factLinks;
+  GS.idx=Object.fromEntries(factNodes.map(n=>[n.id,n]));
   GS.nbr={};
-  for(const l of LINKS){(GS.nbr[l.s]||(GS.nbr[l.s]=new Set())).add(l.t);(GS.nbr[l.t]||(GS.nbr[l.t]=new Set())).add(l.s)}
+  for(const l of factLinks){(GS.nbr[l.s]||(GS.nbr[l.s]=new Set())).add(l.t);(GS.nbr[l.t]||(GS.nbr[l.t]=new Set())).add(l.s)}
 
   buildDOM(svg);
   bindEvents(svg,box);
-  $('#g-legend').innerHTML=`<span><i style="background:var(--onto)"></i>对象定义</span><span><i style="background:var(--inst)"></i>实体实例（稳定显示）</span><span><i style="background:var(--asset)"></i>文件集属性</span><span><i style="background:var(--prop)"></i>普通属性值</span><span><i style="background:var(--gap)"></i>本帧变化</span><span style="color:var(--ink-3);font-size:10px;margin-top:3px">⟡ 拖动重排 · 滚轮缩放 · 时间轴切换属性/关系</span>`;
+  fitGraphView(false);
+  $('#g-legend').innerHTML=`<b class="g-legend-title">图例与视图边界</b><span><i style="background:var(--onto)"></i>对象定义</span><span><i style="background:var(--inst)"></i>对象实例</span><span><i style="background:var(--gap)"></i>本帧变化</span><span style="color:var(--ink-3);font-size:10px;margin-top:3px">属性与媒体在对象浏览中查看</span>`;
   buildTimeRail();
   applyTimeState();
   kick(1);
@@ -718,6 +701,20 @@ function buildDOM(svg){
 }
 
 function applyView(){if(GS.root)GS.root.setAttribute('transform',`translate(${GS.view.x},${GS.view.y}) scale(${GS.view.k})`)}
+function zoomGraph(delta){
+  const old=GS.view.k,next=Math.max(.55,Math.min(2,old+delta)),cx=GS.W/2,cy=GS.H/2;
+  GS.view.x=cx-(cx-GS.view.x)*(next/old);
+  GS.view.y=cy-(cy-GS.view.y)*(next/old);
+  GS.view.k=next;
+  applyView();
+}
+function fitGraphView(notify=true){
+  const k=1.35;
+  GS.view={x:(1-k)*GS.W/2,y:(1-k)*GS.H/2,k};
+  applyView();
+  if(notify)cognitiveNotice('已将节点簇聚焦到画布中央。',{tone:'info'});
+}
+function resetGraphView(){fitGraphView()}
 function kick(a){GS.alpha=Math.max(GS.alpha,a);if(!GS.raf)GS.raf=requestAnimationFrame(loop)}
 
 function loop(){
@@ -832,7 +829,8 @@ function toggleTimeline(){
   TIME_STATE.visible=!TIME_STATE.visible;
   const bar=$('#timebar'), btn=$('#timeline-toggle');
   if(bar)bar.classList.toggle('open',TIME_STATE.visible);
-  if(btn){btn.classList.toggle('active',TIME_STATE.visible);btn.textContent=TIME_STATE.visible?'收起 timeline':'查看 timeline'}
+  $('#graph-box')?.classList.toggle('timeline-open',TIME_STATE.visible);
+  if(btn){btn.classList.toggle('active',TIME_STATE.visible);var label=btn.querySelector('.command-label'),hint=btn.querySelector('small');if(label)label.textContent=TIME_STATE.visible?'收起回放':'时间回放';if(hint)hint.textContent=TIME_STATE.visible?'返回当前画布':'查看历史状态'}
   if(!TIME_STATE.visible&&TIME_STATE.timer)togglePlay();
   applyTimeState();
 }
@@ -896,14 +894,14 @@ function bindEvents(svg,box){
   svg.addEventListener('pointerdown',ev=>{
     const g=ev.target.closest('.gnode');
     if(g){const n=GS.idx[g.dataset.id];if(!n)return;GS.drag={node:n,moved:0};n.el.classList.add('dragging');kick(.6);hidePop();try{svg.setPointerCapture(ev.pointerId)}catch(e){}}
-    else{GS.pan={x:ev.clientX,y:ev.clientY,vx:GS.view.x,vy:GS.view.y};try{svg.setPointerCapture(ev.pointerId)}catch(e){}}
+    else{GS.pan={x:ev.clientX,y:ev.clientY,vx:GS.view.x,vy:GS.view.y,moved:0};try{svg.setPointerCapture(ev.pointerId)}catch(e){}}
   });
   svg.addEventListener('pointermove',ev=>{
     if(GS.drag){const pt=svgPt(box,ev),n=GS.drag.node;GS.drag.moved+=Math.abs(pt.x-n.x)+Math.abs(pt.y-n.y);n.x=pt.x;n.y=pt.y;n.vx=0;n.vy=0;kick(.4)}
-    else if(GS.pan){const r=box.getBoundingClientRect(),sx=GS.W/r.width;GS.view.x=GS.pan.vx+(ev.clientX-GS.pan.x)*sx;GS.view.y=GS.pan.vy+(ev.clientY-GS.pan.y)*sx;applyView()}
+    else if(GS.pan){const r=box.getBoundingClientRect(),sx=GS.W/r.width,dx=ev.clientX-GS.pan.x,dy=ev.clientY-GS.pan.y;GS.pan.moved=Math.max(GS.pan.moved,Math.abs(dx)+Math.abs(dy));GS.view.x=GS.pan.vx+dx*sx;GS.view.y=GS.pan.vy+dy*sx;applyView()}
     else{const g=ev.target.closest('.gnode');setHover(g?g.dataset.id:null,box,ev)}
   });
-  const end=()=>{if(GS.drag){GS.drag.node.el.classList.remove('dragging');if(GS.drag.moved<5){GS.sel=GS.drag.node.id;markSel();renderDetail(GS.drag.node.id)}GS.drag=null;kick(.2)}GS.pan=null};
+  const end=()=>{if(GS.drag){GS.drag.node.el.classList.remove('dragging');if(GS.drag.moved<5){GS.sel=GS.drag.node.id;markSel();renderDetail(GS.drag.node.id)}GS.drag=null;kick(.2)}else if(GS.pan&&GS.pan.moved<5){closeDetailPanel()}GS.pan=null};
   svg.addEventListener('pointerup',end);
   svg.addEventListener('pointercancel',end);
   svg.addEventListener('pointerleave',()=>{setHover(null);GS.pan=null});
@@ -937,10 +935,19 @@ function showPop(n,box,ev){
 function posPop(box,ev){if(!popEl)return;const r=box.getBoundingClientRect();let x=ev.clientX-r.left+14,y=ev.clientY-r.top+12;if(x+popEl.offsetWidth>r.width-8)x=ev.clientX-r.left-popEl.offsetWidth-12;if(y+popEl.offsetHeight>r.height-8)y=ev.clientY-r.top-popEl.offsetHeight-12;popEl.style.left=Math.max(4,x)+'px';popEl.style.top=Math.max(4,y)+'px'}
 function hidePop(){if(popEl){popEl.remove();popEl=null}}
 
-/* === Detail panel (360° view) === */
+/* === On-demand node inspector === */
+function closeDetailPanel(){
+  const panel=$('#detail-panel');
+  panel.classList.remove('open');
+  panel.setAttribute('aria-hidden','true');
+  GS.sel=null;
+  markSel();
+}
 function renderDetail(id){
-  const n=GS.idx[id], el=$('#detail-panel');
-  if(!n){el.innerHTML='<div class="nd-empty">⬢<br><br>点击图谱节点<br>查看 360° 视图</div>';return}
+  const n=GS.idx[id], panel=$('#detail-panel'), el=$('#detail-content');
+  if(!n){closeDetailPanel();return}
+  panel.classList.add('open');
+  panel.setAttribute('aria-hidden','false');
   const prop=(k,v,w)=>`<div class="nd-prop"><span class="pk">${k}</span><span class="pv${w?' warn':''}">${v}</span></div>`;
 
   if(n.type==='onto'){
@@ -990,10 +997,20 @@ function renderDetail(id){
 }
 
 function showGraphOperation(title,detail,proposal){var box=$('#graphOperationState');box.innerHTML='<span><b>'+escapeGraphContext(title)+'</b><br>'+escapeGraphContext(detail)+'</span><code>'+escapeGraphContext(proposal||'')+'</code>';box.classList.add('open')}
-function openLineage(id,btn){var n=GS.idx[id];if(!n)return;var existing=$('#detail-panel .lineage-drawer');if(existing){existing.remove();btn.textContent='出处';return}var source=n.src||n.prov||'督查编码系统',run='run_doc_20260702_0841',evidence='evidence_snapshot_20260702_r7',drawer=document.createElement('div');drawer.className='lineage-drawer';drawer.innerHTML='<b>事实血缘</b><div class="lineage-step">① 来源记录 · '+escapeGraphContext(source)+'</div><div class="lineage-step">② Pipeline Run · <code>'+run+'</code></div><div class="lineage-step">③ Evidence Snapshot · <code>'+evidence+'</code></div><div class="lineage-step">④ 当前事实 · <code>'+escapeGraphContext(n.id)+'</code></div>';$('#detail-panel').append(drawer);btn.textContent='收起出处'}
+function openLineage(id,btn){var n=GS.idx[id];if(!n)return;var existing=$('#detail-content .lineage-drawer');if(existing){existing.remove();btn.textContent='出处';return}var source=n.src||n.prov||'督查编码系统',run='run_doc_20260702_0841',evidence='evidence_snapshot_20260702_r7',drawer=document.createElement('div');drawer.className='lineage-drawer';drawer.innerHTML='<b>事实血缘</b><div class="lineage-step">① 来源记录 · '+escapeGraphContext(source)+'</div><div class="lineage-step">② Pipeline Run · <code>'+run+'</code></div><div class="lineage-step">③ Evidence Snapshot · <code>'+evidence+'</code></div><div class="lineage-step">④ 当前事实 · <code>'+escapeGraphContext(n.id)+'</code></div>';$('#detail-content').append(drawer);btn.textContent='收起出处'}
 
 let cleanupMode='source';
-function openCleanup(mode){cleanupMode=mode;$('#kgMenu').classList.remove('open');var source=mode==='source',select=$('#cleanupScope');$('#cleanupTitle').textContent=source?'按数据源清理':'按 Pipeline Run 清理';$('#cleanupScopeLabel').textContent=source?'选择数据源':'选择 Pipeline Run';select.innerHTML=source?'<option value="source://supervision">督查编码系统 · 86 个实例</option><option value="source://organization">组织人事 · 19 个实例</option><option value="source://ai-service">AI 服务 · 12 个推断事实</option>':'<option value="run_doc_20260702_0841">run_doc_20260702_0841 · 31 个事实</option><option value="run_struct_20260701_2204">run_struct_20260701_2204 · 54 个事实</option>';$('#cleanupReason').value='';$('#cleanupImpact').textContent=source?'预计影响 86 个实例；关系影响将在预检中计算。':'预计影响 31 个事实；同一来源的其他 Run 不受影响。';$('#cleanupConfirm').disabled=true;$('#cleanupMask').classList.add('open')}
+function closeCleanupMenu(){
+  $('#kgMenu').classList.remove('open');
+  document.querySelector('.graph-command.cleanup')?.setAttribute('aria-expanded','false');
+}
+function toggleCleanupMenu(button){
+  const menu=$('#kgMenu'),open=!menu.classList.contains('open');
+  menu.classList.toggle('open',open);
+  button.setAttribute('aria-expanded',String(open));
+  if(open)menu.querySelector('[role="menuitem"]')?.focus();
+}
+function openCleanup(mode){cleanupMode=mode;closeCleanupMenu();var source=mode==='source',select=$('#cleanupScope');$('#cleanupTitle').textContent=source?'按数据源清理':'按 Pipeline Run 清理';$('#cleanupScopeLabel').textContent=source?'选择数据源':'选择 Pipeline Run';select.innerHTML=source?'<option value="source://supervision">督查编码系统 · 86 个实例</option><option value="source://organization">组织人事 · 19 个实例</option><option value="source://ai-service">AI 服务 · 12 个推断事实</option>':'<option value="run_doc_20260702_0841">run_doc_20260702_0841 · 31 个事实</option><option value="run_struct_20260701_2204">run_struct_20260701_2204 · 54 个事实</option>';$('#cleanupReason').value='';$('#cleanupImpact').textContent=source?'预计影响 86 个实例；关系影响将在预检中计算。':'预计影响 31 个事实；同一来源的其他 Run 不受影响。';$('#cleanupConfirm').disabled=true;$('#cleanupMask').classList.add('open')}
 function closeCleanup(){$('#cleanupMask').classList.remove('open')}
 $('#cleanupReason').addEventListener('input',function(){$('#cleanupConfirm').disabled=!this.value.trim()});
 function confirmCleanup(){var scope=$('#cleanupScope').value,proposal='cp-cleanup-'+Date.now().toString(36),reason=$('#cleanupReason').value.trim();if(!reason)return;CHANGELOG.unshift({t:nowText(),op:'delete',user:'当前用户',obj:(cleanupMode==='source'?'数据源范围 ':'Pipeline Run 范围 ')+scope,reason:reason,prov:'ChangeProposal '+proposal,restorable:false,pending:true});showGraphOperation('清理 Proposal 已创建','等待影响分析与发布确认；当前 Graph Snapshot 未改变。',proposal);closeCleanup();if($('#view-changelog').classList.contains('active'))renderChangelog();cognitiveNotice('清理范围已提交，当前发布图谱未改变。',{tone:'good'})}
@@ -1057,77 +1074,25 @@ function applyFilters(){
   document.querySelectorAll('.domain-row').forEach(r=>r.classList.toggle('active',domain!=='all'&&r.dataset.domain===domain));
 }
 
-/* === Entity / Relation views (same data as graph) === */
-const EV = {activeType:null, expanded:new Set(), _inited:false};
-const RV = {activeRelType:'all', onlyActive:false, _inited:false};
-
-function LV_TYPE_DEFS(){
-  // 派生自图谱 onto 节点：类型 → {label, instances[]}
-  const defs = {};
-  GS.nodes.filter(n=>n.type==='onto').forEach(n=>{
-    defs[n.api||n.label] = {label:n.label, domain:n.domain, ontology:n};
-  });
-  // 实例按 eType 归类
-  GS.nodes.filter(n=>n.type==='inst').forEach(n=>{
-    const key = mapETypeToApi(n.eType);
-    if(!defs[key]) defs[key] = {label:n.eType, domain:nodeDomain(n)};
-    if(!defs[key].instances) defs[key].instances=[];
-    defs[key].instances.push(n);
-  });
-  return defs;
-}
-function LV_REL_TYPES(){
-  const cnt = {};
-  GS.links.filter(l=>l.meta).forEach(l=>{cnt[l.label]=(cnt[l.label]||0)+1;});
-  return cnt;
-}
-function mapETypeToApi(et){
-  if(et==='专项') return 'SpecialItem';
-  if(et==='任务') return 'Task';
-  if(et==='责任单位') return 'UnitHolder';
-  return et;
-}
-function lvRelsFor(node){
-  // 从真实关系边取该实例的所有关系（含时间态生效区间）
-  return GS.links.filter(l=>l.meta && (l.s===node.id||l.t===node.id))
-    .filter(l=> !TIME_STATE.visible || isEffective(l, TIME_STATE.date))
-    .map(l=>{
-      const out = l.s===node.id;
-      const other = GS.idx[out?l.t:l.s];
-      return {dir:out?'→':'←', type:l.label, target:other?other.label:'?', targetId:other?other.id:'',
-        from:l.from||null, to:l.to||null, timeline:!!l.timeline};
-    });
+/* === Graph / changelog views === */
+function toggleFactView(){
+  switchView($('#main').classList.contains('changelog-mode')?'graph':'changelog');
 }
 function switchView(v){
-  document.querySelectorAll('.view-tab').forEach(t=>t.classList.toggle('active',t.dataset.view===v));
-  document.querySelectorAll('[data-of-view]').forEach(t=>t.classList.toggle('active',t.dataset.ofView===v));
-  document.getElementById('view-graph').classList.toggle('active',v==='graph');
-  document.getElementById('view-entities').classList.toggle('active',v==='entities');
-  document.getElementById('view-relations').classList.toggle('active',v==='relations');
-  document.getElementById('view-changelog').classList.toggle('active',v==='changelog');
-  if(v==='entities' && !EV._inited){ initEntitiesView(); }
-  else if(v==='relations' && !RV._inited){ initRelationsView(); }
-  else if(v==='changelog'){ renderChangelog(); }
-  if(v==='graph'){ kick(.3); }
-}
-
-/* 表格视图 → 图谱定位：切到图谱、选中节点、居中、点亮一跳邻居 */
-function locateInGraph(nodeId){
-  const n=GS.idx[nodeId]; if(!n)return;
-  switchView('graph');
-  GS.sel=nodeId;
-  // 居中视图到该节点（保留当前缩放）
-  const box=$('#graph-box'); if(box){
-    const r=box.getBoundingClientRect();
-    GS.view.k=1.2;
-    GS.view.x=r.width/2 - n.x*GS.view.k;
-    GS.view.y=r.height/2 - n.y*GS.view.k;
-    applyView();
-  }
-  markSel(); renderDetail(nodeId);
-  // 点亮该节点+一跳邻居，其余淡出
-  setHover(nodeId, $('#graph-box'));
-  kick(.3);
+  const next=v==='changelog'?'changelog':'graph';
+  const changelog=next==='changelog';
+  const main=$('#main'), command=$('#changelog-command');
+  main.classList.toggle('changelog-mode',changelog);
+  $('#view-graph').classList.toggle('active',!changelog);
+  $('#view-changelog').classList.toggle('active',changelog);
+  command.setAttribute('aria-pressed',String(changelog));
+  command.querySelector('.command-icon').textContent=changelog?'←':'↺';
+  command.querySelector('.command-label').textContent=changelog?'返回图谱':'变更记录';
+  command.querySelector('small').textContent=changelog?'回到事实网络':'审计与恢复';
+  if(changelog){closeDetailPanel();renderChangelog()}else{kick(.3)}
+  const url=new URL(location.href);
+  if(changelog)url.searchParams.set('view','changelog');else url.searchParams.delete('view');
+  history.replaceState(null,'',url);
 }
 
 /* === 图谱删改 + 变更记录 === */
@@ -1260,149 +1225,17 @@ function confirmEdit(){
 function openRebuild(){$('#rebuildInput').value='';$('#rebuildConfirm').disabled=true;$('#rebuildMask').classList.add('open');}
 function closeRebuild(){$('#rebuildMask').classList.remove('open');}
 function confirmRebuild(){var proposal='cp-rebuild-'+Date.now().toString(36);CHANGELOG.unshift({t:nowText(),op:'rebuild',user:'当前用户',obj:'全图重建(4217节点/8963边)',reason:'Schema 大改 · KOS 定义保留 · 当前事实归档',prov:'ChangeProposal '+proposal,restorable:false,pending:true});showGraphOperation('重建 Proposal 已创建','正在计算 Pipeline 依赖、归档策略和预计停机窗口；当前 Snapshot 未改变。',proposal);closeRebuild();if($('#view-changelog').classList.contains('active'))renderChangelog();cognitiveNotice('重建影响分析已进入关联知识项目的当前 Release。',{tone:'good'})}
-function initEntitiesView(){
-  EV._inited = true;
-  initEntityTypeTabs();
-}
-function initRelationsView(){
-  RV._inited = true;
-  initRelTypeTabs();
-}
-function initEntityTypeTabs(){
-  const tabs = document.getElementById('lv-type-tabs');
-  const defs = LV_TYPE_DEFS();
-  const keys = Object.keys(defs);
-  tabs.innerHTML = keys.map(k=>{
-    const cnt = (defs[k].instances||[]).length;
-    return '<button class="lv-type-tab" data-type="'+k+'" onclick="selectEntityType(\''+k+'\')">'+defs[k].label+'<span class="cnt">'+cnt+'</span></button>';
-  }).join('');
-  if(!keys.includes(EV.activeType)) EV.activeType = keys[0]||null;
-  if(EV.activeType){
-    tabs.querySelectorAll('.lv-type-tab').forEach(t=>t.classList.toggle('active',t.dataset.type===EV.activeType));
-  }
-}
-function initRelTypeTabs(){
-  const tabs = document.getElementById('lv-reltype-tabs');
-  const cnt = LV_REL_TYPES();
-  const total = Object.values(cnt).reduce((s,c)=>s+c,0);
-  let html = '<button class="lv-type-tab" data-type="all" onclick="selectRelType(\'all\')">全部<span class="cnt">'+total+'</span></button>';
-  Object.keys(cnt).forEach(k=>{
-    html += '<button class="lv-type-tab" data-type="'+k+'" onclick="selectRelType(\''+k+'\')">'+k+'<span class="cnt">'+cnt[k]+'</span></button>';
-  });
-  tabs.innerHTML = html;
-  if(RV.activeRelType!=='all' && !cnt[RV.activeRelType]) RV.activeRelType='all';
-  tabs.querySelectorAll('.lv-type-tab').forEach(t=>t.classList.toggle('active',t.dataset.type===RV.activeRelType));
-}
-function selectEntityType(k){
-  EV.activeType = k;
-  EV.expanded.clear();
-  document.querySelectorAll('#lv-type-tabs .lv-type-tab').forEach(t=>t.classList.toggle('active',t.dataset.type===k));
-  renderEntitiesView();
-}
-function selectRelType(k){
-  RV.activeRelType = k;
-  document.querySelectorAll('#lv-reltype-tabs .lv-type-tab').forEach(t=>t.classList.toggle('active',t.dataset.type===k));
-  renderRelationsView();
-}
-function jumpToEntities(apiKey){
-  switchView('entities');
-  EV.activeType = apiKey;
-  initEntityTypeTabs();
-  renderEntitiesView();
-}
-function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
-function renderEntitiesView(){
-  const scroll = document.getElementById('lv-scroll-entities');
-  if(!scroll) return;
-  const q = (document.getElementById('lv-search-entities').value||'').trim().toLowerCase();
 
-  const defs = LV_TYPE_DEFS();
-  const def = defs[EV.activeType];
-  if(!def){ scroll.innerHTML='<div class="lv-empty"><b>无类型</b>企业本体 尚未定义对象类型</div>'; return; }
-  let insts = def.instances||[];
-  if(q) insts = insts.filter(n=>{
-    const text=[n.label,n.full,n.eType,(n.props||[]).map(p=>p.v).join(' ')].filter(Boolean).join(' ').toLowerCase();
-    return text.includes(q);
-  });
-
-  const hc = h=> h>=80?'good':h>=60?'warn':'miss';
-
-  if(!insts.length){
-    scroll.innerHTML = '<div class="lv-empty"><b>暂无实例</b>'+esc(def.label)+' 类型当前无实例数据<div style="margin-top:8px;font-size:11px">实例由后端 <code>GET /api/cognitive/instances?entity_type='+esc(EV.activeType)+'</code> 供给</div></div>';
-    return;
-  }
-
-  let rows = insts.map((n,idx)=>{
-    const rels = lvRelsFor(n);
-    const isOpen = EV.expanded.has(n.id);
-    const prov = n.prov||n.src||'—';
-    return '<tr class="'+(isOpen?'expanded':'')+'" onclick="toggleEntityRow(\''+n.id+'\')">'
-      +'<td><span class="lv-chev">▶</span></td>'
-      +'<td><div class="lv-id">'+esc(n.id)+'</div></td>'
-      +'<td><div class="lv-name">'+esc(n.label)+'</div><div style="font-size:10px;color:var(--ink-3)">'+esc(n.full||'')+'</div></td>'
-      +'<td><span class="lv-etype">'+esc(n.eType)+'</span></td>'
-      +'<td><div class="lv-health"><span class="health-dot '+hc(n.health)+'"></span>'+n.health+'%</div></td>'
-      +'<td><span class="lv-src">'+esc(rels.length)+' 关系</span> · '+esc(n.quality)+'</td>'
-      +'<td><span class="lv-src">'+esc(prov)+'</span></td>'
-      +'<td><button class="lv-locate" onclick="event.stopPropagation();locateInGraph(\''+n.id+'\')" title="在图谱中定位该实例">↗ 定位</button></td>'
-      +'</tr>'
-      +(isOpen?'<tr class="lv-rel-row"><td colspan="8"><div class="lv-rel-inner">'+renderInstDetail(n,rels)+'</div></td></tr>':'');
-  }).join('');
-
-  scroll.innerHTML = '<table class="lv-table" data-contract="GET /api/cognitive/instances?entity_type='+esc(EV.activeType)+'&q&page&page_size" data-phase="1">'
-    +'<thead><tr><th></th><th>实例 ID</th><th>名称</th><th>类型</th><th>健康度</th><th>关系 / 质量</th><th>出处</th><th style="width:64px">定位</th></tr></thead>'
-    +'<tbody>'+rows+'</tbody></table>'
-    +'<div class="lv-note"><b>对象视图：</b>KOS 对象实例的事实数据，与图谱节点同源同构（图谱节点 = 这里的行）。<br><b>查看属性与关系：</b>点行展开。需要看结构时点行尾「↗ 定位」跳到图谱视图高亮该实例。</div>';
-}
-function renderInstDetail(n,rels){
-  const props = TIME_STATE.visible?activePropsForNode(n,TIME_STATE.date):(n.props||[]);
-  const propHtml = props.length
-    ? '<div class="lv-rel-title">属性 ('+props.length+')</div><table class="lv-rel-table"><thead><tr><th>属性名</th><th>当前值</th></tr></thead><tbody>'
-      +props.map(p=>'<tr><td style="color:var(--ink-2)">'+esc(p.k)+(p.timeline?' <span class="lv-rel-range">timeline</span>':'')+'</td><td>'+esc(p.v)+'</td></tr>').join('')
-      +'</tbody></table>'
-    : '<div class="lv-rel-title">属性 (0)</div><div style="font-size:11px;color:var(--ink-3)">无属性</div>';
-  const relHtml = rels.length
-    ? '<div class="lv-rel-title" style="margin-top:10px">关系 ('+rels.length+')</div><table class="lv-rel-table"><thead><tr><th>方向</th><th>关系类型</th><th>对端实例</th><th>生效区间</th></tr></thead><tbody>'
-      +rels.map(r=>'<tr><td><span class="lv-rel-dir">'+esc(r.dir)+'</span></td><td><span class="lv-rel-type">'+esc(r.type)+'</span></td><td>'+esc(r.target)+(r.targetId?' <button class="lv-locate-mini" onclick="event.stopPropagation();locateInGraph(\''+r.targetId+'\')" title="定位到对端">↗</button>':'')+'</td><td><span class="lv-rel-range">'+(r.from||'—')+' → '+(r.to||'至今')+(r.timeline?' · timeline':'')+'</span></td></tr>').join('')
-      +'</tbody></table>'
-    : '<div class="lv-rel-title" style="margin-top:10px">关系 (0)</div><div style="font-size:11px;color:var(--ink-3)">该实例当前无关系</div>';
-  return propHtml+relHtml;
-}
-function renderRelationsView(){
-  const scroll = document.getElementById('lv-scroll-relations');
-  if(!scroll) return;
-  const q = (document.getElementById('lv-search-relations').value||'').trim().toLowerCase();
-  const relType = RV.activeRelType;
-  const asOf = TIME_STATE.visible ? TIME_STATE.date : 'now';
-  let rels = GS.links.filter(l=>l.meta)
-    .filter(l=> relType==='all' || l.label===relType)
-    .filter(l=> !RV.onlyActive || isEffective(l, asOf))
-    .map(l=>{
-      const s=GS.idx[l.s], t=GS.idx[l.t];
-      if(!s||!t) return null;
-      return {fromId:s.id, from:s.label, fromType:s.eType||'', type:l.label, toId:t.id, to:t.label, toType:t.eType||'', from:l.from||'—', to:l.to||'至今', timeline:!!l.timeline, effective:isEffective(l,asOf)};
-    }).filter(Boolean);
-  if(q) rels = rels.filter(r=>[r.from,r.to,r.type,r.fromType,r.toType].join(' ').toLowerCase().includes(q));
-  if(!rels.length){ scroll.innerHTML='<div class="lv-empty"><b>暂无关系</b>该筛选下无关系数据</div>'; return; }
-  scroll.innerHTML = '<table class="lv-table" data-contract="GET /api/cognitive/relations?type='+(relType==='all'?'':relType)+'&effective='+(RV.onlyActive?'1':'0')+'&q&page&page_size" data-phase="1">'
-    +'<thead><tr><th>From</th><th>关系类型</th><th>To</th><th>生效区间</th><th style="width:64px">定位</th></tr></thead><tbody>'
-    +rels.map(r=>'<tr><td><div class="lv-name">'+esc(r.from)+'</div><div class="lv-src">'+esc(r.fromType)+'</div></td><td><span class="lv-rel-type">'+esc(r.type)+'</span></td><td><div class="lv-name">'+esc(r.to)+'</div><div class="lv-src">'+esc(r.toType)+'</div></td><td><span class="lv-rel-range'+(r.effective?'':' lv-rel-stale')+'">'+r.from+' → '+r.to+(r.timeline?' · timeline':'')+(r.effective?'':' · 已失效')+'</span></td><td><button class="lv-locate" onclick="locateInGraph(\''+r.fromId+'\')" title="在图谱中定位 From 端">↗ From</button></td></tr>').join('')
-    +'</tbody></table>'
-    +'<div class="lv-note"><b>关系列表视图：</b>KOS 实例间关系事实，与图谱连线一一对应。<br><b>筛选：</b>上方按关系类型切换；勾「只看当前生效」隐藏已过时关系。需要看结构点行尾「↗ From」跳到图谱视图定位该关系起点。</div>';
-}
-function toggleRelActive(){
-  RV.onlyActive=!RV.onlyActive;
-  document.getElementById('lv-active-toggle').classList.toggle('active',RV.onlyActive);
-  renderRelationsView();
-}
-function toggleEntityRow(id){
-  if(EV.expanded.has(id)) EV.expanded.delete(id); else EV.expanded.add(id);
-  renderEntitiesView();
-}
+document.addEventListener('click',function(event){
+  if(!event.target.closest('.kg-menu-wrap'))closeCleanupMenu();
+});
+document.addEventListener('keydown',function(event){
+  if(event.key==='Escape')closeCleanupMenu();
+});
 
 init();
 const initialFactView=new URLSearchParams(location.search).get('view');
-if(['graph','entities','relations','changelog'].includes(initialFactView))switchView(initialFactView);
+if(['graph','changelog'].includes(initialFactView))switchView(initialFactView);
 </script>
 </body>
 </html>

@@ -22,10 +22,11 @@
  */
 export interface KeycloakConfig {
   /**
-   * Keycloak 服务器 URL (基础域名,不含 /keycloak 路径)
+   * Keycloak 对外基址（包含实际上下文路径）
    *
    * @example 'https://apps.dev2.aquaintelling.com'
-   * @note /keycloak 路径由 auth 包自动拼接
+   * @example 'https://id.example.com/keycloak'（旧部署）
+   * @note auth 包不会自动追加 /keycloak；Keycloak Quarkus 默认使用根路径
    */
   url: string
 

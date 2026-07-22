@@ -29,9 +29,9 @@ type BusinessMapSummaryCard struct {
 	Key      string `json:"key"`
 	Label    string `json:"label"`
 	Value    int    `json:"value"`
-	Coverage string `json:"coverage"`
-	GapLabel string `json:"gap_label"`
-	Severity string `json:"severity"` // normal | warning | danger
+	Coverage string `json:"coverage,omitempty"`
+	GapLabel string `json:"gap_label,omitempty"`
+	Severity string `json:"severity,omitempty"` // normal | warning | danger
 }
 
 type BusinessMapDomainStat struct {
@@ -93,12 +93,12 @@ type BusinessMapEntityList struct {
 }
 
 type BusinessMapRelation struct {
-	Name          string `json:"name"`
-	Source        string `json:"source"`
-	Target        string `json:"target"`
-	Cardinality   string `json:"cardinality"`
-	DiscoveryMode string `json:"discovery_mode"` // declared | learned
-	Coverage      string `json:"coverage"`
+	Name               string `json:"name"`
+	Source             string `json:"source"`
+	Target             string `json:"target"`
+	Cardinality        string `json:"cardinality"`
+	DiscoveryMode      string `json:"discovery_mode"` // declared | learned
+	DiscoveryModeLabel string `json:"discovery_mode_label"`
 }
 
 type BusinessMapRelationList struct {
@@ -228,15 +228,6 @@ func (s *BusinessMapService) GetSummary(ctx context.Context) (*BusinessMapSummar
 		}
 	}
 
-	// 关系覆盖率：declared 模式的关系算 covered
-	relationCovered := 0
-	for _, r := range model.Relations {
-		if r.Discovery.Mode == "" || r.Discovery.Mode == "declared" {
-			relationCovered++
-		}
-	}
-	relationGaps := relationCount - relationCovered
-
 	// 事理覆盖率：有确定性表达或 expert/regulatory 来源的算 covered
 	logicCovered := 0
 	for _, l := range model.Logic {
@@ -257,7 +248,7 @@ func (s *BusinessMapService) GetSummary(ctx context.Context) (*BusinessMapSummar
 
 	cards := []BusinessMapSummaryCard{
 		{Key: "entities", Label: "实体", Value: entityCount, Coverage: percent(entityCovered, entityCount), GapLabel: gapLabel(entityGaps, "缺口"), Severity: severity(entityGaps)},
-		{Key: "relations", Label: "关系", Value: relationCount, Coverage: percent(relationCovered, relationCount), GapLabel: gapLabel(relationGaps, "缺口"), Severity: severity(relationGaps)},
+		{Key: "relations", Label: "关系", Value: relationCount},
 		{Key: "logic", Label: "事理", Value: logicCount, Coverage: percent(logicCovered, logicCount), GapLabel: gapLabel(logicGaps, "待结晶"), Severity: severity(logicGaps)},
 		{Key: "actions", Label: "行动", Value: actionCount, Coverage: percent(actionBound, actionCount), GapLabel: gapLabel(actionGaps, "未实现"), Severity: severity(actionGaps)},
 	}
@@ -393,12 +384,12 @@ func (s *BusinessMapService) ListRelations(ctx context.Context, params ListRelat
 		}
 
 		items = append(items, BusinessMapRelation{
-			Name:          firstNonEmpty(r.Alias, r.Type),
-			Source:        entityAliasOf(model, r.SourceEntity),
-			Target:        entityAliasOf(model, r.TargetEntity),
-			Cardinality:   r.Cardinality,
-			DiscoveryMode: discoveryModeLabel(mode),
-			Coverage:      "100%", // Phase 1: 声明即覆盖
+			Name:               firstNonEmpty(r.Alias, r.Type),
+			Source:             entityAliasOf(model, r.SourceEntity),
+			Target:             entityAliasOf(model, r.TargetEntity),
+			Cardinality:        r.Cardinality,
+			DiscoveryMode:      mode,
+			DiscoveryModeLabel: discoveryModeLabel(mode),
 		})
 	}
 
@@ -557,10 +548,12 @@ func entityCoveragePercentWithBindings(et schema.EntityTypeDef, bindings []*sche
 }
 
 func relationDiscoveryMode(r schema.RelationDef) string {
-	if r.Discovery.Mode == "" || r.Discovery.Mode == "declared" {
+	switch r.Discovery.Mode {
+	case "", "declared", "explicit":
 		return "declared"
+	default:
+		return "learned"
 	}
-	return "learned"
 }
 
 // entityAliasOf 按实体类型名取中文 alias；无 alias 时退回类型名，保证供数不空。
@@ -575,9 +568,9 @@ func entityAliasOf(model *schema.OntologyModel, name string) string {
 func discoveryModeLabel(mode string) string {
 	switch mode {
 	case "declared":
-		return "声明"
+		return "显式声明"
 	case "learned":
-		return "学得"
+		return "推断发现"
 	default:
 		return mode
 	}

@@ -11,6 +11,7 @@ import type {
   BackendResult
 } from '../types'
 import { BackendStateEnum } from '../types'
+import { cognitiveFetch } from './cognitiveFetch'
 
 const BASE = '/api/ai-workbench'
 
@@ -23,7 +24,7 @@ function mapStatus<T>(path: string, status: number): BackendResult<T> | null {
 
 async function requestJson<T>(path: string): Promise<BackendResult<T>> {
   try {
-    const response = await fetch(path, { headers: { Accept: 'application/json' } })
+    const response = await cognitiveFetch(path, { headers: { Accept: 'application/json' } })
 
     if (response.status === 204) return { state: BackendStateEnum.Empty, data: null, message: 'empty response', status: response.status }
     if (response.status === 403) return { state: BackendStateEnum.Forbidden, data: null, message: 'no permission', status: response.status }
@@ -39,7 +40,7 @@ async function requestJson<T>(path: string): Promise<BackendResult<T>> {
 
 async function requestJsonWithBody<T>(path: string): Promise<BackendResult<T>> {
   try {
-    const response = await fetch(path, {
+    const response = await cognitiveFetch(path, {
       method: 'POST',
       headers: { Accept: 'application/json' }
     })
@@ -71,7 +72,7 @@ export function confirmAiWorkbenchProposal(proposalId: string): Promise<BackendR
 // ── Capability-driven Forge：发送 JSON body 的通用请求 ──
 async function postJson<T>(path: string, body: unknown): Promise<BackendResult<T>> {
   try {
-    const response = await fetch(path, {
+    const response = await cognitiveFetch(path, {
       method: 'POST',
       headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
       body: JSON.stringify(body)
@@ -111,7 +112,7 @@ export async function uploadAiForgeDocument(sessionId: string, file: File): Prom
   try {
     const formData = new FormData()
     formData.append('file', file)
-    const response = await fetch(path, { method: 'POST', headers: { Accept: 'application/json' }, body: formData })
+    const response = await cognitiveFetch(path, { method: 'POST', headers: { Accept: 'application/json' }, body: formData })
     if (response.status === 413) return { state: BackendStateEnum.Error, data: null, message: '文件大小超过限制', status: response.status }
     if (response.status === 422) return { state: BackendStateEnum.Error, data: null, message: '无法解析文件', status: response.status }
     const mapped = mapStatus<AiForgeDocument>(path, response.status)

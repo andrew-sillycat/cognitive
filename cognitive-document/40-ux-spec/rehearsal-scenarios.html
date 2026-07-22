@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>场景 — 业务设计</title>
+  <link rel="stylesheet" href="digital-rehearsal.css">
+  <link rel="stylesheet" href="cognitive-nav.css">
+  <link rel="stylesheet" href="ux-authenticity-guard.css">
+  <script src="cognitive-nav.js" defer></script>
+</head>
+<body class="ux-context-pending" data-ux-label="Rehearsal Scenario Registry" data-ux-required="scenario_registry_snapshot_id,solution_activation_id" data-ux-fixture="rehearsal-scenario-registry-demo" data-ux-direct-copy="场景列表必须绑定场景注册表快照与已启用解决方案。直接打开不会预装场景版本、依赖或运行统计。" data-ux-fixture-copy="场景、版本、依赖与运行统计均为合成交互样例；新建操作只保存本地草稿。" data-ux-return-href="model-pack-loading.html" data-ux-return-label="返回解决方案">
+<main class="dr-app dr-library-page">
+  <header class="dr-header">
+    <div class="dr-title-wrap"><span class="dr-title-mark">景</span><div><div class="dr-eyebrow">Digital Rehearsal / Scenario Workspace</div><h1 class="dr-title">场景</h1><p class="dr-subtitle">从一个业务场景进入设计、版本发布、推演实验和事后复盘的完整生命周期。</p></div></div>
+    <div class="dr-actions"><a class="dr-btn" href="model-pack-loading.html">查看解决方案</a><button class="dr-btn primary" onclick="createScenario()">＋ 新建场景推演</button></div>
+  </header>
+  <section class="dr-contextbar">
+    <div class="dr-breadcrumb"><span>当前环境</span><span>/</span><b>福田经济运行分析 v0.3.0</b><span>/</span><code class="dr-code">scenario-registry@2026.07.21</code></div>
+    <div class="dr-statuses"><span class="dr-badge good">6 个已发布</span><span class="dr-badge warn">2 个草稿</span><span class="dr-badge info">3 个领域包</span></div>
+  </section>
+  <section class="dr-main">
+    <div class="dr-kpis" style="margin-bottom:10px">
+      <div class="dr-kpi"><label>Vertex 定义</label><strong id="scenarioCount">12</strong><small>9 published / 3 draft</small></div>
+      <div class="dr-kpi good"><label>本月实验</label><strong>27</strong><small>由 5 个 Vertex 创建</small></div>
+      <div class="dr-kpi warn"><label>待校准</label><strong>3</strong><small>2 条 Logic、1 个关系边界</small></div>
+      <div class="dr-kpi"><label>使用方式</label><strong>4</strong><small>人员、报告、监测、Agent</small></div>
+    </div>
+
+    <div class="dr-toolbar spread">
+      <div class="dr-toolbar-group"><div class="dr-search"><input class="dr-input" id="scenarioSearch" placeholder="搜索 Vertex、目标或负责人" oninput="filterScenarios()"></div><select class="dr-select" id="domainFilter" onchange="filterScenarios()"><option value="all">全部领域</option><option value="economic">经济运行</option><option value="government">政务协同</option><option value="project">项目治理</option></select><select class="dr-select" id="typeFilter" onchange="filterScenarios()"><option value="all">全部分析类型</option><option value="attribution">归因分析</option><option value="whatif">What-if</option><option value="stress">压力测试</option><option value="validation">关系验证</option></select><select class="dr-select" id="stateFilter" onchange="filterScenarios()"><option value="all">全部状态</option><option value="published">已发布</option><option value="draft">草稿</option></select></div>
+      <span class="dr-list-count" id="vertexResultCount">12 个 Vertex</span>
+    </div>
+
+    <section class="dr-vertex-table" aria-label="Vertex 定义列表">
+      <div class="dr-vertex-row dr-vertex-head"><span>Vertex</span><span>分析类型</span><span>当前版本</span><span>状态</span><span>负责人</span><span>使用方</span><span>最近修改</span><span></span></div>
+      <div id="vertexRows"></div>
+      <footer class="dr-vertex-pager"><span id="vertexRange">1-6 / 12</span><div><button class="dr-icon-btn" id="prevPage" title="上一页" onclick="changeVertexPage(-1)">‹</button><span id="vertexPages"></span><button class="dr-icon-btn" id="nextPage" title="下一页" onclick="changeVertexPage(1)">›</button></div></footer>
+    </section>
+  </section>
+</main>
+<div class="dr-drawer-mask" id="drDrawerMask" onclick="drCloseDrawer()"></div>
+<aside class="dr-drawer" id="drDrawer" aria-hidden="true">
+  <header class="dr-drawer-head"><div><div class="dr-eyebrow">Scenario Registry / Draft</div><h2 data-drawer-title>新建场景草稿</h2></div><button class="dr-icon-btn" title="关闭" onclick="drCloseDrawer()">×</button></header>
+  <div class="dr-drawer-body" data-drawer-body></div>
+  <footer class="dr-drawer-foot"><button class="dr-btn" onclick="drCloseDrawer()">取消</button><button class="dr-btn primary" onclick="commitScenario()">确认新建</button></footer>
+</aside>
+<script src="digital-rehearsal.js"></script>
+<script>
+const VERTICES=[
+  {id:'econ-monthly',name:'月度经济运行归因',goal:'解释当期经济运行为什么向好或向差',domain:'economic',type:'attribution',version:'0.3.0',state:'published',owner:'经济分析组',consumer:'分析人员 · 报告任务',updated:'今天 10:32',uses:12},
+  {id:'market-stress',name:'金融市场冲击压力',goal:'观察市场冲击是否让 GDP 增速跌破目标',domain:'economic',type:'stress',version:'0.5.0-draft.1',state:'draft',owner:'李明',consumer:'分析人员',updated:'今天 09:18',uses:0},
+  {id:'enterprise-risk',name:'重点企业波动传导',goal:'识别重点企业变化对行业与总体运行的贡献',domain:'economic',type:'attribution',version:'0.2.1',state:'published',owner:'产业分析组',consumer:'监测规则 · Agent',updated:'昨天 17:46',uses:7},
+  {id:'annual-target',name:'年度目标达成推演',goal:'比较行业增速和政策组合下的目标达成路径',domain:'economic',type:'whatif',version:'0.1.0-draft',state:'draft',owner:'经济分析组',consumer:'分析人员',updated:'07-19 16:08',uses:0},
+  {id:'document-route',name:'跨部门来文拟办验证',goal:'验证事项识别和部门职责匹配是否成立',domain:'government',type:'validation',version:'1.1.0',state:'published',owner:'政务协同组',consumer:'Agent · 报告任务',updated:'07-18 14:20',uses:5},
+  {id:'project-delay',name:'重点项目延期传导',goal:'分析延期对资金、里程碑和年度目标的传播',domain:'project',type:'stress',version:'0.8.0',state:'published',owner:'项目治理组',consumer:'监测规则',updated:'07-17 11:05',uses:3},
+  {id:'policy-impact',name:'产业政策影响推演',goal:'比较政策变量对企业、行业和经济指标的影响',domain:'economic',type:'whatif',version:'0.4.2',state:'published',owner:'政策研究组',consumer:'报告任务',updated:'07-15 09:40',uses:9},
+  {id:'revenue-quality',name:'财政收入质量归因',goal:'识别收入变化的行业、税种与一次性因素',domain:'economic',type:'attribution',version:'0.6.0',state:'published',owner:'财政分析组',consumer:'分析人员 · 报告任务',updated:'07-12 15:26',uses:14},
+  {id:'investment-gap',name:'固定资产投资缺口',goal:'验证项目进度能否解释投资增速缺口',domain:'project',type:'validation',version:'0.3.1',state:'published',owner:'投资分析组',consumer:'分析人员',updated:'07-10 13:54',uses:4},
+  {id:'employment-stress',name:'重点行业就业压力',goal:'测试订单与产能变化对就业指标的影响',domain:'economic',type:'stress',version:'0.2.0',state:'published',owner:'民生分析组',consumer:'监测规则 · Agent',updated:'07-08 10:12',uses:6},
+  {id:'policy-verify',name:'惠企政策效果验证',goal:'验证政策触达和企业经营改善之间的关系',domain:'government',type:'validation',version:'0.1.0-draft',state:'draft',owner:'政策研究组',consumer:'分析人员',updated:'07-05 18:21',uses:0},
+  {id:'supply-whatif',name:'供应链恢复 What-if',goal:'模拟关键供应商恢复后的项目交付变化',domain:'project',type:'whatif',version:'0.7.3',state:'published',owner:'项目治理组',consumer:'Agent',updated:'07-02 09:03',uses:8}
+];
+const VERTEX_TYPES={attribution:'归因分析',whatif:'What-if',stress:'压力测试',validation:'关系验证'};
+let vertexPage=1;
+const vertexPageSize=6;
+function filteredVertices(){const q=document.getElementById('scenarioSearch').value.trim().toLowerCase(),domain=document.getElementById('domainFilter').value,type=document.getElementById('typeFilter').value,state=document.getElementById('stateFilter').value;return VERTICES.filter(item=>(!q||`${item.name}${item.goal}${item.owner}`.toLowerCase().includes(q))&&(domain==='all'||item.domain===domain)&&(type==='all'||item.type===type)&&(state==='all'||item.state===state))}
+function renderVertexList(){const items=filteredVertices(),pages=Math.max(1,Math.ceil(items.length/vertexPageSize));vertexPage=Math.min(vertexPage,pages);const start=(vertexPage-1)*vertexPageSize,visible=items.slice(start,start+vertexPageSize);document.getElementById('vertexRows').innerHTML=visible.map(vertex=>`<article class="dr-vertex-row" role="link" tabindex="0" onclick="openVertex('${vertex.id}')" onkeydown="if(event.key==='Enter')openVertex('${vertex.id}')"><span class="dr-vertex-main"><i>${VERTEX_TYPES[vertex.type].slice(0,1)}</i><span><b>${vertex.name}</b><small>${vertex.goal}</small></span></span><span><b>${VERTEX_TYPES[vertex.type]}</b><small>${vertex.domain==='economic'?'经济运行':vertex.domain==='government'?'政务协同':'项目治理'}</small></span><span><code>${vertex.version}</code></span><span><em class="dr-state ${vertex.state==='published'?'active':'draft'}">${vertex.state==='published'?'已发布':'草稿'}</em></span><span><b>${vertex.owner}</b></span><span><b>${vertex.consumer}</b><small>${vertex.uses} 次实验</small></span><span><b>${vertex.updated}</b></span><span class="dr-vertex-row-actions"><button class="dr-icon-btn" title="复制为新 Vertex" onclick="copyVertex(event,'${vertex.id}')">⧉</button><i>›</i></span></article>`).join('')||'<div class="dr-vertex-empty"><b>没有匹配的 Vertex</b><span>调整筛选条件，或创建新的场景视图。</span></div>';document.getElementById('vertexResultCount').textContent=`${items.length} 个 Vertex`;document.getElementById('vertexRange').textContent=items.length?`${start+1}-${Math.min(start+vertexPageSize,items.length)} / ${items.length}`:'0 / 0';document.getElementById('vertexPages').innerHTML=Array.from({length:pages},(_,index)=>`<button class="${index+1===vertexPage?'active':''}" onclick="setVertexPage(${index+1})">${index+1}</button>`).join('');document.getElementById('prevPage').disabled=vertexPage===1;document.getElementById('nextPage').disabled=vertexPage===pages}
+function filterScenarios(){vertexPage=1;renderVertexList()}
+function setVertexPage(page){vertexPage=page;renderVertexList()}
+function changeVertexPage(delta){setVertexPage(vertexPage+delta)}
+function openVertex(id){const vertex=VERTICES.find(item=>item.id===id);location.href=`scenario-graph.html?vertex_definition_id=${encodeURIComponent(id)}&vertex_revision=${encodeURIComponent(vertex.version)}&name=${encodeURIComponent(vertex.name)}&mode=preview`}
+function copyVertex(event,id){event.stopPropagation();const vertex=VERTICES.find(item=>item.id===id);location.href=`scenario-graph.html?vertex_definition_id=local-${Date.now()}&vertex_revision=draft&start=copy&source=${encodeURIComponent(id)}&name=${encodeURIComponent(vertex.name+' 副本')}&mode=edit`}
+let newScenarioStart='question';
+let newScenarioSource='';
+let newScenarioQuestion='';
+let newScenarioType='';
+function scenarioTargetCandidatesHtml(query=newScenarioQuestion){if(!query)return '<div class="dr-target-awaiting">输入业务问题后，候选目标会显示在这里。</div>';const normalized=query.toLowerCase(),order=normalized.includes('金融')&&!normalized.includes('gdp')?['industry','gdp','indicator']:['gdp','industry','indicator'],targets={gdp:['地区生产总值增速','Indicator','统计监测','企业本体'],industry:['金融业运行表现','IndustryPerformance','产业运行','企业本体'],indicator:['证券市场交易额','MarketIndicator','金融市场','指标目录']};return `<label class="dr-field-label">分析目标候选</label><div class="dr-target-candidates">${order.map((id,index)=>{const target=targets[id];return `<button class="${newScenarioSource===id?'selected':''}" data-scenario-source="${id}" onclick="selectNewScenarioSource(this,'${id}')"><span class="dr-candidate-mark ontology">O</span><span><b>${target[0]}</b><small>${target[1]} · ${target[2]}</small><em>来源：${target[3]}</em></span><i>${index===0?'最相关':'候选'}</i></button>`}).join('')}</div><div class="dr-target-missing"><span>没有合适目标？</span><a href="create-entity.html">创建临时目标 / 本体 Proposal</a></div>`}
+function scenarioSourceOptionsHtml(mode){if(mode==='blank')return '<div class="dr-create-source-note"><b>从空白画布开始</b><span>创建后从“新增内容”选择本体对象、知识或场景假设。</span></div>';if(mode==='question')return `<label class="dr-field-label">你想分析什么</label><div class="dr-question-capture"><input class="dr-input" id="newScenarioQuestion" placeholder="例如：金融市场冲击会让 GDP 增速跌破目标吗？" onkeydown="if(event.key==='Enter')recognizeScenarioQuestion()"><button class="dr-btn" onclick="recognizeScenarioQuestion()">识别目标</button></div><div id="scenarioTargetCandidates">${scenarioTargetCandidatesHtml()}</div>`;if(mode==='template')return '<label class="dr-field-label">选择模板</label><div class="dr-create-source-list"><button class="selected" data-scenario-source="market-stress" onclick="selectNewScenarioSource(this,\'market-stress\')"><span><b>金融市场冲击压力视图</b><small>解决方案组 · 业务未确认 · 6 个角色</small></span><i>模板</i></button><button data-scenario-source="annual-target" onclick="selectNewScenarioSource(this,\'annual-target\')"><span><b>年度目标达成分析</b><small>经济分析组 · 组织推荐 · 3 个角色</small></span><i>模板</i></button></div>';return '<label class="dr-field-label">选择已有场景</label><div class="dr-create-source-list"><button class="selected" data-scenario-source="may-attribution" onclick="selectNewScenarioSource(this,\'may-attribution\')"><span><b>2026 年 5 月经济运行归因</b><small>李明 · 已验证 · 最近使用</small></span><i>团队</i></button><button data-scenario-source="enterprise-risk" onclick="selectNewScenarioSource(this,\'enterprise-risk\')"><span><b>重点企业波动传导</b><small>产业分析组 · 已发布 · 7 次运行</small></span><i>团队</i></button></div>'}
+function recognizeScenarioQuestion(){newScenarioQuestion=document.getElementById('newScenarioQuestion')?.value.trim()||'';if(!newScenarioQuestion)return drToast('请先输入业务问题');newScenarioSource='';document.getElementById('scenarioTargetCandidates').innerHTML=scenarioTargetCandidatesHtml(newScenarioQuestion);drToast('已从企业本体和指标目录找到目标候选，请确认一个目标')}
+function createScenario(){newScenarioStart='question';newScenarioSource='';newScenarioQuestion='';newScenarioType='';drOpenDrawer('新建场景推演',`<div class="dr-prop-group"><h3>基本信息</h3><label class="dr-field-label" for="newScenarioName">视图名称</label><input class="dr-input" id="newScenarioName" maxlength="48" required placeholder="例如：年度目标达成推演"><label class="dr-field-label" for="newScenarioType">分析类型</label><select class="dr-select dr-full" id="newScenarioType" required onchange="newScenarioType=this.value;updateScenarioTypeHint()"><option value="" selected disabled>请选择分析类型</option><option value="attribution">归因分析</option><option value="whatif">What-if 推演</option><option value="stress">压力测试</option><option value="validation">关系验证</option></select><p class="dr-help" id="scenarioTypeHint">分析类型决定实验输入、可改变项和结果契约。</p></div><div class="dr-create-starts three"><button class="selected" data-scenario-start="question" onclick="setNewScenarioStart(this,'question')"><b>围绕问题</b><span>输入问题并确认目标</span></button><button data-scenario-start="blank" onclick="setNewScenarioStart(this,'blank')"><b>空白画布</b><span>从零选择内容</span></button><button data-scenario-start="template" onclick="setNewScenarioStart(this,'template')"><b>使用模板</b><span>在本页选择模板</span></button></div><div class="dr-create-source" id="scenarioSourceOptions">${scenarioSourceOptionsHtml('question')}</div><button class="dr-btn primary dr-full-button" id="confirmScenarioInline" onclick="commitScenario()">确认新建</button><div class="dr-callout info" style="margin-top:10px">旧 Vertex 的复制入口在列表行操作中；新建不会混入历史定义。</div>`);setTimeout(()=>document.getElementById('newScenarioName')?.focus(),0)}
+function updateScenarioTypeHint(){const hints={attribution:'比较基线与当前值，输出贡献和原因链。',whatif:'改变一个或多个允许变量，观察结果变化。',stress:'注入冲击并结合阈值判断承压边界。',validation:'用历史或本次数据验证一条关系是否成立。'};document.getElementById('scenarioTypeHint').textContent=hints[newScenarioType]||'分析类型决定实验输入、可改变项和结果契约。'}
+function setNewScenarioStart(button,mode){newScenarioStart=mode;newScenarioSource={question:'',blank:'',template:'market-stress'}[mode];document.querySelectorAll('[data-scenario-start]').forEach(item=>item.classList.toggle('selected',item===button));document.getElementById('scenarioSourceOptions').innerHTML=scenarioSourceOptionsHtml(mode)}
+function selectNewScenarioSource(button,source){newScenarioSource=source;document.querySelectorAll('[data-scenario-source]').forEach(item=>item.classList.toggle('selected',item===button))}
+function commitScenario(){const field=document.getElementById('newScenarioName');const name=field?.value.trim();if(!name){field?.focus();field?.setCustomValidity('请输入视图名称');field?.reportValidity();return}field.setCustomValidity('');newScenarioType=document.getElementById('newScenarioType')?.value||newScenarioType;if(!newScenarioType){document.getElementById('newScenarioType')?.focus();return drToast('请选择分析类型')}if(newScenarioStart==='question'){newScenarioQuestion=document.getElementById('newScenarioQuestion')?.value.trim()||newScenarioQuestion;if(!newScenarioQuestion)return drToast('请先输入业务问题');if(!newScenarioSource)return drToast('请从识别结果中确认一个分析目标')}const safeName=name.replace(/[<>]/g,''),draftId='local-'+Date.now();try{localStorage.setItem('cognitive-rehearsal-last-draft',JSON.stringify({name:safeName,type:newScenarioType,start:newScenarioStart,source:newScenarioSource,question:newScenarioQuestion,id:draftId}))}catch(_){ }location.href=`scenario-graph.html?vertex_definition_id=${encodeURIComponent(draftId)}&vertex_revision=draft&type=${encodeURIComponent(newScenarioType)}&start=${encodeURIComponent(newScenarioStart)}&source=${encodeURIComponent(newScenarioSource)}&question=${encodeURIComponent(newScenarioQuestion)}&name=${encodeURIComponent(safeName)}&mode=edit`}
+renderVertexList();
+</script>
+<script src="ux-authenticity-guard.js"></script>
+</body>
+</html>

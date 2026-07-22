@@ -1,5 +1,6 @@
 import type { BackendResult } from '../types'
 import { BackendStateEnum } from '../types'
+import { cognitiveFetch } from './cognitiveFetch'
 
 // T-029 源域术语库。契约前缀：/api/source/glossary/*。
 // 术语库是源域规范底座，不写本体（本体术语在智域沉淀）。
@@ -11,7 +12,7 @@ const BASE = '/api/source/glossary'
 // 这里显式检测非 JSON 响应并映射为 Gap，如实呈现后端缺口，不 mock。
 async function requestGlossaryJson<T>(path: string): Promise<BackendResult<T>> {
   try {
-    const response = await fetch(path, { headers: { Accept: 'application/json' } })
+    const response = await cognitiveFetch(path, { headers: { Accept: 'application/json' } })
 
     if (response.status === 204) return { state: BackendStateEnum.Empty, data: null, message: 'empty response', status: response.status }
     if (response.status === 403) return { state: BackendStateEnum.Forbidden, data: null, message: 'no permission', status: response.status }
@@ -86,7 +87,7 @@ export interface ImportDictionaryPayload {
 
 async function postGlossaryJson<T>(path: string, body: unknown): Promise<BackendResult<T>> {
   try {
-    const response = await fetch(path, {
+    const response = await cognitiveFetch(path, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify(body)
@@ -110,7 +111,7 @@ async function postGlossaryJson<T>(path: string, body: unknown): Promise<Backend
 
 async function postGlossaryFormData<T>(path: string, formData: FormData): Promise<BackendResult<T>> {
   try {
-    const response = await fetch(path, {
+    const response = await cognitiveFetch(path, {
       method: 'POST',
       headers: { Accept: 'application/json' },
       body: formData

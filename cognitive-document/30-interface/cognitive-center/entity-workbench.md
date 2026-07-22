@@ -136,12 +136,12 @@ Entity Workbench 是单个 EntityType 的完整孪生画像，前端路由 `/cog
     {
       "id": "r1",
       "direction": "outgoing",
-      "name": "places",
+      "name": "客户下单",
       "source_entity": "Customer",
       "target_entity": "Order",
       "cardinality": "1:N",
       "discovery_mode": "declared",
-      "coverage": "100%",
+      "discovery_mode_label": "显式声明",
       "pending_review": false
     }
   ],
@@ -160,8 +160,10 @@ Entity Workbench 是单个 EntityType 的完整孪生画像，前端路由 `/cog
 | `target_entity` | string | 目标实体 |
 | `cardinality` | string | `1:1`/`1:N`/`N:1`/`N:M` |
 | `discovery_mode` | string | `declared` 或 `learned` |
-| `coverage` | string | 覆盖率文本 |
+| `discovery_mode_label` | string | 后端提供的中文显示名 |
 | `pending_review` | bool | 是否待 FDE 审核 |
+
+关系卡不提供覆盖率。没有关系实例、发现规则执行结果和证据校验时，不能从 RelationDef 是否存在推导覆盖率。
 
 ---
 

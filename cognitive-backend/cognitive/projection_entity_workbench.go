@@ -21,12 +21,30 @@ func (s *EntityWorkbenchService) GetEntityWorkbenchProjection(ctx context.Contex
 	if !ok {
 		return nil, fmt.Errorf("entity_workbench: entity_type %q not found", entityType)
 	}
+	// Snapshot loaders normally normalize features before publication. Keep the
+	// projection resilient for in-memory snapshots and tests as well, without
+	// mutating the model owned by the snapshot provider.
+	if err := et.NormalizeObjectFeatures(); err != nil {
+		return nil, fmt.Errorf("entity_workbench: normalize %q: %w", entityType, err)
+	}
+	for key, prop := range et.Properties {
+		prop.NormalizeSemanticRole()
+		prop.NormalizeFederatedFeature()
+		et.Properties[key] = prop
+	}
 
 	// --- Profile (Ontology Model) ---
 	profile := buildProjectionProfile(et)
+	if synonyms := s.entitySynonyms(ctx, entityType); len(synonyms) > 0 {
+		aliases := append([]string{profile.Alias}, synonyms...)
+		profile.Semantic = &ProjectionSemantic{Aliases: dedupeNonEmpty(aliases)}
+	}
 
 	// --- Cognitions (Ontology Model + Source Binding) ---
-	bindings, _ := s.store.ListMappings(ctx, entityType)
+	var bindings []*schema.SourceMappingDef
+	if s.store != nil {
+		bindings, _ = s.store.ListMappings(ctx, entityType)
+	}
 	cognitions := buildProjectionCognitions(et, bindings)
 
 	// --- Relations (Ontology Model) ---
@@ -36,15 +54,19 @@ func (s *EntityWorkbenchService) GetEntityWorkbenchProjection(ctx context.Contex
 	rules := buildProjectionRules(model.Logic, entityType)
 
 	// --- Intent Hints (Intent Mapping) ---
-	hints := buildProjectionIntentHints(et, model)
+	hints := buildProjectionIntentHints(et, model, entityType)
 
 	return &EntityWorkbenchProjection{
-		EntityType:  entityType,
-		Profile:     profile,
-		Cognitions:  cognitions,
-		Relations:   relations,
-		Rules:       rules,
-		IntentHints: hints,
+		EntityType:      entityType,
+		SchemaVersion:   model.Version,
+		Profile:         profile,
+		Cognitions:      cognitions,
+		StorageBindings: buildProjectionStorageBindings(model.StorageBindings, entityType),
+		ObjectViews:     buildProjectionObjectViews(et),
+		Relations:       relations,
+		Rules:           rules,
+		Actions:         buildProjectionActions(model.Actions, entityType),
+		IntentHints:     hints,
 	}, nil
 }
 
@@ -54,6 +76,10 @@ func buildProjectionProfile(et schema.EntityTypeDef) ProjectionProfile {
 	p := ProjectionProfile{
 		Alias:          et.Alias,
 		Description:    et.Description,
+		Domain:         et.CognitiveDomain,
+		ObjectKind:     firstNonEmpty(et.ObjectKind, schema.ObjectKindEntity),
+		LifecycleState: et.LifecycleState,
+		PrimaryDisplay: et.PrimaryDisplay,
 		IdentityFields: safeStrings(et.IdentityFields),
 	}
 	if et.Alias != "" {
@@ -95,7 +121,8 @@ func buildProjectionCognitions(et schema.EntityTypeDef, bindings []*schema.Sourc
 		objKey := bs.Descriptor["object"]
 		objName := bs.Descriptor["object_name"]
 		sched := projScheduleFromBinding(bs.Descriptor)
-		for srcField, targetProp := range bs.FieldMap {
+		for _, srcField := range sortedMappingKeys(bs.FieldMap) {
+			targetProp := bs.FieldMap[srcField]
 			if _, exists := propSource[targetProp]; !exists {
 				propSource[targetProp] = &propSrcInfo{
 					bindingKey: bs.Key, sourceName: srcName,
@@ -110,7 +137,8 @@ func buildProjectionCognitions(et schema.EntityTypeDef, bindings []*schema.Sourc
 		objKey := b.Descriptor["object"]
 		objName := b.Descriptor["object_name"]
 		sched := projScheduleFromBinding(b.Descriptor)
-		for srcField, targetProp := range b.FieldMap {
+		for _, srcField := range sortedMappingKeys(b.FieldMap) {
+			targetProp := b.FieldMap[srcField]
 			if _, exists := propSource[targetProp]; !exists {
 				propSource[targetProp] = &propSrcInfo{
 					bindingKey: b.Key, sourceName: srcName,
@@ -156,7 +184,8 @@ func buildProjectionCognitions(et schema.EntityTypeDef, bindings []*schema.Sourc
 	// null 组（declared/derived 无源属性）
 	nullGK := groupKey{}
 
-	for key, prop := range et.Properties {
+	for _, key := range sortedPropertyKeys(et.Properties) {
+		prop := et.Properties[key]
 		attr := buildProjAttr(key, prop, propSource, et.IdentityFields)
 
 		var gk groupKey
@@ -229,6 +258,23 @@ func buildProjAttr(
 		AIUsage:         aiUsage,
 		SupplyKind:      supplyKind,
 		IsIdentityField: containsStr(identityFields, key),
+		Modality:        prop.Modality,
+		Cardinality:     prop.Cardinality,
+		Temporality: ProjectionTemporality{
+			Mode:            prop.Temporality.Mode,
+			ValidTimeField:  prop.Temporality.ValidTimeField,
+			RecordedAtField: prop.Temporality.RecordedAtField,
+		},
+		Carrier:    prop.Carrier,
+		BindingRef: prop.BindingRef,
+	}
+	for _, projection := range prop.Projections {
+		attr.Projections = append(attr.Projections, ProjectionFeature{
+			Target: projection.Target,
+			Mode:   projection.Mode,
+			Fields: safeStrings(projection.Fields),
+			Index:  projection.Index,
+		})
 	}
 
 	// source_attr
@@ -260,6 +306,7 @@ func buildProjectionRelations(relations []schema.RelationDef, entityType string)
 			dir = "incoming"
 		}
 		items = append(items, ProjectionRelation{
+			ID:           r.Type,
 			Direction:    dir,
 			Name:         firstNonEmpty(r.Alias, r.Type),
 			SourceEntity: r.SourceEntity,
@@ -287,14 +334,14 @@ func buildProjectionRules(logics []schema.LogicDef, entityType string) []Project
 	return items
 }
 
-func buildProjectionIntentHints(et schema.EntityTypeDef, model *schema.OntologyModel) ProjectionIntentHints {
+func buildProjectionIntentHints(et schema.EntityTypeDef, model *schema.OntologyModel, entityType string) ProjectionIntentHints {
 	aliases := []string{}
 	if et.Alias != "" {
 		aliases = append(aliases, et.Alias)
 	}
 	templateCount := 0
 	for _, l := range model.Logic {
-		if l.AppliesTo == et.Alias || l.AppliesTo == "" {
+		if l.AppliesTo == entityType || l.AppliesTo == et.Alias || l.AppliesTo == "" {
 			templateCount++
 		}
 	}
@@ -302,6 +349,88 @@ func buildProjectionIntentHints(et schema.EntityTypeDef, model *schema.OntologyM
 		EntityAliases: aliases,
 		TemplateCount: templateCount,
 	}
+}
+
+func buildProjectionStorageBindings(bindings []schema.StorageBindingDef, entityType string) []ProjectionStorageBinding {
+	items := make([]ProjectionStorageBinding, 0)
+	for _, binding := range bindings {
+		if binding.EntityType != entityType {
+			continue
+		}
+		items = append(items, ProjectionStorageBinding{
+			Ref:          binding.Ref,
+			EntityType:   binding.EntityType,
+			Feature:      binding.Feature,
+			ConnectorRef: binding.ConnectorRef,
+			Locator:      cloneStringMap(binding.Locator),
+			Freshness:    binding.Freshness,
+			Consistency:  binding.Consistency,
+			Capabilities: safeStrings(binding.Capabilities),
+		})
+	}
+	sort.Slice(items, func(i, j int) bool { return items[i].Ref < items[j].Ref })
+	return items
+}
+
+func buildProjectionObjectViews(et schema.EntityTypeDef) []ProjectionObjectView {
+	items := make([]ProjectionObjectView, 0, len(et.ObjectViews))
+	for _, view := range et.ObjectViews {
+		items = append(items, ProjectionObjectView{
+			Name:         view.Name,
+			Features:     safeStrings(view.Features),
+			Audience:     view.Audience,
+			Completeness: view.Completeness,
+			Description:  view.Description,
+		})
+	}
+	sort.Slice(items, func(i, j int) bool { return items[i].Name < items[j].Name })
+	return items
+}
+
+func buildProjectionActions(actions []schema.ActionDef, entityType string) []ProjectionAction {
+	items := make([]ProjectionAction, 0)
+	for _, action := range actions {
+		if action.TargetEntity != entityType {
+			continue
+		}
+		items = append(items, ProjectionAction{
+			ID:          action.ID,
+			Name:        firstNonEmpty(action.Alias, action.Name, action.ID),
+			Description: action.Description,
+			Status:      action.Status,
+		})
+	}
+	sort.Slice(items, func(i, j int) bool { return items[i].ID < items[j].ID })
+	return items
+}
+
+func cloneStringMap(values map[string]string) map[string]string {
+	if len(values) == 0 {
+		return nil
+	}
+	copyValues := make(map[string]string, len(values))
+	for key, value := range values {
+		copyValues[key] = value
+	}
+	return copyValues
+}
+
+func sortedMappingKeys(values map[string]string) []string {
+	keys := make([]string, 0, len(values))
+	for key := range values {
+		keys = append(keys, key)
+	}
+	sort.Strings(keys)
+	return keys
+}
+
+func sortedPropertyKeys(values map[string]schema.PropertyDef) []string {
+	keys := make([]string, 0, len(values))
+	for key := range values {
+		keys = append(keys, key)
+	}
+	sort.Strings(keys)
+	return keys
 }
 
 // projScheduleFromBinding 从 binding descriptor 推导同步频率描述（无声明则空）。

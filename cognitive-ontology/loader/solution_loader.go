@@ -42,7 +42,18 @@ type solutionManifestDocument struct {
 			Contract string `yaml:"contract"`
 			Required bool   `yaml:"required"`
 		} `yaml:"domains"`
+		Components struct {
+			Skills []solutionComponentRef `yaml:"skills"`
+			MCPs   []solutionComponentRef `yaml:"mcps"`
+			Tools  []solutionComponentRef `yaml:"tools"`
+		} `yaml:"components"`
 	} `yaml:"spec"`
+}
+
+type solutionComponentRef struct {
+	Ref      string `yaml:"ref"`
+	Version  string `yaml:"version"`
+	Required *bool  `yaml:"required"`
 }
 
 type solutionLockDocument struct {
@@ -357,6 +368,9 @@ func LoadSolution(rootPath string) (*LoadedSolution, error) {
 		hash.Write([]byte(digest))
 		hash.Write([]byte{0})
 	}
+	if err := compileSolutionBusinessResources(model, &manifest); err != nil {
+		return nil, err
+	}
 	if err := validate(model); err != nil {
 		return nil, err
 	}
@@ -379,6 +393,63 @@ func LoadSolution(rootPath string) (*LoadedSolution, error) {
 		RootPath: root, SolutionID: manifest.Metadata.ID, Version: manifest.Metadata.Version, Model: model,
 		ContentHash: model.Source.ContentHash, Files: tracked,
 	}, nil
+}
+
+func compileSolutionBusinessResources(model *schema.OntologyModel, manifest *solutionManifestDocument) error {
+	if model == nil || manifest == nil {
+		return nil
+	}
+	status := schema.BusinessResourceStatusActive
+	switch manifest.Metadata.Status {
+	case "draft":
+		status = schema.BusinessResourceStatusDraft
+	case "deprecated":
+		status = schema.BusinessResourceStatusDeprecated
+	}
+	owner := fmt.Sprintf("solution://%s@%s", manifest.Metadata.ID, manifest.Metadata.Version)
+	groups := []struct {
+		resourceType string
+		scheme       string
+		items        []solutionComponentRef
+	}{
+		{resourceType: schema.BusinessResourceTypeSkill, scheme: "skill://", items: manifest.Spec.Components.Skills},
+		{resourceType: schema.BusinessResourceTypeMCP, scheme: "mcp://", items: manifest.Spec.Components.MCPs},
+		{resourceType: schema.BusinessResourceTypeTool, scheme: "tool://", items: manifest.Spec.Components.Tools},
+	}
+	seen := map[string]bool{}
+	for _, group := range groups {
+		for _, component := range group.items {
+			if component.Ref == "" || component.Version == "" {
+				return fmt.Errorf("solution component %s requires ref and version", group.resourceType)
+			}
+			if !strings.HasPrefix(component.Ref, group.scheme) {
+				return fmt.Errorf("solution component %q must use %s", component.Ref, group.scheme)
+			}
+			resourceRef := component.Ref
+			if !strings.Contains(strings.TrimPrefix(resourceRef, group.scheme), "@") {
+				resourceRef += "@" + component.Version
+			}
+			if seen[resourceRef] {
+				return fmt.Errorf("solution component resource_ref %q is duplicated", resourceRef)
+			}
+			seen[resourceRef] = true
+			required := true
+			if component.Required != nil {
+				required = *component.Required
+			}
+			name := strings.TrimPrefix(component.Ref, group.scheme)
+			model.BusinessResources = append(model.BusinessResources, schema.BusinessResourceDef{
+				ID:   fmt.Sprintf("solution-%s-%s", group.resourceType, strings.ReplaceAll(slugify(name), "_", "-")),
+				Name: name, Description: fmt.Sprintf("%s runtime component declared by solution %s@%s.", group.resourceType, manifest.Metadata.Name, manifest.Metadata.Version),
+				Type: group.resourceType, ResourceRef: resourceRef, Version: component.Version, Status: status,
+				LifecycleStage: schema.BusinessResourceStageSupply, OwnerRef: owner,
+				Access:            schema.BusinessResourceAccessDef{Mode: schema.BusinessResourceAccessInternal},
+				ImplementationRef: resourceRef,
+				Metadata:          map[string]string{"solution_id": manifest.Metadata.ID, "required": fmt.Sprint(required)},
+			})
+		}
+	}
+	return nil
 }
 
 func validateSolutionHeader(manifest *solutionManifestDocument, lock *solutionLockDocument) error {
@@ -457,7 +528,10 @@ func compileSolutionDomain(model *schema.OntologyModel, domainKey string, assets
 			}
 			for _, relation := range catalog.Spec.Definitions {
 				binding := relationBindings[relation.ID]
-				alias := firstNonEmptySolution(binding.Alias, relation.Name, relation.ID)
+				alias := firstNonEmptySolution(binding.Alias, relation.Name)
+				if alias == "" {
+					return fmt.Errorf("%s: relation %q lacks a display name", asset.Path, relation.ID)
+				}
 				description := relation.Semantics
 				if len(relation.RelationTypes) > 0 {
 					description += "；允许语义：" + strings.Join(relation.RelationTypes, "、")

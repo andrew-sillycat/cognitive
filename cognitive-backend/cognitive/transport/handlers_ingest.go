@@ -90,7 +90,7 @@ func (s *server) handleIngestBackfills(w http.ResponseWriter, r *http.Request, p
 	if len(parts) == 0 || parts[0] == "" {
 		switch r.Method {
 		case http.MethodGet:
-			items, err := s.deps.Ingest.ListPipelineBackfills(r.Context(), OrgID(r.Context()))
+			items, err := s.deps.Ingest.ListPipelineBackfills(r.Context(), TenantID(r.Context()))
 			writeIngestResponse(w, map[string]any{"items": items, "total": len(items)}, err)
 		case http.MethodPost:
 			var request cognitive.CreatePipelineBackfillRequest
@@ -98,7 +98,7 @@ func (s *server) handleIngestBackfills(w http.ResponseWriter, r *http.Request, p
 				http.Error(w, "invalid json: "+err.Error(), http.StatusBadRequest)
 				return
 			}
-			result, err := s.deps.Ingest.CreatePipelineBackfill(r.Context(), request, UserID(r.Context()), OrgID(r.Context()))
+			result, err := s.deps.Ingest.CreatePipelineBackfill(r.Context(), request, UserID(r.Context()), TenantID(r.Context()))
 			writeIngestResponse(w, result, err)
 		default:
 			http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
@@ -109,16 +109,16 @@ func (s *server) handleIngestBackfills(w http.ResponseWriter, r *http.Request, p
 	id := parts[0]
 	switch {
 	case len(parts) == 1 && r.Method == http.MethodGet:
-		result, err := s.deps.Ingest.GetPipelineBackfill(r.Context(), id, OrgID(r.Context()))
+		result, err := s.deps.Ingest.GetPipelineBackfill(r.Context(), id, TenantID(r.Context()))
 		writeIngestResponse(w, result, err)
 	case len(parts) == 2 && parts[1] == "advance" && r.Method == http.MethodPost:
-		result, err := s.deps.Ingest.AdvancePipelineBackfill(r.Context(), id, UserID(r.Context()), OrgID(r.Context()))
+		result, err := s.deps.Ingest.AdvancePipelineBackfill(r.Context(), id, UserID(r.Context()), TenantID(r.Context()))
 		writeIngestResponse(w, result, err)
 	case len(parts) == 2 && parts[1] == "cancel" && r.Method == http.MethodPost:
-		result, err := s.deps.Ingest.CancelPipelineBackfill(r.Context(), id, OrgID(r.Context()))
+		result, err := s.deps.Ingest.CancelPipelineBackfill(r.Context(), id, TenantID(r.Context()))
 		writeIngestResponse(w, result, err)
 	case len(parts) == 4 && parts[1] == "items" && parts[3] == "retry" && r.Method == http.MethodPost:
-		result, err := s.deps.Ingest.RetryPipelineBackfillItem(r.Context(), id, parts[2], UserID(r.Context()), OrgID(r.Context()))
+		result, err := s.deps.Ingest.RetryPipelineBackfillItem(r.Context(), id, parts[2], UserID(r.Context()), TenantID(r.Context()))
 		writeIngestResponse(w, result, err)
 	case len(parts) == 4 && parts[1] == "items" && parts[3] == "reuse-design" && r.Method == http.MethodPost:
 		var request cognitive.ReusePipelineBackfillDesignRequest
@@ -126,7 +126,7 @@ func (s *server) handleIngestBackfills(w http.ResponseWriter, r *http.Request, p
 			http.Error(w, "invalid json: "+err.Error(), http.StatusBadRequest)
 			return
 		}
-		result, err := s.deps.Ingest.ReusePipelineBackfillDesign(r.Context(), id, parts[2], request, UserID(r.Context()), OrgID(r.Context()))
+		result, err := s.deps.Ingest.ReusePipelineBackfillDesign(r.Context(), id, parts[2], request, UserID(r.Context()), TenantID(r.Context()))
 		writeIngestResponse(w, result, err)
 	default:
 		http.NotFound(w, r)
@@ -138,7 +138,7 @@ func (s *server) handleIngestTasks(w http.ResponseWriter, r *http.Request, parts
 	if len(parts) == 0 || parts[0] == "" {
 		switch r.Method {
 		case http.MethodGet:
-			result, err := s.deps.Ingest.ListTasks(r.Context(), OrgID(r.Context()))
+			result, err := s.deps.Ingest.ListTasks(r.Context(), TenantID(r.Context()))
 			// 前端契约键为 items（见 KnowledgeIntoGraphTaskListContract）。
 			writeIngestResponse(w, map[string]any{"items": result, "total": len(result)}, err)
 		case http.MethodPost:
@@ -147,7 +147,7 @@ func (s *server) handleIngestTasks(w http.ResponseWriter, r *http.Request, parts
 				http.Error(w, "invalid json: "+err.Error(), http.StatusBadRequest)
 				return
 			}
-			req.TenantID = OrgID(r.Context())
+			req.TenantID = TenantID(r.Context())
 			if req.Owner == "" {
 				req.Owner = UserID(r.Context())
 			}
@@ -160,7 +160,7 @@ func (s *server) handleIngestTasks(w http.ResponseWriter, r *http.Request, parts
 	}
 
 	id := parts[0]
-	if _, err := s.deps.Ingest.RequireTaskTenant(r.Context(), id, OrgID(r.Context())); err != nil {
+	if _, err := s.deps.Ingest.RequireTaskTenant(r.Context(), id, TenantID(r.Context())); err != nil {
 		writeIngestResponse(w, nil, err)
 		return
 	}
@@ -252,7 +252,7 @@ func (s *server) handleIngestTasks(w http.ResponseWriter, r *http.Request, parts
 			http.Error(w, "invalid json: "+err.Error(), http.StatusBadRequest)
 			return
 		}
-		run, err := s.deps.Ingest.StartPipelineProductionRun(r.Context(), id, req, UserID(r.Context()), OrgID(r.Context()))
+		run, err := s.deps.Ingest.StartPipelineProductionRun(r.Context(), id, req, UserID(r.Context()), TenantID(r.Context()))
 		writeIngestResponse(w, run, err)
 	case sub == "pipeline" && len(parts) == 4 && parts[2] == "runs" && r.Method == http.MethodGet:
 		run, err := s.deps.Ingest.GetPipelineProductionRun(r.Context(), parts[3])
@@ -262,7 +262,7 @@ func (s *server) handleIngestTasks(w http.ResponseWriter, r *http.Request, parts
 		}
 		writeIngestResponse(w, run, err)
 	case sub == "pipeline" && len(parts) == 5 && parts[2] == "runs" && parts[4] == "review" && r.Method == http.MethodGet:
-		review, err := s.deps.Ingest.GetPipelineRunReview(r.Context(), id, parts[3], OrgID(r.Context()))
+		review, err := s.deps.Ingest.GetPipelineRunReview(r.Context(), id, parts[3], TenantID(r.Context()))
 		writeIngestResponse(w, review, err)
 	case sub == "pipeline" && len(parts) == 6 && parts[2] == "runs" && parts[4] == "review" && parts[5] == "candidates" && r.Method == http.MethodPost:
 		var req cognitive.DecidePipelineCandidatesRequest
@@ -270,7 +270,7 @@ func (s *server) handleIngestTasks(w http.ResponseWriter, r *http.Request, parts
 			http.Error(w, "invalid json: "+err.Error(), http.StatusBadRequest)
 			return
 		}
-		review, err := s.deps.Ingest.DecidePipelineRunCandidates(r.Context(), id, parts[3], OrgID(r.Context()), UserID(r.Context()), req)
+		review, err := s.deps.Ingest.DecidePipelineRunCandidates(r.Context(), id, parts[3], TenantID(r.Context()), UserID(r.Context()), req)
 		writeIngestResponse(w, review, err)
 	case sub == "pipeline" && len(parts) == 7 && parts[2] == "runs" && parts[4] == "review" && parts[5] == "candidates" && r.Method == http.MethodPost:
 		var req cognitive.DecidePipelineCandidateRequest
@@ -278,7 +278,7 @@ func (s *server) handleIngestTasks(w http.ResponseWriter, r *http.Request, parts
 			http.Error(w, "invalid json: "+err.Error(), http.StatusBadRequest)
 			return
 		}
-		review, err := s.deps.Ingest.DecidePipelineRunCandidate(r.Context(), id, parts[3], parts[6], OrgID(r.Context()), UserID(r.Context()), req)
+		review, err := s.deps.Ingest.DecidePipelineRunCandidate(r.Context(), id, parts[3], parts[6], TenantID(r.Context()), UserID(r.Context()), req)
 		writeIngestResponse(w, review, err)
 	case sub == "pipeline" && len(parts) == 5 && parts[2] == "runs" && parts[4] == "resume" && r.Method == http.MethodPost:
 		var req cognitive.ResumePipelineProductionRunRequest
@@ -286,7 +286,7 @@ func (s *server) handleIngestTasks(w http.ResponseWriter, r *http.Request, parts
 			http.Error(w, "invalid json: "+err.Error(), http.StatusBadRequest)
 			return
 		}
-		run, err := s.deps.Ingest.ResumePipelineProductionRun(r.Context(), id, parts[3], req, UserID(r.Context()), OrgID(r.Context()))
+		run, err := s.deps.Ingest.ResumePipelineProductionRun(r.Context(), id, parts[3], req, UserID(r.Context()), TenantID(r.Context()))
 		writeIngestResponse(w, run, err)
 	case sub == "runs" && r.Method == http.MethodGet:
 		runs, err := s.deps.Ingest.ListPipelineRuns(r.Context(), id)

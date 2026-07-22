@@ -24,6 +24,7 @@ import (
 	"gopkg.in/yaml.v3"
 
 	"dintal.io/harvest/cognitive"
+	"dintal.io/harvest/cognitive/authn"
 	datasupplyinfra "dintal.io/harvest/cognitive/datasupply/infrastructure"
 	"dintal.io/harvest/cognitive/km"
 	"dintal.io/harvest/cognitive/mcp"
@@ -179,6 +180,7 @@ func main() {
 	// LiveSnapshot 是可热换的 SnapshotProvider：T-025 换包经 SetModel 原子提交，
 	// 全域依赖 CurrentModel() 的认知服务下次请求即见新模型（红线 2）。
 	snap := cognitive.NewLiveSnapshot(model)
+	resourceRuntimeRegistry := cognitive.NewRuntimeBusinessResourceRegistry()
 	oagClient := cognitive.ServiceOAGClient{Service: oagService}
 
 	reasoningOAG := reasoning.ServiceOAGClient{Service: oagService}
@@ -278,6 +280,7 @@ func main() {
 			log.Printf("SOP discovery Skill handler registered")
 		}
 	}
+	registerSkillBusinessResources(resourceRuntimeRegistry, skillEngine)
 
 	// Logic 求值器（本体函数）：让 skill 的 logic_eval 步骤落到本体 Logic 的确定性求值。
 	logicEvaluator := cognitive.NewLogicEvaluatorAdapter(cognitive.NewLogicDryRunService(snap, chatClient))
@@ -431,6 +434,16 @@ func main() {
 		dataSupplyStore = mysqlDS
 	}
 	dataSupplyService := cognitive.NewDataSupplyService(dataSupplyStore, snap, bindingStore)
+	businessResourceService := cognitive.NewBusinessResourceService(dataSupplyStore, snap, resourceRuntimeRegistry)
+	classificationStore, err := cognitive.NewSQLGovernanceClassificationStore(ctx, db, backend.kind())
+	if err != nil {
+		log.Printf("warning: governance classification store init failed, falling back to in-memory: %v", err)
+		governanceProjection.WithClassificationStore(cognitive.NewMemGovernanceClassificationStore())
+	} else {
+		governanceProjection.WithClassificationStore(classificationStore)
+	}
+	governanceProjection.WithDataSupply(dataSupplyStore)
+	registerHTTPBusinessResource(resourceRuntimeRegistry, model.Version)
 
 	// 源域术语库 (Glossary, T-029)：术语可写落库(SQLite/MySQL 各一套，SQLite 不软禁用)，
 	// 字典从模型包派生(只读)。store 构造失败不致命，降级 mem 保进程可启动。
@@ -598,9 +611,11 @@ func main() {
 		}
 		adapter.WithArtifactStore(pipelineArtifactStore)
 	}
-	ingestService.WithPipelineRuntimeAdapters(pipeline.ChainRuntimeAdapterRegistries(pipelineRuntime, documentRuntime, kmRegistry)).
+	pipelineRuntimeRegistry := pipeline.ChainRuntimeAdapterRegistries(pipelineRuntime, documentRuntime, kmRegistry)
+	ingestService.WithPipelineRuntimeAdapters(pipelineRuntimeRegistry).
 		WithPipelineSampleExecutors(cognitive.NewDocumentPipelineSampleExecutors(documentParser, documentOCR, documentExtractor)).
 		WithPipelineArtifactStore(pipelineArtifactStore)
+	registerOperatorBusinessResources(resourceRuntimeRegistry, operatorRegistry, pipelineRuntimeRegistry)
 	if recovered, err := ingestService.RecoverPipelineProductionRuns(ctx); err != nil {
 		log.Fatalf("cognitive-server: recover pipeline production runs: %v", err)
 	} else if recovered > 0 {
@@ -663,6 +678,7 @@ func main() {
 		Cards:              cardService,
 		Drafting:           draftingService,
 		DataSupply:         dataSupplyService,
+		BusinessResource:   businessResourceService,
 		SourceGlossary:     sourceGlossaryService,
 		Asset:              assetService,
 		CapEngine:          capEngine,
@@ -680,16 +696,18 @@ func main() {
 	})
 
 	mux := http.NewServeMux()
+	mux.Handle("/api/auth/me", authn.MeHandler())
 	mux.Handle("/api/", cognitiveHandler)
 
 	// MCP Server：把本体能力暴露为 MCP（Claw 等 MCP host 接入）。
 	// 见 architecture/30-interface/mcp/。
 	//
-	// 认证现实（2026-06-30 核实）：栈里无 keycloak、无多租户身份；claw 用单个静态
-	// 共享 bearer 与下游通信。故用 StaticTokenVerifier：bearer 匹配配置 secret 才放行，
+	// MCP 暂用单个静态共享 bearer 与下游通信。浏览器 API 已接 OIDC，但 Agent 仍应
+	// 作为独立主体申请受限委托后再切换到 Keycloak service account/token exchange。
+	// 当前用 StaticTokenVerifier：bearer 匹配配置 secret 才放行，
 	// tenant 来自部署配置（HARVEST_MCP_TENANT），绝不取自请求参数（AUTH-2）。
 	// secret/tenant 任一未配 → fail-closed，/mcp 拒一切（AUTH-4）。绝无匿名/dev 绕过。
-	// 将来上 keycloak/带 tenant 的 JWT，换一个 TokenVerifier 实现即可。
+	// 后续给 Agent 上带 tenant 的 JWT 时，替换 TokenVerifier 实现即可。
 	mcpVerifier := mcp.NewStaticTokenVerifier(
 		os.Getenv(envMCPSecret),
 		os.Getenv(envMCPTenant),
@@ -712,6 +730,10 @@ func main() {
 		mcpServer.Registry().ReplaceDynamic(logicTools, logicHandlers)
 		log.Printf("MCP logic tools registered: %d", len(logicTools))
 	}
+	registerMCPBusinessResources(
+		resourceRuntimeRegistry, mcpServer, "harvest-mcp", "0.1",
+		os.Getenv(envMCPSecret) != "" && os.Getenv(envMCPTenant) != "",
+	)
 	mux.Handle("/mcp", mcpServer)
 
 	// 作业中心（T-028）+ 文件目录采集器：自底向上四块地基的装配。
@@ -749,10 +771,53 @@ func main() {
 	// 前端展示契约投影（/api/harvest/collector/:id/{header,dashboard,files,config}）。
 	collector.NewPresentationHandler(collectorSvc, collectorStore).Routes(mux)
 
-	// 采集调度（前端 harvestSchedule.api.ts 对接）：封装 jobcenter + 补前端契约的丰富字段。
-	// DataSourceInfoProvider 暂用桩实现（host/src_type/src_cat 待补真实数据源元信息）。
-	scheduleStore := harvestschedule.NewMemScheduleStore()
-	scheduleSvc := harvestschedule.NewService(scheduleStore, jobCenter, jobStore, harvestschedule.NoopDataSourceInfoProvider{}, jobIDGen)
+	// 采集调度（前端 harvestSchedule.api.ts 对接）：使用持久化计划和数据源注册表的真实对象范围。
+	var scheduleStore harvestschedule.ScheduleStore
+	if sqlStore, err := harvestschedule.NewSQLScheduleStore(ctx, db); err != nil {
+		log.Printf("warning: harvest schedule store init failed, falling back to memory: %v", err)
+		scheduleStore = harvestschedule.NewMemScheduleStore()
+	} else {
+		scheduleStore = sqlStore
+	}
+	scheduleSvc := harvestschedule.NewService(scheduleStore, jobCenter, jobStore, dataSupplyScheduleInfoProvider{store: dataSupplyStore}, jobIDGen)
+	// source_profile is the durable classification-image executor used by
+	// harvest schedules. It reads the same real source registry as the HTTP
+	// endpoint and returns the persisted run id in the job envelope.
+	if err := jobCenter.RegisterType(jobcenter.JobTypeDescriptor{
+		JobType: string(harvestschedule.TaskTypeSourceProfile), DisplayName: "来源分类画像", OwnerModule: "cognitive-governance",
+		ScheduleModes: []jobcenter.ScheduleMode{jobcenter.ModeCron, jobcenter.ModeOnce, jobcenter.ModeTriggered},
+		Metrics:       []string{"cards_total", "tables", "files"},
+	}, func(execCtx context.Context, params map[string]any) (jobcenter.ExecResult, error) {
+		sourceIDs := []string{}
+		if sourceID, ok := params["src_id"].(string); ok && sourceID != "" {
+			sourceIDs = []string{sourceID}
+		}
+		run, runErr := governanceProjection.RunClassification(execCtx, cognitive.GovernanceClassificationRunRequest{SourceIDs: sourceIDs})
+		if runErr != nil {
+			return jobcenter.ExecResult{}, runErr
+		}
+		tables, files := 0, 0
+		for _, card := range run.Cards {
+			if card.SrcType == "file" || card.SrcType == "upload" {
+				files++
+			} else {
+				tables++
+			}
+		}
+		return jobcenter.ExecResult{
+			Metrics:   map[string]any{"cards_total": len(run.Cards), "tables": tables, "files": files},
+			Artifacts: []string{"governance-classification-run:" + run.ID}, ProvenanceRef: "governance:" + run.ID,
+		}, nil
+	}); err != nil {
+		log.Printf("governance: register source_profile job failed: %v", err)
+	}
+	cronRunner := harvestschedule.NewCronRunner(scheduleSvc)
+	scheduleSvc.WithCronRunner(cronRunner)
+	if err := scheduleSvc.Restore(ctx); err != nil {
+		log.Printf("warning: restore harvest schedules: %v", err)
+	}
+	cronRunner.Start()
+	defer cronRunner.Stop()
 	harvestschedule.NewHandler(scheduleSvc, jobIDGen).Routes(mux)
 
 	mux.HandleFunc("/healthz", func(w http.ResponseWriter, r *http.Request) {
@@ -763,8 +828,12 @@ func main() {
 		fmt.Fprintln(w, "ok")
 	})
 
-	httpSrv := &http.Server{Addr: *addr, Handler: mux}
-	log.Printf("业务版图工作台: http://%s/  (model_pack=%s@%s, mysql=%s)", displayAddr(*addr), model.Domain, model.Version, redactDSN(*dsn))
+	serverHandler, authMode, err := configureAPIAuthentication(ctx, mux)
+	if err != nil {
+		log.Fatalf("cognitive-server: configure API authentication: %v", err)
+	}
+	httpSrv := &http.Server{Addr: *addr, Handler: serverHandler}
+	log.Printf("业务版图工作台: http://%s/  (model_pack=%s@%s, mysql=%s, auth=%s)", displayAddr(*addr), model.Domain, model.Version, redactDSN(*dsn), authMode)
 	if err := httpSrv.ListenAndServe(); err != nil && err != http.ErrServerClosed {
 		log.Fatalf("cognitive-server: %v", err)
 	}

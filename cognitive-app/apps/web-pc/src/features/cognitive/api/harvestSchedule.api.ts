@@ -1,5 +1,6 @@
 import type { BackendResult } from '../types'
 import { BackendStateEnum } from '../types'
+import { cognitiveFetch } from './cognitiveFetch'
 
 // 采集调度。契约前缀：/api/harvest/schedule/* 与 /api/harvest/schedules。
 // per-source 声明式线性链（采集→画像→入分类），不画 DAG。
@@ -10,7 +11,7 @@ const SCHEDULES_BASE = '/api/harvest/schedules'
 // 后端未实现路径回退 SPA index.html（200 + text/html），显式检测非 JSON 映射为 Gap。
 async function requestJson<T>(path: string): Promise<BackendResult<T>> {
   try {
-    const response = await fetch(path, { headers: { Accept: 'application/json' } })
+    const response = await cognitiveFetch(path, { headers: { Accept: 'application/json' } })
     if (response.status === 204) return { state: BackendStateEnum.Empty, data: null, message: 'empty response', status: response.status }
     if (response.status === 403) return { state: BackendStateEnum.Forbidden, data: null, message: 'no permission', status: response.status }
     if (response.status === 404 || response.status === 501) return { state: BackendStateEnum.Gap, data: null, message: `${path} is not implemented`, status: response.status }
@@ -28,7 +29,7 @@ async function requestJson<T>(path: string): Promise<BackendResult<T>> {
 
 async function postJson<T>(path: string, body: unknown): Promise<BackendResult<T>> {
   try {
-    const response = await fetch(path, {
+    const response = await cognitiveFetch(path, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify(body)

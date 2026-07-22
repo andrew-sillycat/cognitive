@@ -8,14 +8,14 @@ import (
 	"dintal.io/harvest/cognitive"
 )
 
-// GET /api/cognitive/scenarios?tenant_id=...
+// GET /api/cognitive/scenarios
 func (s *server) handleCognitiveScenarios(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet {
 		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
 		return
 	}
 	view, err := s.deps.Analysis.ListScenarios(r.Context(), cognitive.ListScenariosRequest{
-		TenantID:   firstQuery(r, "tenant_id", "default"),
+		TenantID:   TenantID(r.Context()),
 		Status:     firstQuery(r, "status", "active"),
 		TimeWindow: r.URL.Query().Get("time_window"),
 		Limit:      atoiDefault(r.URL.Query().Get("limit"), 50),
@@ -41,14 +41,14 @@ func (s *server) handleCognitiveScenarioDetail(w http.ResponseWriter, r *http.Re
 		return
 	}
 	view, err := s.deps.Analysis.GetScenarioDetail(r.Context(), cognitive.GetScenarioDetailRequest{
-		TenantID:   firstQuery(r, "tenant_id", "default"),
+		TenantID:   TenantID(r.Context()),
 		ScenarioID: parts[0],
 		TimeWindow: r.URL.Query().Get("time_window"),
 	})
 	writeCognitiveResponse(w, view, err)
 }
 
-// GET /api/cognitive/platform-capabilities?tenant_id=...
+// GET /api/cognitive/platform-capabilities
 // 业务能力清单：把 OAG 查询面投影成"平台能干什么"，并对运行时实测可用性。
 func (s *server) handleCognitivePlatformCapabilities(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet {
@@ -56,7 +56,7 @@ func (s *server) handleCognitivePlatformCapabilities(w http.ResponseWriter, r *h
 		return
 	}
 	view, err := s.deps.Analysis.GetPlatformCapabilities(r.Context(), cognitive.GetPlatformCapabilitiesRequest{
-		TenantID: firstQuery(r, "tenant_id", "default"),
+		TenantID: TenantID(r.Context()),
 	})
 	writeCognitiveResponse(w, view, err)
 }
@@ -86,7 +86,7 @@ func (s *server) handleCognitiveCapability(w http.ResponseWriter, r *http.Reques
 		return
 	}
 	view, err := s.deps.Analysis.GetCapabilityHealth(r.Context(), cognitive.GetCapabilityHealthRequest{
-		TenantID:     firstQuery(r, "tenant_id", "default"),
+		TenantID:     TenantID(r.Context()),
 		CapabilityID: parts[0],
 	})
 	writeCognitiveResponse(w, view, err)
@@ -136,7 +136,7 @@ func (s *server) handleCognitiveEntity(w http.ResponseWriter, r *http.Request) {
 	entityType, entityID := parts[0], parts[1]
 	if len(parts) == 2 {
 		view, err := s.deps.Analysis.GetEntityDetail(r.Context(), cognitive.GetEntityDetailRequest{
-			TenantID:   firstQuery(r, "tenant_id", "default"),
+			TenantID:   TenantID(r.Context()),
 			EntityType: entityType,
 			EntityID:   entityID,
 			ContextID:  r.URL.Query().Get("context_id"),
@@ -147,7 +147,7 @@ func (s *server) handleCognitiveEntity(w http.ResponseWriter, r *http.Request) {
 	switch parts[2] {
 	case "neighborhood":
 		view, err := s.deps.Analysis.GetEntityNeighborhood(r.Context(), cognitive.GetEntityNeighborhoodRequest{
-			TenantID:       firstQuery(r, "tenant_id", "default"),
+			TenantID:       TenantID(r.Context()),
 			EntityType:     entityType,
 			EntityID:       entityID,
 			Depth:          atoiDefault(r.URL.Query().Get("depth"), 1),
@@ -158,7 +158,7 @@ func (s *server) handleCognitiveEntity(w http.ResponseWriter, r *http.Request) {
 		writeCognitiveResponse(w, view, err)
 	case "evidence":
 		view, err := s.deps.Analysis.GetEntityEvidence(r.Context(), cognitive.GetEntityEvidenceRequest{
-			TenantID:   firstQuery(r, "tenant_id", "default"),
+			TenantID:   TenantID(r.Context()),
 			EntityType: entityType,
 			EntityID:   entityID,
 			Limit:      atoiDefault(r.URL.Query().Get("limit"), 20),

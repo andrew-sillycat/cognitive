@@ -26,6 +26,9 @@ const logger = createLogger('I18n')
  */
 const STORAGE_KEY = 'locale-language'
 
+/** Language preference storage must never block the application bootstrap. */
+const STORAGE_READ_TIMEOUT_MS = 1000
+
 /**
  * 支持的语言列表
  */
@@ -41,6 +44,24 @@ export type SupportedLocale = (typeof SUPPORTED_LOCALES)[number]
  */
 const currentLocale = ref<SupportedLocale>('zh-CN')
 const isInitialized = ref(false)
+
+async function readStoredLocale(): Promise<SupportedLocale | null> {
+  let timeoutId: ReturnType<typeof setTimeout> | undefined
+
+  try {
+    return await Promise.race([
+      storage.getItem<SupportedLocale>(STORAGE_KEY),
+      new Promise<null>(resolve => {
+        timeoutId = setTimeout(() => {
+          logger.warn('Locale storage read timed out; falling back to the system locale')
+          resolve(null)
+        }, STORAGE_READ_TIMEOUT_MS)
+      })
+    ])
+  } finally {
+    if (timeoutId) clearTimeout(timeoutId)
+  }
+}
 
 /**
  * 语言管理 Composable
@@ -131,7 +152,7 @@ export function useLanguage() {
 
     try {
       // 1. 尝试从 Storage 加载用户配置
-      const stored = await storage.getItem<SupportedLocale>(STORAGE_KEY)
+      const stored = await readStoredLocale()
 
       if (stored && SUPPORTED_LOCALES.includes(stored)) {
         currentLocale.value = stored

@@ -18,10 +18,12 @@ import (
 // 复用 EntityWorkbench 的同源依赖（snapshot/overlays/binding），不重建、不旁路写库。
 // 写入口在 EntityWorkbenchService.PatchCognition（overlay 层），本投影只读。
 type GovernanceProjectionService struct {
-	snapshot SnapshotProvider
-	store    MappingStore
-	overlays CognitionOverlayStore
-	chat     BizRecommendChat // 可选：字段中文名 AI 推荐用，nil 时推荐返回空态（不伪造）
+	snapshot            SnapshotProvider
+	store               MappingStore
+	overlays            CognitionOverlayStore
+	chat                BizRecommendChat // 可选：字段中文名 AI 推荐用，nil 时推荐返回空态（不伪造）
+	dataSupply          DataSupplyStore
+	classificationStore GovernanceClassificationStore
 
 	// 内存存（本轮）：指标决策 + 修正回流。持久化随指标平台/回流管线落地再替换。
 	mu              sync.Mutex
@@ -36,9 +38,10 @@ func NewGovernanceProjectionService(
 	overlays CognitionOverlayStore,
 ) *GovernanceProjectionService {
 	return &GovernanceProjectionService{
-		snapshot: snapshot,
-		store:    store,
-		overlays: overlays,
+		snapshot:            snapshot,
+		store:               store,
+		overlays:            overlays,
+		classificationStore: NewMemGovernanceClassificationStore(),
 	}
 }
 

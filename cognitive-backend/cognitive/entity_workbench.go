@@ -177,10 +177,7 @@ func (s *EntityWorkbenchService) ListRelations(ctx context.Context, entityType s
 		if r.TargetEntity == entityType && r.SourceEntity != entityType {
 			dir = "incoming"
 		}
-		mode := "declared"
-		if r.Discovery.Mode != "" && r.Discovery.Mode != "declared" {
-			mode = "learned"
-		}
+		mode := relationDiscoveryMode(r)
 
 		// B-06: 扩展字段
 		joinKey := buildJoinKey(r)
@@ -204,8 +201,7 @@ func (s *EntityWorkbenchService) ListRelations(ctx context.Context, entityType s
 			AIUsage:            "",
 			DataEvidence:       "",
 			DiscoveryMode:      mode,
-			Coverage:           "100%",
-			CoverageDetail:     "",
+			DiscoveryModeLabel: discoveryModeLabel(mode),
 			Frequency:          "",
 			PendingReview:      mode == "learned",
 			RelationProperties: relProps,

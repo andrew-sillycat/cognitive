@@ -9,6 +9,7 @@ metadata:
 spec:
   definitions:
     - id: data-standard-refines-term
+      name: 数据标准细化业务术语
       from: data-standard
       to: business-term
       cardinality: many_to_one
@@ -18,6 +19,7 @@ spec:
         - 每个数据标准必须绑定且只绑定一个术语
 
     - id: data-standard-uses-codeset
+      name: 数据标准使用码表
       from: data-standard
       to: code-set
       cardinality: many_to_one
@@ -27,6 +29,7 @@ spec:
         - 仅当 value_domain_type 为 codeset 时存在该关系
 
     - id: code-set-has-item
+      name: 码表包含码值项
       from: code-set
       to: code-set-item
       cardinality: one_to_many
@@ -34,6 +37,7 @@ spec:
       semantics: 码表由不可变的码值项组成。
 
     - id: data-standard-binds-attribute
+      name: 数据标准约束对象属性
       from: data-standard
       to: object-attribute
       cardinality: many_to_many
@@ -41,6 +45,7 @@ spec:
       semantics: 数据标准约束对象属性的类型、值域与口径；多个对象属性可引用同一数据标准以保证一致。
 
     - id: term-relates-to-term
+      name: 业务术语关联业务术语
       from: business-term
       to: business-term
       cardinality: many_to_many

@@ -2,11 +2,72 @@ package cognitive
 
 import (
 	"context"
+	"encoding/json"
 	"reflect"
+	"strings"
 	"testing"
 
 	"dintal.io/ontology/schema"
 )
+
+func TestBusinessMapRelationsProjectChineseLabelsWithoutFakeCoverage(t *testing.T) {
+	model := &schema.OntologyModel{
+		EntityTypes: map[string]schema.EntityTypeDef{
+			"analysis-claim":       {Alias: "分析主张"},
+			"any-business-subject": {Alias: "经济观察主体"},
+		},
+		Relations: []schema.RelationDef{{
+			Type:         "claim-explains-subject",
+			Alias:        "分析主张解释观察主体",
+			SourceEntity: "analysis-claim",
+			TargetEntity: "any-business-subject",
+			Cardinality:  "many_to_many",
+			Discovery:    schema.RelationDiscovery{Mode: "explicit"},
+		}},
+	}
+
+	svc := NewBusinessMapService(staticSnapshot{model: model}, nil, nil)
+	list, err := svc.ListRelations(context.Background(), ListRelationsParams{})
+	if err != nil {
+		t.Fatalf("list relations: %v", err)
+	}
+	if list.Total != 1 {
+		t.Fatalf("total = %d, items = %#v", list.Total, list.Items)
+	}
+	item := list.Items[0]
+	if item.Name != "分析主张解释观察主体" || item.Source != "分析主张" || item.Target != "经济观察主体" {
+		t.Fatalf("Chinese relation projection mismatch: %#v", item)
+	}
+	if item.DiscoveryMode != "declared" || item.DiscoveryModeLabel != "显式声明" {
+		t.Fatalf("discovery projection mismatch: %#v", item)
+	}
+	payload, err := json.Marshal(item)
+	if err != nil {
+		t.Fatalf("marshal relation: %v", err)
+	}
+	if strings.Contains(string(payload), "coverage") {
+		t.Fatalf("relation response must not expose unvalidated coverage: %s", payload)
+	}
+
+	summary, err := svc.GetSummary(context.Background())
+	if err != nil {
+		t.Fatalf("get summary: %v", err)
+	}
+	for _, card := range summary.Cards {
+		if card.Key != "relations" {
+			continue
+		}
+		payload, err = json.Marshal(card)
+		if err != nil {
+			t.Fatalf("marshal relation summary: %v", err)
+		}
+		if strings.Contains(string(payload), "coverage") || strings.Contains(string(payload), "gap_label") {
+			t.Fatalf("relation summary must not expose an unvalidated metric: %s", payload)
+		}
+		return
+	}
+	t.Fatalf("relation summary card is missing")
+}
 
 func TestBusinessMapEntitiesProjectLifecycleCapabilitiesAndSourceLabels(t *testing.T) {
 	model := &schema.OntologyModel{

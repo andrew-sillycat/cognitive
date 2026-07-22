@@ -20,6 +20,6 @@ export const cognitiveSections: CognitiveSectionItem[] = [
   { key: CognitiveSectionEnum.Home, routeName: 'CognitiveHome', label: () => t('cognitive.nav.home') },
   { key: CognitiveSectionEnum.BusinessMap, routeName: 'CognitiveBusinessMap', label: () => t('cognitive.nav.businessMap') },
   { key: CognitiveSectionEnum.Scenarios, routeName: 'CognitiveBusinessScenarios', label: () => t('cognitive.nav.scenarios') },
-  { key: CognitiveSectionEnum.Metamodel, routeName: 'CognitiveMetamodel', label: () => t('cognitive.nav.metamodel') },
+  { key: CognitiveSectionEnum.Metamodel, routeName: 'CognitiveDataSourceAccess', label: () => t('cognitive.nav.shell.dataSourceAccess') },
   { key: CognitiveSectionEnum.Lineage, routeName: 'CognitiveLineage', label: () => t('cognitive.nav.lineage') }
 ]

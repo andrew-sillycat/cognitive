@@ -91,39 +91,34 @@ type GovernanceGap struct {
 
 // GovernanceClassifyReportResponse 总览日报（统计 + 库表卡片 + 文件源卡片）。
 type GovernanceClassifyReportResponse struct {
-	Stats      GovernanceClassifyStats  `json:"stats"`
-	TableCards []GovernanceClassifyCard `json:"table_cards"`
-	FileCards  []GovernanceClassifyCard `json:"file_cards"`
-	Gap        *GovernanceGap           `json:"gap,omitempty"`
+	RunID            string                   `json:"run_id,omitempty"`
+	Algorithm        string                   `json:"algorithm,omitempty"`
+	AlgorithmVersion string                   `json:"algorithm_version,omitempty"`
+	CompletedAt      *time.Time               `json:"completed_at,omitempty"`
+	Stats            GovernanceClassifyStats  `json:"stats"`
+	TableCards       []GovernanceClassifyCard `json:"table_cards"`
+	FileCards        []GovernanceClassifyCard `json:"file_cards"`
+	Gap              *GovernanceGap           `json:"gap,omitempty"`
 }
 
-// GovernanceClassifyCard 分类卡片（库表源/文件源）。分类日报管线接入后填充。
+// GovernanceClassifyCard is one source object and its reproducible evidence.
 type GovernanceClassifyCard struct {
-	Src            string `json:"src"`
-	SrcType        string `json:"src_type"`
-	Name           string `json:"name"`
-	Classification string `json:"classification"`
-	Status         string `json:"status"`
+	ID             string   `json:"id"`
+	SourceID       string   `json:"source_id"`
+	Src            string   `json:"src"`
+	SrcType        string   `json:"src_type"`
+	Name           string   `json:"name"`
+	Classification string   `json:"classification"`
+	Confidence     float64  `json:"confidence"`
+	Status         string   `json:"status"`
+	Method         string   `json:"method"`
+	Evidence       []string `json:"evidence"`
+	Reason         string   `json:"reason,omitempty"`
 }
 
-// ClassifyReport 总览日报：分类管线未接入 → 零统计 + gap；confirmed/rejected 反映本会话真实决策数。
-func (s *GovernanceProjectionService) ClassifyReport(_ context.Context) (*GovernanceClassifyReportResponse, error) {
-	confirmed, rejected := 0, 0
-	s.mu.Lock()
-	for _, d := range s.metricDecisions {
-		if d == "confirm" {
-			confirmed++
-		} else if d == "reject" {
-			rejected++
-		}
-	}
-	s.mu.Unlock()
-	return &GovernanceClassifyReportResponse{
-		Stats:      GovernanceClassifyStats{Total: 0, AutoClassified: 0, Pending: 0, Confirmed: confirmed, Rejected: rejected},
-		TableCards: []GovernanceClassifyCard{},
-		FileCards:  []GovernanceClassifyCard{},
-		Gap:        &GovernanceGap{Ready: false, Reason: "分类日报管线未接入，暂无自动分类数据"},
-	}, nil
+// ClassifyReport returns the latest durable completed run plus decisions.
+func (s *GovernanceProjectionService) ClassifyReport(ctx context.Context) (*GovernanceClassifyReportResponse, error) {
+	return s.latestClassificationReport(ctx)
 }
 
 // --- 问答修正回流 ---

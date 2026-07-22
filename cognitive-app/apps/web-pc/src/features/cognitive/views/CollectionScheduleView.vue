@@ -7,18 +7,6 @@
       </div>
     </header>
 
-    <!-- 子页 tab -->
-    <div class="sub-tabs">
-      <button
-        v-for="tab in subTabs"
-        :key="tab.routeName"
-        type="button"
-        :class="['sub-tab', { active: activeSubTab === tab.routeName }]"
-        @click="goSubTab(tab.routeName)">
-        {{ t(tab.label) }}
-      </button>
-    </div>
-
     <!-- stats -->
     <section class="stats">
       <div class="stat"><strong>{{ stats.sources }}</strong>{{ t('cognitive.harvestSchedule.statSources') }}</div>
@@ -229,7 +217,6 @@
 import { t } from '@dintal/i18n'
 import { NModal, useMessage } from 'naive-ui'
 import { computed, onMounted, reactive, ref, watch } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
 import { getDatasourcesList } from '../api/businessMap.api'
 import {
   getHarvestScheduleStats,
@@ -243,8 +230,6 @@ import ListPagination from '../components/ListPagination.vue'
 import { BackendStateEnum, type BackendResult, type DatasourceItemContract } from '../types'
 
 const message = useMessage()
-const route = useRoute()
-const router = useRouter()
 
 // modal 深色主题覆盖（弹窗 teleport 到 body 脱离深色 provider，手动设深色背景）
 const modalThemeOverrides = {
@@ -254,18 +239,6 @@ const modalThemeOverrides = {
   titleTextColor: '#2E2E2E',
   closeIconColor: '#6E6862',
   closeIconColorHover: '#2E2E2E'
-}
-
-const subTabs = [
-  { routeName: 'CognitiveMetamodel', label: 'cognitive.nav.dataSupply' },
-  { routeName: 'CognitiveCollectionSchedule', label: 'cognitive.nav.collectionSchedule' }
-] as const
-
-const activeSubTab = computed(() => route.name as string)
-
-function goSubTab(routeName: string): void {
-  if (routeName === activeSubTab.value) return
-  void router.push({ name: routeName })
 }
 
 const statsResult = ref<BackendResult<HarvestScheduleStats>>({ state: BackendStateEnum.Empty, data: null, message: '' })
@@ -506,12 +479,6 @@ onMounted(() => {
 .page-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; margin-bottom: 20px;
   h1 { font-family: Georgia, serif; font-size: 26px; line-height: 1.1; margin: 0; color: var(--ink); }
   p { font-size: 12px; color: var(--muted); max-width: 780px; line-height: 1.7; margin-top: 6px; margin-bottom: 0; }
-}
-
-.sub-tabs { display: flex; gap: 0; border-bottom: 2px solid rgba(127, 140, 141, 0.14); margin-bottom: 18px; }
-.sub-tab { padding: 10px 18px; border: 0; background: none; color: var(--muted); font-size: 13px; font-weight: 700; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -2px; font-family: inherit; transition: color 0.12s;
-  &:hover { color: var(--graph); }
-  &.active { color: var(--graph); border-bottom-color: var(--graph); }
 }
 
 /* stats — 横向 1 行紧凑式，对齐数据注册页 summary-bar */

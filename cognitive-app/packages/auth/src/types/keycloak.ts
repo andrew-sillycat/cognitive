@@ -26,15 +26,15 @@ export interface KeycloakInitOptions {
 
   /**
    * PKCE 方法
-   * - false: 禁用 PKCE (兼容旧版浏览器 Chrome 88)
    * - 'S256': 启用 SHA-256 哈希的 PKCE
-   * @default false
+   * - false: 仅供不支持 PKCE 的旧系统兼容
+   * @default 'S256'
    */
-  pkceMethod: false
+  pkceMethod: false | 'S256'
 
   /**
    * 是否启用 iframe 登录状态检查
-   * @default false
+   * @default true
    */
   checkLoginIframe?: boolean
 

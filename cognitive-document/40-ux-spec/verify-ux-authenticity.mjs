@@ -91,15 +91,22 @@ const criticalPages = [
   'create-logic-simple.html',
   'confirm-logic.html',
   'knowledge-modeling.html',
+  'ontology-ai-design.html',
+  'ontology-definition-library.html',
   'business-map-entity.html',
   'entity-workbench.html',
+  'entity-workbench-old.html',
   'object-view.html',
   'domain-modeling.html',
   'instance-graph.html',
   'knowledge-lineage.html'
   ,'twin-simulation.html'
   ,'cognitive.html'
+  ,'rehearsal-scenarios.html'
+  ,'scenario-graph.html'
   ,'task-workspace.html'
+  ,'attribution-results.html'
+  ,'rehearsal-calibration.html'
   ,'business-scenarios.html'
   ,'knowledge-validation-space.html'
   ,'model-pack-loading.html'
@@ -259,10 +266,12 @@ rejectText('knowledge-governance.html', '<h1>审核与发布</h1>', '审核与�
 requireText('cognitive-nav.js', "body.classList.add('ux-interactive-prototype')", '共享真实性页面必须直接进入可操作原型');
 requireText('cognitive-nav.js', "children:[['知识项目','ai-workbench.html'],['Pipeline','knowledge-into-graph.html?view=pipelines']]", '知识工程二级导航必须只保留知识项目与 Pipeline');
 rejectText('cognitive-nav.js', "name:'知识发现'", '知识发现必须降为知识项目内的对话能力');
-requireText('cognitive-nav.js', "name:'业务构建'", '业务场景、业务编排、Eval 与服务发布必须统一归入业务构建');
-requireText('cognitive-nav.js', "children:[['业务逻辑','business-logic.html'],['业务编排','capability-orchestration.html?view=list'],['Eval 评测','capability-evaluation.html']]", '业务构建二级导航必须按业务逻辑目录、业务编排、Eval 评测分层');
-requireText('cognitive-nav.js', "href:'business-logic.html'", '业务构建默认入口必须进入业务逻辑目录');
-rejectText('cognitive-nav.js', "name:'AI 编排'", 'AI 生成只是业务编排创建方式，不得作为一级工作台名称');
+requireText('cognitive-nav.js', "name:'业务设计'", '业务逻辑与场景推演必须统一归入业务设计');
+requireText('cognitive-nav.js', "children:[['业务逻辑','business-logic.html'],['场景推演','rehearsal-scenarios.html']]", '业务设计当前只能保留业务逻辑与场景推演两个入口');
+rejectText('cognitive-nav.js', "['流程编排','capability-orchestration.html?view=list']", '缺少 Workflow 或 Agent Runtime 底座时不得开放流程编排入口');
+rejectText('cognitive-nav.js', "['逻辑与编排评测','capability-evaluation.html']", '流程编排暂缓后不得保留独立编排评测入口');
+requireText('cognitive-nav.js', "href:'business-logic.html'", '业务设计默认入口必须进入业务逻辑目录');
+rejectText('cognitive-nav.js', "name:'AI 编排'", '没有 Agent Runtime 底座时不得提供 AI 编排工作台');
 rejectText('cognitive-nav.js', "['运行与回填'", '运行与回填不得继续作为独立二级导航');
 rejectText('cognitive-nav.js', "['审核与发布'", '审核与发布不得继续作为独立二级导航');
 rejectText('cognitive-nav.js', "['质量与冲突'", '质量与冲突不得继续作为独立二级导航');
@@ -315,12 +324,12 @@ requireText('reasoning-trace.html', 'const facts=traceFixture?[', '默认状态�
 
 requireText('capability-orchestration.html', "fixture=new URLSearchParams(location.search).get('fixture')==='business-service-demo'", '业务服务样例只能通过显式 fixture 装载');
 requireText('capability-orchestration.html', "ORCH_KEY='cognitive-orchestration-local-drafts-v1'", '业务编排必须读取统一的本地流程草稿');
-requireText('capability-orchestration.html', '只读取用户创建的流程草稿', '默认业务编排页面不得假装连接业务服务仓库');
+requireText('capability-orchestration.html', '流程编排当前不在产品导航', '暂缓流程原型不得冒充当前产品能力');
 requireText('capability-orchestration.html', 'id="prdScenario"', 'PRD 生成入口必须能够描述业务场景');
 requireText('capability-orchestration.html', 'function generateFromPrd()', '业务编排必须能够从可选 PRD 生成流程草案');
 requireText('capability-orchestration.html', 'capability-orchestration-builder.html?from=manual', '业务构建必须保留空白画布人工编排入口');
 requireText('capability-orchestration.html', 'function copySelected()', '业务构建必须支持复制已有业务服务继续修改');
-requireText('capability-orchestration.html', '<h1>业务编排</h1>', '跨步骤流程页面必须明确命名为业务编排');
+requireText('capability-orchestration.html', '<b>暂缓原型</b>', '未开放的流程原型必须明确标记为暂缓能力');
 requireText('capability-orchestration.html', '业务判断本身在“业务逻辑”中定义', '业务编排不得冒充业务逻辑定义界面');
 for (const panel of ['流程概览','流程设计','调试','评测摘要','版本与发布']) requireText('capability-orchestration.html', panel, `业务编排必须提供“${panel}”任务视图`);
 for (const step of ['人工处理','等待业务事件','调用已有业务服务','执行受控业务动作']) requireText('capability-orchestration.html', step, `业务编排必须能够承载“${step}”`);
@@ -424,7 +433,9 @@ requireText('capability-evaluation.html', 'function openReport(kind)', 'Eval 必
 requireText('capability-evaluation.html', "item.status='ready'", 'Release Eval 决策必须回写业务流程发布状态');
 
 requireText('data-context.html', 'const resources=!unresolvedRegistryId?demoResources.map', '业务资源入口必须提供明确标识的可编辑目录样例，便于完成真实选择流程');
-requireText('data-context.html', 'function resourceCount(type)', '资源 Tab 数量必须由当前数据计算');
+requireText('data-context.html', 'class="type-filter"', '资源类型必须收进目录工具栏，不得占用页面标题区');
+requireText('data-context.html', 'role="group" aria-label="资源类型筛选"', '资源类型必须明确为当前目录的局部筛选');
+requireText('data-context.html', 'function resourceCount(type)', '资源类型数量必须由当前数据计算');
 requireText('data-context.html', 'local-draft@0.1', '静态接入操作必须明确生成本地未提交草稿');
 rejectText('data-context.html', "count:12", '资源数量不得使用脱离当前 Registry 的固定统计');
 requireText('data-context.html', 'function discoveryHref(resource)', '业务资源必须携带不可变资源引用返回知识项目');
@@ -440,9 +451,15 @@ requireText('business-resource-object-viewer.html', '不会根据 URL 名称伪�
 
 requireText('metadata-base.html', "const dataSupplyFixture=supplyContextQuery.get('fixture')==='data-supply-demo'", '数据供给样例只能通过显式 fixture 打开');
 requireText('metadata-base.html', 'const SOURCES = dataSupplyFixture?[', '数据供给默认 Registry 必须为空');
-requireText('metadata-base.html', 'const SCHEDULES = dataSupplyFixture?[', '采集调度默认不得装载演示任务');
 requireText('metadata-base.html', '静态 UX 页面不会伪造表数量、字段数量或连接成功状态', '未连接 Connector Runtime 时不得伪造扫描结果');
 requireText('metadata-base.html', '静态 UX 页面不会声称已经识别字段、置信度或本体映射', '未连接 Schema Detector 时不得伪造识别结果');
+rejectText('metadata-base.html', 'id="pane-schedule"', '数据源接入页不得再嵌入采集调度能力');
+rejectText('metadata-base.html', 'function switchMainTab(', '数据源接入页不得用横向 Tab 承担跨能力导航');
+
+requireText('harvest-schedule.html', "query.get('fixture')==='harvest-schedule-demo'", '采集调度样例只能通过显式 fixture 打开');
+requireText('harvest-schedule.html', 'const schedules=isFixture?[', '采集调度默认不得装载演示任务');
+requireText('harvest-schedule.html', 'GET /api/harvest/schedules', '采集调度必须声明真实列表契约');
+requireText('harvest-schedule.html', 'function runNow(id)', '采集调度必须能够产生可见运行状态');
 
 requireText('metadata-catalog.html', '<body class="catalog-context-pending">', '元数据中心必须先解析 Registry Snapshot 与 Profile Revision');
 requireText('metadata-catalog.html', "metadataCatalogFixture==='metadata-catalog-demo'", '元数据实体与画像样例只能通过显式 fixture 打开');
@@ -457,12 +474,24 @@ requireText('assembly-canvas.html', 'function saveSketch()', '数据草图必须
 requireText('assembly-canvas.html', 'function generateSketchMd()', '数据草图必须能够从当前勾选内容生成 MD 产物');
 
 requireText('glossary.html', '<body class="glossary-context-pending">', '术语治理必须先解析 Scope 与 Glossary Snapshot');
-requireText('glossary.html', "glossaryFixture==='glossary-demo'", '术语与字典样例只能通过显式 fixture 打开');
-requireText('glossary.html', '直接打开页面时不会预装词条、同义词、字典、使用次数或治理待办', '术语页不得直接预装词表');
+requireText('glossary.html', "glossaryFixture==='glossary-demo'", '术语样例只能通过显式 fixture 打开');
+requireText('glossary.html', '直接打开页面时不会预装词条、同义词、使用次数或治理待办', '术语页不得直接预装词表');
 requireText('glossary.html', '避免把不同组织或领域的词义混成“全局术语”', '术语必须具有明确作用域');
+requireText('glossary.html', 'aria-label="术语任务"', '术语管理必须使用页内任务 Tab，而非再增加一级侧栏');
+requireText('glossary.html', 'data-view="catalog"', '术语目录必须合并总览与词条列表');
+requireText('glossary.html', 'data-view="governance"', '治理待办必须收拢同义归一等问题类型');
+requireText('glossary.html', 'data-view="settings"', '术语设置必须收拢领域与分类的低频配置');
+requireText('glossary.html', 'function switchGlossaryView(', '术语任务必须支持 URL 可寻址的视图切换');
+requireText('glossary.html', 'function openGlossarySettings(', '领域与分类必须通过设置抽屉维护');
+requireText('glossary.html', 'business-map-data-standard.html?view=codesets', '编码字典必须移交数据标准中的码表能力');
+rejectText('glossary.html', 'data-k="dict"', '编码字典不得继续作为术语管理的同级入口');
+rejectText('glossary.html', 'id="pane-dict"', '术语管理不得继续内嵌编码字典工作台');
 
 requireText('business-map-category.html', 'data-ux-required="kos_id,release_id"', '分类目录必须绑定 KOS Release');
 requireText('business-map-category.html', 'data-ux-fixture="government-kos-category-catalog"', '分类目录样例必须显式打开');
+requireText('business-map-data-standard.html', '<h1>数据标准</h1>', '企业本体必须保留独立的数据标准能力');
+requireText('business-map-data-standard.html', 'term_ref', '数据标准必须通过术语引用复用命名而非复制同义词');
+requireText('business-map-data-standard.html', 'codeset 码表', '数据标准必须承接枚举编码与码表约束');
 requireText('business-map-relation.html', 'data-ux-required="kos_id,release_id"', '关系目录必须绑定 KOS Release');
 requireText('business-map-logic.html', 'data-ux-required="kos_id,release_id"', 'Logic 目录必须绑定 KOS Release');
 requireText('business-map-action.html', 'data-ux-required="kos_id,release_id"', 'Action 目录必须绑定 KOS Release');
@@ -486,12 +515,24 @@ requireText('entity-workbench.html', '直接打开页面时不会预装 Task、�
 requireText('entity-workbench.html', '静态 UX 页面无法解析 Repository 记录，因此不会用 Task 数据替代真实对象类型', '无法解析真实对象类型时不得回退到 Task 样例');
 requireText('entity-workbench.html', "browseEntityUrl.searchParams.set('source','entity-workbench')", '实体工作台回到对象浏览时必须保留来源上下文');
 requireText('entity-workbench.html', "browseEntityUrl.searchParams.set('schema_revision',entitySchemaRevision)", '实体工作台回到对象浏览时必须保留 Schema Revision');
+for (const stage of ['对象边界','身份契约','属性定义','联邦绑定','对象视图','消费投影','发布检查']) {
+  requireText('entity-workbench.html', `>${stage}<`, `对象工作台必须保留“${stage}”纵向契约工作区`);
+}
+requireText('entity-workbench.html', '发布契约按 FeatureDef 表达', '对象工作台必须保留“属性”业务用语并映射 FeatureDef');
+requireText('entity-workbench.html', 'StorageBindingDef', '对象工作台必须独立表达联邦 StorageBindingDef');
+requireText('entity-workbench.html', '关系、Logic 与 Action 在各自定义功能中维护', '对象工作台不得重复承担关系、Logic 与 Action 编辑');
+requireText('entity-workbench.html', '原始事件点、文档正文、图片音视频和高维向量直接复制进图', '对象工作台必须明确图谱准入边界');
+requireText('entity-workbench.html', 'function saveFeature(event)', '新增属性必须形成可操作的 FeatureDef 草稿');
+rejectText('entity-workbench.html', 'id="pane-rel"', '对象工作台不得内嵌关系定义编辑器');
+rejectText('entity-workbench.html', 'id="pane-logic"', '对象工作台不得内嵌 Logic 定义编辑器');
+rejectText('entity-workbench.html', 'id="pane-action"', '对象工作台不得内嵌 Action 定义编辑器');
+requireText('create-entity.html', 'id="hasIndependentIdentity"', '对象创建必须先确认业务自治依据');
+requireText('create-entity.html', "Object.values(autonomy).filter(Boolean).length<2", '业务自治依据不足时不得创建技术实体');
+requireText('create-entity.html', "carrier:'inline'", '创建对象的主身份必须默认对象内保存');
 
-requireText('object-view.html', '<div class="eyebrow">Object & Fact Explorer</div>', '对象与事实入口必须有明确的 Object & Fact Explorer 页面身份');
-requireText('object-view.html', 'aria-label="对象与事实视图"', '对象与事实入口必须提供对象浏览、事实图谱、来源证据与变更治理视图');
-requireText('object-view.html', 'href="instance-graph.html?view=changelog">变更治理</a>', '对象与事实入口必须能进入事实变更治理');
-requireText('object-view.html', 'function buildFactViewUrl(view)', '对象与事实入口必须按真实 Snapshot 或显式 fixture 构造事实视图链接');
-requireText('object-view.html', "target.searchParams.set('fixture','instance-graph-demo')", '对象与事实样例跳转事实图谱时必须显式声明 fixture');
+requireText('object-view.html', '<title>对象浏览 - Cognitive</title>', '对象浏览必须拥有独立页面身份');
+requireText('object-view.html', 'aria-label="对象浏览视图"', '对象浏览的总览、类型、实例与探索必须使用纵向工作区');
+rejectText('object-view.html', 'aria-label="对象与事实视图"', '对象浏览不得复制事实图谱的功能级导航');
 requireText('object-view.html', 'class="sample-ribbon cn-sample-ribbon"', '对象浏览预装内容必须明确标为可编辑样例');
 requireText('object-view.html', 'sample://object-explorer-v1', '对象浏览样例必须有可识别的样例引用');
 requireText('object-view.html', 'const hasRepositoryContext=Boolean(repositorySnapshot&&releaseId)', '真实对象检索必须绑定 Graph Snapshot 与 KOS Release');
@@ -505,17 +546,33 @@ requireText('business-map-entity.html', 'function decorateObjectRows()', '对象
 requireText('business-map-entity.html', "row.setAttribute('aria-label',`编辑 ${key} 定义`)", '对象定义目录的对象行必须默认进入 Schema 定义工作台');
 requireText('business-map-entity.html', 'row.onclick=()=>openObjectDefinition(key,row)', '对象定义目录的主点击目标必须是 entity-workbench.html');
 requireText('business-map-entity.html', "new URL('entity-workbench.html',location.href)", '对象定义目录必须能打开实体工作台');
+requireText('business-map-entity.html', "new URL('entity-workbench-old.html',location.href)", '缺少 schema_revision 的旧目录记录必须进入兼容工作台');
+rejectText('business-map-entity.html', '已阻止进入编辑', '旧目录记录不得因缺少 schema_revision 被完全阻断');
 requireText('business-map-entity.html', "edit.textContent='编辑定义'", '对象定义目录必须保留独立的 Schema 编辑动作');
 requireText('business-map-entity.html', "browse.textContent='浏览实例'", '对象定义目录必须保留进入对象与事实的实例浏览动作');
 rejectText('business-map-entity.html', 'row.onclick=()=>openObjectType(key);', '对象定义目录不得再把浏览实例作为对象行默认动作');
 
-requireText('domain-modeling.html', "location.replace(target.href)", '旧领域建模地址必须兼容跳转到对象与关系');
-requireText('domain-modeling.html', "new URL('business-map-entity.html'", '企业本体默认入口必须改为对象与关系');
+requireText('domain-modeling.html', "location.replace(target.href)", '旧领域建模地址必须兼容跳转到对象定义');
+requireText('domain-modeling.html', "new URL('business-map-entity.html'", '企业本体默认入口必须进入对象定义');
 rejectText('domain-modeling.html', '领域模型', '兼容页不得继续保留独立领域建模能力');
 
 requireText('instance-graph.html', '<body class="graph-context-pending">', '实例图谱必须先解析不可变 Graph Snapshot');
-requireText('instance-graph.html', 'aria-label="对象与事实视图"', '事实图谱页必须归属对象与事实能力');
-requireText('instance-graph.html', 'const initialFactView=new URLSearchParams(location.search).get', '事实图谱页必须能按对象与事实子视图直达');
+requireText('instance-graph.html', '<title>事实图谱 — Cognitive</title>', '事实图谱必须拥有独立页面身份');
+requireText('instance-graph.html', 'id="changelog-command"', '变更记录必须作为事实图谱工具命令进入');
+requireText('instance-graph.html', 'aria-label="图谱治理能力"', '时间回放、图谱清理与变更记录必须形成可感知的一级能力区');
+requireText('instance-graph.html', 'class="graph-command timeline"', '时间回放不得继续隐藏在普通筛选控件中');
+requireText('instance-graph.html', 'class="graph-command cleanup"', '图谱清理不得继续隐藏在省略号菜单中');
+requireText('instance-graph.html', 'background:rgba(255,255,255,.96)', '画布浮层必须使用可读的高对比浅色表面');
+requireText('instance-graph.html', 'function zoomGraph(delta)', '事实图谱画布必须提供显式缩放控制');
+requireText('instance-graph.html', 'function resetGraphView()', '事实图谱画布必须能够一键复位');
+requireText('instance-graph.html', 'aria-label="事实图谱节点检查器" aria-hidden="true"', '节点检查器必须默认隐藏且按需出现');
+requireText('instance-graph.html', '#detail-panel{position:absolute', '节点检查器不得常驻占用图谱画布宽度');
+requireText('instance-graph.html', "if(['graph','changelog'].includes(initialFactView))", '事实图谱页内只允许图谱与变更记录直达');
+rejectText('instance-graph.html', 'aria-label="事实图谱工作区"', '事实图谱不得保留重复的中间工作区导航');
+rejectText('instance-graph.html', '对象列表', '对象列表必须统一由对象浏览承担');
+rejectText('instance-graph.html', '关系列表', '关系列表必须统一由对象浏览承担');
+rejectText('instance-graph.html', '对象与事实视图', '事实图谱不得继续使用已废弃的合并功能名称');
+requireText('instance-graph.html', 'const initialFactView=new URLSearchParams(location.search).get', '事实图谱页必须能按页内工作区直达');
 requireText('instance-graph.html', "fixture==='instance-graph-demo'", '演示实体与关系只能通过显式 fixture 打开');
 requireText('instance-graph.html', '直接打开页面时不会预装实例', '缺少图谱上下文时必须展示真实空态');
 requireText('instance-graph.html', 'function openLineage(id,btn)', '实例和事实必须能够展开来源到 Evidence Snapshot 的血缘链');
@@ -530,7 +587,11 @@ requireText('knowledge-lineage.html', '直接打开页面时不会预装来源�
 const sharedContextPages = {
   'twin-simulation.html':['simulation_id,simulation_revision','twin-simulation-demo'],
   'cognitive.html':['twin_id,state_snapshot_id','cognitive-twin-demo'],
-  'task-workspace.html':['workspace_id,scenario_registry_snapshot','digital-rehearsal-demo'],
+  'rehearsal-scenarios.html':['scenario_registry_snapshot_id,solution_activation_id','rehearsal-scenario-registry-demo'],
+  'scenario-graph.html':['vertex_definition_id,vertex_revision','economic-attribution-vertex-demo'],
+  'task-workspace.html':['experiment_id,vertex_snapshot_id','rehearsal-experiment-demo'],
+  'attribution-results.html':['attribution_graph_id,simulation_run_id','economic-attribution-result-demo'],
+  'rehearsal-calibration.html':['experiment_id,actual_result_ref','rehearsal-review-demo'],
   'business-scenarios.html':['workspace_id,scenario_registry_snapshot_id','business-scenario-registry-demo'],
   'model-pack-loading.html':['solution_registry_snapshot,loader_revision','solution-registry-demo'],
   'knowledge-pack.html':['pack_id,release_id','knowledge-pack-demo'],
@@ -568,26 +629,32 @@ for (const obsoleteGlobalLabel of ['全局术语','全局分类','全局对象�
 }
 requireText('cognitive-nav.js', "name.includes('context-pending')", '页面真实性上下文未解析时全局导航不得遮挡门禁');
 requireText('ux-authenticity-guard.js', "style.removeProperty('display')", '显式 fixture 解锁后必须恢复全局导航');
-requireText('harvest-schedule.html', "location.replace('metadata-base.html#schedule')", '旧采集调度入口必须只重定向到统一数据供给页面');
+rejectText('harvest-schedule.html', "location.replace('metadata-base.html#schedule')", '采集调度必须是独立能力页，不得重定向回数据源接入');
 
 // 3 个资产中心 + 7 个工作台的真实操作闭环。
 requireText('cognitive-nav.js', 'data-nav-toggle', '左侧导航必须提供一级中心的手风琴展开按钮');
 requireText('cognitive-nav.js', 'dn-sub-items', '左侧导航必须渲染稳定的二级能力目录');
 requireText('cognitive-nav.css', '.dn-nav-item.open>.dn-sub-items{display:grid!important}', '当前中心的二级能力目录必须展开');
-requireText('cognitive-nav.css', ':root{--dintal-global-nav-width:160px}', '左侧导航展开宽度必须保持 160px');
-requireText('cognitive-nav.js', "children:[['资源目录','data-context.html'],['数据源接入','metadata-base.html'],['采集调度','metadata-base.html#schedule'],['元数据与画像','metadata-catalog.html'],['质量与血缘','data-catalog.html'],['权限管理','permission-governance.html']]", '业务资源的技术治理能力必须进入统一二级目录');
-requireText('cognitive-nav.js', "resources:['data-context.html','business-resource-futian-thinktank.html','business-resource-futian-oa.html','business-resource-knowledge-source.html','business-resource-object-viewer.html','metadata-base.html','file-directory-collector.html','harvest-schedule.html','data-catalog.html','metadata-catalog.html','permission-governance.html','ability-library.html']", '业务资源目录必须把权限管理纳入资源治理链路');
+requireText('cognitive-nav.css', ':root{--dintal-global-nav-width:176px}', '左侧导航展开宽度必须保持 176px，容纳统一四字入口');
+requireText('cognitive-nav.js', "children:[['资源目录','data-context.html'],['数据源接入','metadata-base.html'],['采集调度','harvest-schedule.html'],['元数据与画像','metadata-catalog.html'],['质量与血缘','data-catalog.html']]", '业务资源的稳定能力必须只由左侧二级目录导航');
+requireText('cognitive-nav.js', "resources:['data-context.html','business-resource-futian-thinktank.html','business-resource-futian-oa.html','business-resource-knowledge-source.html','business-resource-object-viewer.html','metadata-base.html','file-directory-collector.html','harvest-schedule.html','data-catalog.html','metadata-catalog.html','ability-library.html']", '业务资源路由不得错误吸收企业本体的权限治理入口');
 requireText('cognitive-nav.js', "solutions:['model-pack-loading.html','scenario-publish.html']", '解决方案发布页面必须归属解决方案工作台');
+rejectText('cognitive-nav.js', "name:'数字推演'", '场景推演必须归入业务设计，不再重复占用一级总目录');
+requireText('cognitive-nav.js', "['场景推演','rehearsal-scenarios.html']", '业务设计必须保留场景推演二级入口');
+requireText('cognitive-nav.js', "'rehearsal-scenarios.html':['rehearsal-scenarios.html','scenario-graph.html','task-workspace.html','attribution-results.html'", '场景的设计、实验、结果与复盘必须继承同一个二级导航高亮');
+rejectText('cognitive-nav.js', "['场景图','scenario-graph.html']", '场景图是场景库详情页，不得重复成为左侧入口');
+rejectText('cognitive-nav.js', "['结果归因','attribution-results.html']", '实验结果属于实验详情，不得重复成为左侧入口');
+rejectText('cognitive-nav.js', "['验证校准','rehearsal-calibration.html']", '复盘入口不得继续使用验证校准命名');
+requireText('cognitive-nav.js', "['场景推演','rehearsal-scenarios.html']", '业务设计必须提供场景推演入口');
 rejectText('cognitive-nav.js', '<b>数字推演</b><small>LUI 对话走场景', '产品菜单不得重复全局导航已有的数字推演入口');
 requireText('knowledge-center.html', 'function saveWiki(event)', '知识中心必须能够保存用户主动创建的 Wiki 草稿');
 requireText('knowledge-center.html', 'function publishWiki(id)', '知识中心必须能够把本人确认的 Wiki 草稿发布成可引用版本');
 requireText('knowledge-center.html', 'knowledge-graph-design-doc.html?new=1&amp;kind=document&amp;from=knowledge-center', '知识中心导入文档必须进入知识工程 Pipeline');
 requireText('rule-center.html', 'RULE CENTER · PUBLISHED EXECUTABLE ASSETS', '规则中心必须定位为已发布可执行资产货架');
 requireText('rule-center.html', "kind:'service',ref:'service://", '规则中心必须陈列已发布业务服务，而不是把服务继续伪装成 Capability');
-requireText('capability-orchestration-builder.html', "assetKind==='service'?'service':'logic'", '规则中心的业务服务必须以 ServiceNode 进入业务构建');
 requireText('rule-center.html', 'create-logic-simple.html?new=1&amp;from=rule-center', '规则草案必须返回企业本体定义入口');
-requireText('rule-center.html', '在业务构建中使用', '规则货架必须提供进入业务构建的消费路径');
-requireText('rule-center.html', 'asset_ref:item.ref', '规则资产进入编排和推演时必须携带不可变引用');
+rejectText('rule-center.html', 'id="orchestrationUse"', '流程编排暂缓后规则货架不得继续提供编排入口');
+requireText('rule-center.html', 'asset_ref:item.ref', '规则资产进入场景推演时必须携带不可变引用');
 requireText('rule-center.html', 'function requestRetire()', '规则中心必须通过下架提案管理正式资产退出，而不是直接删除');
 requireText('rule-center.html', 'cn-sample-ribbon', '规则货架预装内容必须明确标为可编辑样例');
 requireText('create-logic-simple.html', 'id="logicDomain"', '最简 Logic 录入必须先声明领域边界');
@@ -597,7 +664,8 @@ rejectText('create-logic-simple.html', '福田两办', '通用平台的 Logic �
 rejectText('create-logic-simple.html', '15 项设置', '平台不得声称自动补齐未经用户确认的 Logic 设置');
 requireText('experience-center.html', 'function saveExperience(event)', '经验中心必须支持用户确认并保存个人经验');
 requireText('experience-center.html', 'data-share-title', '申请共享后必须生成可见的团队评审候选，而不是只改按钮文字');
-requireText('experience-center.html', 'capability-orchestration-builder.html?from=experience', '稳定 SOP 必须能够进入业务编排');
+rejectText('experience-center.html', 'capability-orchestration-builder.html?from=experience', '没有 Workflow 或 Agent Runtime 底座时 SOP 不得直接进入执行编排');
+requireText('experience-center.html', '流程与 Agent 底座未启用', 'SOP 必须明确当前仅作为经验保留');
 rejectText('experience-center.html', 'data-pane="solution"', '经验中心不得复制解决方案工作台');
 rejectText('experience-center.html', 'data-pane="candidate"', '待确认候选是我的经验状态，不得复制成稳定中心能力 Tab');
 requireText('experience-center.html', 'cn-sample-ribbon', '经验中心预装内容必须明确标为可编辑样例');
@@ -611,21 +679,55 @@ for (const file of ['metadata-base.html','metadata-catalog.html','data-catalog.h
   rejectText(file, 'class="cn-data-side"', '数据技术治理子页面不得再复制第三条局部左栏');
   rejectText(file, 'alert(', '数据技术治理操作不得退化成浏览器提示框');
 }
-requireText('metadata-base.html', '数据源接入与采集', '业务资源必须保留 Connector 与采集治理入口');
-requireText('metadata-base.html', 'function runSchedNow(id)', '采集调度必须能够产生可见运行状态');
-requireText('metadata-base.html', "window.addEventListener('hashchange'", '同页点击采集调度二级入口必须立即切换内容视图');
+requireText('metadata-base.html', '<h1>数据源接入</h1>', '业务资源必须保留独立的 Connector 接入能力');
+requireText('harvest-schedule.html', '<h1>采集调度</h1>', '业务资源必须保留独立的采集调度能力');
 requireText('metadata-catalog.html', '<h1>元数据与画像</h1>', '业务资源必须保留 Schema 与字段画像能力');
 requireText('data-catalog.html', '<h1>数据目录与血缘</h1>', '业务资源必须保留数据质量与血缘目录能力');
-requireText('permission-governance.html', '<h1>权限管理</h1>', '业务资源必须保留资源权限管理入口');
-requireText('permission-governance.html', '资源权限矩阵', '权限管理页必须围绕资源授权矩阵展开');
-requireText('permission-governance.html', 'resource_name', '权限管理页必须能接收资源上下文');
+requireText('permission-governance.html', '<h1>权限治理</h1>', '企业本体必须保留独立的权限治理入口');
+requireText('permission-governance.html', '本体授权矩阵', '权限治理必须覆盖对象、属性、事实行与行动范围');
+requireText('permission-governance.html', 'authorization_snapshot_id', '权限治理必须绑定不可变 Authorization Snapshot');
+requireText('permission-governance.html', "permissionParams.get('resource_name')", '统一权限治理仍需兼容从业务资源详情携带上下文进入');
 requireText('ai-workbench.html', 'data-context.html?return=ai-workbench.html', '知识项目必须能够从业务资源目录选择资源');
 requireText('ai-workbench.html', 'function createProject()', '对话入口必须能够创建真实的知识项目草稿');
 requireText('cognitive-nav.js', "name:'企业本体',desc:'以领域作为治理边界", '企业本体必须把领域定位为治理边界而非独立建模能力');
-requireText('cognitive-nav.js', "href:'business-map-entity.html',children:[['术语','glossary.html'],['分类','business-map-category.html'],['对象与关系','business-map-entity.html'],['对象与事实','object-view.html'],['Logic','business-map-logic.html'],['Action','business-map-action.html']]", '企业本体二级目录必须合并对象浏览与事实治理');
-requireText('cognitive-nav.js', "'object-view.html':['object-view.html','instance-graph.html']", '对象与事实二级入口必须覆盖对象浏览和事实图谱页面');
+requireText('cognitive-nav.js', "href:'ontology-ai-design.html',children:[['AI 辅助设计','ontology-ai-design.html'],['定义库','ontology-definition-library.html'],['对象浏览','object-view.html'],['事实图谱','instance-graph.html'],['权限治理','permission-governance.html']]", '企业本体左侧必须只保留五个稳定能力入口');
+rejectText('cognitive-nav.js', "['术语管理','glossary.html']", '术语必须降为定义库的资产类型，不能继续占左侧入口');
+rejectText('cognitive-nav.js', "['对象定义','business-map-entity.html']", '对象定义必须降为定义库的资产类型，不能继续占左侧入口');
+requireText('ontology-definition-library.html', 'aria-label="定义能力入口"', '定义库必须直接呈现六类定义能力入口');
+requireText('ontology-definition-library.html', 'href="glossary.html?view=catalog"', '术语管理必须接入定义库');
+requireText('ontology-definition-library.html', 'href="business-map-data-standard.html"', '数据标准必须接入定义库');
+requireText('ontology-definition-library.html', 'href="business-map-entity.html"', '对象定义必须接入定义库');
+requireText('ontology-definition-library.html', 'href="business-map-relation.html"', '关系定义必须接入定义库');
+requireText('ontology-definition-library.html', 'href="business-map-logic.html"', '逻辑定义必须接入定义库');
+requireText('ontology-definition-library.html', 'href="business-map-action.html"', '行动定义必须接入定义库');
+rejectText('ontology-definition-library.html', 'class="catalog"', '六张能力卡已经承担入口职责，不得在下方重复同一能力列表');
+requireText('ontology-ai-design.html', 'id="designBrief"', 'AI 辅助设计必须从业务问题而不是空白图画布开始');
+requireText('ontology-ai-design.html', 'Design ChangeSet', 'AI 设计输出必须形成可审阅的 ChangeSet');
+requireText('ontology-ai-design.html', '不会直接修改已发布定义', 'AI 不得绕过人工确认修改本体定义');
+requireText('ontology-ai-design.html', 'function acceptProposal', 'AI 提议必须支持逐项接受或拒绝');
+requireText('ontology-ai-design.html', "entity-workbench-old.html?source=ontology-ai-design", '对象 Proposal 必须进入确定性对象定义工作台');
+requireText('ontology-ai-design.html', "openContextDrawer('model')", 'AI 辅助设计必须能从模型注册表选择设计模型');
+requireText('ontology-ai-design.html', 'model_ref:MODEL_OPTIONS[selectedModel].ref', '设计会话必须记录可复现的模型引用');
+requireText('ontology-ai-design.html', "openContextDrawer('resource')", '业务资源入口必须打开可多选的资源目录');
+requireText('ontology-ai-design.html', 'id="documentUpload" type="file"', '上传文档入口必须提供真实文件选择控件');
+requireText('ontology-ai-design.html', "openContextDrawer('ontology')", '现有本体必须能按对象、术语和关系选择');
+requireText('ontology-ai-design.html', 'id="sampleDataInput"', '样例数据必须支持粘贴与表格预览');
+requireText('ontology-ai-design.html', 'function applyContextSelection', '模型和四类设计依据必须形成确认闭环');
+requireText('cognitive-nav.js', "'ontology-ai-design.html':['ontology-ai-design.html']", 'AI 辅助设计必须拥有独立的导航激活范围');
+requireText('cognitive-nav.js', "'ontology-definition-library.html':['ontology-definition-library.html','domain-modeling.html','knowledge-modeling.html','glossary.html'", '六类定义及其编辑器必须统一高亮定义库入口');
+requireText('cognitive-nav.js', 'function injectDefinitionReturn(page)', '所有确定性定义页面必须由共享导航注入返回定义库路径');
+requireText('cognitive-nav.js', "{label:'术语管理',pages:['glossary.html','business-map-category.html']}", '术语及分类设置必须能返回定义库');
+requireText('cognitive-nav.js', "{label:'对象定义',pages:['business-map-entity.html','create-entity.html','entity-workbench.html','entity-workbench-old.html']}", '对象目录、创建页和工作台必须能返回定义库');
+requireText('cognitive-nav.css', '.dn-definition-crumb', '定义库返回路径必须具有统一可见样式');
+requireText('cognitive-nav.js', "'object-view.html':['object-view.html']", '对象浏览必须拥有独立激活范围');
+requireText('cognitive-nav.js', "'instance-graph.html':['instance-graph.html']", '事实图谱必须拥有独立激活范围');
+requireText('cognitive-nav.js', "'permission-governance.html':['permission-governance.html']", '权限治理必须拥有独立激活范围');
+requireText('cognitive-nav.js', "'permission-governance.html']", '权限治理页面必须归属企业本体路由组');
 requireText('cognitive-nav.js', 'aria-expanded="false">⌄</button></div><div class="dn-sub-items">', '左侧功能栏默认必须关闭抽屉');
-rejectText('cognitive-nav.js', "['对象浏览','object-view.html']", '企业本体二级目录不得再单列对象浏览');
+requireText('cognitive-nav.js', "syncOpenNavItemState(nav,compactNavigation?'':(readOpenNavItem()||active))", '桌面首次进入时必须展开当前中心，移动端则按需弹出二级目录');
+requireText('cognitive-nav.css', 'left:54px!important;top:58px!important', '移动端二级能力必须通过窄栏旁的按需菜单保持可访问');
+rejectText('cognitive-nav.js', "['对象与关系','business-map-entity.html']", '企业本体二级目录不得保留合并后的对象与关系旧入口');
+rejectText('cognitive-nav.js', "['对象与事实','object-view.html']", '企业本体二级目录不得保留合并后的对象与事实旧入口');
 rejectText('cognitive-nav.js', "['实例与事实','instance-graph.html']", '企业本体二级目录不得再单列实例与事实');
 requireText('create-entity.html', 'id="objectDomain"', '对象创建必须在表单中选择所属领域');
 requireText('create-entity.html', "cognitive-kos-object-drafts-v1", '对象创建必须保存带领域的本地草稿');
@@ -636,7 +738,7 @@ requireText('business-map-action.html', 'id="actionEffect"', 'Action 创建必�
 requireText('business-map-action.html', 'id="actionGate"', 'Action 创建必须明确人工或 Policy 确认门禁');
 requireText('business-map-action.html', "cognitive-kos-action-drafts-v1", 'Action 创建必须保存隔离的本地草稿');
 requireText('business-map-action.html', "if(effect!=='internal_state'&&!resource)", '有业务副作用的 Action 必须绑定业务资源引用');
-for (const file of ['glossary.html','business-map-category.html','business-map-entity.html','business-map-relation.html','business-map-logic.html','business-map-action.html','instance-graph.html']) {
+for (const file of ['ontology-ai-design.html','glossary.html','business-map-category.html','business-map-data-standard.html','business-map-entity.html','business-map-relation.html','business-map-logic.html','business-map-action.html','object-view.html','instance-graph.html','permission-governance.html']) {
   rejectText(file, 'aria-label="企业本体 能力"', '企业本体子页面不得复制左侧已有的中心能力 Tab');
 }
 rejectText('business-map-action.html', '<a class="ont-tab" href="business-map-logic.html">逻辑</a>', 'Action 页不得再复制 Logic 中心能力导航');
@@ -650,13 +752,97 @@ requireText('model-pack-loading.html', 'function activateSelected()', '解决方
 requireText('model-pack-loading.html', "localStorage.setItem('cognitive-solution-activation-v1'", '解决方案激活结果必须在原型环境中保持');
 requireText('model-pack-loading.html', 'cn-sample-ribbon', '解决方案静态目录必须明确标为可编辑样例');
 requireText('model-pack-loading.html', '样例环境 · 当前模拟启用', '解决方案原型不得把本地状态显示成生产环境');
-requireText('task-workspace.html', 'function startBlankScene()', '数字推演必须能够真正创建空白场景');
+requireText('rehearsal-scenarios.html', 'function createScenario()', '场景库必须能够创建本地场景草稿');
+requireText('rehearsal-scenarios.html', '＋ 新建场景推演', '场景库必须提供明确的新建场景推演入口');
+requireText('rehearsal-scenarios.html', 'onclick="commitScenario()">确认新建</button>', '新建场景推演抽屉必须提供明确的确认操作');
+requireText('rehearsal-scenarios.html', 'id="confirmScenarioInline" onclick="commitScenario()">确认新建</button>', '新建场景推演表单内容中必须直接显示确认操作');
+requireText('scenario-graph.html', 'id="confirmCreateViewButton" onclick="createNewView()" hidden>确认新建</button>', '场景设计器的新建确认操作必须固定在抽屉底栏');
+requireText('rehearsal-scenarios.html', 'id="newScenarioType"', '新建 Vertex 必须在第一层选择分析类型');
+requireText('rehearsal-scenarios.html', 'value="attribution">归因分析', '新建 Vertex 必须支持归因分析');
+requireText('rehearsal-scenarios.html', 'value="whatif">What-if 推演', '新建 Vertex 必须支持 What-if 推演');
+requireText('rehearsal-scenarios.html', 'value="stress">压力测试', '新建 Vertex 必须支持压力测试');
+requireText('rehearsal-scenarios.html', 'value="validation">关系验证', '新建 Vertex 必须支持关系验证');
+requireText('rehearsal-scenarios.html', '&type=${encodeURIComponent(newScenarioType)}', '分析类型必须传入场景图详情');
+requireText('rehearsal-scenarios.html', "location.href=`scenario-graph.html", '场景库创建视图后必须进入场景视图设计器');
+requireText('rehearsal-scenarios.html', 'id="scenarioSourceOptions"', '场景库必须在新建第一步直接选择模板或已有场景');
+requireText('rehearsal-scenarios.html', 'id="vertexRows"', '场景库主视图必须是可管理的 Vertex 定义列表');
+requireText('rehearsal-scenarios.html', 'function changeVertexPage', 'Vertex 定义列表必须支持翻页');
+requireText('rehearsal-scenarios.html', 'function copyVertex', '复制旧 Vertex 必须作为列表行操作，而不是新建的必经步骤');
+requireText('rehearsal-scenarios.html', '&mode=preview', '点击 Vertex 必须先进入只读详情预览');
+rejectText('rehearsal-scenarios.html', 'data-scenario-start="copy"', '新建 Vertex 不得混入复制旧 Vertex 的开始方式');
+requireText('rehearsal-scenarios.html', 'function recognizeScenarioQuestion()', '场景库必须先接收业务问题，再识别分析目标');
+requireText('rehearsal-scenarios.html', '分析目标候选', '场景库必须展示知识底座返回的目标候选');
+requireText('rehearsal-scenarios.html', '&question=${encodeURIComponent(newScenarioQuestion)}', '业务问题必须传入场景视图设计器');
+requireText('scenario-graph.html', 'VertexRevision', '场景图必须绑定不可变 Vertex Revision');
+requireText('scenario-graph.html', 'aria-label="场景生命周期"', '场景详情必须用生命周期视图组织概览、设计、发布、推演与复盘');
+requireText('scenario-graph.html', "function showVertexLifecycle", '场景详情的概览、设计与发布必须能够原位切换');
+requireText('scenario-graph.html', 'id="vertexPublish"', '场景详情必须提供版本与发布检查视图');
+requireText('scenario-graph.html', 'function validateGraph()', '场景图必须能够执行结构和治理检查');
+requireText('scenario-graph.html', 'function openCreateView()', '场景设计器必须提供明确的新建视图主入口');
+requireText('scenario-graph.html', 'id="confirmCreateViewInline"', '新建场景抽屉必须在内容区提供始终可见的确认入口');
+requireText('scenario-graph.html', '只读预览', 'Vertex 详情必须区分预览与编辑状态');
+requireText('scenario-graph.html', 'function enterEditMode()', 'Vertex 详情必须显式进入草稿编辑');
+requireText('scenario-graph.html', 'Vertex 不自行运行', 'Vertex 详情必须明确执行责任属于下游 Experiment');
+requireText('scenario-graph.html', '这个 Vertex 给谁用', 'Vertex 详情必须显示人员、任务、规则和 Agent 使用方');
+rejectText('scenario-graph.html', 'data-create-mode="copy"', '新建 Vertex 不得在创建抽屉中列出旧 Vertex');
+requireText('scenario-graph.html', 'function openAddContent()', '场景设计器必须提供明确的新增内容入口');
+requireText('scenario-graph.html', 'id="createSourceOptions"', '新建视图必须在同一层直接选择目标、模板或已有场景');
+requireText('scenario-graph.html', 'function applyCreateSelection', '新建视图必须直接应用第一步选择，不得再打开二级选择器');
+requireText('scenario-graph.html', 'function recognizeCreateQuestion()', '场景设计器必须从业务问题识别分析目标候选');
+requireText('scenario-graph.html', '你想分析什么', '围绕问题必须先由业务人员输入问题');
+requireText('scenario-graph.html', '分析目标候选', '识别后必须由用户确认分析目标候选');
+requireText('scenario-graph.html', '来源：${source}', '分析目标候选必须显示本体或指标目录来源');
+rejectText('scenario-graph.html', "if(pendingCreateMode==='template')return openTemplatePicker", '选择模板后不得再打开第二层模板选择器');
+requireText('scenario-graph.html', '新增场景假设', '新增内容必须允许创建只属于当前场景的解释假设');
+requireText('scenario-graph.html', 'id="scenarioType"', '场景图必须先选择业务分析类型再生成契约');
+requireText('scenario-graph.html', 'SCENARIO_TEMPLATES', '场景图必须按分析类型动态生成简易建模表达');
+requireText('scenario-graph.html', '本体定义 · 只读', '场景图不得直接改写企业本体定义');
+requireText('scenario-graph.html', '场景配置 · 可编辑', '场景图必须把可编辑范围限定在场景角色与实验配置');
+requireText('scenario-graph.html', '工具实现在 Logic 内部，不进入场景图', '场景图只能引用 Logic 或模型，不能暴露底层工具节点');
+requireText('scenario-graph.html', 'function inspectRelation', '场景图必须能够检查关系语义与运行绑定');
+requireText('scenario-graph.html', 'function openAssetPicker', '场景图必须从统一资产选择器绑定本体、数据、知识和 Logic');
+requireText('scenario-graph.html', '只作用于实验分支，不改真实事实', '场景假设必须以实验覆盖层存在，不能改写事实快照');
+requireText('scenario-graph.html', '本次分析数据', '场景图必须允许企业以本次数据启动，不得预设已建设全量快照平台');
+requireText('scenario-graph.html', '上传 Excel', '场景图必须支持文件作为轻量运行输入');
+requireText('scenario-graph.html', '选择已有数据集', '场景图必须支持复用现有数据资产');
+requireText('scenario-graph.html', '一次性读取', '场景图必须支持从业务系统获取最小必要数据');
+requireText('scenario-graph.html', '运行时自动保存本次输入版本', '场景图必须在运行时形成可复现输入，而非要求预建分区快照');
+requireText('scenario-graph.html', '候选不会自动进入视图', '本体和知识只能提供候选，不能替用户决定场景结构');
+requireText('scenario-graph.html', '场景视图由你设计', '场景图必须明确由业务人员选择和组织当前视图');
+requireText('scenario-graph.html', '模板是可复制的参考，不是企业事实', '预置模板必须作为可编辑参考，不得冒充企业认可的业务结构');
+requireText('scenario-graph.html', '业务确认', '推荐模板必须显示业务确认状态');
+requireText('scenario-graph.html', 'function dropCandidate', '场景视图必须支持用户把候选内容加入画布');
+requireText('scenario-graph.html', '知识提供依据，不替代数量计算', '场景图必须区分知识依据与 Logic 数量计算');
+rejectText('scenario-graph.html', '已自动生成分析骨架', '场景图不得把推荐关系显示为用户已经认可的固定骨架');
+rejectText('scenario-graph.html', '真实发布快照', '场景图不得把成熟快照基础设施作为企业使用前提');
+rejectText('scenario-graph.html', 'Logic / Action', '场景图不得把有生产副作用的 Action 当作分析节点');
+rejectText('scenario-graph.html', '流程路径', '场景图不得退化为业务流程编排器');
+requireText('task-workspace.html', 'function startBlankScene()', '推演实验必须兼容从规则资产创建空白分支');
 requireText('task-workspace.html', '当前只能推演，不能触发生产 Action', '数字推演必须显式阻止未经门禁的生产副作用');
 requireText('task-workspace.html', 'if(rehearsalAssetRef)', '规则中心进入数字推演时必须加载待验证的不可变资产引用');
-for (const [file,active] of [['task-workspace.html','对话推演'],['knowledge-validation-space.html','验证工作区'],['twin-simulation.html','孪生仿真']]) {
+requireText('task-workspace.html', 'id="experimentRegistry"', '推演实验主入口必须先展示实验列表');
+requireText('task-workspace.html', 'function openCreateExperiment()', '新建实验必须提供选择场景的入口');
+requireText('task-workspace.html', '从当前场景的已发布版本创建', 'Experiment 必须从当前场景引用不可变版本');
+requireText('task-workspace.html', '当前分析场景', '场景内部新建实验不得要求用户再次选择场景');
+requireText('task-workspace.html', 'aria-label="场景生命周期"', '推演页必须保留同一场景的生命周期导航');
+requireText('task-workspace.html', 'id="resultViewTab"', '实验结果分析必须位于实验详情内部');
+requireText('task-workspace.html', 'function showExperimentView', '实验完成后必须能够切换到结果分析');
+requireText('attribution-results.html', 'Hypothetical result', '仿真归因必须明确区别于真实事实');
+requireText('attribution-results.html', 'may_explain', '结果归因必须区分数量归因与解释主张');
+requireText('rehearsal-calibration.html', '当时推演', '实验复盘必须显示实验当时的判断');
+requireText('rehearsal-calibration.html', '可复盘实验', '实验复盘必须先选择一条已完成实验');
+requireText('rehearsal-calibration.html', '只有已完成且取得实际结果的实验才进入复盘', '复盘选择对象必须是具体 Experiment 而不是抽象场景');
+requireText('rehearsal-calibration.html', '后来实际', '实验复盘必须允许补充后来取得的实际结果');
+requireText('rehearsal-calibration.html', '偏差原因', '实验复盘必须由用户确认偏差原因');
+requireText('rehearsal-calibration.html', '生成改进 Proposal', '实验复盘不能直接修改已发布 Vertex 或 Logic');
+requireText('rehearsal-calibration.html', '不要求预建历史快照', '实验复盘必须允许用本次实际数据启动');
+requireText('rehearsal-calibration.html', 'aria-label="场景生命周期"', '复盘页必须保留同一场景的生命周期导航');
+for (const file of ['rehearsal-scenarios.html','scenario-graph.html','task-workspace.html','attribution-results.html','rehearsal-calibration.html']) {
   rejectText(file, 'aria-label="数字推演能力"', '数字推演子页面不得复制左侧已有的中心能力 Tab');
-  requireText(file, 'cn-sample-ribbon', '数字推演预装内容必须明确标为可编辑样例');
+  requireText(file, 'digital-rehearsal.css', '数字推演页面必须使用统一的场景图视觉契约');
+  requireText(file, 'data-ux-fixture-copy=', '数字推演预装内容必须明确标为合成交互样例');
 }
+for (const file of ['knowledge-validation-space.html','twin-simulation.html']) requireText(file, 'cn-sample-ribbon', '深入页面的预装内容必须明确标为可编辑样例');
 for (const file of ['capability-orchestration.html','capability-orchestration-builder.html','business-logic-builder.html','capability-evaluation.html','business-map-capability.html']) {
   rejectText(file, 'aria-label="业务编排能力"', '业务编排子页面不得复制左侧已有的中心能力 Tab');
 }

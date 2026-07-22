@@ -1,30 +1,25 @@
 <template>
   <section class="mg-page">
-    <!-- page-header（标题 + ph-tabs 连体按钮组） -->
+    <!-- 页面标题只描述当前能力；观察视角属于工具栏控件。 -->
     <div class="page-header">
       <div class="ph-left">
         <h1>{{ t('cognitive.nav.metaGovernance') }}</h1>
         <p>{{ t('cognitive.metadataGovernance.headerSubtitle') }}</p>
       </div>
-      <div class="ph-tabs">
-        <button :class="['ph-vtab', { active: currentView === 'overview' }]" @click="switchView('overview')">
-          {{ t('cognitive.metadataGovernance.viewOverview') }}<span class="vsub">{{ t('cognitive.metadataGovernance.viewOverviewSub') }}</span>
-        </button>
-        <button :class="['ph-vtab', { active: currentView === 'source' }]" @click="switchView('source')">
-          {{ t('cognitive.metadataGovernance.viewSource') }}<span class="vsub">{{ t('cognitive.metadataGovernance.viewSourceSub') }}</span>
-        </button>
-        <button :class="['ph-vtab', { active: currentView === 'category' }]" @click="switchView('category')">
-          {{ t('cognitive.metadataGovernance.viewCategory') }}<span class="vsub">{{ t('cognitive.metadataGovernance.viewCategorySub') }}</span>
-        </button>
-        <button :class="['ph-vtab', { active: currentView === 'topology' }]" @click="switchView('topology')">
-          {{ t('cognitive.metadataGovernance.viewTopology') }}<span class="vsub">{{ t('cognitive.metadataGovernance.viewTopologySub') }}</span>
-        </button>
-      </div>
     </div>
 
-    <!-- 单行工具条 meta-toolbar（总览隐藏；图谱隐藏 viewFilter） -->
-    <div v-if="currentView !== 'overview'" class="meta-toolbar">
-      <span class="gap-label">{{ t('cognitive.metadataGovernance.gapLabel') }}</span>
+    <div class="meta-toolbar">
+      <span class="view-label">观察视角</span>
+      <div class="view-switcher" role="group" aria-label="元数据观察视角">
+        <button :class="{ active: currentView === 'overview' }" @click="switchView('overview')">{{ t('cognitive.metadataGovernance.viewOverview') }}</button>
+        <button :class="{ active: currentView === 'source' }" @click="switchView('source')">{{ t('cognitive.metadataGovernance.viewSource') }}</button>
+        <button :class="{ active: currentView === 'category' }" @click="switchView('category')">{{ t('cognitive.metadataGovernance.viewCategory') }}</button>
+        <button :class="{ active: currentView === 'topology' }" @click="switchView('topology')">{{ t('cognitive.metadataGovernance.viewTopology') }}</button>
+      </div>
+
+      <template v-if="currentView !== 'overview'">
+        <span class="tb-sep"></span>
+        <span class="gap-label">{{ t('cognitive.metadataGovernance.gapLabel') }}</span>
       <button :class="['gpill', 'g-pending', { active: activeGap === 'pending' }]" @click="toggleGap('pending')">
         <span class="gdot"></span>{{ t('cognitive.metadataGovernance.gapPending') }}<b>{{ gapCounts.pending }}</b>
       </button>
@@ -35,8 +30,6 @@
         <span class="gdot"></span>{{ t('cognitive.metadataGovernance.gapUnnamed') }}<b>{{ gapCounts.unnamed }}</b>
       </button>
       <button v-if="activeGap" class="gpill-clear" @click="activeGap = ''">{{ t('cognitive.metadataGovernance.clearFilter') }}</button>
-
-      <span class="tb-sep"></span>
 
       <!-- 来源视角：数据源 select 下拉 -->
       <template v-if="currentView === 'source'">
@@ -65,11 +58,10 @@
         </div>
       </template>
 
-      <router-link :to="{ name: 'CognitiveMetamodel' }" class="vf-back">{{ t('cognitive.metadataGovernance.backToDataCenter') }}</router-link>
-
       <button class="ai-global-btn" @click="recommendBizGlobal">
         <span class="ai-badge">AI</span>{{ t('cognitive.metadataGovernance.aiGlobal') }}
       </button>
+      </template>
     </div>
 
     <!-- 全局 AI 推荐结果面板 -->
@@ -99,11 +91,14 @@
       </div>
     </div>
 
-    <!-- 总览视角：分类 AI 推荐日报框架（后端未实现处显 Gap） -->
+    <!-- 总览视角：分类画像运行日报 -->
     <div v-if="currentView === 'overview'" class="ov-pane">
       <div class="ov-head">
         <h2>{{ t('cognitive.metadataGovernance.ovTitle') }}</h2>
-        <span class="ov-date">{{ t('cognitive.metadataGovernance.ovDateHint') }}</span>
+        <span class="ov-date">{{ classificationDateLabel }}</span>
+        <button class="ov-run-btn" type="button" :disabled="classificationRunning" @click="generateClassification">
+          {{ classificationRunning ? '正在生成' : '生成分类画像' }}
+        </button>
         <div class="ov-rules">
           <span class="ov-rules-lbl">{{ t('cognitive.metadataGovernance.ovRulesLbl') }}</span>
           <button class="ov-rule-chip" @click="openOvRule('db')"><span class="ov-rule-ico">🗄</span>{{ t('cognitive.metadataGovernance.ovRuleDb') }}</button>
@@ -114,33 +109,64 @@
       <div class="ov-stats">
         <div class="ov-stat">
           <div class="ov-stat-k">{{ t('cognitive.metadataGovernance.ovStatItems') }}</div>
-          <div class="ov-stat-v">—</div>
+          <div class="ov-stat-v">{{ classificationReport?.stats.total ?? '—' }}</div>
         </div>
         <div class="ov-stat">
           <div class="ov-stat-k">{{ t('cognitive.metadataGovernance.ovStatAuto') }}</div>
-          <div class="ov-stat-v good">—</div>
+          <div class="ov-stat-v good">{{ classificationReport?.stats.auto_classified ?? '—' }}</div>
         </div>
         <div class="ov-stat">
           <div class="ov-stat-k">{{ t('cognitive.metadataGovernance.ovStatPending') }}</div>
-          <div class="ov-stat-v gap">—</div>
+          <div class="ov-stat-v gap">{{ classificationReport?.stats.pending ?? '—' }}</div>
         </div>
         <div class="ov-stat">
           <div class="ov-stat-k">{{ t('cognitive.metadataGovernance.ovStatDecided') }}</div>
-          <div class="ov-stat-v"><b class="good">—</b> / <b class="danger">—</b></div>
+          <div class="ov-stat-v"><b class="good">{{ classificationReport?.stats.confirmed ?? '—' }}</b> / <b class="danger">{{ classificationReport?.stats.rejected ?? '—' }}</b></div>
         </div>
       </div>
 
-      <!-- 库表数据源卡片（后端未实现 → Gap） -->
-      <div class="ov-grp-title">🗄 {{ t('cognitive.metadataGovernance.ovGrpDb') }}</div>
-      <div class="ov-card-gap">
-        <BackendGapState :state="BackendStateEnum.Gap" :message="t('cognitive.metadataGovernance.ovDbGap')" />
+      <BackendGapState
+        v-if="classificationResult.state !== BackendStateEnum.Ready"
+        :state="classificationResult.state"
+        :message="classificationResult.message"
+        @retry="loadClassification" />
+
+      <div v-else-if="!classificationResult.data?.run_id" class="ov-card-gap">
+        <b>尚未生成分类运行</b>
+        <p>系统会读取当前真实数据源对象；没有运行结果时不展示推测数量。</p>
+        <button class="ov-btn ok" type="button" :disabled="classificationRunning" @click="generateClassification">生成分类画像</button>
       </div>
 
-      <!-- 文件数据源卡片（后端未实现 → Gap） -->
-      <div class="ov-grp-title">📁 {{ t('cognitive.metadataGovernance.ovGrpFile') }}</div>
-      <div class="ov-card-gap">
-        <BackendGapState :state="BackendStateEnum.Gap" :message="t('cognitive.metadataGovernance.ovFileGap')" />
+      <!-- 库表数据源卡片 -->
+      <div class="ov-grp-title">🗄 {{ t('cognitive.metadataGovernance.ovGrpDb') }}</div>
+      <div v-if="classificationResult.data?.table_cards.length" class="ov-card-grid">
+        <article v-for="card in classificationResult.data.table_cards" :key="card.id" class="ov-class-card">
+          <div class="ov-card-head"><strong>{{ card.name }}</strong><span :class="['status-badge', cardStatusTone(card.status)]">{{ cardStatusLabel(card.status) }}</span></div>
+          <div class="ov-card-source">{{ card.src }} · {{ card.src_type }}</div>
+          <div class="ov-card-class">{{ card.classification || '未形成分类' }} <small v-if="card.confidence">{{ Math.round(card.confidence * 100) }}%</small></div>
+          <div class="ov-card-method">{{ cardMethodLabel(card.method) }}</div>
+          <div v-if="card.evidence?.length" class="ov-card-evidence">证据：{{ card.evidence.join('、') }}</div>
+          <div v-else class="ov-card-evidence">{{ card.reason }}</div>
+          <div v-if="card.status === 'pending' || card.status === 'auto'" class="ov-card-actions">
+            <button type="button" @click="decideCard(card, 'confirm')">确认</button><button type="button" @click="openCardFix(card)">修正</button><button type="button" @click="decideCard(card, 'reject')">驳回</button>
+          </div>
+          <div v-else-if="card.status === 'unknown'" class="ov-card-actions"><button type="button" @click="openCardFix(card)">指定分类</button></div>
+        </article>
       </div>
+      <div v-else class="ov-card-gap compact">当前运行没有可分类的库表对象。</div>
+
+      <!-- 文件数据源卡片 -->
+      <div class="ov-grp-title">📁 {{ t('cognitive.metadataGovernance.ovGrpFile') }}</div>
+      <div v-if="classificationResult.data?.file_cards.length" class="ov-card-grid">
+        <article v-for="card in classificationResult.data.file_cards" :key="card.id" class="ov-class-card">
+          <div class="ov-card-head"><strong>{{ card.name }}</strong><span :class="['status-badge', cardStatusTone(card.status)]">{{ cardStatusLabel(card.status) }}</span></div>
+          <div class="ov-card-source">{{ card.src }} · {{ card.src_type }}</div>
+          <div class="ov-card-class">{{ card.status === 'content_required' ? '需补正文或文件画像' : (card.classification || '未形成分类') }}</div>
+          <div class="ov-card-method">{{ cardMethodLabel(card.method) }}</div>
+          <div class="ov-card-evidence">{{ card.reason }}</div>
+        </article>
+      </div>
+      <div v-else class="ov-card-gap compact">当前运行没有文件对象；没有正文的文件不会被强行分类。</div>
 
       <div class="ov-footnote">{{ t('cognitive.metadataGovernance.ovFootnote') }}</div>
     </div>
@@ -170,7 +196,10 @@
         <input class="ov-fix-other" v-model="ovFixOther" :placeholder="t('cognitive.metadataGovernance.ovFixOtherPh')">
         <div class="ov-fix-row">
           <span>{{ t('cognitive.metadataGovernance.ovFixTo') }}</span>
-          <select v-model="ovFixTo"><option value="">{{ t('cognitive.metadataGovernance.ovFixSelectPh') }}</option></select>
+          <select v-model="ovFixTo">
+            <option value="">{{ t('cognitive.metadataGovernance.ovFixSelectPh') }}</option>
+            <option v-for="target in classificationTargets" :key="target" :value="target">{{ target }}</option>
+          </select>
         </div>
         <div class="ov-fix-foot">
           <button class="ov-btn" @click="ovFixVisible = false">{{ t('cognitive.metadataGovernance.ovFixCancel') }}</button>
@@ -305,8 +334,8 @@ import { t } from '@dintal/i18n'
 import { createLogger } from '@dintal/common'
 import { NEmpty, useMessage } from 'naive-ui'
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
-import { getMetadataGovernanceEntity, getMetadataGovernanceObjects, patchCognition, recommendBizNames } from '../api/metaGovernance.api'
+import { useRoute } from 'vue-router'
+import { decideClassification, getClassificationReport, getMetadataGovernanceEntity, getMetadataGovernanceObjects, patchCognition, recommendBizNames, runClassification } from '../api/metaGovernance.api'
 import { createAiForgeSession, discoverAiForgeMetrics } from '../api/aiWorkbench.api'
 import { getBusinessDomains, getDatasourcesList } from '../api/businessMap.api'
 import BackendGapState from '../components/BackendGapState.vue'
@@ -326,13 +355,14 @@ import {
   type RecommendBizResponse,
   type RecommendSuggestion,
   type AiForgeDiscoverMetricsResponse,
-  type AiForgeMetricCandidate
+  type AiForgeMetricCandidate,
+  type GovernanceClassifyReportContract,
+  type GovernanceClassifyCardContract
 } from '../types'
 
 const logger = createLogger('MetaGovernance')
 const message = useMessage()
 const route = useRoute()
-const router = useRouter()
 
 // ── State ──────────────────────────────────────────────────────────────
 // 初始/复位用 Loading 态：加载完成前显示"加载中"，避免误显示"接口未实现"。
@@ -341,11 +371,14 @@ const LOADING_OBJECTS = { state: BackendStateEnum.Loading, data: null, message: 
 const LOADING_DETAIL = { state: BackendStateEnum.Loading, data: null, message: '' } as BackendResult<MetadataGovernanceEntityDetail>
 const LOADING_SOURCES = { state: BackendStateEnum.Loading, data: null, message: '' } as BackendResult<DatasourcesListContract>
 const LOADING_DOMAINS = { state: BackendStateEnum.Loading, data: null, message: '' } as BackendResult<BusinessDomainContract[]>
+const LOADING_CLASSIFICATION = { state: BackendStateEnum.Loading, data: null, message: '' } as BackendResult<GovernanceClassifyReportContract>
 
 const objectsResult = ref<BackendResult<MetadataGovernanceObjectsContract>>({ ...LOADING_OBJECTS })
 const entityDetailResult = ref<BackendResult<MetadataGovernanceEntityDetail>>({ ...LOADING_DETAIL })
 const sourcesResult = ref<BackendResult<DatasourcesListContract>>({ ...LOADING_SOURCES })
 const domainsResult = ref<BackendResult<BusinessDomainContract[]>>({ ...LOADING_DOMAINS })
+const classificationResult = ref<BackendResult<GovernanceClassifyReportContract>>({ ...LOADING_CLASSIFICATION })
+const classificationRunning = ref(false)
 
 const currentView = ref<'overview' | 'source' | 'category' | 'topology'>('overview')
 const selectedSrc = ref<string>('all')
@@ -375,6 +408,7 @@ const ovRuleTitle = ref('')
 const ovRuleSub = ref('')
 const ovRuleBody = ref('')
 const ovFixVisible = ref(false)
+const ovFixCard = ref<GovernanceClassifyCardContract | null>(null)
 const ovFixReason = ref('')
 const ovFixOther = ref('')
 const ovFixTo = ref('')
@@ -398,10 +432,39 @@ function openOvRule(kind: 'db' | 'file') {
   ovRuleVisible.value = true
 }
 
-function submitOvFix() {
-  // 后端无修正回流接口，如实提示 Gap
-  message.warning(t('cognitive.metadataGovernance.ovFixGap'))
-  ovFixVisible.value = false
+async function submitOvFix() {
+  const runId = classificationResult.value.data?.run_id
+  if (!runId || !ovFixCard.value) return
+  if (!ovFixTo.value) {
+    message.warning('请选择目标分类')
+    return
+  }
+  if (!ovFixReason.value && !ovFixOther.value) {
+    message.warning('请填写修正原因或目标分类')
+    return
+  }
+  const result = await decideClassification({
+    run_id: runId,
+    card_id: ovFixCard.value.id,
+    decision: 'confirm',
+    target_classification: ovFixTo.value,
+    reason: [ovFixReason.value, ovFixOther.value].filter(Boolean).join(': ')
+  })
+  if (result.state === BackendStateEnum.Ready) {
+    await loadClassification()
+    message.success('修正已记录')
+    ovFixVisible.value = false
+  } else {
+    message.error(result.message || '修正提交失败')
+  }
+}
+
+function openCardFix(card: GovernanceClassifyCardContract) {
+  ovFixCard.value = card
+  ovFixReason.value = ''
+  ovFixOther.value = ''
+  ovFixTo.value = card.classification || ''
+  ovFixVisible.value = true
 }
 
 const topoInfo = ref(t('cognitive.metadataGovernance.topoHint'))
@@ -474,6 +537,56 @@ async function loadObjects(src?: string) {
 }
 async function loadDomains() {
   domainsResult.value = await getBusinessDomains()
+}
+async function loadClassification() {
+  classificationResult.value = await getClassificationReport()
+}
+async function generateClassification() {
+  if (classificationRunning.value) return
+  classificationRunning.value = true
+  try {
+    const run = await runClassification()
+    if (run.state !== BackendStateEnum.Ready) {
+      classificationResult.value = { state: run.state, data: null, message: run.message }
+      message.error(run.message || '分类运行失败')
+      return
+    }
+    await loadClassification()
+    message.success('分类画像已生成')
+  } finally {
+    classificationRunning.value = false
+  }
+}
+async function decideCard(card: GovernanceClassifyCardContract, decision: 'confirm' | 'reject') {
+  const runId = classificationResult.value.data?.run_id
+  if (!runId) return
+  const result = await decideClassification({ run_id: runId, card_id: card.id, decision })
+  if (result.state === BackendStateEnum.Ready) {
+    await loadClassification()
+    message.success(decision === 'confirm' ? '分类已确认' : '分类已驳回')
+  } else {
+    message.error(result.message || '决策提交失败')
+  }
+}
+
+const classificationReport = computed(() => classificationResult.value.data)
+const classificationTargets = computed(() => {
+  const cards = [...(classificationReport.value?.table_cards ?? []), ...(classificationReport.value?.file_cards ?? [])]
+  const domains = domainsResult.value.data?.map(domain => domain.name) ?? []
+  return [...new Set([...cards.map(card => card.classification), ...domains].filter(Boolean))].sort()
+})
+const classificationDateLabel = computed(() => {
+  const value = classificationReport.value?.completed_at
+  return value ? `最近运行 ${new Date(value).toLocaleString()}` : '尚未运行'
+})
+function cardStatusLabel(status: string): string {
+  return ({ auto: '自动归类', pending: '待人裁', unknown: '待定', bound: '已绑定', confirmed: '已确认', rejected: '已驳回', content_required: '需补正文' } as Record<string, string>)[status] ?? status
+}
+function cardStatusTone(status: string): string {
+  return status === 'auto' || status === 'bound' || status === 'confirmed' ? 'ready' : status === 'rejected' ? 'error' : 'pending'
+}
+function cardMethodLabel(method: string): string {
+  return ({ rule_match: '规则匹配', ontology_binding: 'Ontology 来源绑定', content_profile: '文件正文画像' } as Record<string, string>)[method] ?? method
 }
 async function loadEntity() {
   if (!selectedObjectId.value) return
@@ -873,10 +986,9 @@ onUnmounted(() => { if (topoRaf) cancelAnimationFrame(topoRaf) })
 onMounted(async () => {
   const srcParam = route.query.src as string | undefined
   if (srcParam) selectedSrc.value = srcParam
-  await Promise.all([loadSources(), loadObjects(selectedSrc.value)])
+  await Promise.all([loadSources(), loadObjects(selectedSrc.value), loadClassification(), loadDomains()])
   logger.info('mounted', { src: selectedSrc.value })
 })
-void router
 void message
 </script>
 
@@ -889,23 +1001,21 @@ void message
   :deep(.n-result__description) { color: #6E6862; }
 }
 
-/* page-header（标题 + ph-tabs 连体按钮组） */
+/* page-header */
 .page-header { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 6px; }
 .ph-left { display: flex; align-items: baseline; gap: 14px; min-width: 0; flex: 1; }
 .page-header h1 { font-family: Georgia, serif; font-size: 22px; line-height: 1.1; white-space: nowrap; color: #2E2E2E; margin: 0; }
 .page-header p { font-size: 11px; color: #6E6862; line-height: 1.5; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 520px; }
-.ph-tabs { display: flex; gap: 0; flex-shrink: 0; }
-.ph-vtab { padding: 6px 14px; font-size: 12px; font-weight: 700; color: #8A847C; cursor: pointer; border: 1px solid #E5DFD7; border-right: none; background: #FFFFFF; font-family: inherit; transition: 0.15s; white-space: nowrap;
-  &:first-child { border-radius: 8px 0 0 8px; }
-  &:last-child { border-radius: 0 8px 8px 0; border-right: 1px solid #E5DFD7; }
-  &:hover { color: #B57A4E; }
-  &.active { color: #FFFFFF; background: #B57A4E; border-color: #B57A4E; }
-}
-.vsub { font-size: 9px; font-weight: 400; opacity: 0.65; margin-left: 3px; }
 
-/* 单行工具条 meta-toolbar */
+/* 当前能力的观察视角和缺口筛选 */
 .meta-toolbar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 10px 0 12px; border-bottom: 1px solid #E5DFD7; margin-bottom: 14px; }
 .meta-toolbar .tb-sep { width: 1px; align-self: stretch; background: #E5DFD7; margin: 0 2px; }
+.view-label { color: #8A847C; font-size: 9px; font-weight: 800; white-space: nowrap; }
+.view-switcher { display: inline-flex; overflow: hidden; border: 1px solid #E5DFD7; border-radius: 7px; background: #FFFFFF; }
+.view-switcher button { min-height: 29px; padding: 0 11px; border: 0; border-right: 1px solid #E5DFD7; background: transparent; color: #8A847C; font-size: 10px; font-weight: 750; cursor: pointer; font-family: inherit; }
+.view-switcher button:last-child { border-right: 0; }
+.view-switcher button:hover { color: #B57A4E; background: #FCFAF8; }
+.view-switcher button.active { color: #FFFFFF; background: #B57A4E; }
 .gap-label { font-size: 9px; font-weight: 700; color: #8A847C; text-transform: uppercase; letter-spacing: 1px; margin-right: 2px; white-space: nowrap; }
 .gpill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 8px; border: 1px solid; font-size: 11px; font-weight: 600; transition: 0.15s; font-family: inherit; background: transparent; cursor: pointer;
   b { font-family: Georgia, serif; font-size: 13px; font-weight: 700; line-height: 1; }
@@ -927,10 +1037,6 @@ void message
   &:focus { outline: none; border-color: #B57A4E; }
 }
 .src-select-arrow { position: absolute; right: 8px; pointer-events: none; font-size: 10px; color: #8A847C; }
-.vf-back { font-size: 11px; color: #8A847C; text-decoration: none; white-space: nowrap;
-  &:hover { color: #B57A4E; }
-}
-
 /* 全局 AI 推荐按钮 + 面板 */
 .ai-global-btn { margin-left: auto; display: inline-flex; align-items: center; gap: 5px; padding: 5px 12px; border-radius: 8px; border: 1px solid rgba(168,155,140,0.45); background: rgba(168,155,140,0.1); color: #A89B8C; font-size: 11px; font-weight: 800; cursor: pointer; font-family: inherit; transition: 0.12s; white-space: nowrap;
   &:hover { background: rgba(168,155,140,0.2); }
@@ -959,6 +1065,8 @@ void message
 .ov-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
 .ov-head h2 { font-family: Georgia, serif; font-size: 18px; color: #2E2E2E; margin: 0; }
 .ov-date { font-size: 11px; color: #8A847C; font-family: 'SF Mono', Menlo, monospace; }
+.ov-run-btn { margin-left: auto; padding: 6px 12px; border: 1px solid #B57A4E; border-radius: 7px; background: #B57A4E; color: #FFFFFF; font: 700 11px/1.2 inherit; cursor: pointer; }
+.ov-run-btn:disabled { cursor: wait; opacity: .58; }
 .ov-rules { margin-left: auto; display: flex; align-items: center; gap: 8px; }
 .ov-rules-lbl { font-size: 10px; color: #8A847C; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
 .ov-rule-chip { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; padding: 4px 10px; border-radius: 7px; border: 1px solid rgba(181,122,78,0.35); background: rgba(181,122,78,0.06); color: #B57A4E; font-weight: 700; cursor: pointer; transition: 0.12s; font-family: inherit;
@@ -975,6 +1083,21 @@ void message
 }
 .ov-grp-title { font-size: 12px; font-weight: 800; color: #2E2E2E; margin: 18px 0 10px; display: flex; align-items: center; gap: 8px; }
 .ov-card-gap { border: 1px solid #E5DFD7; border-radius: 12px; background: #FFFFFF; padding: 20px 16px; margin-bottom: 10px; }
+.ov-card-gap.compact { padding: 14px 16px; color: #8A847C; font-size: 11px; }
+.ov-card-gap b { display: block; margin-bottom: 6px; color: #2E2E2E; font-size: 12px; }
+.ov-card-gap p { margin: 0 0 12px; color: #6E6862; font-size: 11px; }
+.ov-card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+.ov-class-card { min-width: 0; padding: 13px 14px; border: 1px solid #E5DFD7; border-radius: 10px; background: #FFFFFF; }
+.ov-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ov-card-head strong { min-width: 0; overflow: hidden; color: #2E2E2E; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+.ov-card-source { margin-top: 5px; overflow: hidden; color: #8A847C; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+.ov-card-class { margin-top: 13px; color: #B57A4E; font-size: 14px; font-weight: 800; }
+.ov-card-class small { margin-left: 5px; color: #A66A2E; font-size: 10px; }
+.ov-card-method { margin-top: 7px; color: #6E6862; font-size: 10px; }
+.ov-card-evidence { min-height: 31px; margin-top: 8px; color: #8A847C; font-size: 10px; line-height: 1.5; }
+.ov-card-actions { display: flex; justify-content: flex-end; gap: 6px; margin-top: 10px; }
+.ov-card-actions button { padding: 4px 9px; border: 1px solid #E5DFD7; border-radius: 5px; background: #FFFFFF; color: #6E6862; font: 700 10px/1.2 inherit; cursor: pointer; }
+.ov-card-actions button:first-child { border-color: #B57A4E; color: #B57A4E; }
 .ov-footnote { margin-top: 14px; padding: 9px 12px; border-radius: 9px; background: rgba(181,122,78,0.05); border: 1px solid rgba(181,122,78,0.15); font-size: 11px; color: #6E6862; line-height: 1.6; }
 
 /* 弹窗（聚类算法说明 / 问答修正） */
@@ -1003,6 +1126,7 @@ void message
 
 @media (max-width: 900px) {
   .ov-stats { grid-template-columns: repeat(2, 1fr); }
+  .ov-run-btn { margin-left: 0; }
 }
 
 /* 实体视角内容容器 */
@@ -1072,5 +1196,33 @@ void message
 @media (max-width: 900px) {
   .entity-split { grid-template-columns: 1fr; }
   .entity-list { border-right: none; border-bottom: 1px solid #E5DFD7; max-height: 200px; }
+}
+
+@media (max-width: 600px) {
+  .mg-page { padding: 18px 14px 48px; }
+  .page-header { align-items: flex-start; }
+  .ph-left { align-items: flex-start; flex-direction: column; gap: 4px; }
+  .page-header p {
+    display: -webkit-box;
+    max-width: 100%;
+    overflow: hidden;
+    line-height: 1.55;
+    text-overflow: ellipsis;
+    white-space: normal;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+  .ov-head { align-items: center; gap: 10px; }
+  .ov-head h2 { flex: 0 0 100%; }
+  .ov-date { min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ov-run-btn { flex: 0 0 auto; }
+  .ov-rules { width: 100%; margin-left: 0; }
+  .ov-rules-lbl { flex: 0 0 auto; white-space: nowrap; }
+  .ov-rule-chip { min-width: 0; flex: 1; justify-content: center; gap: 3px; padding: 6px 5px; font-size: 10px; }
+  .ov-stats { gap: 8px; }
+  .ov-stat { min-width: 0; }
+  .ov-card-grid { grid-template-columns: minmax(0, 1fr); }
+  .ov-card-actions { flex-wrap: wrap; }
+  .ov-fix-box { max-height: calc(100vh - 24px); box-sizing: border-box; overflow-y: auto; }
 }
 </style>

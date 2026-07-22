@@ -24,10 +24,10 @@ func (s *server) handleKnowledgeEvolution(w http.ResponseWriter, r *http.Request
 
 	switch {
 	case r.Method == http.MethodGet && rest == "pending-stats":
-		result, err := s.deps.KnowledgeEvolution.PendingStats(r.Context(), OrgID(r.Context()))
+		result, err := s.deps.KnowledgeEvolution.PendingStats(r.Context(), TenantID(r.Context()))
 		writeIngestResponse(w, result, err)
 	case r.Method == http.MethodGet && rest == "candidates":
-		result, err := s.deps.KnowledgeEvolution.ListCandidates(r.Context(), OrgID(r.Context()))
+		result, err := s.deps.KnowledgeEvolution.ListCandidates(r.Context(), TenantID(r.Context()))
 		writeIngestResponse(w, result, err)
 	case r.Method == http.MethodPost && strings.HasPrefix(rest, "candidates/") && strings.HasSuffix(rest, "/decide"):
 		id := strings.TrimSuffix(strings.TrimPrefix(rest, "candidates/"), "/decide")
@@ -41,7 +41,7 @@ func (s *server) handleKnowledgeEvolution(w http.ResponseWriter, r *http.Request
 			http.Error(w, "invalid json: "+err.Error(), http.StatusBadRequest)
 			return
 		}
-		result, err := s.deps.KnowledgeEvolution.Decide(r.Context(), OrgID(r.Context()), UserID(r.Context()), id, req)
+		result, err := s.deps.KnowledgeEvolution.Decide(r.Context(), TenantID(r.Context()), UserID(r.Context()), id, req)
 		writeIngestResponse(w, result, err)
 	default:
 		http.NotFound(w, r)

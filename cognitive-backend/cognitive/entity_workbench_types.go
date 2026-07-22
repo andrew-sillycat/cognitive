@@ -67,8 +67,7 @@ type WorkbenchRelation struct {
 	AIUsage            string             `json:"ai_usage,omitempty"`
 	DataEvidence       string             `json:"data_evidence,omitempty"`
 	DiscoveryMode      string             `json:"discovery_mode"`
-	Coverage           string             `json:"coverage"`
-	CoverageDetail     string             `json:"coverage_detail,omitempty"`
+	DiscoveryModeLabel string             `json:"discovery_mode_label"`
 	Frequency          string             `json:"frequency,omitempty"`
 	PendingReview      bool               `json:"pending_review"`
 	RelationProperties []RelationPropView `json:"relation_properties"`

@@ -87,8 +87,69 @@ func validate(m *schema.OntologyModel) error {
 	if err := validateStorageBindings(m); err != nil {
 		return err
 	}
+	if err := validateBusinessResources(m); err != nil {
+		return err
+	}
 	if err := validateDictionaries(m); err != nil {
 		return err
+	}
+	return nil
+}
+
+func validateBusinessResources(m *schema.OntologyModel) error {
+	ids := make(map[string]struct{}, len(m.BusinessResources))
+	refs := make(map[string]struct{}, len(m.BusinessResources))
+	capabilities := make(map[string]struct{}, len(m.Capabilities))
+	for _, capability := range m.Capabilities {
+		capabilities[capability.ID] = struct{}{}
+	}
+	for _, resource := range m.BusinessResources {
+		if resource.ID == "" || resource.Name == "" || resource.ResourceRef == "" || resource.Version == "" || resource.OwnerRef == "" {
+			return fmt.Errorf("business_resource: id, name, resource_ref, version and owner_ref are required")
+		}
+		if _, duplicate := ids[resource.ID]; duplicate {
+			return fmt.Errorf("business_resource %q: duplicate id", resource.ID)
+		}
+		ids[resource.ID] = struct{}{}
+		if _, duplicate := refs[resource.ResourceRef]; duplicate {
+			return fmt.Errorf("business_resource %q: duplicate resource_ref %q", resource.ID, resource.ResourceRef)
+		}
+		refs[resource.ResourceRef] = struct{}{}
+		switch resource.Type {
+		case schema.BusinessResourceTypeData, schema.BusinessResourceTypeAPI, schema.BusinessResourceTypeMCP,
+			schema.BusinessResourceTypeTool, schema.BusinessResourceTypeSkill:
+		default:
+			return fmt.Errorf("business_resource %q: invalid type %q", resource.ID, resource.Type)
+		}
+		switch resource.Status {
+		case schema.BusinessResourceStatusDraft, schema.BusinessResourceStatusActive,
+			schema.BusinessResourceStatusDeprecated, schema.BusinessResourceStatusBlocked:
+		default:
+			return fmt.Errorf("business_resource %q: invalid status %q", resource.ID, resource.Status)
+		}
+		switch resource.LifecycleStage {
+		case schema.BusinessResourceStageRegister, schema.BusinessResourceStageAcquire,
+			schema.BusinessResourceStageParse, schema.BusinessResourceStageOrganize,
+			schema.BusinessResourceStageClassify, schema.BusinessResourceStageSupply:
+		default:
+			return fmt.Errorf("business_resource %q: invalid lifecycle_stage %q", resource.ID, resource.LifecycleStage)
+		}
+		switch resource.Access.Mode {
+		case schema.BusinessResourceAccessPublic, schema.BusinessResourceAccessInternal, schema.BusinessResourceAccessRestricted:
+		default:
+			return fmt.Errorf("business_resource %q: invalid access.mode %q", resource.ID, resource.Access.Mode)
+		}
+		if resource.Access.Mode == schema.BusinessResourceAccessRestricted && len(resource.Access.Roles) == 0 {
+			return fmt.Errorf("business_resource %q: restricted access requires roles", resource.ID)
+		}
+		if err := resource.ValidateDeploymentNeutral(); err != nil {
+			return fmt.Errorf("business_resource %q: %w", resource.ID, err)
+		}
+		for _, capabilityRef := range resource.CapabilityRefs {
+			if _, ok := capabilities[capabilityRef]; !ok {
+				return fmt.Errorf("business_resource %q: capability_ref %q not found", resource.ID, capabilityRef)
+			}
+		}
 	}
 	return nil
 }

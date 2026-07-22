@@ -521,11 +521,11 @@ async function handleCreate() {
 }
 
 function goBackToRelations() {
-  router.push({ name: 'CognitiveBusinessMap', hash: '#relations' })
+  router.push({ name: 'CognitiveBusinessMap', query: { page: 'relations' } })
 }
 
 function navigateToSection(section: string) {
-  router.push({ name: 'CognitiveBusinessMap', hash: `#${section}` })
+  router.push({ name: 'CognitiveBusinessMap', query: { page: section } })
 }
 
 function selectEntity(entityType: string) {

@@ -100,7 +100,7 @@ func (s *server) handleModelMappings(w http.ResponseWriter, r *http.Request) {
 }
 
 // POST /api/ask
-// Body: {"tenant_id": "...", "user_id": "...", "query": "..."}
+// Body: {"query": "..."}; tenant/user always come from the verified token.
 // 返回 reasoning trace + answer。trace 异步上报到 agentops，反向索引同步落库。
 func (s *server) handleAsk(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
@@ -116,6 +116,8 @@ func (s *server) handleAsk(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "invalid json: "+err.Error(), http.StatusBadRequest)
 		return
 	}
+	req.TenantID = TenantID(r.Context())
+	req.UserID = UserID(r.Context())
 	resp, err := s.deps.Ask.Ask(r.Context(), req)
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)

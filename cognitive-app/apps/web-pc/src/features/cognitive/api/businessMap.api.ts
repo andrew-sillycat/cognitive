@@ -72,6 +72,7 @@ import type {
   VocabularySummaryItem
 } from '../types'
 import { BackendStateEnum } from '../types'
+import { cognitiveFetch } from './cognitiveFetch'
 
 interface BindingsResponse {
   entity_type: string
@@ -98,7 +99,7 @@ function withPage<T extends { offset?: number; limit?: number }>(params: T): Rec
 
 export async function requestJson<T>(path: string): Promise<BackendResult<T>> {
   try {
-    const response = await fetch(path, { headers: { Accept: 'application/json' } })
+    const response = await cognitiveFetch(path, { headers: { Accept: 'application/json' } })
 
     if (response.status === 204) return { state: BackendStateEnum.Empty, data: null, message: 'empty response', status: response.status }
     if (response.status === 403) return { state: BackendStateEnum.Forbidden, data: null, message: 'no permission', status: response.status }
@@ -163,7 +164,7 @@ export function getPlatformCapabilities(): Promise<BackendResult<PlatformCapabil
 
 export async function requestJsonWithBody<T>(path: string, body: unknown): Promise<BackendResult<T>> {
   try {
-    const response = await fetch(path, {
+    const response = await cognitiveFetch(path, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify(body)
@@ -290,7 +291,7 @@ export async function analyzeDatasourceFile(file: File, name?: string): Promise<
     const formData = new FormData()
     formData.append('file', file)
     if (name) formData.append('name', name)
-    const response = await fetch('/api/cognitive/datasources/analyze-file', {
+    const response = await cognitiveFetch('/api/cognitive/datasources/analyze-file', {
       method: 'POST',
       headers: { Accept: 'application/json' },
       body: formData
@@ -322,7 +323,7 @@ export async function requestJsonWithMethod<T>(path: string, method: string, bod
     }
     if (body !== undefined) options.body = JSON.stringify(body)
 
-    const response = await fetch(path, options)
+    const response = await cognitiveFetch(path, options)
 
     if (response.status === 403) return { state: BackendStateEnum.Forbidden, data: null, message: 'no permission', status: response.status }
     if (response.status === 404 || response.status === 501) return { state: BackendStateEnum.Gap, data: null, message: `${path} is not implemented`, status: response.status }
@@ -378,7 +379,7 @@ export async function createDataSupplyImportJob(files: File[]): Promise<BackendR
   try {
     const formData = new FormData()
     files.forEach(file => formData.append('files', file))
-    const response = await fetch('/api/cognitive/data-supply/import-jobs', {
+    const response = await cognitiveFetch('/api/cognitive/data-supply/import-jobs', {
       method: 'POST',
       headers: { Accept: 'application/json' },
       body: formData

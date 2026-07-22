@@ -178,9 +178,10 @@ const navigationGroups = computed<NavigationGroup[]>(() => [
         icon: '⛁',
         label: t('cognitive.nav.shell.businessResources'),
         description: t('cognitive.nav.shell.businessResourcesDesc'),
-        to: { name: 'CognitiveMetamodel' },
+        to: { name: 'CognitiveResourceCatalog' },
         routeNames: [
-          'CognitiveMetamodel',
+          'CognitiveResourceCatalog',
+          'CognitiveDataSourceAccess',
           'CognitiveCollectionSchedule',
           'CognitiveMetaGovernance',
           'CognitiveFileCollector'
@@ -189,10 +190,15 @@ const navigationGroups = computed<NavigationGroup[]>(() => [
           {
             key: 'resource-catalog',
             label: t('cognitive.nav.shell.resourceCatalog'),
-            to: { name: 'CognitiveMetamodel' },
-            routeNames: ['CognitiveMetamodel', 'CognitiveFileCollector']
+            to: { name: 'CognitiveResourceCatalog' },
+            routeNames: ['CognitiveResourceCatalog']
           },
-          { key: 'resource-source', label: t('cognitive.nav.shell.dataSourceAccess') },
+          {
+            key: 'resource-source',
+            label: t('cognitive.nav.shell.dataSourceAccess'),
+            to: { name: 'CognitiveDataSourceAccess' },
+            routeNames: ['CognitiveDataSourceAccess', 'CognitiveFileCollector']
+          },
           {
             key: 'resource-schedule',
             label: t('cognitive.nav.collectionSchedule'),
@@ -250,8 +256,10 @@ const navigationGroups = computed<NavigationGroup[]>(() => [
         routeNames: [
           'CognitiveBusinessMap',
           'CognitiveGlossary',
+          'CognitiveDataStandards',
           'CognitiveObjectExplorer',
           'CognitiveInstanceGraph',
+          'CognitivePermissionGovernance',
           'CognitiveEntityWorkbench',
           'CognitiveCreateEntity',
           'CognitiveCreateRelation',
@@ -261,50 +269,67 @@ const navigationGroups = computed<NavigationGroup[]>(() => [
         children: [
           {
             key: 'ontology-glossary',
-            label: t('cognitive.nav.shell.terms'),
+            label: t('cognitive.nav.shell.termManagement'),
             to: { name: 'CognitiveGlossary' },
             routeNames: ['CognitiveGlossary']
           },
           {
-            key: 'ontology-category',
-            label: t('cognitive.nav.shell.categories'),
-            to: { name: 'CognitiveBusinessMap', query: { page: 'category' } },
-            routeNames: ['CognitiveBusinessMap'],
-            pages: ['category']
+            key: 'ontology-standards',
+            label: t('cognitive.nav.shell.dataStandards'),
+            to: { name: 'CognitiveDataStandards' },
+            routeNames: ['CognitiveDataStandards']
           },
           {
-            key: 'ontology-objects',
-            label: t('cognitive.nav.shell.objectsAndRelations'),
+            key: 'ontology-object-definitions',
+            label: t('cognitive.nav.shell.objectDefinitions'),
             to: { name: 'CognitiveBusinessMap', query: { page: 'entities' } },
             routeNames: [
               'CognitiveBusinessMap',
               'CognitiveEntityWorkbench',
               'CognitiveCreateEntity',
-              'CognitiveCreateRelation',
               'CognitivePropertyDetail',
               'CognitiveFileAssetProcessing'
             ],
-            pages: ['overview', 'entities', 'relations']
+            pages: ['entities']
           },
           {
-            key: 'ontology-facts',
-            label: t('cognitive.nav.shell.objectsAndFacts'),
-            to: { name: 'CognitiveObjectExplorer' },
-            routeNames: ['CognitiveObjectExplorer', 'CognitiveInstanceGraph']
+            key: 'ontology-relation-definitions',
+            label: t('cognitive.nav.shell.relationDefinitions'),
+            to: { name: 'CognitiveBusinessMap', query: { page: 'relations' } },
+            routeNames: ['CognitiveBusinessMap', 'CognitiveCreateRelation'],
+            pages: ['relations']
           },
           {
-            key: 'ontology-logic',
-            label: t('cognitive.nav.shell.logicAndPolicy'),
+            key: 'ontology-logic-definitions',
+            label: t('cognitive.nav.shell.logicDefinitions'),
             to: { name: 'CognitiveBusinessMap', query: { page: 'logic' } },
             routeNames: ['CognitiveBusinessMap'],
             pages: ['logic']
           },
           {
-            key: 'ontology-actions',
-            label: t('cognitive.nav.shell.actions'),
+            key: 'ontology-action-definitions',
+            label: t('cognitive.nav.shell.actionDefinitions'),
             to: { name: 'CognitiveBusinessMap', query: { page: 'actions' } },
             routeNames: ['CognitiveBusinessMap'],
             pages: ['actions']
+          },
+          {
+            key: 'ontology-object-explorer',
+            label: t('cognitive.nav.shell.objectExplorer'),
+            to: { name: 'CognitiveObjectExplorer' },
+            routeNames: ['CognitiveObjectExplorer']
+          },
+          {
+            key: 'ontology-fact-graph',
+            label: t('cognitive.nav.shell.factGraph'),
+            to: { name: 'CognitiveInstanceGraph' },
+            routeNames: ['CognitiveInstanceGraph']
+          },
+          {
+            key: 'ontology-permissions',
+            label: t('cognitive.nav.shell.permissionGovernance'),
+            to: { name: 'CognitivePermissionGovernance' },
+            routeNames: ['CognitivePermissionGovernance']
           }
         ]
       },
@@ -413,7 +438,7 @@ function isChildActive(child: NavigationChild): boolean {
   const currentRouteName = String(route.name || '')
   if (!child.routeNames?.includes(currentRouteName)) return false
   if (currentRouteName !== 'CognitiveBusinessMap' || !child.pages?.length) return true
-  return child.pages.includes(String(route.query.page || 'overview'))
+  return child.pages.includes(String(route.query.page || 'entities'))
 }
 </script>
 

@@ -3,6 +3,7 @@ package cognitive
 import (
 	"context"
 	"fmt"
+	"strings"
 )
 
 // --- B-03 POST /entity-types 创建实体 ---
@@ -11,12 +12,30 @@ import (
 type CreateEntityTypeRequest struct {
 	Name           string               `json:"name"`
 	Alias          string               `json:"alias"`
+	Synonyms       []string             `json:"synonyms,omitempty"`
 	Domain         string               `json:"domain"`
 	Description    string               `json:"description"`
 	IdentityField  IdentityFieldDef     `json:"identity_field"`
 	SourceMappings []SourceMappingInput `json:"source_mappings"`
 	AssetBindings  []AssetBindingInput  `json:"asset_bindings,omitempty"`
 	Cognitions     []CognitionInput     `json:"cognitions"`
+	// Object-shell fields are the current authoring contract. The legacy fields
+	// above remain accepted so existing model-authoring clients do not break.
+	Key            string               `json:"key,omitempty"`
+	Label          string               `json:"label,omitempty"`
+	LifecycleState string               `json:"lifecycle_state,omitempty"`
+	PrimaryKey     *ObjectPrimaryKeyDef `json:"primary_key,omitempty"`
+}
+
+// ObjectPrimaryKeyDef is the minimal identity contract collected on the
+// object-creation page. Source identity mappings are intentionally deferred to
+// the entity workbench.
+type ObjectPrimaryKeyDef struct {
+	Key         string   `json:"key"`
+	Label       string   `json:"label"`
+	Type        string   `json:"type"`
+	Description string   `json:"description"`
+	Synonyms    []string `json:"synonyms,omitempty"`
 }
 
 // IdentityFieldDef 主键字段定义。
@@ -80,6 +99,7 @@ type CognitionInput struct {
 // CreateEntityTypeResponse B-03 响应。
 type CreateEntityTypeResponse struct {
 	EntityType string `json:"entity_type"`
+	Key        string `json:"key,omitempty"`
 	Status     string `json:"status"`
 	ApprovalID string `json:"approval_id"`
 }
@@ -96,6 +116,7 @@ type EntityTypeProposalStore interface {
 
 // CreateEntityType B-03: 一次性创建实体定义，进入 DA 审批队列。
 func (s *EntityWorkbenchService) CreateEntityType(ctx context.Context, req CreateEntityTypeRequest) (*CreateEntityTypeResponse, error) {
+	normalizeObjectShellRequest(&req)
 	// 基本校验
 	if req.Name == "" {
 		return nil, &ValidationError{Field: "name", Message: "name is required"}
@@ -125,8 +146,9 @@ func (s *EntityWorkbenchService) CreateEntityType(ctx context.Context, req Creat
 		}
 	}
 
-	// 校验至少一个数据源绑定
-	if len(req.SourceMappings) == 0 {
+	// Legacy authoring required a source mapping at creation time. The current
+	// object shell deliberately defers federated bindings to the workbench.
+	if !isObjectShellRequest(req) && len(req.SourceMappings) == 0 {
 		return nil, &ValidationError{Field: "source_mappings", Message: "at least one source binding is required"}
 	}
 
@@ -141,6 +163,7 @@ func (s *EntityWorkbenchService) CreateEntityType(ctx context.Context, req Creat
 
 	return &CreateEntityTypeResponse{
 		EntityType: req.Name,
+		Key:        req.Name,
 		Status:     "pending_approval",
 		ApprovalID: approvalID,
 	}, nil
@@ -157,6 +180,7 @@ type ValidateEntityTypeResponse struct {
 
 // ValidateEntityType B-04: 校验实体定义（不提交，只验证）。
 func (s *EntityWorkbenchService) ValidateEntityType(ctx context.Context, req CreateEntityTypeRequest) (*ValidateEntityTypeResponse, error) {
+	normalizeObjectShellRequest(&req)
 	var warnings []string
 	var errors []string
 
@@ -171,7 +195,7 @@ func (s *EntityWorkbenchService) ValidateEntityType(ctx context.Context, req Cre
 	}
 
 	// 数据源绑定校验
-	if len(req.SourceMappings) == 0 {
+	if !isObjectShellRequest(req) && len(req.SourceMappings) == 0 {
 		errors = append(errors, "至少需要一个数据源绑定")
 	}
 
@@ -206,6 +230,47 @@ func (s *EntityWorkbenchService) ValidateEntityType(ctx context.Context, req Cre
 		Warnings: warnings,
 		Errors:   errors,
 	}, nil
+}
+
+func isObjectShellRequest(req CreateEntityTypeRequest) bool {
+	return req.Key != "" || req.Label != "" || req.PrimaryKey != nil || req.LifecycleState != ""
+}
+
+// normalizeObjectShellRequest maps the current object-shell vocabulary onto
+// the legacy proposal shape. It is intentionally deterministic and does not
+// invent a source binding or any feature beyond the declared primary key.
+func normalizeObjectShellRequest(req *CreateEntityTypeRequest) {
+	if req == nil {
+		return
+	}
+	req.Synonyms = dedupeNonEmpty(req.Synonyms)
+	if req.Name == "" {
+		req.Name = strings.TrimSpace(req.Key)
+	}
+	if req.Alias == "" {
+		req.Alias = strings.TrimSpace(req.Label)
+	}
+	if req.PrimaryKey != nil && req.IdentityField.GovKey == "" {
+		pk := req.PrimaryKey
+		pk.Synonyms = dedupeNonEmpty(pk.Synonyms)
+		req.IdentityField = IdentityFieldDef{
+			SourceKey: pk.Key,
+			FieldName: pk.Key,
+			Type:      pk.Type,
+			GovKey:    pk.Key,
+			GovAlias:  pk.Label,
+		}
+	}
+	if req.LifecycleState != "" {
+		switch strings.ToLower(strings.TrimSpace(req.LifecycleState)) {
+		case "active":
+			req.LifecycleState = "active"
+		case "deprecated":
+			req.LifecycleState = "deprecated"
+		default:
+			req.LifecycleState = "experimental"
+		}
+	}
 }
 
 // --- MemEntityTypeProposalStore ---

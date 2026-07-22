@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>业务编排设计器 — Cognitive</title>
+<title>流程编排设计器 — Cognitive</title>
 <link rel="stylesheet" href="cognitive-nav.css">
 <script src="cognitive-nav.js" defer></script>
 <style>
@@ -69,18 +69,18 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}
 <body>
 <main class="shell">
   <header class="topbar">
-    <span class="crumb"><b>业务构建</b> / 业务编排 / ServiceGraph</span>
+    <span class="crumb"><b>业务设计</b> / 流程编排 / ServiceGraph</span>
     <span class="source-badge" id="sourceBadge">人工创建 · 本地草稿</span>
     <span class="revision-badge" id="revisionBadge">DRAFT · r1</span>
     <span class="spacer"></span>
-    <a class="btn" href="capability-orchestration.html">返回业务编排</a>
+    <a class="btn" href="capability-orchestration.html">返回流程编排</a>
     <button class="btn" onclick="openDock('versions')">版本 Diff</button>
     <button class="btn" onclick="openDock('debugger')">调试</button>
     <button class="btn primary" onclick="saveDraft()">保存编排草稿</button>
   </header>
 
   <section class="context-strip" aria-label="流程输入输出与运行边界">
-    <div class="context-cell"><small>BUSINESS FLOW</small><input id="projectName" aria-label="业务流程名称" placeholder="未命名业务流程" oninput="renderContract()"></div>
+    <div class="context-cell"><small>EXECUTION FLOW</small><input id="projectName" aria-label="流程名称" placeholder="未命名流程" oninput="renderContract()"></div>
     <div class="context-cell"><small>TRIGGER / INPUT</small><b id="contractInput">待流程推导</b></div>
     <div class="context-cell"><small>OUTPUT</small><b id="contractOutput">待流程推导</b></div>
     <div class="context-cell"><small>KOS OBJECTS</small><b id="contractObjects">尚未引用</b></div>
@@ -192,7 +192,7 @@ function loadContext(){
     }
   }else if(mode==='experience'||mode==='rule-center'||query.get('asset_ref')){
     const assetKind=query.get('asset_kind'),kind=assetKind==='action'?'action':assetKind==='service'?'service':'logic',step=newStep(kind,query.get('asset_name')||query.get('asset_ref')||KINDS[kind].label,180,180);
-    step.assetRef=query.get('asset_ref')||'';step.inS='input';step.outS='asset_result';normalizeGraph([step],[]);document.getElementById('projectName').value='使用'+step.name+'的业务流程';document.getElementById('sourceBadge').textContent='资产引用 · 本地草稿';
+    step.assetRef=query.get('asset_ref')||'';step.inS='input';step.outS='asset_result';normalizeGraph([step],[]);document.getElementById('projectName').value='使用'+step.name+'的流程';document.getElementById('sourceBadge').textContent='资产引用 · 本地草稿';
   }else document.getElementById('sourceBadge').textContent='人工创建 · 本地草稿';
 }
 function kindFromEval(value){return value==='llm'?'logic':value==='val'?'human':'service'}
@@ -248,7 +248,7 @@ function openDock(modeName){dockMode=modeName;document.getElementById('dock').cl
 function closeDock(){dockMode=null;document.getElementById('dock').classList.remove('open')}
 function renderDock(){
   const eyebrow=document.getElementById('dockEyebrow'),title=document.getElementById('dockTitle'),desc=document.getElementById('dockDesc'),body=document.getElementById('dockBody');
-  if(dockMode==='debugger'){eyebrow.textContent='SAFE DEBUGGER';title.textContent='测试一次业务流程';desc.textContent='使用样本 Object 快照；Action 只生成沙箱提案。';body.innerHTML=debuggerView();return}
+  if(dockMode==='debugger'){eyebrow.textContent='SAFE DEBUGGER';title.textContent='测试一次流程';desc.textContent='使用样本 Object 快照；Action 只生成沙箱提案。';body.innerHTML=debuggerView();return}
   if(dockMode==='versions'){eyebrow.textContent='VERSION DIFF';title.textContent='编排版本差异';desc.textContent='比较当前工作区与上一次保存的 ServiceGraph。';body.innerHTML=versionView();return}
   const edge=edges.find(item=>item.id===selectedEdgeId);if(edge){eyebrow.textContent='SERVICE EDGE';title.textContent='步骤连接';desc.textContent='连线表达业务控制流，不搬运 Pipeline 数据。';body.innerHTML=edgeInspector(edge);return}
   const step=steps.find(item=>item.id===selectedId);if(!step){eyebrow.textContent='SERVICE GRAPH';title.textContent='选择业务步骤';desc.textContent='选择节点后编辑业务语义和资产引用。';body.innerHTML='<div class="note">Logic Block 在“业务逻辑”中定义。这里仅组织跨步骤流程。</div>';return}
@@ -300,7 +300,7 @@ function toggleLibrary(){const library=document.getElementById('library'),worksp
 function zoomCanvas(delta){zoom=Math.min(1.2,Math.max(.6,Math.round((zoom+delta)*10)/10));document.getElementById('canvasWorld').style.transform=`scale(${zoom})`;document.getElementById('zoomLabel').textContent=Math.round(zoom*100)+'%'}
 function fitCanvas(){zoom=.8;document.getElementById('canvasWorld').style.transform='scale(.8)';document.getElementById('zoomLabel').textContent='80%';document.getElementById('canvasViewport').scrollTo({left:0,top:80,behavior:'smooth'})}
 function openLogicBuilder(id){const step=steps.find(item=>item.id===id);if(!step)return;sessionStorage.setItem(WORK_KEY,JSON.stringify({name:document.getElementById('projectName').value,steps,edges,revision}));const url=new URL('business-logic-builder.html',location.href);url.searchParams.set('logic_ref',step.assetRef||'logic://draft/'+slug(step.name));url.searchParams.set('service_step_id',step.id);url.searchParams.set('input',step.inS||'input');url.searchParams.set('output',step.outS||'output');url.searchParams.set('objects',step.objectTypes.join(','));const intent=logicIntentFor(step.assetRef);if(intent)url.searchParams.set('intent',intent);window.open(url.href,'_blank')}
-function saveDraft(){const name=document.getElementById('projectName').value.trim()||'未命名业务流程',list=readDrafts(),id=query.get('draft_id')||'servicegraph_'+slug(name),contract=contractSnapshot(),entry={id,name,kind:'BusinessServiceDraft',revision,capCount:steps.length,runCount:0,last:{status:'new',text:'本地草稿 · 未评测'},pipeView:true,steps:steps.map((step,index)=>({...step,step:'S'+(index+1),connected:true})),edges:edges.map(edge=>({...edge})),blocks:steps.map((step,index)=>({...step,step:'S'+(index+1),eval:step.kind==='logic'?'llm':step.kind==='human'||step.kind==='action'?'val':'det'})),serviceContract:contract,sourceMode:mode,scenarioRevision:prd?`scenario://${slug(name)}@${prd.revision||'draft-1'}`:null,prdRef:prd?.id||null};const at=list.findIndex(item=>item.id===id);if(at>=0)list[at]=entry;else list.push(entry);localStorage.setItem(ORCH_KEY,JSON.stringify(list));sessionStorage.removeItem(WORK_KEY);toast('业务编排草稿已保存；未通过门禁时仍可继续编辑');setTimeout(()=>location.href='capability-orchestration.html?view=list&created='+encodeURIComponent(id),500)}
+function saveDraft(){const name=document.getElementById('projectName').value.trim()||'未命名流程',list=readDrafts(),id=query.get('draft_id')||'servicegraph_'+slug(name),contract=contractSnapshot(),entry={id,name,kind:'BusinessServiceDraft',revision,capCount:steps.length,runCount:0,last:{status:'new',text:'本地草稿 · 未评测'},pipeView:true,steps:steps.map((step,index)=>({...step,step:'S'+(index+1),connected:true})),edges:edges.map(edge=>({...edge})),blocks:steps.map((step,index)=>({...step,step:'S'+(index+1),eval:step.kind==='logic'?'llm':step.kind==='human'||step.kind==='action'?'val':'det'})),serviceContract:contract,sourceMode:mode,scenarioRevision:prd?`scenario://${slug(name)}@${prd.revision||'draft-1'}`:null,prdRef:prd?.id||null};const at=list.findIndex(item=>item.id===id);if(at>=0)list[at]=entry;else list.push(entry);localStorage.setItem(ORCH_KEY,JSON.stringify(list));sessionStorage.removeItem(WORK_KEY);toast('流程编排草稿已保存；未通过门禁时仍可继续编辑');setTimeout(()=>location.href='capability-orchestration.html?view=list&created='+encodeURIComponent(id),500)}
 function toast(message){document.querySelector('.toast')?.remove();const node=document.createElement('div');node.className='toast';node.textContent=message;document.body.append(node);setTimeout(()=>node.remove(),2600)}
 
 loadContext();renderLibrary();render();

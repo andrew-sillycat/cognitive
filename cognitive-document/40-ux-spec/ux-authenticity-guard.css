@@ -15,4 +15,4 @@
 .ux-fixture-banner{display:flex;align-items:flex-start;gap:8px;margin:10px 14px 12px;padding:8px 10px;border:1px solid #e1c8ae;border-radius:9px;background:#fff6ea;color:#8c5b31;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-size:10px;font-weight:800;line-height:1.5}
 .ux-fixture-banner b{letter-spacing:.08em;white-space:nowrap}
 .ux-fixture-banner code{margin-left:auto;color:#6d6259;font:9px "SFMono-Regular",Consolas,monospace;white-space:nowrap}
-@media(max-width:640px){.ux-context-contract{grid-template-columns:1fr}.ux-context-contract span,.ux-context-contract code{border-top:1px solid #eee8e1}.ux-fixture-banner{margin:8px;flex-wrap:wrap}.ux-fixture-banner code{width:100%;margin-left:0}}
+@media(max-width:640px){.ux-context-contract{grid-template-columns:1fr}.ux-context-contract span,.ux-context-contract code{border-top:1px solid #eee8e1}.ux-fixture-banner{margin:8px;flex-wrap:wrap}.ux-fixture-banner code{width:100%;margin-left:0;overflow-wrap:anywhere;white-space:normal}}

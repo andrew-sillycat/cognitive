@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>权限管理 — Cognitive</title>
+<title>权限治理 — Cognitive</title>
 <style>
 :root{--ink:#2e2a26;--muted:#6f6962;--faint:#968f87;--bg:#faf8f4;--card:#fff;--line:#e6ded4;--brand:#b57a4e;--brand-soft:#f5e9dd;--green:#55745f;--green-soft:#e8f0ea;--amber:#a66a2e;--amber-soft:#f7ebd9;--red:#ad5f55;--red-soft:#f6e7e4;--shadow:0 14px 36px rgba(56,42,31,.08)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -14,6 +14,7 @@ body{min-height:100vh;background:radial-gradient(circle at 12% 8%,rgba(181,122,7
 h1{font-family:Georgia,"Songti SC",serif;font-size:30px;font-weight:650;color:var(--ink)}
 .sub{max-width:860px;margin-top:7px;color:var(--muted);font-size:12px;line-height:1.7}
 .scope{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:7px 10px;border:1px solid rgba(181,122,78,.18);border-radius:8px;background:rgba(181,122,78,.05);color:var(--muted);font-size:11px;line-height:1.5}
+.scope[hidden]{display:none}
 .scope b{color:var(--ink)}
 .head-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .btn{min-height:34px;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--muted);font-size:12px;font-weight:850;text-decoration:none}
@@ -23,12 +24,12 @@ h1{font-family:Georgia,"Songti SC",serif;font-size:30px;font-weight:650;color:va
 .metric{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
 .metric b{display:block;font-family:Georgia,serif;font-size:24px;color:var(--brand);line-height:1}
 .metric span{display:block;margin-top:4px;color:var(--faint);font-size:9px}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px}
-.panel{margin-bottom:14px;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden;box-shadow:var(--shadow)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px}.layout>*{min-width:0}
+.panel{min-width:0;margin-bottom:14px;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden;box-shadow:var(--shadow)}
 .panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:13px 15px;border-bottom:1px solid var(--line)}
 .panel-title{font-size:12px;font-weight:900}
 .panel-note{margin-top:3px;color:var(--faint);font-size:9px;line-height:1.45}
-.panel-body{padding:14px 15px}
+.panel-body{padding:14px 15px;overflow-x:auto}
 .matrix{width:100%;border-collapse:collapse;font-size:11px}
 .matrix th{text-align:left;padding:8px 8px 9px;color:var(--faint);font-size:8px;border-bottom:1px solid var(--line);text-transform:uppercase;letter-spacing:.06em}
 .matrix td{padding:10px 8px;border-bottom:1px solid #f1ebe3;vertical-align:top;font-size:11px;line-height:1.45}
@@ -66,7 +67,7 @@ h1{font-family:Georgia,"Songti SC",serif;font-size:30px;font-weight:650;color:va
 .audit-item b{display:block;font-size:11px}
 .audit-item small{display:block;margin-top:3px;color:var(--faint);font-size:10px;line-height:1.45}
 @media(max-width:1080px){.summary,.policy-grid{grid-template-columns:1fr 1fr}.layout{grid-template-columns:1fr}}
-@media(max-width:760px){.main{margin-left:0;padding:20px}.head{flex-direction:column}.summary,.policy-grid{grid-template-columns:1fr}}
+@media(max-width:760px){.main{margin-left:0;padding:20px}.head{min-width:0;flex-direction:column}.summary,.policy-grid{grid-template-columns:1fr}.matrix{min-width:720px}}
 </style>
 <link rel="stylesheet" href="cognitive-nav.css">
 <script src="cognitive-nav.js" defer></script>
@@ -75,22 +76,22 @@ h1{font-family:Georgia,"Songti SC",serif;font-size:30px;font-weight:650;color:va
 <main class="main">
   <header class="head">
     <div>
-      <div class="eyebrow">业务资源 · Access Management</div>
-      <h1>权限管理</h1>
-      <p class="sub">统一管理业务资源的读取、写入、证据展示和运行门禁。权限从组织、业务域和资源类型继承，资源例外单独登记并可追溯。</p>
-      <div class="scope" id="resourceScope" hidden><b>当前资源</b><span id="resourceScopeText"></span></div>
+      <div class="eyebrow">企业本体 · Authorization Governance</div>
+      <h1>权限治理</h1>
+      <p class="sub">冻结谁能看哪些对象、属性与事实行，以及谁能触发受控行动。查询由 Authorization Snapshot 与 Policy Revision 共同约束，前端不能绕过 OAG 权限投影。</p>
+      <div class="scope" id="assetScope" hidden><b>当前治理对象</b><span id="assetScopeText"></span></div>
     </div>
     <div class="head-actions">
-      <a class="btn" href="data-context.html">返回资源目录</a>
-      <button class="btn primary">＋ 新建权限策略</button>
+      <a class="btn" href="business-map-entity.html">返回对象定义</a>
+      <button class="btn primary" id="createPolicyButton" type="button" onclick="createPolicyRevision()">＋ 新建授权修订</button>
     </div>
   </header>
 
   <section class="summary">
-    <div class="metric"><b>18</b><span>生效策略</span></div>
-    <div class="metric"><b>5</b><span>受控资源</span></div>
-    <div class="metric"><b>4</b><span>待确认例外</span></div>
-    <div class="metric"><b>9</b><span>本周授权拒绝</span></div>
+    <div class="metric"><b>12</b><span>生效授权策略</span></div>
+    <div class="metric"><b>8</b><span>受控对象类型</span></div>
+    <div class="metric"><b>3</b><span>属性级限制</span></div>
+    <div class="metric"><b>2</b><span>待确认例外</span></div>
   </section>
 
   <div class="layout">
@@ -98,55 +99,47 @@ h1{font-family:Georgia,"Songti SC",serif;font-size:30px;font-weight:650;color:va
       <section class="panel">
         <div class="panel-head">
           <div>
-            <div class="panel-title">资源权限矩阵</div>
-            <div class="panel-note">按资源实例授权，读取、证据原文、写入和运行门禁分别控制</div>
+            <div class="panel-title">本体授权矩阵</div>
+            <div class="panel-note">按角色声明对象、属性、事实行和行动范围；最终结果由 OAG 在查询时取交集</div>
           </div>
         </div>
         <div class="panel-body">
           <table class="matrix">
             <thead>
-              <tr><th>资源</th><th>读取</th><th>证据原文</th><th>写入 / 运行</th><th>当前状态</th><th>操作</th></tr>
+              <tr><th>角色 / 主体</th><th>对象范围</th><th>属性范围</th><th>事实行范围</th><th>行动权限</th><th>状态</th></tr>
             </thead>
             <tbody>
               <tr>
-                <td class="res-name"><b>月度经济运行文档源</b><small>OBS / monthly-docs</small></td>
-                <td><span class="badge allow">知识项目 + 分析人员</span></td>
-                <td><span class="badge limit">仅摘要 + 锚点</span></td>
-                <td><span class="badge block">禁止直接写入</span></td>
-                <td><span class="badge limit">OCR 待补齐</span></td>
-                <td><div class="row-actions"><a class="tiny" href="data-context.html?type=data">查看资源</a><a class="tiny" href="metadata-catalog.html?src=OBS">看画像</a></div></td>
+                <td class="res-name"><b>经济运行分析员</b><small>role://economic-analyst</small></td>
+                <td><span class="badge allow">指标观测、行业、报告</span></td>
+                <td><span class="badge limit">不含企业敏感明细</span></td>
+                <td><span class="badge allow">所属业务域</span></td>
+                <td><span class="badge block">只读</span></td>
+                <td><span class="badge allow">已生效</span></td>
               </tr>
               <tr>
-                <td class="res-name"><b>指标事实库</b><small>PostgreSQL / facts-db</small></td>
-                <td><span class="badge allow">报告编排 + 推演</span></td>
-                <td><span class="badge allow">事实证据可见</span></td>
-                <td><span class="badge limit">仅确认后写入</span></td>
-                <td><span class="badge allow">已受控</span></td>
-                <td><div class="row-actions"><a class="tiny" href="data-context.html?type=data">查看资源</a><a class="tiny" href="capability-orchestration.html?view=list">看编排</a></div></td>
+                <td class="res-name"><b>数据管家</b><small>role://data-steward</small></td>
+                <td><span class="badge allow">领域内全部对象</span></td>
+                <td><span class="badge allow">含溯源与质量字段</span></td>
+                <td><span class="badge allow">领域全量</span></td>
+                <td><span class="badge limit">候选提交需复核</span></td>
+                <td><span class="badge allow">已生效</span></td>
               </tr>
               <tr>
-                <td class="res-name"><b>企业月度上报数据</b><small>客户专库 / enterprise-feed</small></td>
-                <td><span class="badge allow">客户域角色</span></td>
-                <td><span class="badge block">禁止原文外发</span></td>
-                <td><span class="badge block">禁止自动写入</span></td>
-                <td><span class="badge limit">待授权</span></td>
-                <td><div class="row-actions"><a class="tiny" href="data-context.html?type=data">查看资源</a></div></td>
+                <td class="res-name"><b>数字推演服务</b><small>service://scenario-runtime</small></td>
+                <td><span class="badge allow">已发布对象</span></td>
+                <td><span class="badge limit">最小必要属性集</span></td>
+                <td><span class="badge limit">场景快照范围</span></td>
+                <td><span class="badge block">禁止生产副作用</span></td>
+                <td><span class="badge allow">已生效</span></td>
               </tr>
               <tr>
-                <td class="res-name"><b>事实提交 API</b><small>POST /v1/fact-submissions</small></td>
-                <td><span class="badge allow">审核人员</span></td>
-                <td><span class="badge block">不返回原文</span></td>
-                <td><span class="badge limit">仅人工确认</span></td>
-                <td><span class="badge allow">审核门禁开启</span></td>
-                <td><div class="row-actions"><a class="tiny" href="data-context.html?type=api">查看资源</a></div></td>
-              </tr>
-              <tr>
-                <td class="res-name"><b>文档证据 MCP</b><small>mcp://evidence</small></td>
-                <td><span class="badge allow">项目成员</span></td>
-                <td><span class="badge limit">返回片段锚点</span></td>
-                <td><span class="badge block">禁止越权摘要</span></td>
-                <td><span class="badge allow">可用</span></td>
-                <td><div class="row-actions"><a class="tiny" href="data-context.html?type=mcp">查看资源</a></div></td>
+                <td class="res-name"><b>外部审阅者</b><small>group://external-review</small></td>
+                <td><span class="badge limit">报告与公开分类</span></td>
+                <td><span class="badge block">隐藏身份与原始证据</span></td>
+                <td><span class="badge limit">显式授权实例</span></td>
+                <td><span class="badge block">禁止</span></td>
+                <td><span class="badge limit">待确认</span></td>
               </tr>
             </tbody>
           </table>
@@ -157,15 +150,15 @@ h1{font-family:Georgia,"Songti SC",serif;font-size:30px;font-weight:650;color:va
         <div class="panel-head">
           <div>
             <div class="panel-title">授权模型</div>
-            <div class="panel-note">身份投影、资源 ACL、行列权限和写入门禁分层处理</div>
+            <div class="panel-note">身份、对象契约、属性投影、事实行与行动门禁分层处理</div>
           </div>
         </div>
         <div class="panel-body">
           <div class="policy-grid">
-            <article class="policy"><span class="policy-icon">▣</span><b>身份投影</b><p>用户、组织、角色和项目范围取交集，先收窄到可见资源，再决定可读内容。</p><em>Identity Projection</em></article>
-            <article class="policy"><span class="policy-icon">▥</span><b>资源 ACL</b><p>继承源端 ACL、平台受控和组织内公开三种模式，按资源实例覆盖。</p><em>Resource ACL</em></article>
-            <article class="policy"><span class="policy-icon">◧</span><b>行列权限</b><p>对数据集和事实投影执行列级脱敏与行级过滤，证据原文另行控制。</p><em>Row / Column Scope</em></article>
-            <article class="policy"><span class="policy-icon">⌘</span><b>写入门禁</b><p>Logic、Action、API 和 MCP 的写入路径必须带审批角色，不允许直接绕过审核。</p><em>Write Gate</em></article>
+            <article class="policy"><span class="policy-icon">▣</span><b>身份范围</b><p>用户、组织、角色、项目与目的声明取交集，形成不可伪造的调用主体。</p><em>Identity Scope</em></article>
+            <article class="policy"><span class="policy-icon">▥</span><b>对象可见</b><p>按对象类型、生命周期和领域公开契约决定可发现、可查询的对象集合。</p><em>Object Scope</em></article>
+            <article class="policy"><span class="policy-icon">◧</span><b>属性与行</b><p>对 Feature 投影执行属性级隐藏、脱敏和事实行过滤，原始证据单独授权。</p><em>Feature / Row Scope</em></article>
+            <article class="policy"><span class="policy-icon">⌘</span><b>行动门禁</b><p>ActionDef 的生产副作用必须绑定 Policy、责任角色和人工确认，Logic 不能旁路。</p><em>Action Gate</em></article>
           </div>
         </div>
       </section>
@@ -176,15 +169,15 @@ h1{font-family:Georgia,"Songti SC",serif;font-size:30px;font-weight:650;color:va
         <div class="panel-head">
           <div>
             <div class="panel-title">当前适用范围</div>
-            <div class="panel-note" id="policySetName">PolicySet · resource-access-v1.4</div>
+            <div class="panel-note" id="policySetName">Authorization Snapshot · ontology-access@1.4</div>
           </div>
         </div>
         <div class="panel-body">
-          <div class="rule"><span>组织</span><b>福田区</b></div>
-          <div class="rule"><span>业务域</span><b>业务资源</b></div>
-          <div class="rule"><span>资源范围</span><b id="policyResource">全部资源</b></div>
-          <div class="rule"><span>默认边界</span><b>读取、证据、写入分离</b></div>
-          <div class="rule"><span>有效期</span><b>2026-07-01 起</b></div>
+          <div class="rule"><span>组织</span><b>当前组织</b></div>
+          <div class="rule"><span>业务域</span><b id="policyDomain">经济运行</b></div>
+          <div class="rule"><span>本体范围</span><b id="policyAsset">全部已发布对象</b></div>
+          <div class="rule"><span>授权快照</span><b id="authorizationSnapshot">auth-snapshot-2026-07</b></div>
+          <div class="rule"><span>策略修订</span><b id="policyRevision">policy-rev-1.4</b></div>
         </div>
       </section>
 
@@ -196,9 +189,9 @@ h1{font-family:Georgia,"Songti SC",serif;font-size:30px;font-weight:650;color:va
           </div>
         </div>
         <div class="panel-body">
-          <div class="scope-card warn"><b>跨部门读取</b><p>项目外成员申请查看文档原文时，必须降级为摘要或锚点。</p></div>
-          <div class="scope-card danger"><b>正式写入</b><p>任何 Agent 都没有自动写入权限；事实库和资源登记必须经过人工确认。</p></div>
-          <div class="scope-card"><b>敏感导出</b><p>企业明细、证据原文和资源凭据不得进入公共样例或公开下载。</p></div>
+          <div class="scope-card warn"><b>跨领域对象读取</b><p>外部领域只能读取公开对象契约与明确授权属性，不能继承整个对象定义。</p></div>
+          <div class="scope-card danger"><b>生产行动授权</b><p>任何 Agent 都不能凭对象读取权限获得 Action 执行权；副作用必须独立授权。</p></div>
+          <div class="scope-card"><b>敏感属性导出</b><p>身份字段、企业明细和证据原文不得进入公共投影或未授权 LLM 上下文。</p></div>
         </div>
       </section>
 
@@ -211,9 +204,9 @@ h1{font-family:Georgia,"Songti SC",serif;font-size:30px;font-weight:650;color:va
         </div>
         <div class="panel-body">
           <div class="audit-list">
-            <div class="audit-item"><i>✓</i><div><b>月度经济运行文档源通过权限校验</b><small>已对齐资源 ACL 与项目范围，证据原文仍受限。</small></div></div>
-            <div class="audit-item"><i class="warn">!</i><div><b>企业月度上报数据待补充授权</b><small>需要客户数据负责人和办公室负责人共同确认。</small></div></div>
-            <div class="audit-item"><i>✓</i><div><b>事实提交 API 保持写入门禁</b><small>只有审核角色可以触发正式提交。</small></div></div>
+            <div class="audit-item"><i>✓</i><div><b>指标观测查询通过授权投影</b><small>对象、属性和事实行均命中同一 Authorization Snapshot。</small></div></div>
+            <div class="audit-item"><i class="warn">!</i><div><b>外部审阅者申请敏感属性</b><small>身份字段与原始证据被拒绝，等待领域 Owner 裁决例外。</small></div></div>
+            <div class="audit-item"><i>✓</i><div><b>事实提交行动保持人工门禁</b><small>读取对象不授予写入权，正式提交仍要求 Reviewer 确认。</small></div></div>
           </div>
         </div>
       </section>
@@ -223,15 +216,29 @@ h1{font-family:Georgia,"Songti SC",serif;font-size:30px;font-weight:650;color:va
 
 <script>
 const permissionParams=new URL(location.href).searchParams;
-const resourceName=permissionParams.get('resource_name');
-const resourceType=permissionParams.get('resource_type');
-const resourceVersion=permissionParams.get('resource_version');
-if(resourceName){
-  const scope=document.getElementById('resourceScope');
+const assetName=permissionParams.get('object_name')||permissionParams.get('asset_name')||permissionParams.get('resource_name');
+const assetType=permissionParams.get('object_type')||permissionParams.get('asset_type')||permissionParams.get('resource_type');
+const assetRevision=permissionParams.get('schema_revision')||permissionParams.get('asset_revision')||permissionParams.get('resource_version');
+const domainRef=permissionParams.get('domain_ref');
+const authorizationSnapshot=permissionParams.get('authorization_snapshot_id');
+const policyRevision=permissionParams.get('policy_revision');
+if(assetName){
+  const scope=document.getElementById('assetScope');
   scope.hidden=false;
-  document.getElementById('resourceScopeText').textContent=`${resourceName}${resourceType?` · ${resourceType}`:''}${resourceVersion?` · ${resourceVersion}`:''}`;
-  document.getElementById('policyResource').textContent=resourceName;
-  document.getElementById('policySetName').textContent=`PolicySet · ${resourceType||'resource'}-access-v1.4`;
+  document.getElementById('assetScopeText').textContent=`${assetName}${assetType?` · ${assetType}`:''}${assetRevision?` · ${assetRevision}`:''}`;
+  document.getElementById('policyAsset').textContent=assetName;
+  document.getElementById('policySetName').textContent=`Authorization Scope · ${assetType||'ontology-object'}`;
+}
+if(domainRef)document.getElementById('policyDomain').textContent=domainRef;
+if(authorizationSnapshot)document.getElementById('authorizationSnapshot').textContent=authorizationSnapshot;
+if(policyRevision)document.getElementById('policyRevision').textContent=policyRevision;
+function createPolicyRevision(){
+  const button=document.getElementById('createPolicyButton');
+  const draft=`policy-draft-${Date.now().toString(36)}`;
+  button.textContent='草稿已创建';
+  button.disabled=true;
+  document.getElementById('policyRevision').textContent=draft;
+  cognitiveNotice(`授权修订草稿已创建\n${draft}`,{tone:'good'});
 }
 </script>
 </body>

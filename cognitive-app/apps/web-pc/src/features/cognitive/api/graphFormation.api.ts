@@ -1,6 +1,7 @@
 import type { BackendResult } from '../types'
 import { BackendStateEnum } from '../types'
 import { requestJson } from './businessMap.api'
+import { cognitiveFetch } from './cognitiveFetch'
 
 export interface OperatorPortContract {
   name: string
@@ -357,7 +358,7 @@ export interface FieldMapEntry {
 
 async function requestPipelineJson<T>(path: string, init: RequestInit): Promise<BackendResult<T>> {
   try {
-    const response = await fetch(path, {
+    const response = await cognitiveFetch(path, {
       ...init,
       headers: { Accept: 'application/json', 'Content-Type': 'application/json', ...init.headers }
     })

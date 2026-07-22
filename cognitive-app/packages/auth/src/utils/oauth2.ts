@@ -76,7 +76,7 @@ export function syncTokenFromKeycloak(keycloak: KeycloakInstance): TokenData | n
  * authStore.setUser(userInfo)
  * ```
  */
-export function convertKeycloakUserInfo(keycloakUserInfo: KeycloakUserInfo): UserInfo {
+export function convertKeycloakUserInfo(keycloakUserInfo: KeycloakUserInfo, tokenRoles: string[] = []): UserInfo {
   const userInfo: UserInfo = {
     // 将 UUID 格式的 sub 转换为无连字符的 id (参考 de-training)
     id: keycloakUserInfo.sub.replace(/-/g, ''),
@@ -87,7 +87,8 @@ export function convertKeycloakUserInfo(keycloakUserInfo: KeycloakUserInfo): Use
     firstName: keycloakUserInfo.given_name,
     lastName: keycloakUserInfo.family_name,
     name: keycloakUserInfo.name,
-    roles: keycloakUserInfo.roles || []
+    // Keycloak UserInfo 通常不返回 realm_access；角色以已签名 Access Token 为准。
+    roles: keycloakUserInfo.roles?.length ? keycloakUserInfo.roles : tokenRoles
   }
 
   const logInfo = {

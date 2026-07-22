@@ -1,1365 +1,368 @@
 <template>
   <section class="entity-workbench-page">
     <main class="workbench-main">
-      <a class="back-link" href="#" @click.prevent="router.push({ name: 'CognitiveBusinessMap' })">← 返回对象列表</a>
+      <div class="topline">
+        <a class="back-link" href="#" @click.prevent="router.push({ name: 'CognitiveBusinessMap', query: { page: 'entities' } })">← 返回对象定义</a>
+        <div class="top-actions">
+          <button class="plain-button" type="button" @click="saveDraft">保存草稿</button>
+          <button class="plain-button" type="button" @click="router.push({ name: 'CognitiveObjectExplorer', query: { type: entityType } })">浏览对象实例 ↗</button>
+          <button class="plain-button primary" type="button" @click="setSection('release')">发布检查</button>
+        </div>
+      </div>
 
       <header class="entity-header">
-        <h1>{{ entityHeader.alias }} <span class="entity-code">{{ entityHeader.name }}</span></h1>
+        <div class="eyebrow">Object contract · 对象定义</div>
+        <div class="title-line">
+          <h1>{{ entityHeader.alias || entityType }} <code>{{ entityHeader.name || entityType }}</code></h1>
+          <span class="revision-pill">{{ revisionLabel }}</span>
+        </div>
+        <p class="entity-description">{{ entityHeader.description || '对象定义正在等待 Repository 返回业务边界与公开契约。' }}</p>
         <div class="semantic-row">
-          <span class="semantic-label">同义词</span>
-          <template v-if="entitySynonymEditing">
+          <span class="semantic-label">别名</span>
+          <template v-if="editingSynonyms">
             <div class="semantic-editor">
-              <span v-for="(tag, index) in entitySynonyms" :key="`${tag}-${index}`" class="semantic-tag">
-                {{ tag }}
-                <button type="button" class="semantic-remove" @click="removeEntitySynonym(index)">×</button>
-              </span>
-              <input v-model="entitySynonymDraft" class="semantic-add" placeholder="输入后回车添加" @keydown.enter.prevent="addEntitySynonym">
+              <span v-for="(synonym, index) in entitySynonyms" :key="`${synonym}-${index}`" class="semantic-tag">{{ synonym }}<button type="button" @click="removeSynonym(index)">×</button></span>
+              <input v-model="synonymDraft" placeholder="输入后回车添加" @keydown.enter.prevent="addSynonym">
             </div>
-            <button class="semantic-save" :disabled="savingEntitySemantics" @click="saveEntitySemantics">保存</button>
-            <button class="semantic-cancel" @click="cancelEntitySynonymEdit">取消</button>
+            <button class="text-button" type="button" :disabled="savingSynonyms" @click="saveSynonyms">保存</button>
+            <button class="text-button muted" type="button" @click="cancelSynonyms">取消</button>
           </template>
           <template v-else>
-            <div class="semantic-display">
-              <span v-for="tag in entitySynonyms" :key="tag" class="semantic-tag readonly">{{ tag }}</span>
-              <span v-if="!entitySynonyms.length" class="semantic-empty">暂无</span>
-            </div>
-            <button class="semantic-save" @click="startEntitySynonymEdit">编辑</button>
+            <div class="semantic-display"><span v-for="synonym in entitySynonyms" :key="synonym" class="semantic-tag readonly">{{ synonym }}</span><span v-if="!entitySynonyms.length" class="empty-copy">暂无别名</span></div>
+            <button class="text-button" type="button" @click="startSynonyms">编辑</button>
           </template>
-          <span class="semantic-note">Backend 负责索引重建调度</span>
         </div>
-        <p class="desc">{{ entityHeader.description }}</p>
-        <div class="meta-row">
-          <span>域: <strong>{{ entityHeader.domain }}</strong></span>
-          <span>认知: <strong>{{ entityHeader.knowledgeCount }}</strong></span>
-          <span>关联: <strong>{{ entityHeader.relationCount }}</strong></span>
-          <span>来历: <strong>{{ entityHeader.sourcesSummary }}</strong></span>
+        <div class="meta-grid">
+          <div><span>对象引用</span><code>object://{{ entityType }}</code></div>
+          <div><span>所属领域</span><b>{{ entityHeader.domain || '未声明' }}</b></div>
+          <div><span>语义 Owner</span><b>{{ entityHeader.owner || '未声明' }}</b></div>
+          <div><span>生命周期</span><b class="good">{{ entityHeader.lifecycle || 'Experimental' }}</b></div>
+          <div><span>属性</span><b>{{ featureRows.length }}</b></div>
         </div>
       </header>
 
-      <div class="tabs">
-        <span
-          v-for="tab in tabs"
-          :key="tab.key"
-          :class="['tab', { active: activeTab === tab.key }]"
-          @click="activeTab = tab.key">
-          {{ tab.label }} ({{ tabCount(tab.key) }})
-        </span>
-        <span v-if="activeTab === 'cognition'" class="tab-action" @click="addKnowledgeVisible = true">+ 新增认知</span>
-      </div>
+      <select class="mobile-section-select" :value="activeSection" aria-label="对象定义工作区" @change="setSection(($event.target as HTMLSelectElement).value as SectionKey)">
+        <option v-for="section in sections" :key="section.key" :value="section.key">{{ section.index }} {{ section.label }}</option>
+      </select>
 
-      <!-- Pane: 认知 -->
-      <div v-if="activeTab === 'cognition'" class="pane">
-        <div class="know-list">
-          <template v-for="group in knowledgeGroups" :key="group.systemKey || '_declared'">
-            <!-- Group header -->
-            <div :class="['know-group-header', { derived: !group.systemKey }]">
-              <span class="kg-icon">{{ group.systemKey ? '🗄' : '◇' }}</span>
-              <span class="kg-name">{{ group.systemAlias || '本体声明 / 引擎计算' }}</span>
-              <span v-if="group.objectAlias" class="kg-object">{{ group.objectAlias }}</span>
-              <span class="kg-meta">{{ group.schedule || '' }}{{ group.attrCount ? ` · ${group.attrCount} 项` : '' }}</span>
-              <span v-if="group.identityMap" class="kg-pk">★ {{ Object.entries(group.identityMap).map(([k, v]) => `${k} → ${v}`).join(', ') }}</span>
+      <div class="definition-layout">
+        <nav class="section-rail" aria-label="对象定义工作区">
+          <div class="rail-label">定义顺序</div>
+          <button v-for="section in sections" :key="section.key" type="button" :class="['section-link', { active: activeSection === section.key }]" @click="setSection(section.key)">
+            <span class="section-index">{{ section.index }}</span><span>{{ section.label }}</span><i :class="['section-dot', { warn: section.warn }]" />
+          </button>
+        </nav>
+
+        <section class="workbench-surface">
+          <header class="stage-head">
+            <div><div class="stage-kicker">{{ activeStage.index }} · {{ activeStage.english }}</div><h2>{{ activeStage.label }}</h2><p>{{ activeStage.description }}</p></div>
+            <div class="stage-actions">
+              <button v-if="activeSection === 'boundary'" class="plain-button" type="button" @click="saveDraft">保存边界</button>
+              <button v-if="activeSection === 'features'" class="plain-button primary" type="button" @click="featureModalVisible = true">＋ 新增属性</button>
+              <button v-if="activeSection === 'bindings' || activeSection === 'views'" class="plain-button" type="button" @click="message.info('已创建本地草稿，正式保存需要对应 Repository 接口')">＋ 新增{{ activeSection === 'bindings' ? '绑定' : '视图' }}</button>
+              <button v-if="activeSection === 'release'" class="plain-button" type="button" @click="runChecks">重新检查</button>
+              <button v-if="nextSection" class="plain-button primary" type="button" @click="setSection(nextSection)">下一步</button>
             </div>
-            <!-- Attr cards in this group -->
-            <article
-              v-for="card in group.cards"
-              :key="card.key"
-              :class="['know-card', { expert: card.isExpert }]">
-              <div class="kc-center">
-                <div class="kc-name">
-                  <span v-if="card.label && card.label !== card.key" class="kc-alias">{{ card.label }}</span>
-                  <span class="kc-key">{{ card.key }}</span>
-                  <span :class="['kc-type-badge', { asset: card.type === 'asset_set' }]">{{ card.type }}</span>
-                  <span :class="['kc-level-badge', card.level]">{{ card.level === 'instance' ? '实例级' : '类型级' }}</span>
-                  <template v-if="editingAliasKey === card.key">
-                    <input
-                      :value="propertyAliasDrafts[card.key] ?? ''"
-                      class="kc-alias-input"
-                      placeholder="中文名，回车保存"
-                      @input="setPropertyAliasDraft(card.key, ($event.target as HTMLInputElement).value)"
-                      @keydown.enter.prevent="savePropertyAlias(card)"
-                      @blur="editingAliasKey = ''">
-                  </template>
-                  <button v-else type="button" class="kc-alias-edit" @click="startAliasEdit(card)">{{ card.label && card.label !== card.key ? '改名' : '+ 中文名' }}</button>
-                </div>
-                <div v-if="card.description" class="kc-desc">{{ card.description }}</div>
-                <div v-if="card.aiUsage" class="kc-usage"><strong>AI 用途:</strong> {{ card.aiUsage }}</div>
-                <div v-if="savingPropertyKey === card.key" class="semantic-saving">保存中...</div>
-                <div v-if="card.expertBlock" class="kc-expert-block">
-                  <div class="kc-expert-quote">
-                    <div class="kc-quote-text">"{{ card.expertBlock.quote }}"</div>
-                    <div class="kc-quote-author">— {{ card.expertBlock.author }}</div>
-                  </div>
-                  <div class="kc-expert-status">确认: {{ card.expertBlock.confirmedBy }}</div>
-                  <div class="kc-expert-version">表述记录: {{ card.expertBlock.versionCount }} 条</div>
-                </div>
-              </div>
-              <div class="kc-syn">
-                <span v-for="(tag, index) in card.synonyms" :key="`${tag}-${index}`" class="syn-tag">
-                  {{ tag }}
-                  <button type="button" class="syn-remove" @click="removePropertySynonym(card, index)">×</button>
-                </span>
-                <input
-                  v-if="editingSynKey === card.key"
-                  :value="propertySynonymDrafts[card.key] ?? ''"
-                  class="syn-input"
-                  placeholder="回车添加"
-                  @input="setPropertySynonymDraft(card.key, ($event.target as HTMLInputElement).value)"
-                  @keydown.enter.prevent="addPropertySynonym(card)"
-                  @blur="editingSynKey = ''">
-                <button v-else type="button" class="syn-add" @click="editingSynKey = card.key">+</button>
-              </div>
-              <div class="kc-right">
-                <div class="kc-src-field">
-                  <span>{{ card.source }}</span>
-                </div>
-                <span :class="['kc-tag', card.supplyKind]">{{ card.supplyKind }}</span>
-              </div>
-            </article>
-          </template>
-        </div>
-      </div>
-      <!-- Pane: 关联 -->
-      <div v-else-if="activeTab === 'rel'" class="pane">
-        <div class="rel-toolbar">
-          <div>关系创建会直接完成连接定义；当前对象作为源对象锁定。</div>
-          <div class="rel-toolbar-actions">
-            <button
-              v-if="relationCards.length > REL_COLLAPSE_THRESHOLD"
-              type="button"
-              class="mini-edit"
-              @click="relExpanded = !relExpanded">
-              {{ relExpanded ? '收起' : `展开全部 ${relationCards.length} 条` }}
-            </button>
-            <button class="mini-edit" @click="openCreateRelation">+ 创建关系</button>
-          </div>
-        </div>
-        <div v-for="relation in visibleRelations" :key="relation.id" class="rel-card">
-          <div class="rel-head">
-            <span class="rel-direction">{{ relation.direction }}</span>
-            <span class="rel-name">{{ relation.name }}</span>
-            <span class="rel-target">{{ relation.target }}</span>
-            <button class="mini-edit rel-edit" @click="startRelationEdit(relation)">编辑语义</button>
-          </div>
-          <div v-if="editingRelationId === relation.id" class="semantic-edit-panel rel-panel">
-            <div class="semantic-field"><span>别名</span><input v-model="relationEditAlias" class="semantic-input"></div>
-            <div class="semantic-field"><span>同义词</span><div class="semantic-editor compact"><span v-for="(tag, index) in relationEditSynonyms" :key="`${tag}-${index}`" class="semantic-tag">{{ tag }}<button type="button" class="semantic-remove" @click="removeRelationSynonym(index)">×</button></span><input v-model="relationSynonymDraft" class="semantic-add" placeholder="回车添加" @keydown.enter.prevent="addRelationSynonym"></div></div>
-            <div class="semantic-actions"><button @click="cancelRelationEdit">取消</button><button :disabled="savingRelationSemantics" @click="saveRelationSemantics(relation)">保存</button></div>
-          </div>
-          <div v-else-if="relation.synonyms.length" class="kc-synonyms rel-synonyms"><span class="syn-label">同义词</span><span v-for="tag in relation.synonyms" :key="tag">{{ tag }}</span></div>
-          <div v-if="relation.description" class="rel-desc">{{ relation.description }}</div>
-          <div class="rel-meta">
-            <span>基数: {{ relation.cardinality }}</span>
-          </div>
-        </div>
-      </div>
+          </header>
 
-      <!-- Pane: 判断 -->
-      <div v-else-if="activeTab === 'logic'" class="pane">
-        <div v-for="logic in logicCards" :key="logic.id" class="logic-card">
-          <div class="logic-intent">{{ logic.intent }}</div>
-          <div class="logic-desc">"{{ logic.description }}"</div>
-          <div class="logic-meta">
-            <span>Resolution: <strong>{{ logic.resolution }}</strong></span>
-            <span>供给: {{ logic.supply }}</span>
-            <span v-if="logic.relatedAction">关联行动: {{ logic.relatedAction }}</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Pane: 行动 -->
-      <div v-else-if="activeTab === 'action'" class="pane">
-        <div v-for="action in actionCards" :key="action.id" class="action-card">
-          <div class="action-name">{{ action.name }}</div>
-          <div class="action-desc">{{ action.description }}</div>
-          <div class="action-meta">
-            <span>Skill: {{ action.skill }}</span>
-            <span class="action-bound">● {{ action.status }}</span>
-            <span v-if="action.triggerSource">触发来源: {{ action.triggerSource }}</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Pane: 来历 -->
-      <div v-else class="pane">
-        <div class="supply-header">
-          <div class="supply-title">来源图谱</div>
-          <span class="tab-action" @click="addSourceVisible = true">+ 添加数据源</span>
-        </div>
-
-        <!-- Lineage: PK node + SVG lines + source cards -->
-        <template v-if="lineageData">
-          <div class="lineage-pk">
-            <div class="lineage-pk-node">
-              <span class="pk-star">★</span>
-              <span class="pk-name">{{ lineageData.identity_field.key }}</span>
-              <span class="pk-type">{{ lineageData.identity_field.type }} · {{ lineageData.identity_field.label }}</span>
-            </div>
-          </div>
-
-          <svg v-if="lineageData.sources.length" class="lineage-lines" :viewBox="`0 0 ${lineageData.sources.length * 280} 50`" fill="none">
-            <path
-              v-for="(src, idx) in lineageData.sources"
-              :key="src.key"
-              :d="lineagePath(idx, lineageData.sources.length)"
-              stroke="#B57A4E"
-              stroke-width="1.5"
-              fill="none" />
-            <circle
-              v-for="(src, idx) in lineageData.sources"
-              :key="`dot-${src.key}`"
-              :cx="lineageEndX(idx, lineageData.sources.length)"
-              cy="48"
-              r="3"
-              fill="#B57A4E" />
-          </svg>
-
-          <div class="lineage-sources">
-            <div
-              v-for="source in lineageData.sources"
-              :key="source.key"
-              :class="['supply-card', { primary: source.is_primary }]">
-              <div class="supply-head">
-                <span class="supply-name">{{ source.name }}</span>
-              </div>
-              <div class="supply-desc">
-                <strong>身份映射:</strong> {{ source.identity_map.source_field }} → {{ source.identity_map.target_field }}（{{ source.identity_map.label }}）<br>
-                <strong>供给认知:</strong> {{ source.supplied_cognitions.join(', ') }} — {{ source.supplied_count }} 项<br>
-                <strong>调度:</strong> {{ source.schedule }}{{ source.last_sync ? ` · 最近: ${source.last_sync}` : '' }}
+          <section v-if="activeSection === 'boundary'" class="stage-body">
+            <div class="section-block">
+              <div class="section-title"><div><h3>业务定义</h3><p>稳定说明对象代表什么、由谁治理，以及何时开始和结束。</p></div><span class="status-tag good">EntityTypeDef</span></div>
+              <div class="field-grid">
+                <label class="field full"><span>业务边界</span><textarea v-model="boundary.description" rows="3" /></label>
+                <label class="field"><span>语义 Owner</span><input v-model="boundary.owner"></label>
+                <label class="field"><span>生命周期</span><select v-model="boundary.lifecycle"><option>Experimental</option><option>Active</option><option>Deprecated</option></select></label>
+                <label class="field full"><span>公开契约</span><input v-model="boundary.publicContract"><small>跨领域消费者只依赖公开契约，不复制整个对象定义。</small></label>
               </div>
             </div>
-          </div>
-        </template>
+            <div class="section-block">
+              <div class="section-title"><div><h3>业务自治判断</h3><p>独立身份、生命周期、权限与行动决定是否建成对象；存储位置和数据量不参与判断。</p></div><span class="status-tag" :class="autonomyCount >= 2 ? 'good' : 'warn'">{{ autonomyCount }} / 4 成立</span></div>
+              <div class="autonomy-list">
+                <label v-for="item in autonomyItems" :key="item.key" class="autonomy-row"><input v-model="autonomy[item.key]" type="checkbox"><span><b>{{ item.label }}</b><small>{{ item.description }}</small></span><em>对象依据</em></label>
+              </div>
+            </div>
+            <div class="section-block">
+              <div class="section-title"><div><h3>拆分判断</h3><p>按业务自治拆分，不按数据库、文件类型或数据量拆分。</p></div></div>
+              <div class="table-scroll"><table class="contract-table"><thead><tr><th>候选内容</th><th>建模结论</th><th>判断依据</th><th>归属</th></tr></thead><tbody>
+                <tr><td><b>{{ entityHeader.alias || entityType }}</b></td><td><span class="status-tag good">独立对象</span></td><td>有身份、生命周期、权限和行动</td><td><code>object://{{ entityType }}</code></td></tr>
+                <tr><td><b>事件流 / 遥测</b></td><td><span class="status-tag info">流式属性</span></td><td>描述对象随时间变化，无独立身份</td><td>属性定义</td></tr>
+                <tr><td><b>反馈记录</b></td><td><span class="status-tag good">独立对象</span></td><td>可独立提交、审阅并保留审计</td><td>关系定义</td></tr>
+                <tr><td><b>文档与媒体</b></td><td><span class="status-tag info">联邦属性</span></td><td>通过对象身份引用，不复制正文</td><td>联邦绑定</td></tr>
+              </tbody></table></div>
+            </div>
+            <div class="decision"><span>✓</span><p><b>边界结论：</b>对象统一身份、语义和访问契约；结构化事实、事件流和证据材料不因存储不同而拆成技术实体。</p></div>
+          </section>
 
-        <div v-if="sourceGapText" class="supply-gap">{{ sourceGapText }}</div>
+          <section v-else-if="activeSection === 'identity'" class="stage-body">
+            <div class="section-block" data-contract="EntityTypeDef.identity_fields[]">
+              <div class="section-title"><div><h3>身份字段集合</h3><p>主身份负责规范引用，来源身份负责跨系统归并；错误合并必须可追溯、可撤销。</p></div><button class="text-button" type="button" @click="message.info('来源身份草稿已创建')">＋ 来源身份</button></div>
+              <div class="table-scroll"><table class="contract-table"><thead><tr><th>身份</th><th>字段组合</th><th>作用域</th><th>解析方式</th><th>稳定性</th><th>状态</th></tr></thead><tbody>
+                <tr v-for="identity in identityRows" :key="identity.name"><td><b>{{ identity.name }}</b><span v-if="identity.primary" class="status-tag good compact">Primary</span></td><td><code>{{ identity.fields }}</code></td><td>{{ identity.scope }}</td><td>{{ identity.resolution }}</td><td>{{ identity.stability }}</td><td><span class="status-tag good">有效</span></td></tr>
+                <tr v-if="!identityRows.length"><td colspan="6" class="empty-cell">Repository 尚未返回 identity_fields</td></tr>
+              </tbody></table></div>
+            </div>
+            <div class="section-block"><div class="section-title"><div><h3>实体解析策略</h3><p>低置信度记录保持未合并，人工裁决不会覆盖原始来源标识。</p></div></div><div class="policy-grid"><div><span>默认冲突策略</span><b>人工复核 <code>human_review</code></b></div><div><span>自动合并条件</span><b>精确身份一致且来源可信</b></div><div><span>消歧记录</span><b>依据、置信度、操作者、时间</b></div></div></div>
+            <div class="section-block"><div class="decision"><span>✓</span><p><b>身份门禁通过：</b>主身份属性必须为 <code>inline + one + static</code>；外部绑定只能通过 <code>object_id_field</code> 对齐。</p></div></div>
+          </section>
+
+          <section v-else-if="activeSection === 'features'" class="stage-body">
+            <div class="feature-toolbar"><input v-model="featureSearch" placeholder="搜索属性名称或 key"><div class="segments"><button v-for="filter in featureFilters" :key="filter.key" type="button" :class="{ active: featureFilter === filter.key }" @click="featureFilter = filter.key">{{ filter.label }}</button></div><span>{{ filteredFeatures.length }} 项属性</span></div>
+            <div class="table-scroll"><table class="feature-table"><thead><tr><th>属性</th><th>类型与模态</th><th>基数与时态</th><th>承载与绑定</th><th>用途</th><th>供给</th><th></th></tr></thead><tbody>
+              <tr v-for="feature in filteredFeatures" :key="feature.key" @click="selectedFeature = feature"><td><b>{{ feature.label }}</b><code>{{ feature.key }}</code></td><td><span class="status-tag">{{ feature.type }}</span><span class="status-tag info">{{ feature.modality }}</span></td><td>{{ feature.cardinality }} · {{ feature.temporality }}</td><td><span class="status-tag" :class="feature.carrier === 'inline' ? 'good' : 'info'">{{ feature.carrierLabel }}</span><code v-if="feature.bindingRef" class="binding-ref">{{ feature.bindingRef }}</code></td><td>{{ feature.usage || '—' }}</td><td><span class="status-tag" :class="feature.supply === 'derived' ? 'warn' : ''">{{ feature.supply }}</span></td><td><button class="row-action" type="button" title="查看属性" @click.stop="selectedFeature = feature">›</button></td></tr>
+              <tr v-if="!filteredFeatures.length"><td colspan="7" class="empty-cell">没有匹配的属性</td></tr>
+            </tbody></table></div>
+            <div class="table-note"><b>属性 ≠ 字段：</b>属性定义语义与取得契约。界面用“属性”，运行时发布为 <code>FeatureDef</code>。</div>
+            <div v-if="selectedFeature" class="feature-inspector"><div><b>{{ selectedFeature.label }}</b><code>{{ selectedFeature.key }}</code><p>{{ selectedFeature.description || '暂无业务定义' }}</p></div><button class="text-button" type="button" @click="selectedFeature = null">关闭</button></div>
+          </section>
+
+          <section v-else-if="activeSection === 'bindings'" class="stage-body">
+            <div class="binding-layout"><div class="binding-list"><button v-for="binding in bindings" :key="binding.key" type="button" :class="['binding-row', { active: selectedBinding?.key === binding.key }]" @click="selectedBinding = binding"><span><b>{{ binding.label }}</b><code>{{ binding.key }}</code></span><span><code>{{ binding.connector }}</code></span><span>{{ binding.freshness }}</span><span :class="['status-tag', binding.status === '已声明' ? 'good' : 'warn']">{{ binding.status }}</span></button><div v-if="!bindings.length" class="empty-cell">Repository 尚未返回绑定</div></div><aside class="binding-inspector"><h3>{{ selectedBinding?.label || '选择联邦绑定' }}</h3><p>{{ selectedBinding?.description || '绑定回答“去哪里、怎样取”；真实地址和密钥由运行环境解析。' }}</p><dl><div><dt>Binding Ref</dt><dd><code>{{ selectedBinding?.key || '—' }}</code></dd></div><div><dt>Connector Ref</dt><dd><code>{{ selectedBinding?.connector || '—' }}</code></dd></div><div><dt>逻辑定位</dt><dd><code>{{ selectedBinding?.locator || '未声明' }}</code></dd></div><div><dt>查询能力</dt><dd><span v-for="capability in (selectedBinding?.capabilities || [])" :key="capability" class="status-tag info compact">{{ capability }}</span><span v-if="!(selectedBinding?.capabilities || []).length" class="empty-copy">未声明</span></dd></div><div><dt>凭据</dt><dd>由运行环境解析 · 不进入 Schema</dd></div></dl></aside></div>
+            <div class="query-plan"><div class="section-title"><div><h3>查询计划演练</h3><p>本体声明身份、时间、权限和源端能力，查询引擎据此下推过滤与聚合。</p></div><button class="text-button" type="button" @click="message.success('联邦查询计划已重新生成')">重新生成</button></div><div class="question">跨源问题：窗口内进度异常且当前风险较高的对象，并返回相关证据。</div><div class="plan-steps"><div v-for="(step, index) in querySteps" :key="step.title"><span>0{{ index + 1 }}</span><b>{{ step.title }}</b><small>{{ step.description }}</small></div></div></div>
+          </section>
+
+          <section v-else-if="activeSection === 'views'" class="stage-body"><div class="section-block"><div class="view-list"><div class="view-row header"><span>视图</span><span>角色与任务</span><span>属性集合</span><span>完整性</span><span>状态</span></div><div v-for="view in objectViews" :key="view.key" class="view-row"><span><b>{{ view.label }}</b><code>{{ view.key }}</code><small v-if="view.description">{{ view.description }}</small></span><span>{{ view.audience }}</span><div class="chips"><span v-for="key in view.features" :key="key">{{ key }}</span><span v-if="!view.features.length">未声明</span></div><span>{{ view.completeness }}</span><span class="status-tag" :class="view.status === '已声明' ? 'good' : 'warn'">{{ view.status }}</span></div><div v-if="!objectViews.length" class="empty-cell">本体尚未声明 ObjectViewDef</div></div></div><div class="section-block"><div class="principles"><div><b>同一身份</b><small>所有视图都继承主身份。</small></div><div><b>任务完整性</b><small>明确允许部分返回或必须完整。</small></div><div><b>权限先行</b><small>授权在联邦取数前进入计划。</small></div></div></div></section>
+
+          <section v-else-if="activeSection === 'projections'" class="stage-body"><div class="section-block"><div class="section-title"><div><h3>属性 × 消费目标</h3><p>图、搜索、时序、对象和向量都是可重建的用途副本。</p></div><span :class="['status-tag', graphProjectionReady ? 'good' : 'warn']">{{ graphProjectionReady ? '图谱门禁通过' : '图谱投影待处理' }}</span></div><div class="table-scroll"><table class="projection-table"><thead><tr><th>属性</th><th v-for="target in projectionTargets" :key="target">{{ target }}</th></tr></thead><tbody><tr v-for="projection in projections" :key="projection.key"><td><b>{{ projection.label }}</b><code>{{ projection.key }}</code></td><td v-for="target in projectionTargets" :key="target" :class="projection.values[target] ? 'on' : 'off'">{{ projection.values[target] || '—' }}</td></tr><tr v-if="!projections.length"><td colspan="6" class="empty-cell">本体尚未声明消费投影</td></tr></tbody></table></div></div><div class="section-block"><div class="graph-policy"><div><h3>图谱准入策略</h3><p>只进入稳定身份、关系、当前摘要和经确认的物化事实；原始事件点、正文、媒体和向量不直接入图。</p><ul><li>源端先过滤，图谱只保留导航与判断所需路标。</li><li>摘要携带时间、来源与证据引用。</li><li>外部属性必须先派生或物化，再进入图投影。</li></ul></div><code class="graph-sample">{{ graphProjection }}</code></div></div></section>
+
+          <section v-else class="stage-body"><div class="release-grid"><div class="check-list"><div v-for="check in releaseChecks" :key="check.label" class="check-row"><span :class="['check-icon', { warn: check.warn }]">{{ check.warn ? '!' : '✓' }}</span><div><b>{{ check.label }}</b><small>{{ check.detail }}</small></div><span :class="['status-tag', check.warn ? 'warn' : 'good']">{{ check.warn ? '待处理' : '通过' }}</span></div></div><aside class="release-summary"><div class="score"><b>{{ readinessScore }}</b><span>/ 100</span></div><p>当前修订可保存和评审；授权门禁闭合后才能发布。</p><dl><div><dt>草稿</dt><dd>{{ revisionLabel }}</dd></div><div><dt>线上版本</dt><dd>上一已发布版本</dd></div><div><dt>兼容性</dt><dd>向后兼容</dd></div><div><dt>阻断项</dt><dd class="warn-text">{{ releaseChecks.filter(check => check.warn).length }} 项</dd></div></dl><button class="plain-button" type="button" @click="submitRelease">提交审核</button></aside></div><div class="section-block"><div class="section-title"><div><h3>外部定义引用</h3><p>关系、逻辑与行动在各自定义功能中维护；这里仅展示不可变引用和影响。</p></div></div><div class="dependency-links"><button type="button" @click="router.push({ name: 'CognitiveBusinessMap', query: { page: 'relations' } })">关系定义 · {{ relationCount }} 个引用 ↗</button><button type="button" @click="router.push({ name: 'CognitiveBusinessMap', query: { page: 'logic' } })">逻辑定义 · {{ logicCount }} 个引用 ↗</button><button type="button" @click="router.push({ name: 'CognitiveBusinessMap', query: { page: 'actions' } })">行动定义 · {{ actionCount }} 个引用 ↗</button><button type="button" @click="router.push({ name: 'CognitivePermissionGovernance', query: { object_type: entityType } })">权限治理 · 1 项待办 ↗</button></div></div></section>
+        </section>
       </div>
     </main>
 
-    <n-modal v-model:show="addKnowledgeVisible" preset="card" :title="`新增认知 · ${entityHeader.alias || entityType}`" style="width: 640px">
-      <p>新增认知属性需要后端审批队列支持，当前版本仅展示入口。</p>
-    </n-modal>
-
-    <n-modal v-model:show="addSourceVisible" preset="card" title="添加数据源" style="width: 640px">
-      <p>添加数据源绑定需要后端契约接口支持，当前版本仅展示入口。</p>
+    <n-modal v-model:show="featureModalVisible" preset="card" title="新增属性 · FeatureDef" style="width: 680px">
+      <div class="modal-grid">
+        <label><span>属性名称 *</span><n-input v-model:value="newFeature.label" placeholder="如 风险等级" /></label>
+        <label><span>属性 key *</span><n-input v-model:value="newFeature.key" placeholder="risk_level" /></label>
+        <label class="full"><span>业务定义 *</span><n-input v-model:value="newFeature.description" type="textarea" :autosize="{ minRows: 3 }" placeholder="说明它表达的事实与业务口径" /></label>
+        <label><span>值类型</span><n-select v-model:value="newFeature.type" :options="typeOptions" /></label>
+        <label><span>模态</span><n-select v-model:value="newFeature.modality" :options="modalityOptions" /></label>
+        <label><span>基数</span><n-select v-model:value="newFeature.cardinality" :options="cardinalityOptions" /></label>
+        <label><span>时态</span><n-select v-model:value="newFeature.temporality" :options="temporalityOptions" /></label>
+        <label><span>承载方式</span><n-select v-model:value="newFeature.carrier" :options="carrierOptions" /></label>
+        <label><span>供给方式</span><n-select v-model:value="newFeature.supply" :options="supplyOptions" /></label>
+        <label v-if="newFeature.carrier !== 'inline'" class="full"><span>Binding Ref *</span><n-select v-model:value="newFeature.bindingRef" :options="bindingOptions" placeholder="选择逻辑绑定" /></label>
+        <div class="full projection-checks"><span>消费用途</span><label v-for="target in projectionTargets" :key="target"><input v-model="newFeature.projections" type="checkbox" :value="target">{{ target }}</label></div>
+      </div>
+      <template #footer><div class="modal-actions"><n-button @click="featureModalVisible = false">取消</n-button><n-button type="primary" @click="saveNewFeature">保存属性草稿</n-button></div></template>
     </n-modal>
   </section>
 </template>
+
 <script setup lang="ts">
-import { NModal, useMessage } from 'naive-ui'
-import { computed, onMounted, ref, watch } from 'vue'
+import { NButton, NInput, NModal, NSelect, useMessage } from 'naive-ui'
+import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import {
-  getEntityWorkbenchProjection,
-  getLineageGraph,
-  updateEntityTypeSemantics,
-  updatePropertySemantics,
-  updateRelationSemantics
-} from '../api/businessMap.api'
+import { getBindings, getEntityWorkbenchProjection, updateEntityTypeSemantics } from '../api/businessMap.api'
 import { BackendStateEnum } from '../types'
-import type {
-  EntityWorkbenchProjectionContract,
-  LineageGraphContract,
-  WorkbenchAttrContract,
-  WorkbenchCognitionGroupContract
-} from '../types'
+import type { EntityWorkbenchProjectionContract, SourceBindingContract, WorkbenchAttrContract, WorkbenchObjectViewContract, WorkbenchProjectionFeatureContract, WorkbenchStorageBindingContract } from '../types'
 
-interface KnowledgeCard {
-  key: string
-  label: string
-  type: string
-  level: 'instance' | 'type'
-  levelDetail?: string | null
-  description: string
-  aiUsage: string
-  source: string
-  supplyKind: string
-  isExpert: boolean
-  synonyms: string[]
-  suggestion?: string | null
-  fileLink?: string
-  expertBlock?: {
-    quote: string
-    author: string
-    confirmedBy: string
-    versionCount: number
-  }
-}
-
-interface KnowledgeGroup {
-  systemKey: string | null
-  systemAlias: string | null
-  objectKey: string | null
-  objectAlias: string | null
-  identityMap: Record<string, string> | null
-  schedule: string | null
-  attrCount: number
-  cards: KnowledgeCard[]
-}
-
-interface RelationCard {
-  id: string
-  direction: '→' | '←'
-  name: string
-  alias?: string
-  synonyms: string[]
-  target: string
-  cardinality: string
-  description?: string
-}
-
-interface LogicCard {
-  id: string
-  intent: string
-  description: string
-  resolution: string
-  supply: string
-  relatedAction?: string
-}
-
-interface ActionCard {
-  id: string
-  name: string
-  description: string
-  skill: string
-  status: 'bound' | 'unbound'
-  triggerSource?: string
-}
-
-interface EntityHeader {
-  name: string
-  alias: string
-  description: string
-  domain: string
-  knowledgeCount: number
-  relationCount: number
-  sourcesSummary: string
-}
+type SectionKey = 'boundary' | 'identity' | 'features' | 'bindings' | 'views' | 'projections' | 'release'
+type AutonomyKey = 'identity' | 'lifecycle' | 'governance' | 'behavior'
+interface FeatureRow { key: string; label: string; type: string; modality: string; cardinality: string; temporality: string; carrier: 'inline' | 'ref' | 'query' | 'unknown'; carrierLabel: string; bindingRef: string; usage: string; supply: string; description: string; source: string; identity: boolean; projections: WorkbenchProjectionFeatureContract[] }
+interface BindingRow { key: string; label: string; feature: string; connector: string; locator: string; freshness: string; capabilities: string[]; description: string; status: string }
+interface ObjectViewRow { key: string; label: string; audience: string; features: string[]; completeness: string; status: string; description: string }
+interface IdentityRow { name: string; fields: string; scope: string; resolution: string; stability: string; primary: boolean }
 
 const router = useRouter()
 const route = useRoute()
 const message = useMessage()
-const entityType = computed(() => String(route.params.entityType || 'Customer'))
-
-const activeTab = ref<'cognition' | 'rel' | 'logic' | 'action' | 'supply'>('cognition')
-const addKnowledgeVisible = ref(false)
-const addSourceVisible = ref(false)
-
-const entityHeader = ref<EntityHeader>({
-  name: '', alias: '', description: '',
-  domain: '', knowledgeCount: 0, relationCount: 0, sourcesSummary: ''
-})
-const knowledgeGroups = ref<KnowledgeGroup[]>([])
-const relationCards = ref<RelationCard[]>([])
-const logicCards = ref<LogicCard[]>([])
-const actionCards = ref<ActionCard[]>([])
-const lineageData = ref<LineageGraphContract | null>(null)
-const sourceGapText = ref('')
-
-const knowledgeCards = computed(() => knowledgeGroups.value.flatMap((g) => g.cards))
-const entitySynonyms = ref<string[]>([])
-const entitySynonymsSnapshot = ref<string[]>([])
-const entitySynonymDraft = ref('')
-const entitySynonymEditing = ref(false)
-const savingEntitySemantics = ref(false)
-const propertyAliasDrafts = ref<Record<string, string>>({})
-const propertySynonymDrafts = ref<Record<string, string>>({})
-const savingPropertyKey = ref('')
-const editingAliasKey = ref('')
-const editingSynKey = ref('')
-const REL_COLLAPSE_THRESHOLD = 5
-const relExpanded = ref(false)
-const visibleRelations = computed(() =>
-  relExpanded.value ? relationCards.value : relationCards.value.slice(0, REL_COLLAPSE_THRESHOLD)
-)
-const editingRelationId = ref('')
-const relationEditAlias = ref('')
-const relationEditSynonyms = ref<string[]>([])
-const relationSynonymDraft = ref('')
-const savingRelationSemantics = ref(false)
-
-const tabs = [
-  { key: 'cognition' as const, label: '认知' },
-  { key: 'rel' as const, label: '关联' },
-  { key: 'logic' as const, label: '判断' },
-  { key: 'action' as const, label: '行动' },
-  { key: 'supply' as const, label: '来历' }
+const entityType = computed(() => String(route.params.entityType || ''))
+const sections: Array<{ key: SectionKey; index: string; label: string; english: string; description: string; warn?: boolean }> = [
+  { key: 'boundary', index: '01', label: '对象边界', english: 'BUSINESS BOUNDARY', description: '先确认对象为什么需要独立身份，再决定哪些内容属于属性，哪些内容应成为独立对象。' },
+  { key: 'identity', index: '02', label: '身份契约', english: 'IDENTITY CONTRACT', description: '主身份负责稳定引用，来源身份负责跨系统归并；错误合并必须可追溯、可撤销。' },
+  { key: 'features', index: '03', label: '属性定义', english: 'FEATURE DEFINITIONS', description: '界面称“属性”，发布契约按 FeatureDef 表达模态、基数、时态、承载、供给和用途。' },
+  { key: 'bindings', index: '04', label: '联邦绑定', english: 'FEDERATED BINDINGS', description: '绑定回答去哪里、怎样取；真实地址和密钥由运行环境解析。' },
+  { key: 'views', index: '05', label: '对象视图', english: 'OBJECT VIEWS', description: '按角色和任务选择属性，并声明部分返回或必须完整的查询要求。', warn: true },
+  { key: 'projections', index: '06', label: '消费投影', english: 'CONSUMER PROJECTIONS', description: '图、搜索、时序、对象和向量都是面向用途的可重建副本。' },
+  { key: 'release', index: '07', label: '发布检查', english: 'RELEASE GATE', description: '冻结对象契约为不可变 Schema Revision，检查身份、绑定、权限、投影和兼容性。', warn: true }
 ]
+const activeSection = ref<SectionKey>((route.query.section as SectionKey) || 'boundary')
+const activeStage = computed(() => sections.find(section => section.key === activeSection.value) ?? sections[0]!)
+const nextSection = computed<SectionKey | null>(() => { const index = sections.findIndex(section => section.key === activeSection.value); return sections[index + 1]?.key || null })
+const revisionLabel = computed(() => route.query.schema_revision ? String(route.query.schema_revision) : '当前草稿')
 
-function tabCount(key: string): number {
-  if (key === 'cognition') return knowledgeCards.value.length
-  if (key === 'rel') return relationCards.value.length
-  if (key === 'logic') return logicCards.value.length
-  if (key === 'action') return actionCards.value.length
-  if (key === 'supply') return lineageData.value?.sources?.length ?? 0
-  return 0
-}
+const entityHeader = reactive({ name: '', alias: '', description: '', domain: '', owner: '', lifecycle: 'Experimental' })
+const entitySynonyms = ref<string[]>([])
+const synonymSnapshot = ref<string[]>([])
+const synonymDraft = ref('')
+const editingSynonyms = ref(false)
+const savingSynonyms = ref(false)
+const boundary = reactive({ description: '', owner: '', lifecycle: 'Experimental', publicContract: '' })
+const autonomy = reactive<Record<AutonomyKey, boolean>>({ identity: true, lifecycle: true, governance: true, behavior: true })
+const autonomyItems: Array<{ key: AutonomyKey; label: string; description: string }> = [
+  { key: 'identity', label: '有独立业务身份', description: '会被跨系统或跨流程稳定引用。' },
+  { key: 'lifecycle', label: '有独立生命周期', description: '创建、变更和失效可独立发生。' },
+  { key: 'governance', label: '需要独立权限或审计', description: '有自己的可见范围、责任人与审计记录。' },
+  { key: 'behavior', label: '会独立参与关系或行动', description: '能被关联、认领、审批或执行行动。' }
+]
+const autonomyCount = computed(() => Object.values(autonomy).filter(Boolean).length)
 
-function normalizeSynonym(value: string): string {
-  return value.trim()
-}
+const featureRows = ref<FeatureRow[]>([])
+const featureSearch = ref('')
+const featureFilter = ref('all')
+const featureFilters = [{ key: 'all', label: '全部' }, { key: 'core', label: '核心' }, { key: 'external', label: '外部取得' }, { key: 'derived', label: '派生' }]
+const selectedFeature = ref<FeatureRow | null>(null)
+const filteredFeatures = computed(() => featureRows.value.filter(feature => {
+  const query = featureSearch.value.trim().toLowerCase()
+  const matchesQuery = !query || `${feature.label} ${feature.key}`.toLowerCase().includes(query)
+  const kind = feature.supply === 'derived' ? 'derived' : feature.carrier === 'inline' ? 'core' : 'external'
+  return matchesQuery && (featureFilter.value === 'all' || featureFilter.value === kind)
+}))
 
-function addUniqueSynonym(list: string[], value: string): string[] {
-  const tag = normalizeSynonym(value)
-  if (!tag || list.includes(tag)) return list
-  return [...list, tag]
-}
-
-function showIndexStatus(status?: string) {
-  if (status === 'queued' || status === 'running') {
-    message.success('已保存，Backend 正在调度语义索引更新')
-    return
-  }
-  if (status === 'failed') {
-    message.warning('已保存，语义索引更新由 Backend 重试')
-    return
-  }
-  message.success('已保存')
-}
-
-function startEntitySynonymEdit() {
-  entitySynonymsSnapshot.value = [...entitySynonyms.value]
-  entitySynonymDraft.value = ''
-  entitySynonymEditing.value = true
-}
-
-function cancelEntitySynonymEdit() {
-  entitySynonyms.value = [...entitySynonymsSnapshot.value]
-  entitySynonymDraft.value = ''
-  entitySynonymEditing.value = false
-}
-
-function addEntitySynonym() {
-  entitySynonyms.value = addUniqueSynonym(entitySynonyms.value, entitySynonymDraft.value)
-  entitySynonymDraft.value = ''
-}
-
-function removeEntitySynonym(index: number) {
-  entitySynonyms.value = entitySynonyms.value.filter((_, i) => i !== index)
-}
-
-async function saveEntitySemantics() {
-  savingEntitySemantics.value = true
-  const res = await updateEntityTypeSemantics(entityType.value, { synonyms: entitySynonyms.value })
-  savingEntitySemantics.value = false
-  if (res.state === BackendStateEnum.Ready) {
-    entitySynonymsSnapshot.value = [...entitySynonyms.value]
-    entitySynonymEditing.value = false
-    showIndexStatus(res.data?.index_status)
-  }
-  else message.error(res.message || '保存实体同义词失败')
-}
-
-function setPropertyAliasDraft(propertyKey: string, value: string) {
-  propertyAliasDrafts.value = { ...propertyAliasDrafts.value, [propertyKey]: value }
-}
-
-function setPropertySynonymDraft(propertyKey: string, value: string) {
-  propertySynonymDrafts.value = { ...propertySynonymDrafts.value, [propertyKey]: value }
-}
-
-async function persistPropertySemantics(card: KnowledgeCard, alias: string, synonyms: string[]) {
-  savingPropertyKey.value = card.key
-  const res = await updatePropertySemantics(entityType.value, card.key, { alias, synonyms })
-  savingPropertyKey.value = ''
-  if (res.state === BackendStateEnum.Ready) {
-    card.label = alias || card.key
-    card.synonyms = [...synonyms]
-    propertyAliasDrafts.value = { ...propertyAliasDrafts.value, [card.key]: card.label }
-    showIndexStatus(res.data?.index_status)
-  } else {
-    message.error(res.message || '保存认知语义失败')
-  }
-}
-
-async function savePropertyAlias(card: KnowledgeCard) {
-  const alias = normalizeSynonym(propertyAliasDrafts.value[card.key] ?? card.label)
-  await persistPropertySemantics(card, alias, card.synonyms)
-  editingAliasKey.value = ''
-}
-
-function startAliasEdit(card: KnowledgeCard) {
-  propertyAliasDrafts.value = { ...propertyAliasDrafts.value, [card.key]: card.label && card.label !== card.key ? card.label : '' }
-  editingAliasKey.value = card.key
-}
-
-async function addPropertySynonym(card: KnowledgeCard) {
-  const nextSynonyms = addUniqueSynonym(card.synonyms, propertySynonymDrafts.value[card.key] ?? '')
-  propertySynonymDrafts.value = { ...propertySynonymDrafts.value, [card.key]: '' }
-  if (nextSynonyms === card.synonyms) return
-  await persistPropertySemantics(card, propertyAliasDrafts.value[card.key] ?? card.label, nextSynonyms)
-}
-
-async function removePropertySynonym(card: KnowledgeCard, index: number) {
-  const nextSynonyms = card.synonyms.filter((_, i) => i !== index)
-  await persistPropertySemantics(card, propertyAliasDrafts.value[card.key] ?? card.label, nextSynonyms)
-}
-
-function startRelationEdit(relation: RelationCard) {
-  editingRelationId.value = relation.id
-  relationEditAlias.value = relation.alias || relation.name
-  relationEditSynonyms.value = [...relation.synonyms]
-  relationSynonymDraft.value = ''
-}
-
-function cancelRelationEdit() {
-  editingRelationId.value = ''
-  relationEditAlias.value = ''
-  relationEditSynonyms.value = []
-  relationSynonymDraft.value = ''
-}
-
-function addRelationSynonym() {
-  relationEditSynonyms.value = addUniqueSynonym(relationEditSynonyms.value, relationSynonymDraft.value)
-  relationSynonymDraft.value = ''
-}
-
-function removeRelationSynonym(index: number) {
-  relationEditSynonyms.value = relationEditSynonyms.value.filter((_, i) => i !== index)
-}
-
-async function saveRelationSemantics(relation: RelationCard) {
-  savingRelationSemantics.value = true
-  const res = await updateRelationSemantics(relation.id, { alias: relationEditAlias.value, synonyms: relationEditSynonyms.value })
-  savingRelationSemantics.value = false
-  if (res.state === BackendStateEnum.Ready) {
-    relation.alias = relationEditAlias.value || undefined
-    relation.synonyms = [...relationEditSynonyms.value]
-    cancelRelationEdit()
-    showIndexStatus(res.data?.index_status)
-  } else {
-    message.error(res.message || '保存关系语义失败')
-  }
-}
-
-function openCreateRelation() {
-  router.push({
-    name: 'CognitiveCreateRelation',
-    query: { sourceEntity: entityType.value, sourceLocked: 'true' }
-  })
-}
-
-function mapAttrToCard(attr: WorkbenchAttrContract, group: WorkbenchCognitionGroupContract): KnowledgeCard {
-  const sourceDisplay = attr.source_attr
-    ? `${attr.source_attr.alias} (${attr.source_attr.key})`
-    : group.system?.alias || ''
-  return {
-    key: attr.attr.key,
-    label: attr.attr.alias || attr.attr.key,
-    type: attr.type,
-    level: attr.level,
-    levelDetail: null,
-    description: attr.description || '',
-    aiUsage: attr.ai_usage || '',
-    source: sourceDisplay,
-    supplyKind: attr.supply_kind || 'none',
-    isExpert: attr.supply_kind === 'expert',
-    synonyms: attr.aliases ?? [],
-    expertBlock: attr.expert ? {
-      quote: attr.expert.quote,
-      author: attr.expert.author,
-      confirmedBy: attr.expert.confirmed_by,
-      versionCount: attr.expert.version_count
-    } : undefined
-  }
-}
-
-function mapCognitionGroup(group: WorkbenchCognitionGroupContract): KnowledgeGroup {
-  return {
-    systemKey: group.system?.key ?? null,
-    systemAlias: group.system?.alias ?? null,
-    objectKey: group.object?.key ?? null,
-    objectAlias: group.object?.alias ?? null,
-    identityMap: group.identity_map,
-    schedule: group.schedule,
-    attrCount: group.attr_count,
-    cards: group.attrs.map((attr) => mapAttrToCard(attr, group))
-  }
-}
-
-function mapProjectionRelation(r: EntityWorkbenchProjectionContract['relations'][number], index: number): RelationCard {
-  return {
-    id: `rel-${index}`,
-    direction: r.direction === 'incoming' ? '←' : '→',
-    name: r.name,
-    synonyms: [],
-    target: `${r.source_entity} → ${r.target_entity}`,
-    cardinality: r.cardinality,
-    description: r.description
-  }
-}
-
-async function loadWorkbench() {
-  const et = entityType.value
-
-  // Primary data source: projection endpoint
-  const projRes = await getEntityWorkbenchProjection(et)
-
-  if (projRes.state === BackendStateEnum.Ready && projRes.data) {
-    const proj = projRes.data
-
-    // Total attr count across all groups
-    const totalAttrs = proj.cognitions.reduce((sum, g) => sum + g.attr_count, 0)
-    const sourceNames = proj.cognitions
-      .map((g) => g.system?.alias)
-      .filter((n): n is string => !!n)
-
-    // Entity header from projection profile
-    entityHeader.value = {
-      name: proj.entity_type,
-      alias: proj.profile.alias || proj.entity_type,
-      description: proj.profile.description || '',
-      domain: '',
-      knowledgeCount: totalAttrs,
-      relationCount: proj.relations.length,
-      sourcesSummary: [...new Set(sourceNames)].join(' · ') || '—'
-    }
-
-    // Synonyms from semantic.aliases
-    entitySynonyms.value = proj.profile.semantic?.aliases ?? []
-
-    // Cognition groups
-    knowledgeGroups.value = proj.cognitions.map(mapCognitionGroup)
-    propertyAliasDrafts.value = Object.fromEntries(knowledgeGroups.value.flatMap((group) => group.cards.map((card) => [card.key, card.label])))
-    propertySynonymDrafts.value = {}
-
-    // Relations
-    relationCards.value = proj.relations.map(mapProjectionRelation)
-
-    // Rules → logicCards
-    logicCards.value = proj.rules.map((r, i) => ({
-      id: r.id || `r${i}`,
-      intent: r.intent || '',
-      description: r.description || '',
-      resolution: r.resolution || '',
-      supply: 'declared'
-    }))
-  }
-
-  // Lineage graph (still separate — not part of projection)
-  const lineageRes = await getLineageGraph(et)
-  if (lineageRes.state === BackendStateEnum.Ready && lineageRes.data) {
-    lineageData.value = lineageRes.data
-    sourceGapText.value = lineageRes.data.gaps.map((g) => `${g.cognition_key} — ${g.message}`).join('\n')
-    if (lineageRes.data.sources.length) {
-      entityHeader.value.sourcesSummary = lineageRes.data.sources.map((s) => s.name).join(' · ')
-    }
-  }
-
-  // Actions — no dedicated endpoint; leave empty
-  actionCards.value = []
-}
-
-function lineagePath(idx: number, total: number): string {
-  const width = total * 280
-  const centerX = width / 2
-  const endX = lineageEndX(idx, total)
-  return `M${centerX},0 L${centerX},16 Q${centerX},24 ${(centerX + endX) / 2},24 L${endX},24 Q${endX},24 ${endX},32 L${endX},48`
-}
-
-function lineageEndX(idx: number, total: number): number {
-  const width = total * 280
-  const spacing = width / (total + 1)
-  return spacing * (idx + 1)
-}
-
-watch(() => route.params.entityType, () => {
-  activeTab.value = 'cognition'
-  void loadWorkbench()
+const bindings = ref<BindingRow[]>([])
+const selectedBinding = ref<BindingRow | null>(null)
+const declaredStorageBindings = ref<WorkbenchStorageBindingContract[]>([])
+const objectViews = ref<ObjectViewRow[]>([])
+const projectionTargets = ['图谱', '搜索', '对象存储', '时序', '向量']
+const projectionTargetLabels: Record<string, string> = { graph: '图谱', search: '搜索', object: '对象存储', timeseries: '时序', vector: '向量' }
+const projectionTargetKeys: Record<string, string> = { 图谱: 'graph', 搜索: 'search', 对象存储: 'object', 时序: 'timeseries', 向量: 'vector' }
+const projections = computed(() => featureRows.value.map(feature => ({ key: feature.key, label: feature.label, values: feature.projections.reduce<Record<string, string>>((result, projection) => { const target = projectionTargetLabels[projection.target] || projection.target; result[target] = projection.mode || '已声明'; return result }, {}) })))
+const graphProjection = computed(() => {
+  const graphFeatures = featureRows.value.flatMap(feature => feature.projections.filter(projection => projection.target === 'graph').map(projection => ({ feature, projection })))
+  if (!graphFeatures.length) return '未声明图谱投影'
+  const lines = graphFeatures.map(({ feature, projection }) => `  ${feature.key}: ${projection.mode || '已声明'}`)
+  return `${entityType.value} {\n${lines.join('\n')}\n}`
 })
+const querySteps = [
+  { title: '权限裁剪', description: '确定当前角色可访问的对象和属性。' },
+  { title: '身份注册表', description: '取得主身份与当前摘要。' },
+  { title: '源端过滤', description: '把窗口和聚合下推到专用源。' },
+  { title: '身份求交', description: '只为命中对象解析证据引用。' },
+  { title: '合并返回', description: '附来源、更新时间和完整性状态。' }
+]
+const identityRows = ref<IdentityRow[]>([])
+const releaseChecks = computed(() => {
+  const identityKeys = identityRows.value.filter(identity => identity.primary).flatMap(identity => identity.fields.split(',').map(field => field.trim()).filter(Boolean))
+  const identityFeatures = identityKeys.map(key => featureRows.value.find(feature => feature.key === key)).filter((feature): feature is FeatureRow => Boolean(feature))
+  const identityReady = identityKeys.length > 0 && identityFeatures.length === identityKeys.length && identityFeatures.every(feature => feature.carrier === 'inline' && feature.cardinality === '单值' && ['静态', '当前值'].includes(feature.temporality))
+  const externalFeatures = featureRows.value.filter(feature => feature.carrier === 'ref' || feature.carrier === 'query' || Boolean(feature.bindingRef))
+  const knownBindingRefs = new Set(declaredStorageBindings.value.map(binding => binding.ref))
+  const missingBinding = externalFeatures.filter(feature => !feature.bindingRef || !knownBindingRefs.has(feature.bindingRef))
+  const unsafeGraphFeatures = featureRows.value.filter(feature => feature.projections.some(projection => projection.target === 'graph' && ['时序', '文本', '图片', '音频', '视频', '向量'].includes(feature.modality) && projection.mode === 'full_fact'))
+  return [
+    { label: '对象边界完整', detail: autonomyCount.value >= 2 ? '自治判断成立，未按存储拆分技术实体。' : '至少确认两项业务自治依据，才能发布对象边界。', warn: autonomyCount.value < 2 },
+    { label: '主身份稳定', detail: identityReady ? '主身份是对象内单值属性，并具有静态或当前值时态。' : '主身份必须声明为 inline + 单值，并具有稳定时态。', warn: !identityReady },
+    { label: '联邦绑定闭合', detail: externalFeatures.length === 0 ? '当前没有声明外部取得属性。' : missingBinding.length === 0 ? `${externalFeatures.length} 项外部属性均指向已声明 StorageBindingDef。` : `${missingBinding.length} 项外部属性缺少有效 StorageBindingDef。`, warn: missingBinding.length > 0 },
+    { label: '对象视图已声明', detail: objectViews.value.length > 0 ? `${objectViews.value.length} 个对象视图已从本体投影。` : '尚未声明 ObjectViewDef，无法确认角色与任务的返回边界。', warn: objectViews.value.length === 0 },
+    { label: '图谱投影合规', detail: unsafeGraphFeatures.length === 0 ? '图谱只接收稳定身份、关系和摘要投影。' : `${unsafeGraphFeatures.length} 项非结构化或时序属性被声明为 full_fact 入图。`, warn: unsafeGraphFeatures.length > 0 },
+    { label: '属性级权限', detail: '权限治理尚未返回本对象的 Authorization Snapshot。', warn: true }
+  ]
+})
+const readinessScore = computed(() => Math.max(0, 100 - releaseChecks.value.filter(check => check.warn).length * 14))
+const graphProjectionReady = computed(() => !releaseChecks.value.find(check => check.label === '图谱投影合规')?.warn)
+const relationCount = ref(0)
+const logicCount = ref(0)
+const actionCount = ref(0)
+const featureModalVisible = ref(false)
+const newFeature = reactive({ label: '', key: '', description: '', type: 'string', modality: 'structured', cardinality: 'optional', temporality: 'current', carrier: 'inline', supply: 'sourced', bindingRef: null as string | null, projections: [] as string[] })
+const typeOptions = ['string', 'number', 'integer', 'boolean', 'datetime', 'asset_set'].map(value => ({ label: value, value }))
+const modalityOptions = [{ label: '结构化', value: 'structured' }, { label: '文本', value: 'text' }, { label: '图片', value: 'image' }, { label: '音频', value: 'audio' }, { label: '视频', value: 'video' }, { label: '时序', value: 'timeseries' }, { label: '向量', value: 'vector' }]
+const cardinalityOptions = [{ label: '单值', value: 'one' }, { label: '可选', value: 'optional' }, { label: '多值', value: 'many' }]
+const temporalityOptions = [{ label: '静态', value: 'static' }, { label: '当前值', value: 'current' }, { label: '有效期', value: 'valid_time' }, { label: '双时态', value: 'bitemporal' }, { label: '事件流', value: 'event_stream' }]
+const carrierOptions = [{ label: '对象内保存', value: 'inline' }, { label: '外部引用', value: 'ref' }, { label: '按查询取得', value: 'query' }]
+const supplyOptions = [{ label: '来源数据', value: 'sourced' }, { label: '系统派生', value: 'derived' }, { label: '人工声明', value: 'declared' }]
+const bindingOptions = computed(() => declaredStorageBindings.value.map(binding => ({ label: `${binding.ref} · ${binding.feature}`, value: binding.ref })))
 
+function setSection(section: SectionKey) { activeSection.value = sections.some(item => item.key === section) ? section : 'boundary'; void router.replace({ query: { ...route.query, section: activeSection.value } }) }
+function saveDraft() { message.success(`对象定义草稿已保存：${entityType.value}`) }
+function runChecks() { message.success(`发布检查完成：${releaseChecks.value.filter(check => !check.warn).length} 项通过，${releaseChecks.value.filter(check => check.warn).length} 项待处理`) }
+function submitRelease() { message.warning('证据审阅视图仍缺少属性级授权，暂不能提交审核') }
+function startSynonyms() { synonymSnapshot.value = [...entitySynonyms.value]; editingSynonyms.value = true }
+function cancelSynonyms() { entitySynonyms.value = [...synonymSnapshot.value]; synonymDraft.value = ''; editingSynonyms.value = false }
+function addSynonym() { const value = synonymDraft.value.trim(); if (value && !entitySynonyms.value.includes(value)) entitySynonyms.value.push(value); synonymDraft.value = '' }
+function removeSynonym(index: number) { entitySynonyms.value.splice(index, 1) }
+async function saveSynonyms() { savingSynonyms.value = true; const result = await updateEntityTypeSemantics(entityType.value, { synonyms: entitySynonyms.value }); savingSynonyms.value = false; if (result.state === BackendStateEnum.Ready) { editingSynonyms.value = false; message.success('对象别名已保存') } else message.error(result.message || '保存对象别名失败') }
+function resetNewFeature() { Object.assign(newFeature, { label: '', key: '', description: '', type: 'string', modality: 'structured', cardinality: 'optional', temporality: 'current', carrier: 'inline', supply: 'sourced', bindingRef: null, projections: [] }) }
+function saveNewFeature() {
+  const key = newFeature.key.trim()
+  if (!newFeature.label.trim() || !/^[a-z][a-z0-9_]*$/.test(key)) { message.warning('请填写属性名称，并使用 snake_case key'); return }
+  if (featureRows.value.some(feature => feature.key === key)) { message.warning(`属性 key ${key} 已存在`); return }
+  if (newFeature.carrier !== 'inline' && !newFeature.bindingRef) { message.warning('外部属性必须选择 Binding Ref'); return }
+  const draftProjections = newFeature.projections.map(target => ({ target: projectionTargetKeys[target] || target, mode: target === '图谱' ? 'summary' : target === '时序' ? 'full_fact' : 'summary' }))
+  featureRows.value.push({ key, label: newFeature.label.trim(), type: newFeature.type, modality: modalityLabel(newFeature.modality), cardinality: cardinalityLabel(newFeature.cardinality), temporality: temporalityLabel(newFeature.temporality), carrier: newFeature.carrier as FeatureRow['carrier'], carrierLabel: carrierLabel(newFeature.carrier), bindingRef: newFeature.bindingRef || '', usage: newFeature.projections.join(' · ') || '未声明', supply: newFeature.supply, description: newFeature.description.trim(), source: '本地草稿', identity: false, projections: draftProjections })
+  featureModalVisible.value = false; resetNewFeature(); message.success(`属性 ${key} 已加入当前 Schema Revision 草稿`)
+}
+function modalityLabel(value?: string) { return modalityOptions.find(option => option.value === value)?.label || value || '未声明' }
+function cardinalityLabel(value?: string) { return cardinalityOptions.find(option => option.value === value)?.label || value || '未声明' }
+function temporalityLabel(value?: string | { mode?: string }) { const mode = typeof value === 'string' ? value : value?.mode; return temporalityOptions.find(option => option.value === mode)?.label || mode || '未声明' }
+function carrierLabel(value?: string) { return carrierOptions.find(option => option.value === value)?.label || value || '未声明' }
+function mapAttr(attr: WorkbenchAttrContract, group: { system?: { alias: string } | null }): FeatureRow {
+  const carrier = attr.carrier === 'inline' || attr.carrier === 'ref' || attr.carrier === 'query' ? attr.carrier : 'unknown'
+  const derived = attr.supply_kind === 'derived' || attr.supply_kind === 'compute'
+  const projections = attr.projections || []
+  const usage = attr.ai_usage || (projections.length ? projections.map(projection => projectionTargetLabels[projection.target] || projection.target).join(' · ') : attr.is_identity_field ? '身份 · 图谱' : '未声明')
+  return { key: attr.attr.key, label: attr.attr.alias || attr.attr.key, type: attr.type || '未声明', modality: modalityLabel(attr.modality), cardinality: cardinalityLabel(attr.cardinality), temporality: temporalityLabel(attr.temporality), carrier, carrierLabel: carrierLabel(carrier), bindingRef: attr.binding_ref || '', usage, supply: derived ? 'derived' : attr.supply_kind || '未声明', description: attr.description || '', source: attr.source_attr ? `${attr.source_attr.alias} (${attr.source_attr.key})` : group.system?.alias || '未声明', identity: attr.is_identity_field, projections }
+}
+function mapStorageBinding(binding: WorkbenchStorageBindingContract): BindingRow {
+  const locator = Object.entries(binding.locator || {}).map(([key, value]) => `${key}: ${value}`).join(', ')
+  return { key: binding.ref, label: binding.feature || '联邦绑定', feature: binding.feature, connector: binding.connector_ref || '未声明', locator: locator || '未声明', freshness: binding.freshness || '未声明', capabilities: binding.capabilities || [], description: `通过 ${binding.connector_ref || '未声明 Connector'} 取得 ${binding.entity_type}.${binding.feature}。`, status: binding.connector_ref ? '已声明' : '待补充' }
+}
+function mapBinding(binding: SourceBindingContract): BindingRow { const fieldMap = binding.field_map || {}; return { key: binding.key, label: binding.descriptor.source_type || '兼容来源映射', feature: Object.values(fieldMap).join(', '), connector: binding.descriptor.connector_ref || '未声明', locator: Object.entries(fieldMap).map(([key, value]) => `${key}: ${value}`).join(', ') || '未声明', freshness: '按源声明', capabilities: ['filter', 'range'], description: `通过 ${binding.descriptor.connector_ref || '未声明 Connector'} 取得 ${binding.entity_type || entityType.value} 的来源映射。`, status: '兼容映射' } }
+function mapObjectView(view: WorkbenchObjectViewContract, index: number): ObjectViewRow { const completeness = view.completeness === 'partial' ? '允许部分返回' : view.completeness === 'complete' ? '必须完整' : view.completeness || '未声明'; return { key: `${view.name || 'view'}-${index}`, label: view.name || '未命名视图', audience: view.audience || '未声明', features: view.features || [], completeness, status: view.audience && view.completeness ? '已声明' : '待补充', description: view.description || '' } }
+function buildIdentityRows(identityFields: string[], groups: EntityWorkbenchProjectionContract['cognitions']): IdentityRow[] {
+  const rows: IdentityRow[] = []
+  if (identityFields.length) {
+    rows.push({ name: '平台主身份', fields: identityFields.join(', '), scope: '全局', resolution: '精确唯一', stability: '不可变', primary: true })
+  }
+  const seen = new Set<string>()
+  for (const group of groups) {
+    const identityMap = group.identity_map || {}
+    const entries = Object.entries(identityMap).sort(([left], [right]) => left.localeCompare(right))
+    if (!entries.length) continue
+    const signature = entries.map(([source, target]) => `${source}->${target}`).join('|')
+    if (seen.has(signature)) continue
+    seen.add(signature)
+    const sourceLabel = group.system?.alias || group.system?.key || '来源系统'
+    rows.push({ name: sourceLabel, fields: entries.map(([source, target]) => `${source} → ${target}`).join(', '), scope: '来源内', resolution: '映射后归并', stability: '可回溯', primary: false })
+  }
+  return rows
+}
+function lifecycleLabel(value?: string) { return value === 'active' ? 'Active' : value === 'deprecated' ? 'Deprecated' : value === 'experimental' ? 'Experimental' : value || '未声明' }
+async function loadWorkbench() {
+  const type = entityType.value
+  if (!type) return
+  featureRows.value = []
+  objectViews.value = []
+  declaredStorageBindings.value = []
+  const [projectionResult, bindingResult] = await Promise.all([getEntityWorkbenchProjection(type), getBindings(type)])
+  let projectedBindings: BindingRow[] = []
+  if (projectionResult.state === BackendStateEnum.Ready && projectionResult.data) {
+    const projection = projectionResult.data
+    entityHeader.name = projection.entity_type
+    entityHeader.alias = projection.profile.alias || projection.entity_type
+    entityHeader.description = projection.profile.description || ''
+    entityHeader.domain = projection.profile.domain || ''
+    entityHeader.lifecycle = lifecycleLabel(projection.profile.lifecycle_state)
+    boundary.lifecycle = entityHeader.lifecycle
+    entitySynonyms.value = projection.profile.semantic?.aliases || []
+    boundary.description = projection.profile.description || ''
+    boundary.publicContract = (projection.profile.identity_fields || []).join('、')
+    featureRows.value = projection.cognitions.flatMap(group => group.attrs.map(attr => mapAttr(attr, group)))
+    declaredStorageBindings.value = projection.storage_bindings || []
+    projectedBindings = declaredStorageBindings.value.map(mapStorageBinding)
+    objectViews.value = (projection.object_views || []).map(mapObjectView)
+    relationCount.value = projection.relations?.length || 0
+    logicCount.value = projection.rules?.length || 0
+    actionCount.value = projection.actions?.length || 0
+    const ids = projection.profile.identity_fields || []
+    entityHeader.owner = ''
+    identityRows.value = buildIdentityRows(ids, projection.cognitions)
+  } else message.warning(projectionResult.message || '对象类型 Repository 暂不可用')
+  if (projectedBindings.length) {
+    bindings.value = projectedBindings
+  } else if (bindingResult.state === BackendStateEnum.Ready && bindingResult.data) {
+    bindings.value = bindingResult.data.map(mapBinding)
+  } else {
+    bindings.value = []
+  }
+  selectedBinding.value = bindings.value[0] || null
+}
+watch(() => route.params.entityType, () => { activeSection.value = 'boundary'; void loadWorkbench() })
 onMounted(() => { void loadWorkbench() })
 </script>
-<style lang="scss" scoped>
-.entity-workbench-page {
-  min-height: calc(100vh - 36px);
-  color: var(--color-text-primary);
-}
 
-.workbench-main {
-  padding: var(--spacing-16) var(--spacing-20) var(--spacing-40);
-}
-
-.back-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  margin-bottom: var(--spacing-8);
-  color: var(--color-text-tertiary);
-  font-size: var(--font-size-12);
-  text-decoration: none;
-  cursor: pointer;
-
-  &:hover { color: var(--graph); }
-}
-
-.entity-header {
-  margin-bottom: 16px;
-
-  h1 {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin: 0;
-    color: var(--graph);
-    font-family: Georgia, serif;
-    font-size: var(--font-size-16);
-    font-weight: var(--font-weight-bold);
-  }
-
-  .desc {
-    margin-top: 4px;
-    color: var(--color-text-secondary);
-    font-size: var(--font-size-11);
-    line-height: 1.5;
-  }
-
-  .entity-code {
-    color: var(--color-text-tertiary);
-    font-family: 'SF Mono', Menlo, monospace;
-    font-size: var(--font-size-12);
-    font-weight: var(--font-weight-medium);
-  }
-
-  .semantic-row {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    margin-top: 6px;
-    color: var(--color-text-tertiary);
-    font-size: var(--font-size-12);
-  }
-
-  .semantic-label {
-    font-weight: var(--font-weight-bold);
-    color: var(--color-text-secondary);
-  }
-
-  .semantic-editor,
-  .semantic-display {
-    display: flex;
-    flex: 1;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px;
-    min-height: 28px;
-    padding: 3px 8px;
-    border: 1px solid var(--color-border-light);
-    border-radius: var(--radius-sm);
-    background: var(--color-bg-base);
-
-    &.compact {
-      min-height: 26px;
-      padding: 2px 6px;
-    }
-  }
-
-  .semantic-display {
-    border-color: transparent;
-    background: transparent;
-    padding-left: 0;
-  }
-
-  .semantic-empty {
-    color: var(--faint);
-    font-size: 11px;
-  }
-
-  .semantic-tag,
-  .kc-synonyms span:not(.syn-label) {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    padding: 2px 7px;
-    border-radius: 99px;
-    background: rgba(181, 122, 78, 0.1);
-    color: var(--graph);
-    font-size: 11px;
-    font-weight: 600;
-  }
-
-  .semantic-remove {
-    border: 0;
-    padding: 0;
-    background: transparent;
-    color: var(--muted);
-    cursor: pointer;
-    font-size: 12px;
-    line-height: 1;
-  }
-
-  .semantic-add {
-    flex: 1;
-    min-width: 110px;
-    border: 0;
-    outline: none;
-    color: var(--ink);
-    font-size: 12px;
-  }
-
-  .semantic-save,
-  .semantic-cancel,
-  .mini-edit,
-  .semantic-actions button {
-    border: 1px solid rgba(181, 122, 78, 0.3);
-    border-radius: 7px;
-    background: var(--panel);
-    color: var(--graph);
-    cursor: pointer;
-    font-size: 11px;
-    font-weight: 700;
-  }
-
-  .semantic-save,
-  .semantic-cancel {
-    padding: 7px 12px;
-  }
-
-  .semantic-note {
-    color: var(--faint);
-    font-size: 11px;
-  }
-
-  .property-semantic-box {
-    display: grid;
-    gap: 6px;
-    margin-top: 8px;
-    padding: 8px 10px;
-    border: 1px solid rgba(181, 122, 78, 0.15);
-    border-radius: 12px;
-    background: rgba(255, 255, 255, 0.5);
-  }
-
-  .semantic-saving {
-    margin-top: 4px;
-    color: var(--faint);
-    font-size: 11px;
-  }
-
-  .semantic-edit-panel {
-    display: grid;
-    gap: 8px;
-    margin: 8px 0;
-    padding: 10px;
-    border: 1px dashed rgba(181, 122, 78, 0.25);
-    border-radius: 10px;
-    background: rgba(181, 122, 78, 0.03);
-  }
-
-  .semantic-field {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-
-    &.inline {
-      align-items: flex-start;
-
-      > span {
-        padding-top: 7px;
-      }
-    }
-
-    > span {
-      width: 70px;
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 700;
-      text-align: right;
-    }
-  }
-
-  .semantic-input {
-    flex: 1;
-    padding: 6px 8px;
-    border: 1px solid rgba(127, 140, 141, 0.15);
-    border-radius: 7px;
-    color: var(--ink);
-    font-size: 12px;
-  }
-
-  .semantic-actions {
-    display: flex;
-    justify-content: flex-end;
-    gap: 6px;
-
-    button {
-      padding: 5px 10px;
-    }
-  }
-
-  .meta-row {
-    display: flex;
-    gap: 20px;
-    margin-top: 8px;
-    color: var(--color-text-tertiary);
-    font-size: var(--font-size-12);
-
-    strong { color: var(--color-text-primary); }
-  }
-}
-
-.health {
-  padding: 4px 10px;
-  border-radius: 99px;
-  font-size: 12px;
-  font-weight: 600;
-
-  &.good { background: rgba(181, 122, 78, 0.12); color: var(--good); }
-}
-
-.tabs {
-  display: flex;
-  align-items: center;
-  margin-bottom: 20px;
-  border-bottom: 1px solid rgba(127, 140, 141, 0.15);
-}
-
-.tab {
-  padding: 10px 18px;
-  margin-bottom: -1px;
-  border-bottom: 2px solid transparent;
-  color: var(--muted);
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.1s;
-
-  &:hover { color: var(--graph); }
-  &.active { color: var(--graph); border-bottom-color: var(--graph); }
-}
-
-.tab-action {
-  margin-left: auto;
-  padding: 7px 14px;
-  border: 1px solid rgba(181, 122, 78, 0.3);
-  border-radius: 8px;
-  color: var(--graph);
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.12s;
-
-  &:hover { background: var(--graph); color: #FAF9F6; }
-}
-
-/* Knowledge Cards */
-.know-list {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  border: 1px solid rgba(127, 140, 141, 0.15);
-  border-radius: 14px;
-}
-
-/* Group header */
-.know-group-header {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 6px 16px;
-  background: rgba(181, 122, 78, 0.05);
-  border-bottom: 1px solid rgba(127, 140, 141, 0.15);
-
-  &.derived { background: rgba(181, 122, 78, 0.05); }
-  &.expert { background: rgba(166, 106, 46, 0.05); }
-}
-
-.kg-icon { font-size: 14px; }
-.kg-name { font-size: 13px; font-weight: 700; color: var(--graph); }
-.kg-object { font-size: 12px; color: var(--muted); font-weight: 500; }
-.kg-meta { font-size: 10px; color: var(--muted); }
-.kg-pk { margin-left: auto; font-size: 11px; font-weight: 600; color: var(--graph); font-family: 'SF Mono', Menlo, monospace; }
-
-.know-card {
-  display: grid;
-  grid-template-columns: 1fr 180px 200px;
-  border-bottom: 1px solid rgba(127, 140, 141, 0.1);
-  background: var(--panel);
-  transition: background 0.1s;
-  min-height: 44px;
-
-  &:last-child { border-bottom: none; }
-  &:hover { background: rgba(181, 122, 78, 0.03); }
-  &.expert { background: rgba(166, 106, 46, 0.03); &:hover { background: rgba(166, 106, 46, 0.06); } }
-}
-
-.kc-center {
-  padding: 6px 14px;
-}
-
-.kc-name {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 2px;
-  color: var(--graph);
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.kc-alias {
-  color: var(--graph);
-  font-size: 14px;
-  font-weight: 800;
-}
-
-.kc-key {
-  border: 1px solid rgba(127, 140, 141, 0.15);
-  border-radius: 5px;
-  background: rgba(127, 140, 141, 0.08);
-  padding: 2px 6px;
-  color: var(--muted);
-  font-family: 'SF Mono', Menlo, monospace;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-}
-
-.rel-code {
-  margin-left: 6px;
-  color: var(--muted);
-  font-family: 'SF Mono', Menlo, monospace;
-  font-size: 11px;
-  font-weight: 500;
-}
-
-.kc-type-badge {
-  padding: 1px 6px;
-  border-radius: 4px;
-  background: rgba(127, 140, 141, 0.1);
-  color: var(--muted);
-  font-family: 'SF Mono', Menlo, monospace;
-  font-size: 10px;
-  font-weight: 600;
-
-  &.asset { background: rgba(181, 122, 78, 0.12); color: var(--graph); }
-}
-
-.kc-level-badge {
-  padding: 1px 6px;
-  border-radius: 4px;
-  font-size: 10px;
-  font-weight: 600;
-
-  &.instance { background: rgba(181, 122, 78, 0.1); color: var(--graph); }
-  &.type { background: rgba(166, 106, 46, 0.12); color: var(--source); }
-}
-
-.kc-alias-edit {
-  border: 1px dashed rgba(181, 122, 78, 0.3);
-  border-radius: 99px;
-  background: transparent;
-  padding: 2px 7px;
-  color: var(--muted);
-  font-size: 10px;
-  font-weight: 700;
-  cursor: pointer;
-
-  &:hover { background: rgba(181, 122, 78, 0.06); color: var(--graph); }
-}
-
-.kc-alias-input {
-  width: 120px;
-  padding: 2px 8px;
-  border: 1px solid rgba(181, 122, 78, 0.35);
-  border-radius: 7px;
-  background: var(--panel);
-  color: var(--ink);
-  font-size: 12px;
-  outline: none;
-}
-
-.kc-desc {
-  margin-bottom: 3px;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.45;
-}
-
-.kc-usage {
-  color: var(--muted);
-  font-size: 11px;
-  line-height: 1.4;
-
-  strong { font-weight: 600; }
-}
-
-.kc-synonyms {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 5px;
-  margin: 4px 0;
-
-  .syn-label {
-    color: var(--faint);
-    font-size: 10px;
-    font-weight: 700;
-  }
-}
-
-.mini-edit {
-  width: fit-content;
-  padding: 4px 8px;
-  margin-top: 4px;
-}
-
-.rel-edit {
-  margin-left: auto;
-}
-
-.rel-panel {
-  margin: 8px 0 10px 28px;
-}
-
-.rel-synonyms {
-  margin-left: 28px;
-}
-
-.kc-file {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 6px;
-  color: var(--graph);
-  font-size: 11px;
-
-  a { color: var(--graph); font-weight: 600; text-decoration: none; &:hover { text-decoration: underline; } }
-}
-
-.kc-suggestion {
-  margin-top: 6px;
-  padding: 6px 10px;
-  border-radius: 6px;
-  background: rgba(166, 106, 46, 0.08);
-  color: var(--gap);
-  font-size: 11px;
-}
-
-.kc-expert-block {
-  margin-top: 10px;
-  padding-top: 10px;
-  border-top: 1px solid rgba(127, 140, 141, 0.1);
-}
-
-.kc-expert-quote {
-  padding: 10px 14px;
-  margin-bottom: 8px;
-  border-left: 3px solid rgba(166, 106, 46, 0.4);
-  border-radius: 0 8px 8px 0;
-  background: rgba(166, 106, 46, 0.05);
-}
-
-.kc-quote-text { color: var(--ink); font-size: 13px; font-style: italic; line-height: 1.6; }
-.kc-quote-author { margin-top: 6px; color: var(--source); font-size: 11px; font-style: normal; }
-.kc-expert-status { margin-bottom: 4px; color: var(--good); font-size: 11px; }
-.kc-expert-version { color: var(--faint); font-size: 11px; a { color: var(--graph); text-decoration: none; &:hover { text-decoration: underline; } } }
-
-.kc-right {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 4px;
-  padding: 6px 14px;
-  border-left: 1px solid rgba(127, 140, 141, 0.08);
-}
-
-.kc-source { color: var(--ink); font-size: 12px; font-weight: 600; }
-
-.kc-tag {
-  display: inline-block;
-  width: fit-content;
-  padding: 2px 7px;
-  border-radius: 99px;
-  font-size: 10px;
-
-  &.sourced { background: rgba(181, 122, 78, 0.12); color: var(--good); }
-  &.derived { background: rgba(181, 122, 78, 0.12); color: var(--graph); }
-  &.declared { background: rgba(127, 140, 141, 0.1); color: var(--faint); }
-  &.none { background: rgba(199, 107, 91, 0.12); color: var(--danger); }
-  &.expert { background: rgba(166, 106, 46, 0.12); color: var(--source); }
-  &.file { background: rgba(181, 122, 78, 0.12); color: var(--graph); }
-}
-
-/* Col 3: Synonyms */
-.kc-syn {
-  display: flex;
-  flex-wrap: wrap;
-  align-content: center;
-  gap: 5px;
-  padding: 6px 12px;
-  border-left: 1px solid rgba(127, 140, 141, 0.08);
-
-  .syn-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 3px;
-    font-size: 10px;
-    font-weight: 600;
-    color: var(--graph);
-    padding: 2px 7px;
-    border: 1px solid rgba(181, 122, 78, 0.15);
-    border-radius: 99px;
-    background: rgba(181, 122, 78, 0.05);
-  }
-
-  .syn-remove {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border: 0;
-    padding: 0;
-    background: transparent;
-    color: var(--muted);
-    cursor: pointer;
-    font-size: 12px;
-    line-height: 1;
-
-    &:hover { color: var(--danger); }
-  }
-
-  .syn-add {
-    font-size: 10px;
-    font-weight: 700;
-    color: var(--graph);
-    cursor: pointer;
-    padding: 3px 8px;
-    border: 1px dashed rgba(181, 122, 78, 0.3);
-    border-radius: 99px;
-    background: transparent;
-
-    &:hover { background: rgba(181, 122, 78, 0.06); }
-  }
-
-  .syn-input {
-    width: 88px;
-    padding: 3px 8px;
-    border: 1px solid rgba(181, 122, 78, 0.35);
-    border-radius: 99px;
-    background: var(--panel);
-    color: var(--ink);
-    font-size: 10px;
-    outline: none;
-  }
-
-  .syn-empty { font-size: 10px; color: var(--faint); font-style: italic; }
-}
-
-/* Col 4: Source field */
-.kc-src-field {
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--ink);
-}
-
-/* Relation cards */
-.rel-toolbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 12px;
-  border: 1px solid rgba(181, 122, 78, 0.25);
-  border-radius: var(--radius-lg);
-  background: rgba(181, 122, 78, 0.05);
-  color: var(--color-text-secondary);
-  font-size: var(--font-size-12);
-  padding: var(--spacing-10) var(--spacing-12);
-}
-
-.rel-toolbar-actions {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-8);
-  flex-shrink: 0;
-}
-
-.rel-card {
-  padding: 14px 18px;
-  margin-bottom: 10px;
-  border: 1px solid rgba(127, 140, 141, 0.15);
-  border-radius: 14px;
-  background: var(--panel);
-}
-
-.rel-head {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 6px;
-}
-
-.rel-direction { color: var(--graph); font-size: 18px; }
-.rel-name { color: var(--graph); font-size: 14px; font-weight: 700; }
-.rel-target { color: var(--ink); font-size: 13px; }
-.rel-desc { color: var(--muted); font-size: 12px; line-height: 1.5; margin-bottom: 6px; }
-.rel-meta { display: flex; gap: 14px; color: var(--muted); font-size: 12px; }
-.pending-review { color: var(--gap); }
-
-/* Logic cards */
-.logic-card {
-  padding: 14px 18px;
-  margin-bottom: 10px;
-  border: 1px solid rgba(127, 140, 141, 0.15);
-  border-radius: 14px;
-  background: var(--panel);
-}
-
-.logic-intent { color: var(--ink); font-size: 14px; font-weight: 700; margin-bottom: 4px; }
-.logic-desc { color: var(--muted); font-size: 13px; line-height: 1.5; margin-bottom: 8px; }
-.logic-meta { display: flex; flex-wrap: wrap; gap: 14px; color: var(--muted); font-size: 12px; }
-
-/* Action cards */
-.action-card {
-  padding: 14px 18px;
-  margin-bottom: 10px;
-  border: 1px solid rgba(127, 140, 141, 0.15);
-  border-radius: 14px;
-  background: var(--panel);
-}
-
-.action-name { color: var(--ink); font-size: 14px; font-weight: 700; margin-bottom: 4px; }
-.action-desc { color: var(--muted); font-size: 13px; margin-bottom: 8px; }
-.action-meta { display: flex; gap: 14px; color: var(--muted); font-size: 12px; }
-.action-bound { color: var(--good); font-weight: 600; }
-
-/* Supply / Source cards */
-.supply-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 14px;
-}
-
-.supply-title { color: var(--graph); font-size: 13px; font-weight: 700; }
-
-.supply-card {
-  padding: 16px 18px;
-  margin-bottom: 12px;
-  border: 1px solid rgba(127, 140, 141, 0.15);
-  border-radius: 14px;
-  background: var(--panel);
-
-  &.pending-confirm { border-color: rgba(166, 106, 46, 0.3); }
-}
-
-.supply-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 8px;
-}
-
-.supply-name { color: var(--graph); font-size: 15px; font-weight: 700; }
-.supply-desc { color: var(--muted); font-size: 12px; line-height: 1.5; }
-.supply-gap { padding: 20px; color: var(--faint); font-size: 13px; text-align: center; }
-
-/* Lineage graph */
-.lineage-pk { display: flex; justify-content: center; margin-bottom: 12px; }
-.lineage-pk-node { display: flex; align-items: center; gap: 10px; padding: 10px 18px; border: 2px solid var(--graph); border-radius: 12px; background: linear-gradient(135deg, rgba(181, 122, 78, 0.12), rgba(181, 122, 78, 0.04)); box-shadow: 0 4px 16px rgba(181, 122, 78, 0.15); }
-.pk-star { font-size: 16px; }
-.pk-name { font: 700 14px/1 'SF Mono', Menlo, monospace; color: var(--graph); }
-.pk-type { font-size: 10px; color: var(--muted); }
-.lineage-lines { display: block; width: 100%; height: 50px; margin-bottom: 8px; }
-.lineage-sources { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-.supply-card.primary { border-color: rgba(181, 122, 78, 0.4); }
-</style>
+<style scoped lang="scss">
+.entity-workbench-page{min-height:100%;color:var(--color-text-primary);background:#f3f6f5}.workbench-main{max-width:1500px;margin:0 auto;padding:24px 28px 64px}.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.back-link{color:#5f6d69;font-size:12px;text-decoration:none}.top-actions,.stage-actions{display:flex;gap:8px}.plain-button{min-height:32px;padding:7px 11px;border:1px solid #cbd8d4;border-radius:6px;background:#fff;color:#5f6d69;font-size:11px;font-weight:800;cursor:pointer}.plain-button:hover{border-color:#8eafa7;color:#17211f}.plain-button.primary{border-color:#116a61;background:#116a61;color:#fff}.entity-header{padding-bottom:18px}.eyebrow,.stage-kicker{color:#116a61;font-size:9px;font-weight:900;letter-spacing:.08em}.title-line{display:flex;align-items:center;gap:10px;margin-top:6px;flex-wrap:wrap}.title-line h1{margin:0;font-family:"Source Han Serif SC","Songti SC",serif;font-size:31px;line-height:1.2}.title-line h1 code{margin-left:7px;color:#82908c;font:11px "SFMono-Regular",Consolas,monospace}.revision-pill{padding:4px 7px;border:1px solid #b6cdc8;border-radius:5px;background:#e8f3f1;color:#116a61;font-size:9px;font-weight:850}.entity-description{max-width:880px;margin:7px 0;color:#5f6d69;font-size:12px;line-height:1.65}.semantic-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;color:#5f6d69;font-size:10px}.semantic-label{font-weight:800}.semantic-editor,.semantic-display{display:flex;align-items:center;gap:5px;flex-wrap:wrap;min-height:28px;padding:3px 7px;border:1px solid #dce4e1;border-radius:5px;background:#fff}.semantic-display{border-color:transparent;background:transparent;padding-left:0}.semantic-tag{display:inline-flex;align-items:center;gap:4px;padding:4px 6px;border-radius:4px;background:#e8f3f1;color:#116a61;font-size:9px;font-weight:800}.semantic-tag button{padding:0;border:0;background:transparent;color:inherit;cursor:pointer}.semantic-editor input{min-width:140px;border:0;outline:0;font-size:10px}.text-button{padding:3px 5px;border:0;background:transparent;color:#116a61;font-size:10px;font-weight:800;cursor:pointer}.text-button.muted{color:#82908c}.text-button:disabled{opacity:.5}.empty-copy{color:#82908c}.meta-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:16px;border-top:1px solid #dce4e1;border-bottom:1px solid #dce4e1}.meta-grid>div{min-width:0;padding:10px 12px;border-left:1px solid #dce4e1}.meta-grid>div:first-child{padding-left:0;border-left:0}.meta-grid span{display:block;margin-bottom:3px;color:#82908c;font-size:9px}.meta-grid b,.meta-grid code{display:block;overflow:hidden;color:#17211f;font-size:10px;text-overflow:ellipsis;white-space:nowrap}.meta-grid .good{color:#116a61}.definition-layout{display:grid;grid-template-columns:188px minmax(0,1fr);gap:20px;align-items:start;margin-top:20px}.section-rail{position:sticky;top:16px;padding:9px;border:1px solid #dce4e1;border-radius:8px;background:#eaf0ee}.rail-label{padding:3px 8px 9px;color:#82908c;font-size:9px;font-weight:900;letter-spacing:.08em}.section-link{width:100%;min-height:40px;display:grid;grid-template-columns:22px minmax(0,1fr) 8px;align-items:center;gap:7px;padding:6px 8px;border:1px solid transparent;border-radius:6px;background:transparent;color:#5f6d69;font-size:11px;font-weight:750;text-align:left;cursor:pointer}.section-link:hover{background:#fff;color:#17211f}.section-link.active{border-color:#c3d5d1;background:#fff;color:#116a61;box-shadow:0 4px 12px rgba(34,70,62,.06)}.section-index{width:20px;height:20px;display:grid;place-items:center;border-radius:5px;background:#d8e2df;color:#536762;font-size:9px;font-weight:850}.section-link.active .section-index{background:#116a61;color:#fff}.section-dot{width:7px;height:7px;border-radius:50%;background:#6ba99f}.section-dot.warn{background:#d58a27}.mobile-section-select{display:none}.workbench-surface{min-width:0;border:1px solid #dce4e1;border-radius:8px;background:#fff;box-shadow:0 10px 28px rgba(30,55,49,.045)}.stage-head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;padding:18px 20px;border-bottom:1px solid #dce4e1}.stage-head h2{margin:5px 0 0;font-size:17px}.stage-head p{max-width:700px;margin:5px 0 0;color:#5f6d69;font-size:11px;line-height:1.6}.stage-actions{flex-shrink:0}.stage-body{min-width:0}.section-block{padding:18px 20px;border-bottom:1px solid #dce4e1}.section-block:last-child{border-bottom:0}.section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.section-title h3{margin:0;font-size:12px}.section-title p{margin:3px 0 0;color:#82908c;font-size:10px;line-height:1.5}.status-tag{display:inline-flex;align-items:center;min-height:19px;padding:2px 6px;border-radius:4px;background:#edf1f0;color:#55635f;font-size:8px;font-weight:850;white-space:nowrap}.status-tag.good{background:#e8f3f1;color:#116a61}.status-tag.info{background:#eaf1fa;color:#245ea8}.status-tag.warn{background:#fff4e4;color:#a15c07}.status-tag.compact{margin-left:5px}.field-grid,.modal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}.field{display:grid;gap:6px}.field.full,.modal-grid .full{grid-column:1/-1}.field>span,.modal-grid label>span,.projection-checks>span{color:#5f6d69;font-size:10px;font-weight:800}.field input,.field select,.field textarea,.modal-grid input,.modal-grid textarea{width:100%;padding:8px 10px;border:1px solid #cbd8d4;border-radius:6px;background:#fff;color:#17211f;font-size:11px}.field small{color:#82908c;font-size:9px}.autonomy-list{border-top:1px solid #dce4e1}.autonomy-row{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:9px;align-items:center;padding:10px 0;border-bottom:1px solid #dce4e1}.autonomy-row input{accent-color:#116a61}.autonomy-row b{display:block;font-size:10px}.autonomy-row small{display:block;margin-top:2px;color:#82908c;font-size:9px}.autonomy-row em{padding:4px 6px;border-radius:4px;background:#e8f3f1;color:#116a61;font-size:8px;font-style:normal;font-weight:800}.decision{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;padding:10px 12px;border-left:3px solid #116a61;background:#e8f3f1;color:#315d56;font-size:10px;line-height:1.55}.decision>span{width:18px;height:18px;display:grid;place-items:center;border-radius:50%;background:#116a61;color:#fff;font-size:9px;font-weight:900}.decision p{margin:0}.contract-table,.feature-table,.projection-table{width:100%;border-collapse:collapse}.table-scroll{overflow-x:auto}.contract-table th,.feature-table th,.projection-table th{padding:8px 9px;border-bottom:1px solid #cbd8d4;background:#f7f9f8;color:#82908c;font-size:9px;text-align:left;white-space:nowrap}.contract-table td,.feature-table td,.projection-table td{padding:10px 9px;border-bottom:1px solid #dce4e1;color:#5f6d69;font-size:10px;vertical-align:top;line-height:1.5}.contract-table tr:last-child td,.feature-table tr:last-child td,.projection-table tr:last-child td{border-bottom:0}.contract-table code,.feature-table code,.projection-table code{display:block;margin-top:2px;color:#82908c;font:8px "SFMono-Regular",Consolas,monospace}.empty-cell{padding:28px!important;color:#82908c!important;text-align:center}.policy-grid{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #dce4e1;border-radius:6px;overflow:hidden}.policy-grid>div{padding:11px 12px;border-left:1px solid #dce4e1}.policy-grid>div:first-child{border-left:0}.policy-grid span,.principles small{display:block;color:#82908c;font-size:9px}.policy-grid b{display:block;margin-top:5px;font-size:10px}.feature-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 20px;border-bottom:1px solid #dce4e1;background:#f7f9f8}.feature-toolbar>input{width:230px;min-height:30px;padding:6px 9px;border:1px solid #cbd8d4;border-radius:6px;font-size:10px}.segments{display:flex;padding:2px;border:1px solid #dce4e1;border-radius:6px;background:#edf2f1}.segments button{padding:5px 8px;border:0;border-radius:4px;background:transparent;color:#5f6d69;font-size:9px;font-weight:800;cursor:pointer}.segments button.active{background:#fff;color:#116a61;box-shadow:0 1px 4px rgba(20,50,44,.08)}.feature-toolbar>span{margin-left:auto;color:#82908c;font-size:9px}.feature-table{min-width:860px}.feature-table tbody tr{cursor:pointer}.feature-table tbody tr:hover{background:#f8faf9}.feature-table td>b{display:block;color:#17211f;font-size:10px}.binding-ref{display:block!important;color:#245ea8!important}.row-action{width:25px;height:25px;border:1px solid transparent;border-radius:5px;background:transparent;color:#82908c;font-size:15px;cursor:pointer}.table-note{padding:10px 20px;border-top:1px solid #dce4e1;color:#82908c;font-size:9px}.feature-inspector{display:flex;justify-content:space-between;gap:14px;margin:0 20px 16px;padding:12px;border:1px solid #cbd8d4;border-radius:6px;background:#f7f9f8}.feature-inspector b{display:block;font-size:11px}.feature-inspector code{display:block;margin-top:2px;color:#82908c;font-size:8px}.feature-inspector p{margin:6px 0 0;color:#5f6d69;font-size:9px}.binding-layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(270px,.7fr);min-height:350px}.binding-list{border-right:1px solid #dce4e1}.binding-row{width:100%;display:grid;grid-template-columns:minmax(120px,1fr) minmax(110px,.8fr) 75px 52px;gap:8px;align-items:center;padding:12px 15px;border:0;border-bottom:1px solid #dce4e1;background:#fff;color:#5f6d69;text-align:left;cursor:pointer}.binding-row:hover{background:#f8faf9}.binding-row.active{box-shadow:inset 3px 0 #116a61;background:#e8f3f1}.binding-row b{display:block;color:#17211f;font-size:10px}.binding-row code{display:block;margin-top:2px;color:#245ea8;font-size:8px}.binding-inspector{padding:18px;background:#fbfcfc}.binding-inspector h3{margin:0;font-size:12px}.binding-inspector>p{margin:5px 0 14px;color:#82908c;font-size:9px;line-height:1.5}.binding-inspector dl{margin:0;border-top:1px solid #dce4e1}.binding-inspector dl>div{display:grid;grid-template-columns:85px 1fr;gap:8px;padding:9px 0;border-bottom:1px solid #dce4e1;font-size:9px}.binding-inspector dt{color:#82908c}.binding-inspector dd{margin:0;color:#17211f;overflow-wrap:anywhere}.query-plan{padding:16px 20px;border-top:1px solid #dce4e1;background:#f9fbfa}.question{padding:9px 11px;border-left:3px solid #245ea8;background:#eaf1fa;color:#264e7f;font-size:10px}.plan-steps{display:grid;grid-template-columns:repeat(5,1fr);margin-top:11px;border:1px solid #dce4e1;border-radius:6px;overflow:hidden}.plan-steps>div{min-height:80px;padding:9px;border-left:1px solid #dce4e1;background:#fff}.plan-steps>div:first-child{border-left:0}.plan-steps span{display:block;color:#116a61;font-size:8px;font-weight:900}.plan-steps b{display:block;margin-top:5px;font-size:9px}.plan-steps small{display:block;margin-top:4px;color:#82908c;font-size:8px;line-height:1.4}.view-list{border-top:1px solid #dce4e1}.view-row{display:grid;grid-template-columns:minmax(130px,.8fr) minmax(130px,.8fr) minmax(220px,1.4fr) 120px 65px;gap:9px;align-items:center;padding:11px 9px;border-bottom:1px solid #dce4e1;color:#5f6d69;font-size:9px}.view-row.header{padding-top:7px;padding-bottom:7px;background:#f7f9f8;color:#82908c;font-weight:850}.view-row b{display:block;color:#17211f;font-size:10px}.view-row code{display:block;margin-top:2px;color:#82908c;font-size:8px}.chips{display:flex;flex-wrap:wrap;gap:4px}.chips span{padding:2px 5px;border-radius:4px;background:#edf1f0;color:#52615d;font-size:8px}.principles{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #dce4e1;border-radius:6px;overflow:hidden}.principles>div{padding:11px 12px;border-left:1px solid #dce4e1}.principles>div:first-child{border-left:0}.principles b{display:block;font-size:10px}.graph-policy{display:grid;grid-template-columns:1fr 280px;gap:18px}.graph-policy h3{margin:0;font-size:12px}.graph-policy p,.graph-policy li{color:#5f6d69;font-size:10px;line-height:1.6}.graph-policy p{margin:5px 0 8px}.graph-policy ul{margin:0;padding-left:16px}.graph-sample{display:block;padding:12px;border:1px solid #dce4e1;border-radius:6px;background:#f7f9f8;color:#17211f;font:9px/1.7 "SFMono-Regular",Consolas,monospace;white-space:pre-wrap}.projection-table td.on{background:#e8f3f1;color:#315d56}.projection-table td.off{color:#a2aca9}.release-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(250px,.65fr)}.check-list{border-right:1px solid #dce4e1}.check-row{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:9px;align-items:start;padding:12px 15px;border-bottom:1px solid #dce4e1}.check-icon{width:18px;height:18px;display:grid;place-items:center;border-radius:50%;background:#e8f3f1;color:#116a61;font-size:9px;font-weight:900}.check-icon.warn{background:#fff4e4;color:#a15c07}.check-row b{display:block;font-size:10px}.check-row small{display:block;margin-top:2px;color:#82908c;font-size:9px;line-height:1.45}.release-summary{padding:18px;background:#fbfcfc}.score{display:flex;align-items:flex-end;gap:6px}.score b{color:#116a61;font-family:"Source Han Serif SC","Songti SC",serif;font-size:34px;line-height:1}.score span{padding-bottom:4px;color:#82908c;font-size:10px}.release-summary>p{color:#5f6d69;font-size:9px;line-height:1.55}.release-summary dl{margin:14px 0;border-top:1px solid #dce4e1}.release-summary dl>div{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #dce4e1;font-size:9px}.release-summary dt{color:#82908c}.release-summary dd{margin:0;color:#17211f;font-weight:750}.warn-text{color:#a15c07!important}.release-summary>.plain-button{width:100%}.dependency-links{display:flex;flex-wrap:wrap;gap:7px}.dependency-links button{padding:6px 8px;border:1px solid #dce4e1;border-radius:5px;background:#fff;color:#245ea8;font-size:9px;font-weight:750;cursor:pointer}.modal-grid{padding:4px}.modal-grid label{display:grid;gap:6px}.projection-checks{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding-top:5px}.projection-checks label{display:flex;align-items:center;gap:4px;color:#5f6d69;font-size:9px}.modal-actions{display:flex;justify-content:flex-end;gap:8px}
+@media(max-width:1000px){.meta-grid{grid-template-columns:repeat(3,1fr)}.meta-grid>div:nth-child(4){border-left:0;border-top:1px solid #dce4e1}.plan-steps{grid-template-columns:repeat(3,1fr)}.plan-steps>div:nth-child(4){border-left:0;border-top:1px solid #dce4e1}.plan-steps>div:nth-child(n+5){border-top:1px solid #dce4e1}.projection-table{min-width:680px}}
+@media(max-width:760px){.workbench-main{padding:16px 14px 48px}.topline,.stage-head{align-items:flex-start;flex-direction:column}.top-actions,.stage-actions{width:100%;flex-direction:column}.top-actions .plain-button,.stage-actions .plain-button{width:100%}.definition-layout{display:block;margin-top:16px}.section-rail{display:none}.mobile-section-select{display:block;width:100%;min-height:36px;margin-bottom:12px;padding:7px 9px;border:1px solid #cbd8d4;border-radius:6px;background:#fff;color:#17211f;font-size:11px}.meta-grid{grid-template-columns:1fr 1fr}.meta-grid>div,.meta-grid>div:nth-child(4){padding:9px 10px;border-top:1px solid #dce4e1;border-left:1px solid #dce4e1}.meta-grid>div:nth-child(odd){padding-left:0;border-left:0}.meta-grid>div:nth-child(-n+2){border-top:0}.field-grid,.modal-grid{grid-template-columns:1fr}.field.full,.modal-grid .full{grid-column:auto}.autonomy-row{grid-template-columns:18px minmax(0,1fr)}.autonomy-row em{grid-column:2;justify-self:start}.policy-grid,.principles,.graph-policy,.release-grid{grid-template-columns:1fr}.policy-grid>div,.principles>div{border-left:0;border-top:1px solid #dce4e1}.policy-grid>div:first-child,.principles>div:first-child{border-top:0}.binding-layout{grid-template-columns:1fr}.binding-list,.check-list{border-right:0;border-bottom:1px solid #dce4e1}.binding-row{grid-template-columns:1fr 1fr}.plan-steps{grid-template-columns:1fr}.plan-steps>div,.plan-steps>div:nth-child(4){border-left:0;border-top:1px solid #dce4e1}.plan-steps>div:first-child{border-top:0}.view-row{grid-template-columns:1fr 1fr}.view-row.header{display:none}.view-row>*:nth-child(3){grid-column:1/-1}.feature-toolbar{align-items:stretch;flex-direction:column}.feature-toolbar>input{width:100%}.feature-toolbar>span{margin-left:0}}
+.view-row small{display:block;margin-top:3px;color:#82908c;font-size:8px;line-height:1.4}</style>

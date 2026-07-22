@@ -5,7 +5,7 @@
  * 设计原则:
  * - 单例模式: 全局唯一的 Keycloak 实例
  * - 延迟初始化: 仅在 OAuth2 模式下创建实例
- * - URL 规范化: 确保包含 /keycloak 路径
+ * - URL 明确化: 配置值就是 Keycloak 对外基址，不猜测部署上下文路径
  */
 
 import { createLogger } from '@dintal/common'
@@ -43,10 +43,8 @@ export function createKeycloakInstance(config: KeycloakConfig): KeycloakInstance
     return keycloakInstance
   }
 
-  // URL 规范化: 确保包含 /keycloak 路径
-  const keycloakUrl = config.url.endsWith('/keycloak')
-    ? config.url
-    : `${config.url.replace(/\/$/, '')}/keycloak`
+  // Keycloak Quarkus 默认部署在根路径；旧环境若位于 /keycloak，必须在环境变量中写全。
+  const keycloakUrl = config.url.replace(/\/$/, '')
 
   keycloakInstance = new Keycloak({
     url: keycloakUrl,

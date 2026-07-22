@@ -85,6 +85,89 @@ storage_bindings:
 	}
 }
 
+func TestParseBusinessResourceDeclaration(t *testing.T) {
+	model, err := Parse([]byte(`
+version: "1.0"
+domain: operations
+entity_types:
+  Task:
+    identity_fields: [id]
+    properties:
+      id: {type: string, required: true}
+capabilities:
+  - id: task-review
+    name: Task review
+business_resources:
+  - id: task-review-skill
+    name: Task review Skill
+    type: skill
+    resource_ref: skill://task-review@1.2.0
+    version: 1.2.0
+    status: active
+    lifecycle_stage: supply
+    owner_ref: team://operations
+    access:
+      mode: restricted
+      roles: [reviewer]
+    implementation_ref: skill://task-review@1.2.0
+    capability_refs: [task-review]
+`))
+	if err != nil {
+		t.Fatalf("parse business resource: %v", err)
+	}
+	if len(model.BusinessResources) != 1 || model.BusinessResources[0].ResourceRef != "skill://task-review@1.2.0" {
+		t.Fatalf("business resources = %#v", model.BusinessResources)
+	}
+}
+
+func TestParseRejectsInvalidBusinessResourceDeclarations(t *testing.T) {
+	valid := `
+  - id: catalog-api
+    name: Catalog API
+    type: api
+    resource_ref: api://catalog@1
+    version: "1"
+    status: active
+    lifecycle_stage: supply
+    owner_ref: team://catalog
+    access: {mode: internal}
+`
+	cases := map[string]struct {
+		resources string
+		want      string
+	}{
+		"duplicate ref": {
+			resources: valid + strings.Replace(valid, "catalog-api", "catalog-api-copy", 1),
+			want:      "duplicate resource_ref",
+		},
+		"runtime endpoint": {
+			resources: strings.Replace(valid, "api://catalog@1", "https://catalog.internal/v1", 1),
+			want:      "runtime endpoint",
+		},
+		"credential metadata": {
+			resources: valid + "    metadata:\n      api_token: secret\n",
+			want:      "credential material",
+		},
+		"restricted without roles": {
+			resources: strings.Replace(valid, "access: {mode: internal}", "access: {mode: restricted}", 1),
+			want:      "restricted access requires roles",
+		},
+		"unknown capability": {
+			resources: valid + "    capability_refs: [missing]\n",
+			want:      `capability_ref "missing" not found`,
+		},
+	}
+	for name, tc := range cases {
+		t.Run(name, func(t *testing.T) {
+			yaml := baseOntology + "business_resources:\n" + tc.resources
+			_, err := Parse([]byte(yaml))
+			if err == nil || !strings.Contains(err.Error(), tc.want) {
+				t.Fatalf("error = %v, want substring %q", err, tc.want)
+			}
+		})
+	}
+}
+
 func TestParseRejectsDuplicateFeatureVocabulary(t *testing.T) {
 	_, err := Parse([]byte(`
 version: "1.0"

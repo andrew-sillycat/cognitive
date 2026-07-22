@@ -39,15 +39,6 @@
               </span>
               <i aria-hidden="true">›</i>
             </router-link>
-            <span class="product-separator" aria-hidden="true"></span>
-            <router-link class="product-option workspace" :to="{ name: 'WorkspaceOverview' }" @click="closeProductMenu">
-              <span class="product-option-icon" aria-hidden="true">N</span>
-              <span>
-                <strong>{{ t('cognitive.workspace.brandName') }}</strong>
-                <small>{{ t('cognitive.workspace.brandTagline') }}</small>
-              </span>
-              <i aria-hidden="true">›</i>
-            </router-link>
           </section>
         </Transition>
       </div>
@@ -368,11 +359,6 @@ function applyScale(): void {
     font-size: 11px;
     font-style: normal;
   }
-
-  &.workspace .product-option-icon {
-    background: #e8eef1;
-    color: #587181;
-  }
 }
 
 .product-option-icon {
@@ -385,13 +371,6 @@ function applyScale(): void {
   color: #9b6a43;
   font-size: 12px;
   font-weight: 850;
-}
-
-.product-separator {
-  display: block;
-  height: 1px;
-  margin: 6px 7px;
-  background: #eee8e2;
 }
 
 .sidebar-footer {
@@ -492,6 +471,7 @@ function applyScale(): void {
 .cognitive-main {
   position: relative;
   z-index: 1;
+  min-width: 0;
   min-height: var(--cognitive-viewport-height, 100vh);
   margin-left: var(--cognitive-sidebar-width);
   background: transparent;

@@ -41,7 +41,7 @@
           <div><b>{{ stats.pendingClassify }}</b>{{ t('cognitive.home.statPendingClassify') }}</div>
         </div>
         <div class="dc-links">
-          <router-link class="dc-link" :to="{ name: 'CognitiveMetamodel' }">{{ t('cognitive.nav.dataSupply') }}</router-link>
+          <router-link class="dc-link" :to="{ name: 'CognitiveResourceCatalog' }">{{ t('cognitive.nav.shell.resourceCatalog') }}</router-link>
           <router-link class="dc-link" :to="{ name: 'CognitiveGlossary' }">{{ t('cognitive.nav.glossary') }}</router-link>
           <router-link class="dc-link" :to="{ name: 'CognitiveMetaGovernance' }">{{ t('cognitive.nav.metaGovernance') }}</router-link>
         </div>

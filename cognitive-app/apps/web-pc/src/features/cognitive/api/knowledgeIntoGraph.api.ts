@@ -13,6 +13,7 @@ import type {
 } from '../types'
 import { requestJson } from './businessMap.api'
 import { BackendStateEnum } from '../types'
+import { cognitiveFetch } from './cognitiveFetch'
 
 const BASE = '/api/ingest'
 
@@ -73,7 +74,7 @@ export async function createKnowledgeIntoGraphTask(body: KnowledgeIntoGraphCreat
 
 async function mutateIngest<T>(path: string, body: unknown): Promise<BackendResult<T>> {
   try {
-    const response = await fetch(path, {
+    const response = await cognitiveFetch(path, {
       method: 'POST',
       headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
       body: JSON.stringify(body)

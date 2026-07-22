@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>术语 — Cognitive</title>
+<title>术语管理 — Cognitive</title>
 <style>
 :root{--ink:#2E2E2E;--muted:#6E6862;--faint:#8A847C;--bg:#FAF9F6;--card:#FFFFFF;--deep:#FAF9F6;--line:#E5DFD7;--graph:#B57A4E;--good:#B57A4E;--gap:#A66A2E;--danger:#C76B5B;--purple:#a78bfa;--radius:12px}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -33,10 +33,7 @@ a{color:inherit;text-decoration:none}
 .stats{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:14px;font-size:12px;color:#6E6862}
 .stats b{color:#B57A4E;font-weight:800}
 .stats .warn b{color:#A66A2E}
-.tabs{display:flex;gap:0;border-bottom:2px solid #E5DFD7;margin-bottom:16px}
-.tab{padding:9px 18px;font-size:13px;font-weight:700;color:#6E6862;border-bottom:2px solid transparent;margin-bottom:-2px;cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;font-family:inherit}
-.tab:hover{color:#B57A4E}
-.tab.active{color:#B57A4E;border-bottom-color:#B57A4E}
+.glossary-workspace{display:block;margin-top:14px}.tabs{position:sticky;top:0;z-index:40;display:flex;align-items:flex-end;gap:24px;margin-bottom:24px;padding:0 2px;border-bottom:1px solid var(--line);background:rgba(250,249,246,.96);backdrop-filter:blur(12px)}.tab{position:relative;min-height:42px;padding:10px 1px 11px;border:0;background:none;color:#746D66;font-family:inherit;font-size:13px;font-weight:760;cursor:pointer}.tab:hover{color:#9A6237}.tab.active{color:#2E2E2E;font-weight:900}.tab.active:after{content:'';position:absolute;right:0;bottom:-1px;left:0;height:2px;border-radius:2px;background:#B57A4E}.tab-count{display:inline-flex;min-width:18px;height:18px;align-items:center;justify-content:center;margin-left:5px;padding:0 5px;border-radius:999px;background:#EEE8E1;color:#786E65;font-size:10px}.tab.active .tab-count{background:#F0E0D2;color:#9A6237}.glossary-pane-stack{min-width:0}.pane.active+.pane.active{margin-top:26px}
 .layout{display:grid;grid-template-columns:200px minmax(0,1fr) 300px;gap:14px;align-items:start}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
 .panel-head{padding:11px 13px;border-bottom:1px solid var(--line);background:#FAF9F6;font-size:12px;font-weight:900}
@@ -69,6 +66,9 @@ a{color:inherit;text-decoration:none}
 .footer-note{margin-top:14px;border:1px solid rgba(181,122,78,.25);background:rgba(181,122,78,.07);border-radius:12px;padding:11px 13px;color:#6E6862;font-size:12px;line-height:1.7}
 .footer-note b{color:#B57A4E}
 .pane{display:none}.pane.active{display:block}
+.section-divider{display:flex;align-items:center;gap:12px;margin:2px 0 12px;color:var(--ink);font-size:15px;font-weight:850}.section-divider small{color:var(--faint);font-size:10px;font-weight:750}.section-divider:after{content:'';height:1px;flex:1;background:var(--line)}
+.governance-filters{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 14px}.governance-filter{padding:7px 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--muted);font-size:11px;font-weight:800;cursor:pointer}.governance-filter:hover,.governance-filter.active{border-color:rgba(181,122,78,.45);background:rgba(181,122,78,.09);color:#9A6237}.governance-note{margin-bottom:12px;padding:10px 12px;border-left:3px solid #B57A4E;background:rgba(181,122,78,.06);color:var(--muted);font-size:12px;line-height:1.65}.governance-empty{display:none;padding:44px 20px;text-align:center;color:var(--faint);font-size:12px}
+.settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.settings-card{display:flex;min-height:176px;flex-direction:column;padding:18px;border:1px solid var(--line);border-radius:14px;background:#fff}.settings-card-icon{width:34px;height:34px;display:grid;place-items:center;margin-bottom:16px;border-radius:10px;background:#F4ECE5;color:#A66A2E;font-size:17px}.settings-card h3{font-size:15px;line-height:1.3}.settings-card p{margin-top:7px;color:var(--muted);font-size:12px;line-height:1.65}.settings-card-meta{margin-top:11px;color:var(--faint);font-size:11px}.settings-card .btn{align-self:flex-start;margin-top:auto}.settings-handoff{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:14px;padding:13px 15px;border:1px dashed #D6C7B9;border-radius:12px;background:#FBF8F4}.settings-handoff div{color:var(--muted);font-size:12px;line-height:1.55}.settings-handoff b{display:block;color:var(--ink);font-size:12px}.settings-handoff a{color:#9A6237;font-size:12px;font-weight:850;white-space:nowrap}.settings-mask{display:none;position:fixed;inset:0;z-index:979;background:rgba(46,46,46,.18)}.settings-mask.open{display:block}.settings-detail{position:fixed;top:42px;right:0;bottom:0;z-index:980;width:min(440px,92vw);overflow:auto;padding:16px 18px;border-left:1px solid var(--line);background:#fff;box-shadow:-18px 0 48px rgba(52,40,29,.16)}.settings-list{display:grid;margin-top:14px;border-top:1px solid var(--line)}.settings-list-item{display:grid;grid-template-columns:1fr auto;gap:5px 12px;padding:13px 0;border-bottom:1px solid var(--line)}.settings-list-item b{font-size:12px}.settings-list-item span{color:var(--muted);font-size:11px}.settings-list-item em{grid-row:1/3;grid-column:2;color:var(--faint);font-size:10px;font-style:normal}.settings-add{display:grid;grid-template-columns:1fr auto;gap:7px;margin-top:16px}.settings-add input{min-width:0;padding:8px 9px;border:1px solid var(--line);border-radius:8px;background:var(--deep);font:12px inherit}
 /* 词条治理：平面列表 + 详情分栏 */
 .term-workbench{display:block}
 .term-list-panel{min-width:0}
@@ -223,6 +223,7 @@ a{color:inherit;text-decoration:none}
 .ws-exit .ws-exit-txt{flex:1;line-height:1.3}
 .ws-exit .ws-exit-sub{display:block;font-size:9px;color:#8A847C;font-weight:600;margin-top:1px}
 .glossary-context-gate{display:none;position:fixed;inset:0;z-index:1000;place-items:center;padding:28px;background:#F7F4EF}.glossary-context-pending .glossary-context-gate{display:grid}.glossary-context-pending>.g-sidebar,.glossary-context-pending>.main,.glossary-context-pending>#domain-modal-overlay{display:none!important}.glossary-context-card{width:min(650px,100%);padding:30px;border:1px solid #DDD5CC;border-radius:18px;background:#FFFEFC;box-shadow:0 24px 70px rgba(58,45,35,.12)}.glossary-context-card small{color:#9B6A43;font-size:10px;font-weight:900;letter-spacing:.12em}.glossary-context-card h1{margin:9px 0 7px;color:#2E2E2E;font:800 24px/1.2 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}.glossary-context-card p{color:#746D66;font-size:12px;line-height:1.7}.glossary-context-contract{display:grid;grid-template-columns:136px 1fr;margin:20px 0;border:1px solid #E6DFD7;border-radius:10px;overflow:hidden}.glossary-context-contract span,.glossary-context-contract code{padding:9px 11px;border-top:1px solid #EEE8E1;font-size:10px}.glossary-context-contract span:nth-child(1),.glossary-context-contract code:nth-child(2){border-top:0}.glossary-context-contract span{color:#8A827A;background:#F5F1EC}.glossary-context-contract code{background:#FFF;font-family:"SFMono-Regular",Consolas,monospace;word-break:break-all}.glossary-context-actions{display:flex;gap:8px}.glossary-context-actions a{padding:8px 11px;border:1px solid #D8C4B2;border-radius:8px;background:#FFF9F3;color:#9B6238;text-decoration:none;font-size:10px;font-weight:850}.glossary-context-actions a.secondary{border-color:#DED7D0;background:#FFF;color:#706961}.glossary-fixture-banner{display:flex;align-items:center;gap:8px;margin-bottom:14px;padding:8px 10px;border:1px solid #E1C8AE;border-radius:9px;background:#FFF6EA;color:#8C5B31;font-size:10px;font-weight:800}.glossary-fixture-banner[hidden]{display:none}.glossary-fixture-banner code{margin-left:auto;color:#6D6259;font:9px "SFMono-Regular",Consolas,monospace}
+@media(max-width:760px){.tabs{position:static;gap:16px;overflow-x:auto}.main{padding:18px 14px 42px!important}.glossary-fixture-banner{align-items:flex-start;flex-wrap:wrap}.glossary-fixture-banner code{width:100%;margin-left:0;overflow-wrap:anywhere}.ov-grid,.settings-grid{grid-template-columns:1fr}.settings-handoff{align-items:flex-start;flex-direction:column}}
 </style>
 <link rel="stylesheet" href="cognitive-nav.css">
 <script src="cognitive-nav.js" defer></script>
@@ -230,7 +231,7 @@ a{color:inherit;text-decoration:none}
 <body class="glossary-context-pending">
 <section class="glossary-context-gate" aria-live="polite"><div class="glossary-context-card">
   <small>SCOPED GLOSSARY RELEASE</small><h1 id="glossaryContextTitle">缺少术语版本上下文</h1>
-  <p id="glossaryContextMessage">术语不是无边界的“全局词表”，必须绑定组织/领域 Scope 与 Glossary Snapshot。直接打开页面时不会预装词条、同义词、字典、使用次数或治理待办。</p>
+  <p id="glossaryContextMessage">术语不是无边界的“全局词表”，必须绑定组织/领域 Scope 与 Glossary Snapshot。直接打开页面时不会预装词条、同义词、使用次数或治理待办。</p>
   <div class="glossary-context-contract"><span>Scope</span><code id="glossaryScopeValue">scope_ref 未提供</code><span>Glossary Snapshot</span><code id="glossarySnapshotValue">glossary_snapshot_id 未提供</code></div>
   <div class="glossary-context-actions"><a class="secondary" href="business-map-entity.html">返回对象与关系</a></div>
 </div></section>
@@ -258,41 +259,41 @@ a{color:inherit;text-decoration:none}
   <a class="ws-exit" href="task-workspace.html"><span class="ws-exit-ico">⇄</span><span class="ws-exit-txt">切换到 Workspace<span class="ws-exit-sub">终端用户工作台</span></span></a>
 </aside>
 <main class="main">
-  <div class="glossary-fixture-banner" id="glossaryFixtureBanner" hidden><b>UX FIXTURE</b><span>词条、同义词、字典、领域、统计和治理待办均为合成交互样例；编辑只修改当前页面内存。</span><code>fixture://glossary-demo</code></div>
-  <h1 class="page-title">术语</h1>
-  <div class="tabs">
-    <button class="tab active" data-k="overview" onclick="switchTab('overview')">总览</button>
-    <button class="tab" data-k="term" onclick="switchTab('term')">词条</button>
-    <button class="tab" data-k="syn" onclick="switchTab('syn')">同义词</button>
-    <button class="tab" data-k="dict" onclick="switchTab('dict')">字典</button>
-    <button class="tab" data-k="domain" onclick="switchTab('domain')">领域</button>
-  </div>
+  <div class="glossary-fixture-banner" id="glossaryFixtureBanner" hidden><b>UX FIXTURE</b><span>词条、同义词、领域、分类、统计和治理待办均为合成交互样例；编辑只修改当前页面内存。</span><code>fixture://glossary-demo</code></div>
+  <h1 class="page-title">术语管理</h1>
+  <div class="glossary-workspace">
+  <nav class="tabs glossary-task-tabs" aria-label="术语任务">
+    <button class="tab active" data-view="catalog" onclick="switchGlossaryView('catalog')">术语目录</button>
+    <button class="tab" data-view="governance" onclick="switchGlossaryView('governance')">治理待办 <span class="tab-count">12</span></button>
+    <button class="tab" data-view="settings" onclick="switchGlossaryView('settings')">术语设置</button>
+  </nav>
+  <section class="glossary-pane-stack">
 
   <!-- 总览 -->
-  <div class="pane active" id="pane-overview">
+  <div class="pane active" id="pane-overview" data-workspace-view="catalog">
     <div class="pane-head">
-      <div><h2>术语总览</h2><p>把材料中的自然语言沉淀成可治理的标准词、同义词、歧义词和编码字典，并将确认后的词义关联到分类与正式本体概念。</p></div>
+      <div><h2>术语目录</h2><p>先看词表健康度，再直接查找和维护标准词。术语负责统一业务语言；编码取值约束由“数据标准”负责。</p></div>
     </div>
     <div class="ov-grid" data-contract="GET /api/source/glossary/stats" data-phase="1">
-      <article class="ov-card" onclick="switchTab('term')">
-        <div class="ov-num">104</div><div class="ov-label">已释义词条</div><div class="ov-sub">128 词条中已补释义，剩 24 待补。</div>
+      <article class="ov-card" onclick="focusCatalogTerms('')">
+        <div class="ov-num">128</div><div class="ov-label">全部词条</div><div class="ov-sub">当前 Scope 中可查找和维护的标准词。</div>
       </article>
-      <article class="ov-card" onclick="switchTab('syn')">
-        <div class="ov-num">9</div><div class="ov-label">待归一同义词</div><div class="ov-sub">疑似同一概念未归并，待人工确认。</div>
+      <article class="ov-card" onclick="focusCatalogTerms('active')">
+        <div class="ov-num">104</div><div class="ov-label">正式词条</div><div class="ov-sub">已释义并完成治理确认，可被对象与逻辑引用。</div>
       </article>
-      <article class="ov-card" onclick="switchTab('dict')">
-        <div class="ov-num">14</div><div class="ov-label">字典</div><div class="ov-sub">行政区划码等编码字典，采集时取值。</div>
+      <article class="ov-card" onclick="focusCatalogTerms('review')">
+        <div class="ov-num">11</div><div class="ov-label">待核词条</div><div class="ov-sub">释义、证据或归属还需业务 Owner 确认。</div>
       </article>
-      <article class="ov-card" onclick="switchTab('domain')">
-        <div class="ov-num">36</div><div class="ov-label">领域标签</div><div class="ov-sub">客户域 / 组织域 / 督办域等标签树。</div>
+      <article class="ov-card" onclick="focusCatalogTerms('draft')">
+        <div class="ov-num">13</div><div class="ov-label">草稿</div><div class="ov-sub">来自人工录入或 AI 提取，尚未进入正式词表。</div>
       </article>
     </div>
     <div class="ov-todo">
-      <article class="ov-todo-card" onclick="switchTab('term')">
+      <article class="ov-todo-card" onclick="focusCatalogTerms('draft')">
         <div class="ot-head">待补释义 · 24</div>
         <div class="ot-list"><b>单位</b>· 机构/部门/org 含义边界未定<br><b>金额</b>· 含税/不含税口径未明确<br>还有 22 条…<br><span style="color:#B57A4E">去词条补释义 →</span></div>
       </article>
-      <article class="ov-todo-card" onclick="switchTab('syn')">
+      <article class="ov-todo-card" onclick="switchGlossaryView('governance');setGovernanceFilter('synonym')">
         <div class="ot-head">待归一 · 9</div>
         <div class="ot-list"><b>单位</b>· 机构 / 部门 / org 三候选未定标准词<br>还有 8 组待归并…<br><span style="color:#B57A4E">去同义词归一 →</span></div>
       </article>
@@ -301,7 +302,8 @@ a{color:inherit;text-decoration:none}
   </div>
 
   <!-- 词条：列表 + 详情 -->
-  <div class="pane" id="pane-term">
+  <div class="pane active" id="pane-term" data-workspace-view="catalog">
+    <div class="section-divider"><span>全部词条</span><small id="termCount">0 条</small></div>
     <div class="term-workbench" data-contract="GET /api/source/glossary/terms" data-phase="1">
       <section class="term-list-panel">
         <div class="term-toolbar">
@@ -326,11 +328,18 @@ a{color:inherit;text-decoration:none}
   </div>
 
   <!-- 同义词 -->
-  <div class="pane" id="pane-syn">
+  <div class="pane" id="pane-syn" data-workspace-view="governance">
     <div class="pane-head">
-      <div><h2>同义词归一</h2><p>把多个写法归并到唯一标准词。归一结果供字段语义标注引用，不写本体。</p></div>
+      <div><h2>治理待办</h2><p>系统和 AI 发现问题，人来确认处理。这里是治理工作队列，不再把每一种问题拆成一个功能菜单。</p></div>
     </div>
-    <section class="panel">
+    <div class="governance-filters" aria-label="治理问题类型">
+      <button class="governance-filter active" data-kind="all" onclick="setGovernanceFilter('all')">全部 12</button>
+      <button class="governance-filter" data-kind="synonym" onclick="setGovernanceFilter('synonym')">同义归一 9</button>
+      <button class="governance-filter" data-kind="duplicate" onclick="setGovernanceFilter('duplicate')">疑似重复 2</button>
+      <button class="governance-filter" data-kind="review" onclick="setGovernanceFilter('review')">待业务确认 1</button>
+    </div>
+    <div class="governance-note" id="governanceNote"><b>当前显示：</b>全部治理事项。优先展示影响对象、关系或业务逻辑引用的词义问题。</div>
+    <section class="panel" id="synonymGovernancePanel">
       <div class="panel-head" style="display:flex;align-items:center;justify-content:space-between">
         <span>同义词归一</span>
         <span class="panel-count" id="synCount">0 组</span>
@@ -350,55 +359,49 @@ a{color:inherit;text-decoration:none}
         <div class="pager" id="synPager"></div>
       </div>
     </section>
+    <div class="governance-empty" id="governanceEmpty"></div>
   </div>
 
-  <!-- 字典 -->
-  <div class="pane" id="pane-dict">
-    <div class="pane-head">
-      <div><h2>字典</h2><p>枚举型编码字典（行政区划码、单位类型、状态码等），采集取值时按 code 校验。批量走 csv/json 导入，逐张走新建 + 编码规则。</p></div>
-      <div class="head-actions"><button class="btn" onclick="openDictImport()">导入字典</button><button class="btn primary" onclick="openNewDict()">新建字典</button></div>
-    </div>
-    <div style="display:grid;grid-template-columns:200px minmax(0,1fr);gap:14px;align-items:start">
-      <aside class="panel"><div class="panel-head">字典表</div><div class="panel-body" id="dictList"></div></aside>
-      <section class="panel">
-        <div class="panel-head" style="display:flex;align-items:center;justify-content:space-between">
-          <span id="dictEntryTitle">选择字典查看值</span>
-          <span class="panel-count" id="entryCount"></span>
-        </div>
-        <div class="panel-body" id="dictEntryBody">
-          <div class="empty-hint">请从左侧选择字典</div>
-        </div>
-      </section>
-    </div>
-  </div>
-
-  <!-- 领域 -->
-  <div class="pane" id="pane-domain">
+  <!-- 设置 -->
+  <div class="pane" id="pane-settings" data-workspace-view="settings">
     <div class="pane-head">
       <div>
-        <h2>领域</h2>
-        <p>领域 = 治理边界。每个领域有自己的 owner 和变更节奏，术语归属到领域后由该领域 owner 负责维护。</p>
-      </div>
-      <div class="head-actions">
-        <button class="btn primary" onclick="openDomainModal()">+ 新建领域</button>
+        <h2>术语设置</h2>
+        <p>这里只配置低频、影响整个词表的治理规则。点卡片后从右侧抽屉维护，不再占用一组常驻子菜单。</p>
       </div>
     </div>
-    <section class="panel" data-contract="GET /api/source/glossary/domains" data-phase="1">
-      <div class="panel-head">领域列表</div>
-      <div class="panel-body">
-        <div class="cat-node active">全部 <span class="cnt">128</span></div>
-        <div class="cat-node">客户域 <span class="cnt">42</span></div>
-        <div class="cat-node">组织域 <span class="cnt">37</span></div>
-        <div class="cat-node">督办域 <span class="cnt">31</span></div>
-        <div class="cat-node">未分配 <span class="cnt">18</span></div>
-      </div>
-    </section>
+    <div class="settings-grid">
+      <article class="settings-card" data-contract="GET /api/source/glossary/domains" data-phase="1">
+        <div class="settings-card-icon">◎</div><h3>领域范围</h3>
+        <p>定义术语由谁负责，以及在哪个业务边界内生效。领域不是分类树，而是治理责任边界。</p>
+        <div class="settings-card-meta">4 个领域 · 18 个词条待分配</div>
+        <button class="btn" onclick="openGlossarySettings('domain')">管理领域</button>
+      </article>
+      <article class="settings-card">
+        <div class="settings-card-icon">⌘</div><h3>分类体系</h3>
+        <p>维护用于浏览和组织术语的主题分类。一个词条可以属于多个分类，但只能服从明确的领域治理。</p>
+        <div class="settings-card-meta">6 个一级分类 · 最近更新 2 天前</div>
+        <button class="btn" onclick="openGlossarySettings('category')">管理分类</button>
+      </article>
+    </div>
+    <div class="settings-handoff">
+      <div><b>编码字典不属于术语设置</b>行政区划码、状态码等约束字段取值，属于数据标准中的“码表”。</div>
+      <a href="business-map-data-standard.html?view=codesets">前往数据标准 →</a>
+    </div>
   </div>
-
+  </section>
+  </div>
 </main>
 
+<div class="settings-mask" id="glossarySettingsMask" onclick="if(event.target===this)closeGlossarySettings()">
+  <aside class="settings-detail" id="glossarySettingsDrawer" aria-label="术语设置抽屉">
+    <div class="detail-panel-title" style="display:flex;justify-content:space-between;align-items:center"><span id="settingsDrawerKicker">术语设置</span><button class="btn" onclick="closeGlossarySettings()">×</button></div>
+    <div class="term-detail-body" id="settingsDrawerBody"></div>
+  </aside>
+</div>
+
 <!-- 新建领域 modal -->
-<div id="domain-modal-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(3px);z-index:200;align-items:center;justify-content:center" onclick="if(event.target===this)closeDomainModal()">
+<div id="domain-modal-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(3px);z-index:1100;align-items:center;justify-content:center" onclick="if(event.target===this)closeDomainModal()">
   <div style="background:#FFFFFF;border:1px solid #E5DFD7;border-radius:16px;padding:28px 28px 24px;width:420px;max-width:90vw">
     <div style="font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;font-size:18px;font-weight:750;color:#2E2E2E;margin-bottom:20px">新建领域</div>
     <div style="margin-bottom:16px">
@@ -416,16 +419,6 @@ a{color:inherit;text-decoration:none}
     </div>
   </div>
 </div>
-<input id="dictImportInput" type="file" accept=".csv,.json,text/csv,application/json" hidden onchange="importDictionary(this)">
-<dialog id="newDictDialog" style="width:min(430px,92vw);padding:0;border:1px solid #E5DFD7;border-radius:14px;background:#fff;color:#2E2E2E;box-shadow:0 28px 80px rgba(45,35,28,.22)">
-  <form method="dialog" onsubmit="createDictionary(event)" style="display:grid;gap:12px;padding:20px">
-    <div><h2 style="margin:0;font-size:19px">新建字典</h2><p style="margin:5px 0 0;color:#6E6862;font-size:11px;line-height:1.55">先定义字典标识与编码约束，再逐条维护值；当前操作只生成本地草稿。</p></div>
-    <label style="display:grid;gap:5px;font-size:10px;font-weight:850">字典名称<input id="newDictName" required placeholder="例如：企业规模类型" style="height:36px;padding:0 10px;border:1px solid #E5DFD7;border-radius:8px"></label>
-    <label style="display:grid;gap:5px;font-size:10px;font-weight:850">字典标识<input id="newDictKey" required pattern="[A-Za-z][A-Za-z0-9_.-]*" placeholder="enterprise_scale" style="height:36px;padding:0 10px;border:1px solid #E5DFD7;border-radius:8px"></label>
-    <label style="display:grid;gap:5px;font-size:10px;font-weight:850">Code 规则<input id="newDictPattern" placeholder="例如：^[A-Z]{2}$" style="height:36px;padding:0 10px;border:1px solid #E5DFD7;border-radius:8px"></label>
-    <div style="display:flex;justify-content:flex-end;gap:8px"><button class="btn" type="button" onclick="document.getElementById('newDictDialog').close()">取消</button><button class="btn primary" type="submit">创建草稿</button></div>
-  </form>
-</dialog>
 <script>
 const glossaryContextQuery=new URLSearchParams(location.search);
 const glossaryFixture=glossaryContextQuery.get('fixture');
@@ -437,16 +430,41 @@ if(glossaryFixture==='glossary-demo'){document.body.classList.remove('glossary-c
 else if(glossaryFixture){document.getElementById('glossaryContextTitle').textContent='无法识别术语治理样例';document.getElementById('glossaryContextMessage').textContent=`fixture=${glossaryFixture} 未注册，页面不会回退到内置城市或公文词表。`}
 else if(glossaryScope&&glossarySnapshot){document.getElementById('glossaryContextTitle').textContent='等待 Glossary Repository';document.getElementById('glossaryContextMessage').textContent='已收到 Scope 与 Glossary Snapshot，但静态 UX 页面无法解析不可变词表，因此不会使用示例词条替代。'}
 else if(glossaryScope||glossarySnapshot){document.getElementById('glossaryContextTitle').textContent='术语版本上下文不完整';document.getElementById('glossaryContextMessage').textContent='必须同时提供 scope_ref 与 glossary_snapshot_id，避免把不同组织或领域的词义混成“全局术语”。'}
-function switchTab(key){
-  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
-  var t=document.querySelector('.tab[data-k="'+key+'"]');
-  var pane=document.getElementById('pane-'+key);
-  if(!t||!pane)return;
-  t.classList.add('active');
-  document.querySelectorAll('.pane').forEach(p=>p.classList.remove('active'));
-  pane.classList.add('active');
+function switchGlossaryView(view,updateUrl){
+  if(!['catalog','governance','settings'].includes(view))view='catalog';
+  document.querySelectorAll('.glossary-task-tabs .tab').forEach(function(tab){tab.classList.toggle('active',tab.dataset.view===view)});
+  document.querySelectorAll('.pane[data-workspace-view]').forEach(function(pane){pane.classList.toggle('active',pane.dataset.workspaceView===view)});
+  closeTermForm();closeGlossarySettings();
+  if(updateUrl!==false){var url=new URL(location.href);url.searchParams.set('view',view);url.searchParams.delete('tab');history.replaceState({},'',url)}
 }
-(function(){var p=new URLSearchParams(location.search);var t=p.get('tab');if(t)switchTab(t);})();
+function focusCatalogTerms(status){
+  switchGlossaryView('catalog');
+  termFilter.status=status||'';termOffset=0;
+  var select=document.getElementById('termStatusFilter');if(select)select.value=termFilter.status;
+  renderTerms();document.getElementById('pane-term').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function setGovernanceFilter(kind){
+  document.querySelectorAll('.governance-filter').forEach(function(button){button.classList.toggle('active',button.dataset.kind===kind)});
+  var panel=document.getElementById('synonymGovernancePanel'),empty=document.getElementById('governanceEmpty'),note=document.getElementById('governanceNote');
+  var copy={all:'<b>当前显示：</b>全部治理事项。先处理 9 组同义归一，再处理 2 组疑似重复和 1 条待业务确认。',synonym:'<b>当前显示：</b>同义归一。确认多个写法是否指向同一个标准词，结果不会直接改写本体。',duplicate:'<b>当前显示：</b>疑似重复词。系统根据释义、引用对象和上下文相似度发现候选。',review:'<b>当前显示：</b>待业务确认。由对应领域 Owner 决定词义边界与正式状态。'};
+  note.innerHTML=copy[kind]||copy.all;
+  var showSyn=kind==='all'||kind==='synonym';panel.style.display=showSyn?'block':'none';empty.style.display=showSyn?'none':'block';
+  if(!showSyn)empty.innerHTML=kind==='duplicate'?'<b>2 组疑似重复</b><br><br>“指标口径 / 统计口径” · “统筹 / 统筹协调”<br><br><button class="btn primary" onclick="toast(\'已打开第一组候选\')">开始处理</button>':'<b>1 条待业务确认</b><br><br>“呈阅”的适用范围需要公文解析领域 Owner 确认。<br><br><button class="btn primary" onclick="openTermForm(\'t10\')">查看词条</button>';
+}
+function openGlossarySettings(kind){
+  var mask=document.getElementById('glossarySettingsMask'),title=document.getElementById('settingsDrawerKicker'),body=document.getElementById('settingsDrawerBody');
+  mask.classList.add('open');
+  if(kind==='domain'){
+    title.textContent='领域范围';
+    body.innerHTML='<div class="detail-kicker">治理责任边界</div><div class="detail-title">领域范围</div><p class="detail-copy">领域决定术语由谁治理、在哪个业务范围生效；不要把它当作内容分类。</p><div class="settings-list" id="domainSettingsList"><div class="settings-list-item"><b>客户域</b><span>Owner · 客户运营中心</span><em>42 词条</em></div><div class="settings-list-item"><b>组织域</b><span>Owner · 组织人事部</span><em>37 词条</em></div><div class="settings-list-item"><b>督办域</b><span>Owner · 督查室</span><em>31 词条</em></div><div class="settings-list-item"><b>公文解析</b><span>Owner · 知识工程组</span><em>18 词条</em></div></div><div class="detail-actions"><button class="btn primary" onclick="openDomainModal()">+ 新建领域</button></div>';
+  }else{
+    title.textContent='分类体系';
+    body.innerHTML='<div class="detail-kicker">浏览与组织方式</div><div class="detail-title">分类体系</div><p class="detail-copy">分类帮助用户浏览词表。一个词条可属于多个分类，分类变化不改变词义本身。</p><div class="settings-list" id="categorySettingsList"><div class="settings-list-item"><b>城市治理</b><span>城市设计 / 建设实施 / 资源利用</span><em>28 词条</em></div><div class="settings-list-item"><b>组织协同</b><span>组织协调 / 协同关系 / 审签关系</span><em>21 词条</em></div><div class="settings-list-item"><b>指标与数据</b><span>指标管理 / 数据质量</span><em>17 词条</em></div><div class="settings-list-item"><b>重点片区</b><span>空间 / 区域品牌</span><em>14 词条</em></div></div><div class="settings-add"><input id="newCategoryName" placeholder="新分类名称"><button class="btn primary" onclick="addGlossaryCategory()">添加</button></div><div class="detail-actions"><a class="btn" href="business-map-category.html">打开完整分类管理</a></div>';
+  }
+}
+function closeGlossarySettings(){document.getElementById('glossarySettingsMask').classList.remove('open')}
+function addGlossaryCategory(){var input=document.getElementById('newCategoryName'),name=input&&input.value.trim();if(!name){toast('请输入分类名称');return}var row=document.createElement('div');row.className='settings-list-item';row.innerHTML='<b>'+esc2(name)+'</b><span>新建分类 · 待补说明</span><em>0 词条</em>';document.getElementById('categorySettingsList').appendChild(row);input.value='';toast('分类已添加到当前草稿')}
+(function(){var p=new URLSearchParams(location.search),view=p.get('view');var legacy={overview:'catalog',term:'catalog',syn:'governance',domain:'settings'};if(!view&&p.get('tab'))view=legacy[p.get('tab')];switchGlossaryView(view||'catalog',false)})();
 function openDomainModal(){
   var m=document.getElementById('domain-modal-overlay');
   m.style.display='flex';
@@ -465,21 +483,17 @@ function submitDomain(){
   var name=document.getElementById('domain-name-input').value.trim();
   if(!name){document.getElementById('domain-name-error').style.display='block';return;}
   var owner=document.getElementById('domain-owner-input').value.trim();
-  var label=name+(owner?' · '+owner:'');
-  var list=document.querySelector('#pane-domain .panel-body');
+  var list=document.getElementById('domainSettingsList');
+  if(!list){openGlossarySettings('domain');list=document.getElementById('domainSettingsList')}
   var node=document.createElement('div');
-  node.className='cat-node';
-  node.innerHTML=label+' <span class="cnt">0</span>';
-  node.onclick=function(){
-    list.querySelectorAll('.cat-node').forEach(function(n){n.classList.remove('active');});
-    node.classList.add('active');
-  };
+  node.className='settings-list-item';
+  node.innerHTML='<b>'+esc2(name)+'</b><span>Owner · '+esc2(owner||'待指定')+'</span><em>0 词条</em>';
   list.appendChild(node);
   closeDomainModal();
 }
 
 
-/* ═══ 词条 / 同义词 / 字典 ═══ */
+/* ═══ 词条 / 同义词 ═══ */
 var TERM_ROWS = [
   {id:'t1',term:'第六立面',type:'concept',definition:'城市俯瞰视角下的整体空间形象。',aliases:['城市第六立面'],categories:['城市设计'],semanticTags:['空间概念','规划'],domain:'城市治理',status:'active',source:{kind:'人工维护',ref:'福田城市设计词表',quote:'城市建筑第五立面、第六立面整体风貌控制'},evidence:true,owner:'规划和自然资源局',updated:'2026-07-08',uses:42,version:3,scope:'组织',examples:['推进重点片区第六立面风貌整治。'],editing:false},
   {id:'t2',term:'改建',type:'action',definition:'对已有设施、空间或建筑进行建设性改变。',aliases:['改造建设'],categories:['建设实施'],semanticTags:['动作','建设'],domain:'城市治理',status:'review',source:{kind:'规则提取',ref:'公文功能词解析规则清单',quote:'将地块改建为临时停车场'},evidence:true,owner:'知识工程组',updated:'2026-07-09',uses:18,version:1,scope:'组织',examples:['将地块改建为临时停车场。'],actionProfile:{category:'建设实施',anchor:true,requiresObject:true,canHavePurpose:true},editing:false},
@@ -517,43 +531,6 @@ var SYN_ROWS = [
   {id:'s20',term:'能级提升行动',aliases:'十大社区百万空间千亿资金，能级提升，百万空间',editing:false},
 ];
 var synSearch='',synOffset=0,synLimit=10;
-
-var DICTS = [
-  {key:'行政区划码',alias:'',count:15,entries:[
-    {code:'110000',label:'北京市',meaning:'直辖市'},
-    {code:'310000',label:'上海市',meaning:'直辖市'},
-    {code:'440100',label:'广州市',meaning:'省会城市'},
-    {code:'440300',label:'深圳市',meaning:'地级市'},
-    {code:'440304',label:'福田区',meaning:'市辖区'},
-    {code:'440305',label:'南山区',meaning:'市辖区'},
-    {code:'440306',label:'宝安区',meaning:'市辖区'},
-    {code:'440307',label:'龙岗区',meaning:'市辖区'},
-    {code:'440308',label:'盐田区',meaning:'市辖区'},
-    {code:'440309',label:'龙华区',meaning:'市辖区'},
-    {code:'440310',label:'坪山区',meaning:'市辖区'},
-    {code:'440311',label:'光明区',meaning:'市辖区'},
-    {code:'120000',label:'天津市',meaning:'直辖市'},
-    {code:'500000',label:'重庆市',meaning:'直辖市'},
-    {code:'330100',label:'杭州市',meaning:'省会城市'},
-  ]},
-  {key:'单位类型',alias:'',count:3,entries:[
-    {code:'01',label:'行政机关',meaning:'政府行政机关'},
-    {code:'02',label:'事业单位',meaning:'公益类事业单位'},
-    {code:'03',label:'企业',meaning:'国有企业/民营企业'},
-  ]},
-  {key:'任务状态码',alias:'',count:4,entries:[
-    {code:'1',label:'待启动',meaning:'任务已创建未开始'},
-    {code:'2',label:'进行中',meaning:'任务正在办理'},
-    {code:'3',label:'已完成',meaning:'任务已办结'},
-    {code:'4',label:'已逾期',meaning:'超过截止日期未完成'},
-  ]},
-  {key:'证件类型',alias:'',count:3,entries:[
-    {code:'ID',label:'身份证',meaning:'居民身份证'},
-    {code:'USCC',label:'统一社会信用代码',meaning:'企业法人证件'},
-    {code:'PASS',label:'护照',meaning:'外籍人员护照'},
-  ]},
-];
-var selectedDictKey='',entrySearch='';
 
 function esc2(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function parseAliases(t){return t.split(/[，,]/).map(function(s){return s.trim()}).filter(Boolean)}
@@ -638,75 +615,6 @@ function commitSyn(){
 function toggleEditSyn(id){var r=SYN_ROWS.find(function(x){return x.id===id});if(r)r.editing=!r.editing;renderSyns()}
 function delSyn(id){if(!confirm('删除同义词组？'))return;SYN_ROWS=SYN_ROWS.filter(function(x){return x.id!==id});renderSyns()}
 
-/* ── 字典 ── */
-function renderDictList(){
-  var list=document.getElementById('dictList');
-  list.innerHTML=DICTS.map(function(d){
-    return '<div class="cat-node'+(selectedDictKey===d.key?' active':'')+'" onclick="selectDict(\''+d.key+'\')">'+esc2(d.alias||d.key)+' <span class="cnt">'+d.count+'</span></div>';
-  }).join('');
-}
-function selectDict(key){
-  selectedDictKey=key;entrySearch='';
-  renderDictList();
-  var d=DICTS.find(function(x){return x.key===key});
-  if(!d)return;
-  document.getElementById('dictEntryTitle').textContent=(d.alias||d.key)+' · 字典值';
-  renderDictEntries(d);
-}
-function renderDictEntries(d){
-  var body=document.getElementById('dictEntryBody');
-  var filtered=d.entries;
-  if(entrySearch){var q=entrySearch.toLowerCase();filtered=d.entries.filter(function(e){return e.code.toLowerCase().includes(q)||e.label.toLowerCase().includes(q)})}
-  var offset=d._offset||0,limit=d._limit||10;
-  var paged=filtered.slice(offset,offset+limit);
-  var html='<input class="search" placeholder="🔍 搜索 Code 或 Label..." oninput="entrySearch=this.value;var d=DICTS.find(function(x){return x.key===selectedDictKey});if(d){d._offset=0;renderDictEntries(d)}">';
-  html+='<table class="edit-table"><thead><tr><th style="width:20%">Code</th><th style="width:25%">Label</th><th style="width:47%">含义</th><th style="width:8%;text-align:right">操作</th></tr></thead><tbody>';
-  html+='<tr class="new-row"><td><input class="cell-input code-input" id="newEntryCode" placeholder="输入 Code..." onkeydown="if(event.key===\'Enter\')commitEntry()"></td><td><input class="cell-input" id="newEntryLabel" placeholder="输入 Label..." onkeydown="if(event.key===\'Enter\')commitEntry()"></td><td><input class="cell-input" id="newEntryMeaning" placeholder="输入含义..." onkeydown="if(event.key===\'Enter\')commitEntry()"></td><td></td></tr>';
-  if(!paged.length){html+='<tr><td colspan="4" class="empty-row">暂无字典值</td></tr>'}
-  paged.forEach(function(e){
-    html+='<tr class="data-row"><td><div class="cell-text cell-code">'+esc2(e.code)+'</div></td><td><div class="cell-text">'+esc2(e.label)+'</div></td><td><div class="cell-text cell-note">'+esc2(e.meaning||'')+'</div></td><td class="ops"><button class="op-btn">✎</button> <button class="op-btn del" onclick="delEntry(\''+d.key+'\',\''+e.code+'\')">✕</button></td></tr>';
-  });
-  html+='</tbody></table>';
-  html+='<div class="pager" id="entryPager"></div>';
-  body.innerHTML=html;
-  document.getElementById('entryCount').textContent=filtered.length+' 条';
-  renderPager('entryPager',filtered.length,offset,limit,function(off){d._offset=off;renderDictEntries(d)},function(n){d._limit=n;d._offset=0;renderDictEntries(d)});
-}
-function commitEntry(){
-  var code=document.getElementById('newEntryCode').value.trim();if(!code)return;
-  var d=DICTS.find(function(x){return x.key===selectedDictKey});if(!d)return;
-  d.entries.push({code:code,label:document.getElementById('newEntryLabel').value.trim(),meaning:document.getElementById('newEntryMeaning').value.trim()});
-  d.count=d.entries.length;
-  renderDictEntries(d);
-  renderDictList();
-}
-function delEntry(dk,code){var d=DICTS.find(function(x){return x.key===dk});if(!d)return;d.entries=d.entries.filter(function(e){return e.code!==code});d.count=d.entries.length;renderDictEntries(d);renderDictList()}
-
-function openDictImport(){document.getElementById('dictImportInput').click()}
-function openNewDict(){var d=document.getElementById('newDictDialog');document.getElementById('newDictName').value='';document.getElementById('newDictKey').value='';document.getElementById('newDictPattern').value='';d.showModal();setTimeout(function(){document.getElementById('newDictName').focus()},30)}
-function createDictionary(event){
-  event.preventDefault();
-  var name=document.getElementById('newDictName').value.trim(),key=document.getElementById('newDictKey').value.trim(),pattern=document.getElementById('newDictPattern').value.trim();
-  if(DICTS.some(function(item){return item.key===key})){cognitiveNotice('字典标识已存在，请使用新的标识。',{tone:'warn'});return}
-  DICTS.unshift({key:key,alias:name,count:0,pattern:pattern||'未设置',entries:[],localDraft:true});
-  document.getElementById('newDictDialog').close();selectDict(key);cognitiveNotice('字典草稿已创建；请补充字典值后提交企业本体 变更。',{tone:'good'});
-}
-function importDictionary(input){
-  var file=input.files&&input.files[0];if(!file)return;
-  var reader=new FileReader();
-  reader.onload=function(){
-    try{
-      var entries=[];
-      if(/\.json$/i.test(file.name)){var raw=JSON.parse(reader.result);entries=Array.isArray(raw)?raw:(raw.entries||[])}
-      else{var rows=String(reader.result).split(/\r?\n/).filter(Boolean).map(function(row){return row.split(',')});var head=rows.shift().map(function(x){return x.trim().toLowerCase()});entries=rows.map(function(row){var item={};head.forEach(function(col,i){item[col]=String(row[i]||'').trim()});return item})}
-      entries=entries.map(function(item){return {code:String(item.code||item.Code||'').trim(),label:String(item.label||item.Label||item.name||'').trim(),meaning:String(item.meaning||item.description||'').trim()}}).filter(function(item){return item.code});
-      var key='import_'+Date.now(),name=file.name.replace(/\.[^.]+$/,'');DICTS.unshift({key:key,alias:name,count:entries.length,entries:entries,sourceFile:file.name,localDraft:true});selectDict(key);cognitiveNotice('已导入 '+entries.length+' 条字典值；当前为本地草稿，尚未发布。',{tone:'good'});
-    }catch(error){cognitiveNotice('字典导入失败：'+error.message,{tone:'danger'})}
-    input.value='';
-  };
-  reader.readAsText(file,'utf-8');
-}
-
 /* ── 通用分页 ── */
 function renderPager(elId,total,offset,limit,onChange,onLimitChange){
   var el=document.getElementById(elId);if(!el)return;
@@ -736,10 +644,9 @@ function renderPager(elId,total,offset,limit,onChange,onLimitChange){
   if(sel)sel.onchange=function(){onLimitChange(parseInt(sel.value))};
 }
 
-/* init terms/syn/dict */
+/* init terms/syn */
 renderTerms();
 renderSyns();
-renderDictList();
 
 /* init */
 </script>

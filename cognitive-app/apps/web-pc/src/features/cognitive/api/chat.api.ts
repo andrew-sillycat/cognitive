@@ -1,17 +1,14 @@
 import type { AskResponseContract, BackendResult } from '../types'
 import { BackendStateEnum } from '../types'
+import { cognitiveFetch } from './cognitiveFetch'
 
 /** G-01: POST /api/ask — 认知问答 */
 export async function askCognitive(query: string): Promise<BackendResult<AskResponseContract>> {
   try {
-    const response = await fetch('/api/ask', {
+    const response = await cognitiveFetch('/api/ask', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify({
-        tenant_id: 'default',
-        user_id: 'u001',
-        query
-      })
+      body: JSON.stringify({ query })
     })
 
     if (response.status === 400) return { state: BackendStateEnum.Error, data: null, message: '请求格式无效', status: response.status }

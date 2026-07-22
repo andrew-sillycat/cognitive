@@ -9,6 +9,10 @@
 - This context describes the business model, not runtime instances.
 - Entity/property/relation aliases, AI usage, and semantic descriptions belong here.
 - Executable business rules are ontology semantics. RAG may explain a rule, but cannot define or decide it.
+- Object properties keep the familiar authoring label “属性”, while the
+  published contract is `FeatureDef`: modality, cardinality, temporality,
+  carrier, optional `binding_ref`, and rebuildable consumer projections are
+  independent dimensions.
 
 ## GET /api/cognitive/ontology/entity-types
 
@@ -96,6 +100,36 @@ Return the canonical entity type profile.
 ## GET /api/cognitive/ontology/entity-types/{entityType}/properties
 
 Return property definitions and semantics. This is the source of truth for property alias, synonyms, AI usage, type, required, and supply kind.
+
+For federated object authoring the same response may expose the full feature
+contract:
+
+```json
+{
+  "name": "temperature",
+  "type": "number",
+  "modality": "timeseries",
+  "cardinality": "many",
+  "temporality": {"mode": "event_stream", "valid_time_field": "observed_at"},
+  "carrier": "query",
+  "binding_ref": "binding.device.temperature",
+  "projections": [{"target": "timeseries", "mode": "full_fact"}]
+}
+```
+
+The absence of a field is a modeling gap; consumers must not infer a binding
+reference from the feature name or infer a modality from a storage type.
+
+`EntityType.object_views[]` declares bounded role/task compositions:
+
+```json
+{
+  "name": "运行摘要",
+  "features": ["device_id", "risk_level"],
+  "audience": "operator",
+  "completeness": "partial"
+}
+```
 
 ## GET /api/cognitive/ontology/entity-types/{entityType}/relations
 

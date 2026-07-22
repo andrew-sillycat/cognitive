@@ -93,6 +93,16 @@ func LoadPack(rootPath string) (*LoadedPack, error) {
 		}
 	}
 
+	if manifest.BusinessResourcesFile != "" {
+		bytes, err := os.ReadFile(filepath.Join(rootPath, manifest.BusinessResourcesFile))
+		if err != nil {
+			return nil, fmt.Errorf("read business resources: %w", err)
+		}
+		if err := mergeBusinessResourcesFile(bytes, model); err != nil {
+			return nil, fmt.Errorf("%s: %w", manifest.BusinessResourcesFile, err)
+		}
+	}
+
 	// 加载 relations
 	if manifest.RelationsFile != "" {
 		bytes, err := os.ReadFile(filepath.Join(rootPath, manifest.RelationsFile))
@@ -242,6 +252,19 @@ func mergeStorageBindingsFile(b []byte, model *schema.OntologyModel) error {
 		return err
 	}
 	model.StorageBindings = append(model.StorageBindings, catalog.Bindings...)
+	return nil
+}
+
+type businessResourcesFile struct {
+	BusinessResources []schema.BusinessResourceDef `yaml:"business_resources"`
+}
+
+func mergeBusinessResourcesFile(b []byte, model *schema.OntologyModel) error {
+	var file businessResourcesFile
+	if err := yaml.Unmarshal(b, &file); err != nil {
+		return fmt.Errorf("parse: %w", err)
+	}
+	model.BusinessResources = append(model.BusinessResources, file.BusinessResources...)
 	return nil
 }
 
@@ -684,7 +707,10 @@ func checkCrossRefs(m *schema.OntologyModel) error {
 			}
 		}
 	}
-	return validateStorageBindings(m)
+	if err := validateStorageBindings(m); err != nil {
+		return err
+	}
+	return validateBusinessResources(m)
 }
 
 // === manifest.entities = loaded check ===

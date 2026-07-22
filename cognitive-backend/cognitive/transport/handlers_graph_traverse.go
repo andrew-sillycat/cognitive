@@ -19,7 +19,6 @@ func (s *server) handleGraphTraverse(w http.ResponseWriter, r *http.Request) {
 	}
 
 	var body struct {
-		TenantID  string            `json:"tenant_id"`
 		Traversal oag.TraversalPlan `json:"traversal"`
 	}
 	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
@@ -31,7 +30,7 @@ func (s *server) handleGraphTraverse(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	result, err := s.deps.GraphTraverse.Traverse(r.Context(), body.Traversal, body.TenantID)
+	result, err := s.deps.GraphTraverse.Traverse(r.Context(), body.Traversal, TenantID(r.Context()))
 	if err != nil {
 		writeEWResponse(w, nil, err)
 		return

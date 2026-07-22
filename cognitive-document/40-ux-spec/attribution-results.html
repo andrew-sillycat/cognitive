@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>实验结果分析 — 数字推演</title>
+  <link rel="stylesheet" href="digital-rehearsal.css">
+  <link rel="stylesheet" href="cognitive-nav.css">
+  <link rel="stylesheet" href="ux-authenticity-guard.css">
+  <script src="cognitive-nav.js" defer></script>
+</head>
+<body class="ux-context-pending" data-ux-label="Attribution Graph Result" data-ux-required="attribution_graph_id,simulation_run_id" data-ux-fixture="economic-attribution-result-demo" data-ux-direct-copy="结果归因必须绑定归因图与推演运行。直接打开不会预装贡献值、原因主张、证据或风险结论。" data-ux-fixture-copy="贡献、主张、证据和风险均为合成交互样例；仿真结果明确标记为 hypothetical，不会写回真实事实。" data-ux-return-href="task-workspace.html" data-ux-return-label="返回推演实验">
+<main class="dr-app compact">
+  <header class="dr-header">
+    <div class="dr-title-wrap"><span class="dr-title-mark">果</span><div><div class="dr-eyebrow">Experiment Result / Attribution Detail</div><h1 class="dr-title">实验结果分析</h1><p class="dr-subtitle">这是 EXP-2026-071 的归因结果详情，比较基线与情景分支并解释差异。</p></div></div>
+    <div class="dr-actions"><button class="dr-btn" onclick="drToast('归因图已复制为只读链接')">复制链接</button><button class="dr-btn" onclick="openEvidenceReview()">审核主张</button><button class="dr-btn primary" onclick="generateReport()">生成分析报告</button></div>
+  </header>
+  <section class="dr-contextbar">
+    <div class="dr-breadcrumb"><a href="task-workspace.html?experiment_id=EXP-2026-071&amp;vertex_snapshot_id=snapshot-economic-2026-06">EXP-2026-071</a><span>/</span><b>金融业恢复情景</b><span>/</span><code class="dr-code">ATTR-2026-071-02</code></div>
+    <div class="dr-statuses"><span class="dr-badge warn">Hypothetical result</span><span class="dr-badge good">计算 Trace 完整</span><span class="dr-badge info">2 条主张待审核</span></div>
+  </section>
+  <section class="dr-main flush">
+    <div class="dr-attribution-shell">
+      <section class="dr-attribution-main">
+        <div class="dr-toolbar spread">
+          <div class="dr-toolbar-group"><div class="dr-segments" data-select-scope><button class="dr-segment active" onclick="setAttributionView(this,'graph')">归因图</button><button class="dr-segment" onclick="setAttributionView(this,'path')">关键路径</button><button class="dr-segment" onclick="setAttributionView(this,'claims')">原因主张</button></div><select class="dr-select" id="compareSelect" onchange="changeComparison()"><option>真实基线 vs 金融业恢复情景</option><option>真实基线 vs 政策支持情景</option><option>金融业恢复 vs 压力测试</option></select></div>
+          <div class="dr-toolbar-group"><span class="dr-badge good">measured 4</span><span class="dr-badge warn">may_explain 2</span></div>
+        </div>
+        <div class="dr-attribution-graph">
+          <div class="dr-attribution-canvas" id="attributionCanvas">
+            <svg viewBox="0 0 920 660" aria-label="经济运行结果归因图">
+              <defs><marker id="aTeal" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#14766f"></path></marker><marker id="aGold" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#ae7624"></path></marker><marker id="aBlue" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#4c6f96"></path></marker></defs>
+              <path class="dr-link-measured" marker-end="url(#aTeal)" d="M167 214 C210 175 300 125 397 101"></path><path class="dr-link-measured" marker-end="url(#aTeal)" d="M437 214 C437 175 450 135 450 104"></path><path class="dr-link-measured" marker-end="url(#aTeal)" d="M707 214 C660 170 585 125 503 101"></path>
+              <path class="dr-link-measured" marker-end="url(#aTeal)" d="M167 349 C167 314 167 270 167 220"></path><path class="dr-link-measured" marker-end="url(#aTeal)" d="M437 349 C437 314 437 270 437 220"></path><path class="dr-link-muted" marker-end="url(#aTeal)" d="M707 349 C707 314 707 270 707 220"></path>
+              <path class="dr-link-measured" marker-end="url(#aTeal)" d="M167 484 C167 448 167 403 167 355"></path><path class="dr-link-measured" marker-end="url(#aTeal)" d="M437 484 C437 448 437 403 437 355"></path>
+              <path class="dr-link-claim" marker-end="url(#aGold)" d="M707 484 C707 448 707 403 707 355"></path><path class="dr-link-support" marker-end="url(#aBlue)" d="M707 600 C707 568 707 532 707 490"></path>
+              <text class="dr-edge-label" x="247" y="151">+0.28pp</text><text class="dr-edge-label" x="449" y="157">+0.21pp</text><text class="dr-edge-label" x="592" y="151">+0.11pp</text><text class="dr-edge-label" x="717" y="425">may_explain</text><text class="dr-edge-label" x="717" y="553">supported_by</text>
+            </svg>
+            <article class="dr-attr-node root" style="left:340px;top:35px" data-id="gdp" onclick="inspectAttribution(this)"><small>Target · Assessment</small><b>GDP 增速由 5.2% 提升至 5.8%</b><span>相对真实基线改善 0.6 个百分点</span><i class="dr-attr-value pull">+0.6pp</i></article>
+            <article class="dr-attr-node" style="left:80px;top:150px" data-id="finance" onclick="inspectAttribution(this)"><small>Measured contribution</small><b>金融业贡献改善</b><span>贡献结果 · 公式派生</span><i class="dr-attr-value pull">+0.28pp</i></article>
+            <article class="dr-attr-node" style="left:350px;top:150px" data-id="service" onclick="inspectAttribution(this)"><small>Measured contribution</small><b>其他服务业间接改善</b><span>需求传播 · 规则派生</span><i class="dr-attr-value pull">+0.21pp</i></article>
+            <article class="dr-attr-node" style="left:620px;top:150px" data-id="neutral" onclick="inspectAttribution(this)"><small>Measured contribution</small><b>其余行业合计</b><span>多个小额贡献项汇总</span><i class="dr-attr-value pull">+0.11pp</i></article>
+            <article class="dr-attr-node" style="left:80px;top:285px" data-id="turnover" onclick="inspectAttribution(this)"><small>Indicator contribution</small><b>证券交易额增速</b><span>-8.1% → +10.0%</span><i class="dr-attr-value pull">主项</i></article>
+            <article class="dr-attr-node" style="left:350px;top:285px" data-id="demand" onclick="inspectAttribution(this)"><small>Indicator contribution</small><b>服务业需求指数</b><span>100 → 103</span><i class="dr-attr-value pull">次项</i></article>
+            <article class="dr-attr-node" style="left:620px;top:285px" data-id="others" onclick="inspectAttribution(this)"><small>Aggregated contribution</small><b>6 项中性指标</b><span>单项影响均小于 0.03pp</span><i class="dr-attr-value">合计</i></article>
+            <article class="dr-attr-node" style="left:80px;top:420px" data-id="enterprise" onclick="inspectAttribution(this)"><small>Enterprise layer</small><b>3 家重点企业业务量恢复</b><span>明细按权限裁剪</span><i class="dr-attr-value pull">3 家</i></article>
+            <article class="dr-attr-node" style="left:350px;top:420px" data-id="activity" onclick="inspectAttribution(this)"><small>Scenario variable</small><b>市场活跃度 0.62</b><span>分支输入 · 非真实事实</span><i class="dr-attr-value">假设</i></article>
+            <article class="dr-attr-node claim" style="left:620px;top:420px" data-id="claim" onclick="inspectAttribution(this)"><small>AnalysisClaim · candidate</small><b>交易活跃度恢复可能改善企业业务量</b><span>may_explain · 待专家审核</span><i class="dr-attr-value">候选</i></article>
+            <article class="dr-attr-node evidence" style="left:620px;top:545px" data-id="evidence" onclick="inspectAttribution(this)"><small>Evidence · historical support</small><b>2024–2025 历史同向样本</b><span>12 个期间 · 9 个同向</span><i class="dr-attr-value">证据</i></article>
+          </div>
+        </div>
+      </section>
+
+      <aside class="dr-rail" style="border:0">
+        <div class="dr-rail-head"><h2>差异解释</h2><p>数量归因与原因主张分层展示。</p></div>
+        <div class="dr-rail-content">
+          <div class="dr-prop-group"><h3>贡献瀑布</h3><div class="dr-waterfall"><div class="dr-waterfall-row"><span>金融业</span><div class="dr-waterfall-track"><i class="pull" style="width:43%"></i></div><b>+0.28</b></div><div class="dr-waterfall-row"><span>其他服务业</span><div class="dr-waterfall-track"><i class="pull" style="width:32%"></i></div><b>+0.21</b></div><div class="dr-waterfall-row"><span>其余行业</span><div class="dr-waterfall-track"><i class="pull" style="width:17%"></i></div><b>+0.11</b></div><div class="dr-waterfall-row"><span>舍入差</span><div class="dr-waterfall-track"><i class="drag" style="width:3%"></i></div><b>-0.02</b></div></div></div>
+          <div class="dr-prop-group"><h3>知识强度</h3><div class="dr-prop-row"><span>数量贡献</span><b style="color:var(--dr-teal)">4 条可复现</b></div><div class="dr-prop-row"><span>规则评价</span><b style="color:var(--dr-teal)">1 条可复现</b></div><div class="dr-prop-row"><span>原因解释</span><b style="color:var(--dr-gold)">2 条待审核</b></div><div class="dr-prop-row"><span>严格因果</span><b>0 条</b></div></div>
+          <div class="dr-prop-group"><h3>关键证据</h3><div class="dr-evidence-item"><small>FACT SNAPSHOT</small><b>2026 年 6 月真实发布基线</b><p>128 个对象引用 · 214 条有效关系。</p></div><div class="dr-evidence-item"><small>CALCULATION TRACE</small><b>contribution-score@0.1.0</b><p>全部输入、精度和中间结果可回放。</p></div><div class="dr-evidence-item"><small>HISTORICAL SUPPORT</small><b>历史同向样本 9 / 12</b><p>只能支持解释强度，不能证明严格因果。</p></div></div>
+          <div class="dr-prop-group"><h3>发布边界</h3><p style="margin:0;color:var(--dr-muted);font-size:7px;line-height:1.55">这是仿真分支结果。可进入报告的“情景分析”章节，但不能替换真实监测事实或已发布归因知识。</p></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<div class="dr-drawer-mask" id="drDrawerMask" onclick="drCloseDrawer()"></div>
+<aside class="dr-drawer" id="drDrawer" aria-hidden="true"><header class="dr-drawer-head"><div><div class="dr-eyebrow">Attribution Inspector</div><h2 data-drawer-title>归因节点</h2></div><button class="dr-icon-btn" aria-label="关闭" onclick="drCloseDrawer()">×</button></header><div class="dr-drawer-body" data-drawer-body></div><footer class="dr-drawer-foot"><button class="dr-btn" onclick="drCloseDrawer()">关闭</button><button class="dr-btn primary" onclick="drToast('已加入人工审核队列')">加入审核</button></footer></aside>
+<script src="digital-rehearsal.js"></script>
+<script>
+const ATTR_INFO={
+  gdp:['GDP 增速改善 0.6pp','Assessment','rule_derived','由基线 5.2% 与情景结果 5.8% 比较产生。结果属于 hypothetical，不覆盖真实事实。'],finance:['金融业贡献改善','ContributionResult','calculated','输入事实、情景变量和贡献公式版本均已保存，可确定性回放。'],service:['其他服务业间接改善','ContributionResult','calculated','由需求传播规则产生，仍需通过历史回放验证传播参数。'],neutral:['其余行业合计','ContributionResult','aggregated','汇总 6 个小额贡献项；保留每项计算明细。'],turnover:['证券交易额增速','IndicatorFact / ScenarioValue','hypothetical','基线来自 verified fact，+10% 来自当前情景变量。'],demand:['服务业需求指数','ScenarioValue','hypothetical','由分支输入与传播 Logic 共同产生。'],others:['6 项中性指标','ContributionResult','calculated','单项影响低于展示阈值，归因图默认折叠。'],enterprise:['3 家重点企业业务量恢复','EnterpriseSimulationResult','restricted','页面只显示聚合结果；企业名称和明细按权限裁剪。'],activity:['市场活跃度 0.62','ScenarioVariable','hypothetical','实验人员主动设定的变量，不是客观事实。'],claim:['交易活跃度恢复可能改善企业业务量','AnalysisClaim','model_hypothesis','历史样本只提供支持，当前关系保持 may_explain，等待经济分析专家确认。'],evidence:['2024–2025 历史同向样本','EvidenceSet','external_supported','12 个历史期间中有 9 个同向变化；不能单独证明严格因果。']
+};
+function inspectAttribution(node){document.querySelectorAll('.dr-attr-node').forEach(x=>x.classList.remove('active'));node.classList.add('active');const d=ATTR_INFO[node.dataset.id];drOpenDrawer(d[0],`<div class="dr-prop-group"><h3>归因语义</h3><div class="dr-prop-row"><span>节点类型</span><b>${d[1]}</b></div><div class="dr-prop-row"><span>知识状态</span><b>${d[2]}</b></div><div class="dr-prop-row"><span>所属运行</span><b>SIM-RUN-071-02</b></div></div><div class="dr-detail-band" style="padding:0"><h3>解释边界</h3><p>${d[3]}</p></div>`)}
+function setAttributionView(button,view){drSelectInGroup(button,'.dr-segment');document.querySelectorAll('.dr-attr-node').forEach(node=>{node.style.opacity=view==='claims'&&!['claim','evidence'].includes(node.dataset.id)?'.2':'1'});document.querySelectorAll('svg path').forEach(path=>path.style.opacity=view==='path'&&path.classList.contains('dr-link-muted')?'.15':'1');drToast(view==='graph'?'显示完整归因图':view==='path'?'已突出主要贡献路径':'已突出原因主张与证据')}
+function changeComparison(){drToast('已切换比较上下文；示例数据保持当前归因图')}
+function openEvidenceReview(){const node=document.querySelector('[data-id="claim"]');inspectAttribution(node)}
+function generateReport(){drOpenDrawer('生成情景分析报告',`<div class="dr-prop-group"><h3>报告内容</h3><div class="dr-prop-row"><span>基线事实</span><b>引用真实发布快照</b></div><div class="dr-prop-row"><span>情景结果</span><b>标记 hypothetical</b></div><div class="dr-prop-row"><span>数量归因</span><b>4 条计算路径</b></div><div class="dr-prop-row"><span>原因主张</span><b>2 条待审核</b></div></div><p style="color:var(--dr-muted);font-size:8px;line-height:1.6">生成后作为 ReportVersion 草稿，不自动发布，也不会把仿真值写入正式事实。</p><div class="dr-actions" style="justify-content:flex-start;margin-top:10px"><button class="dr-btn primary" onclick="drToast('报告草稿已生成并进入审核队列')">生成草稿</button></div>`)}
+</script>
+<script src="ux-authenticity-guard.js"></script>
+</body>
+</html>

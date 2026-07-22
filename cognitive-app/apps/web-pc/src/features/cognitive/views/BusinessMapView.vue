@@ -1,15 +1,5 @@
 <template>
   <section class="business-map-page">
-    <nav class="ont-tabs" aria-label="知识建模导航">
-      <button
-        v-for="tab in businessMapTabs"
-        :key="tab.key"
-        type="button"
-        :class="['ont-tab', { active: activePage === tab.key }]"
-        @click="navigateToPage(tab.key)">
-        {{ tab.label }}
-      </button>
-    </nav>
     <main class="business-map-main">
       <!-- 总览 -->
       <section v-if="activePage === 'overview'" class="subpage overview-subpage">
@@ -257,7 +247,7 @@
           <div class="page-head">
             <div>
               <h1 class="page-title">
-                对象 <span class="title-count">{{ entityCount }}</span>
+                对象定义 <span class="title-count">{{ entityCount }}</span>
                 <span v-if="entitiesResult.state === BackendStateEnum.Ready && entitiesResult.data" class="state-strip">
                   <span v-for="item in lifecycleSummary" :key="item.state" :class="['state-chip', item.copy]">
                     {{ item.state }}（{{ item.count }}）
@@ -267,7 +257,7 @@
               <p class="page-subtitle">对象定义业务世界的本源。这里管理 EntityType 级成熟度；实例业务阶段由 business_state 表达。</p>
             </div>
             <div class="page-actions">
-              <n-button class="filter-action" secondary @click="router.push({ name: 'CognitiveObjectExplorer' })">对象浏览器</n-button>
+              <n-button class="filter-action" secondary @click="router.push({ name: 'CognitiveObjectExplorer' })">对象浏览</n-button>
               <n-button class="filter-action" type="primary" @click="router.push({ name: 'CognitiveCreateEntity' })">+ 创建对象</n-button>
             </div>
           </div>
@@ -323,7 +313,7 @@
         <div class="subpage-head">
           <div class="page-head">
             <div>
-              <h1 class="page-title">关系 <span class="title-count">{{ relationCount }}</span></h1>
+              <h1 class="page-title">关系定义 <span class="title-count">{{ relationCount }}</span></h1>
               <p class="page-subtitle">关系直接创建完整连接定义：基础信息、左右对象、FK 或 M:N 结构来源一次完成。</p>
             </div>
             <n-button class="filter-action" type="primary" @click="router.push({ name: 'CognitiveCreateRelation' })">+ 创建关系</n-button>
@@ -341,7 +331,7 @@
         <template v-else>
           <div class="rel-list-col">
             <table class="index-table relation-index-table">
-              <thead><tr><th>关系</th><th>源 → 目标</th><th>基数</th><th>发现模式</th><th>覆盖率</th></tr></thead>
+              <thead><tr><th>关系</th><th>源 → 目标</th><th>基数</th><th>发现模式</th></tr></thead>
               <tbody>
                 <tr
                   v-for="relation in (relationsResult.data.items ?? [])"
@@ -357,8 +347,7 @@
                     <span>{{ getRelationLabelGap(relation.target, '缺少目标对象中文名') }}</span>
                   </td>
                   <td>{{ relation.cardinality }}</td>
-                  <td><span :class="['table-tag', relation.discovery_mode]">{{ getRelationLabelGap(null, '缺少发现模式中文名') }}</span></td>
-                  <td>{{ relation.coverage }}</td>
+                  <td><span :class="['table-tag', relation.discovery_mode]">{{ getRelationLabelGap(relation.discovery_mode_label, '缺少发现模式中文名') }}</span></td>
                 </tr>
               </tbody>
             </table>
@@ -389,7 +378,7 @@
                   <article class="rel-meta-card"><span>源对象</span><strong>{{ getRelationLabelGap(selectedRelation.source, '缺少源对象中文名') }}</strong></article>
                   <article class="rel-meta-card"><span>目标对象</span><strong>{{ getRelationLabelGap(selectedRelation.target, '缺少目标对象中文名') }}</strong></article>
                   <article class="rel-meta-card"><span>基数</span><strong>{{ selectedRelation.cardinality }}</strong></article>
-                  <article class="rel-meta-card"><span>覆盖率</span><strong>{{ selectedRelation.coverage }}</strong></article>
+                  <article class="rel-meta-card"><span>发现模式</span><strong>{{ getRelationLabelGap(selectedRelation.discovery_mode_label, '缺少发现模式中文名') }}</strong></article>
                 </div>
                 <section class="rel-section">
                   <div class="rel-section-head">
@@ -421,7 +410,7 @@
                     <h3>样例实例</h3>
                     <span>样例事实</span>
                   </div>
-                  <div class="rel-empty-panel">缺少关系详情接口返回实例数、样例事实和证据来源；Web 不从 coverage 或图谱截断结果反推。</div>
+                  <div class="rel-empty-panel">缺少关系详情接口返回实例数、样例事实和证据来源；Web 不根据类型定义或图谱截断结果反推。</div>
                 </section>
               </section>
             </n-drawer-content>
@@ -434,7 +423,7 @@
         <div class="subpage-head">
           <div class="page-head">
             <div>
-              <h1 class="page-title">逻辑 <span class="title-count">{{ logicCount }}</span></h1>
+              <h1 class="page-title">逻辑定义 <span class="title-count">{{ logicCount }}</span></h1>
               <p class="page-subtitle">逻辑是业务世界里的判断、约束、计算、推理和底线。它不一定绑定对象，可以先按业务能力、场景或类型沉淀，再逐步补齐读写边界、证据和对象绑定。</p>
             </div>
             <n-button class="filter-action" type="primary">+ 沉淀逻辑</n-button>
@@ -551,7 +540,7 @@
         <div class="subpage-head">
           <div class="page-head">
             <div>
-              <h1 class="page-title">行动 <span class="title-count">{{ actionCount }}</span></h1>
+              <h1 class="page-title">行动定义 <span class="title-count">{{ actionCount }}</span></h1>
             </div>
           </div>
           <div class="filter-row">
@@ -619,23 +608,13 @@ import {
   type CategoryTreeContract,
   type InstanceGraphContract
 } from '../types'
-import { t } from '@dintal/i18n'
-
 type BusinessMapPage = 'overview' | 'category' | 'entities' | 'relations' | 'logic' | 'actions'
-
-const businessMapTabs: { key: BusinessMapPage; label: string }[] = [
-  { key: 'overview', label: t('cognitive.businessMapTabs.overview') },
-  { key: 'category', label: t('cognitive.businessMapTabs.category') },
-  { key: 'entities', label: t('cognitive.businessMapTabs.entity') },
-  { key: 'relations', label: t('cognitive.businessMapTabs.relation') },
-  { key: 'logic', label: t('cognitive.businessMapTabs.logic') },
-  { key: 'actions', label: t('cognitive.businessMapTabs.action') }
-]
+const definitionPages: BusinessMapPage[] = ['entities', 'relations', 'logic', 'actions']
 
 const router = useRouter()
 const route = useRoute()
 const requestedPage = String(route.query.page || '') as BusinessMapPage
-const activePage = ref<BusinessMapPage>(businessMapTabs.some(tab => tab.key === requestedPage) ? requestedPage : 'overview')
+const activePage = ref<BusinessMapPage>(definitionPages.includes(requestedPage) ? requestedPage : 'entities')
 const overviewSub = ref<'biz' | 'base'>('biz')
 
 // ── 总览 Force Graph refs ──
@@ -859,7 +838,7 @@ const lifecycleOptions = computed(() => {
     ...Array.from(lifecycles, ([value, label]) => ({ label, value }))
   ]
 })
-const relationModeOptions = [{ label: '发现模式: 全部', value: 'all' }, { label: 'declared', value: 'declared' }, { label: 'learned', value: 'learned' }]
+const relationModeOptions = [{ label: '发现模式：全部', value: 'all' }, { label: '显式声明', value: 'declared' }, { label: '推断发现', value: 'learned' }]
 const logicGroupOptions = [
   { label: '分组: 按业务能力', value: BusinessMapLogicGroupEnum.Ability },
   { label: '分组: 按业务场景', value: BusinessMapLogicGroupEnum.Scenario },
@@ -960,13 +939,6 @@ async function loadActions() {
   actionPg.setTotal(actionsResult.value.data?.total ?? 0)
 }
 
-function navigateToPage(page: string) {
-  activePage.value = page as BusinessMapPage
-  if (page === 'category' && catTreeResult.value.state === BackendStateEnum.Gap) {
-    void loadCategoryTree()
-  }
-}
-
 function openEntity(entityType: string) {
   router.push({ name: 'CognitiveObjectExplorer', query: { type: entityType } })
 }
@@ -1007,7 +979,9 @@ function selectRelation(relation: BusinessMapRelationContract) {
 }
 
 watch([entityKeyword, selectedDomain, selectedLifecycle], () => { entityPg.setPage(1); void loadEntities() })
-watch(() => route.query.page, (page) => { if (businessMapTabs.some(tab => tab.key === page)) activePage.value = page as BusinessMapPage })
+watch(() => route.query.page, (page) => {
+  activePage.value = definitionPages.includes(page as BusinessMapPage) ? page as BusinessMapPage : 'entities'
+})
 watch([relationKeyword, selectedRelationMode], () => { relationPg.setPage(1); void loadRelations() })
 watch([logicKeyword, selectedLogicStatus, selectedLogicStrength], () => { logicPg.setPage(1); void loadLogics() })
 watch([() => entityPg.offset.value, () => entityPg.limit.value], () => { void loadEntities() })
@@ -1035,38 +1009,6 @@ void loadBizGraph()
   height: 100vh;
   overflow: hidden;
   color: var(--ink);
-}
-
-.ont-tabs {
-  flex: 0 0 auto;
-  display: flex;
-  gap: 0;
-  padding: 0 var(--spacing-24);
-  border-bottom: 1px solid var(--line-soft);
-  background: rgba(243, 239, 234, 0.55);
-}
-
-.ont-tab {
-  padding: var(--spacing-6) var(--spacing-16);
-  margin-bottom: -1px;
-  border: none;
-  border-bottom: 2px solid transparent;
-  background: transparent;
-  color: var(--muted);
-  font-size: var(--font-size-12);
-  font-weight: var(--font-weight-bold);
-  white-space: nowrap;
-  cursor: pointer;
-  transition: 0.12s;
-
-  &:hover {
-    color: var(--ink);
-  }
-
-  &.active {
-    color: var(--graph);
-    border-bottom-color: var(--graph);
-  }
 }
 
 .business-map-main {

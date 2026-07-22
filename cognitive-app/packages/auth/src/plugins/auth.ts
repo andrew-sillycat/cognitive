@@ -268,13 +268,13 @@ async function initializeOAuth2Mode(app: App, options: AuthPluginConfig): Promis
 
   const initOptions: KeycloakInitOptions = {
     onLoad: 'login-required',
-    pkceMethod: false,
+    pkceMethod: 'S256',
     checkLoginIframe: false,
-    scope: import.meta.env.VITE_KEYCLOAK_REALM || 'openid',
+    scope: 'openid profile email',
     adapter: 'default',
     redirectUri: filterValidUrl(window.location.href),
     responseMode: 'query',
-    useNonce: false,
+    useNonce: true,
     enableLogging: false
   }
 
@@ -295,7 +295,8 @@ async function initializeOAuth2Mode(app: App, options: AuthPluginConfig): Promis
 
       // 2. 加载用户信息
       const userInfo = (await keycloak.loadUserInfo()) as KeycloakUserInfo
-      authStore.setUser(convertKeycloakUserInfo(userInfo))
+      const realmRoles = keycloak.tokenParsed?.realm_access?.roles ?? []
+      authStore.setUser(convertKeycloakUserInfo(userInfo, realmRoles))
 
       // 3. 启动自动刷新
       startOAuth2TokenRefresh(keycloak, authStore)

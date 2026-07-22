@@ -9,60 +9,70 @@ metadata:
 spec:
   definitions:
     - id: series-has-year-edition
+      name: 经济监测序列包含年度版本
       from: economic-monitoring-series
       to: economic-analysis-year-edition
       cardinality: one_to_many
       semantics: 序列按年度发布方法和知识版本
 
     - id: year-edition-has-methodology-revision
+      name: 年度版本包含方法修订
       from: economic-analysis-year-edition
       to: methodology-revision
       cardinality: one_to_many
       semantics: 年度内允许出现不重叠的口径修订
 
     - id: year-edition-uses-indicator-set
+      name: 年度版本使用指标集
       from: economic-analysis-year-edition
       to: indicator-set-edition
       cardinality: many_to_one
       semantics: 年度分析默认使用一个指标体系版本
 
     - id: methodology-revision-uses-indicator-set
+      name: 方法修订使用指标集
       from: methodology-revision
       to: indicator-set-edition
       cardinality: many_to_one
       semantics: 每次方法修订绑定精确指标体系
 
     - id: release-belongs-to-year-edition
+      name: 监测发布归属年度版本
       from: monitoring-release
       to: economic-analysis-year-edition
       cardinality: many_to_one
       semantics: 月度、季度和年度发布都归属一个年度版本
 
     - id: release-uses-methodology-revision
+      name: 监测发布使用方法修订
       from: monitoring-release
       to: methodology-revision
       cardinality: many_to_one
       semantics: 发布必须锁定其统计截止日有效的方法修订
 
     - id: indicator-set-includes-version
+      name: 指标集包含指标版本
       from: indicator-set-edition
       to: indicator-definition-version
       cardinality: many_to_many
       semantics: 指标体系由不可变指标口径版本组成
 
     - id: indicator-version-implements-concept
+      name: 指标版本实现指标概念
       from: indicator-definition-version
       to: indicator-concept
       cardinality: many_to_one
       semantics: 多个历史口径可以实现同一个稳定业务概念
 
     - id: indicator-version-belongs-to-industry
+      name: 指标版本归属行业
       from: indicator-definition-version
       to: industry-definition
       cardinality: many_to_one
       semantics: 指标口径归属于其统计行业
 
     - id: indicator-version-transition
+      name: 指标版本口径演变
       from: indicator-definition-version
       to: indicator-definition-version
       cardinality: many_to_many
@@ -76,12 +86,14 @@ spec:
       semantics: 记录指标口径演变，不直接宣称可比
 
     - id: comparability-bridge-connects-version
+      name: 可比性桥接连接指标版本
       from: comparability-bridge
       to: indicator-definition-version
       cardinality: many_to_many
       semantics: 人工审核的桥接决定历史口径如何进入同一趋势
 
     - id: release-includes-indicator-fact
+      name: 监测发布包含指标事实
       from: monitoring-release
       to: indicator-fact
       cardinality: many_to_many
@@ -90,24 +102,28 @@ spec:
         - 只允许 verified 事实
 
     - id: release-includes-industry-performance
+      name: 监测发布包含行业表现
       from: monitoring-release
       to: industry-performance
       cardinality: one_to_many
       semantics: 发布锁定十大行业运行快照
 
     - id: indicator-fact-observes-indicator-version
+      name: 指标事实采用指标版本
       from: indicator-fact
       to: indicator-definition-version
       cardinality: many_to_one
       semantics: 事实必须引用当期有效的指标口径
 
     - id: indicator-fact-observed-in-period
+      name: 指标事实发生于统计期
       from: indicator-fact
       to: period
       cardinality: many_to_one
       semantics: 数值与统计期间分离
 
     - id: indicator-fact-supports-industry-analysis
+      name: 指标事实支撑行业分析
       from: indicator-fact
       to: industry-performance
       cardinality: many_to_many
@@ -115,12 +131,14 @@ spec:
       semantics: 核算指标事实用于解释行业运行，不是行业静态属性
 
     - id: trend-segment-contains-fact
+      name: 趋势分段包含指标事实
       from: trend-segment
       to: indicator-fact
       cardinality: one_to_many
       semantics: 趋势段只能包含直接可比或已批准桥接的事实
 
     - id: contribution-derived-from-fact
+      name: 贡献结果派生自指标事实
       from: contribution-result
       to: indicator-fact
       cardinality: many_to_many
@@ -128,6 +146,7 @@ spec:
       semantics: 贡献结果保存所有输入事实和计算 Trace
 
     - id: contribution-explains-industry
+      name: 贡献结果解释行业表现
       from: contribution-result
       to: industry-performance
       cardinality: many_to_one
@@ -135,6 +154,7 @@ spec:
       semantics: 拉动或拖累结果用于解释行业变化
 
     - id: claim-explains-subject
+      name: 分析主张解释观察主体
       from: analysis-claim
       to: any-business-subject
       cardinality: many_to_many
@@ -142,6 +162,7 @@ spec:
       semantics: 未经人工确认不得使用强因果 causes
 
     - id: claim-supported-by-fact
+      name: 分析主张由指标事实支撑
       from: analysis-claim
       to: indicator-fact
       cardinality: many_to_many
@@ -149,21 +170,23 @@ spec:
       semantics: 主张至少引用一个已确认事实
 
     - id: risk-signal-based-on-assessment
+      name: 风险信号基于评估
       from: risk-signal
       to: assessment
       cardinality: many_to_many
       relation_type: based_on
 
     - id: recommendation-addresses-risk
+      name: 建议响应风险
       from: recommendation
       to: risk-signal
       cardinality: many_to_many
       relation_type: addresses
 
     - id: report-projects-release
+      name: 报告版本投影监测发布
       from: report-version
       to: monitoring-release
       cardinality: many_to_one
       relation_type: projects
       semantics: 报告是发布快照的投影，不反向成为事实源
-

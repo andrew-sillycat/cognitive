@@ -2,8 +2,8 @@
   <section class="ig-page">
     <CognitivePageHeader
       class="ig-page-header"
-      :title="t('cognitive.nav.instanceGraph')"
-      subtitle="本体 + 实例 + 属性值 — 力导向知识图谱" />
+      :title="t('cognitive.nav.shell.factGraph')"
+      subtitle="对象身份、稳定关系与可解释摘要的遍历视图" />
     <div class="ig-header">
       <div class="ig-filters">
         <input v-model="filterQ" class="ig-input" placeholder="图内搜索" @input="applyFilters">
@@ -17,10 +17,8 @@
         </select>
         <select v-model="filterLevel" class="ig-select" @change="applyFilters">
           <option value="all">全部层级</option>
-          <option value="onto">本体</option>
-          <option value="inst">实体实例</option>
-          <option value="asset">文件集</option>
-          <option value="prop">属性值</option>
+          <option value="onto">对象定义</option>
+          <option value="inst">对象实例</option>
         </select>
         <select v-model.number="graphLimit" class="ig-select limit-select" @change="reloadGraph">
           <option :value="50">50</option>
@@ -32,21 +30,19 @@
     </div>
 
     <div class="ig-content">
-      <!-- Left detail panel -->
-      <aside class="ig-detail">
-        <div v-if="graphError" class="nd-empty">{{ graphError }}</div>
-        <div v-else-if="isGraphLoading" class="nd-empty">⬢<br><br>实例图谱加载中...</div>
-        <div v-else-if="!selectedNode" class="nd-empty">⬢<br><br>点击图谱节点<br>查看 360° 视图</div>
-        <template v-else>
+      <!-- On-demand node inspector -->
+      <aside v-if="selectedNode" class="ig-detail">
+        <button class="detail-close" type="button" aria-label="关闭节点检查器" title="关闭" @click="clearSelectedNode">×</button>
+        <template>
           <!-- Onto detail -->
           <template v-if="selectedNode.type === 'onto'">
-            <div class="nd-header"><span class="nd-type onto">本体</span><h3>{{ selectedNode.label }}</h3><div class="nd-sub">{{ selectedNode.description }} · {{ selectedNode.domain }}</div></div>
+            <div class="nd-header"><span class="nd-type onto">对象定义</span><h3>{{ selectedNode.label }}</h3><div class="nd-sub">{{ selectedNode.description }} · {{ selectedNode.domain }}</div></div>
             <div class="nd-section"><h4>统计</h4>
               <div class="nd-prop"><span class="pk">实例数</span><span class="pv">{{ selectedNode.instance_count ?? 0 }}</span></div>
               <div class="nd-prop"><span class="pk">认知定义</span><span class="pv">{{ selectedNode.cognition_count ?? 0 }}</span></div>
               <div class="nd-prop"><span class="pk">技术名</span><span class="pv">{{ selectedNode.api_name || selectedNode.id }}</span></div>
             </div>
-            <button class="nd-cta" @click="goToWorkbench(selectedNode.api_name || selectedNode.label)">进入 Entity Workbench →</button>
+            <button class="nd-cta" @click="goToWorkbench(selectedNode.api_name || selectedNode.label)">进入对象定义 →</button>
           </template>
           <!-- Instance detail -->
           <template v-else-if="selectedNode.type === 'inst'">
@@ -57,56 +53,28 @@
               <div class="nd-prop"><span class="pk">instance_id</span><span class="pv">{{ selectedNode.instance_id || '—' }}</span></div>
               <div class="nd-prop"><span class="pk">entity_type_key</span><span class="pv">{{ selectedNode.entity_type_key || '—' }}</span></div>
             </div>
-            <div v-if="selectedNode.properties?.length" class="nd-section"><h4>当前有效认知 ({{ selectedNode.properties.length }})</h4>
-              <div v-for="p in selectedNode.properties" :key="p.key" class="nd-prop"><span class="pk">{{ p.key }}</span><span :class="['pv', { warn: p.is_warning }]">{{ p.value }}</span></div>
-            </div>
             <div v-if="selectedNode.relations?.length" class="nd-section"><h4>当前有效关系 ({{ selectedNode.relations.length }})</h4>
               <ul class="nd-rels"><li v-for="r in selectedNode.relations" :key="`${r.direction}-${r.target}-${r.name}`"><span class="dir">{{ r.direction === 'incoming' ? '←' : r.direction === 'bidirectional' ? '↔' : '→' }}</span>{{ r.target }}<span class="rname">{{ r.name }}</span></li></ul>
             </div>
-          </template>
-          <!-- Prop detail -->
-          <template v-else-if="selectedNode.type === 'prop'">
-            <div class="nd-header"><span class="nd-type prop">属性值</span><h3>{{ selectedNode.property_key }}</h3><div class="nd-sub">归属: {{ selectedNode.owner_label }}</div></div>
-            <div class="nd-section"><h4>详情</h4>
-              <div class="nd-prop"><span class="pk">当前值</span><span class="pv">{{ selectedNode.value }}</span></div>
-              <div class="nd-prop"><span class="pk">来源</span><span class="pv">{{ selectedNode.source }}</span></div>
-              <div class="nd-prop"><span class="pk">置信度</span><span class="pv">{{ ((selectedNode.confidence ?? 0) * 100).toFixed(0) }}%</span></div>
-              <div class="nd-prop"><span class="pk">状态</span><span class="pv"><span :class="['health-dot', selectedNode.quality === 'verified' ? 'good' : 'warn']"></span>{{ selectedNode.quality }}</span></div>
-            </div>
-          </template>
-          <!-- Asset detail -->
-          <template v-else-if="selectedNode.type === 'asset'">
-            <div class="nd-header"><span class="nd-type asset">文件集属性 · asset_set</span><h3>{{ selectedNode.label }}</h3><div class="nd-sub">归属: {{ selectedNode.owner_label }} · {{ selectedNode.media_type }} · 覆盖 {{ selectedNode.coverage }}</div></div>
-            <div class="nd-section"><h4>文件集 Schema</h4>
-              <div class="nd-prop"><span class="pk">属性名</span><span class="pv">{{ selectedNode.property_key }}</span></div>
-              <div class="nd-prop"><span class="pk">必需标签</span><span class="pv">{{ selectedNode.required_tags?.join('、') }}</span></div>
-              <div class="nd-prop"><span class="pk">覆盖率</span><span class="pv">{{ selectedNode.coverage }}</span></div>
-            </div>
-            <div v-if="selectedNode.files?.length" class="nd-section"><h4>文件清单 ({{ selectedNode.files.length }})</h4>
-              <div class="asset-preview">
-                <div v-for="f in selectedNode.files" :key="f.tag" class="asset-item">
-                  <span class="asset-thumb">{{ selectedNode.media_type === 'image' ? '🖼️' : selectedNode.media_type === 'audio' ? '🎙️' : '📄' }}</span>
-                  <span><b>{{ f.tag }}</b><br><span class="asset-status">{{ f.name }} · {{ f.status }}</span></span>
-                </div>
-              </div>
-              <div class="nd-gap">预览和下载需要后端提供 preview_url / download-url，本期不伪造入口。</div>
-            </div>
+            <button class="nd-cta" @click="goToObject(selectedNode)">在对象浏览中查看完整对象 →</button>
           </template>
         </template>
       </aside>
 
       <!-- Right graph -->
       <div ref="graphBoxRef" class="ig-graph-box">
+        <div v-if="isGraphLoading || graphError" class="graph-status" role="status">
+          <span aria-hidden="true">⬢</span>
+          <b>{{ isGraphLoading ? '事实图谱加载中...' : graphError }}</b>
+        </div>
         <div v-if="truncationCopy" class="truncation-banner">
-          <b>图谱已截断</b>
+          <b>{{ graphNoticeTitle }}</b>
           <span>{{ truncationCopy }}</span>
         </div>
         <svg ref="svgRef" class="ig-svg" @pointerdown="onPointerDown" @pointermove="onPointerMove" @pointerup="onPointerUp" @pointercancel="onPointerUp" @pointerleave="onPointerLeave" @wheel.prevent="onWheel"></svg>
         <div class="ig-legend">
-          <span><i class="leg-onto"></i>本体</span>
-          <span><i class="leg-inst"></i>实体实例</span>
-          <span><i class="leg-asset"></i>文件集属性</span>
-          <span><i class="leg-prop"></i>普通属性值</span>
+          <span><i class="leg-onto"></i>对象定义</span>
+          <span><i class="leg-inst"></i>对象实例</span>
           <span><i class="leg-onto-relation"></i>本体关系</span>
           <span class="leg-hint">⟡ 拖动重排 · 滚轮缩放 · 空白平移</span>
         </div>
@@ -153,9 +121,10 @@ const isTruncated = ref(false)
 const hiddenNodesByType = ref<Partial<Record<InstanceGraphNode['type'], number>>>({})
 const isGraphLoading = ref(false)
 const graphError = ref('')
+const omittedFeatureNodes = ref(0)
 
 const truncationCopy = computed(() => {
-  if (!isTruncated.value) return ''
+  if (!isTruncated.value && !omittedFeatureNodes.value) return ''
   const hidden = hiddenNodesByType.value
   const parts = [
     ['本体', hidden.onto],
@@ -165,9 +134,12 @@ const truncationCopy = computed(() => {
   ]
     .filter(([, count]) => Number(count) > 0)
     .map(([label, count]) => `${label} ${count}`)
-  const hiddenCopy = parts.length ? `隐藏：${parts.join('、')}` : '存在隐藏节点'
-  return `当前 limit=${effectiveLimit.value}，展示 ${visibleNodes.value}/${totalNodes.value || visibleNodes.value} 节点、${visibleLinks.value}/${totalLinks.value || visibleLinks.value} 关系边；${hiddenCopy}。`
+  const hiddenCopy = parts.length ? `服务端隐藏：${parts.join('、')}` : ''
+  const omittedCopy = omittedFeatureNodes.value ? `属性与媒体节点 ${omittedFeatureNodes.value} 个已归入对象浏览` : ''
+  const detail = [hiddenCopy, omittedCopy].filter(Boolean).join('；')
+  return `当前展示 ${visibleNodes.value} 个对象节点、${visibleLinks.value} 条关系；${detail}。`
 })
+const graphNoticeTitle = computed(() => isTruncated.value ? '图谱已截断' : '已按事实图谱边界简化')
 
 // Graph state (mutable, non-reactive for perf)
 type GraphLinkKind = InstanceGraphLink['kind'] | 'onto_relation'
@@ -390,9 +362,7 @@ function showTooltip(node: GN, ev: PointerEvent) {
   const r = box.getBoundingClientRect()
   let meta = ''
   if (node.type === 'onto') meta = `${node.description || ''} · ${node.instance_count ?? 0} 实例`
-  else if (node.type === 'inst') meta = `${node.entity_type || ''} · ${node.quality || ''} · 健康 ${node.health ?? 0}%`
-  else if (node.type === 'asset') meta = `asset_set · ${node.media_type || ''} · 覆盖 ${node.coverage || ''}`
-  else meta = `${node.property_key || ''} · ${node.owner_label || ''}`
+  else meta = `${node.entity_type || ''} · ${node.quality || ''} · 健康 ${node.health ?? 0}%`
   tooltip.value = { visible: true, x: ev.clientX - r.left + 14, y: ev.clientY - r.top + 12, label: node.label, meta }
 }
 
@@ -468,6 +438,16 @@ function healthDotClass(health?: number) {
 }
 
 function goToWorkbench(entityType: string) { router.push({ name: 'CognitiveEntityWorkbench', params: { entityType } }) }
+function goToObject(node: InstanceGraphNode) {
+  router.push({
+    name: 'CognitiveObjectExplorer',
+    query: { type: node.entity_type_key || node.entity_type, instance: node.instance_id }
+  })
+}
+function clearSelectedNode() {
+  selectedNode.value = null
+  markSelected()
+}
 function reloadGraph() { void loadGraph() }
 
 async function loadGraph() {
@@ -495,24 +475,28 @@ async function loadGraph() {
   domains.value = d.domains || []
   relationFilters.value = d.relation_filters || []
   effectiveLimit.value = d.limit ?? graphLimit.value
-  totalNodes.value = d.total_nodes ?? d.nodes.length
-  totalLinks.value = d.total_links ?? d.links.length
-  visibleNodes.value = d.nodes.length
-  visibleLinks.value = d.links.length
+  const factNodes = d.nodes.filter((node) => node.type === 'onto' || node.type === 'inst')
+  const factNodeIDs = new Set(factNodes.map((node) => node.id))
+  const factLinks = d.links.filter((link) => factNodeIDs.has(link.source) && factNodeIDs.has(link.target))
+  omittedFeatureNodes.value = d.nodes.length - factNodes.length
+  totalNodes.value = factNodes.length
+  totalLinks.value = factLinks.length
+  visibleNodes.value = factNodes.length
+  visibleLinks.value = factLinks.length
   isTruncated.value = !!d.truncated
   hiddenNodesByType.value = d.hidden_nodes_by_type || {}
 
-  gNodes = (d.nodes || []).map((n, i) => {
+  gNodes = factNodes.map((n, i) => {
     const a = i * 2.399 + 0.5, rr = 80 + Math.sqrt(i + 1) * 42
     return { ...n, x: W / 2 + Math.cos(a) * rr, y: H / 2 + Math.sin(a) * rr * 0.65, vx: 0, vy: 0, el: null, elc: null, lw: Math.min((n.label || '').length, 6) * 12 + 10 }
   })
-  gLinks = (d.links || []).map((l) => ({ ...l, el: null, elt: null }))
+  gLinks = factLinks.map((l) => ({ ...l, el: null, elt: null }))
 
   nodeIndex = Object.fromEntries(gNodes.map((n) => [n.id, n]))
   const ontologyLinks = getOntologyRelationLinks(ontologyRelations)
   gLinks = [...gLinks, ...ontologyLinks]
-  visibleLinks.value = d.links.length + ontologyLinks.length
-  totalLinks.value = (d.total_links ?? d.links.length) + ontologyLinks.length
+  visibleLinks.value = factLinks.length + ontologyLinks.length
+  totalLinks.value = factLinks.length + ontologyLinks.length
   neighbors = {}
   for (const l of gLinks) {
     if (!neighbors[l.source]) neighbors[l.source] = new Set()
@@ -545,8 +529,8 @@ onBeforeUnmount(() => { if (rafId) cancelAnimationFrame(rafId) })
 .ig-content { flex: 1; display: flex; overflow: hidden; }
 
 /* Detail panel */
-.ig-detail { width: 340px; min-width: 340px; border-right: 1px solid var(--line); overflow-y: auto; padding: 20px; background: rgba(243, 239, 234, 0.3); }
-.nd-empty { color: var(--faint); text-align: center; padding: 60px 14px; font-size: 12.5px; }
+.ig-detail { position: relative; width: 340px; min-width: 340px; border-right: 1px solid var(--line); overflow-y: auto; padding: 20px; background: rgba(243, 239, 234, 0.3); }
+.detail-close { position: absolute; top: 12px; right: 12px; width: 28px; height: 28px; display: grid; place-items: center; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--muted); font-size: 17px; cursor: pointer; &:hover { border-color: var(--graph); color: var(--graph); } }
 .nd-header { margin-bottom: 14px; h3 { font-family: Georgia, serif; font-size: 17px; font-weight: 700; margin: 3px 0; } }
 .nd-sub { font-size: 12px; color: var(--muted); }
 .nd-type { display: inline-block; font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 3px 8px; border-radius: 5px; margin-bottom: 5px; &.onto { background: rgba(181, 122, 78, 0.1); color: var(--graph); } &.inst { background: rgba(181, 122, 78, 0.08); color: var(--graph); } &.prop { background: rgba(155, 107, 61, 0.08); color: #9b6b3d; } &.asset { background: rgba(124, 58, 237, 0.09); color: #7c3aed; } }
@@ -564,6 +548,7 @@ onBeforeUnmount(() => { if (rafId) cancelAnimationFrame(rafId) })
 
 /* Graph box */
 .ig-graph-box { flex: 1; position: relative; overflow: hidden; background: radial-gradient(circle at 30% 35%, rgba(181, 122, 78, 0.05), transparent 40%), radial-gradient(circle at 75% 65%, rgba(181, 122, 78, 0.04), transparent 40%), var(--paper-2); }
+.graph-status { position: absolute; inset: 0; z-index: 6; display: grid; place-content: center; justify-items: center; gap: 12px; padding: 24px; background: rgba(250, 248, 245, 0.9); color: var(--muted); text-align: center; span { color: var(--graph); font-size: 22px; } b { max-width: 560px; font-size: 12px; line-height: 1.6; } }
 .truncation-banner { position: absolute; top: var(--spacing-14); left: var(--spacing-14); z-index: 4; max-width: 520px; display: flex; gap: var(--spacing-8); align-items: flex-start; padding: var(--spacing-10) var(--spacing-12); border: 1px solid var(--color-border-default); border-radius: var(--radius-lg); background: var(--color-bg-container); box-shadow: var(--shadow-sm); color: var(--color-text-secondary); font-size: var(--font-size-12); line-height: 1.5; b { color: var(--color-text-primary); white-space: nowrap; } }
 .ig-svg { width: 100%; height: 100%; display: block; cursor: grab; &:active { cursor: grabbing; } }
 

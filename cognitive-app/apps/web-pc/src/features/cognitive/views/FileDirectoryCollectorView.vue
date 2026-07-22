@@ -1,6 +1,6 @@
 <template>
   <section class="collector-page">
-    <a class="back-link" @click="router.push({ name: 'CognitiveMetamodel' })">← 数据</a>
+    <a class="back-link" @click="router.push({ name: 'CognitiveDataSourceAccess' })">← 数据源接入</a>
 
     <div class="page-header">
       <h1>文件目录采集器 · {{ header.prefix }}</h1>

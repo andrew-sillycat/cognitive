@@ -29,3 +29,30 @@ func TestMetaRegistryExposesFeatureAndStorageBindingContracts(t *testing.T) {
 		t.Fatalf("storage binding meta-model is missing: %#v", binding)
 	}
 }
+
+func TestMetaRegistryExposesBusinessResourceContract(t *testing.T) {
+	resource, ok := MetaModelRegistry["business_resource"]
+	if !ok {
+		t.Fatal("business resource meta-model is missing")
+	}
+	if resource.Category != MetaCategoryInert || resource.Lifecycle == nil || resource.Lifecycle.InitState != BusinessResourceStageRegister {
+		t.Fatalf("business resource meta-model = %#v", resource)
+	}
+	wantFields := map[string]bool{
+		"resource_ref":       false,
+		"version":            false,
+		"lifecycle_stage":    false,
+		"access":             false,
+		"implementation_ref": false,
+	}
+	for _, field := range resource.Fields {
+		if _, wanted := wantFields[field.Name]; wanted {
+			wantFields[field.Name] = true
+		}
+	}
+	for field, found := range wantFields {
+		if !found {
+			t.Errorf("business resource meta-model does not expose %s", field)
+		}
+	}
+}

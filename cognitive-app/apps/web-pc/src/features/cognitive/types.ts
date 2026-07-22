@@ -285,9 +285,9 @@ export interface BusinessMapSummaryCardContract {
   key: string
   label: string
   value: number
-  coverage: string
-  gap_label: string
-  severity: 'normal' | 'warning' | 'danger'
+  coverage?: string
+  gap_label?: string
+  severity?: 'normal' | 'warning' | 'danger'
 }
 
 export interface BusinessMapDomainContract {
@@ -434,7 +434,7 @@ export interface BusinessMapRelationContract {
   target: string
   cardinality: string
   discovery_mode: 'declared' | 'learned'
-  coverage: string
+  discovery_mode_label: string
 }
 
 export interface BusinessMapRelationListContract {
@@ -1112,8 +1112,7 @@ export interface RelationExtendedItemContract {
   ai_usage?: string
   data_evidence?: string
   discovery_mode: 'declared' | 'learned'
-  coverage?: string
-  coverage_detail?: string
+  discovery_mode_label: string
   frequency?: string
   pending_review?: boolean
   relation_properties?: RelationPropertyContract[] | null
@@ -1318,6 +1317,51 @@ export interface DatasourcesListContract {
   category_counts: Record<string, number>
 }
 
+/** Unified business-resource directory (data/API/MCP/tool/skill). */
+export type BusinessResourceType = 'data' | 'api' | 'mcp' | 'tool' | 'skill'
+export type BusinessResourceStatus = 'ready' | 'preparing' | 'unavailable' | 'error' | 'deprecated'
+
+export interface BusinessResourceCatalogItem {
+  id: string
+  data_source_id?: string
+  name: string
+  description?: string
+  type: BusinessResourceType
+  subtype?: string
+  resource_ref: string
+  version?: string
+  status: BusinessResourceStatus | string
+  status_reason?: string
+  lifecycle_stage?: string
+  owner_ref?: string
+  access_mode?: string
+  access_roles: string[]
+  connector_ref?: string
+  implementation_ref?: string
+  capability_refs: string[]
+  sources: string[]
+  location?: string
+  object_count: number
+  field_count: number
+  mapped_count: number
+  updated_at?: string
+}
+
+export interface BusinessResourceCatalogSource {
+  key: string
+  ready: boolean
+  count: number
+  message?: string
+}
+
+export interface BusinessResourceCatalogContract {
+  items: BusinessResourceCatalogItem[]
+  total: number
+  type_counts: Record<string, number>
+  status_counts: Record<string, number>
+  sources: BusinessResourceCatalogSource[]
+}
+
 /** T-021: Metadata governance source type (治理投影对象来源类型) */
 export const MetadataSourceTypeEnum = {
   Db: 'db',
@@ -1378,6 +1422,59 @@ export interface MetadataGovernanceEntityDetail {
 export interface MetadataGovernanceObjectsContract {
   items: MetadataGovernanceObject[]
   total: number
+}
+
+export interface GovernanceClassifyStatsContract {
+  total: number
+  auto_classified: number
+  pending: number
+  confirmed: number
+  rejected: number
+}
+
+export interface GovernanceClassifyCardContract {
+  id: string
+  source_id: string
+  src: string
+  src_type: MetadataSourceType
+  name: string
+  classification: string
+  confidence: number
+  status: string
+  method: string
+  evidence: string[]
+  reason?: string
+}
+
+export interface GovernanceClassifyReportContract {
+  run_id?: string
+  algorithm?: string
+  algorithm_version?: string
+  completed_at?: string
+  stats: GovernanceClassifyStatsContract
+  table_cards: GovernanceClassifyCardContract[]
+  file_cards: GovernanceClassifyCardContract[]
+  gap?: { ready: boolean; reason: string }
+}
+
+export interface GovernanceClassificationRunContract {
+  id: string
+  algorithm: string
+  algorithm_version: string
+  source_scope: string[]
+  status: string
+  started_at: string
+  completed_at: string
+  cards: GovernanceClassifyCardContract[]
+}
+
+export interface GovernanceClassificationDecisionRequest {
+  run_id: string
+  card_id: string
+  decision: 'confirm' | 'reject'
+  target_classification?: string
+  reason?: string
+  actor?: string
 }
 
 /** T-021: PATCH cognition overlay request (字段级 alias/synonyms 写) */
@@ -1901,6 +1998,48 @@ export interface WorkbenchExpertBlock {
   version_count: number
 }
 
+/** Explicit feature time semantics. */
+export interface WorkbenchTemporalityContract {
+  mode?: string
+  valid_time_field?: string
+  recorded_at_field?: string
+}
+
+/** Rebuildable consumer projection declared by a feature. */
+export interface WorkbenchProjectionFeatureContract {
+  target: string
+  mode?: string
+  fields?: string[]
+  index?: string
+}
+
+/** Deployment-neutral federated storage route. */
+export interface WorkbenchStorageBindingContract {
+  ref: string
+  entity_type: string
+  feature: string
+  connector_ref: string
+  locator?: Record<string, string>
+  freshness?: string
+  consistency?: string
+  capabilities?: string[]
+}
+
+export interface WorkbenchObjectViewContract {
+  name: string
+  features: string[]
+  audience?: string
+  completeness?: string
+  description?: string
+}
+
+export interface WorkbenchActionContract {
+  id: string
+  name: string
+  description?: string
+  status?: string
+}
+
 /** Single attribute within a cognition group */
 export interface WorkbenchAttrContract {
   attr: WorkbenchSourceNode
@@ -1913,6 +2052,12 @@ export interface WorkbenchAttrContract {
   source_attr?: WorkbenchSourceNode
   is_identity_field: boolean
   expert?: WorkbenchExpertBlock
+  modality?: string
+  cardinality?: string
+  temporality?: WorkbenchTemporalityContract | string
+  carrier?: string
+  binding_ref?: string | null
+  projections?: WorkbenchProjectionFeatureContract[]
 }
 
 /** One cognition group (by system + object) */
@@ -1928,16 +2073,24 @@ export interface WorkbenchCognitionGroupContract {
 /** GET /api/cognitive/projections/entity-workbench/{entityType} response */
 export interface EntityWorkbenchProjectionContract {
   entity_type: string
+  schema_version?: string
   profile: {
     alias: string
     description: string
-    semantic: {
+    domain?: string
+    object_kind?: string
+    lifecycle_state?: string
+    primary_display?: string
+    semantic?: {
       aliases: string[]
     }
     identity_fields: string[]
   }
   cognitions: WorkbenchCognitionGroupContract[]
+  storage_bindings?: WorkbenchStorageBindingContract[]
+  object_views?: WorkbenchObjectViewContract[]
   relations: Array<{
+    id?: string
     direction: 'outgoing' | 'incoming'
     name: string
     source_entity: string
@@ -1951,6 +2104,7 @@ export interface EntityWorkbenchProjectionContract {
     description?: string
     resolution?: string
   }>
+  actions?: WorkbenchActionContract[]
   intent_hints: {
     entity_aliases: string[]
     template_count: number

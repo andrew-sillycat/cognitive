@@ -21,3 +21,14 @@ func TestMetaModelCountsFeaturesAndStorageBindings(t *testing.T) {
 		t.Fatalf("storage binding detail = %#v", detail)
 	}
 }
+
+func TestMetaModelCountsBusinessResourcesByType(t *testing.T) {
+	model := &schema.OntologyModel{BusinessResources: []schema.BusinessResourceDef{
+		{ID: "api", Type: schema.BusinessResourceTypeAPI},
+		{ID: "skill", Type: schema.BusinessResourceTypeSkill},
+	}}
+	detail := NewProjector(model).GetMetaModelDetail("business_resource")
+	if detail == nil || detail.InstanceCount != 2 || detail.Statistics.ByCategory["api"] != 1 || detail.Statistics.ByCategory["skill"] != 1 {
+		t.Fatalf("business resource detail = %#v", detail)
+	}
+}

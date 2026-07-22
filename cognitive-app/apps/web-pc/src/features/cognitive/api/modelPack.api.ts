@@ -13,6 +13,7 @@ import type {
 } from '../types'
 import { BackendStateEnum } from '../types'
 import { requestJson, requestJsonWithMethod } from './businessMap.api'
+import { cognitiveFetch } from './cognitiveFetch'
 
 const BASE = '/api/cognitive/model-packs'
 
@@ -39,7 +40,7 @@ export async function importPackZip(file: File): Promise<BackendResult<ModelPack
   try {
     const formData = new FormData()
     formData.append('file', file)
-    const response = await fetch(`${BASE}/import`, {
+    const response = await cognitiveFetch(`${BASE}/import`, {
       method: 'POST',
       headers: { Accept: 'application/json' },
       body: formData
@@ -69,7 +70,7 @@ export async function importPackZip(file: File): Promise<BackendResult<ModelPack
 export async function exportPack(packId: string, scope: ExportScope): Promise<BackendResult<Blob>> {
   try {
     const path = `${BASE}/${encodeURIComponent(packId)}/export?scope=${encodeURIComponent(scope)}`
-    const response = await fetch(path, { headers: { Accept: 'application/zip, application/json' } })
+    const response = await cognitiveFetch(path, { headers: { Accept: 'application/zip, application/json' } })
 
     if (response.status === 403) return { state: BackendStateEnum.Forbidden, data: null, message: 'no permission', status: response.status }
     if (response.status === 404 || response.status === 501) return { state: BackendStateEnum.Gap, data: null, message: `${path} is not implemented`, status: response.status }
