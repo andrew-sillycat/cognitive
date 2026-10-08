@@ -1,135 +1,79 @@
 <template>
-  <section class="gov-home">
-    <div class="page-head">
-      <h1>{{ t('cognitive.home.title') }}</h1>
-      <p class="page-sub">{{ t('cognitive.home.subtitle') }}</p>
-    </div>
+  <section class="cognitive-home">
+    <header class="home-head">
+      <div class="home-head-title">
+        <h1>工作总览</h1>
+        <span v-if="!factoryLoading" class="home-summary">{{ factoryProjects.length }} 个项目 · {{ pendingReviewCount }} 个待评审</span>
+      </div>
+      <router-link class="home-primary" :to="{ name: 'CognitiveProjects' }">项目空间 →</router-link>
+    </header>
 
-    <!-- Metrics -->
-    <div class="metrics">
-      <div class="metric">
-        <div class="metric-num blue">{{ stats.objects }}</div>
-        <div class="metric-label">{{ t('cognitive.home.metricObjects') }}</div>
+    <section class="queue-panel" aria-label="待处理">
+      <div class="panel-heading">
+        <h2>待处理</h2>
+        <span v-if="!factoryLoading && homeAttentionItems.length" class="panel-count">{{ homeAttentionItems.length }} 项</span>
       </div>
-      <div class="metric">
-        <div class="metric-num green">{{ stats.sourceRate }}</div>
-        <div class="metric-label">{{ t('cognitive.home.metricSourceRate') }}</div>
+      <div v-if="factoryLoading" class="panel-loading">正在读取项目上下文…</div>
+      <template v-else-if="homeAttentionItems.length">
+        <router-link v-for="item in homeAttentionItems" :key="item.id" class="queue-row" :to="item.to">
+          <span :class="['queue-mark', item.tone]">{{ item.symbol }}</span>
+          <span class="queue-copy"><strong>{{ item.title }}</strong><small>{{ item.detail }}</small></span>
+          <span class="row-arrow">→</span>
+        </router-link>
+      </template>
+      <div v-else class="panel-empty">
+        <strong>没有待处理事项</strong>
+        <small>项目里的候选评审、反馈和交付回执会出现在这里。</small>
+        <router-link class="text-link" :to="{ name: 'CognitiveProjects' }">打开项目空间 →</router-link>
       </div>
-      <div class="metric">
-        <div class="metric-num amber">{{ stats.pendingIngest }}</div>
-        <div class="metric-label">{{ t('cognitive.home.metricPendingIngest') }}</div>
-      </div>
-      <div class="metric">
-        <div class="metric-num purple">{{ stats.conflicts }}</div>
-        <div class="metric-label">{{ t('cognitive.home.metricConflicts') }}</div>
-      </div>
-      <div class="metric">
-        <div class="metric-num red">{{ stats.collectErrors }}</div>
-        <div class="metric-label">{{ t('cognitive.home.metricCollectErrors') }}</div>
-      </div>
-    </div>
+    </section>
 
-    <!-- Domain cards -->
-    <div class="sec-title">{{ t('cognitive.home.sectionDomains') }}</div>
-    <div class="domain-grid">
-      <div class="domain-card">
-        <div class="dc-head"><div class="dc-icon src">⛁</div><div class="dc-name">{{ t('cognitive.nav.dataWorld') }}</div></div>
-        <div class="dc-desc">{{ t('cognitive.home.domainPrepDesc') }}</div>
-        <div class="dc-stats">
-          <div><b>{{ stats.sources }}</b>{{ t('cognitive.home.statSources') }}</div>
-          <div><b>{{ stats.mappedFields }}</b>{{ t('cognitive.home.statMappedFields') }}</div>
-          <div><b>{{ stats.pendingClassify }}</b>{{ t('cognitive.home.statPendingClassify') }}</div>
+    <div class="home-columns">
+      <section class="panel" aria-label="最近项目">
+        <div class="panel-heading">
+          <h2>最近项目</h2>
+          <router-link class="panel-link" :to="{ name: 'CognitiveProjects' }">查看全部 →</router-link>
         </div>
-        <div class="dc-links">
-          <router-link class="dc-link" :to="{ name: 'CognitiveResourceCatalog' }">{{ t('cognitive.nav.shell.resourceCatalog') }}</router-link>
-          <router-link class="dc-link" :to="{ name: 'CognitiveGlossary' }">{{ t('cognitive.nav.glossary') }}</router-link>
-          <router-link class="dc-link" :to="{ name: 'CognitiveMetaGovernance' }">{{ t('cognitive.nav.metaGovernance') }}</router-link>
+        <div v-if="factoryLoading" class="panel-loading">正在读取项目…</div>
+        <template v-else-if="factoryProjects.length">
+          <router-link v-for="project in factoryProjects.slice(0, 5)" :key="project.workspace.id" class="list-row" :to="{ name: 'CognitiveFactoryWorkbench', query: { workspace: project.workspace.id } }">
+            <span class="list-row-copy"><strong>{{ project.workspace.name }}</strong><small>{{ project.journey?.stage_label || '立项' }} · {{ project.journey?.progress || 0 }}%</small></span>
+            <span :class="['row-status', projectStatusClass(project)]">{{ projectStatusLabel(project) }}</span>
+          </router-link>
+        </template>
+        <div v-else class="panel-empty">
+          <strong>还没有项目</strong>
+          <small>创建一个项目，从业务目标和材料开始。</small>
+          <router-link class="text-link" :to="{ name: 'CognitiveProjects' }">新建项目 →</router-link>
         </div>
-      </div>
-      <div class="domain-card">
-        <div class="dc-head"><div class="dc-icon know">◈</div><div class="dc-name">{{ t('cognitive.nav.cognitiveWorld') }}</div></div>
-        <div class="dc-desc">{{ t('cognitive.home.domainProcessDesc') }}</div>
-        <div class="dc-stats">
-          <div><b>{{ stats.objects }}</b>{{ t('cognitive.home.statObjects') }}</div>
-          <div><b>{{ stats.relations }}</b>{{ t('cognitive.home.statRelations') }}</div>
-          <div><b>{{ stats.rules }}</b>{{ t('cognitive.home.statRules') }}</div>
-        </div>
-        <div class="dc-links">
-          <router-link class="dc-link" :to="{ name: 'CognitiveBusinessMap' }">{{ t('cognitive.nav.businessMap') }}</router-link>
-          <router-link class="dc-link" :to="{ name: 'CognitiveLineage' }">{{ t('cognitive.nav.lineage') }}</router-link>
-          <router-link class="dc-link" :to="{ name: 'CognitiveInstanceGraph' }">{{ t('cognitive.nav.instanceGraph') }}</router-link>
-        </div>
-      </div>
-      <div class="domain-card">
-        <div class="dc-head"><div class="dc-icon field">✦</div><div class="dc-name">{{ t('cognitive.nav.explorationWorld') }}</div></div>
-        <div class="dc-desc">{{ t('cognitive.home.domainApplyDesc') }}</div>
-        <div class="dc-stats">
-          <div><b>{{ stats.capabilities }}</b>{{ t('cognitive.home.statCapabilities') }}</div>
-          <div><b>{{ stats.skills }}</b>{{ t('cognitive.home.statSkills') }}</div>
-          <div><b>{{ stats.scenes }}</b>{{ t('cognitive.home.statScenes') }}</div>
-        </div>
-        <div class="dc-links">
-          <router-link class="dc-link" :to="{ name: 'CognitiveAgentChat' }">{{ t('cognitive.nav.agentChat') }}</router-link>
-          <router-link class="dc-link" :to="{ name: 'CognitiveAiWorkbench' }">{{ t('cognitive.nav.aiWorkbench') }}</router-link>
-          <router-link class="dc-link" :to="{ name: 'CognitiveCapabilityOrchestration' }">{{ t('cognitive.nav.capabilityOrchestration') }}</router-link>
-        </div>
-      </div>
-    </div>
+      </section>
 
-    <!-- 模型包管理 -->
-    <div class="sec-title">{{ t('cognitive.home.sectionModelPack') }}</div>
-    <router-link class="domain-card mp-card" :to="{ name: 'CognitiveModelPackLoading' }">
-      <div class="dc-icon src mp-icon">📦</div>
-      <div class="mp-body">
-        <div class="dc-name">{{ t('cognitive.nav.modelPackLoading') }}</div>
-        <div class="dc-desc mp-desc">{{ t('cognitive.home.modelPackDesc') }}</div>
-      </div>
-      <span class="mp-arrow">›</span>
-    </router-link>
-
-    <!-- Activity feed -->
-    <div class="sec-title">{{ t('cognitive.home.sectionActivity') }}</div>
-    <div v-if="activities.length" class="feed">
-      <div v-for="(a, i) in activities" :key="i" class="feed-item">
-        <span class="feed-time">{{ a.time }}</span>
-        <span class="feed-actor">{{ a.actor }}</span>
-        <span class="feed-msg">{{ a.message }}</span>
-        <span :class="['feed-tag', a.tag]">{{ a.tagLabel }}</span>
-      </div>
-    </div>
-    <div v-else class="feed-empty">{{ t('cognitive.home.noActivity') }}</div>
-
-    <!-- Quick actions -->
-    <div class="actions">
-      <router-link class="act-btn primary" :to="{ name: 'CognitiveLineage' }">{{ t('cognitive.home.actIngest') }}</router-link>
-      <router-link class="act-btn" :to="{ name: 'CognitiveMetaGovernance' }">{{ t('cognitive.home.actClassify') }}</router-link>
-      <router-link class="act-btn" :to="{ name: 'CognitiveInstanceGraph' }">{{ t('cognitive.home.actConflict') }}</router-link>
-      <router-link class="act-btn" :to="{ name: 'CognitiveBusinessMap' }">{{ t('cognitive.home.actGraph') }}</router-link>
+      <section class="panel" aria-label="最近动态">
+        <div class="panel-heading">
+          <h2>最近动态</h2>
+          <router-link class="panel-link" :to="{ name: 'CognitiveLineage' }">完整溯源 →</router-link>
+        </div>
+        <div v-if="activities.length" class="activity-list">
+          <div v-for="(activity, index) in activities.slice(0, 5)" :key="index" class="activity-row">
+            <span class="activity-time">{{ activity.time }}</span>
+            <span class="activity-message"><b>{{ activity.actor }}</b>{{ activity.message }}</span>
+            <span :class="['activity-tag', activity.tag]">{{ activity.tagLabel }}</span>
+          </div>
+        </div>
+        <div v-else class="panel-empty">
+          <strong>还没有动态</strong>
+          <small>确认、提交和评审记录会出现在这里。</small>
+        </div>
+      </section>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
-import { t } from '@dintal/i18n'
+import { computed, onMounted, ref } from 'vue'
 import { requestJson } from '../api/businessMap.api'
+import { getFactoryWorkspaceJourney, getFactoryWorkspaceReview, listFactoryWorkspaceBuildTasks, listFactoryWorkspaceReleases, listFactoryWorkspaceRuns, listFactoryWorkspaces, type FactoryBuildTask, type FactoryReleaseRecord, type FactoryReviewState, type FactoryRuntimeRunRecord, type FactoryWorkspaceJourney, type FactoryWorkspaceRecord } from '../api/factoryWorkspace.api'
 import { BackendStateEnum } from '../types'
-
-interface GovStats {
-  objects: number | string
-  sourceRate: string
-  pendingIngest: number | string
-  conflicts: number | string
-  collectErrors: number | string
-  sources: number | string
-  mappedFields: number | string
-  pendingClassify: number | string
-  relations: number | string
-  rules: number | string
-  capabilities: number | string
-  skills: number | string
-  scenes: number | string
-}
 
 interface ActivityItem {
   time: string
@@ -139,106 +83,170 @@ interface ActivityItem {
   tagLabel: string
 }
 
-const stats = ref<GovStats>({
-  objects: '—', sourceRate: '—', pendingIngest: '—', conflicts: '—', collectErrors: '—',
-  sources: '—', mappedFields: '—', pendingClassify: '—',
-  relations: '—', rules: '—', capabilities: '—', skills: '—', scenes: '—'
-})
+interface FactoryProjectContext {
+  workspace: FactoryWorkspaceRecord
+  journey?: FactoryWorkspaceJourney
+  review?: FactoryReviewState
+  releases: FactoryReleaseRecord[]
+  runs: FactoryRuntimeRunRecord[]
+  buildTasks: FactoryBuildTask[]
+}
+
+interface HomeAttentionItem {
+  id: string
+  title: string
+  detail: string
+  symbol: string
+  tone: 'pending' | 'modify' | 'delete' | 'neutral'
+  to: { name: string; query?: Record<string, string> }
+}
 
 const activities = ref<ActivityItem[]>([])
+const factoryProjects = ref<FactoryProjectContext[]>([])
+const factoryLoading = ref(true)
+
+const pendingReviewCount = computed(() => factoryProjects.value.filter(project => project.review?.status === 'pending').length)
+
+const homeAttentionItems = computed<HomeAttentionItem[]>(() => {
+  const items: HomeAttentionItem[] = []
+  for (const project of factoryProjects.value) {
+    const query = { workspace: project.workspace.id }
+    if (project.review?.status === 'pending') {
+      items.push({ id: `${project.workspace.id}:review`, title: `待评审：${project.workspace.name}`, detail: '查看候选语义、来源证据和验证记录后通过或驳回。', symbol: '✓', tone: 'pending', to: { name: 'CognitiveFactoryWorkbench', query } })
+    } else if (project.review?.stale || project.review?.status === 'rejected') {
+      items.push({ id: `${project.workspace.id}:reopen`, title: `需要重审：${project.workspace.name}`, detail: '当前草稿已变化或上次评审未通过，不能沿用旧批准。', symbol: '!', tone: 'pending', to: { name: 'CognitiveFactoryWorkbench', query } })
+    }
+    if (project.runs.some(run => ['failed', 'error', 'blocked'].includes(run.status))) {
+      items.push({ id: `${project.workspace.id}:runtime`, title: `交付需关注：${project.workspace.name}`, detail: '外部 Harness 返回了失败或阻塞反馈，需要回到项目空间修订语义资产。', symbol: '↻', tone: 'delete', to: { name: 'CognitiveFactoryWorkbench', query } })
+    }
+    const openTask = project.buildTasks.find(task => task.status === 'open')
+    if (openTask) {
+      items.push({ id: `${project.workspace.id}:task:${openTask.build_task_id}`, title: `反馈待处理：${project.workspace.name}`, detail: openTask.detail, symbol: '↻', tone: 'modify', to: { name: 'CognitiveFactoryWorkbench', query } })
+    }
+    if (project.journey?.blocked?.length) {
+      items.push({ id: `${project.workspace.id}:blocked`, title: `继续构建：${project.workspace.name}`, detail: project.journey.blocked[0] || '当前项目还有待处理事项。', symbol: '✦', tone: 'neutral', to: { name: 'CognitiveFactoryWorkbench', query } })
+    }
+  }
+  if (!items.length && factoryProjects.value.length) {
+    const project = factoryProjects.value[0]
+    if (project) {
+      items.push({ id: `${project.workspace.id}:continue`, title: `继续上次构建：${project.workspace.name}`, detail: project.journey?.next_actions?.[0] || '打开项目查看当前候选、证据和版本状态。', symbol: '✦', tone: 'neutral', to: { name: 'CognitiveFactoryWorkbench', query: { workspace: project.workspace.id } } })
+    }
+  }
+  return items.slice(0, 5)
+})
+
+function projectStatusLabel(project: FactoryProjectContext): string {
+  if (project.review?.status === 'approved') return '已评审'
+  if (project.journey?.blocked?.length) return '需处理'
+  return '进行中'
+}
+
+function projectStatusClass(project: FactoryProjectContext): string {
+  if (project.review?.status === 'approved') return 'ok'
+  if (project.journey?.blocked?.length) return 'warn'
+  return ''
+}
 
 onMounted(async () => {
+  const overviewPromise = requestJson<{ activities: ActivityItem[] }>('/api/cognitive/projections/governance-overview')
+  const projectsPromise = listFactoryWorkspaces()
   try {
-    const res = await requestJson<{ stats: Partial<GovStats>; activities: ActivityItem[] }>('/api/cognitive/projections/governance-overview')
+    const res = await overviewPromise
     if (res.state === BackendStateEnum.Ready && res.data) {
-      const s = res.data.stats
-      stats.value = { ...stats.value, ...s }
       activities.value = res.data.activities || []
     }
-  } catch { /* Gap: overview API not ready yet */ }
+  } catch { /* overview is allowed to degrade to explicit empty states */ }
+  try {
+    const projects = await projectsPromise
+    if (projects.state === BackendStateEnum.Ready && projects.data) {
+      factoryProjects.value = await Promise.all(projects.data.map(async workspace => {
+        const [journey, review, releases, runs, tasks] = await Promise.all([
+          getFactoryWorkspaceJourney(workspace.id),
+          getFactoryWorkspaceReview(workspace.id),
+          listFactoryWorkspaceReleases(workspace.id),
+          listFactoryWorkspaceRuns(workspace.id),
+          listFactoryWorkspaceBuildTasks(workspace.id)
+        ])
+        return {
+          workspace,
+          journey: journey.state === BackendStateEnum.Ready ? journey.data || undefined : undefined,
+          review: review.state === BackendStateEnum.Ready ? review.data || undefined : undefined,
+          releases: releases.state === BackendStateEnum.Ready && releases.data ? releases.data : [],
+          runs: runs.state === BackendStateEnum.Ready && runs.data ? runs.data : [],
+          buildTasks: tasks.state === BackendStateEnum.Ready && tasks.data ? tasks.data : []
+        }
+      }))
+    }
+  } catch { /* project context remains an explicit empty state */ }
+  factoryLoading.value = false
 })
 </script>
 
 <style lang="scss" scoped>
-.gov-home {
-  --ink: #2E2E2E;
-  --muted: #7F8C8D;
-  --paper: #FAF9F6;
-  --panel: #FFFFFF;
-  --line: #D8E1DC;
-  --graph: #B57A4E;
-  --gap: #E0944B;
-  --purple: #A89B8C;
-  --danger: #C76B5B;
-  padding: 24px 28px 60px;
-  color: var(--ink);
-}
+.cognitive-home { min-height: 100vh; padding: 16px var(--content-x, 24px) 52px; color: var(--ink); }
 
-.page-head { margin-bottom: 24px; }
-h1 { font-family: Georgia, serif; font-size: 28px; color: var(--graph); }
-.page-sub { font-size: 13px; color: var(--muted); margin-top: 4px; line-height: 1.6; max-width: 700px; }
+/* Thin page head: title + real summary + one primary action. No hero, no eyebrow. */
+.home-head { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.home-head-title { display: flex; align-items: baseline; gap: 12px; min-width: 0; }
+.home-head-title h1 { margin: 0; color: var(--ink); font-size: var(--fs-page-title, 16px); font-weight: var(--fw-bold, 700); letter-spacing: -0.01em; }
+.home-summary { color: var(--faint); font-size: var(--fs-meta, 11px); white-space: nowrap; }
+.home-primary { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 6px; background: var(--graph); color: #fff; font-size: var(--fs-meta, 11px); font-weight: var(--fw-semi, 650); text-decoration: none; white-space: nowrap; }
+.home-primary:hover { opacity: 0.92; }
 
-.metrics { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 28px; }
-.metric { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 14px; }
-.metric-num { font-family: Georgia, serif; font-size: 26px; font-weight: 700; margin-bottom: 2px;
-  &.blue { color: var(--graph); }
-  &.green { color: var(--graph); }
-  &.amber { color: var(--gap); }
-  &.purple { color: var(--purple); }
-  &.red { color: var(--danger); }
-}
-.metric-label { font-size: 11px; color: var(--muted); }
+.panel { border-top: 1px solid var(--line); }
+.panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px 0 8px; }
+.panel-heading h2 { margin: 0; color: var(--ink); font-size: var(--fs-section, 13px); font-weight: var(--fw-semi, 650); }
+.panel-count { padding: 2px 7px; border-radius: 4px; background: rgba(217, 119, 6, 0.12); color: var(--diff-pending); font-size: var(--fs-meta, 11px); font-weight: var(--fw-semi, 650); }
+.panel-link { color: var(--graph); font-size: var(--fs-meta, 11px); font-weight: var(--fw-semi, 650); text-decoration: none; }
+.panel-loading { padding: 20px 0; color: var(--faint); font-size: var(--fs-meta, 11px); }
+.panel-empty { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 14px 0 18px; }
+.panel-empty strong { color: var(--muted); font-size: var(--fs-body, 12.5px); font-weight: var(--fw-medium, 500); }
+.panel-empty small { color: var(--faint); font-size: var(--fs-meta, 11px); }
+.text-link { margin-top: 5px; color: var(--graph); font-size: var(--fs-meta, 11px); font-weight: var(--fw-semi, 650); text-decoration: none; }
 
-.sec-title { font-size: 13px; font-weight: 700; color: var(--muted); margin: 24px 0 12px; display: flex; align-items: center; gap: 8px;
-  &::after { content: ''; flex: 1; height: 1px; background: var(--line); }
-}
+/* The queue is the primary surface. */
+.queue-panel { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: 14px; }
+.queue-row { display: flex; align-items: center; gap: 10px; padding: var(--row-pad-y, 8px) 8px; border-top: 1px solid var(--line-soft); color: inherit; text-decoration: none; border-radius: 4px; }
+.queue-row:hover { background: var(--paper-2); }
+.queue-mark { display: grid; place-items: center; width: 22px; height: 22px; flex: 0 0 22px; border-radius: 5px; font-size: 11px; }
+.queue-mark.pending { background: rgba(217, 119, 6, 0.12); color: var(--diff-pending); }
+.queue-mark.modify { background: rgba(37, 99, 235, 0.1); color: var(--diff-modify); }
+.queue-mark.delete { background: rgba(220, 38, 38, 0.1); color: var(--diff-delete); }
+.queue-mark.neutral { background: var(--line-soft); color: var(--muted); }
+.queue-copy { min-width: 0; flex: 1; }
+.queue-copy strong, .queue-copy small { display: block; }
+.queue-copy strong { color: var(--ink); font-size: var(--fs-body, 12.5px); font-weight: var(--fw-semi, 650); }
+.queue-copy small { margin-top: 2px; overflow: hidden; color: var(--faint); font-size: var(--fs-meta, 11px); text-overflow: ellipsis; white-space: nowrap; }
+.row-arrow { color: var(--faint); font-size: 13px; }
 
-.domain-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 28px; }
-.domain-card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; transition: 0.15s;
-  &:hover { border-color: rgba(181, 122, 78, 0.4); }
-}
-.dc-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
-.dc-icon { width: 32px; height: 32px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0;
-  &.src { background: rgba(224, 148, 75, 0.12); color: #f59e0b; }
-  &.know { background: rgba(181, 122, 78, 0.12); color: var(--graph); }
-  &.field { background: rgba(168, 155, 140, 0.12); color: var(--purple); }
-}
-.dc-name { font-size: 15px; font-weight: 700; }
-.dc-desc { font-size: 11px; color: var(--muted); line-height: 1.6; margin-bottom: 12px; }
-.dc-stats { display: flex; gap: 14px; font-size: 11px; color: var(--muted);
-  b { color: var(--ink); font-size: 14px; display: block; }
-}
-.dc-links { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; }
-.dc-link { font-size: 11px; padding: 4px 10px; border-radius: 6px; background: rgba(181, 122, 78, 0.08); border: 1px solid rgba(181, 122, 78, 0.2); color: var(--graph); text-decoration: none; font-weight: 600; transition: 0.12s;
-  &:hover { background: rgba(181, 122, 78, 0.16); }
-}
+.home-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 18px; }
+.list-row { display: flex; align-items: center; gap: 10px; padding: var(--row-pad-y, 8px) 8px; border-top: 1px solid var(--line-soft); color: inherit; text-decoration: none; border-radius: 4px; }
+.list-row:first-of-type { border-top: 0; }
+.list-row:hover { background: var(--paper-2); }
+.list-row-copy { min-width: 0; flex: 1; }
+.list-row-copy strong, .list-row-copy small { display: block; }
+.list-row-copy strong { color: var(--ink); font-size: var(--fs-body, 12.5px); font-weight: var(--fw-semi, 650); }
+.list-row-copy small { margin-top: 2px; color: var(--faint); font-size: var(--fs-meta, 11px); }
+.row-status { flex: 0 0 auto; padding: 2px 7px; border-radius: 4px; background: var(--line-soft); color: var(--muted); font-size: var(--fs-meta, 11px); font-weight: var(--fw-medium, 500); }
+.row-status.ok { background: rgba(22, 163, 74, 0.1); color: var(--diff-add); }
+.row-status.warn { background: rgba(217, 119, 6, 0.12); color: var(--diff-pending); }
 
-.mp-card { text-decoration: none; display: flex; align-items: center; gap: 16px; max-width: 520px; margin-bottom: 28px; }
-.mp-icon { width: 40px; height: 40px; font-size: 20px; }
-.mp-body { flex: 1; }
-.mp-desc { margin: 4px 0 0; }
-.mp-arrow { font-size: 20px; color: var(--muted); }
+.activity-list { display: flex; flex-direction: column; }
+.activity-row { display: flex; align-items: center; gap: 10px; padding: var(--row-pad-y, 8px) 8px; border-top: 1px solid var(--line-soft); font-size: var(--fs-body, 12.5px); }
+.activity-row:first-child { border-top: 0; }
+.activity-time { flex: 0 0 44px; color: var(--faint); font-size: var(--fs-meta, 11px); }
+.activity-message { min-width: 0; flex: 1; overflow: hidden; color: var(--muted); text-overflow: ellipsis; white-space: nowrap; }
+.activity-message b { margin-right: 5px; color: var(--ink); font-weight: var(--fw-semi, 650); }
+.activity-tag { flex: 0 0 auto; padding: 2px 6px; border-radius: 4px; background: var(--line-soft); color: var(--muted); font-size: var(--fs-meta, 11px); font-weight: var(--fw-medium, 500); }
+.activity-tag.conflict { background: rgba(217, 119, 6, 0.12); color: var(--diff-pending); }
 
-.feed { display: grid; gap: 8px; }
-.feed-item { display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; font-size: 12px; }
-.feed-time { color: var(--muted); min-width: 56px; font-size: 11px; }
-.feed-actor { color: var(--graph); min-width: 60px; font-weight: 600; }
-.feed-msg { color: var(--muted); flex: 1; }
-.feed-tag { padding: 2px 8px; border-radius: 99px; font-size: 10px; font-weight: 700;
-  &.ingest { background: rgba(181, 122, 78, 0.12); color: var(--graph); }
-  &.conflict { background: rgba(224, 148, 75, 0.12); color: var(--gap); }
-  &.model { background: rgba(181, 122, 78, 0.12); color: var(--graph); }
-  &.govern { background: rgba(168, 155, 140, 0.12); color: var(--purple); }
+@media (max-width: 900px) {
+  .home-columns { grid-template-columns: 1fr; gap: 8px; }
 }
-.feed-empty { font-size: 12px; color: var(--muted); padding: 16px 0; }
-
-.actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 24px; }
-.act-btn { padding: 9px 16px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); font-size: 12px; font-weight: 600; cursor: pointer; text-decoration: none; transition: 0.12s;
-  &:hover { border-color: var(--graph); background: rgba(181, 122, 78, 0.08); }
-  &.primary { background: var(--graph); border-color: var(--graph); color: #fff;
-    &:hover { opacity: 0.9; }
-  }
+@media (max-width: 720px) {
+  .cognitive-home { padding: 14px 16px 38px; }
+  .home-head { align-items: flex-start; flex-direction: column; gap: 10px; }
+  .home-summary { white-space: normal; }
 }
-
-@media (max-width: 1100px) { .metrics { grid-template-columns: repeat(3, 1fr); } .domain-grid { grid-template-columns: 1fr; } }
 </style>

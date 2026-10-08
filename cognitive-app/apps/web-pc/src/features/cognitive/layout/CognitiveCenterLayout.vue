@@ -16,6 +16,15 @@
           <span class="product-caret" aria-hidden="true">⌃</span>
         </button>
 
+        <button
+          class="sidebar-collapse"
+          type="button"
+          :title="navCollapsed ? t('cognitive.nav.shell.expandNav') : t('cognitive.nav.shell.collapseNav')"
+          :aria-label="navCollapsed ? t('cognitive.nav.shell.expandNav') : t('cognitive.nav.shell.collapseNav')"
+          @click="toggleNavigation">
+          <span aria-hidden="true">‹</span>
+        </button>
+
         <Transition name="product-menu">
           <section
             v-if="productMenuOpen"
@@ -46,14 +55,9 @@
       <CognitiveNav :collapsed="navCollapsed" />
 
       <footer class="sidebar-footer">
-        <label class="scale-control" :title="t('cognitive.nav.shell.scaleHint')">
-          <span>{{ t('cognitive.nav.shell.uiScale') }}</span>
-          <select :value="uiScale" :aria-label="t('cognitive.nav.shell.uiScale')" @change="changeScale">
-            <option v-for="option in scaleOptions" :key="option" :value="option">
-              {{ Math.round(option * 100) }}%
-            </option>
-          </select>
-        </label>
+        <button class="utility-icon theme-control" type="button" :title="isDark ? '切换到日间模式' : '切换到夜间模式'" :aria-label="isDark ? '切换到日间模式' : '切换到夜间模式'" @click="toggleDark()">
+          <span aria-hidden="true">{{ isDark ? '☀' : '☾' }}</span>
+        </button>
         <button
           class="collapse-control"
           type="button"
@@ -75,26 +79,25 @@
 
 <script setup lang="ts">
 import { t } from '@dintal/i18n'
+import { useTheme } from '@dintal/design-system'
 import { onClickOutside, onKeyStroke } from '@vueuse/core'
 import { NConfigProvider } from 'naive-ui'
-import { onMounted, ref, watch } from 'vue'
+import { ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import CognitiveNav from '../components/CognitiveNav.vue'
 
 const NAV_COLLAPSE_STORAGE_KEY = 'dintal-global-nav-collapsed'
-const UI_SCALE_STORAGE_KEY = 'dintal-ui-scale-v1'
-const scaleOptions = [0.7, 0.8, 0.9, 1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2]
 
 const route = useRoute()
+const { isDark, toggleDark } = useTheme()
 const sidebarRef = ref<HTMLElement | null>(null)
 const productMenuOpen = ref(false)
 const navCollapsed = ref(readCollapsedState())
-const uiScale = ref(readScale())
 
 onClickOutside(sidebarRef, closeProductMenu)
 onKeyStroke('Escape', closeProductMenu)
 watch(() => route.fullPath, closeProductMenu)
-onMounted(applyScale)
+watch(isDark, syncThemeAttribute, { immediate: true })
 
 function readCollapsedState(): boolean {
   try {
@@ -104,17 +107,13 @@ function readCollapsedState(): boolean {
   }
 }
 
-function readScale(): number {
-  try {
-    const stored = Number(window.localStorage.getItem(UI_SCALE_STORAGE_KEY))
-    return scaleOptions.includes(stored) ? stored : 1
-  } catch {
-    return 1
-  }
-}
-
 function closeProductMenu(): void {
   productMenuOpen.value = false
+}
+
+function syncThemeAttribute(dark: boolean): void {
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+  document.documentElement.classList.toggle('dark', dark)
 }
 
 function toggleNavigation(): void {
@@ -127,66 +126,54 @@ function toggleNavigation(): void {
   }
 }
 
-function changeScale(event: Event): void {
-  const nextScale = Number((event.target as HTMLSelectElement).value)
-  if (!scaleOptions.includes(nextScale)) return
-  uiScale.value = nextScale
-  applyScale()
-}
-
-function applyScale(): void {
-  const scale = uiScale.value
-  document.documentElement.style.setProperty('zoom', String(scale))
-  document.documentElement.style.setProperty('--cognitive-ui-scale', String(scale))
-  document.documentElement.style.setProperty('--cognitive-viewport-height', `${100 / scale}vh`)
-  try {
-    window.localStorage.setItem(UI_SCALE_STORAGE_KEY, String(scale))
-  } catch {
-    // Scaling remains active even when persistence is unavailable.
-  }
-}
 </script>
 
 <style lang="scss" scoped>
 .cognitive-center-layout {
   position: relative;
-  min-height: var(--cognitive-viewport-height, 100vh);
+  min-height: 100vh;
   --cognitive-nav-expanded: 176px;
   --cognitive-nav-collapsed: 58px;
   --cognitive-sidebar-width: var(--cognitive-nav-expanded);
   --sidebar-label-opacity: 1;
-  --ink: #302b27;
-  --muted: #716a63;
-  --faint: #999087;
-  --paper: #f5f1eb;
-  --paper-2: #faf8f5;
+  --ink: #111827;
+  --muted: #6b7280;
+  --faint: #9ca3af;
+  --paper: #f3f4f6;
+  --paper-2: #f9fafb;
   --panel: #ffffff;
-  --line: #e2dbd3;
-  --line-soft: #eee8e1;
-  --grid: rgba(173, 116, 72, 0.045);
-  --graph: #ad7448;
-  --source: #58788d;
-  --good: #5d7965;
-  --gap: #ad7448;
-  --missing: #8a847c;
-  --danger: #af6258;
+  --line: #e5e7eb;
+  --line-soft: #f3f4f6;
+  --grid: rgba(37, 99, 235, 0.04);
+  --graph: #2563eb;
+  --blue: #2563eb;
+  --green: #16a34a;
+  --amber: #d97706;
+  --accent-soft: #eff6ff;
+  --source: #2563eb;
+  --good: #16a34a;
+  --gap: #d97706;
+  --missing: #9ca3af;
+  --danger: #dc2626;
+  --diff-add: #16a34a;
+  --diff-modify: #2563eb;
+  --diff-delete: #dc2626;
+  --diff-pending: #d97706;
+  /* Density scale: quiet headings, readable body, tight rows. */
+  --fs-page-title: 16px;
+  --fs-section: 13px;
+  --fs-body: 12.5px;
+  --fs-meta: 11px;
+  --fw-bold: 700;
+  --fw-semi: 650;
+  --fw-medium: 500;
+  --content-x: clamp(16px, 3vw, 28px);
+  --row-pad-y: 8px;
+  --card-pad: 12px 14px;
   color: var(--ink);
-  background:
-    radial-gradient(circle at 92% 0, rgba(173, 116, 72, 0.09), transparent 30%),
-    #f5f1eb;
+  background: var(--paper);
   overflow-x: hidden;
 
-  &::before {
-    position: fixed;
-    inset: 0;
-    background-image:
-      linear-gradient(var(--grid) 1px, transparent 1px),
-      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-    background-size: 30px 30px;
-    mask-image: radial-gradient(ellipse at center, black 0%, transparent 82%);
-    pointer-events: none;
-    content: '';
-  }
 }
 
 .cognitive-center-layout.nav-collapsed {
@@ -202,9 +189,9 @@ function applyScale(): void {
   grid-template-rows: auto minmax(0, 1fr) auto;
   width: var(--cognitive-sidebar-width);
   overflow: visible;
-  border-right: 1px solid #ded7cf;
-  background: rgba(248, 246, 242, 0.98);
-  box-shadow: 7px 0 25px rgba(55, 42, 31, 0.055);
+  border-right: 1px solid var(--line);
+  background: var(--panel);
+  box-shadow: 7px 0 25px rgba(55, 42, 31, 0.035);
   backdrop-filter: blur(18px);
   transition: width 180ms ease;
 }
@@ -213,7 +200,33 @@ function applyScale(): void {
   position: relative;
   height: 58px;
   padding: 7px 8px;
-  border-bottom: 1px solid #e5ded6;
+  border-bottom: 1px solid var(--line);
+}
+
+.sidebar-collapse {
+  position: absolute;
+  top: 20px;
+  right: 7px;
+  z-index: 2;
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--faint);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.sidebar-collapse:hover,
+.sidebar-collapse:focus-visible {
+  outline: 0;
+  background: var(--paper-2);
+  color: var(--graph);
 }
 
 .product-trigger {
@@ -233,12 +246,12 @@ function applyScale(): void {
 
   &:hover,
   &[aria-expanded='true'] {
-    border-color: #e3d4c7;
+    border-color: var(--line);
     background: #fff;
   }
 
   &:focus-visible {
-    outline: 2px solid rgba(173, 116, 72, 0.44);
+    outline: 2px solid rgba(37, 99, 235, 0.35);
     outline-offset: 1px;
   }
 }
@@ -250,9 +263,9 @@ function applyScale(): void {
   place-items: center;
   flex: 0 0 30px;
   border-radius: 8px;
-  background: #b57a4e;
+  background: var(--graph);
   color: #fff;
-  box-shadow: 0 4px 12px rgba(181, 122, 78, 0.18);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.18);
   font-family: Georgia, 'Songti SC', serif;
   font-size: 15px;
   font-weight: 700;
@@ -268,7 +281,7 @@ function applyScale(): void {
   transition: opacity 140ms ease;
 
   strong {
-    color: #302b27;
+    color: var(--ink);
     font-size: 12px;
     font-weight: 850;
     white-space: nowrap;
@@ -276,7 +289,7 @@ function applyScale(): void {
 
   small {
     margin-top: 4px;
-    color: #968f86;
+    color: var(--faint);
     font-size: 7px;
     font-weight: 750;
     letter-spacing: 0.08em;
@@ -287,7 +300,7 @@ function applyScale(): void {
 
 .product-caret {
   margin-left: auto;
-  color: #968f86;
+  color: var(--faint);
   font-size: 10px;
   transition: transform 150ms ease, opacity 140ms ease;
 }
@@ -303,17 +316,17 @@ function applyScale(): void {
   z-index: 1200;
   width: 318px;
   padding: 9px;
-  border: 1px solid #ded5cc;
+  border: 1px solid var(--line);
   border-radius: 15px;
-  background: #fff;
-  box-shadow: 0 14px 55px rgba(48, 37, 27, 0.2);
+  background: var(--panel);
+  box-shadow: 0 14px 55px rgba(17, 24, 39, 0.14);
   transition: left 180ms ease;
 }
 
 .product-menu-title {
   display: block;
   padding: 5px 7px 8px;
-  color: #968f86;
+  color: var(--faint);
   font-size: 9px;
   font-weight: 900;
   letter-spacing: 0.09em;
@@ -328,20 +341,20 @@ function applyScale(): void {
   padding: 9px;
   border: 1px solid transparent;
   border-radius: 11px;
-  color: #655f58;
+  color: var(--muted);
   text-decoration: none;
   transition: border-color 140ms ease, background 140ms ease;
 
   &:hover,
   &:focus-visible {
-    border-color: #e8ded5;
+    border-color: var(--line);
     outline: none;
-    background: #faf7f3;
+    background: var(--paper-2);
   }
 
   strong {
     display: block;
-    color: #332f2b;
+    color: var(--ink);
     font-size: 11px;
     font-weight: 850;
   }
@@ -349,13 +362,13 @@ function applyScale(): void {
   small {
     display: block;
     margin-top: 3px;
-    color: #938b83;
+    color: var(--faint);
     font-size: 8px;
     line-height: 1.35;
   }
 
   i {
-    color: #aa8261;
+    color: var(--graph);
     font-size: 11px;
     font-style: normal;
   }
@@ -367,8 +380,8 @@ function applyScale(): void {
   display: grid;
   place-items: center;
   border-radius: 9px;
-  background: #f2ede7;
-  color: #9b6a43;
+  background: var(--paper-2);
+  color: var(--graph);
   font-size: 12px;
   font-weight: 850;
 }
@@ -379,35 +392,58 @@ function applyScale(): void {
   align-items: stretch;
   gap: 3px;
   padding: 6px 7px;
-  border-top: 1px solid #e2dbd3;
+  border-top: 1px solid var(--line);
 }
 
-.scale-control {
+.theme-control {
   width: 100%;
   height: 32px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 5px;
-  padding: 0 8px;
-  border: 1px solid #e2dbd3;
+  gap: 9px;
+  padding: 0 10px;
+  border: 0;
   border-radius: 7px;
-  background: #fff;
-  color: #8a8178;
-  font-size: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 9px;
   font-weight: 850;
-  white-space: nowrap;
+  text-align: left;
+  cursor: pointer;
+}
 
-  select {
-    width: 54px;
-    border: 0;
-    outline: 0;
-    background: transparent;
-    color: #5f5953;
-    font: inherit;
-    font-weight: 900;
-    cursor: pointer;
-  }
+.theme-control:hover,
+.theme-control:focus-visible {
+  outline: 0;
+  background: var(--paper-2);
+  color: var(--graph);
+}
+
+.theme-control span {
+  width: 15px;
+  text-align: center;
+  font-size: 13px;
+}
+
+.utility-icon {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--faint);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.utility-icon:hover,
+.utility-icon:focus-visible {
+  outline: 0;
+  background: var(--paper-2);
+  color: var(--graph);
 }
 
 .collapse-control {
@@ -420,7 +456,7 @@ function applyScale(): void {
   border: 0;
   border-radius: 7px;
   background: transparent;
-  color: #817970;
+  color: #6B7280;
   font-size: 9px;
   font-weight: 900;
   cursor: pointer;
@@ -428,8 +464,8 @@ function applyScale(): void {
   &:hover,
   &:focus-visible {
     outline: none;
-    background: #fff;
-    color: #8e5934;
+    background: var(--paper-2);
+    color: var(--graph);
   }
 
   span {
@@ -449,7 +485,8 @@ function applyScale(): void {
 
   .brand-copy,
   .product-caret,
-  .scale-control,
+  .sidebar-collapse,
+  .theme-control b,
   .collapse-control b {
     display: none;
   }
@@ -466,13 +503,23 @@ function applyScale(): void {
       transform: rotate(180deg);
     }
   }
+
+  .theme-control {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .theme-control span {
+    font-size: 14px;
+  }
+
 }
 
 .cognitive-main {
   position: relative;
   z-index: 1;
   min-width: 0;
-  min-height: var(--cognitive-viewport-height, 100vh);
+  min-height: 100vh;
   margin-left: var(--cognitive-sidebar-width);
   background: transparent;
   transition: margin-left 180ms ease;
@@ -493,6 +540,135 @@ function applyScale(): void {
   transform: translateX(-6px) scale(0.985);
 }
 
+// Keep page introductions useful without letting them push the working surface
+// below the fold. These are intentionally limited to the shared hero patterns;
+// detail cards and data tables keep their own spacing.
+:global(.cognitive-main .page-hero) {
+  padding: 18px 22px !important;
+}
+
+:global(.cognitive-main .page-hero h1) {
+  margin: 5px 0 5px !important;
+  font-size: 28px !important;
+  line-height: 1.15 !important;
+}
+
+:global(.cognitive-main .page-hero p) {
+  font-size: 11px !important;
+  line-height: 1.5 !important;
+}
+
+// The work surface is organised by whitespace and dividers. Rounded boxes are
+// reserved for actual inputs, dialogs and destructive confirmations.
+:global(.cognitive-main .page-hero),
+:global(.cognitive-main .page-head),
+:global(.cognitive-main .page-header),
+:global(.cognitive-main .wb-header),
+:global(.cognitive-main .runtime-hero) {
+  padding: 4px 0 16px !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+:global(.cognitive-main .journey-card),
+:global(.cognitive-main .workspace-panel),
+:global(.cognitive-main .workspace-row),
+:global(.cognitive-main .context-panel),
+:global(.cognitive-main .panel-card),
+:global(.cognitive-main .catalog-toolbar),
+:global(.cognitive-main .stats),
+:global(.cognitive-main .wb-context),
+:global(.cognitive-main .wb-segments) {
+  border: 0 !important;
+  border-top: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+:global(.cognitive-main .journey-list),
+:global(.cognitive-main .workspace-list) {
+  gap: 0 !important;
+}
+
+:global(.cognitive-main .journey-card),
+:global(.cognitive-main .workspace-row) {
+  border-bottom: 1px solid var(--line-soft) !important;
+}
+
+:global(.cognitive-main .runtime-hero) {
+  padding: 16px 18px !important;
+}
+
+:global(.cognitive-main .runtime-hero h2) {
+  margin: 4px 0 3px !important;
+  font-size: 20px !important;
+}
+
+:global(.cognitive-main .runtime-hero p) {
+  font-size: 10px !important;
+}
+
+:global(.cognitive-main .page-head),
+:global(.cognitive-main .page-header) {
+  margin-bottom: 12px !important;
+}
+
+:global(.cognitive-main .page-head h1),
+:global(.cognitive-main .page-header h1) {
+  margin-top: 3px !important;
+  margin-bottom: 4px !important;
+  font-size: 25px !important;
+  line-height: 1.2 !important;
+}
+
+:global(.cognitive-main .page-head p),
+:global(.cognitive-main .page-header p) {
+  font-size: 11px !important;
+  line-height: 1.5 !important;
+}
+
+// Summary numbers read as one information rail, rather than a grid of cards.
+:global(.cognitive-main .summary-grid) {
+  gap: 0 !important;
+  border-top: 1px solid var(--line) !important;
+  border-bottom: 1px solid var(--line) !important;
+}
+
+:global(.cognitive-main .summary-grid article) {
+  border: 0 !important;
+  border-right: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+:global(.cognitive-main .summary-grid article:last-child) {
+  border-right: 0 !important;
+}
+
+// Settings are a list of controls; the row divider carries enough structure.
+:global(.cognitive-main .settings-grid) {
+  gap: 0 !important;
+  border-top: 1px solid var(--line) !important;
+  border-bottom: 1px solid var(--line) !important;
+}
+
+:global(.cognitive-main .setting-card) {
+  border: 0 !important;
+  border-bottom: 1px solid var(--line-soft) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+:global(.cognitive-main .setting-card:nth-last-child(-n + 2)) {
+  border-bottom: 0 !important;
+}
+
 @media (max-width: 760px) {
   .cognitive-center-layout {
     --cognitive-sidebar-width: var(--cognitive-nav-collapsed);
@@ -510,7 +686,7 @@ function applyScale(): void {
 
   .brand-copy,
   .product-caret,
-  .scale-control,
+  .theme-control b,
   .collapse-control b {
     display: none;
   }
@@ -539,5 +715,130 @@ function applyScale(): void {
   .product-menu-leave-active {
     transition: none;
   }
+}
+</style>
+
+<!-- Dark theme overrides stay unscoped: html[data-theme] plus cross-component rules
+     (CognitiveNav, router-view pages) cannot be expressed from a scoped block. -->
+<style lang="scss">
+html[data-theme='dark'] .cognitive-center-layout {
+  --ink: #f9fafb;
+  --muted: #9ca3af;
+  --faint: #9ca3af;
+  --paper: #111827;
+  --paper-2: #273244;
+  --panel: #1f2937;
+  --line: #374151;
+  --line-soft: #273244;
+  --graph: #3b82f6;
+  --blue: #3b82f6;
+  --green: #4ade80;
+  --amber: #f59e0b;
+  --accent-soft: #1e3a5f;
+  --source: #60a5fa;
+  --good: #4ade80;
+  --gap: #f59e0b;
+  --danger: #f87171;
+  --diff-add: #4ade80;
+  --diff-modify: #60a5fa;
+  --diff-delete: #f87171;
+  --diff-pending: #f59e0b;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+html[data-theme='dark'] .cognitive-sidebar {
+  border-color: #374151;
+  background: #1f2937;
+  box-shadow: 7px 0 25px rgba(0, 0, 0, 0.16);
+}
+
+html[data-theme='dark'] .cognitive-sidebar,
+html[data-theme='dark'] .cognitive-main {
+  color: #f9fafb;
+}
+
+html[data-theme='dark'] .brand-copy strong,
+html[data-theme='dark'] .nav-domain-link,
+html[data-theme='dark'] .nav-project-link,
+html[data-theme='dark'] .theme-control,
+html[data-theme='dark'] .collapse-control {
+  color: #9ca3af;
+}
+
+html[data-theme='dark'] .nav-domain-link.active,
+html[data-theme='dark'] .nav-project-link.active {
+  background: #273244;
+  color: #3b82f6;
+}
+
+html[data-theme='dark'] .nav-domain-link:hover,
+html[data-theme='dark'] .nav-project-link:hover,
+html[data-theme='dark'] .theme-control:hover,
+html[data-theme='dark'] .collapse-control:hover {
+  background: #273244;
+  color: #3b82f6;
+}
+
+html[data-theme='dark'] .product-menu,
+html[data-theme='dark'] .product-option,
+html[data-theme='dark'] .product-option strong {
+  background: #1f2937;
+  color: #f9fafb;
+}
+
+html[data-theme='dark'] .sidebar-brand,
+html[data-theme='dark'] .sidebar-footer {
+  border-color: #374151;
+}
+
+html[data-theme='dark'] .cognitive-main .projects-page,
+html[data-theme='dark'] .cognitive-main .cognitive-home,
+html[data-theme='dark'] .cognitive-main .factory-workbench,
+html[data-theme='dark'] .cognitive-main .enterprise-library {
+  color: #f9fafb;
+}
+
+html[data-theme='dark'] .cognitive-main .project-card,
+html[data-theme='dark'] .cognitive-main .panel,
+html[data-theme='dark'] .cognitive-main .panel-card,
+html[data-theme='dark'] .cognitive-main .candidate-panel,
+html[data-theme='dark'] .cognitive-main .control-card,
+html[data-theme='dark'] .cognitive-main .workspace-panel,
+html[data-theme='dark'] .cognitive-main .workspace-row {
+  border-color: #374151 !important;
+  background: #1f2937 !important;
+  box-shadow: none !important;
+}
+
+html[data-theme='dark'] .cognitive-main input,
+html[data-theme='dark'] .cognitive-main textarea,
+html[data-theme='dark'] .cognitive-main select {
+  border-color: #4b5563 !important;
+  background: #111827 !important;
+  color: #f9fafb !important;
+}
+
+html[data-theme='dark'] .cognitive-main .projects-page h1,
+html[data-theme='dark'] .cognitive-main .projects-page h2,
+html[data-theme='dark'] .cognitive-main .projects-page b,
+html[data-theme='dark'] .cognitive-main .projects-page strong {
+  color: #f9fafb !important;
+}
+
+html[data-theme='dark'] .cognitive-main .projects-page p,
+html[data-theme='dark'] .cognitive-main .projects-page small,
+html[data-theme='dark'] .cognitive-main .page-hint,
+html[data-theme='dark'] .cognitive-main .project-meta {
+  color: #9ca3af !important;
+}
+
+html[data-theme='dark'] .cognitive-main .project-mark {
+  background: #273244 !important;
+  color: #3b82f6 !important;
+}
+
+html[data-theme='dark'] .cognitive-main .project-card-foot {
+  border-color: #3d3935 !important;
 }
 </style>
