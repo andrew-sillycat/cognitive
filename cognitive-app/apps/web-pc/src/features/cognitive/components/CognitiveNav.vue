@@ -166,10 +166,10 @@ const navigationGroups = computed<NavigationGroup[]>(() => [
       {
         key: 'market', icon: '▦', label: '资产市场',
         description: '外部提供商资产目录:浏览、导入、升级。导入前对企业一律未验证。',
-        to: { name: 'CognitiveEnterpriseOntologyLibrary' },
-        routeNames: ['CognitiveEnterpriseOntologyLibrary', 'CognitiveModelPackLoading'],
+        to: { name: 'CognitiveAssetMarket' },
+        routeNames: ['CognitiveAssetMarket', 'CognitiveModelPackLoading', 'CognitiveEnterpriseOntologyLibrary'],
         children: [
-          { key: 'catalog', label: '资产目录', to: { name: 'CognitiveEnterpriseOntologyLibrary' }, routeNames: ['CognitiveEnterpriseOntologyLibrary'] },
+          { key: 'catalog', label: '资产目录', to: { name: 'CognitiveAssetMarket' }, routeNames: ['CognitiveAssetMarket'] },
           { key: 'modelpacks', label: '模型包', to: { name: 'CognitiveModelPackLoading' }, routeNames: ['CognitiveModelPackLoading'] }
         ]
       }

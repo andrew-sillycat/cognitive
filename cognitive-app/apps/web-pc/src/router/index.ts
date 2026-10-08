@@ -1,4 +1,23 @@
-import { createRouter, createWebHashHistory, type RouteRecordRaw } from 'vue-router'
+import { createRouter, createWebHashHistory, type LocationQuery, type RouteRecordRaw } from 'vue-router'
+
+/**
+ * Legacy supply-axis routes (access/schedule/governance) redirect into the unified
+ * data-source workbench. Preserve the incoming query and normalise the datasource anchor
+ * (src ↔ datasource_id) so the three segments keep a shared datasource_id context.
+ */
+function mergeWorkbenchQuery(to: { query: LocationQuery }, seg: 'connect' | 'schedule' | 'profile'): Record<string, string> {
+  const query: Record<string, string> = {}
+  for (const [key, value] of Object.entries(to.query)) {
+    if (typeof value === 'string') query[key] = value
+  }
+  const anchor = query.datasource_id || query.src
+  if (anchor) {
+    query.datasource_id = anchor
+    query.src = anchor
+  }
+  query.seg = seg
+  return query
+}
 
 const routes: RouteRecordRaw[] = [
   {
@@ -19,9 +38,59 @@ const routes: RouteRecordRaw[] = [
         component: () => import('@/features/cognitive/views/CognitiveHomeView.vue')
       },
       {
+        path: 'projects',
+        name: 'CognitiveProjects',
+        component: () => import('@/features/cognitive/views/FactoryProjectsView.vue')
+      },
+      {
+        path: 'research',
+        name: 'CognitiveResearch',
+        component: () => import('@/features/cognitive/views/ResearchManagementView.vue')
+      },
+      {
+        path: 'settings',
+        name: 'CognitiveFactorySettings',
+        component: () => import('@/features/cognitive/views/FactorySettingsView.vue')
+      },
+      {
+        path: 'validation',
+        name: 'CognitiveValidationCenter',
+        component: () => import('@/features/cognitive/views/ValidationCenterView.vue')
+      },
+      {
+        path: 'runtime',
+        name: 'CognitiveRuntimeCenter',
+        redirect: (to) => ({ name: 'CognitiveFactoryWorkbench', query: to.query })
+      },
+      {
+        path: 'enterprise-library',
+        name: 'CognitiveEnterpriseOntologyLibrary',
+        component: () => import('@/features/cognitive/views/EnterpriseOntologyLibraryView.vue')
+      },
+      {
+        path: 'market',
+        name: 'CognitiveAssetMarket',
+        component: () => import('@/features/cognitive/views/MarketCatalogView.vue')
+      },
+      {
         path: 'glossary',
         name: 'CognitiveGlossary',
         component: () => import('@/features/cognitive/views/GlossaryView.vue')
+      },
+      {
+        path: 'ontology/ai-design',
+        name: 'CognitiveOntologyAiDesign',
+        component: () => import('@/features/cognitive/views/OntologyAiDesignView.vue')
+      },
+      {
+        path: 'ontology/definitions',
+        name: 'CognitiveOntologyDefinitionLibrary',
+        component: () => import('@/features/cognitive/views/OntologyDefinitionLibraryView.vue')
+      },
+      {
+        path: 'ontology/journeys',
+        name: 'CognitiveJourneyDefinitions',
+        component: () => import('@/features/cognitive/views/JourneyDefinitionCatalogView.vue')
       },
       {
         path: 'data-standards',
@@ -54,24 +123,33 @@ const routes: RouteRecordRaw[] = [
         component: () => import('@/features/cognitive/views/ResourceCatalogView.vue')
       },
       {
+        // BR-PRD 4→2: 供给轴统一入口，三段（接入/调度/画像）合一。
+        path: 'data-source-workbench',
+        name: 'CognitiveDataSourceWorkbench',
+        component: () => import('@/features/cognitive/views/DataSourceWorkbenchView.vue')
+      },
+      {
+        // 兼容旧「数据源接入」路由 → 工作台接入段（AC-N3）。
         path: 'data-source-access',
         name: 'CognitiveDataSourceAccess',
-        component: () => import('@/features/cognitive/views/MetamodelBaseView.vue')
+        redirect: (to) => ({ name: 'CognitiveDataSourceWorkbench', query: mergeWorkbenchQuery(to, 'connect') })
       },
       {
         path: 'metamodel',
         name: 'CognitiveMetamodel',
-        redirect: { name: 'CognitiveDataSourceAccess' }
+        redirect: { name: 'CognitiveDataSourceWorkbench' }
       },
       {
+        // 兼容旧「采集调度」路由 → 工作台调度段（AC-N3）。
         path: 'collection-schedule',
         name: 'CognitiveCollectionSchedule',
-        component: () => import('@/features/cognitive/views/CollectionScheduleView.vue')
+        redirect: (to) => ({ name: 'CognitiveDataSourceWorkbench', query: mergeWorkbenchQuery(to, 'schedule') })
       },
       {
+        // 兼容旧「数据目录/元数据画像」路由 → 工作台画像段（AC-N2 / AC-N3）。
         path: 'meta-governance',
         name: 'CognitiveMetaGovernance',
-        component: () => import('@/features/cognitive/views/MetaGovernanceView.vue')
+        redirect: (to) => ({ name: 'CognitiveDataSourceWorkbench', query: mergeWorkbenchQuery(to, 'profile') })
       },
       {
         path: 'model-pack-loading',
@@ -94,9 +172,20 @@ const routes: RouteRecordRaw[] = [
         component: () => import('@/features/cognitive/views/AiWorkbenchView.vue')
       },
       {
+        path: 'factory',
+        name: 'CognitiveFactoryWorkbench',
+        component: () => import('@/features/cognitive/views/FactoryWorkbenchView.vue')
+      },
+      {
+        path: 'delivery',
+        name: 'CognitiveDeliveryManagement',
+        component: () => import('@/features/cognitive/views/FactoryWorkbenchView.vue')
+      },
+      {
         path: 'capability-orchestration',
         name: 'CognitiveCapabilityOrchestration',
-        component: () => import('@/features/cognitive/views/CapabilityOrchestrationView.vue')
+        // 兼容旧入口：Capability / Orchestration 已从目标元模型移除，统一进入 Journey 定义目录。
+        redirect: { name: 'CognitiveJourneyDefinitions' }
       },
       {
         path: 'knowledge-into-graph',

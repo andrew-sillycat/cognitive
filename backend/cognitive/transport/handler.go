@@ -1,0 +1,180 @@
+// Package transport 是认知中心 业务版图工作台 的 HTTP 适配层。
+//
+// 它把 cognitive 服务层(纯函数 + store 接口)投影成 /api/cognitive/... 路由,
+// 只做路由分发 + JSON 编解码,不持有任何业务逻辑。导出 NewHandler(Deps) 供任意
+// 宿主装配:开发期前端 dev 经 vite proxy 代理到挂载本 Handler 的进程,终态由
+// DinTalClaw 运行时 mux.Handle 挂载,harvest 自身不自起独立 HTTP 进程。
+//
+// 注意:页面 serving 与 db ping 等健康检查是宿主关切,不在本包。
+package transport
+
+import (
+	"net/http"
+
+	"dintal.io/harvest/cognitive"
+	datasupplyports "dintal.io/harvest/cognitive/datasupply/ports"
+)
+
+// Deps 装配 HTTP 处理所需的服务层依赖。由宿主构造后传入 NewHandler。
+type Deps struct {
+	Skeleton           *cognitive.SkeletonService
+	Instance           *cognitive.InstanceService
+	Twin               *cognitive.TwinService
+	Analysis           cognitive.AnalysisEngine
+	Ask                *cognitive.AskService
+	Mapping            *cognitive.MappingService
+	SourceSupply       *cognitive.SourceSupplyService
+	MetaModel          *cognitive.MetaModelService
+	BusinessMap        *cognitive.BusinessMapService
+	EntityWorkbench    *cognitive.EntityWorkbenchService
+	DataSource         *cognitive.DataSourceService
+	InstanceGraph      *cognitive.InstanceGraphService
+	DataSupply         *cognitive.DataSupplyService
+	DatasetRepo        datasupplyports.IDatasetRepository
+	BusinessResource   *cognitive.BusinessResourceService
+	SourceGlossary     *cognitive.SourceGlossaryService
+	Asset              *cognitive.AssetService
+	CapEngine          *cognitive.CapabilityEngine
+	CapRuntime         *cognitive.CapabilityRuntime
+	AIFoundation       *cognitive.AIFoundationService
+	GraphTraverse      *cognitive.GraphTraverseService
+	Vocabulary         *cognitive.VocabularyService
+	ObjectGateway      *cognitive.ObjectGateway
+	InstanceTimeline   *cognitive.InstanceTimelineService
+	LogicList          *cognitive.LogicListService
+	LogicDryRun        *cognitive.LogicDryRunService
+	RuleShelf          *cognitive.RuleShelfService
+	CapabilityDryRun   *cognitive.CapabilityDryRunService
+	AIWorkbench        *cognitive.AIWorkbenchService
+	LineageView        *cognitive.LineageViewService
+	Cards              *cognitive.CardService
+	Drafting           *cognitive.DraftingService
+	Governance         *cognitive.GovernanceProjectionService
+	Orchestration      *cognitive.OrchestrationService
+	Ingest             *cognitive.IngestService
+	ModelPack          *cognitive.ModelPackService
+	FactoryRelease     *cognitive.FactoryReleaseService
+	FactoryCommit      *cognitive.FactoryCommitService
+	FactoryReview      *cognitive.FactoryReviewService
+	FactoryValidation  *cognitive.FactoryValidationService
+	FactoryDiff        *cognitive.FactoryDiffService
+	FactoryMerge       *cognitive.FactoryMergeService
+	FactoryFeedback    *cognitive.FactoryFeedbackService
+	FactoryRuntimeRun  *cognitive.FactoryRuntimeRunService
+	FactoryAgents      *cognitive.FactoryAgentProfileService
+	FactoryEvidence    *cognitive.FactorySourceEvidenceService
+	FactoryBuilder     *cognitive.FactorySemanticBuilderService
+	FactoryCopilot     *cognitive.FactoryCopilotService
+	FactoryPackImport  *cognitive.FactoryPackImportService
+	FactoryRepository  cognitive.FactoryRepositoryDescriptor
+	MarketCatalog      *cognitive.MarketCatalogService
+	Workspace          *cognitive.WorkspaceService
+	KnowledgeEvolution *cognitive.KnowledgeEvolutionService
+	Evidence           *cognitive.EvidenceService
+	Snapshot           cognitive.SnapshotProvider
+	ModelDomain        string
+	ModelVersion       string
+}
+
+type server struct {
+	deps Deps
+}
+
+// NewHandler 把 cognitive 服务层投影成 /api/cognitive/... 路由,返回可挂载的 http.Handler。
+func NewHandler(deps Deps) http.Handler {
+	s := &server{deps: deps}
+	mux := http.NewServeMux()
+	mux.HandleFunc("/api/home/twin", s.handleTwin)
+	mux.HandleFunc("/api/cognitive/home-twin", s.handleCognitiveHomeTwin)
+	mux.HandleFunc("/api/cognitive/scenarios", s.handleCognitiveScenarios)
+	mux.HandleFunc("/api/cognitive/scenarios/", s.handleCognitiveScenarioDetail)
+	mux.HandleFunc("/api/cognitive/platform-capabilities", s.handleCognitivePlatformCapabilities)
+	mux.HandleFunc("/api/cognitive/capabilities/", s.handleCognitiveCapability)
+	mux.HandleFunc("/api/cognitive/objects", s.handleObjects)
+	mux.HandleFunc("/api/cognitive/objects/", s.handleObjectDetail)
+	mux.HandleFunc("/api/cognitive/entities/", s.handleCognitiveEntity)
+	mux.HandleFunc("/api/cognitive/instance/", s.handleInstance)
+	mux.HandleFunc("/api/cognitive/model/validate", s.handleModelValidate)
+	mux.HandleFunc("/api/cognitive/model/", s.handleModelMappings)
+	mux.HandleFunc("/api/cognitive/data-sources", s.handleDataSources)
+	mux.HandleFunc("/api/cognitive/data-sources/", s.handleDataSourceSchema)
+	mux.HandleFunc("/api/cognitive/instance-graph/timeline", s.handleInstanceGraphTimeline)
+	mux.HandleFunc("/api/cognitive/instance-graph", s.handleInstanceGraph)
+	mux.HandleFunc("/api/cognitive/datasources/summary", s.handleDatasourcesSummary)
+	mux.HandleFunc("/api/cognitive/datasources", s.handleDatasources)
+	mux.HandleFunc("/api/cognitive/datasources/", s.handleDatasourcesDetail)
+	mux.HandleFunc("/api/cognitive/datasets", s.handleDatasetCatalog)
+	mux.HandleFunc("/api/cognitive/datasets/import", s.handleDatasetImport)
+	mux.HandleFunc("/api/cognitive/datasets/", s.handleDatasetDetail)
+	mux.HandleFunc("/api/cognitive/resources/summary", s.handleBusinessResourcesSummary)
+	mux.HandleFunc("/api/cognitive/resources", s.handleBusinessResources)
+	// 源域术语库 (Glossary, T-029)
+	mux.HandleFunc("/api/source/glossary/stats", s.handleGlossaryStats)
+	mux.HandleFunc("/api/source/glossary/terms", s.handleGlossaryTerms)
+	mux.HandleFunc("/api/source/glossary/terms/", s.handleGlossaryTermDetail)
+	mux.HandleFunc("/api/source/glossary/synonyms", s.handleGlossarySynonyms)
+	mux.HandleFunc("/api/source/glossary/dictionaries", s.handleGlossaryDictionaries)
+	mux.HandleFunc("/api/source/glossary/dictionaries/", s.handleGlossaryDictEntries)
+	mux.HandleFunc("/api/source/glossary/categories", s.handleGlossaryCategories)
+	mux.HandleFunc("/api/source/glossary/taxonomy", s.handleGlossaryTaxonomy)
+	mux.HandleFunc("/api/cognitive/capability/route", s.handleCapabilityRoute)
+	mux.HandleFunc("/api/cognitive/capability/action", s.handleCapabilityAction)
+	mux.HandleFunc("/api/capabilities/", s.handleCapabilityRuntime)
+	mux.HandleFunc("/api/cognitive/ai-foundation/", s.handleAIFoundation)
+	mux.HandleFunc("/api/cognitive/ai-foundation", s.handleAIFoundation)
+	mux.HandleFunc("/api/cognitive/entity-types", s.handleEntityTypesRoot)
+	mux.HandleFunc("/api/cognitive/entity-types/", s.handleEntityTypes)
+	mux.HandleFunc("/api/cognitive/projections/entity-workbench/", s.handleProjectionEntityWorkbench)
+	mux.HandleFunc("/api/cognitive/projections/metadata-governance", s.handleProjectionMetadataGovernance)
+	mux.HandleFunc("/api/cognitive/projections/metadata-governance/", s.handleProjectionMetadataGovernance)
+	mux.HandleFunc("/api/cognitive/orchestrations", s.handleOrchestrations)
+	mux.HandleFunc("/api/cognitive/orchestrations/", s.handleOrchestrations)
+	mux.HandleFunc("/api/cognitive/model-packs", s.handleModelPacks)
+	mux.HandleFunc("/api/cognitive/model-packs/", s.handleModelPacks)
+	mux.HandleFunc("/api/ingest/", s.handleIngest)
+	mux.HandleFunc("/api/cognitive/meta-models", s.handleMetaModels)
+	mux.HandleFunc("/api/cognitive/meta-models/", s.handleMetaModelDetail)
+	mux.HandleFunc("/api/cognitive/meta-models-topology", s.handleMetaModelTopology)
+	mux.HandleFunc("/api/cognitive/logic/", s.handleLogicDryRun)
+	mux.HandleFunc("/api/cognitive/logic", s.handleLogicList)
+	mux.HandleFunc("/api/cognitive/rule-shelf", s.handleRuleShelf)
+	mux.HandleFunc("/api/cognitive/business-map/summary", s.handleBusinessMapSummary)
+	mux.HandleFunc("/api/cognitive/factory/repository", s.handleFactoryRepository)
+	mux.HandleFunc("/api/cognitive/market/packages", s.handleMarketPackages)
+	mux.HandleFunc("/api/cognitive/business-map/entities", s.handleBusinessMapEntities)
+	mux.HandleFunc("/api/cognitive/business-map/relations", s.handleBusinessMapRelations)
+	mux.HandleFunc("/api/cognitive/business-map/logics", s.handleBusinessMapLogics)
+	mux.HandleFunc("/api/cognitive/business-map/actions", s.handleBusinessMapActions)
+	mux.HandleFunc("/api/cognitive/graph/traverse", s.handleGraphTraverse)
+	mux.HandleFunc("/api/cognitive/vocabulary/summary", s.handleVocabularySummary)
+	mux.HandleFunc("/api/cognitive/vocabulary", s.handleVocabulary)
+	mux.HandleFunc("/api/cognitive/terms/polish", s.handleTermPolish)
+	mux.HandleFunc("/api/cognitive/terms/", s.handleTermDetail)
+	mux.HandleFunc("/api/cognitive/terms", s.handleTerms)
+	mux.HandleFunc("/api/cognitive/business-domains", s.handleBusinessDomains)
+	mux.HandleFunc("/api/objects/", s.handleObjectGateway)
+	mux.HandleFunc("/api/objects", s.handleObjectGatewayRoot)
+	mux.HandleFunc("/api/relations", s.handleRelationGateway)
+	mux.HandleFunc("/api/ai-workbench/sessions", s.handleAIWorkbenchSessionsRoot)
+	mux.HandleFunc("/api/ai-workbench/sessions/", s.handleAIWorkbenchSessions)
+	mux.HandleFunc("/api/ai-workbench/proposals/", s.handleAIWorkbenchProposalConfirm)
+	mux.HandleFunc("/api/cognitive/lineage/fact-assets", s.handleLineageFactAssets)
+	mux.HandleFunc("/api/cognitive/lineage/design-assets", s.handleLineageDesignAssets)
+	mux.HandleFunc("/api/cognitive/lineage/reasoning-traces", s.handleLineageReasoningTraces)
+	mux.HandleFunc("/api/cognitive/cards/explore", s.handleExploreCards)
+	mux.HandleFunc("/api/cognitive/drafting/tasks", s.handleDraftingTasks)
+	mux.HandleFunc("/api/cognitive/drafting/tasks/", s.handleDraftingTasks)
+	mux.HandleFunc("/api/cognitive/cluster/spec", s.handleClusterSpec)
+	mux.HandleFunc("/api/cognitive/cluster/by-embedding", s.handleClusterByEmbedding)
+	mux.HandleFunc("/api/cognitive/cluster/by-rule", s.handleClusterByRule)
+	mux.HandleFunc("/api/workspace", s.handleWorkspaces)
+	mux.HandleFunc("/api/workspace/", s.handleWorkspaceDetail)
+	mux.HandleFunc("/api/knowledge-evolution/into-graph/", s.handleKnowledgeEvolution)
+	mux.HandleFunc("/api/ontology/model-pack/active/", s.handleOntologyModelPackActive)
+	mux.HandleFunc("/api/ask", s.handleAsk)
+	mux.HandleFunc("/api/cognitive/evidence/nodes", s.handleEvidenceNodes)
+	mux.HandleFunc("/api/cognitive/evidence/link", s.handleEvidenceLink)
+	mux.HandleFunc("/api/cognitive/evidence/", s.handleEvidenceQuery)
+	// 将宿主已验证的 Principal 投影为 user/org/tenant；trusted_header 模式才读旧 Header。
+	return withIdentity(mux)
+}
