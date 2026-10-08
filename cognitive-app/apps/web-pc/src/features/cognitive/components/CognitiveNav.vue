@@ -136,7 +136,7 @@ const navigationGroups = computed<NavigationGroup[]>(() => [
         key: 'ontology', icon: '◎', label: '企业本体',
         description: '领域、术语、定义库、对象与事实图谱。',
         to: { name: 'CognitiveBusinessMap' },
-        routeNames: ['CognitiveBusinessMap', 'CognitiveOntologyDefinitionLibrary', 'CognitiveJourneyDefinitions', 'CognitiveObjectExplorer', 'CognitiveInstanceGraph', 'CognitiveLineage', 'CognitiveGlossary', 'CognitiveDataStandards', 'CognitiveCreateEntity', 'CognitiveCreateRelation', 'CognitiveEntityWorkbench', 'CognitivePropertyDetail', 'CognitiveFileAssetProcessing'],
+        routeNames: ['CognitiveBusinessMap', 'CognitiveOntologyDefinitionLibrary', 'CognitiveJourneyDefinitions', 'CognitiveObjectExplorer', 'CognitiveInstanceGraph', 'CognitiveLineage', 'CognitiveGlossary', 'CognitiveDataStandards', 'CognitiveCreateEntity', 'CognitiveCreateRelation', 'CognitiveEntityWorkbench', 'CognitivePropertyDetail', 'CognitiveFileAssetProcessing', 'CognitiveRuleCenter', 'CognitiveExperienceCenter'],
         children: [
           { key: 'map', label: '语义地图', to: { name: 'CognitiveBusinessMap' }, routeNames: ['CognitiveBusinessMap'] },
           { key: 'definitions', label: '定义库', to: { name: 'CognitiveOntologyDefinitionLibrary' }, routeNames: ['CognitiveOntologyDefinitionLibrary'] },
@@ -147,17 +147,6 @@ const navigationGroups = computed<NavigationGroup[]>(() => [
         ]
       },
       {
-        key: 'market', icon: '▦', label: '市场',
-        description: '方案包与知识包货架:版本、分支、语义 Diff 与评审。',
-        to: { name: 'CognitiveEnterpriseOntologyLibrary' },
-        routeNames: ['CognitiveEnterpriseOntologyLibrary', 'CognitiveModelPackLoading', 'CognitiveRuleCenter', 'CognitiveExperienceCenter'],
-        children: [
-          { key: 'packages', label: '包目录', to: { name: 'CognitiveEnterpriseOntologyLibrary' }, routeNames: ['CognitiveEnterpriseOntologyLibrary'] },
-          { key: 'rules', label: '规则中心', to: { name: 'CognitiveRuleCenter' }, routeNames: ['CognitiveRuleCenter'] },
-          { key: 'experience', label: '经验方案', to: { name: 'CognitiveExperienceCenter' }, routeNames: ['CognitiveExperienceCenter'] }
-        ]
-      },
-      {
         key: 'gateway', icon: '▤', label: '资源网关',
         description: '数据源、API、MCP 工具、Skill 与连接状态。',
         to: { name: 'CognitiveResourceCatalog' },
@@ -165,6 +154,23 @@ const navigationGroups = computed<NavigationGroup[]>(() => [
         children: [
           { key: 'catalog', label: '资源目录', to: { name: 'CognitiveResourceCatalog' }, routeNames: ['CognitiveResourceCatalog'] },
           { key: 'ingest', label: '数据接入', to: { name: 'CognitiveDataSourceWorkbench' }, routeNames: ['CognitiveDataSourceWorkbench', 'CognitiveDataSourceAccess', 'CognitiveCollectionSchedule', 'CognitiveMetaGovernance', 'CognitiveFileCollector'] }
+        ]
+      }
+    ]
+  },
+  {
+    key: 'external',
+    label: '外部资产',
+    tone: 'asset',
+    items: [
+      {
+        key: 'market', icon: '▦', label: '资产市场',
+        description: '外部提供商资产目录:浏览、导入、升级。导入前对企业一律未验证。',
+        to: { name: 'CognitiveEnterpriseOntologyLibrary' },
+        routeNames: ['CognitiveEnterpriseOntologyLibrary', 'CognitiveModelPackLoading'],
+        children: [
+          { key: 'catalog', label: '资产目录', to: { name: 'CognitiveEnterpriseOntologyLibrary' }, routeNames: ['CognitiveEnterpriseOntologyLibrary'] },
+          { key: 'modelpacks', label: '模型包', to: { name: 'CognitiveModelPackLoading' }, routeNames: ['CognitiveModelPackLoading'] }
         ]
       }
     ]
