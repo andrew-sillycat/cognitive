@@ -492,7 +492,7 @@ onMounted(() => {
   gap: var(--spacing-10);
   margin: 0 0 8px;
   color: var(--graph);
-  font-family: Georgia, serif;
+  font-family: system-ui, sans-serif;
   font-size: 28px;
   letter-spacing: -0.04em;
 }
@@ -539,7 +539,7 @@ onMounted(() => {
   transition: all 0.12s;
 
   &:hover { border-color: var(--graph); color: var(--graph); }
-  &.active { background: var(--graph); border-color: var(--graph); color: #FAF9F6; }
+  &.active { background: var(--graph); border-color: var(--graph); color: #F3F4F6; }
 }
 
 .term-toolbar {

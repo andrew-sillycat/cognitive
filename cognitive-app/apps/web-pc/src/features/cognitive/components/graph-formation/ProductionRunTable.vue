@@ -204,9 +204,9 @@ function formatDuration(ms: number) {
 
 <style lang="scss" scoped>
 .production-runs { display: flex; flex-direction: column; gap: 10px; }
-.production-intro { display: flex; align-items: center; justify-content: space-between; gap: 16px; border: 1px solid var(--line); border-radius: 10px; padding: 13px 15px; background: #faf8f4; }
+.production-intro { display: flex; align-items: center; justify-content: space-between; gap: 16px; border: 1px solid var(--line); border-radius: 10px; padding: 13px 15px; background: #FFFFFF; }
 .production-intro > div { display: flex; flex-direction: column; gap: 3px; }
-.production-intro strong { color: var(--ink); font-family: Georgia, serif; font-size: 15px; }
+.production-intro strong { color: var(--ink); font-family: system-ui, sans-serif; font-size: 15px; }
 .production-intro span { color: var(--faint); font-size: 9px; }
 .production-intro > b { color: var(--graph); font-size: 10px; }
 .pr-list { display: flex; flex-direction: column; gap: 8px; }
@@ -218,7 +218,7 @@ function formatDuration(ms: number) {
 .pr-summary b { font-size: 10px; }
 .pr-summary code { overflow: hidden; color: var(--muted); font-size: 8px; text-overflow: ellipsis; white-space: nowrap; }
 .pr-summary em { color: var(--graph); font-size: 9px; font-style: normal; font-weight: 800; text-align: right; }
-.pr-summary > span:first-child b { color: var(--graph); font-family: Georgia, serif; font-size: 16px; }
+.pr-summary > span:first-child b { color: var(--graph); font-family: system-ui, sans-serif; font-size: 16px; }
 .pr-status { color: var(--muted); font-size: 9px; font-style: normal; font-weight: 800; }
 .pr-status.running, .pr-status.pending { color: var(--blue, #5d738b); }
 .pr-status.awaiting_write_grant { color: var(--graph); }

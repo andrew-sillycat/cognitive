@@ -81,7 +81,7 @@ function handleSaveAndRun() {
   margin-bottom: var(--spacing-20);
 
   h1 {
-    font-family: Georgia, serif;
+    font-family: system-ui, sans-serif;
     font-size: 22px;
     color: var(--ink);
     margin: 0 0 var(--spacing-8);

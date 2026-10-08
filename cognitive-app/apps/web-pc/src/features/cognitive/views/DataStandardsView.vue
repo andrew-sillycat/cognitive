@@ -2,7 +2,7 @@
   <section class="standards-page">
     <header class="page-head">
       <div>
-        <div class="eyebrow">企业本体 · Data contract</div>
+
         <h1>数据标准</h1>
         <p>统一业务字段可复用的数据类型、值域、格式、单位与安全分级，并通过术语引用保持命名一致。</p>
       </div>
@@ -56,7 +56,7 @@ import { BackendStateEnum } from '../types'
 
   h1 {
     margin: 3px 0 6px;
-    font-family: Georgia, "Songti SC", serif;
+    font-family: system-ui, sans-serif;
     font-size: 28px;
     line-height: 1.2;
   }

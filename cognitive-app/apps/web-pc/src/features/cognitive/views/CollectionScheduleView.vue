@@ -2,8 +2,9 @@
   <section class="schedule-page">
     <header class="page-header">
       <div>
-        <h1>{{ t('cognitive.harvestSchedule.title') }}</h1>
-        <p>{{ t('cognitive.harvestSchedule.subtitle') }}</p>
+        <span class="page-kicker">{{ t('cognitive.nav.shell.businessResources') }}</span>
+        <h1>{{ t('cognitive.nav.shell.resourceRuns') }}</h1>
+        <p>跨资源观察执行中的任务、失败记录和调度计划；添加与连接资源仍从“资源”进入。</p>
       </div>
     </header>
 
@@ -19,13 +20,7 @@
     <!-- toolbar -->
     <div class="toolbar">
       <input v-model="searchQ" class="filter-input" :placeholder="t('cognitive.harvestSchedule.searchPlaceholder')">
-      <span
-        v-for="f in filterChips"
-        :key="f.key"
-        :class="['filter-chip', { active: filterF === f.key }]"
-        @click="filterF = f.key">
-        {{ t(f.label) }}
-      </span>
+      <span v-for="view in runViews" :key="view.key" :class="['filter-chip', { active: runView === view.key }]" @click="runView = view.key">{{ view.label }}</span>
       <span class="filter-count">{{ schedulesTotal }} {{ t('cognitive.glossary.totalCountSuffix') }}</span>
       <button class="btn primary sm" style="margin-left:auto" @click="openNewModal">{{ t('cognitive.harvestSchedule.newSchedule') }}</button>
     </div>
@@ -53,7 +48,7 @@
             </tr>
           </thead>
           <tbody>
-            <tr v-for="s in schedules" :key="s.id">
+            <tr v-for="s in displaySchedules" :key="s.id">
               <td>
                 <div class="src-cell">
                   <span class="src-ico">{{ catIcon(resolveSrc(s).cat) }}</span>
@@ -91,7 +86,7 @@
                 </div>
               </td>
             </tr>
-            <tr v-if="!schedules.length">
+            <tr v-if="!displaySchedules.length">
               <td colspan="8" class="empty-row">
                 <div v-if="schedulesLoading" class="table-loading-inline">
                   <div class="ap-spinner"></div>
@@ -234,11 +229,11 @@ const message = useMessage()
 // modal 深色主题覆盖（弹窗 teleport 到 body 脱离深色 provider，手动设深色背景）
 const modalThemeOverrides = {
   color: '#FFFFFF',
-  textColor: '#2E2E2E',
-  borderColor: '#E5DFD7',
-  titleTextColor: '#2E2E2E',
-  closeIconColor: '#6E6862',
-  closeIconColorHover: '#2E2E2E'
+  textColor: '#111827',
+  borderColor: '#E5E7EB',
+  titleTextColor: '#111827',
+  closeIconColor: '#6B7280',
+  closeIconColorHover: '#111827'
 }
 
 const statsResult = ref<BackendResult<HarvestScheduleStats>>({ state: BackendStateEnum.Empty, data: null, message: '' })
@@ -252,26 +247,29 @@ let sourcesRequestSeq = 0
 
 const stats = computed<HarvestScheduleStats>(() => statsResult.value.data ?? { sources: 0, enabled: 0, cron: 0, event_or_manual: 0, today: 0 })
 const schedules = computed<HarvestScheduleItem[]>(() => schedulesResult.value.data?.items ?? [])
+const displaySchedules = computed<HarvestScheduleItem[]>(() => schedules.value.filter((schedule) => runView.value === 'all' || scheduleRunState(schedule) === runView.value))
 const schedulesTotal = computed(() => schedulesResult.value.data?.total ?? 0)
 const sourceOptions = computed<DatasourceItemContract[]>(() => sourcesResult.value.data?.sources ?? [])
 const scheduleEmptyText = computed(() => {
+  if (runView.value === 'running') return '当前页没有运行中的任务'
+  if (runView.value === 'failed') return '当前页没有失败任务'
+  if (runView.value === 'scheduled') return '当前页没有调度计划'
   if (schedulesResult.value.state === BackendStateEnum.Error) return '暂时没有拿到调度数据，可稍后刷新或先新建调度'
   return '暂无采集调度任务，可先新建调度'
 })
 
 const searchQ = ref('')
-const filterF = ref<'all' | 'cron' | 'event' | 'manual' | 'off'>('all')
+const runView = ref<'all' | 'running' | 'failed' | 'scheduled'>('all')
 const actingId = ref('')
 const saving = ref(false)
 const schedOffset = ref(0)
 const schedLimit = ref(10)
 
-const filterChips = [
-  { key: 'all', label: 'cognitive.harvestSchedule.filterAll' },
-  { key: 'cron', label: 'cognitive.harvestSchedule.filterCron' },
-  { key: 'event', label: 'cognitive.harvestSchedule.filterEvent' },
-  { key: 'manual', label: 'cognitive.harvestSchedule.filterManual' },
-  { key: 'off', label: 'cognitive.harvestSchedule.filterOff' }
+const runViews = [
+  { key: 'all', label: '全部任务' },
+  { key: 'running', label: '运行中' },
+  { key: 'failed', label: '失败' },
+  { key: 'scheduled', label: '调度计划' }
 ] as const
 
 const cronPresets: ReadonlyArray<readonly [string, string, string]> = [
@@ -285,14 +283,13 @@ const cronPresets: ReadonlyArray<readonly [string, string, string]> = [
 // 服务端分页：筛选条件映射成 list 接口的 query 参数
 const listParams = computed<HarvestScheduleListParams>(() => ({
   q: searchQ.value.trim() || undefined,
-  mode: filterF.value === 'cron' || filterF.value === 'event' || filterF.value === 'manual' ? filterF.value : undefined,
-  enabled: filterF.value === 'off' ? false : undefined,
+  enabled: runView.value === 'scheduled' ? true : undefined,
   offset: schedOffset.value,
   limit: schedLimit.value
 }))
 
 watch(searchQ, () => { schedOffset.value = 0; void loadSchedules() })
-watch(filterF, () => { schedOffset.value = 0; void loadSchedules() })
+watch(runView, () => { schedOffset.value = 0; void loadSchedules() })
 watch([schedOffset, schedLimit], () => { void loadSchedules() })
 
 // 数据源对象列表（用于采集范围勾选）。后端 DatasourceItemContract 没有对象列表字段，
@@ -430,13 +427,23 @@ function modeLabel(mode: 'cron' | 'event' | 'manual'): string {
     manual: t('cognitive.harvestSchedule.modeManual')
   }[mode]
 }
+function scheduleRunState(schedule: HarvestScheduleItem): 'running' | 'failed' | 'scheduled' | 'paused' {
+  const lastRun = schedule.last_run || ''
+  const nextRun = schedule.next_run || ''
+  if (schedule.src_status === 'err' || /失败|failed|error|✗/i.test(lastRun)) return 'failed'
+  if (/运行中|排队中|running|queued/i.test(`${lastRun} ${nextRun}`)) return 'running'
+  return schedule.enabled ? 'scheduled' : 'paused'
+}
 function statusDot(s: HarvestScheduleItem): string {
-  return !s.enabled ? 'off' : (s.src_status === 'err' ? 'err' : 'on')
+  const state = scheduleRunState(s)
+  return state === 'paused' ? 'off' : state === 'failed' ? 'err' : 'on'
 }
 function statusText(s: HarvestScheduleItem): string {
-  if (!s.enabled) return t('cognitive.harvestSchedule.statusOff')
-  if (s.src_status === 'err') return t('cognitive.harvestSchedule.statusErr')
-  return t('cognitive.harvestSchedule.statusOn')
+  const state = scheduleRunState(s)
+  if (state === 'running') return '运行中'
+  if (state === 'failed') return '失败'
+  if (state === 'paused') return t('cognitive.harvestSchedule.statusOff')
+  return '已计划'
 }
 
 // ── loaders ──
@@ -475,14 +482,15 @@ onMounted(() => {
 
 <style lang="scss" scoped>
 .schedule-page { padding: 24px 32px 60px; color: var(--ink); }
+.page-kicker { display: block; margin-bottom: 5px; color: var(--source); font-size: 9px; font-weight: 900; }
 
 .page-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; margin-bottom: 20px;
-  h1 { font-family: Georgia, serif; font-size: 26px; line-height: 1.1; margin: 0; color: var(--ink); }
+  h1 { font-family: system-ui, sans-serif; font-size: 26px; line-height: 1.1; margin: 0; color: var(--ink); }
   p { font-size: 12px; color: var(--muted); max-width: 780px; line-height: 1.7; margin-top: 6px; margin-bottom: 0; }
 }
 
 /* stats — 横向 1 行紧凑式，对齐数据注册页 summary-bar */
-.stats { display: flex; align-items: center; gap: 16px; padding: 14px 20px; border-radius: 12px; background: var(--panel); border: 1px solid rgba(127, 140, 141, 0.1); margin-bottom: 20px; flex-wrap: wrap; }
+.stats { display: flex; align-items: center; gap: 16px; padding: 14px 20px; border-radius: 8px; background: var(--panel); border: 1px solid rgba(127, 140, 141, 0.1); margin-bottom: 20px; flex-wrap: wrap; }
 .stat { font-size: 13px; color: var(--muted); white-space: nowrap;
   strong { font-size: 18px; font-weight: 800; color: var(--ink); margin-right: 4px; }
   &.good strong { color: var(--good); }
@@ -493,17 +501,17 @@ onMounted(() => {
 .filter-input { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; color: var(--ink); font-size: 12px; padding: 8px 12px; font-family: inherit; outline: none; min-width: 220px; transition: 0.12s;
   &:focus { border-color: var(--graph); }
 }
-.filter-chip { font-size: 11px; font-weight: 700; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--faint); cursor: pointer; transition: 0.12s; white-space: nowrap;
+.filter-chip { font-size: 11px; font-weight: 700; padding: 7px 12px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel); color: var(--faint); cursor: pointer; transition: 0.12s; white-space: nowrap;
   &:hover { color: var(--ink); border-color: rgba(181, 122, 78, 0.3); }
   &.active { background: rgba(181, 122, 78, 0.1); border-color: rgba(181, 122, 78, 0.3); color: var(--graph); }
 }
 .filter-count { font-size: 11px; color: var(--faint); }
 
 /* buttons */
-.btn { border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--muted); font-size: 12px; font-weight: 800; padding: 8px 13px; cursor: pointer; font-family: inherit; white-space: nowrap;
+.btn { border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--muted); font-size: 12px; font-weight: 800; padding: 8px 13px; cursor: pointer; font-family: inherit; white-space: nowrap;
   &:hover { border-color: var(--graph); color: var(--graph); }
-  &.primary { background: linear-gradient(135deg, #B57A4E, #8A5A3A); border-color: #8A5A3A; color: #f1f5f9;
-    &:hover { opacity: 0.9; color: #f1f5f9; border-color: #8A5A3A; } }
+  &.primary { background: #2563EB; border-color: #2563EB; color: #F9FAFB;
+    &:hover { opacity: 0.9; color: #F9FAFB; border-color: #2563EB; } }
   &.sm { padding: 5px 9px; font-size: 11px; }
   &:disabled { opacity: 0.5; cursor: not-allowed; }
 }
@@ -602,22 +610,22 @@ onMounted(() => {
 .sched-modal.n-card,
 .sched-modal .n-card {
   background-color: #FFFFFF !important;
-  color: #2E2E2E !important;
-  border: 1px solid #E5DFD7 !important;
+  color: #111827 !important;
+  border: 1px solid #E5E7EB !important;
 }
 .sched-modal .n-card-header,
 .sched-modal .n-card-header__main {
-  color: #2E2E2E !important;
+  color: #111827 !important;
 }
 .sched-modal .n-card-header {
-  border-bottom: 1px solid #E5DFD7 !important;
+  border-bottom: 1px solid #E5E7EB !important;
 }
 .sched-modal .n-card__footer {
-  border-top: 1px solid #E5DFD7 !important;
+  border-top: 1px solid #E5E7EB !important;
 }
 .sched-modal .n-base-selection-label,
 .sched-modal .n-base-selection-input {
-  background-color: #F3EFEA !important;
-  color: #2E2E2E !important;
+  background-color: #F3F4F6 !important;
+  color: #111827 !important;
 }
 </style>

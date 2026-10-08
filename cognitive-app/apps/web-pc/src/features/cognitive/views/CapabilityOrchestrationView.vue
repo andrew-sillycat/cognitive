@@ -2,6 +2,11 @@
   <section class="orchestration-page">
     <CognitivePageHeader :title="t('cognitive.nav.capabilityOrchestration')" subtitle="声明式能力管道：从能力池串 block，校验相邻 schema，运行调试后产变更提案。" />
 
+    <div class="toolbar">
+      <span>本体建模工具：编辑对象、行为、规则、事件、场景和主体；模型尚未接入运行时。</span>
+      <a href="http://127.0.0.1:9903/" target="_blank" rel="noopener noreferrer">打开 Onto-Model ↗</a>
+    </div>
+
     <div class="banner">
       <b>结构隔离即防幻觉。</b>
       <span>LLM 能力只看本步 input + 数据范围最小投影；看不到原始文件、别能力中间态或对话历史。</span>
@@ -13,7 +18,7 @@
       :message="statsResult.message"
       @retry="loadStats" />
     <div v-else-if="statsResult.data" class="summary-bar">
-      <div class="sum-stat"><strong>{{ statsResult.data.orchestration_count }}</strong> 编排</div>
+      <div class="sum-stat"><strong>{{ statsResult.data.orchestration_count }}</strong> Journey</div>
       <div class="sum-stat"><strong>{{ statsResult.data.capability_count }}</strong> 能力</div>
       <div class="sum-stat"><strong>{{ statsResult.data.run_count }}</strong> 运行</div>
       <div class="sum-stat good"><strong>{{ successRate }}</strong> 成功率</div>
@@ -21,7 +26,7 @@
 
     <div class="toolbar">
       <div class="toolbar-copy">构建是 YAML 声明式线性管道，不做画布拖拽 / DAG 分支。</div>
-      <NButton type="primary" @click="builderVisible = true">＋ 新建编排</NButton>
+      <NButton type="primary" @click="builderVisible = true">＋ 新建 Journey</NButton>
     </div>
 
     <BackendGapState
@@ -29,7 +34,7 @@
       :state="listResult.state"
       :message="listResult.message"
       @retry="loadList" />
-    <NEmpty v-else-if="!listResult.data?.items.length" description="暂无编排" />
+    <NEmpty v-else-if="!listResult.data?.items.length" description="暂无 Journey" />
     <div v-else class="layout">
       <section class="orch-list">
         <article
@@ -65,8 +70,10 @@
               <p>{{ detailResult.data.trigger }} · {{ detailResult.data.write_gate }}</p>
             </div>
             <div class="detail-actions">
-              <NButton size="small" secondary disabled>▶ 跑整条</NButton>
-              <NButton size="small" secondary disabled>重跑单步</NButton>
+              <span :class="['release-gate', publishReady ? 'good' : 'warn']">
+                {{ publishReady ? '✓ 满足发布门禁' : '发布门禁待补齐' }}
+              </span>
+              <NButton size="small" secondary :loading="running" @click="runSelected">▶ 跑整条</NButton>
             </div>
           </div>
 
@@ -76,16 +83,20 @@
               <div :class="['connector', connectorClass(index)]">
                 <span>{{ connectorText(index) }}</span>
               </div>
-              <article class="block-card">
+              <article :class="['block-card', block.kind ? `kind-${block.kind}` : '']">
                 <div class="block-top">
                   <span class="step">S{{ block.step }}</span>
+                  <span class="kind-tag" :class="block.kind || block.eval_kind">{{ blockKindLabel(block) }}</span>
                   <span :class="['eval-tag', block.eval_kind]">{{ evalLabel(block.eval_kind) }}</span>
                 </div>
                 <h3>{{ block.label }}</h3>
-                <div class="block-id">{{ block.block }}</div>
-                <div class="ports">
-                  <span>in: {{ block.in_schema }}</span>
-                  <span>out: {{ block.out_schema }}</span>
+                <div class="block-id">{{ block.capability_ref || block.block }}</div>
+                <div v-if="block.in_schema || block.out_schema" class="ports">
+                  <span>in: {{ block.in_schema || '—' }}</span>
+                  <span>out: {{ block.out_schema || '—' }}</span>
+                </div>
+                <div v-if="blockIssues(block).length" class="block-issues">
+                  <span v-for="issue in blockIssues(block)" :key="issue" class="issue">⚠ {{ issue }}</span>
                 </div>
                 <div v-if="block.eval_kind === CapabilityEvalKindEnum.Llm" class="isolation">
                   切上下文 · 仅见本步 input + 数据范围投影 · 隔离原始文件 / 别能力中间态 / 对话历史
@@ -94,19 +105,38 @@
             </template>
             <div class="io-chip output">OUTPUT · {{ lastOutputSchema }}</div>
           </div>
+          <div v-if="runResult" class="run-result">{{ runResult }}</div>
         </template>
       </section>
     </div>
 
     <NDrawer v-model:show="builderVisible" width="min(1120px, 92vw)" placement="right">
-      <NDrawerContent title="新建编排" closable>
+      <NDrawerContent title="新建 Journey" closable>
         <div class="builder-layout">
           <section class="build-pane">
             <div class="pane-head">
               <strong>能力池</strong>
               <span>GET /api/cognitive/capabilities</span>
             </div>
-            <BackendGapState :state="poolResult.state" :message="poolMessage" @retry="loadPool" />
+            <BackendGapState
+              v-if="poolResult.state !== BackendStateEnum.Ready"
+              :state="poolResult.state"
+              :message="poolMessage"
+              @retry="loadPool" />
+            <NEmpty v-else-if="!poolResult.data?.items.length" description="能力池为空" />
+            <div v-else class="pool-list">
+              <article v-for="cap in poolResult.data.items" :key="cap.capability_ref" class="pool-item">
+                <div class="pool-top">
+                  <span class="kind-tag" :class="cap.kind">{{ cap.kind }}</span>
+                  <b>{{ cap.name }}</b>
+                </div>
+                <div class="pool-ref">{{ cap.capability_ref }}</div>
+                <div v-if="cap.in_schema || cap.out_schema" class="pool-io">
+                  {{ cap.in_schema || '—' }} → {{ cap.out_schema || '—' }}
+                </div>
+                <div class="pool-src">来源：{{ cap.source }}</div>
+              </article>
+            </div>
           </section>
           <section class="build-pane">
             <div class="pane-head">
@@ -135,26 +165,34 @@ import {
   getCapabilityOrchestrationDetail,
   getCapabilityOrchestrationStats,
   getCapabilityOrchestrations,
-  getCapabilityPool
+  getCapabilityPool,
+  runOrchestration
 } from '../api/capabilityOrchestration.api'
 import BackendGapState from '../components/BackendGapState.vue'
 import CognitivePageHeader from '../components/CognitivePageHeader.vue'
 import {
   BackendStateEnum,
   CapabilityEvalKindEnum,
+  OrchestrationBlockKindEnum,
+  OrchestrationWriteGateEnum,
   type BackendResult,
   type CapabilityEvalKind,
+  type CapabilityOrchestrationBlockContract,
   type CapabilityOrchestrationDetailContract,
   type CapabilityOrchestrationListContract,
-  type CapabilityOrchestrationStatsContract
+  type CapabilityOrchestrationStatsContract,
+  type CapabilityPoolContract,
+  type OrchestrationBlockKind
 } from '../types'
 
 const statsResult = ref<BackendResult<CapabilityOrchestrationStatsContract>>({ state: BackendStateEnum.Gap, data: null, message: '' })
 const listResult = ref<BackendResult<CapabilityOrchestrationListContract>>({ state: BackendStateEnum.Gap, data: null, message: '' })
 const detailResult = ref<BackendResult<CapabilityOrchestrationDetailContract>>({ state: BackendStateEnum.Empty, data: null, message: '' })
-const poolResult = ref<BackendResult<never>>({ state: BackendStateEnum.Gap, data: null, message: '/api/cognitive/capabilities list contract missing' })
+const poolResult = ref<BackendResult<CapabilityPoolContract>>({ state: BackendStateEnum.Gap, data: null, message: '/api/cognitive/capabilities list contract missing' })
 const selectedId = ref('')
 const builderVisible = ref(false)
+const running = ref(false)
+const runResult = ref('')
 
 const successRate = computed(() => {
   const data = statsResult.value.data
@@ -190,6 +228,54 @@ function connectorText(index: number) {
   return prev.out_schema === cur.in_schema ? `${prev.out_schema} ⊇ ${cur.in_schema} ✓` : `${prev.out_schema} ⊉ ${cur.in_schema}`
 }
 
+const BLOCK_KIND_LABEL: Record<OrchestrationBlockKind, string> = {
+  [OrchestrationBlockKindEnum.Input]: '输入',
+  [OrchestrationBlockKindEnum.Logic]: '判断',
+  [OrchestrationBlockKindEnum.Action]: '写入',
+  [OrchestrationBlockKindEnum.Validate]: '校验',
+  [OrchestrationBlockKindEnum.Output]: '输出'
+}
+// 后端 OrchestrationBlockView 暂不发 kind；用 eval_kind 兜底推导展示标签
+function blockKindLabel(block: CapabilityOrchestrationBlockContract) {
+  if (block.kind) return BLOCK_KIND_LABEL[block.kind]
+  if (block.eval_kind === CapabilityEvalKindEnum.Validate) return '校验'
+  if (block.eval_kind === CapabilityEvalKindEnum.Llm) return '判断'
+  return '步骤'
+}
+
+// BO-PRD §6.3 —— 逐 block 校验（字段缺失即降级不误报）
+function blockIssues(block: CapabilityOrchestrationBlockContract): string[] {
+  const issues: string[] = []
+  if (block.eval_kind === CapabilityEvalKindEnum.Llm && !block.isolation) issues.push('隔离未声明')
+  if (block.kind === OrchestrationBlockKindEnum.Action) {
+    if (!block.permission_scopes?.length) issues.push('写入未闭合')
+    if (block.side_effect === 'external_api' || block.side_effect === 'financial') issues.push('高危副作用（Phase2 才可放行）')
+  }
+  return issues
+}
+
+// 相邻 schema 契约：仅当两侧都声明 schema 才判定，避免后端未发时误红
+function schemaBreakAt(index: number): boolean {
+  const blocks = detailResult.value.data?.blocks ?? []
+  if (index === 0) return false
+  const prev = blocks[index - 1]
+  const cur = blocks[index]
+  if (!prev?.out_schema || !cur?.in_schema) return false
+  return prev.out_schema !== cur.in_schema
+}
+
+// 发布就绪：写闸合法 + 无逐 block issue + 无相邻 schema 断裂
+const publishReady = computed(() => {
+  const data = detailResult.value.data
+  const blocks = data?.blocks ?? []
+  if (!blocks.length) return false
+  const gateOk = data?.write_gate === OrchestrationWriteGateEnum.ChangeProposal
+    || data?.write_gate === OrchestrationWriteGateEnum.None
+  const blockOk = blocks.every(b => blockIssues(b).length === 0)
+  const schemaOk = blocks.every((_, i) => !schemaBreakAt(i))
+  return gateOk && blockOk && schemaOk
+})
+
 async function loadStats() {
   statsResult.value = await getCapabilityOrchestrationStats()
 }
@@ -211,6 +297,19 @@ async function selectOrchestration(id: string) {
 
 async function loadPool() {
   poolResult.value = await getCapabilityPool()
+}
+
+async function runSelected() {
+  if (!selectedId.value || running.value) return
+  running.value = true
+  try {
+    const res = await runOrchestration(selectedId.value)
+    runResult.value = res.state === BackendStateEnum.Ready && res.data
+      ? `运行 ${res.data.id} · ${res.data.status}`
+      : res.message || '运行接口未就绪'
+  } finally {
+    running.value = false
+  }
 }
 
 onMounted(() => {
@@ -530,6 +629,97 @@ onMounted(() => {
 .builder-empty {
   padding: var(--spacing-32);
   line-height: 1.7;
+}
+
+.kind-tag {
+  border-radius: var(--radius-xs);
+  padding: var(--spacing-2) var(--spacing-8);
+  font-size: var(--font-size-10);
+  font-weight: var(--font-weight-bold);
+  background: var(--line-soft);
+  color: var(--muted);
+
+  &.logic,
+  &.llm { background: rgba(118, 83, 130, 0.16); color: var(--graph); }
+  &.action { background: rgba(161, 74, 67, 0.16); color: var(--gap); }
+  &.validate { background: rgba(50, 107, 85, 0.16); color: var(--good); }
+  &.input,
+  &.output,
+  &.deterministic { background: rgba(181, 122, 78, 0.14); color: var(--ink); }
+}
+
+.block-issues {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-6);
+  margin-top: var(--spacing-10);
+
+  .issue {
+    border-radius: var(--radius-sm);
+    padding: var(--spacing-4) var(--spacing-8);
+    background: rgba(161, 74, 67, 0.1);
+    color: var(--gap);
+    font-size: var(--font-size-10);
+  }
+}
+
+.release-gate {
+  align-self: center;
+  border-radius: var(--radius-xs);
+  padding: var(--spacing-4) var(--spacing-10);
+  font-size: var(--font-size-11);
+  font-weight: var(--font-weight-bold);
+
+  &.good { background: rgba(50, 107, 85, 0.14); color: var(--good); }
+  &.warn { background: rgba(181, 122, 78, 0.14); color: var(--gap); }
+}
+
+.run-result {
+  margin-top: var(--spacing-14);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: var(--spacing-10) var(--spacing-12);
+  background: var(--panel);
+  color: var(--muted);
+  font-family: 'SF Mono', Menlo, monospace;
+  font-size: var(--font-size-11);
+}
+
+.pool-list {
+  display: grid;
+  gap: var(--spacing-8);
+  padding: var(--spacing-12) var(--spacing-14);
+  overflow: auto;
+}
+
+.pool-item {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-10) var(--spacing-12);
+  background: var(--panel);
+}
+
+.pool-top {
+  @apply f-row;
+  align-items: center;
+  gap: var(--spacing-8);
+
+  b { color: var(--ink); font-size: var(--font-size-13); }
+}
+
+.pool-ref,
+.pool-io {
+  margin-top: var(--spacing-4);
+  color: var(--faint);
+  font-family: 'SF Mono', Menlo, monospace;
+  font-size: var(--font-size-10);
+  word-break: break-all;
+}
+
+.pool-src {
+  margin-top: var(--spacing-4);
+  color: var(--faint);
+  font-size: var(--font-size-10);
 }
 
 @media (max-width: 1100px) {

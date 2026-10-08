@@ -249,7 +249,7 @@
                 <div v-if="!m.dismissed && !m.confirmed" class="c-actions">
                   <button :class="['btn', m.warn ? 'warn' : 'primary']" @click="confirmMetric(m.id)">{{ t('cognitive.aiForge.confirmWrite') }}</button>
                   <button class="btn" @click="toast(t('cognitive.aiForge.reviseCaliber'))">{{ t('cognitive.aiForge.reviseCaliber') }}</button>
-                  <button class="btn" style="color: var(--color-error, #C76B5B)" @click="dismissMetric(m.id)">{{ t('cognitive.aiForge.dismiss') }}</button>
+                  <button class="btn" style="color: var(--color-error, #DC2626)" @click="dismissMetric(m.id)">{{ t('cognitive.aiForge.dismiss') }}</button>
                 </div>
               </div>
             </div>
@@ -603,7 +603,7 @@ function scrollStream() {
 }
 
 function confColor(c: number) {
-  return c >= 0.85 ? '#B57A4E' : c >= 0.7 ? '#A66A2E' : '#C76B5B'
+  return c >= 0.85 ? '#2563EB' : c >= 0.7 ? '#2563EB' : '#DC2626'
 }
 function confBg(c: number) {
   return c >= 0.85 ? 'rgba(181, 122, 78, 0.08)' : c >= 0.7 ? 'rgba(166, 106, 46, 0.12)' : 'rgba(199, 107, 91, 0.08)'
@@ -869,19 +869,19 @@ onUnmounted(() => document.removeEventListener('click', onDocumentClick))
 </script>
 
 <style lang="scss" scoped>
-$green: #B57A4E;
+$green: #2563EB;
 $green2: rgba(181, 122, 78, 0.07);
-$ink: #2E2E2E;
-$muted: #6E6862;
-$faint: #8A847C;
+$ink: #111827;
+$muted: #6B7280;
+$faint: #9CA3AF;
 $paper: #FFFFFF;
-$gold: #A66A2E;
+$gold: #2563EB;
 $gold-soft: rgba(166, 106, 46, 0.12);
-$blue: #B57A4E;
+$blue: #2563EB;
 $blue-soft: rgba(181, 122, 78, 0.1);
 $purple: #a78bfa;
 $purple-soft: rgba(167, 139, 250, 0.1);
-$red: #C76B5B;
+$red: #DC2626;
 $red-soft: rgba(199, 107, 91, 0.08);
 $line: rgba(127, 140, 141, 0.1);
 $shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.3);
@@ -908,7 +908,7 @@ $shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.3);
   background: rgba(255, 255, 255, 0.5);
 
   h1 {
-    font-family: Georgia, 'Times New Roman', serif;
+    font-family: system-ui, sans-serif;
     font-size: 26px;
     color: $green;
     line-height: 1;
@@ -935,11 +935,11 @@ $shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.3);
   padding: 5px 10px;
   font-size: 11px;
   font-weight: 900;
-  color: #6E6862;
+  color: #6B7280;
 
   &.active {
     background: $green;
-    color: #FAF9F6;
+    color: #F3F4F6;
     border-color: $green;
   }
 }
@@ -996,7 +996,7 @@ $shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.3);
   justify-content: center;
   font-size: 10px;
   background: $green;
-  color: #FAF9F6;
+  color: #F3F4F6;
 
   .fde & {
     background: #d8c29c;
@@ -1018,7 +1018,7 @@ $shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.3);
   max-width: 600px;
   margin-left: auto;
   background: $green;
-  color: #FAF9F6;
+  color: #F3F4F6;
   border-radius: 16px;
   padding: 10px 14px;
   font-size: 13px;
@@ -1091,7 +1091,7 @@ $shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.3);
 }
 
 .c-title {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: system-ui, sans-serif;
   font-size: 19px;
   color: $green;
   line-height: 1.2;
@@ -1122,7 +1122,7 @@ $shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.3);
   border-radius: 9px;
   padding: 8px 11px;
   font: 12px / 1.6 'SF Mono', Menlo, monospace;
-  color: #2E2E2E;
+  color: #111827;
 
   :deep(.match) {
     background: rgba(181, 122, 78, 0.12);
@@ -1174,7 +1174,7 @@ $shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.3);
 .warn-line {
   font-size: 11px;
   font-weight: 800;
-  color: #A66A2E;
+  color: #2563EB;
   padding: 5px 8px;
   border-radius: 7px;
   background: $gold-soft;
@@ -1302,7 +1302,7 @@ $shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.3);
 }
 
 .ns-check {
-  color: #B57A4E;
+  color: #2563EB;
   font-size: 16px;
   font-weight: 900;
   margin-left: auto;
@@ -1342,7 +1342,7 @@ $shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.3);
   &.selected {
     background: $green;
     border-color: $green;
-    color: #FAF9F6;
+    color: #F3F4F6;
   }
 }
 
@@ -1396,7 +1396,7 @@ $shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.3);
   border: 1px solid rgba(127, 140, 141, 0.13);
   border-radius: 9px;
   background: var(--panel);
-  color: #6E6862;
+  color: #6B7280;
   font-size: 11px;
   font-weight: 900;
   padding: 7px 11px;
@@ -1412,7 +1412,7 @@ $shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.3);
   &.primary {
     background: $green;
     border-color: $green;
-    color: #FAF9F6;
+    color: #F3F4F6;
   }
 
   &:disabled {
@@ -1500,7 +1500,7 @@ $shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.3);
   border-radius: 14px;
   border: none;
   background: $green;
-  color: #FAF9F6;
+  color: #F3F4F6;
   font-size: 18px;
   cursor: pointer;
   transition: 0.12s;
@@ -1587,7 +1587,7 @@ $shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.3);
 }
 
 .stat-val {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: system-ui, sans-serif;
   font-size: 20px;
   color: $green;
   line-height: 1.2;
@@ -1710,7 +1710,7 @@ $shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.3);
   &.open {
     background: $green;
     border-color: $green;
-    color: #FAF9F6;
+    color: #F3F4F6;
   }
 }
 
@@ -1720,9 +1720,9 @@ $shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.3);
   border-radius: 50%;
   background: $faint;
 
-  .ctx-toggle.open & { background: #FAF9F6; }
+  .ctx-toggle.open & { background: #F3F4F6; }
   &.live { background: $green; }
-  .ctx-toggle.open &.live { background: #FAF9F6; }
+  .ctx-toggle.open &.live { background: #F3F4F6; }
 }
 
 .ctx-count {
@@ -1889,7 +1889,7 @@ $shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.3);
   right: 22px;
   bottom: 22px;
   background: $green;
-  color: #FAF9F6;
+  color: #F3F4F6;
   border-radius: 12px;
   padding: 10px 14px;
   font-size: 12px;
@@ -1936,7 +1936,7 @@ $shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.3);
 }
 
 .wc-title {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: system-ui, sans-serif;
   font-size: 28px;
   color: $green;
   line-height: 1.15;

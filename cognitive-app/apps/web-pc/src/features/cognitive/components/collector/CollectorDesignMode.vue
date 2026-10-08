@@ -465,9 +465,9 @@ textarea {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #B57A4E, #8A5A3A);
-  border: 1px solid #8A5A3A;
-  color: #f1f5f9;
+  background: linear-gradient(135deg, #2563EB, #2563EB);
+  border: 1px solid #2563EB;
+  color: #F9FAFB;
   font-size: var(--font-size-12);
   font-weight: var(--font-weight-bold);
   padding: var(--spacing-8) var(--spacing-16);

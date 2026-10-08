@@ -237,7 +237,7 @@ function outputSummary(outputs: Record<string, number>) {
   code { overflow: hidden; color: var(--muted); font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
   em { color: var(--graph); font-size: 9px; font-style: normal; font-weight: 700; text-align: right; }
 }
-.run-revision b { color: var(--graph); font-family: Georgia, serif; font-size: 16px; }
+.run-revision b { color: var(--graph); font-family: system-ui, sans-serif; font-size: 16px; }
 .rh-status { color: var(--muted); font-size: 9px; font-style: normal; font-weight: 800; }
 .rh-status.success { color: var(--good); }
 .rh-status.failed { color: var(--danger); }
@@ -261,7 +261,7 @@ function outputSummary(outputs: Record<string, number>) {
 
 .data-inspector { display: flex; min-height: 0; flex-direction: column; gap: 10px; }
 .di-summary { display: grid; grid-template-columns: 100px minmax(180px, 1fr) 130px 110px; gap: 1px; overflow: hidden; border: 1px solid var(--line); border-radius: 9px; background: var(--line); }
-.di-summary > div { display: flex; min-width: 0; flex-direction: column; gap: 3px; padding: 10px 12px; background: #faf8f4; }
+.di-summary > div { display: flex; min-width: 0; flex-direction: column; gap: 3px; padding: 10px 12px; background: #FFFFFF; }
 .di-summary span { color: var(--faint); font-size: 7px; font-weight: 900; letter-spacing: .1em; }
 .di-summary b { overflow: hidden; color: var(--ink); font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
 .di-summary code { overflow: hidden; color: var(--muted); font-size: 8px; text-overflow: ellipsis; white-space: nowrap; }

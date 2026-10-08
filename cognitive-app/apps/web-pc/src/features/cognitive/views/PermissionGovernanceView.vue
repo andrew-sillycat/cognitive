@@ -2,7 +2,7 @@
   <section class="permission-page">
     <header class="page-head">
       <div>
-        <div class="eyebrow">企业本体 · Authorization governance</div>
+
         <h1>权限治理</h1>
         <p>按主体、对象、属性、事实行与行动声明授权边界，查询和执行统一受授权快照约束。</p>
       </div>
@@ -15,10 +15,28 @@
       <span><b>策略修订</b> 尚未接入</span>
     </div>
 
+    <div class="capability-truth" aria-label="授权能力现状">
+      <div class="cap ready">
+        <span class="cap-tag">已就绪</span>
+        <b>认证层 · Keycloak OIDC</b>
+        <p>JWKS 验签(issuer/audience/expiry)+ 租户隔离(TenantID)。已验签主体投影为 UserID/OrgID/TenantID。</p>
+      </div>
+      <div class="cap ready">
+        <span class="cap-tag">已就绪 · 仅到数据源级</span>
+        <b>数据源级权限</b>
+        <p>GET /datasources/{id}/permissions 可用。权限裁剪目前仅到数据源粒度,未下沉到对象/属性/事实行。</p>
+      </div>
+      <div class="cap gap">
+        <span class="cap-tag">未落地</span>
+        <b>本体级 RBAC · Authorization Snapshot · Policy Revision</b>
+        <p>本体级角色门禁、不可变授权快照与策略修订均无后端实现。本页不呈现任何合成的角色矩阵、生效策略或拒绝计数。</p>
+      </div>
+    </div>
+
     <div class="workspace">
       <section class="matrix-surface" aria-label="本体授权矩阵">
         <header><h2>本体授权矩阵</h2><span>对象 · 属性 · 事实行 · 行动</span></header>
-        <BackendGapState :state="BackendStateEnum.Gap" message="权限治理 Repository 尚未实现" />
+        <BackendGapState :state="BackendStateEnum.Gap" message="本体级 RBAC / Authorization Snapshot / Policy Revision 未落地 —— 无合成矩阵数据" />
       </section>
       <aside class="gate-rail">
         <span class="rail-kicker">Authorization gate</span>
@@ -56,7 +74,7 @@ import { BackendStateEnum } from '../types'
 
   h1 {
     margin: 3px 0 6px;
-    font-family: Georgia, "Songti SC", serif;
+    font-family: system-ui, sans-serif;
     font-size: 28px;
     line-height: 1.2;
   }
@@ -92,11 +110,46 @@ import { BackendStateEnum } from '../types'
   b { margin-right: 6px; color: var(--ink); }
 }
 
+.capability-truth {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 16px 0;
+
+  .cap {
+    padding: 13px 15px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.6);
+
+    &.gap { border-style: dashed; background: rgba(255, 255, 255, 0.32); }
+    b { display: block; margin: 8px 0 5px; font-size: 12px; }
+    p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.6; }
+  }
+
+  .cap-tag {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: #e6eee8;
+    color: #526f5d;
+    font-size: 9px;
+    font-weight: 900;
+    text-transform: uppercase;
+  }
+
+  .cap.gap .cap-tag { background: #f0e5da; color: var(--graph); }
+}
+
 .workspace {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 260px;
   min-height: 440px;
   border-bottom: 1px solid var(--line);
+}
+
+@media (max-width: 760px) {
+  .capability-truth { grid-template-columns: 1fr; }
 }
 
 .matrix-surface {

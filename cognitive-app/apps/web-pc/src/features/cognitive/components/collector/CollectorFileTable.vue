@@ -189,7 +189,7 @@ function impLabel(level: FileImportance) {
   }
 
   &.w {
-    background: #8A847C;
+    background: #9CA3AF;
   }
 }
 

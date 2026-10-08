@@ -45,7 +45,7 @@ const scenarios = [
 
   span {
     color: var(--color-text-tertiary);
-    font-family: Georgia, 'Times New Roman', serif;
+    font-family: system-ui, sans-serif;
     font-size: var(--font-size-24);
   }
 

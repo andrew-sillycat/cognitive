@@ -222,7 +222,7 @@ onMounted(() => {
 
 /* Model detail */
 .model-detail { border: 1px solid var(--line-soft); border-radius: 12px; background: var(--panel); padding: 20px; margin-bottom: 24px; }
-.md-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; h2 { font-size: 18px; font-weight: 700; font-family: Georgia, serif; } }
+.md-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; h2 { font-size: 18px; font-weight: 700; font-family: system-ui, sans-serif; } }
 .md-meta { font-size: 11px; color: var(--faint); }
 .md-offline { background: rgba(199, 107, 91, 0.06); border: 1px solid rgba(199, 107, 91, 0.2); border-radius: 8px; padding: 10px 14px; font-size: 12px; color: var(--danger); margin-bottom: 14px; }
 .md-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 14px; }

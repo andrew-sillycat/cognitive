@@ -266,7 +266,7 @@ function toggleNavigation(): void {
   background: var(--graph);
   color: #fff;
   box-shadow: 0 4px 12px rgba(37, 99, 235, 0.18);
-  font-family: Georgia, 'Songti SC', serif;
+  font-family: system-ui, sans-serif;
   font-size: 15px;
   font-weight: 700;
 }
@@ -549,8 +549,8 @@ function toggleNavigation(): void {
 
 :global(.cognitive-main .page-hero h1) {
   margin: 5px 0 5px !important;
-  font-size: 28px !important;
-  line-height: 1.15 !important;
+  font-size: var(--fs-page-title, 16px) !important;
+  line-height: 1.25 !important;
 }
 
 :global(.cognitive-main .page-hero p) {
@@ -605,7 +605,7 @@ function toggleNavigation(): void {
 
 :global(.cognitive-main .runtime-hero h2) {
   margin: 4px 0 3px !important;
-  font-size: 20px !important;
+  font-size: var(--fs-page-title, 16px) !important;
 }
 
 :global(.cognitive-main .runtime-hero p) {
@@ -621,8 +621,8 @@ function toggleNavigation(): void {
 :global(.cognitive-main .page-header h1) {
   margin-top: 3px !important;
   margin-bottom: 4px !important;
-  font-size: 25px !important;
-  line-height: 1.2 !important;
+  font-size: var(--fs-page-title, 16px) !important;
+  line-height: 1.25 !important;
 }
 
 :global(.cognitive-main .page-head p),

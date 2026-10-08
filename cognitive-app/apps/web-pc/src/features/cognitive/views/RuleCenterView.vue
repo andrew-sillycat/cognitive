@@ -2,7 +2,7 @@
   <section class="rule-center-page">
     <header class="page-header">
       <div class="page-identity">
-        <span class="eyebrow">RULE CENTER · SOLUTION-LOCKED ASSETS</span>
+
         <div class="title-line">
           <h1>规则中心</h1>
           <span v-if="source" :class="['release-badge', statusTone(source.solution.status)]">
@@ -675,7 +675,7 @@ onBeforeUnmount(() => { if (toastTimer) clearTimeout(toastTimer) })
   --rc-logic: #1f756a;
   --rc-logic-soft: #e8f2ef;
   --rc-policy: #a4662e;
-  --rc-policy-soft: #f5ede4;
+  --rc-policy-soft: #F9FAFB;
   --rc-action: #3f6780;
   --rc-action-soft: #e9f0f4;
   --rc-danger: #a54f45;
@@ -726,7 +726,7 @@ button:disabled { cursor: not-allowed; }
 .title-line h1 {
   margin: 0;
   color: #37322f;
-  font-family: Georgia, "Songti SC", serif;
+  font-family: system-ui, sans-serif;
   font-size: 27px;
   font-weight: 700;
   line-height: 1.25;
@@ -804,7 +804,7 @@ button:disabled { cursor: not-allowed; }
   border-radius: 6px;
   background: var(--rc-logic);
   color: #fff;
-  font-family: Georgia, serif;
+  font-family: system-ui, sans-serif;
   font-size: 12px;
   font-weight: 700;
 }
@@ -880,7 +880,7 @@ button:disabled { cursor: not-allowed; }
 .asset-tabs button:hover { color: var(--rc-ink); background: rgba(255, 255, 255, 0.45); }
 .asset-tabs button.active { border-bottom-color: var(--rc-logic); color: var(--rc-logic); background: rgba(255, 255, 255, 0.72); }
 .asset-tabs button b { margin-left: auto; color: var(--rc-faint); font-size: 10px; }
-.tab-mark { display: grid; width: 23px; height: 23px; place-items: center; border: 1px solid var(--rc-line); border-radius: 4px; background: #fff; font-family: Georgia, serif; font-size: 10px; }
+.tab-mark { display: grid; width: 23px; height: 23px; place-items: center; border: 1px solid var(--rc-line); border-radius: 4px; background: #fff; font-family: system-ui, sans-serif; font-size: 10px; }
 .asset-tabs button.active .tab-mark { border-color: var(--rc-logic); background: var(--rc-logic); color: #fff; }
 
 .catalog-toolbar {
@@ -987,7 +987,7 @@ button:disabled { cursor: not-allowed; }
   border-radius: 6px;
   background: var(--rc-logic-soft);
   color: var(--rc-logic);
-  font-family: Georgia, serif;
+  font-family: system-ui, sans-serif;
   font-size: 11px;
   font-weight: 700;
 }
@@ -1053,7 +1053,7 @@ button:disabled { cursor: not-allowed; }
 .asset-kind { display: block; color: var(--rc-logic); font-size: 9px; font-weight: 800; }
 .asset-kind.asset-policy { color: var(--rc-policy); }
 .asset-kind.asset-action { color: var(--rc-action); }
-.inspector-title h2 { margin: 5px 0 3px; font-family: Georgia, "Songti SC", serif; font-size: 20px; line-height: 1.3; letter-spacing: 0; }
+.inspector-title h2 { margin: 5px 0 3px; font-family: system-ui, sans-serif; font-size: 20px; line-height: 1.3; letter-spacing: 0; }
 .inspector-title > button { display: inline-flex; max-width: 100%; align-items: center; gap: 6px; padding: 2px 0; border: 0; background: transparent; color: var(--rc-faint); }
 .inspector-title > button code { overflow: hidden; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
 .inspector-title > button:hover { color: var(--rc-logic); }
@@ -1063,7 +1063,7 @@ button:disabled { cursor: not-allowed; }
 .provenance-band {
   display: grid;
   grid-template-columns: 1.4fr 0.8fr 0.7fr;
-  background: #f7f9f8;
+  background: #F9FAFB;
   border-bottom: 1px solid var(--rc-line);
 }
 
@@ -1174,12 +1174,12 @@ button:disabled { cursor: not-allowed; }
 .run-result h4 { margin: 3px 0 0; font-size: 11px; }
 .run-result h4 code { margin-left: 4px; color: var(--rc-muted); font-size: 8px; }
 .confidence { display: flex; align-items: flex-end; flex-direction: column; }
-.confidence strong { color: var(--rc-logic); font-family: Georgia, serif; font-size: 18px; }
+.confidence strong { color: var(--rc-logic); font-family: system-ui, sans-serif; font-size: 18px; }
 .confidence span { color: var(--rc-faint); font-size: 8px; }
 .result-values { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); border-bottom: 1px solid var(--rc-line-soft); }
 .result-values div { min-width: 0; padding: 13px; border-right: 1px solid var(--rc-line-soft); }
 .result-values span { display: block; overflow: hidden; color: var(--rc-faint); font-family: "SFMono-Regular", Consolas, monospace; font-size: 8px; text-overflow: ellipsis; white-space: nowrap; }
-.result-values strong { display: inline-block; margin-top: 5px; color: var(--rc-logic); font-family: Georgia, serif; font-size: 23px; }
+.result-values strong { display: inline-block; margin-top: 5px; color: var(--rc-logic); font-family: system-ui, sans-serif; font-size: 23px; }
 .result-values small { margin-left: 6px; color: var(--rc-muted); font-size: 9px; }
 .result-explanation { margin: 0; padding: 10px 13px; border-bottom: 1px solid var(--rc-line-soft); color: var(--rc-muted); font-size: 9px; line-height: 1.55; }
 .audit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; border-bottom: 1px solid var(--rc-line-soft); }

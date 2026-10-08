@@ -225,7 +225,7 @@ function getDomainCount(name?: string) {
     font-size: 28px;
     font-weight: var(--font-weight-bold);
     color: var(--good);
-    font-family: Georgia, serif;
+    font-family: system-ui, sans-serif;
   }
 
   span {
@@ -283,8 +283,8 @@ function getDomainCount(name?: string) {
   }
 
   &.w {
-    background: #8A847C;
-    box-shadow: 0 0 8px #8A847C;
+    background: #9CA3AF;
+    box-shadow: 0 0 8px #9CA3AF;
   }
 }
 
@@ -365,7 +365,7 @@ function getDomainCount(name?: string) {
   }
 
   &.w {
-    background: #8A847C;
+    background: #9CA3AF;
   }
 }
 
@@ -463,7 +463,7 @@ function getDomainCount(name?: string) {
   }
 
   &.w {
-    background: #8A847C;
+    background: #9CA3AF;
   }
 }
 
@@ -532,7 +532,7 @@ function getDomainCount(name?: string) {
   font-weight: var(--font-weight-bold);
   color: var(--ink);
   margin-bottom: 4px;
-  font-family: Georgia, serif;
+  font-family: system-ui, sans-serif;
 }
 
 .td-sub {
@@ -596,9 +596,9 @@ function getDomainCount(name?: string) {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #B57A4E, #8A5A3A);
-  border: 1px solid #8A5A3A;
-  color: #f1f5f9;
+  background: linear-gradient(135deg, #2563EB, #2563EB);
+  border: 1px solid #2563EB;
+  color: #F9FAFB;
   font-size: var(--font-size-12);
   font-weight: var(--font-weight-bold);
   padding: var(--spacing-8) var(--spacing-16);

@@ -2,7 +2,7 @@
   <section class="business-twin-layered-graph" :class="`variant-${variant}`" data-task-pack="T-003-business-twin-home">
     <header class="home-header">
       <section class="hero-copy">
-        <div class="eyebrow">Scenario · Ontology Graph · Data Source</div>
+
         <h1>
           {{ t('cognitive.businessTwin.titlePrefix') }}
           <em>{{ t('cognitive.businessTwin.titleEmphasis') }}</em>
@@ -714,7 +714,7 @@ void loadHome()
 h1 {
   margin: 0;
   color: var(--twin-ontology);
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: system-ui, sans-serif;
   font-size: var(--font-size-16);
   font-weight: var(--font-weight-bold);
   line-height: 1.2;
@@ -803,7 +803,7 @@ h1 {
 
   strong {
     color: var(--twin-scene);
-    font-family: Georgia, 'Times New Roman', serif;
+    font-family: system-ui, sans-serif;
     font-size: var(--font-size-14);
     letter-spacing: -0.02em;
   }
@@ -862,7 +862,7 @@ h1 {
   gap: var(--spacing-8);
 
   strong {
-    font-family: Georgia, 'Times New Roman', serif;
+    font-family: system-ui, sans-serif;
     font-size: var(--font-size-14);
     letter-spacing: -0.02em;
   }

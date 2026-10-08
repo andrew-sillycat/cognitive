@@ -3,12 +3,14 @@
     <header class="page-header">
       <div>
         <span class="page-kicker">{{ t('cognitive.nav.shell.businessResources') }}</span>
-        <h1>{{ t('cognitive.nav.shell.resourceCatalog') }}</h1>
-        <p>统一查找和引用已登记的数据、API、MCP、工具与 Skill，集中查看权限边界、版本和运行状态。</p>
+        <h1>{{ t('cognitive.nav.shell.resources') }}</h1>
+        <p>从一个入口管理数据源、API、MCP、工具与 Skill；连接、同步和治理属于具体资源。</p>
       </div>
       <div class="header-actions">
         <n-button secondary :loading="catalogLoading" @click="loadCatalog">↻ 刷新</n-button>
-        <n-button type="primary" @click="goDataSourceAccess">＋ 接入数据源</n-button>
+        <n-dropdown trigger="click" :options="addResourceOptions" @select="handleAddResource">
+          <n-button type="primary">＋ 添加资源</n-button>
+        </n-dropdown>
       </div>
     </header>
 
@@ -57,7 +59,9 @@
       <template v-else>
         <n-empty v-if="!filteredItems.length" class="catalog-empty" :description="emptyDescription">
           <template v-if="!searchQuery && statusFilter === 'all'" #extra>
-            <n-button size="small" type="primary" @click="goDataSourceAccess">登记第一个资源</n-button>
+            <n-dropdown trigger="click" :options="addResourceOptions" @select="handleAddResource">
+              <n-button size="small" type="primary">添加第一个资源</n-button>
+            </n-dropdown>
           </template>
         </n-empty>
 
@@ -91,21 +95,17 @@
           </table>
         </div>
 
-        <footer v-if="filteredItems.length" class="catalog-pagination">
-          <span>{{ rangeLabel }}</span>
-          <label>每页
-            <select v-model.number="pageSize" aria-label="每页数量">
-              <option :value="10">10</option><option :value="20">20</option><option :value="30">30</option>
-            </select>
-          </label>
-          <button type="button" :disabled="page <= 1" title="上一页" aria-label="上一页" @click="page--">‹</button>
-          <b>{{ page }} / {{ totalPages }}</b>
-          <button type="button" :disabled="page >= totalPages" title="下一页" aria-label="下一页" @click="page++">›</button>
-        </footer>
+        <ListPagination
+          v-if="filteredItems.length"
+          v-model:offset="pageOffset"
+          v-model:limit="pageSize"
+          class="catalog-pagination"
+          :total="filteredItems.length"
+          :page-sizes="[10, 20]" />
       </template>
     </section>
 
-    <n-drawer v-model:show="drawerVisible" :width="'min(440px, 94vw)'" placement="right">
+    <n-drawer v-model:show="drawerVisible" :width="'min(760px, 100vw)'" placement="right">
       <n-drawer-content closable>
         <template #header>
           <div class="drawer-title">
@@ -115,67 +115,86 @@
         </template>
 
         <div v-if="selectedItem" class="drawer-content">
-            <div class="drawer-status-row">
-              <span :class="['status-badge', statusTone(selectedItem.status)]">{{ statusLabel(selectedItem.status) }}</span>
+          <div class="drawer-status-row">
+            <span :class="['status-badge', statusTone(selectedItem.status)]">{{ statusLabel(selectedItem.status) }}</span>
             <code>{{ selectedItem.resource_ref }}</code>
-            </div>
+          </div>
 
-          <dl class="resource-facts">
-            <div><dt>资源类型</dt><dd>{{ resourceTypeLabel(selectedItem.type) }} / {{ selectedItem.subtype || '—' }}</dd></div>
-            <div><dt>实现引用</dt><dd>{{ implementationLabel(selectedItem) }}</dd></div>
-            <div><dt>访问边界</dt><dd>{{ resourceAccessLabel(selectedItem) }}</dd></div>
-            <div><dt>状态原因</dt><dd>{{ selectedItem.status_reason || '运行时已登记' }}</dd></div>
-          </dl>
+          <nav class="detail-tabs" aria-label="资源详情页签">
+            <button v-for="tab in detailTabs" :key="tab.key" type="button" :class="{ active: detailTab === tab.key }" @click="detailTab = tab.key">{{ tab.label }}</button>
+          </nav>
 
-          <section v-if="selectedItem.type === 'data'" class="drawer-section">
+          <template v-if="detailTab === 'overview'">
+            <dl class="resource-facts">
+              <div><dt>资源类型</dt><dd>{{ resourceTypeLabel(selectedItem.type) }} / {{ selectedItem.subtype || '—' }}</dd></div>
+              <div><dt>实现引用</dt><dd>{{ implementationLabel(selectedItem) }}</dd></div>
+              <div><dt>访问边界</dt><dd>{{ resourceAccessLabel(selectedItem) }}</dd></div>
+              <div><dt>状态原因</dt><dd>{{ selectedItem.status_reason || '运行时已登记' }}</dd></div>
+            </dl>
+            <section class="drawer-section"><header><h2>资源边界</h2></header><p class="detail-copy">资源是唯一管理入口。连接、数据对象、调度和治理状态均附着在当前资源上，不再拆成平级导航。</p></section>
+          </template>
+
+          <section v-else-if="detailTab === 'connection' || detailTab === 'implementation'" class="drawer-section">
+            <header><h2>{{ selectedItem.type === 'data' ? '连接' : '实现契约' }}</h2><span>{{ selectedItem.version || '未版本化' }}</span></header>
+            <dl class="resource-facts detail-facts"><div><dt>连接 / 实现</dt><dd>{{ implementationLabel(selectedItem) }}</dd></div><div><dt>凭据</dt><dd>托管引用 · 不显示密钥</dd></div><div><dt>Owner</dt><dd>{{ selectedItem.owner_ref || '未声明' }}</dd></div><div><dt>状态</dt><dd>{{ statusLabel(selectedItem.status) }}</dd></div></dl>
+            <div class="detail-actions"><n-button v-if="selectedItem.type === 'data'" type="primary" @click="goDataSourceAccess">编辑连接</n-button><n-button @click="loadCatalog">重新检查</n-button></div>
+          </section>
+
+          <section v-else-if="detailTab === 'objects'" class="drawer-section">
             <header><h2>数据对象</h2><span>{{ selectedItem.object_count }}</span></header>
             <div v-if="detailResult.state === BackendStateEnum.Loading" class="drawer-loading"><n-spin size="small" /> 加载详情</div>
             <div v-else-if="detailResult.state !== BackendStateEnum.Ready" class="drawer-inline-state">{{ detailStateLabel }}</div>
-            <div v-else-if="detailObjects.length" class="object-list">
-              <div v-for="object in detailObjects.slice(0, 8)" :key="object.name">
-                <span><b>{{ object.label || object.name }}</b><small>{{ object.name }}</small></span><em>{{ object.fields.length }} 字段</em>
-              </div>
-            </div>
+            <div v-else-if="detailObjects.length" class="object-list"><div v-for="object in detailObjects.slice(0, 12)" :key="object.name"><span><b>{{ object.label || object.name }}</b><small>{{ object.name }}</small></span><em>{{ object.fields.length }} 字段</em></div></div>
             <p v-else class="drawer-inline-state">当前资源尚未扫描出数据对象。</p>
           </section>
 
-          <section v-if="selectedItem.type === 'data'" class="drawer-section">
-            <header><h2>权限投影</h2><span>{{ permissionItems.length }}</span></header>
-            <div v-if="permissionsResult.state === BackendStateEnum.Loading" class="drawer-loading"><n-spin size="small" /> 加载权限</div>
-            <div v-else-if="permissionsResult.state !== BackendStateEnum.Ready" class="drawer-inline-state">权限服务尚未返回可用投影。</div>
-            <div v-else-if="permissionItems.length" class="permission-list">
-              <div v-for="permission in permissionItems" :key="`${permission.role}-${permission.level}`"><b>{{ permission.role }}</b><span>{{ permission.level }}</span><small>{{ permission.expires || '长期有效' }}</small></div>
-            </div>
-            <p v-else class="drawer-inline-state">当前资源没有附加角色授权。</p>
+          <section v-else-if="detailTab === 'schedule'" class="drawer-section">
+            <header><h2>同步与调度</h2><span>按当前资源过滤</span></header><p class="detail-copy">在这里维护当前资源的全量、增量、CDC 与触发计划；跨资源状态统一进入“运行”。</p><div class="detail-actions"><n-button type="primary" @click="goRuns">查看该资源运行</n-button><n-button @click="goRuns">新建调度</n-button></div>
           </section>
+
+          <section v-else-if="detailTab === 'profile'" class="drawer-section">
+            <header><h2>元数据画像</h2><span>Schema Revision</span></header><p class="detail-copy">字段类型、空值率、唯一度、样例值和主键候选绑定当前资源版本。</p><div class="detail-actions"><n-button type="primary" @click="goMetadata">查看画像</n-button></div>
+          </section>
+
+          <section v-else-if="detailTab === 'lineage'" class="drawer-section">
+            <header><h2>质量与血缘</h2><span>服务边界</span></header><p class="drawer-inline-state">当前聚合接口尚未返回质量规则和血缘投影；页面不会补造关系。</p>
+          </section>
+
           <section v-else class="drawer-section">
-            <header><h2>能力引用</h2><span>{{ selectedItem.capability_refs.length }}</span></header>
-            <div class="permission-list">
-              <div v-for="capability in selectedItem.capability_refs" :key="capability"><b>{{ capability }}</b><span>Ontology</span><small>声明引用</small></div>
-              <p v-if="!selectedItem.capability_refs.length" class="drawer-inline-state">当前资源没有附加能力引用。</p>
-            </div>
+            <header><h2>权限与使用</h2><span>{{ selectedItem.type === 'data' ? permissionItems.length : selectedItem.capability_refs.length }}</span></header>
+            <div v-if="selectedItem.type === 'data' && permissionsResult.state === BackendStateEnum.Loading" class="drawer-loading"><n-spin size="small" /> 加载权限</div>
+            <div v-else-if="selectedItem.type === 'data' && permissionsResult.state !== BackendStateEnum.Ready" class="drawer-inline-state">权限服务尚未返回可用投影。</div>
+            <div v-else-if="selectedItem.type === 'data' && permissionItems.length" class="permission-list"><div v-for="permission in permissionItems" :key="`${permission.role}-${permission.level}`"><b>{{ permission.role }}</b><span>{{ permission.level }}</span><small>{{ permission.expires || '长期有效' }}</small></div></div>
+            <div v-else-if="selectedItem.type !== 'data' && selectedItem.capability_refs.length" class="permission-list"><div v-for="capability in selectedItem.capability_refs" :key="capability"><b>{{ capability }}</b><span>Ontology</span><small>声明引用</small></div></div>
+            <p v-else class="drawer-inline-state">当前资源没有附加权限或使用关系。</p>
           </section>
         </div>
-
-        <template v-if="selectedItem?.type === 'data'" #footer>
-          <div class="drawer-actions">
-            <n-button @click="goDataSourceAccess">管理接入</n-button>
-            <n-button type="primary" :disabled="!selectedItem" @click="goMetadata">查看元数据与画像</n-button>
-          </div>
-        </template>
       </n-drawer-content>
     </n-drawer>
+
+    <n-modal v-model:show="addModalVisible" preset="card" title="添加资源声明" class="add-resource-modal" style="width:min(560px, 94vw)">
+      <div class="add-resource-form">
+        <label><span>资源类型</span><n-select v-model:value="addKind" :options="declarationTypeOptions" disabled /></label>
+        <label><span>资源名称</span><n-input v-model:value="addDraft.name" placeholder="例如：指标查询 API" /></label>
+        <label><span>实现引用</span><n-input v-model:value="addDraft.reference" :placeholder="`${addKind}://name@version`" /></label>
+        <label><span>Owner</span><n-input v-model:value="addDraft.owner" placeholder="负责维护和解释该资源的团队" /></label>
+        <label class="wide"><span>业务说明</span><n-input v-model:value="addDraft.description" type="textarea" placeholder="说明资源提供什么能力、谁可以使用" /></label>
+        <p>当前资源注册接口尚未开放写入；确认后只创建本地草稿，不会伪装成已登记资源。</p>
+      </div>
+      <template #footer><div class="modal-actions"><n-button @click="addModalVisible = false">取消</n-button><n-button type="primary" @click="saveLocalResourceDraft">创建本地草稿</n-button></div></template>
+    </n-modal>
   </section>
 </template>
 
 <script setup lang="ts">
 import { t } from '@dintal/i18n'
-import { NButton, NDrawer, NDrawerContent, NEmpty, NInput, NSelect, NSpin } from 'naive-ui'
-import { computed, onMounted, ref, watch } from 'vue'
+import { NButton, NDrawer, NDrawerContent, NDropdown, NEmpty, NInput, NModal, NSelect, NSpin, useMessage } from 'naive-ui'
+import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { getDatasourceDetail, getDatasourcePermissions } from '../api/businessMap.api'
 import { getBusinessResources } from '../api/businessResource.api'
 import BackendGapState from '../components/BackendGapState.vue'
+import ListPagination from '../components/ListPagination.vue'
 import {
   BackendStateEnum,
   type BackendResult,
@@ -188,19 +207,27 @@ import {
 } from '../types'
 
 type ResourceType = 'data' | 'api' | 'mcp' | 'tool' | 'skill'
+type ResourceFilter = 'all' | ResourceType
+type ResourceDetailTab = 'overview' | 'connection' | 'objects' | 'schedule' | 'profile' | 'lineage' | 'implementation' | 'access'
 
 const router = useRouter()
+const message = useMessage()
 const catalogResult = ref<BackendResult<BusinessResourceCatalogContract>>({ state: BackendStateEnum.Loading, data: null, message: '' })
 const detailResult = ref<BackendResult<DatasourceDetailContract>>({ state: BackendStateEnum.Empty, data: null, message: '' })
 const permissionsResult = ref<BackendResult<DatasourcePermissionsContract>>({ state: BackendStateEnum.Empty, data: null, message: '' })
 const catalogLoading = ref(true)
-const activeType = ref<ResourceType>('data')
+const activeType = ref<ResourceFilter>('all')
 const searchQuery = ref('')
 const statusFilter = ref('all')
-const page = ref(1)
+const pageOffset = ref(0)
 const pageSize = ref(10)
 const drawerVisible = ref(false)
 const selectedItem = ref<BusinessResourceCatalogItem | null>(null)
+const detailTab = ref<ResourceDetailTab>('overview')
+const addModalVisible = ref(false)
+const addKind = ref<Exclude<ResourceType, 'data'>>('api')
+const addDraft = reactive({ name: '', reference: '', owner: '', description: '' })
+const localDrafts = ref<BusinessResourceCatalogItem[]>([])
 let catalogRequestSequence = 0
 let detailRequestSequence = 0
 
@@ -212,6 +239,37 @@ const typeMeta: Record<ResourceType, { label: string; icon: string }> = {
   skill: { label: 'Skill', icon: 'S' }
 }
 
+const addResourceOptions = [
+  { label: '数据库', key: 'database' },
+  { label: 'Excel / 文件', key: 'file' },
+  { label: 'API', key: 'api' },
+  { label: 'MCP', key: 'mcp' },
+  { label: '工具', key: 'tool' },
+  { label: 'Skill', key: 'skill' }
+]
+const declarationTypeOptions = [
+  { label: 'API', value: 'api' },
+  { label: 'MCP', value: 'mcp' },
+  { label: '工具', value: 'tool' },
+  { label: 'Skill', value: 'skill' }
+]
+
+const detailTabs = computed<Array<{ key: ResourceDetailTab; label: string }>>(() => selectedItem.value?.type === 'data'
+  ? [
+      { key: 'overview', label: '概览' },
+      { key: 'connection', label: '连接' },
+      { key: 'objects', label: '数据对象' },
+      { key: 'schedule', label: '同步与调度' },
+      { key: 'profile', label: '元数据画像' },
+      { key: 'lineage', label: '质量与血缘' },
+      { key: 'access', label: '权限与使用' }
+    ]
+  : [
+      { key: 'overview', label: '概览' },
+      { key: 'implementation', label: '实现契约' },
+      { key: 'access', label: '权限与使用' }
+    ])
+
 const statusOptions = [
   { label: '全部状态', value: 'all' },
   { label: '可使用', value: 'ready' },
@@ -221,38 +279,34 @@ const statusOptions = [
   { label: '已弃用', value: 'deprecated' }
 ]
 
-const catalogItems = computed(() => catalogResult.value.data?.items ?? [])
-const resourceTypes = computed(() => (Object.keys(typeMeta) as ResourceType[]).map((key) => ({
-  key,
-  ...typeMeta[key],
-  count: catalogResult.value.data?.type_counts[key] ?? 0
-})))
+const catalogItems = computed(() => [...(catalogResult.value.data?.items ?? []), ...localDrafts.value])
+const resourceTypes = computed(() => [
+  { key: 'all' as const, label: '全部', icon: '全', count: catalogItems.value.length },
+  ...(Object.keys(typeMeta) as ResourceType[]).map((key) => ({ key, ...typeMeta[key], count: catalogItems.value.filter(item => item.type === key).length }))
+])
 const filteredItems = computed(() => catalogItems.value.filter((item) => {
-  if (item.type !== activeType.value) return false
+  if (activeType.value !== 'all' && item.type !== activeType.value) return false
   if (statusFilter.value !== 'all' && item.status !== statusFilter.value) return false
   const keyword = searchQuery.value.trim().toLowerCase()
   if (!keyword) return true
   return [item.name, item.description, item.resource_ref, item.location, item.type, item.subtype, item.owner_ref, item.implementation_ref].filter(Boolean).join(' ').toLowerCase().includes(keyword)
 }))
-const totalPages = computed(() => Math.max(1, Math.ceil(filteredItems.value.length / pageSize.value)))
 const visibleItems = computed(() => {
-  const offset = (page.value - 1) * pageSize.value
-  return filteredItems.value.slice(offset, offset + pageSize.value)
+  return filteredItems.value.slice(pageOffset.value, pageOffset.value + pageSize.value)
 })
-const resultCountLabel = computed(() => `${filteredItems.value.length} / ${catalogResult.value.data?.type_counts[activeType.value] ?? 0}`)
-const emptyDescription = computed(() => searchQuery.value || statusFilter.value !== 'all' ? '没有匹配的资源' : `当前目录中没有${typeMeta[activeType.value].label}资源`)
-const rangeLabel = computed(() => {
-  if (!filteredItems.value.length) return '0 / 0'
-  const start = (page.value - 1) * pageSize.value + 1
-  return `${start}–${Math.min(start + pageSize.value - 1, filteredItems.value.length)} / ${filteredItems.value.length}`
-})
+const activeTypeTotal = computed(() => activeType.value === 'all' ? catalogItems.value.length : catalogItems.value.filter(item => item.type === activeType.value).length)
+const resultCountLabel = computed(() => `${filteredItems.value.length} / ${activeTypeTotal.value}`)
+const emptyDescription = computed(() => searchQuery.value || statusFilter.value !== 'all' ? '没有匹配的资源' : activeType.value === 'all' ? '当前目录中没有资源' : `当前目录中没有${typeMeta[activeType.value].label}资源`)
 const registrySources = computed(() => catalogResult.value.data?.sources ?? [])
 const detailObjects = computed<DatasourceObjectContract[]>(() => detailResult.value.data?.objects ?? detailResult.value.data?.topics ?? [])
 const permissionItems = computed<DatasourcePermissionContract[]>(() => permissionsResult.value.data?.permissions ?? [])
 const detailStateLabel = computed(() => detailResult.value.state === BackendStateEnum.Gap ? '数据源详情接口尚未返回。' : detailResult.value.message || '暂时无法读取资源详情。')
 
-watch([activeType, searchQuery, statusFilter, pageSize], () => { page.value = 1 })
-watch(totalPages, (value) => { if (page.value > value) page.value = value })
+watch([activeType, searchQuery, statusFilter], () => { pageOffset.value = 0 })
+watch(() => filteredItems.value.length, (total) => {
+  if (pageOffset.value < total) return
+  pageOffset.value = total ? Math.floor((total - 1) / pageSize.value) * pageSize.value : 0
+})
 onMounted(loadCatalog)
 
 async function loadCatalog(): Promise<void> {
@@ -267,6 +321,7 @@ async function loadCatalog(): Promise<void> {
 
 async function openResource(item: BusinessResourceCatalogItem): Promise<void> {
   selectedItem.value = item
+  detailTab.value = 'overview'
   drawerVisible.value = true
   const requestSequence = ++detailRequestSequence
   if (item.type !== 'data' || !item.data_source_id) {
@@ -282,15 +337,76 @@ async function openResource(item: BusinessResourceCatalogItem): Promise<void> {
   permissionsResult.value = permissions
 }
 
+// 取用轴的数据源类条目不自绘接入表单，一律跳供给轴工作台（AC-B1），并携共享 datasource_id 上下文（AC-B2）。
+function workbenchQuery(seg: 'connect' | 'schedule' | 'profile'): Record<string, string> {
+  const id = selectedItem.value?.data_source_id
+  return id ? { datasource_id: id, src: id, seg } : { seg }
+}
+
 function goDataSourceAccess(): void {
   drawerVisible.value = false
-  void router.push({ name: 'CognitiveDataSourceAccess' })
+  void router.push({ name: 'CognitiveDataSourceWorkbench', query: workbenchQuery('connect') })
 }
 
 function goMetadata(): void {
   if (!selectedItem.value?.data_source_id) return
   drawerVisible.value = false
-  void router.push({ name: 'CognitiveMetaGovernance', query: { src: selectedItem.value.data_source_id } })
+  void router.push({ name: 'CognitiveDataSourceWorkbench', query: workbenchQuery('profile') })
+}
+
+function goRuns(): void {
+  drawerVisible.value = false
+  void router.push({ name: 'CognitiveDataSourceWorkbench', query: workbenchQuery('schedule') })
+}
+
+function handleAddResource(key: string | number): void {
+  const selected = String(key)
+  if (selected === 'database' || selected === 'file') {
+    selectedItem.value = null
+    void router.push({ name: 'CognitiveDataSourceWorkbench', query: { seg: 'connect', add: selected } })
+    return
+  }
+  if (!['api', 'mcp', 'tool', 'skill'].includes(selected)) return
+  addKind.value = selected as Exclude<ResourceType, 'data'>
+  Object.assign(addDraft, { name: '', reference: '', owner: '', description: '' })
+  addModalVisible.value = true
+}
+
+function saveLocalResourceDraft(): void {
+  const name = addDraft.name.trim()
+  const reference = addDraft.reference.trim()
+  const owner = addDraft.owner.trim()
+  if (!name || !reference || !owner) {
+    message.warning('请填写资源名称、实现引用和 Owner')
+    return
+  }
+  const draft: BusinessResourceCatalogItem = {
+    id: `local-${Date.now()}`,
+    name,
+    description: addDraft.description.trim() || '尚未提交 Resource Registry 的本地草稿。',
+    type: addKind.value,
+    subtype: addKind.value,
+    resource_ref: reference,
+    implementation_ref: reference,
+    version: 'local-draft',
+    status: 'preparing',
+    status_reason: '本地草稿，尚未提交 Resource Registry',
+    lifecycle_stage: 'register',
+    owner_ref: owner,
+    access_mode: 'restricted',
+    access_roles: [],
+    capability_refs: [],
+    sources: ['local_draft'],
+    object_count: 0,
+    field_count: 0,
+    mapped_count: 0,
+    updated_at: '刚刚'
+  }
+  localDrafts.value.unshift(draft)
+  activeType.value = addKind.value
+  addModalVisible.value = false
+  message.success('已创建本地资源草稿；未写入 Registry')
+  void openResource(draft)
 }
 
 function resourceIcon(type: string): string {
@@ -333,7 +449,7 @@ function resourceScale(item: BusinessResourceCatalogItem): string {
 .resource-catalog-page { min-height: 100vh; padding: 24px 32px 54px; color: var(--ink); }
 .page-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 14px; }
 .page-kicker { color: var(--source); font-size: 9px; font-weight: 900; letter-spacing: 0; }
-.page-header h1 { margin: 4px 0 3px; color: #3f5c6b; font: 700 26px/1.15 Georgia, 'Songti SC', serif; letter-spacing: 0; }
+.page-header h1 { margin: 4px 0 3px; color: #3f5c6b; font: 700 26px/1.15 system-ui, sans-serif; letter-spacing: 0; }
 .page-header p { max-width: 720px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
 .header-actions { display: flex; flex: 0 0 auto; gap: 8px; }
 
@@ -353,11 +469,11 @@ function resourceScale(item: BusinessResourceCatalogItem): string {
 .catalog-toolbar { min-height: 56px; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-bottom: 1px solid var(--line); background: #faf9f7; }
 .type-control { min-width: 0; display: flex; align-items: center; gap: 7px; }
 .control-label { color: var(--faint); font-size: 9px; font-weight: 900; white-space: nowrap; }
-.type-segments { display: inline-flex; overflow: hidden; border: 1px solid #ddd7d0; border-radius: 6px; background: #f5f2ee; }
-.type-segments button { min-width: 60px; height: 31px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; padding: 0 9px; border: 0; border-right: 1px solid #ddd7d0; background: transparent; color: #716a63; font-size: 10px; font-weight: 850; cursor: pointer; }
+.type-segments { display: inline-flex; overflow: hidden; border: 1px solid #E5E7EB; border-radius: 6px; background: #F3F4F6; }
+.type-segments button { min-width: 60px; height: 31px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; padding: 0 9px; border: 0; border-right: 1px solid #E5E7EB; background: transparent; color: #6B7280; font-size: 10px; font-weight: 850; cursor: pointer; }
 .type-segments button:last-child { border-right: 0; }
 .type-segments button:hover { background: #fff; color: #456b7d; }
-.type-segments button.active { background: #fff; color: #456b7d; box-shadow: inset 0 -2px #58788d; }
+.type-segments button.active { background: #fff; color: #456b7d; box-shadow: inset 0 -2px #2563EB; }
 .type-segments small { color: #9b948c; font-size: 8px; }
 .catalog-search { width: min(280px, 24vw); margin-left: auto; }
 .status-select { width: 118px; }
@@ -383,7 +499,7 @@ function resourceScale(item: BusinessResourceCatalogItem): string {
 .resource-icon { width: 38px; height: 38px; display: grid; place-items: center; flex: 0 0 38px; border-radius: 7px; background: #e6eef2; color: #527385; font-size: 8px; font-weight: 950; }
 .resource-icon.file, .resource-icon.upload { background: #e8efe9; color: #54735d; }
 .resource-icon.mq { background: #f4e9df; color: #9b6338; }
-.access-badge { display: inline-flex; padding: 4px 6px; border-radius: 4px; background: #f0ede9; color: #716a63; font-size: 9px; font-weight: 800; }
+.access-badge { display: inline-flex; padding: 4px 6px; border-radius: 4px; background: #f0ede9; color: #6B7280; font-size: 9px; font-weight: 800; }
 .status-badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 7px; border-radius: 99px; font-size: 9px; font-weight: 900; white-space: nowrap; }
 .status-badge::before { width: 5px; height: 5px; border-radius: 50%; background: currentColor; content: ''; }
 .status-badge.ready { background: #e7efe9; color: #54735d; }
@@ -392,19 +508,18 @@ function resourceScale(item: BusinessResourceCatalogItem): string {
 .row-open { width: 28px; height: 28px; display: grid; place-items: center; border: 1px solid transparent; border-radius: 6px; background: transparent; color: #82939b; font-size: 17px; cursor: pointer; }
 .row-open:hover { border-color: #cedae0; background: #fff; color: #4e7182; }
 
-.catalog-pagination { min-height: 45px; display: flex; align-items: center; justify-content: flex-end; gap: 8px; padding: 8px 12px; border-top: 1px solid var(--line); color: var(--faint); font-size: 9px; }
-.catalog-pagination label { display: flex; align-items: center; gap: 5px; }
-.catalog-pagination select { height: 27px; border: 1px solid var(--line); border-radius: 5px; background: #fff; color: var(--muted); font-size: 9px; }
-.catalog-pagination button { width: 27px; height: 27px; border: 1px solid var(--line); border-radius: 5px; background: #fff; color: var(--muted); font-size: 14px; cursor: pointer; }
-.catalog-pagination button:disabled { cursor: not-allowed; opacity: .4; }
-.catalog-pagination b { min-width: 34px; color: var(--muted); font-size: 9px; text-align: center; }
+.catalog-pagination { min-height: 45px; justify-content: flex-end; margin: 0; padding: 8px 12px; border-top: 1px solid var(--line); }
 
 .drawer-title span { display: block; color: #71848d; font-size: 8px; font-weight: 900; letter-spacing: 0; }
 .drawer-title b { display: block; margin-top: 3px; color: #30383c; font-size: 15px; }
 .drawer-content { color: #3d4142; }
-.drawer-status-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 14px; border-bottom: 1px solid #e9e4de; }
+.drawer-status-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 14px; border-bottom: 1px solid #F3F4F6; }
 .drawer-status-row code { overflow: hidden; color: #8a969b; font-size: 8px; text-overflow: ellipsis; white-space: nowrap; }
-.resource-facts { display: grid; grid-template-columns: 1fr 1fr; margin: 0; border-bottom: 1px solid #e9e4de; }
+.detail-tabs { display: flex; gap: 2px; overflow-x: auto; margin: 0 -24px; padding: 0 24px; border-bottom: 1px solid #F3F4F6; }
+.detail-tabs button { min-height: 40px; padding: 0 9px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: #7b7670; font-size: 9px; font-weight: 850; white-space: nowrap; cursor: pointer; }
+.detail-tabs button:hover { color: #486d7e; }
+.detail-tabs button.active { border-bottom-color: #2563EB; color: #486d7e; }
+.resource-facts { display: grid; grid-template-columns: 1fr 1fr; margin: 0; border-bottom: 1px solid #F3F4F6; }
 .resource-facts div { min-width: 0; padding: 12px 0; border-bottom: 1px solid #eee9e4; }
 .resource-facts div:nth-last-child(-n+2) { border-bottom: 0; }
 .resource-facts dt { color: #92908b; font-size: 8px; }
@@ -423,6 +538,15 @@ function resourceScale(item: BusinessResourceCatalogItem): string {
 .permission-list > div { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; align-items: center; padding: 9px 0; border-bottom: 1px solid #eee9e4; font-size: 9px; }
 .permission-list small { color: #92908b; }
 .drawer-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.detail-copy { margin: 0; padding: 14px 0; border-top: 1px solid #eee9e4; color: #74726e; font-size: 10px; line-height: 1.65; }
+.detail-facts { margin-top: 8px; border-top: 1px solid #F3F4F6; }
+.detail-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.add-resource-form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.add-resource-form label { display: grid; gap: 6px; }
+.add-resource-form label > span { color: #6B7280; font-size: 10px; font-weight: 850; }
+.add-resource-form .wide, .add-resource-form p { grid-column: 1 / -1; }
+.add-resource-form p { margin: 0; padding: 10px 12px; border-left: 3px solid #2563EB; background: #edf3f5; color: #6d777b; font-size: 9px; line-height: 1.55; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
 
 @keyframes pulse { 50% { opacity: .42; } }
 @media (max-width: 1020px) { .catalog-toolbar { align-items: flex-start; flex-wrap: wrap; } .catalog-search { width: min(330px, 55vw); margin-left: 0; } .result-count { margin-left: auto; } }
@@ -454,5 +578,8 @@ function resourceScale(item: BusinessResourceCatalogItem): string {
   .resource-facts { grid-template-columns: 1fr; }
   .resource-facts div:nth-last-child(-n+2) { border-bottom: 1px solid #eee9e4; }
   .resource-facts div:last-child { border-bottom: 0; }
+  .detail-tabs { margin: 0 -18px; padding: 0 18px; }
+  .add-resource-form { grid-template-columns: 1fr; }
+  .add-resource-form .wide, .add-resource-form p { grid-column: auto; }
 }
 </style>

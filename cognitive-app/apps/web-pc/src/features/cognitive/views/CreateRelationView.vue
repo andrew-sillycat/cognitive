@@ -11,7 +11,7 @@
 
       <section class="hero-card">
         <div class="hero-badge">Schema Contract</div>
-        <div class="eyebrow">Relation Definition</div>
+
         <h1 class="page-title">新建关系定义</h1>
         <p class="page-desc">
           这里只创建 <strong>RelationDef</strong>：先定义关系名、中文名、描述和可选属性，再选择左右对象并配置结构来源。SQL、规则、LLM、调度和审核都不在这里配置。
@@ -606,7 +606,7 @@ onMounted(async () => {
 .page-title {
   margin: var(--spacing-10) 0;
   color: var(--green-10);
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: system-ui, sans-serif;
   font-size: var(--font-size-30);
   line-height: var(--line-height-30);
 }

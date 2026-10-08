@@ -190,7 +190,7 @@ defineExpose({ svgRef, boardRef })
 
 .pipeline-board.is-drop-target {
   border-color: var(--graph);
-  background: #fffaf4;
+  background: #FFFFFF;
   box-shadow: inset 0 0 0 2px rgba(181, 122, 78, 0.12);
 }
 
@@ -242,7 +242,7 @@ defineExpose({ svgRef, boardRef })
 .output-label { text-anchor: end; }
 
 .empty-copy { text-anchor: middle; pointer-events: none; }
-.empty-title { fill: var(--ink); font-size: 17px; font-family: Georgia, serif; font-weight: 700; }
+.empty-title { fill: var(--ink); font-size: 17px; font-family: system-ui, sans-serif; font-weight: 700; }
 .empty-sub { fill: var(--faint); font-size: 10px; }
 
 .drop-feedback {

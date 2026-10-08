@@ -80,7 +80,7 @@
       <section class="period-workbench">
         <header>
           <div>
-            <span class="eyebrow">PERIOD CHECKPOINTS</span>
+
             <h2>逐期工作台</h2>
           </div>
           <p>状态来自子 PipelineVersion 与 ProductionRun，不依赖前端游标。</p>

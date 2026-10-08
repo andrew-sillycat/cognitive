@@ -157,7 +157,7 @@ watch(() => props.node?.id, () => {
   gap: 8px;
   padding: 13px 13px 11px;
   border-bottom: 1px solid var(--line);
-  background: #faf8f4;
+  background: #FFFFFF;
 }
 
 .drawer-heading {
@@ -168,7 +168,7 @@ watch(() => props.node?.id, () => {
   gap: 2px;
 
   span { color: var(--graph); font-size: 8px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
-  strong { color: var(--ink); font-family: Georgia, serif; font-size: 16px; }
+  strong { color: var(--ink); font-family: system-ui, sans-serif; font-size: 16px; }
   code { overflow: hidden; color: var(--faint); font-size: 8px; text-overflow: ellipsis; white-space: nowrap; }
 }
 
@@ -239,7 +239,7 @@ watch(() => props.node?.id, () => {
   gap: 6px;
   padding: 9px 10px;
   border-top: 1px solid var(--line);
-  background: #faf8f4;
+  background: #FFFFFF;
 }
 
 @media (max-width: 1180px) {

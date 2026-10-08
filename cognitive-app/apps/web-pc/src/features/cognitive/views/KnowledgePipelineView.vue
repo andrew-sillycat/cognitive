@@ -362,7 +362,7 @@ onMounted(loadAll)
 }
 
 .page-title {
-  font-family: Georgia, serif;
+  font-family: system-ui, sans-serif;
   font-size: 28px;
   color: var(--graph);
   margin-bottom: 6px;
@@ -390,7 +390,7 @@ onMounted(loadAll)
   flex-wrap: wrap;
   margin-bottom: 14px;
 
-  h2 { font-family: Georgia, serif; font-size: 18px; color: var(--ink); }
+  h2 { font-family: system-ui, sans-serif; font-size: 18px; color: var(--ink); }
 }
 
 .cfm-date {
@@ -423,12 +423,12 @@ onMounted(loadAll)
 }
 
 .cfm-stat-v {
-  font-family: Georgia, serif;
+  font-family: system-ui, sans-serif;
   font-size: 26px;
   line-height: 1.1;
   margin-top: 3px;
 
-  &.purple { color: #A89B8C; }
+  &.purple { color: #9CA3AF; }
   &.good { color: var(--good); }
   &.gap { color: var(--gap); }
   &.no { color: var(--danger); }
@@ -486,7 +486,7 @@ onMounted(loadAll)
   flex-shrink: 0;
 
   &.ent { background: rgba(181, 122, 78, 0.14); color: var(--graph); }
-  &.rel { background: rgba(168, 155, 140, 0.14); color: #A89B8C; }
+  &.rel { background: rgba(168, 155, 140, 0.14); color: #9CA3AF; }
   &.attr { background: rgba(181, 122, 78, 0.14); color: var(--good); }
   &.logic { background: rgba(224, 148, 75, 0.14); color: var(--gap); }
 }
@@ -503,7 +503,7 @@ onMounted(loadAll)
   margin-bottom: 4px;
 
   .rel-arrow {
-    color: #A89B8C;
+    color: #9CA3AF;
     font-family: 'SF Mono', Menlo, monospace;
     font-size: 11px;
     margin: 0 5px;
@@ -598,7 +598,7 @@ onMounted(loadAll)
   &.ok:hover { background: rgba(181, 122, 78, 0.12); }
   &.no { border-color: rgba(199, 107, 91, 0.4); color: var(--danger); }
   &.no:hover { background: rgba(199, 107, 91, 0.1); }
-  &.fix { border-color: rgba(168, 155, 140, 0.4); color: #A89B8C; }
+  &.fix { border-color: rgba(168, 155, 140, 0.4); color: #9CA3AF; }
   &.fix:hover { background: rgba(168, 155, 140, 0.1); }
 }
 
@@ -655,7 +655,7 @@ onMounted(loadAll)
 
 .kgfix-ai {
   font-size: 12px;
-  color: #A89B8C;
+  color: #9CA3AF;
   background: rgba(168, 155, 140, 0.06);
   border: 1px solid rgba(168, 155, 140, 0.2);
   border-radius: 9px;

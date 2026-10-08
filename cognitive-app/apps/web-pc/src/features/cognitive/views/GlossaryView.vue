@@ -950,7 +950,7 @@ onMounted(() => {
 }
 
 .page-title {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: system-ui, sans-serif;
   font-size: 28px;
   line-height: 1.1;
   color: var(--ink);
@@ -975,7 +975,7 @@ onMounted(() => {
 }
 
 .pane-title {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: system-ui, sans-serif;
   font-size: 19px;
   line-height: 1.2;
   color: var(--ink);
@@ -1016,9 +1016,9 @@ onMounted(() => {
   }
 
   &.primary {
-    background: linear-gradient(135deg, #B57A4E, #8A5A3A);
-    border-color: #8A5A3A;
-    color: #f1f5f9;
+    background: linear-gradient(135deg, #2563EB, #2563EB);
+    border-color: #2563EB;
+    color: #F9FAFB;
 
     &:hover {
       opacity: 0.9;
@@ -1073,7 +1073,7 @@ onMounted(() => {
 }
 
 .ov-num {
-  font-family: Georgia, serif;
+  font-family: system-ui, sans-serif;
   font-size: 30px;
   color: var(--graph);
   line-height: 1;

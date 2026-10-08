@@ -812,7 +812,7 @@ function jumpToReasoning() {
 .focus-title {
   margin: 0 0 var(--spacing-12);
   color: var(--graph);
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: system-ui, sans-serif;
   font-size: var(--font-size-30);
   line-height: 1.2;
 }
@@ -928,7 +928,7 @@ function jumpToReasoning() {
 
 .trace-input {
   color: var(--graph);
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: system-ui, sans-serif;
   font-size: var(--font-size-18);
   line-height: 1.72;
 }

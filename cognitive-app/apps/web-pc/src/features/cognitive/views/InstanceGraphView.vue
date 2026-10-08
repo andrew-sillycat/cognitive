@@ -185,7 +185,7 @@ function buildDom() {
     l.el = line
     linksG.appendChild(line)
     if (l.label) {
-      const txt = svgEl('text', { class: 'glabel-edge', 'font-size': '9', fill: '#6E6862', 'text-anchor': 'middle' })
+      const txt = svgEl('text', { class: 'glabel-edge', 'font-size': '9', fill: '#6B7280', 'text-anchor': 'middle' })
       txt.textContent = l.label
       l.elt = txt
       linksG.appendChild(txt)
@@ -197,9 +197,9 @@ function buildDom() {
     const core = svgEl('g', { class: 'gn-core' })
     const c = svgEl('circle', {
       r: String(n.r || 12),
-      fill: n.color || '#B57A4E',
+      fill: n.color || '#2563EB',
       'fill-opacity': n.type === 'onto' ? '0.92' : '0.78',
-      stroke: '#6E6862',
+      stroke: '#6B7280',
       'stroke-width': n.type === 'onto' ? '2.5' : '1.5'
     })
     core.appendChild(c)
@@ -335,7 +335,7 @@ function markSelected() {
   const selId = selectedNode.value?.id || ''
   for (const n of gNodes) {
     if (n.elc) {
-      n.elc.setAttribute('stroke', selId === n.id ? '#2E2E2E' : '#6E6862')
+      n.elc.setAttribute('stroke', selId === n.id ? '#111827' : '#6B7280')
       n.elc.setAttribute('stroke-width', selId === n.id ? '3' : n.type === 'onto' ? '2.5' : '1.5')
     }
   }
@@ -531,13 +531,13 @@ onBeforeUnmount(() => { if (rafId) cancelAnimationFrame(rafId) })
 /* Detail panel */
 .ig-detail { position: relative; width: 340px; min-width: 340px; border-right: 1px solid var(--line); overflow-y: auto; padding: 20px; background: rgba(243, 239, 234, 0.3); }
 .detail-close { position: absolute; top: 12px; right: 12px; width: 28px; height: 28px; display: grid; place-items: center; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--muted); font-size: 17px; cursor: pointer; &:hover { border-color: var(--graph); color: var(--graph); } }
-.nd-header { margin-bottom: 14px; h3 { font-family: Georgia, serif; font-size: 17px; font-weight: 700; margin: 3px 0; } }
+.nd-header { margin-bottom: 14px; h3 { font-family: system-ui, sans-serif; font-size: 17px; font-weight: 700; margin: 3px 0; } }
 .nd-sub { font-size: 12px; color: var(--muted); }
 .nd-type { display: inline-block; font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 3px 8px; border-radius: 5px; margin-bottom: 5px; &.onto { background: rgba(181, 122, 78, 0.1); color: var(--graph); } &.inst { background: rgba(181, 122, 78, 0.08); color: var(--graph); } &.prop { background: rgba(155, 107, 61, 0.08); color: #9b6b3d; } &.asset { background: rgba(124, 58, 237, 0.09); color: #7c3aed; } }
 .nd-section { margin-bottom: 14px; h4 { font-size: 10px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; padding-bottom: 4px; border-bottom: 1px solid var(--line); } }
 .nd-prop { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid rgba(0, 0, 0, 0.04); font-size: 12px; gap: 8px; .pk { color: var(--muted); white-space: nowrap; } .pv { font-weight: 600; text-align: right; word-break: break-all; &.warn { color: var(--gap); } } }
 .nd-rels { list-style: none; padding: 0; li { display: flex; align-items: center; gap: 6px; padding: 5px 8px; border-radius: 7px; background: rgba(255, 255, 255, 0.5); margin-bottom: 3px; font-size: 11px; } .dir { font-weight: 700; color: var(--graph); } .rname { margin-left: auto; font-size: 9px; color: var(--muted); } }
-.nd-cta { display: block; width: 100%; margin-top: 12px; padding: 9px; border: 0; border-radius: 9px; background: var(--graph); color: #FAF9F6; font-size: 12px; font-weight: 700; cursor: pointer; text-align: center; &:hover { opacity: 0.9; } &:disabled { background: var(--color-bg-layout); color: var(--color-text-disabled); cursor: not-allowed; opacity: 1; } }
+.nd-cta { display: block; width: 100%; margin-top: 12px; padding: 9px; border: 0; border-radius: 9px; background: var(--graph); color: #F3F4F6; font-size: 12px; font-weight: 700; cursor: pointer; text-align: center; &:hover { opacity: 0.9; } &:disabled { background: var(--color-bg-layout); color: var(--color-text-disabled); cursor: not-allowed; opacity: 1; } }
 .nd-gap { margin-top: var(--spacing-8); color: var(--color-text-tertiary); font-size: var(--font-size-12); line-height: 1.6; }
 .node-meta { margin-top: var(--spacing-4); }
 .health-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 3px; &.good { background: var(--good); } &.warn { background: var(--gap); } &.miss { background: var(--faint); } }

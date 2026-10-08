@@ -4,7 +4,7 @@
       <a class="back-link" href="#" @click.prevent="goBackToEntities">← 返回对象列表</a>
 
       <section class="hero-card">
-        <div class="eyebrow">Create Object Contract</div>
+
         <h1 class="page-title">创建对象</h1>
         <p class="page-desc">
           先确认它为什么是<strong>独立业务对象</strong>，再建立稳定<strong>主身份</strong>。属性、联邦绑定、对象视图和消费投影进入对象工作台后逐步补齐。
@@ -300,7 +300,7 @@ async function handleCreate() {
 .page-title {
   margin: 0 0 var(--spacing-12);
   color: var(--green-10);
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: system-ui, sans-serif;
   font-size: var(--font-size-30);
   line-height: var(--line-height-30);
 }
