@@ -4,7 +4,8 @@
     v-for="group in navigationGroups"
       :key="group.key"
       :class="['nav-group', group.tone]"
-      aria-label="主导航">
+      :aria-label="group.label">
+      <div class="nav-group-label">{{ group.label }}</div>
       <div class="nav-group-items">
         <article
           v-for="item in group.items"
@@ -97,8 +98,8 @@ const expandedCenters = ref<Record<string, boolean>>({})
 
 const navigationGroups = computed<NavigationGroup[]>(() => [
   {
-    key: 'main',
-    label: '主导航',
+    key: 'work',
+    label: '工作',
     tone: 'workbench',
     items: [
       {
@@ -113,30 +114,6 @@ const navigationGroups = computed<NavigationGroup[]>(() => [
         ]
       },
       {
-        key: 'repo', icon: '▦', label: '资源仓库',
-        description: '方案包、定义、版本、分支与语义 Diff。',
-        to: { name: 'CognitiveEnterpriseOntologyLibrary' },
-        routeNames: ['CognitiveEnterpriseOntologyLibrary', 'CognitiveBusinessMap', 'CognitiveOntologyDefinitionLibrary', 'CognitiveJourneyDefinitions', 'CognitiveObjectExplorer', 'CognitiveInstanceGraph', 'CognitiveLineage', 'CognitiveGlossary', 'CognitiveRuleCenter', 'CognitiveExperienceCenter', 'CognitiveCreateEntity', 'CognitiveCreateRelation', 'CognitiveEntityWorkbench', 'CognitivePropertyDetail', 'CognitiveFileAssetProcessing', 'CognitiveDataStandards'],
-        children: [
-          { key: 'packages', label: '包目录', to: { name: 'CognitiveEnterpriseOntologyLibrary' }, routeNames: ['CognitiveEnterpriseOntologyLibrary'] },
-          { key: 'definitions', label: '定义库', to: { name: 'CognitiveOntologyDefinitionLibrary' }, routeNames: ['CognitiveOntologyDefinitionLibrary'] },
-          { key: 'objects', label: '对象浏览', to: { name: 'CognitiveObjectExplorer' }, routeNames: ['CognitiveObjectExplorer'] },
-          { key: 'journeys', label: 'Journey 定义', to: { name: 'CognitiveJourneyDefinitions' }, routeNames: ['CognitiveJourneyDefinitions'] },
-          { key: 'facts', label: '事实图谱', to: { name: 'CognitiveInstanceGraph' }, routeNames: ['CognitiveInstanceGraph'] },
-          { key: 'lineage', label: '语义溯源', to: { name: 'CognitiveLineage' }, routeNames: ['CognitiveLineage'] }
-        ]
-      },
-      {
-        key: 'gateway', icon: '▤', label: '资源网关',
-        description: '数据源、API、MCP 工具、Skill 与连接状态。',
-        to: { name: 'CognitiveResourceCatalog' },
-        routeNames: ['CognitiveResourceCatalog', 'CognitiveDataSourceWorkbench', 'CognitiveDataSourceAccess', 'CognitiveCollectionSchedule', 'CognitiveMetaGovernance', 'CognitiveAiFoundation', 'CognitiveModelPackLoading', 'CognitiveFileCollector'],
-        children: [
-          { key: 'catalog', label: '资源目录', to: { name: 'CognitiveResourceCatalog' }, routeNames: ['CognitiveResourceCatalog'] },
-          { key: 'ingest', label: '数据接入', to: { name: 'CognitiveDataSourceWorkbench' }, routeNames: ['CognitiveDataSourceWorkbench', 'CognitiveDataSourceAccess', 'CognitiveCollectionSchedule', 'CognitiveMetaGovernance', 'CognitiveFileCollector'] }
-        ]
-      },
-      {
         key: 'validation', icon: '✓', label: '验证推演',
         description: '结构检查、评测、模拟与 What-if 推演。',
         to: { name: 'CognitiveValidationCenter' },
@@ -147,6 +124,48 @@ const navigationGroups = computed<NavigationGroup[]>(() => [
         description: '选择 Release 与目标 Harness,生成交付包。',
         to: { name: 'CognitiveDeliveryManagement' },
         routeNames: ['CognitiveDeliveryManagement']
+      }
+    ]
+  },
+  {
+    key: 'assets',
+    label: '企业资产',
+    tone: 'asset',
+    items: [
+      {
+        key: 'ontology', icon: '◎', label: '企业本体',
+        description: '领域、术语、定义库、对象与事实图谱。',
+        to: { name: 'CognitiveBusinessMap' },
+        routeNames: ['CognitiveBusinessMap', 'CognitiveOntologyDefinitionLibrary', 'CognitiveJourneyDefinitions', 'CognitiveObjectExplorer', 'CognitiveInstanceGraph', 'CognitiveLineage', 'CognitiveGlossary', 'CognitiveDataStandards', 'CognitiveCreateEntity', 'CognitiveCreateRelation', 'CognitiveEntityWorkbench', 'CognitivePropertyDetail', 'CognitiveFileAssetProcessing'],
+        children: [
+          { key: 'map', label: '语义地图', to: { name: 'CognitiveBusinessMap' }, routeNames: ['CognitiveBusinessMap'] },
+          { key: 'definitions', label: '定义库', to: { name: 'CognitiveOntologyDefinitionLibrary' }, routeNames: ['CognitiveOntologyDefinitionLibrary'] },
+          { key: 'glossary', label: '术语', to: { name: 'CognitiveGlossary' }, routeNames: ['CognitiveGlossary'] },
+          { key: 'objects', label: '对象浏览', to: { name: 'CognitiveObjectExplorer' }, routeNames: ['CognitiveObjectExplorer'] },
+          { key: 'facts', label: '事实图谱', to: { name: 'CognitiveInstanceGraph' }, routeNames: ['CognitiveInstanceGraph'] },
+          { key: 'lineage', label: '语义溯源', to: { name: 'CognitiveLineage' }, routeNames: ['CognitiveLineage'] }
+        ]
+      },
+      {
+        key: 'market', icon: '▦', label: '市场',
+        description: '方案包与知识包货架:版本、分支、语义 Diff 与评审。',
+        to: { name: 'CognitiveEnterpriseOntologyLibrary' },
+        routeNames: ['CognitiveEnterpriseOntologyLibrary', 'CognitiveModelPackLoading', 'CognitiveRuleCenter', 'CognitiveExperienceCenter'],
+        children: [
+          { key: 'packages', label: '包目录', to: { name: 'CognitiveEnterpriseOntologyLibrary' }, routeNames: ['CognitiveEnterpriseOntologyLibrary'] },
+          { key: 'rules', label: '规则中心', to: { name: 'CognitiveRuleCenter' }, routeNames: ['CognitiveRuleCenter'] },
+          { key: 'experience', label: '经验方案', to: { name: 'CognitiveExperienceCenter' }, routeNames: ['CognitiveExperienceCenter'] }
+        ]
+      },
+      {
+        key: 'gateway', icon: '▤', label: '资源网关',
+        description: '数据源、API、MCP 工具、Skill 与连接状态。',
+        to: { name: 'CognitiveResourceCatalog' },
+        routeNames: ['CognitiveResourceCatalog', 'CognitiveDataSourceWorkbench', 'CognitiveDataSourceAccess', 'CognitiveCollectionSchedule', 'CognitiveMetaGovernance', 'CognitiveAiFoundation', 'CognitiveFileCollector'],
+        children: [
+          { key: 'catalog', label: '资源目录', to: { name: 'CognitiveResourceCatalog' }, routeNames: ['CognitiveResourceCatalog'] },
+          { key: 'ingest', label: '数据接入', to: { name: 'CognitiveDataSourceWorkbench' }, routeNames: ['CognitiveDataSourceWorkbench', 'CognitiveDataSourceAccess', 'CognitiveCollectionSchedule', 'CognitiveMetaGovernance', 'CognitiveFileCollector'] }
+        ]
       }
     ]
   }
