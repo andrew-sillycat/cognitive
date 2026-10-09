@@ -175,11 +175,11 @@ const definitionTypes: DefinitionTypeItem[] = [
   {
     key: 'analysis',
     mark: 'Σ',
-    label: '分析定义',
-    technicalName: 'AnalysisDefinition',
+    label: '分析方案',
+    technicalName: 'AnalysisSpec',
     description: '组合指标、分析方法、Logic、Evidence 和报告输出，指导 AI 生成可追溯的分析产物。',
     openLabel: '进入项目构建',
-    countKeys: ['analysis_definition', 'analysisdefinition', '分析定义'],
+    countKeys: ['analysis_spec', 'analysisspec', '分析方案'],
     tone: 'analysis',
     to: { name: 'CognitiveFactoryWorkbench', query: { focus: 'analysis' } }
   }

@@ -213,7 +213,7 @@
           <section v-if="activeProjectTab === 'version'" class="control-card summary-card">
             <div class="control-card-head"><span class="section-eyebrow">工程快照</span><span class="revision">{{ revision }}</span></div>
             <div class="snapshot-grid"><div><strong>{{ snapshot.object }}</strong><small>对象</small></div><div><strong>{{ snapshot.relation }}</strong><small>关系</small></div><div><strong>{{ snapshot.logic }}</strong><small>逻辑</small></div><div><strong>{{ snapshot.journey }}</strong><small>Journey</small></div></div>
-            <div class="solution-asset-strip"><span><b>{{ candidateKindCount('Metric') }}</b>指标</span><span><b>{{ candidateKindCount('AnalysisDefinition') }}</b>分析定义</span><span><b>{{ candidateKindCount('Policy') }}</b>规则</span></div>
+            <div class="solution-asset-strip"><span><b>{{ candidateKindCount('Metric') }}</b>指标</span><span><b>{{ candidateKindCount('AnalysisSpec') }}</b>分析方案</span><span><b>{{ candidateKindCount('Policy') }}</b>规则</span></div>
             <button class="text-button" type="button" @click="openDefinitions">进入原语目录 →</button>
           </section>
         </aside>
@@ -388,7 +388,7 @@ const lastPublishedAtLabel = computed(() => publishedAt.value ? new Date(publish
 const validationMessage = computed(() => validationState.value === 'passed' ? '所有引用和运行契约均已通过，可以生成新的 staging 版本。' : candidates.value.length ? '接受或跳过全部候选后运行检查，系统会把问题定位到具体变更。' : '先生成一组候选变更，再运行结构与引用检查。')
 const journeyStageLabel = computed(() => journey.value?.stage_label || '立项')
 
-function kindMark(kind: string) { return ({ Object: 'O', Property: 'P', Relation: 'R', Event: 'E', Function: 'ƒ', Logic: 'L', Policy: 'P', Action: 'A', Evidence: '◇', Journey: 'J', Metric: 'M', AnalysisDefinition: 'Σ' } as Record<string, string>)[kind] || '·' }
+function kindMark(kind: string) { return ({ Object: 'O', Property: 'P', Relation: 'R', Event: 'E', Function: 'ƒ', Logic: 'L', Policy: 'P', Action: 'A', Evidence: '◇', Journey: 'J', Metric: 'M', AnalysisSpec: 'Σ' } as Record<string, string>)[kind] || '·' }
 function candidateKindCount(kind: string) { return candidates.value.filter(item => item.kind === kind).length }
 async function generateCandidates() {
   if (!hasWorkspace.value || !goal.value.trim() || generating.value) return
@@ -410,7 +410,7 @@ async function generateCandidates() {
     const directCandidates = factoryResult.data.candidates.map(candidate => ({
       id: candidate.id,
       title: candidate.title,
-      kind: ({ object: 'Object', property: 'Property', relation: 'Relation', event: 'Event', function: 'Function', logic: 'Logic', policy: 'Policy', action: 'Action', evidence: 'Evidence', journey: 'Journey', metric: 'Metric', analysis_definition: 'AnalysisDefinition' } as Record<string, string>)[candidate.kind.toLowerCase()] || candidate.kind,
+      kind: ({ object: 'Object', property: 'Property', relation: 'Relation', event: 'Event', function: 'Function', logic: 'Logic', policy: 'Policy', action: 'Action', evidence: 'Evidence', journey: 'Journey', metric: 'Metric', analysis_spec: 'AnalysisSpec' } as Record<string, string>)[candidate.kind.toLowerCase()] || candidate.kind,
       reason: candidate.reason || '由 CognitiveFactory 语义构建器根据当前目标提出。',
       source: candidate.source,
       confidence: candidate.confidence,
@@ -468,7 +468,7 @@ async function generateCandidates() {
         const backendCandidates = cards.map((card, index) => {
           const payload = card.payload || {}
           const rawKind = String(payload.primitive_kind || payload.kind || card.type || 'Object')
-          const kindAliases: Record<string, string> = { object: 'Object', property: 'Property', relation: 'Relation', event: 'Event', function: 'Function', logic: 'Logic', policy: 'Policy', action: 'Action', evidence: 'Evidence', journey: 'Journey', metric: 'Metric', analysis_definition: 'AnalysisDefinition', analysisdefinition: 'AnalysisDefinition' }
+          const kindAliases: Record<string, string> = { object: 'Object', property: 'Property', relation: 'Relation', event: 'Event', function: 'Function', logic: 'Logic', policy: 'Policy', action: 'Action', evidence: 'Evidence', journey: 'Journey', metric: 'Metric', analysis_spec: 'AnalysisSpec', analysisspec: 'AnalysisSpec' }
           const kind = kindAliases[rawKind.trim().toLowerCase()] || 'Object'
           return {
             id: card.id || `backend-${index}`,

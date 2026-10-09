@@ -177,11 +177,11 @@
           </section>
 
           <section v-else class="drawer-section">
-            <header><h2>权限与使用</h2><span>{{ selectedItem.type === 'data' ? permissionItems.length : selectedItem.capability_refs.length }}</span></header>
+            <header><h2>权限与使用</h2><span>{{ selectedItem.type === 'data' ? permissionItems.length : selectedItem.action_refs.length }}</span></header>
             <div v-if="selectedItem.type === 'data' && permissionsResult.state === BackendStateEnum.Loading" class="drawer-loading"><n-spin size="small" /> 加载权限</div>
             <div v-else-if="selectedItem.type === 'data' && permissionsResult.state !== BackendStateEnum.Ready" class="drawer-inline-state">权限服务尚未返回可用投影。</div>
             <div v-else-if="selectedItem.type === 'data' && permissionItems.length" class="permission-list"><div v-for="permission in permissionItems" :key="`${permission.role}-${permission.level}`"><b>{{ permission.role }}</b><span>{{ permission.level }}</span><small>{{ permission.expires || '长期有效' }}</small></div></div>
-            <div v-else-if="selectedItem.type !== 'data' && selectedItem.capability_refs.length" class="permission-list"><div v-for="capability in selectedItem.capability_refs" :key="capability"><b>{{ capability }}</b><span>Ontology</span><small>声明引用</small></div></div>
+            <div v-else-if="selectedItem.type !== 'data' && selectedItem.action_refs.length" class="permission-list"><div v-for="action in selectedItem.action_refs" :key="action"><b>{{ action }}</b><span>Ontology</span><small>声明引用</small></div></div>
             <p v-else class="drawer-inline-state">当前资源没有附加权限或使用关系。</p>
           </section>
         </div>
@@ -459,7 +459,7 @@ function saveLocalResourceDraft(): void {
     owner_ref: owner,
     access_mode: 'restricted',
     access_roles: [],
-    capability_refs: [],
+    action_refs: [],
     sources: ['local_draft'],
     object_count: 0,
     field_count: 0,
@@ -504,7 +504,7 @@ function implementationLabel(item: BusinessResourceCatalogItem): string {
 }
 
 function resourceScale(item: BusinessResourceCatalogItem): string {
-  if (item.type !== 'data') return item.capability_refs.length ? `${item.capability_refs.length} 个能力引用` : '目录资源'
+  if (item.type !== 'data') return item.action_refs.length ? `${item.action_refs.length} 个动作引用` : '目录资源'
   return `${item.object_count} 个对象`
 }
 </script>

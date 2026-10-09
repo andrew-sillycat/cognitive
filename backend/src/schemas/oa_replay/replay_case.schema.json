@@ -1,0 +1,66 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "oa-replay/replay-case/1.0",
+  "title": "OA Replay Case",
+  "description": "L2层：规范化案例——input/output已分离，正文已抽取，可直接喂给agent",
+  "type": "object",
+  "required": ["schema_version", "case_id", "package_id", "input", "input_sha256", "raw_decision", "extraction"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "oa-replay/replay-case/1.0" },
+    "case_id": { "type": "string", "pattern": "^lb-[0-9a-f]{8}$" },
+    "package_id": { "type": "string", "description": "对应L1的source_dir" },
+    "batch_id": { "type": "string" },
+    "input": {
+      "type": "object",
+      "description": "只有这部分可以喂给模型",
+      "required": ["title", "sender", "text", "as_of"],
+      "properties": {
+        "title": { "type": "string" },
+        "sender": { "type": "string" },
+        "doc_number": { "type": "string" },
+        "source_channel": {
+          "type": "string",
+          "enum": ["superior", "subordinate", "peer", "public_appeal", "npc_cppcc", "other", "unknown"]
+        },
+        "text": { "type": "string", "description": "OFD/PDF抽取后的正文，已去重" },
+        "as_of": { "type": "string", "format": "date" }
+      }
+    },
+    "input_sha256": {
+      "type": "string",
+      "description": "sha256(title+sender+text)，与validate_plan.py完全一致，作为防泄漏和缓存键",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "raw_decision": {
+      "type": "object",
+      "description": "从output-side文件抽出的人类原始决定，是金标原料，绝不进input",
+      "properties": {
+        "reference_opinion": { "type": "string" },
+        "decision_source": { "type": "string" },
+        "routing_table_text": { "type": "string" }
+      }
+    },
+    "extraction": {
+      "type": "object",
+      "required": ["extractor_version", "extracted_at"],
+      "properties": {
+        "extractor_version": { "type": "string", "examples": ["oa-export-connector/1.0"] },
+        "extracted_at": { "type": "string", "format": "date-time" },
+        "extracted_from": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "参与正文拼接的文件路径列表"
+        },
+        "dedup_dropped": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "因去重被丢弃的文件（带_1等后缀的重复份）"
+        },
+        "extraction_warnings": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,94 @@
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: harvest_root
+      MYSQL_DATABASE: dintal_harvest
+      MYSQL_USER: harvest
+      MYSQL_PASSWORD: harvest_pass
+    ports:
+      - "13306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "16379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 2s
+      retries: 5
+
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: harvest_minio
+      MINIO_ROOT_PASSWORD: harvest_minio_pass
+    ports:
+      - "19000:9000"
+      - "19001:9001"
+    volumes:
+      - minio_data:/data
+
+  # Keycloak 身份库独立于 Cognitive 业务库，避免账号生命周期与本体数据耦合。
+  keycloak-db:
+    profiles: ["identity"]
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: keycloak
+      POSTGRES_USER: keycloak
+      POSTGRES_PASSWORD: ${KEYCLOAK_DB_PASSWORD:-keycloak_dev_password}
+    volumes:
+      - keycloak_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U keycloak -d keycloak"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  keycloak:
+    profiles: ["identity"]
+    image: quay.io/keycloak/keycloak:26.2.5
+    command: start-dev --import-realm
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://keycloak-db:5432/keycloak
+      KC_DB_USERNAME: keycloak
+      KC_DB_PASSWORD: ${KEYCLOAK_DB_PASSWORD:-keycloak_dev_password}
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN_USERNAME:-admin}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:-admin}
+      KC_HEALTH_ENABLED: "true"
+      KC_METRICS_ENABLED: "true"
+      KC_HOSTNAME_STRICT: "false"
+    depends_on:
+      keycloak-db:
+        condition: service_healthy
+    ports:
+      - "18080:8080"
+      - "19090:9000"
+    volumes:
+      - ./docker/keycloak/realm:/opt/keycloak/data/import:ro
+
+  # cognitive-km 的 RAGFlow 后端入口（仅端口记录；不可独立运行）。
+  # RAGFlow 自带 Elasticsearch + MySQL + Redis + MinIO，需用官方 compose 独立部署。
+  # 默认不启动；真实部署见 docker/ragflow/README.md。
+  ragflow:
+    profiles: ["ragflow"]
+    image: infiniflow/ragflow:v0.26.4
+    ports:
+      - "9380:80"
+    environment:
+      DOC_ENGINE: elasticsearch
+
+volumes:
+  mysql_data:
+  minio_data:
+  keycloak_db_data:

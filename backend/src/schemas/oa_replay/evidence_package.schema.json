@@ -1,0 +1,115 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "oa-replay/evidence-package/1.0",
+  "title": "OA Evidence Package",
+  "description": "L1层：原始证据包的不可变元数据描述，对应一个OA事项的完整文件集",
+  "type": "object",
+  "required": ["schema_version", "source_dir", "package_uuid", "case_id", "batch_id", "sealed_at", "files", "manifest_sha256"],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "oa-replay/evidence-package/1.0"
+    },
+    "source_dir": {
+      "type": "string",
+      "description": "物理文件夹名（原始、不可变、溯源锚点）",
+      "pattern": "^a[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}a$"
+    },
+    "package_uuid": {
+      "type": "string",
+      "description": "去壳后的规范UUID",
+      "pattern": "^[0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12}$"
+    },
+    "case_id": {
+      "type": "string",
+      "description": "人类可读短ID（lb- + UUID前8位）",
+      "pattern": "^lb-[0-9a-f]{8}$"
+    },
+    "batch_id": {
+      "type": "string",
+      "description": "批次标识（用于区分来源和质量分层）",
+      "examples": ["validation-100", "liangban-csv-77"]
+    },
+    "naming_scheme": {
+      "type": "string",
+      "description": "命名规则版本，用于可逆映射",
+      "const": "oa-export-wrapped/1.0"
+    },
+    "sealed_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "封存时间戳（ISO 8601）"
+    },
+    "classification": {
+      "type": "string",
+      "enum": ["public", "internal", "confidential", "restricted"],
+      "description": "密级分类",
+      "default": "internal"
+    },
+    "files": {
+      "type": "array",
+      "description": "包内文件清单，每个文件带角色和IO归属",
+      "items": {
+        "$ref": "#/definitions/FileEntry"
+      }
+    },
+    "manifest_sha256": {
+      "type": "string",
+      "description": "所有文件SHA256排序后的哈希（整包指纹）",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "invariants": {
+      "type": "object",
+      "description": "可测不变式",
+      "properties": {
+        "reversible_naming": {
+          "type": "string",
+          "const": "'a' + package_uuid + 'a' == source_dir"
+        }
+      }
+    }
+  },
+  "definitions": {
+    "FileEntry": {
+      "type": "object",
+      "required": ["path", "sha256", "role", "io_side"],
+      "properties": {
+        "path": {
+          "type": "string",
+          "description": "相对文件路径（原始文件名）"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "size_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "format": {
+          "type": "string",
+          "enum": ["pdf", "ofd", "docx", "doc", "xlsx", "xls", "txt", "unknown"],
+          "description": "文件格式"
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "incoming_main",
+            "incoming_attachment",
+            "doc_form",
+            "layout_file",
+            "routing_decision",
+            "circulation_history",
+            "duplicate"
+          ],
+          "description": "文档角色（S3阶段判定）"
+        },
+        "io_side": {
+          "type": "string",
+          "enum": ["input", "output", "context"],
+          "description": "输入输出归属（防泄漏关键）"
+        }
+      }
+    }
+  }
+}

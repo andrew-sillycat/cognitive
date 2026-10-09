@@ -544,6 +544,12 @@ export interface BusinessMapLogicSupplyContract {
   label?: string
 }
 
+export interface BusinessMapLogicRetrievalContract {
+  always_recall: boolean
+  surface_cues: string[]
+  semantic_queries: string[]
+}
+
 export interface BusinessMapLogicContract {
   id: string
   name: string
@@ -566,6 +572,16 @@ export interface BusinessMapLogicContract {
   on_conflict: string
   sample_input?: string
   hint?: string
+  // 负向下界与召回态 —— 与元模型 LogicDef 同名字段对位。
+  // prohibitions 是判定的下界：Intent 说该判什么，它说不许怎么判。
+  prohibitions: string[]
+  boundaries: string[]
+  review_when: string[]
+  exclusive_with: string[]
+  retrieval: BusinessMapLogicRetrievalContract | null
+  resolution: string
+  resolution_label?: string
+  governance_gap: string[]
 }
 
 export interface BusinessMapLogicSummaryContract {
@@ -573,6 +589,7 @@ export interface BusinessMapLogicSummaryContract {
   runnable_count: number
   review_count: number
   unassigned_count: number
+  gap_count: number
 }
 
 export interface BusinessMapLogicListContract {
@@ -672,6 +689,9 @@ export interface LogicDryRunResponseContract {
     contract: string
   }
   matched: boolean
+  // 三态判定：证据不足或触及 review_when 时为 review，不得渲染成"未命中"。
+  status: 'matched' | 'unmatched' | 'review'
+  review_reason?: string
   resolution: string
   result: Record<string, string>
   evidence_refs: string[]
@@ -822,6 +842,29 @@ export interface AiForgePostMessageResponse {
   message: AiForgeMessage
   intent: AiForgeIntent
   cards: AiForgeCard[]
+}
+export interface AiForgeGenerateCardsResponse {
+  cards: AiForgeCard[]
+  matched_capability?: string
+  match_reason?: string
+  confidence?: number
+  resolved_by?: string
+}
+
+export interface AiForgeContextItem {
+  id: string
+  label: string
+}
+
+export interface AiForgeContextCategory {
+  key: string
+  label: string
+  loaded: AiForgeContextItem[]
+}
+
+export interface AiForgeContextResponse {
+  categories: AiForgeContextCategory[]
+  tool_scope: string[]
 }
 
 /** GET /api/ai-workbench/sessions/{id}/entities */
@@ -988,8 +1031,8 @@ export interface DataSourceItemContract {
   status: 'active' | 'inactive'
 }
 
-/** B-01: GET /api/cognitive/data-sources response */
-export interface DataSourceContract {
+/** B-01: GET /api/cognitive/data-sources response (legacy list; renamed to avoid clash with supply-axis DataSourceContract) */
+export interface DataSourceListContract {
   sources: DataSourceItemContract[]
   total: number
 }
@@ -1338,7 +1381,7 @@ export interface BusinessResourceCatalogItem {
   access_roles: string[]
   connector_ref?: string
   implementation_ref?: string
-  capability_refs: string[]
+  action_refs: string[]
   sources: string[]
   location?: string
   object_count: number
@@ -1361,6 +1404,79 @@ export interface BusinessResourceCatalogContract {
   status_counts: Record<string, number>
   sources: BusinessResourceCatalogSource[]
 }
+
+/** BR-PRD §4.3: Data-source workbench category (对齐 metadata-base cat 与 MetadataSourceTypeEnum). */
+export const DataSourceCatEnum = {
+  Db: 'db',
+  Api: 'api',
+  Mq: 'mq',
+  File: 'file',
+  Upload: 'upload'
+} as const
+export type DataSourceCat = (typeof DataSourceCatEnum)[keyof typeof DataSourceCatEnum]
+
+/** BR-PRD §4.3: Data-source connection status (对齐 metadata-base status). */
+export const DataSourceStatusEnum = {
+  Ok: 'ok',
+  Pending: 'pending',
+  Error: 'err'
+} as const
+export type DataSourceStatus = (typeof DataSourceStatusEnum)[keyof typeof DataSourceStatusEnum]
+
+/** BR-PRD §4.3: Single field within a data-source dataset. */
+export interface DataSourceField {
+  n: string
+  c: string
+  t: string
+  map: string | null
+  sample?: string
+}
+
+/** BR-PRD §4.3: A dataset (table / endpoint / topic / file) under a data source. */
+export interface DataSourceDataset {
+  name: string
+  label: string
+  kind?: string
+  fields: DataSourceField[]
+  partitions?: { path: string; rows: string; latest?: boolean }[]
+}
+
+/** BR-PRD §4.3: Scan strategy (对齐 metadata-base scanConfig). */
+export interface DataSourceScanConfig {
+  type_routes?: { exts: string[]; handler: string }[]
+  name_rules?: { tag: string; pattern: string; target: string }[]
+  excludes?: string[]
+  cursor_field?: string
+}
+
+/** BR-PRD §4.3: Supply-axis data-source contract shared across the workbench three segments. */
+export interface DataSourceContract {
+  id: string
+  data_source_id: string
+  name: string
+  cat: DataSourceCat
+  type: string
+  status: DataSourceStatus
+  host?: string | null
+  db?: string
+  objects: number
+  named_obj?: number
+  fields: number
+  mapped: number
+  refreshed: string
+  datasets: DataSourceDataset[]
+  scan_config?: DataSourceScanConfig
+}
+
+/** BR-PRD §5.2: Supply-axis data-source workbench segment key (接入/调度/画像/数据集). */
+export const DataSourceWorkbenchSegmentEnum = {
+  Connect: 'connect',
+  Schedule: 'schedule',
+  Profile: 'profile',
+  Datasets: 'datasets'
+} as const
+export type DataSourceWorkbenchSegment =
+  (typeof DataSourceWorkbenchSegmentEnum)[keyof typeof DataSourceWorkbenchSegmentEnum]
 
 /** T-021: Metadata governance source type (治理投影对象来源类型) */
 export const MetadataSourceTypeEnum = {
@@ -2138,8 +2254,17 @@ export interface ModelPackItemContract {
   reason?: string
   stats: {
     entities: number | null
-    capabilities: number | null
     orchestrations: number | null
+    journeys: number | null
+    analysis_specs: number | null
+    metric_specs: number | null
+    analysis_methods: number | null
+    report_sections: number | null
+    report_templates: number | null
+    workflows: number | null
+    resource_bindings: number | null
+    harness_bindings: number | null
+    delivery_manifests: number | null
   }
 }
 
@@ -2160,6 +2285,16 @@ export interface ModelPackActiveContract {
     relations: number | null
     rules: number | null
     orchestrations: number | null
+    journeys: number | null
+    analysis_specs: number | null
+    metric_specs: number | null
+    analysis_methods: number | null
+    report_sections: number | null
+    report_templates: number | null
+    workflows: number | null
+    resource_bindings: number | null
+    harness_bindings: number | null
+    delivery_manifests: number | null
   }
 }
 
@@ -2251,6 +2386,32 @@ export const CapabilityEvalKindEnum = {
 } as const
 export type CapabilityEvalKind = (typeof CapabilityEvalKindEnum)[keyof typeof CapabilityEvalKindEnum]
 
+// BO-PRD §4.2 —— 编排 block 类型 / 触发 / 写入闸 / 副作用
+export const OrchestrationBlockKindEnum = {
+  Input: 'input', Logic: 'logic', Action: 'action',
+  Validate: 'validate', Output: 'output'
+} as const
+export type OrchestrationBlockKind = (typeof OrchestrationBlockKindEnum)[keyof typeof OrchestrationBlockKindEnum]
+
+// write_gate 对齐后端 schema.OrchestrationGovernance.WriteGate
+// change_proposal=写操作经 ChangeProposal 确认（红线）；none=纯读/预览编排
+export const OrchestrationWriteGateEnum = {
+  ChangeProposal: 'change_proposal', None: 'none'
+} as const
+export type OrchestrationWriteGate = (typeof OrchestrationWriteGateEnum)[keyof typeof OrchestrationWriteGateEnum]
+
+// on_block_fail 对齐后端 OrchestrationDef.OnBlockFail
+export const OrchestrationFailModeEnum = {
+  Halt: 'halt', Continue: 'continue'
+} as const
+export type OrchestrationFailMode = (typeof OrchestrationFailModeEnum)[keyof typeof OrchestrationFailModeEnum]
+
+export const OrchestrationSideEffectEnum = {
+  None: 'none', InternalState: 'internal_state',
+  ExternalApi: 'external_api', Financial: 'financial'
+} as const
+export type OrchestrationSideEffect = (typeof OrchestrationSideEffectEnum)[keyof typeof OrchestrationSideEffectEnum]
+
 export interface CapabilityOrchestrationStatsContract {
   orchestration_count: number
   capability_count: number
@@ -2272,21 +2433,94 @@ export interface CapabilityOrchestrationListContract {
   total: number
 }
 
+export interface OrchestrationBlockIsolationContract {
+  sees_input: true
+  data_projection: string
+  hides: ('raw_files' | 'other_block_state' | 'chat_history')[]
+}
+
+// 对齐后端 OrchestrationBlockView（step/block/label/eval_kind/in_schema/out_schema）。
+// 其余字段为可选增补：后端当前不发，前端可从引用的 ActionDef 派生或降级隐藏。
 export interface CapabilityOrchestrationBlockContract {
   step: number
   block: string
   label: string
   eval_kind: CapabilityEvalKind
-  in_schema: string
-  out_schema: string
+  in_schema?: string
+  out_schema?: string
+  // --- 以下为增补（后端 OrchestrationBlockView 暂未发，均可选）---
+  kind?: OrchestrationBlockKind
+  capability_ref?: string
+  object_types?: string[]
+  policy_ref?: string
+  permission_scopes?: string[]
+  side_effect?: OrchestrationSideEffect
+  isolation?: OrchestrationBlockIsolationContract
 }
 
+// 对齐后端 OrchestrationDetailResponse（id/name/trigger/write_gate/blocks）。
 export interface CapabilityOrchestrationDetailContract {
   id: string
   name: string
-  trigger: string
-  write_gate: string
+  trigger?: string                    // 触发事件标识（EventTypeDef.Name），自由串
+  write_gate?: OrchestrationWriteGate
   blocks: CapabilityOrchestrationBlockContract[]
+  on_block_fail?: OrchestrationFailMode
+}
+
+// BO-PRD §4.4 —— 能力池列表契约（补齐 /api/cognitive/capabilities）
+export interface CapabilityPoolItemContract {
+  capability_ref: string
+  name: string
+  kind: 'logic' | 'action' | 'data' | 'api' | 'mcp' | 'tool' | 'skill'
+  version: string
+  in_schema?: string
+  out_schema?: string
+  eval_kind?: CapabilityEvalKind
+  side_effect?: OrchestrationSideEffect
+  policy_ref?: string
+  permission_scopes: string[]
+  source: string
+}
+export interface CapabilityPoolContract {
+  items: CapabilityPoolItemContract[]
+  total: number
+  kind_counts: Record<string, number>
+}
+
+// 对齐后端 schema.CapabilityRun（运行记录，run/halt/getRun 返回）
+export const CapRunStatusEnum = {
+  Completed: 'completed', Failed: 'failed', Running: 'running', Halted: 'halted'
+} as const
+export type CapRunStatus = (typeof CapRunStatusEnum)[keyof typeof CapRunStatusEnum]
+
+export interface CapabilityRunContract {
+  id: string
+  capability_id: string
+  trigger_event_id?: string
+  primary_entity: string
+  status: CapRunStatus
+  context_snapshot?: Record<string, unknown>
+  evidence_refs?: string[]
+  created_at: string
+  completed_at?: string
+}
+
+// 草稿（import / drafts PUT 返回）。后端 OrchestrationDraft.Spec = schema.OrchestrationDef
+export interface OrchestrationDraftContract {
+  id: string
+  spec: {
+    id: string
+    name: string
+    alias?: string
+    trigger?: string
+    pipeline: { block: string; label?: string }[]
+    on_block_fail?: OrchestrationFailMode
+    governance?: { write_gate?: OrchestrationWriteGate }
+  }
+  status?: string
+  updated_at?: string
+  updated_by?: string
 }
 
 // --- T-023: Knowledge Into Graph ---
@@ -2667,4 +2901,167 @@ export interface CategoryDetailContract {
   pending: CategoryPendingItem[]
   flywheel_hint: string
   actions: CategoryAction[]
+}
+
+// ═══ ONT-PRD §4: 企业本体契约（引擎 schema/types.go 只读镜像 + 编辑草稿包装） ═══
+// 字段名/枚举值与引擎常量逐字对齐；沿用 as const 枚举风格；只增不改既有导出。
+
+// --- ONT §4.1: 联邦特征枚举（G3：自由字符串 → 受约束枚举，对齐 schema/types.go:349-387） ---
+
+/** schema.Modality*（modality 轴：值的媒介） */
+export const FeatureModalityEnum = ['structured', 'text', 'image', 'audio', 'video', 'timeseries', 'vector'] as const
+/** schema.Carrier*（承载轴：值在哪里 —— inline=进语义层即事实；ref/query=只回钻） */
+export const FeatureCarrierEnum = ['inline', 'ref', 'query'] as const
+/** schema.Shape*（形状轴） */
+export const FeatureShapeEnum = ['point', 'windowed', 'series_ref', 'object_ref'] as const
+/** schema.Supply*（来历轴：怎样读取/供给 —— 与 carrier 正交） */
+export const FeatureSupplyKindEnum = ['declared', 'sourced', 'derived', 'relational', 'stateful', 'none'] as const
+/** schema.Temporal*（时态轴） */
+export const FeatureTemporalityModeEnum = ['static', 'current', 'valid_time', 'bitemporal', 'event_stream'] as const
+/** schema.SemanticRole*（检索语义角色） */
+export const FeatureSemanticRoleEnum = ['lexical', 'embedding', 'none'] as const
+/** schema.Cardinality*（基数轴） */
+export const FeatureCardinalityEnum = ['one', 'optional', 'many'] as const
+
+export type FeatureModality = (typeof FeatureModalityEnum)[number]
+export type FeatureCarrier = (typeof FeatureCarrierEnum)[number]
+export type FeatureShape = (typeof FeatureShapeEnum)[number]
+export type FeatureSupplyKind = (typeof FeatureSupplyKindEnum)[number]
+export type FeatureTemporalityMode = (typeof FeatureTemporalityModeEnum)[number]
+export type FeatureSemanticRole = (typeof FeatureSemanticRoleEnum)[number]
+export type FeatureCardinality = (typeof FeatureCardinalityEnum)[number]
+
+// --- ONT §4.2: 属性（FeatureDef 镜像）、身份、绑定 ---
+
+/** 镜像 schema.FeatureDef(=PropertyDef)。 */
+export interface OntologyFeatureContract {
+  key: string
+  label: string
+  type: string
+  required: boolean
+  semantic?: string
+  modality: FeatureModality
+  carrier: FeatureCarrier
+  shape?: FeatureShape
+  cardinality: FeatureCardinality
+  semantic_role?: FeatureSemanticRole
+  supply: { kind: FeatureSupplyKind; logic_ref?: string }
+  temporality: { mode: FeatureTemporalityMode; valid_time_field?: string; recorded_at_field?: string }
+  binding_ref?: string // 指向 OntologyStorageBindingContract.ref；inline 不得有
+  projections?: OntologyProjectionContract[]
+}
+
+/** 身份契约：主身份必须 inline+one+稳定时间语义。 */
+export interface OntologyIdentityContract {
+  identity_fields: string[]
+  primary: string
+  resolution?: string
+  conflict?: string
+}
+
+/** 镜像 schema.StorageBindingDef；deployment-neutral（禁 endpoint/credential）。
+ *  命名带 Ontology 前缀以避免与既有 WorkbenchStorageBindingContract 冲突（只增不改）。 */
+export interface OntologyStorageBindingContract {
+  ref: string
+  entity_type: string
+  feature: string
+  connector_ref: string
+  locator?: Record<string, string>
+  freshness?: string
+  consistency?: string
+  capabilities?: string[]
+}
+
+// --- ONT §4.3: 对象类型、投影、定义库摘要 ---
+
+export const ObjectKindEnum = ['entity', 'domain', 'dict'] as const
+export const LifecycleStateEnum = ['experimental', 'active', 'deprecated'] as const
+export const ProjectionModeEnum = ['graph', 'search', 'timeseries', 'object', 'vector'] as const
+export type ObjectKind = (typeof ObjectKindEnum)[number]
+export type LifecycleState = (typeof LifecycleStateEnum)[number]
+export type ProjectionMode = (typeof ProjectionModeEnum)[number]
+
+/** 镜像 schema.ProjectionDef。 */
+export interface OntologyProjectionContract {
+  target: ProjectionMode
+  mode?: string
+  fields?: string[]
+  index?: string
+}
+
+/** 镜像 schema.ObjectViewDef。 */
+export interface OntologyObjectViewContract {
+  name: string
+  features: string[]
+  audience?: string
+  completeness?: 'partial' | 'complete'
+}
+
+/** 镜像 schema.EntityTypeDef。 */
+export interface OntologyEntityTypeContract {
+  key: string
+  label: string
+  object_kind: ObjectKind
+  domain_ref: string
+  identity: OntologyIdentityContract
+  features: OntologyFeatureContract[]
+  bound_mappings?: unknown[]
+  object_views?: OntologyObjectViewContract[]
+  projections?: OntologyProjectionContract[]
+  lifecycle_state: LifecycleState
+}
+
+/** G2：定义库 6 卡投影。 */
+export type DefinitionLibraryCardType = 'glossary' | 'data_standard' | 'entity' | 'relation' | 'logic' | 'action'
+export interface DefinitionLibraryCard {
+  type: DefinitionLibraryCardType
+  label: string
+  href: string
+  count: number
+  latest_revision?: string
+  draft_count: number
+  backend_state: BackendState
+}
+
+// --- ONT §4.4: 变更提案（G4：本体定义写=proposal，非直写） ---
+
+export const ProposalStatusEnum = ['draft', 'pending_approval', 'approved', 'rejected', 'packed_active'] as const
+export type ProposalStatus = (typeof ProposalStatusEnum)[number]
+
+/** 镜像 backend proposal store。packed_active 仅在重装 YAML+SwitchActive 后到达。 */
+export interface OntologyChangeProposal {
+  approval_id: string
+  target_kind: 'entity' | 'relation' | 'logic' | 'feature'
+  target_ref: string
+  domain_ref: string
+  status: ProposalStatus
+  summary: string
+  created_at: string
+  note?: string
+}
+
+// --- ONT §4.5: AI 辅助设计（G1，镜像 ontology-ai-design.html 既有契约） ---
+
+/** 四类设计依据：资源多选 / 文档上传 / 现有本体引用 / 样例数据。 */
+export interface DesignContext {
+  resources: string[]
+  documents: string[]
+  ontology_refs: string[]
+  sample_data?: string
+}
+export interface DesignSession {
+  model_ref: string
+  brief: string
+  context: DesignContext
+}
+export type DesignProposalKind = 'entity' | 'relation' | 'feature' | 'logic'
+/** 逐项 accept/reject；不直接改已发布定义。 */
+export interface DesignProposal {
+  id: string
+  kind: DesignProposalKind
+  summary: string
+  accepted?: boolean
+}
+export interface DesignChangeSet {
+  proposals: DesignProposal[]
 }

@@ -1,0 +1,21 @@
+version: "0.1.0"
+domain: local_sales
+description: 从 0 到 1 创建的本地销售方案本体
+
+entity_types:
+  Opportunity:
+    description: 销售机会
+    identity_fields:
+      - id
+    properties:
+      id:
+        type: string
+        required: true
+        description: 销售机会唯一标识
+      stage:
+        type: string
+        required: true
+        description: 当前销售阶段
+    storage:
+      primary: registry
+    conflict_strategy: latest_wins

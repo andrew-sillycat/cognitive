@@ -1,0 +1,138 @@
+entities:
+  Rule:
+    alias: 规则
+    cognitive_domain: management_architecture
+    natural_language_definition: |
+      约束业务行为的判断条件、合规要求或操作准则。规则既是可追溯的知识事实，也可抽取为本体引擎执行的规则逻辑。
+    identity:
+      fields: [code]
+      match_strategy: exact
+    lifecycle:
+      sync_state: [pending, active, stale, expired]
+      quality_state: [draft, pending_review, approved, rejected]
+      business_state: [draft, reviewing, active, deprecated]
+    properties:
+      code: { type: string, semantic_kind: structural, storage: registry, validation: { required: true }, display: { label: 规则编码 } }
+      name: { type: string, semantic_kind: structural, storage: registry, validation: { required: true }, display: { label: 规则名称 } }
+      rule_type: { type: enum, semantic_kind: structural, values: [constraint, threshold, procedure, policy, compliance, judgment], storage: registry, display: { label: 规则类型 } }
+      content: { type: text, semantic_kind: structural, storage: ragflow, validation: { required: true }, display: { label: 规则内容, visibility: public } }
+      condition_fields: { type: list, semantic_kind: structural, storage: registry, display: { label: 条件字段 } }
+      condition_expr: { type: text, semantic_kind: structural, storage: ragflow, display: { label: 条件表达式, visibility: agent_only } }
+      conclusion: { type: text, semantic_kind: structural, storage: ragflow, display: { label: 结论 } }
+      priority: { type: int, semantic_kind: stateful, storage: registry, display: { label: 优先级 } }
+      conflict_strategy: { type: enum, semantic_kind: stateful, values: [first, all, manual, priority, block], storage: registry, display: { label: 冲突策略 } }
+      status: { type: enum, semantic_kind: stateful, values: [draft, reviewing, active, deprecated], storage: registry, display: { label: 状态 } }
+    relations:
+      - { type: derived_from, target: Clause, cardinality: many_to_many }
+      - { type: depends_on, target: Rule, cardinality: many_to_many }
+      - { type: applies_to, target: Company, cardinality: many_to_many }
+      - { type: applies_to, target: Department, cardinality: many_to_many }
+      - { type: applies_to, target: Process, cardinality: many_to_many }
+      - { type: applies_to, target: Activity, cardinality: many_to_many }
+      - { type: applies_to, target: Role, cardinality: many_to_many }
+      - { type: applies_to, target: GeoLocation, cardinality: many_to_many, properties: [include_descendants] }
+      - { type: conflicts_with, target: Rule, cardinality: many_to_many, properties: [conflict_type, description] }
+      - { type: row_of, target: DecisionTable, cardinality: many_to_one, properties: [row_index] }
+      - { type: superseded_by, target: Rule, cardinality: many_to_one, properties: [effective_date, reason] }
+
+  Authority:
+    alias: 授权
+    cognitive_domain: management_architecture
+    natural_language_definition: |
+      权力本身作为独立知识对象，描述审批、操作、委托、否决等授权及其适用条件。
+    identity:
+      fields: [code]
+      match_strategy: exact
+    properties:
+      code: { type: string, semantic_kind: structural, storage: registry, validation: { required: true }, display: { label: 授权编码 } }
+      name: { type: string, semantic_kind: structural, storage: registry, validation: { required: true }, display: { label: 授权名称 } }
+      authority_type: { type: enum, semantic_kind: structural, values: [approve, operate, delegate, veto], storage: registry, display: { label: 授权类型 } }
+      amount_limit: { type: float, semantic_kind: stateful, storage: registry, validation: { min: 0 }, display: { label: 金额上限, unit: 元 } }
+      amount_currency: { type: string, semantic_kind: structural, storage: registry, display: { label: 币种 } }
+      condition: { type: text, semantic_kind: structural, storage: ragflow, display: { label: 生效条件 } }
+      delegatable: { type: bool, semantic_kind: structural, storage: registry, display: { label: 可转授权 } }
+      valid_from: { type: date, semantic_kind: stateful, storage: registry, display: { label: 生效日期 } }
+      valid_to: { type: date, semantic_kind: stateful, storage: registry, display: { label: 失效日期 } }
+      status: { type: enum, semantic_kind: stateful, values: [draft, reviewing, active, deprecated], storage: registry, display: { label: 状态 } }
+    relations:
+      - { type: granted_to, target: Position, cardinality: many_to_many }
+      - { type: granted_to, target: Employee, cardinality: many_to_many }
+      - { type: authorizes, target: Activity, cardinality: many_to_many }
+      - { type: derived_from, target: Clause, cardinality: many_to_many }
+      - { type: superseded_by, target: Authority, cardinality: many_to_one, properties: [effective_date, reason] }
+
+  DecisionTable:
+    alias: 决策表
+    cognitive_domain: management_architecture
+    natural_language_definition: |
+      将多条共享输入字段和输出字段的规则组织为矩阵形式的决策结构，用于表达分级审批、资格判断和合规分类。
+    identity:
+      fields: [code]
+      match_strategy: exact
+    properties:
+      code: { type: string, semantic_kind: structural, storage: registry, validation: { required: true }, display: { label: 决策表编码 } }
+      name: { type: string, semantic_kind: structural, storage: registry, validation: { required: true }, display: { label: 决策表名称 } }
+      hit_policy: { type: enum, semantic_kind: structural, values: [U, A, F, R, O, C], storage: registry, validation: { required: true }, display: { label: 命中策略 } }
+      input_fields: { type: list, semantic_kind: structural, storage: registry, display: { label: 输入字段 } }
+      output_field: { type: string, semantic_kind: structural, storage: registry, display: { label: 输出字段 } }
+      status: { type: enum, semantic_kind: stateful, values: [draft, reviewing, active, deprecated], storage: registry, display: { label: 状态 } }
+    relations:
+      - { type: derived_from, target: Clause, cardinality: many_to_many }
+      - { type: superseded_by, target: DecisionTable, cardinality: many_to_one, properties: [effective_date, reason] }
+
+  Concept:
+    alias: 术语
+    cognitive_domain: shared_foundation
+    natural_language_definition: |
+      流程、制度、规则和业务对象中使用的专业术语、定义或领域概念。
+    identity:
+      fields: [name]
+      match_strategy: fuzzy
+    properties:
+      name: { type: string, semantic_kind: structural, storage: registry, validation: { required: true }, display: { label: 术语名称 } }
+      definition: { type: text, semantic_kind: structural, storage: ragflow, validation: { required: true }, display: { label: 标准定义 } }
+      aliases: { type: list, semantic_kind: structural, storage: registry, display: { label: 同义词 } }
+      authoritative_source: { type: string, semantic_kind: structural, storage: registry, display: { label: 权威来源 } }
+    relations:
+      - { type: derived_from, target: Clause, cardinality: many_to_many }
+      - { type: broader_than, target: Concept, cardinality: many_to_many }
+
+  Experience:
+    alias: 经验
+    cognitive_domain: business_operation
+    natural_language_definition: |
+      来自实际作业的非结构化隐性知识，可在活动完成后推荐给操作者，经过治理后可升级为规则或案例。
+    identity:
+      fields: [name, contributor]
+      match_strategy: fuzzy
+    properties:
+      name: { type: string, semantic_kind: structural, storage: registry, validation: { required: true }, display: { label: 经验名称 } }
+      content: { type: text, semantic_kind: structural, storage: ragflow, validation: { required: true }, display: { label: 经验内容 } }
+      experience_type: { type: enum, semantic_kind: structural, values: [best_practice, pitfall, tip], storage: registry, display: { label: 经验类型 } }
+      contributor: { type: string, semantic_kind: structural, storage: registry, display: { label: 贡献者 } }
+      verified: { type: bool, semantic_kind: stateful, storage: registry, display: { label: 已验证 } }
+      quality_level: { type: enum, semantic_kind: stateful, values: [verified, candidate, deprecated], storage: registry, display: { label: 质量等级 } }
+    relations:
+      - { type: derived_from, target: Clause, cardinality: many_to_many }
+      - { type: applies_to, target: Activity, cardinality: many_to_many }
+
+  Case:
+    alias: 案例
+    cognitive_domain: business_operation
+    natural_language_definition: |
+      具有参考价值的完整业务处理实例，包含背景、处理过程、结果和经验教训。
+    identity:
+      fields: [name, case_date]
+      match_strategy: fuzzy
+    properties:
+      name: { type: string, semantic_kind: structural, storage: registry, validation: { required: true }, display: { label: 案例名称 } }
+      summary: { type: text, semantic_kind: structural, storage: ragflow, display: { label: 摘要 } }
+      case_date: { type: date, semantic_kind: structural, storage: registry, display: { label: 案例日期 } }
+      case_type: { type: enum, semantic_kind: structural, values: [success, failure, exception], storage: registry, display: { label: 案例类型 } }
+      outcome: { type: text, semantic_kind: structural, storage: ragflow, display: { label: 处理结果 } }
+      lesson: { type: text, semantic_kind: structural, storage: ragflow, display: { label: 经验教训 } }
+      credibility: { type: enum, semantic_kind: stateful, values: [official, internal, unverified], storage: registry, display: { label: 可信度 } }
+    relations:
+      - { type: derived_from, target: Clause, cardinality: many_to_many }
+      - { type: applies_to, target: Activity, cardinality: many_to_many }
+      - { type: applies_to, target: Process, cardinality: many_to_many }

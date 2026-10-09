@@ -1,0 +1,16 @@
+api_version: cognitive.io/v1alpha1
+kind: Solution
+
+metadata:
+  id: local-sales
+  name: 本地销售方案
+  version: 0.1.0
+  status: draft
+  summary: 独立定义一个销售机会模型
+
+spec:
+  compatibility:
+    platform: ">=0.1.0"
+  domains: []
+  local:
+    ontology: ontology.yaml

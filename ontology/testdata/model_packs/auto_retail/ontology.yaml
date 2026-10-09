@@ -1,0 +1,570 @@
+version: "1.0"
+domain: auto_retail
+description: 汽车零售行业本体模型
+
+entity_types:
+  Brand:
+    description: 汽车品牌
+    cognitive_domain: shared_foundation
+    identity_fields:
+      - name
+    properties:
+      name:
+        type: string
+        required: true
+        description: 品牌名称
+      country:
+        type: string
+        description: 所属国家
+      category:
+        type: string
+        description: 品牌定位（豪华/主流/新势力）
+      parent_group:
+        type: string
+        description: 所属集团
+
+    storage:
+      primary: registry
+      attachments: obs
+    conflict_strategy: latest_wins
+
+  VehicleTrim:
+    description: 车型配置（品牌-车系-年款-配置级别）
+    cognitive_domain: business_operation
+    identity_fields:
+      - brand
+      - model_series
+      - year
+      - trim_name
+    properties:
+      brand:
+        type: string
+        required: true
+        description: 品牌名称
+      model_series:
+        type: string
+        required: true
+        description: 车系名称
+      year:
+        type: integer
+        required: true
+        validation:
+          min: 2000
+          max: 2030
+      trim_name:
+        type: string
+        required: true
+        description: 配置名称
+      guide_price:
+        type: float
+        required: true
+        description: 厂商指导价（万元）
+        validation:
+          min: 1.0
+          max: 500.0
+      engine_type:
+        type: string
+        description: 动力类型（燃油/纯电/插混/增程）
+      body_type:
+        type: string
+        description: 车身类型（轿车/SUV/MPV/皮卡）
+      segment:
+        type: string
+        description: 市场定位（A级/B级/C级/D级）
+      status:
+        type: string
+        description: 在售状态（在售/停售/预售）
+
+    sources:
+      - type: api
+        pipeline: api_extract
+        config:
+          base_url: "https://api.example.com/vehicles"
+
+    freshness:
+      guide_price:
+        interval: 7d
+        priority: high
+
+    storage:
+      primary: registry
+      attachments: obs
+    conflict_strategy: latest_wins
+
+  Dealer:
+    description: 经销商门店
+    cognitive_domain: management_architecture
+    identity_fields:
+      - dealer_code
+    properties:
+      dealer_code:
+        type: string
+        required: true
+        description: 经销商编码
+      name:
+        type: string
+        required: true
+        description: 门店名称
+      brand:
+        type: string
+        required: true
+        description: 授权品牌
+      city:
+        type: string
+        required: true
+        description: 所在城市
+      address:
+        type: string
+        description: 详细地址
+      level:
+        type: string
+        description: 门店等级（4S/城市展厅/卫星店）
+      monthly_sales:
+        type: integer
+        description: 月均销量
+
+    storage:
+      primary: registry
+      attachments: obs
+    conflict_strategy: latest_wins
+
+  Campaign:
+    description: 营销活动
+    intent_visibility: operator
+    cognitive_domain: business_operation
+    identity_fields:
+      - campaign_id
+    properties:
+      campaign_id:
+        type: string
+        required: true
+        description: 活动编号
+      name:
+        type: string
+        required: true
+        description: 活动名称
+      brand:
+        type: string
+        required: true
+        description: 关联品牌
+      type:
+        type: string
+        description: 活动类型（降价/置换/金融/赠品）
+      discount_amount:
+        type: float
+        description: 优惠金额（万元）
+      start_date:
+        type: string
+        description: 开始日期
+      end_date:
+        type: string
+        description: 结束日期
+      target_models:
+        type: list
+        description: 适用车系列表
+
+    storage:
+      primary: registry
+      attachments: obs
+    conflict_strategy: latest_wins
+
+  CompeteRelation:
+    description: 竞品关系
+    intent_visibility: supporting
+    cognitive_domain: business_operation
+    identity_fields:
+      - source_model
+      - target_model
+    properties:
+      source_model:
+        type: string
+        required: true
+        description: 车系A
+      target_model:
+        type: string
+        required: true
+        description: 车系B
+      compete_type:
+        type: string
+        description: 竞争类型（直接竞品/间接竞品/潜在替代）
+      overlap_score:
+        type: float
+        description: 用户重叠度（0-1）
+      price_gap:
+        type: float
+        description: 价格差（万元）
+
+    storage:
+      primary: registry
+      attachments: obs
+    conflict_strategy: latest_wins
+
+# ===== §6.3 关系元模型 =====
+relations:
+  - type: produces
+    alias: 生产
+    source_entity: Brand
+    target_entity: VehicleTrim
+    cardinality: one_to_many
+    discovery:
+      mode: explicit
+  - type: authorizes
+    alias: 授权经销
+    source_entity: Brand
+    target_entity: Dealer
+    cardinality: one_to_many
+    discovery:
+      mode: explicit
+  - type: competes_with
+    alias: 竞争关系
+    source_entity: VehicleTrim
+    target_entity: VehicleTrim
+    cardinality: many_to_many
+    discovery:
+      mode: rule_based
+      rule: "same_segment AND ABS(price_gap) < 15"
+      confidence_threshold: 0.6
+    properties:
+      - name: compete_type
+        type: string
+        description: 竞争类型（直接/间接/潜在替代）
+      - name: overlap_score
+        type: float
+        description: 用户重叠度
+  - type: eligible_for
+    alias: 适用活动
+    source_entity: VehicleTrim
+    target_entity: Campaign
+    cardinality: many_to_many
+    discovery:
+      mode: rule_based
+      rule: "campaign.brand == vehicle.brand"
+
+# ===== §6.4 事理元模型 =====
+logic:
+  - id: rule_price_range
+    name: 指导价范围校验
+    intent: 厂商指导价必须在 1 至 500 万元区间内
+    logic_type: validation
+    supply:
+      kind: declared
+    resolution:
+      kind: deterministic
+    applies_to: VehicleTrim
+    trigger_on: on_write
+    expression: "guide_price >= 1.0 AND guide_price <= 500.0"
+  - id: rule_compete_overlap
+    name: 竞品重叠度阈值
+    intent: 竞品用户重叠度必须在 0 到 1 之间
+    logic_type: validation
+    supply:
+      kind: declared
+    resolution:
+      kind: deterministic
+    applies_to: CompeteRelation
+    trigger_on: on_write
+    expression: "overlap_score >= 0.0 AND overlap_score <= 1.0"
+  - id: rule_freshness_alert
+    name: 价格新鲜度告警
+    intent: 指导价超过新鲜度窗口未更新时应告警
+    logic_type: risk
+    supply:
+      kind: declared
+    resolution:
+      kind: deterministic
+    applies_to: VehicleTrim
+    trigger_on: on_schedule
+    expression: "NOW() - last_updated > freshness.guide_price.interval"
+  - id: rule_compete_inference
+    name: 竞品关系推断
+    intent: "判断 {source} 和 {target} 是否构成竞品关系"
+    logic_type: inference
+    supply:
+      kind: declared
+    resolution:
+      kind: hybrid
+    applies_to: VehicleTrim
+    on_conflict: reasoning_wins
+
+
+intent_hints:
+  min_confidence: 0.6
+  operation_keys:
+    compare: 对比
+    refresh: 刷新
+    search: 查询
+  constraint_patterns:
+    - "价格"
+    - "品牌"
+    - "车型"
+  intents:
+    - name: compare_vehicle
+      description: 对比车型参数或价格
+      entity_types: [VehicleTrim]
+      keywords: [对比, 比较, 差异, 竞品]
+      operations: [compare]
+      signal_on_failure: low_confidence_intent
+      gap_on_failure: ReasoningGap
+    - name: refresh_vehicle_price
+      description: 刷新车型指导价
+      entity_types: [VehicleTrim]
+      keywords: [刷新, 更新, 指导价, 价格]
+      operations: [refresh]
+      signal_on_failure: low_confidence_intent
+      gap_on_failure: DataGap
+    - name: search_vehicle
+      description: 查询车型或品牌信息
+      entity_types: [VehicleTrim, Brand, Dealer]
+      keywords: [查询, 查找, 品牌, 车型, 门店]
+      operations: [search]
+      signal_on_failure: unknown_intent
+      gap_on_failure: ReasoningGap
+    - name: manage_campaign
+      description: 查询或管理营销活动
+      entity_types: [Campaign]
+      keywords: [活动, 营销]
+      operations: [search]
+      signal_on_failure: low_confidence_intent
+      gap_on_failure: ProcessGap
+    - name: inspect_compete_relation
+      description: 诊断竞品关系
+      entity_types: [CompeteRelation]
+      keywords: [竞品关系, 重叠度]
+      operations: [search]
+      signal_on_failure: low_confidence_intent
+      gap_on_failure: ReasoningGap
+
+# ===== §6.7 Action / SkillRef 元模型 =====
+actions:
+  - id: action_refresh_price
+    name: refresh_price
+    alias: 刷新指导价
+    description: 从官方数据源重新采集车型指导价
+    skill_ref:
+      skill_id: price_crawler
+      runtime_owner: DinTalClaw
+      reads: [VehicleTrim.guide_price]
+      writes: [VehicleTrim.guide_price]
+      closes_gaps: [DataGap]
+    target_entity: VehicleTrim
+    parameters:
+      - name: entity_id
+        type: string
+        required: true
+        source: entity_property
+      - name: force
+        type: bool
+        required: false
+        source: user_input
+    preconditions:
+      - rule_freshness_alert
+    effects:
+      - effect_type: update_property
+        target: guide_price
+      - effect_type: emit_event
+        target: PriceChanged
+    governance:
+      requires_approval: false
+      audit_level: basic
+  - id: action_compare_vehicles
+    name: compare_vehicles
+    alias: 车型对比
+    description: 对比两款车型的核心参数差异
+    skill_ref:
+      skill_id: vehicle_comparator
+      runtime_owner: DinTalClaw
+      reads: [VehicleTrim]
+      closes_gaps: [ReasoningGap]
+    target_entity: VehicleTrim
+    parameters:
+      - name: vehicle_a
+        type: string
+        required: true
+        source: user_input
+      - name: vehicle_b
+        type: string
+        required: true
+        source: user_input
+    governance:
+      requires_approval: false
+      audit_level: none
+
+# ===== §6.8 事件元模型 =====
+event_types:
+  - name: PriceChanged
+    alias: 价格变动
+    category: world
+    related_entities:
+      - role: subject
+        entity_type: VehicleTrim
+        required: true
+    properties:
+      - name: old_price
+        type: float
+        required: true
+      - name: new_price
+        type: float
+        required: true
+      - name: change_reason
+        type: string
+        required: false
+    triggers:
+      - rule_freshness_alert
+  - name: CampaignStarted
+    alias: 活动上线
+    category: world
+    related_entities:
+      - role: subject
+        entity_type: Campaign
+        required: true
+      - role: context
+        entity_type: Brand
+        required: true
+    properties:
+      - name: discount_amount
+        type: float
+        required: true
+  - name: NewModelLaunched
+    alias: 新车上市
+    category: world
+    related_entities:
+      - role: subject
+        entity_type: VehicleTrim
+        required: true
+      - role: context
+        entity_type: Brand
+        required: true
+    properties:
+      - name: launch_date
+        type: string
+        required: true
+    triggers:
+      - rule_compete_inference
+
+# ===== §6.9 接口元模型 =====
+interfaces:
+  - name: Locatable
+    alias: 可定位
+    description: 具有地理位置的实体
+    shared_properties:
+      - name: latitude
+        type: float
+        semantic_role: 纬度
+        required: true
+      - name: longitude
+        type: float
+        semantic_role: 经度
+        required: true
+    implementations:
+      - entity_type: Dealer
+        property_bindings:
+          latitude: geo_lat
+          longitude: geo_lng
+  - name: Priceable
+    alias: 可定价
+    description: 具有价格属性的实体
+    shared_properties:
+      - name: price
+        type: float
+        semantic_role: 价格
+        required: true
+      - name: currency
+        type: string
+        semantic_role: 币种
+        required: false
+    implementations:
+      - entity_type: VehicleTrim
+        property_bindings:
+          price: guide_price
+          currency: CNY
+
+# §6.10 假设与验证 — 运行时产生，不在 L0 模型包中预定义
+# hypotheses 由 Agent 在推理过程中动态创建，存储在 runtime 层
+
+# §6.11 模型版本登记 — 外部训练/评测平台产物，只登记 artifact 与证据
+model_versions:
+  - id: claude-opus-4
+    name: Claude Opus 4
+    alias: Opus（架构/推理）
+    provider: anthropic
+    model_type: llm
+    version: "4.0"
+    external_platform: external_eval_platform
+    capability_profiles:
+      - id: profile_opus_architecture
+        status: verified
+        task_type: architecture_review
+        scenarios: [architecture, complex_reasoning, planning]
+        evidence_refs: [eval_opus_architecture]
+        confidence: 0.92
+        boundary: 适合复杂架构评审和推理，不直接代表业务能力结论
+    evaluation_evidence:
+      - id: eval_opus_architecture
+        evidence_type: evaluation_report
+        source: external_eval_platform
+        metrics:
+          pass_rate: 0.92
+        verdict: pass
+    status: verified
+
+  - id: claude-sonnet-4
+    name: Claude Sonnet 4
+    alias: Sonnet（代码/Review）
+    provider: anthropic
+    model_type: llm
+    version: "4.0"
+    external_platform: external_eval_platform
+    capability_profiles:
+      - id: profile_sonnet_code_review
+        status: verified
+        task_type: code_review
+        scenarios: [code_gen, review, extraction]
+        evidence_refs: [eval_sonnet_code_review]
+        confidence: 0.9
+    evaluation_evidence:
+      - id: eval_sonnet_code_review
+        evidence_type: review_sample
+        source: external_eval_platform
+        metrics:
+          pass_rate: 0.9
+        verdict: pass
+    status: verified
+
+  - id: gpt-4o
+    name: GPT-4o
+    alias: GPT-4o（通用）
+    provider: openai
+    model_type: llm
+    version: "2024-08"
+    external_platform: external_eval_platform
+    capability_profiles:
+      - id: profile_gpt4o_summarization
+        status: candidate
+        task_type: summarization
+        scenarios: [summarization, translation]
+        evidence_refs: []
+        confidence: 0.7
+    status: candidate
+
+  - id: text-embedding-3-large
+    name: text-embedding-3-large
+    alias: OpenAI Embedding
+    provider: openai
+    model_type: embedding
+    version: "3"
+    external_platform: external_eval_platform
+    capability_profiles:
+      - id: profile_embedding_semantic_search
+        status: verified
+        task_type: semantic_search
+        scenarios: [semantic_search, intent_matching]
+        evidence_refs: [eval_embedding_semantic_search]
+        confidence: 0.94
+    evaluation_evidence:
+      - id: eval_embedding_semantic_search
+        evidence_type: evaluation_report
+        source: external_eval_platform
+        metrics:
+          retrieval_recall: 0.94
+        verdict: pass
+    status: verified
