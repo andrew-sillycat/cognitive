@@ -70,6 +70,8 @@ interface NavigationSubitem {
   label: string
   to: RouteLocationRaw
   routeNames: string[]
+  // 同一路由的分段深链(如资源目录的 type 参数);空字符串表示该参数必须不存在。
+  query?: Record<string, string>
 }
 
 interface NavigationCenter {
@@ -152,7 +154,10 @@ const navigationGroups = computed<NavigationGroup[]>(() => [
         to: { name: 'CognitiveResourceCatalog' },
         routeNames: ['CognitiveResourceCatalog', 'CognitiveDataSourceWorkbench', 'CognitiveDataSourceAccess', 'CognitiveCollectionSchedule', 'CognitiveMetaGovernance', 'CognitiveAiFoundation', 'CognitiveFileCollector'],
         children: [
-          { key: 'catalog', label: '资源目录', to: { name: 'CognitiveResourceCatalog' }, routeNames: ['CognitiveResourceCatalog'] },
+          { key: 'catalog-all', label: '全部资源', to: { name: 'CognitiveResourceCatalog' }, routeNames: ['CognitiveResourceCatalog'], query: { type: '' } },
+          { key: 'catalog-data', label: '数据', to: { name: 'CognitiveResourceCatalog', query: { type: 'data' } }, routeNames: ['CognitiveResourceCatalog'], query: { type: 'data' } },
+          { key: 'catalog-service', label: '服务', to: { name: 'CognitiveResourceCatalog', query: { type: 'service' } }, routeNames: ['CognitiveResourceCatalog'], query: { type: 'service' } },
+          { key: 'catalog-capability', label: '能力', to: { name: 'CognitiveResourceCatalog', query: { type: 'capability' } }, routeNames: ['CognitiveResourceCatalog'], query: { type: 'capability' } },
           { key: 'ingest', label: '数据接入', to: { name: 'CognitiveDataSourceWorkbench' }, routeNames: ['CognitiveDataSourceWorkbench', 'CognitiveDataSourceAccess', 'CognitiveCollectionSchedule', 'CognitiveMetaGovernance', 'CognitiveFileCollector'] }
         ]
       }
@@ -210,7 +215,13 @@ function toggleCenter(key: string): void {
 }
 
 function isSubnavActive(child: NavigationSubitem): boolean {
-  return child.routeNames.includes(String(route.name || ''))
+  if (!child.routeNames.includes(String(route.name || ''))) return false
+  if (!child.query) return true
+  return Object.entries(child.query).every(([key, value]) => {
+    const current = route.query[key]
+    if (value === '') return current === undefined || current === ''
+    return String(current ?? '') === value
+  })
 }
 </script>
 

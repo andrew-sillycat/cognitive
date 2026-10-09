@@ -141,6 +141,7 @@ func NewHandler(deps Deps) http.Handler {
 	mux.HandleFunc("/api/cognitive/business-map/summary", s.handleBusinessMapSummary)
 	mux.HandleFunc("/api/cognitive/factory/repository", s.handleFactoryRepository)
 	mux.HandleFunc("/api/cognitive/market/packages", s.handleMarketPackages)
+	mux.HandleFunc("/api/cognitive/capabilities/providers", s.handleCapabilityProviders)
 	mux.HandleFunc("/api/cognitive/business-map/entities", s.handleBusinessMapEntities)
 	mux.HandleFunc("/api/cognitive/business-map/relations", s.handleBusinessMapRelations)
 	mux.HandleFunc("/api/cognitive/business-map/logics", s.handleBusinessMapLogics)

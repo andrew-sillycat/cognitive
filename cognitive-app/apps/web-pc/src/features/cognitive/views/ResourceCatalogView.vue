@@ -50,6 +50,22 @@
         <span class="result-count">{{ resultCountLabel }}</span>
       </div>
 
+      <section v-if="activeType === 'capability'" class="provider-block" aria-label="任务模型">
+        <div class="provider-head">
+          <h2>任务模型</h2>
+          <span>{{ capabilityProviders.length }} 个已装配算子</span>
+        </div>
+        <div v-if="providersLoading" class="provider-empty">正在读取算子状态…</div>
+        <div v-else-if="!capabilityProviders.length" class="provider-empty">当前环境未装配任务模型算子。</div>
+        <div v-else class="provider-list">
+          <div v-for="p in capabilityProviders" :key="p.ref" class="provider-row">
+            <span :class="['provider-state', p.state]">{{ providerStateLabel(p.state) }}</span>
+            <span class="provider-name"><b>{{ providerLabel(p.ref) }}</b><small>{{ p.ref }}</small></span>
+            <span class="provider-note">{{ p.note || '—' }}</span>
+          </div>
+        </div>
+      </section>
+
       <BackendGapState
         v-if="catalogResult.state !== BackendStateEnum.Ready"
         :state="catalogResult.state"
@@ -190,8 +206,8 @@
 import { t } from '@dintal/i18n'
 import { NButton, NDrawer, NDrawerContent, NDropdown, NEmpty, NInput, NModal, NSelect, NSpin, useMessage } from 'naive-ui'
 import { computed, onMounted, reactive, ref, watch } from 'vue'
-import { useRouter } from 'vue-router'
-import { getDatasourceDetail, getDatasourcePermissions } from '../api/businessMap.api'
+import { useRoute, useRouter } from 'vue-router'
+import { getDatasourceDetail, getDatasourcePermissions, requestJson } from '../api/businessMap.api'
 import { getBusinessResources } from '../api/businessResource.api'
 import BackendGapState from '../components/BackendGapState.vue'
 import ListPagination from '../components/ListPagination.vue'
@@ -207,9 +223,18 @@ import {
 } from '../types'
 
 type ResourceType = 'data' | 'api' | 'mcp' | 'tool' | 'skill'
-type ResourceFilter = 'all' | ResourceType
+type ResourceFilter = 'all' | 'data' | 'service' | 'capability'
 type ResourceDetailTab = 'overview' | 'connection' | 'objects' | 'schedule' | 'profile' | 'lineage' | 'implementation' | 'access'
 
+interface CapabilityProviderItem {
+  ref: string
+  state: string
+  runtime_available: boolean
+  sample_available: boolean
+  note?: string
+}
+
+const route = useRoute()
 const router = useRouter()
 const message = useMessage()
 const catalogResult = ref<BackendResult<BusinessResourceCatalogContract>>({ state: BackendStateEnum.Loading, data: null, message: '' })
@@ -231,12 +256,11 @@ const localDrafts = ref<BusinessResourceCatalogItem[]>([])
 let catalogRequestSequence = 0
 let detailRequestSequence = 0
 
-const typeMeta: Record<ResourceType, { label: string; icon: string }> = {
-  data: { label: '数据', icon: '数' },
-  api: { label: 'API', icon: 'API' },
-  mcp: { label: 'MCP', icon: 'M' },
-  tool: { label: '工具', icon: '工' },
-  skill: { label: 'Skill', icon: 'S' }
+// V2 目录分段:底层资源类型(data/api/mcp/tool/skill)合并为三类 catalog。
+const segmentMeta: Record<Exclude<ResourceFilter, 'all'>, { label: string; icon: string; types: ResourceType[] }> = {
+  data: { label: '数据', icon: '数', types: ['data'] },
+  service: { label: '服务', icon: 'API', types: ['api', 'mcp'] },
+  capability: { label: '能力', icon: 'S', types: ['tool', 'skill'] }
 }
 
 const addResourceOptions = [
@@ -282,10 +306,10 @@ const statusOptions = [
 const catalogItems = computed(() => [...(catalogResult.value.data?.items ?? []), ...localDrafts.value])
 const resourceTypes = computed(() => [
   { key: 'all' as const, label: '全部', icon: '全', count: catalogItems.value.length },
-  ...(Object.keys(typeMeta) as ResourceType[]).map((key) => ({ key, ...typeMeta[key], count: catalogItems.value.filter(item => item.type === key).length }))
+  ...(Object.keys(segmentMeta) as Array<keyof typeof segmentMeta>).map((key) => ({ key, label: segmentMeta[key].label, icon: segmentMeta[key].icon, count: catalogItems.value.filter(item => segmentMeta[key].types.includes(item.type)).length }))
 ])
 const filteredItems = computed(() => catalogItems.value.filter((item) => {
-  if (activeType.value !== 'all' && item.type !== activeType.value) return false
+  if (activeType.value !== 'all' && !segmentMeta[activeType.value].types.includes(item.type)) return false
   if (statusFilter.value !== 'all' && item.status !== statusFilter.value) return false
   const keyword = searchQuery.value.trim().toLowerCase()
   if (!keyword) return true
@@ -294,9 +318,18 @@ const filteredItems = computed(() => catalogItems.value.filter((item) => {
 const visibleItems = computed(() => {
   return filteredItems.value.slice(pageOffset.value, pageOffset.value + pageSize.value)
 })
-const activeTypeTotal = computed(() => activeType.value === 'all' ? catalogItems.value.length : catalogItems.value.filter(item => item.type === activeType.value).length)
+const activeTypeTotal = computed(() => {
+  const key = activeType.value
+  if (key === 'all') return catalogItems.value.length
+  return catalogItems.value.filter(item => segmentMeta[key].types.includes(item.type)).length
+})
 const resultCountLabel = computed(() => `${filteredItems.value.length} / ${activeTypeTotal.value}`)
-const emptyDescription = computed(() => searchQuery.value || statusFilter.value !== 'all' ? '没有匹配的资源' : activeType.value === 'all' ? '当前目录中没有资源' : `当前目录中没有${typeMeta[activeType.value].label}资源`)
+const emptyDescription = computed(() => {
+  if (searchQuery.value || statusFilter.value !== 'all') return '没有匹配的资源'
+  const key = activeType.value
+  if (key === 'all') return '当前目录中没有资源'
+  return `当前目录中没有${segmentMeta[key].label}资源`
+})
 const registrySources = computed(() => catalogResult.value.data?.sources ?? [])
 const detailObjects = computed<DatasourceObjectContract[]>(() => detailResult.value.data?.objects ?? detailResult.value.data?.topics ?? [])
 const permissionItems = computed<DatasourcePermissionContract[]>(() => permissionsResult.value.data?.permissions ?? [])
@@ -307,7 +340,38 @@ watch(() => filteredItems.value.length, (total) => {
   if (pageOffset.value < total) return
   pageOffset.value = total ? Math.floor((total - 1) / pageSize.value) * pageSize.value : 0
 })
-onMounted(loadCatalog)
+// 目录分段与左侧导航深链同步:?type=data/service/capability
+watch(() => route.query.type, (value) => {
+  const key = Array.isArray(value) ? value[0] : value
+  activeType.value = key === 'data' || key === 'service' || key === 'capability' ? key : 'all'
+}, { immediate: true })
+watch(activeType, (value) => {
+  const query = { ...route.query }
+  if (value === 'all') delete query.type
+  else query.type = value
+  void router.replace({ name: 'CognitiveResourceCatalog', query })
+})
+onMounted(() => { void loadCatalog(); void loadCapabilityProviders() })
+
+const capabilityProviders = ref<CapabilityProviderItem[]>([])
+const providersLoading = ref(false)
+const providerNames: Record<string, string> = {
+  'document.extract@1': 'Schema 候选抽取',
+  'document.parse@1': '文档解析',
+  'document.ocr@1': 'OCR 识别'
+}
+function providerLabel(ref: string): string { return providerNames[ref] || ref }
+function providerStateLabel(state: string): string {
+  if (state === 'ready') return '已连接'
+  if (state === 'conditional') return '待接入'
+  return '未接入'
+}
+async function loadCapabilityProviders(): Promise<void> {
+  providersLoading.value = true
+  const result = await requestJson<{ providers: CapabilityProviderItem[] }>('/api/cognitive/capabilities/providers')
+  capabilityProviders.value = result.state === BackendStateEnum.Ready && result.data ? result.data.providers ?? [] : []
+  providersLoading.value = false
+}
 
 async function loadCatalog(): Promise<void> {
   const requestSequence = ++catalogRequestSequence
@@ -403,7 +467,7 @@ function saveLocalResourceDraft(): void {
     updated_at: '刚刚'
   }
   localDrafts.value.unshift(draft)
-  activeType.value = addKind.value
+  activeType.value = addKind.value === 'api' || addKind.value === 'mcp' ? 'service' : 'capability'
   addModalVisible.value = false
   message.success('已创建本地资源草稿；未写入 Registry')
   void openResource(draft)
@@ -582,4 +646,21 @@ function resourceScale(item: BusinessResourceCatalogItem): string {
   .add-resource-form { grid-template-columns: 1fr; }
   .add-resource-form .wide, .add-resource-form p { grid-column: auto; }
 }
+
+/* 任务模型算子块:能力分段的真实装配状态 */
+.provider-block { margin-bottom: 12px; border: 1px solid var(--line, #e5e7eb); border-radius: 8px; background: var(--panel, #fff); }
+.provider-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--line, #e5e7eb); }
+.provider-head h2 { margin: 0; font-size: 13px; font-weight: 650; }
+.provider-head span { color: var(--faint, #9ca3af); font-size: 11px; }
+.provider-empty { padding: 16px 14px; color: var(--faint, #9ca3af); font-size: 12px; }
+.provider-list { display: flex; flex-direction: column; }
+.provider-row { display: flex; align-items: center; gap: 10px; padding: 8px 14px; border-bottom: 1px solid var(--line-soft, #f3f4f6); }
+.provider-row:last-child { border-bottom: 0; }
+.provider-state { flex: 0 0 auto; padding: 2px 7px; border-radius: 4px; font-size: 10.5px; font-weight: 650; background: var(--line-soft, #f3f4f6); color: var(--muted, #6b7280); }
+.provider-state.ready { background: rgba(22, 163, 74, 0.1); color: #16a34a; }
+.provider-state.conditional { background: rgba(217, 119, 6, 0.12); color: #d97706; }
+.provider-name { min-width: 200px; }
+.provider-name b { display: block; font-size: 12.5px; font-weight: 650; }
+.provider-name small { display: block; margin-top: 1px; color: var(--faint, #9ca3af); font-size: 10.5px; }
+.provider-note { min-width: 0; flex: 1; color: var(--muted, #6b7280); font-size: 11px; }
 </style>
