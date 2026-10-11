@@ -7,10 +7,10 @@ import (
 )
 
 type marketCatalogResponse struct {
-	Configured bool                      `json:"configured"`
-	Provider   string                    `json:"provider,omitempty"`
+	Configured bool                    `json:"configured"`
+	Provider   string                  `json:"provider,omitempty"`
 	Packages   []catalog.MarketPackage `json:"packages"`
-	Error      string                    `json:"error,omitempty"`
+	Error      string                  `json:"error,omitempty"`
 }
 
 // handleMarketPackages 暴露资产市场(外部目录)的提供商包摘要。

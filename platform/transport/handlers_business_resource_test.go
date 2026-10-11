@@ -25,12 +25,12 @@ func TestBusinessResourceRoutes(t *testing.T) {
 	if response.Code != http.StatusOK {
 		t.Fatalf("status = %d, body = %s", response.Code, response.Body.String())
 	}
-	var catalog catalog.BusinessResourceCatalogResponse
-	if err := json.Unmarshal(response.Body.Bytes(), &catalog); err != nil {
+	var catalogResp catalog.BusinessResourceCatalogResponse
+	if err := json.Unmarshal(response.Body.Bytes(), &catalogResp); err != nil {
 		t.Fatal(err)
 	}
-	if catalog.Total != 1 || catalog.Items[0].ResourceRef != "api://catalog@1" {
-		t.Fatalf("catalog = %#v", catalog)
+	if catalogResp.Total != 1 || catalogResp.Items[0].ResourceRef != "api://catalog@1" {
+		t.Fatalf("catalog = %#v", catalogResp)
 	}
 
 	summaryRequest := httptest.NewRequest(http.MethodGet, "/api/cognitive/resources/summary", nil)
