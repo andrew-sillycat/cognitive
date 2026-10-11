@@ -9,7 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	"dintal.io/harvest/cognitive"
+	"dintal.io/harvest/fde/factory"
+	fdeworkspace "dintal.io/harvest/fde/workspace"
 	"dintal.io/ontology/store/workspace"
 	_ "modernc.org/sqlite"
 )
@@ -24,7 +25,7 @@ func TestWorkspaceCommitRoutesAndCommitDiff(t *testing.T) {
 	if err := store.Migrate(context.Background()); err != nil {
 		t.Fatal(err)
 	}
-	workspaceService := cognitive.NewWorkspaceService(store)
+	workspaceService := fdeworkspace.NewWorkspaceService(store)
 	ws, err := workspaceService.Create(context.Background(), "提交路由测试", "")
 	if err != nil {
 		t.Fatal(err)
@@ -32,8 +33,8 @@ func TestWorkspaceCommitRoutesAndCommitDiff(t *testing.T) {
 	if err := workspaceService.PutCognition(context.Background(), ws.ID, "solution", "draft", "primitive_draft", `{"goal":"目标","revision":"draft-1","candidates":[{"id":"x","title":"对象","kind":"Object","source":"材料.md","state":"accepted"}]}`); err != nil {
 		t.Fatal(err)
 	}
-	commitService := cognitive.NewFactoryCommitService(workspaceService)
-	handler := NewHandler(Deps{Workspace: workspaceService, FactoryCommit: commitService, FactoryDiff: cognitive.NewFactoryDiffService(workspaceService)})
+	commitService := factory.NewFactoryCommitService(workspaceService)
+	handler := NewHandler(Deps{Workspace: workspaceService, FactoryCommit: commitService, FactoryDiff: factory.NewFactoryDiffService(workspaceService)})
 	commit := func(message string) string {
 		req := httptest.NewRequest(http.MethodPost, "/api/workspace/"+ws.ID+"/commits", strings.NewReader(`{"branch":"main","message":"`+message+`"}`))
 		req.Header.Set("Content-Type", "application/json")
@@ -80,13 +81,13 @@ func TestWorkspaceMergeRoutePreviewsConflict(t *testing.T) {
 	if err := store.Migrate(context.Background()); err != nil {
 		t.Fatal(err)
 	}
-	workspaceService := cognitive.NewWorkspaceService(store)
+	workspaceService := fdeworkspace.NewWorkspaceService(store)
 	ws, err := workspaceService.Create(context.Background(), "合并路由测试", "")
 	if err != nil {
 		t.Fatal(err)
 	}
-	commitService := cognitive.NewFactoryCommitService(workspaceService)
-	mergeService := cognitive.NewFactoryMergeService(workspaceService, commitService)
+	commitService := factory.NewFactoryCommitService(workspaceService)
+	mergeService := factory.NewFactoryMergeService(workspaceService, commitService)
 	putDraft := func(title string) {
 		t.Helper()
 		if err := workspaceService.PutCognition(context.Background(), ws.ID, "solution", "draft", "primitive_draft", `{"goal":"目标","revision":"draft","candidates":[{"id":"x","title":"`+title+`","kind":"Object","source":"材料.md","state":"accepted"}]}`); err != nil {
@@ -94,17 +95,17 @@ func TestWorkspaceMergeRoutePreviewsConflict(t *testing.T) {
 		}
 	}
 	putDraft("对象")
-	base, err := commitService.Commit(context.Background(), ws.ID, cognitive.FactoryCommitRequest{Branch: "main"})
+	base, err := commitService.Commit(context.Background(), ws.ID, factory.FactoryCommitRequest{Branch: "main"})
 	if err != nil {
 		t.Fatal(err)
 	}
 	putDraft("我方对象")
-	ours, err := commitService.Commit(context.Background(), ws.ID, cognitive.FactoryCommitRequest{Branch: "feature/ours"})
+	ours, err := commitService.Commit(context.Background(), ws.ID, factory.FactoryCommitRequest{Branch: "feature/ours"})
 	if err != nil {
 		t.Fatal(err)
 	}
 	putDraft("对方对象")
-	theirs, err := commitService.Commit(context.Background(), ws.ID, cognitive.FactoryCommitRequest{Branch: "feature/theirs"})
+	theirs, err := commitService.Commit(context.Background(), ws.ID, factory.FactoryCommitRequest{Branch: "feature/theirs"})
 	if err != nil {
 		t.Fatal(err)
 	}

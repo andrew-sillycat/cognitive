@@ -4,7 +4,7 @@ import (
 	"net/http"
 	"strconv"
 
-	"dintal.io/harvest/cognitive"
+	instances "dintal.io/harvest/foundry/instances"
 )
 
 func (s *server) handleInstanceGraphTimeline(w http.ResponseWriter, r *http.Request) {
@@ -31,7 +31,7 @@ func (s *server) handleInstanceGraphTimeline(w http.ResponseWriter, r *http.Requ
 		return
 	}
 	limit, _ := strconv.Atoi(q.Get("limit"))
-	result, err := s.deps.InstanceTimeline.GetTimeline(r.Context(), cognitive.InstanceTimelineRequest{
+	result, err := s.deps.InstanceTimeline.GetTimeline(r.Context(), instances.InstanceTimelineRequest{
 		InstanceID:    q.Get("instance_id"),
 		EntityTypeKey: q.Get("entity_type_key"),
 		Limit:         limit,

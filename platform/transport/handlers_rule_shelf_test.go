@@ -7,7 +7,9 @@ import (
 	"strings"
 	"testing"
 
-	"dintal.io/harvest/cognitive"
+	aiplogic "dintal.io/harvest/aip/logic"
+	"dintal.io/harvest/foundry/catalog"
+	"dintal.io/harvest/foundry/snapshot"
 	"dintal.io/ontology/schema"
 )
 
@@ -26,14 +28,14 @@ func TestRuleShelfHandlerReturnsServerPaginatedContract(t *testing.T) {
 			{ID: "l2", Name: "Beta", Version: "1.0.0", Intent: "second", LogicType: "calculation", AppliesTo: "fact", Resolution: schema.ResolutionDef{Kind: schema.ResolutionDeterministic}, Expression: "a + 2", Scope: &schema.LogicScopeDef{Domain: "d"}},
 		},
 	}
-	handler := NewHandler(Deps{RuleShelf: cognitive.NewRuleShelfService(cognitive.StaticSnapshot{Model: model})})
+	handler := NewHandler(Deps{RuleShelf: catalog.NewRuleShelfService(snapshot.Static{Model: model})})
 	request := httptest.NewRequest(http.MethodGet, "/api/cognitive/rule-shelf?type=logic&page=2&page_size=10", nil)
 	recorder := httptest.NewRecorder()
 	handler.ServeHTTP(recorder, request)
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("status = %d body=%s", recorder.Code, recorder.Body.String())
 	}
-	var response cognitive.RuleShelfResponse
+	var response catalog.RuleShelfResponse
 	if err := json.Unmarshal(recorder.Body.Bytes(), &response); err != nil {
 		t.Fatalf("decode response: %v", err)
 	}
@@ -51,7 +53,7 @@ func TestLogicDryRunHandlerReturnsBadRequestForMissingTypedInput(t *testing.T) {
 			Inputs: []schema.LogicPortDef{{Name: "current", Type: "number", Required: true}, {Name: "baseline", Type: "number", Required: true}},
 		}},
 	}
-	handler := NewHandler(Deps{LogicDryRun: cognitive.NewLogicDryRunService(cognitive.StaticSnapshot{Model: model}, nil)})
+	handler := NewHandler(Deps{LogicDryRun: aiplogic.NewLogicDryRunService(snapshot.Static{Model: model}, nil)})
 	request := httptest.NewRequest(http.MethodPost, "/api/cognitive/logic/growth/dry-run", strings.NewReader(`{"context":{"current":"10"}}`))
 	recorder := httptest.NewRecorder()
 	handler.ServeHTTP(recorder, request)

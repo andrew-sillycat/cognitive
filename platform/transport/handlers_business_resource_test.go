@@ -6,16 +6,17 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"dintal.io/harvest/cognitive"
+	"dintal.io/harvest/foundry/catalog"
+	"dintal.io/harvest/foundry/snapshot"
 	"dintal.io/ontology/schema"
 )
 
 func TestBusinessResourceRoutes(t *testing.T) {
-	runtime := cognitive.NewRuntimeBusinessResourceRegistry()
-	runtime.Upsert(cognitive.RuntimeBusinessResource{
-		ID: "catalog-api", Name: "Catalog API", Type: "api", ResourceRef: "api://catalog@1", Status: cognitive.BusinessResourceReady,
+	runtime := catalog.NewRuntimeBusinessResourceRegistry()
+	runtime.Upsert(catalog.RuntimeBusinessResource{
+		ID: "catalog-api", Name: "Catalog API", Type: "api", ResourceRef: "api://catalog@1", Status: catalog.BusinessResourceReady,
 	})
-	service := cognitive.NewBusinessResourceService(nil, cognitive.StaticSnapshot{Model: &schema.OntologyModel{}}, runtime)
+	service := catalog.NewBusinessResourceService(nil, snapshot.Static{Model: &schema.OntologyModel{}}, runtime)
 	handler := NewHandler(Deps{BusinessResource: service})
 
 	request := httptest.NewRequest(http.MethodGet, "/api/cognitive/resources?type=api", nil)
@@ -24,7 +25,7 @@ func TestBusinessResourceRoutes(t *testing.T) {
 	if response.Code != http.StatusOK {
 		t.Fatalf("status = %d, body = %s", response.Code, response.Body.String())
 	}
-	var catalog cognitive.BusinessResourceCatalogResponse
+	var catalog catalog.BusinessResourceCatalogResponse
 	if err := json.Unmarshal(response.Body.Bytes(), &catalog); err != nil {
 		t.Fatal(err)
 	}

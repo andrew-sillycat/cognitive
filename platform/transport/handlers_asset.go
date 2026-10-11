@@ -6,7 +6,8 @@ import (
 	"net/http"
 	"strings"
 
-	"dintal.io/harvest/cognitive"
+	foundryassets "dintal.io/harvest/foundry/assets"
+	platformerrors "dintal.io/harvest/platform/errors"
 )
 
 // handleAssets 路由: /api/cognitive/entities/{type}/{id}/assets[/...]
@@ -60,14 +61,14 @@ func (s *server) handleAssets(w http.ResponseWriter, r *http.Request) {
 
 		case http.MethodPost:
 			// 资产上传绑定
-			var req cognitive.AssetUploadRequest
+			var req foundryassets.AssetUploadRequest
 			if err := json.NewDecoder(io.LimitReader(r.Body, 1<<20)).Decode(&req); err != nil {
 				http.Error(w, "invalid json: "+err.Error(), http.StatusBadRequest)
 				return
 			}
 			result, err := s.deps.Asset.Upload(r.Context(), entityType, entityID, propertyName, req)
 			if err != nil {
-				if ve, ok := err.(*cognitive.ValidationError); ok {
+				if ve, ok := err.(*platformerrors.ValidationError); ok {
 					w.Header().Set("Content-Type", "application/json; charset=utf-8")
 					w.WriteHeader(http.StatusBadRequest)
 					json.NewEncoder(w).Encode(ve)

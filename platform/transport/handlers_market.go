@@ -3,13 +3,13 @@ package transport
 import (
 	"net/http"
 
-	"dintal.io/harvest/cognitive"
+	"dintal.io/harvest/foundry/catalog"
 )
 
 type marketCatalogResponse struct {
 	Configured bool                      `json:"configured"`
 	Provider   string                    `json:"provider,omitempty"`
-	Packages   []cognitive.MarketPackage `json:"packages"`
+	Packages   []catalog.MarketPackage `json:"packages"`
 	Error      string                    `json:"error,omitempty"`
 }
 
@@ -21,17 +21,17 @@ func (s *server) handleMarketPackages(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if s.deps.MarketCatalog == nil {
-		writeJSON(w, marketCatalogResponse{Configured: false, Packages: []cognitive.MarketPackage{}})
+		writeJSON(w, marketCatalogResponse{Configured: false, Packages: []catalog.MarketPackage{}})
 		return
 	}
-	catalog, err := s.deps.MarketCatalog.Catalog()
+	catalogData, err := s.deps.MarketCatalog.Catalog()
 	if err != nil {
-		writeJSON(w, marketCatalogResponse{Configured: true, Packages: []cognitive.MarketPackage{}, Error: err.Error()})
+		writeJSON(w, marketCatalogResponse{Configured: true, Packages: []catalog.MarketPackage{}, Error: err.Error()})
 		return
 	}
-	packages := catalog.Packages
+	packages := catalogData.Packages
 	if packages == nil {
-		packages = []cognitive.MarketPackage{}
+		packages = []catalog.MarketPackage{}
 	}
-	writeJSON(w, marketCatalogResponse{Configured: true, Provider: catalog.Provider, Packages: packages})
+	writeJSON(w, marketCatalogResponse{Configured: true, Provider: catalogData.Provider, Packages: packages})
 }

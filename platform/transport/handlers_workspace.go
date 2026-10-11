@@ -6,8 +6,9 @@ import (
 	"net/http"
 	"strings"
 
-	"dintal.io/harvest/cognitive"
 	factory "dintal.io/harvest/fde/factory"
+	fderuntime "dintal.io/harvest/fde/runtime"
+	fdeworkspace "dintal.io/harvest/fde/workspace"
 )
 
 // handleWorkspaces 处理 /api/workspace 根路由(GET list / POST create)。
@@ -177,7 +178,7 @@ func (s *server) handleWorkspaceRollback(w http.ResponseWriter, r *http.Request,
 	if !factoryPermissionOK(w, r, "factory:publish") {
 		return
 	}
-	var req cognitive.FactoryRollbackRequest
+	var req factory.FactoryRollbackRequest
 	if err := json.NewDecoder(io.LimitReader(r.Body, 1<<20)).Decode(&req); err != nil {
 		http.Error(w, "invalid json", http.StatusBadRequest)
 		return
@@ -209,14 +210,14 @@ func (s *server) handleWorkspaceShadowRuns(w http.ResponseWriter, r *http.Reques
 			return
 		}
 		if items == nil {
-			items = []cognitive.FactoryShadowRunRecord{}
+			items = []fderuntime.FactoryShadowRunRecord{}
 		}
 		writeJSON(w, items)
 	case http.MethodPost:
 		if !factoryPermissionOK(w, r, "factory:run") {
 			return
 		}
-		var req cognitive.FactoryShadowRunRequest
+		var req fderuntime.FactoryShadowRunRequest
 		if err := json.NewDecoder(io.LimitReader(r.Body, 1<<20)).Decode(&req); err != nil {
 			http.Error(w, "invalid json", http.StatusBadRequest)
 			return
@@ -250,7 +251,7 @@ func (s *server) handleWorkspaceShadowRunBatch(w http.ResponseWriter, r *http.Re
 			return
 		}
 		if items == nil {
-			items = []cognitive.FactoryShadowBatchRecord{}
+			items = []fderuntime.FactoryShadowBatchRecord{}
 		}
 		writeJSON(w, items)
 		return
@@ -262,7 +263,7 @@ func (s *server) handleWorkspaceShadowRunBatch(w http.ResponseWriter, r *http.Re
 	if !factoryPermissionOK(w, r, "factory:run") {
 		return
 	}
-	var req cognitive.FactoryShadowRunBatchRequest
+	var req fderuntime.FactoryShadowRunBatchRequest
 	if err := json.NewDecoder(io.LimitReader(r.Body, 2<<20)).Decode(&req); err != nil {
 		http.Error(w, "invalid json", http.StatusBadRequest)
 		return
@@ -290,7 +291,7 @@ func (s *server) handleWorkspaceShadowBatchAssessment(w http.ResponseWriter, r *
 	if !factoryPermissionOK(w, r, "factory:run") {
 		return
 	}
-	var req cognitive.FactoryShadowBatchAssessmentRequest
+	var req fderuntime.FactoryShadowBatchAssessmentRequest
 	if err := json.NewDecoder(io.LimitReader(r.Body, 1<<20)).Decode(&req); err != nil && err != io.EOF {
 		http.Error(w, "invalid json", http.StatusBadRequest)
 		return
@@ -645,14 +646,14 @@ func (s *server) handleWorkspaceRuns(w http.ResponseWriter, r *http.Request, wor
 			return
 		}
 		if items == nil {
-			items = []cognitive.FactoryRuntimeRunRecord{}
+			items = []fderuntime.FactoryRuntimeRunRecord{}
 		}
 		writeJSON(w, items)
 	case http.MethodPost:
 		if !factoryPermissionOK(w, r, "factory:run") {
 			return
 		}
-		var req cognitive.FactoryRuntimeRunRequest
+		var req fderuntime.FactoryRuntimeRunRequest
 		if err := json.NewDecoder(io.LimitReader(r.Body, 1<<20)).Decode(&req); err != nil {
 			http.Error(w, "invalid json: "+err.Error(), http.StatusBadRequest)
 			return
@@ -705,7 +706,7 @@ func (s *server) handleWorkspaceRunActionDecision(w http.ResponseWriter, r *http
 	if !factoryPermissionOK(w, r, "factory:action:approve") {
 		return
 	}
-	var req cognitive.FactoryRuntimeActionDecisionRequest
+	var req fderuntime.FactoryRuntimeActionDecisionRequest
 	if err := json.NewDecoder(io.LimitReader(r.Body, 1<<20)).Decode(&req); err != nil {
 		http.Error(w, "invalid json: "+err.Error(), http.StatusBadRequest)
 		return
@@ -1130,7 +1131,7 @@ func (s *server) handleWorkspaceJourney(w http.ResponseWriter, r *http.Request, 
 		if !factoryPermissionOK(w, r, "factory:run") {
 			return
 		}
-		var req cognitive.WorkspaceJourneyEventRequest
+		var req fdeworkspace.WorkspaceJourneyEventRequest
 		if err := json.NewDecoder(io.LimitReader(r.Body, 1<<20)).Decode(&req); err != nil {
 			http.Error(w, "invalid json: "+err.Error(), http.StatusBadRequest)
 			return

@@ -21,7 +21,7 @@ func (s *server) handleMetaModels(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "meta-model service not configured", http.StatusServiceUnavailable)
 		return
 	}
-	summaries, err := s.deps.MetaModel.ListMetaModels(r.Context())
+	summaries, err := s.deps.MetaModel.List(r.Context())
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
@@ -52,7 +52,7 @@ func (s *server) handleMetaModelDetail(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "meta_model name is required", http.StatusBadRequest)
 		return
 	}
-	detail, err := s.deps.MetaModel.GetMetaModelDetail(r.Context(), name)
+	detail, err := s.deps.MetaModel.Detail(r.Context(), name)
 	if err != nil {
 		if strings.Contains(err.Error(), "not found") {
 			http.Error(w, err.Error(), http.StatusNotFound)
@@ -79,7 +79,7 @@ func (s *server) handleMetaModelTopology(w http.ResponseWriter, r *http.Request)
 		http.Error(w, "meta-model service not configured", http.StatusServiceUnavailable)
 		return
 	}
-	topology, err := s.deps.MetaModel.GetMetaModelTopology(r.Context())
+	topology, err := s.deps.MetaModel.Topology(r.Context())
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return

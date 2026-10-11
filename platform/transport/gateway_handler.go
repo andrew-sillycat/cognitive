@@ -5,7 +5,7 @@ import (
 	"net/http"
 	"strings"
 
-	"dintal.io/harvest/cognitive"
+	foundrygateway "dintal.io/harvest/foundry/gateway"
 )
 
 // --- /api/objects 通用 CRUD Gateway ---
@@ -60,7 +60,7 @@ func (s *server) handleRelationGateway(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *server) handleCreateObject(w http.ResponseWriter, r *http.Request) {
-	var req cognitive.ObjectWriteRequest
+	var req foundrygateway.ObjectWriteRequest
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 		writeJSONStatus(w, http.StatusBadRequest, map[string]string{"error": "invalid json: " + err.Error()})
 		return
@@ -74,7 +74,7 @@ func (s *server) handleCreateObject(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *server) handleUpdateObject(w http.ResponseWriter, r *http.Request, id string) {
-	var req cognitive.ObjectWriteRequest
+	var req foundrygateway.ObjectWriteRequest
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 		writeJSONStatus(w, http.StatusBadRequest, map[string]string{"error": "invalid json: " + err.Error()})
 		return
@@ -89,7 +89,7 @@ func (s *server) handleUpdateObject(w http.ResponseWriter, r *http.Request, id s
 }
 
 func (s *server) handleCreateRelation(w http.ResponseWriter, r *http.Request) {
-	var req cognitive.RelationWriteRequest
+	var req foundrygateway.RelationWriteRequest
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 		writeJSONStatus(w, http.StatusBadRequest, map[string]string{"error": "invalid json: " + err.Error()})
 		return

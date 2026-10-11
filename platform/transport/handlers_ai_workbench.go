@@ -7,6 +7,7 @@ import (
 	"strings"
 
 	"dintal.io/harvest/cognitive"
+	"dintal.io/harvest/platform/pagination"
 )
 
 // maxUploadBytes 文档上传体积上限（契约 §错误 413）。
@@ -252,8 +253,8 @@ func writeAIWorkbenchResponse(w http.ResponseWriter, value any, err error) {
 }
 
 // parsePageParams 从 query 解析分页参数（pagination.md）。
-func parsePageParams(r *http.Request) cognitive.PageParams {
-	return cognitive.PageParams{
+func parsePageParams(r *http.Request) pagination.PageParams {
+	return pagination.PageParams{
 		Page:      atoiDefault(firstQuery(r, "page", ""), 1),
 		PageSize:  atoiDefault(firstQuery(r, "page_size", ""), 20),
 		SortBy:    firstQuery(r, "sort_by", ""),

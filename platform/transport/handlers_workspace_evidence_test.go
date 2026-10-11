@@ -8,7 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"dintal.io/harvest/cognitive"
+	"dintal.io/harvest/fde/factory"
+	fdeworkspace "dintal.io/harvest/fde/workspace"
 	"dintal.io/harvest/platform/authn"
 	"dintal.io/ontology/store/workspace"
 	_ "modernc.org/sqlite"
@@ -24,12 +25,12 @@ func TestWorkspaceEvidenceRoutes(t *testing.T) {
 	if err := store.Migrate(context.Background()); err != nil {
 		t.Fatal(err)
 	}
-	workspaces := cognitive.NewWorkspaceService(store)
+	workspaces := fdeworkspace.NewWorkspaceService(store)
 	ws, err := workspaces.Create(context.Background(), "证据路由测试", "")
 	if err != nil {
 		t.Fatal(err)
 	}
-	handler := NewHandler(Deps{Workspace: workspaces, FactoryEvidence: cognitive.NewFactorySourceEvidenceService(workspaces)})
+	handler := NewHandler(Deps{Workspace: workspaces, FactoryEvidence: factory.NewFactorySourceEvidenceService(workspaces)})
 	req := httptest.NewRequest(http.MethodPost, "/api/workspace/"+ws.ID+"/evidence", strings.NewReader(`{"source_ref":"制度.pdf","locator":"page:3","excerpt":"需要复核"}`))
 	req.Header.Set("Content-Type", "application/json")
 	recorder := httptest.NewRecorder()
@@ -55,12 +56,12 @@ func TestWorkspaceEvidenceExtractRoute(t *testing.T) {
 	if err := store.Migrate(context.Background()); err != nil {
 		t.Fatal(err)
 	}
-	workspaces := cognitive.NewWorkspaceService(store)
+	workspaces := fdeworkspace.NewWorkspaceService(store)
 	ws, err := workspaces.Create(context.Background(), "证据抽取路由测试", "")
 	if err != nil {
 		t.Fatal(err)
 	}
-	handler := NewHandler(Deps{Workspace: workspaces, FactoryEvidence: cognitive.NewFactorySourceEvidenceService(workspaces)})
+	handler := NewHandler(Deps{Workspace: workspaces, FactoryEvidence: factory.NewFactorySourceEvidenceService(workspaces)})
 	req := httptest.NewRequest(http.MethodPost, "/api/workspace/"+ws.ID+"/evidence/extract", strings.NewReader(`{"source_ref":"制度.md","content":"第一条\n\n第二条","max_anchors":10}`))
 	req.Header.Set("Content-Type", "application/json")
 	recorder := httptest.NewRecorder()
@@ -80,12 +81,12 @@ func TestFactoryEvidenceUsesVerifiedFactoryPermission(t *testing.T) {
 	if err := store.Migrate(context.Background()); err != nil {
 		t.Fatal(err)
 	}
-	workspaces := cognitive.NewWorkspaceService(store)
+	workspaces := fdeworkspace.NewWorkspaceService(store)
 	ws, err := workspaces.Create(context.Background(), "证据权限测试", "")
 	if err != nil {
 		t.Fatal(err)
 	}
-	handler := NewHandler(Deps{Workspace: workspaces, FactoryEvidence: cognitive.NewFactorySourceEvidenceService(workspaces)})
+	handler := NewHandler(Deps{Workspace: workspaces, FactoryEvidence: factory.NewFactorySourceEvidenceService(workspaces)})
 	request := httptest.NewRequest(http.MethodPost, "/api/workspace/"+ws.ID+"/evidence", strings.NewReader(`{"source_ref":"制度.pdf","excerpt":"受控片段"}`))
 	request = request.WithContext(authn.WithPrincipal(request.Context(), authn.Principal{Subject: "reader", TenantID: "t1", OrgID: "o1", Permissions: []string{"factory:read"}}))
 	request.Header.Set("Content-Type", "application/json")
@@ -114,7 +115,7 @@ func TestFactoryWorkspaceAndCognitionRoutesUseVerifiedPermissions(t *testing.T) 
 	if err := store.Migrate(context.Background()); err != nil {
 		t.Fatal(err)
 	}
-	workspaces := cognitive.NewWorkspaceService(store)
+	workspaces := fdeworkspace.NewWorkspaceService(store)
 	ws, err := workspaces.Create(context.Background(), "工作区权限测试", "")
 	if err != nil {
 		t.Fatal(err)

@@ -5,14 +5,14 @@ import (
 	"strings"
 	"testing"
 
-	"dintal.io/harvest/cognitive"
+	fderuntime "dintal.io/harvest/fde/runtime"
 	"dintal.io/harvest/platform/authn"
 )
 
 func TestFactoryPrincipalActionAuthorizerBindsTenantActionAndObject(t *testing.T) {
 	authorizer := NewFactoryPrincipalActionAuthorizer()
-	record := cognitive.FactoryRuntimeRunRecord{TenantID: "tenant-a", OrgID: "org-a"}
-	proposal := cognitive.FactoryRuntimeActionProposal{ActionID: "contract-review", TargetObjectRef: "Contract:C-001"}
+	record := fderuntime.FactoryRuntimeRunRecord{TenantID: "tenant-a", OrgID: "org-a"}
+	proposal := fderuntime.FactoryRuntimeActionProposal{ActionID: "contract-review", TargetObjectRef: "Contract:C-001"}
 	ctx := authn.WithPrincipal(context.Background(), authn.Principal{
 		Subject: "user-1", TenantID: "tenant-a", OrgID: "org-a",
 		ActionScopes: []string{"contract-review:*"}, ObjectScopes: []string{"Contract:C-001"},
@@ -40,7 +40,7 @@ func TestFactoryPrincipalActionAuthorizerBindsTenantActionAndObject(t *testing.T
 
 func TestFactoryPrincipalActionAuthorizerKeepsTrustedHeaderDevelopmentMode(t *testing.T) {
 	authorizer := NewFactoryPrincipalActionAuthorizer()
-	if err := authorizer.Authorize(context.Background(), "ws-1", cognitive.FactoryRuntimeRunRecord{}, cognitive.FactoryRuntimeActionProposal{ActionID: "notify"}); err != nil {
+	if err := authorizer.Authorize(context.Background(), "ws-1", fderuntime.FactoryRuntimeRunRecord{}, fderuntime.FactoryRuntimeActionProposal{ActionID: "notify"}); err != nil {
 		t.Fatalf("unverified local context should remain compatible: %v", err)
 	}
 }

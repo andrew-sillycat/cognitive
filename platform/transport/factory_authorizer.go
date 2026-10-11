@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"strings"
 
-	"dintal.io/harvest/cognitive"
+	fderuntime "dintal.io/harvest/fde/runtime"
 	"dintal.io/harvest/platform/authn"
 )
 
@@ -20,7 +20,7 @@ func NewFactoryPrincipalActionAuthorizer() FactoryPrincipalActionAuthorizer {
 	return FactoryPrincipalActionAuthorizer{}
 }
 
-func (FactoryPrincipalActionAuthorizer) Authorize(ctx context.Context, _ string, record cognitive.FactoryRuntimeRunRecord, proposal cognitive.FactoryRuntimeActionProposal) error {
+func (FactoryPrincipalActionAuthorizer) Authorize(ctx context.Context, _ string, record fderuntime.FactoryRuntimeRunRecord, proposal fderuntime.FactoryRuntimeActionProposal) error {
 	principal, verified := authn.PrincipalFromContext(ctx)
 	if !verified {
 		// Local development uses trusted headers and is intentionally wired

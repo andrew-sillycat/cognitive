@@ -12,14 +12,29 @@ import (
 	"context"
 	"net/http"
 
+	"dintal.io/harvest/aip/action"
+	aipask "dintal.io/harvest/aip/ask"
 	capruntime "dintal.io/harvest/aip/capability"
-
+	"dintal.io/harvest/aip/graph"
 	aiplogic "dintal.io/harvest/aip/logic"
 	"dintal.io/harvest/cognitive"
 	factory "dintal.io/harvest/fde/factory"
+	fderuntime "dintal.io/harvest/fde/runtime"
+	fdeworkspace "dintal.io/harvest/fde/workspace"
+	foundryassets "dintal.io/harvest/foundry/assets"
 	"dintal.io/harvest/foundry/businessmap"
+	"dintal.io/harvest/foundry/catalog"
+	foundrydatasupply "dintal.io/harvest/foundry/datasupply"
 	datasupplyports "dintal.io/harvest/foundry/datasupply/ports"
 	"dintal.io/harvest/foundry/entityworkbench"
+	"dintal.io/harvest/foundry/evidence"
+	foundrygateway "dintal.io/harvest/foundry/gateway"
+	"dintal.io/harvest/foundry/glossary"
+	instances "dintal.io/harvest/foundry/instances"
+	"dintal.io/harvest/foundry/lineage"
+	"dintal.io/harvest/foundry/metamodel"
+	"dintal.io/harvest/foundry/snapshot"
+	"dintal.io/harvest/platform/modelcatalog"
 )
 
 // Deps 装配 HTTP 处理所需的服务层依赖。由宿主构造后传入 NewHandler。
@@ -28,38 +43,38 @@ type Deps struct {
 	Instance           *cognitive.InstanceService
 	Twin               *cognitive.TwinService
 	Analysis           cognitive.AnalysisEngine
-	Ask                *cognitive.AskService
-	Mapping            *cognitive.MappingService
-	SourceSupply       *cognitive.SourceSupplyService
-	MetaModel          *cognitive.MetaModelService
+	Ask                *aipask.AskService
+	Mapping            *foundrydatasupply.MappingService
+	SourceSupply       *foundrydatasupply.SourceSupplyService
+	MetaModel          *metamodel.Service
 	BusinessMap        *businessmap.BusinessMapService
 	EntityWorkbench    *entityworkbench.EntityWorkbenchService
-	DataSource         *cognitive.DataSourceService
+	DataSource         *foundrydatasupply.DataSourceService
 	InstanceGraph      *cognitive.InstanceGraphService
-	DataSupply         *cognitive.DataSupplyService
+	DataSupply         *foundrydatasupply.DataSupplyService
 	DatasetRepo        datasupplyports.IDatasetRepository
-	BusinessResource   *cognitive.BusinessResourceService
-	SourceGlossary     *cognitive.SourceGlossaryService
-	Asset              *cognitive.AssetService
+	BusinessResource   *catalog.BusinessResourceService
+	SourceGlossary     *glossary.SourceGlossaryService
+	Asset              *foundryassets.AssetService
 	CapEngine          *capruntime.CapabilityEngine
 	CapRuntime         *capruntime.CapabilityRuntime
-	AIFoundation       *cognitive.AIFoundationService
-	GraphTraverse      *cognitive.GraphTraverseService
-	Vocabulary         *cognitive.VocabularyService
-	ObjectGateway      *cognitive.ObjectGateway
-	InstanceTimeline   *cognitive.InstanceTimelineService
+	AIFoundation       *modelcatalog.AIFoundationService
+	GraphTraverse      *graph.TraverseService
+	Vocabulary         *glossary.VocabularyService
+	ObjectGateway      *foundrygateway.ObjectGateway
+	InstanceTimeline   *instances.InstanceTimelineService
 	LogicList          *aiplogic.LogicListService
 	LogicDryRun        *aiplogic.LogicDryRunService
-	RuleShelf          *cognitive.RuleShelfService
+	RuleShelf          *catalog.RuleShelfService
 	CapabilityDryRun   *capruntime.CapabilityDryRunService
 	AIWorkbench        *cognitive.AIWorkbenchService
-	LineageView        *cognitive.LineageViewService
+	LineageView        *lineage.LineageViewService
 	Cards              *cognitive.CardService
 	Drafting           *cognitive.DraftingService
 	Governance         *cognitive.GovernanceProjectionService
-	Orchestration      *cognitive.OrchestrationService
+	Orchestration      *action.OrchestrationService
 	Ingest             *cognitive.IngestService
-	ModelPack          *cognitive.ModelPackService
+	ModelPack          *snapshot.ModelPackService
 	FactoryRelease     FactoryReleaseControl
 	FactoryCommit      *factory.FactoryCommitService
 	FactoryReview      *factory.FactoryReviewService
@@ -74,11 +89,11 @@ type Deps struct {
 	FactoryCopilot     *factory.FactoryCopilotService
 	FactoryPackImport  *factory.FactoryPackImportService
 	FactoryRepository  factory.FactoryRepositoryDescriptor
-	MarketCatalog      *cognitive.MarketCatalogService
-	Workspace          *cognitive.WorkspaceService
+	MarketCatalog      *catalog.MarketCatalogService
+	Workspace          *fdeworkspace.WorkspaceService
 	KnowledgeEvolution *cognitive.KnowledgeEvolutionService
-	Evidence           *cognitive.EvidenceService
-	Snapshot           cognitive.SnapshotProvider
+	Evidence           *evidence.Service
+	Snapshot           snapshot.Provider
 	ModelDomain        string
 	ModelVersion       string
 }
@@ -103,17 +118,17 @@ type FactoryReleaseControl interface {
 // external Harness instead; the design-time Factory does not require a local
 // runner.
 type FactoryRuntimeControl interface {
-	ListShadowRuns(context.Context, string) ([]cognitive.FactoryShadowRunRecord, error)
-	RunShadow(context.Context, string, cognitive.FactoryShadowRunRequest) (*cognitive.FactoryShadowRunRecord, error)
-	ListShadowBatches(context.Context, string) ([]cognitive.FactoryShadowBatchRecord, error)
-	RunShadowBatch(context.Context, string, cognitive.FactoryShadowRunBatchRequest) (*cognitive.FactoryShadowBatchRecord, error)
-	AssessShadowBatch(context.Context, string, string, cognitive.FactoryShadowBatchAssessmentRequest) (*cognitive.FactoryShadowBatchAssessment, error)
+	ListShadowRuns(context.Context, string) ([]fderuntime.FactoryShadowRunRecord, error)
+	RunShadow(context.Context, string, fderuntime.FactoryShadowRunRequest) (*fderuntime.FactoryShadowRunRecord, error)
+	ListShadowBatches(context.Context, string) ([]fderuntime.FactoryShadowBatchRecord, error)
+	RunShadowBatch(context.Context, string, fderuntime.FactoryShadowRunBatchRequest) (*fderuntime.FactoryShadowBatchRecord, error)
+	AssessShadowBatch(context.Context, string, string, fderuntime.FactoryShadowBatchAssessmentRequest) (*fderuntime.FactoryShadowBatchAssessment, error)
 	FactoryRuntimeReportHTML(context.Context, string, string) (string, error)
-	List(context.Context, string) ([]cognitive.FactoryRuntimeRunRecord, error)
-	Run(context.Context, string, cognitive.FactoryRuntimeRunRequest) (*cognitive.FactoryRuntimeRunRecord, error)
-	Get(context.Context, string, string) (*cognitive.FactoryRuntimeRunRecord, error)
-	DecideAction(context.Context, string, string, string, cognitive.FactoryRuntimeActionDecisionRequest) (*cognitive.FactoryRuntimeRunRecord, error)
-	ExecuteApprovedAction(context.Context, string, string, string) (*cognitive.FactoryRuntimeRunRecord, error)
+	List(context.Context, string) ([]fderuntime.FactoryRuntimeRunRecord, error)
+	Run(context.Context, string, fderuntime.FactoryRuntimeRunRequest) (*fderuntime.FactoryRuntimeRunRecord, error)
+	Get(context.Context, string, string) (*fderuntime.FactoryRuntimeRunRecord, error)
+	DecideAction(context.Context, string, string, string, fderuntime.FactoryRuntimeActionDecisionRequest) (*fderuntime.FactoryRuntimeRunRecord, error)
+	ExecuteApprovedAction(context.Context, string, string, string) (*fderuntime.FactoryRuntimeRunRecord, error)
 }
 
 type server struct {

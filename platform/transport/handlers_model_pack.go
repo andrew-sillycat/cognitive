@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"strings"
 
-	"dintal.io/harvest/cognitive"
+	"dintal.io/harvest/foundry/snapshot"
 )
 
 // handleModelPacks 分发 /api/cognitive/model-packs[/...]（T-025 本地实例换包工作台 8 端点）。
@@ -73,7 +73,7 @@ func (s *server) handleModelPacks(w http.ResponseWriter, r *http.Request) {
 			http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
 			return
 		}
-		var req cognitive.CacheInvalidateRequest
+		var req snapshot.CacheInvalidateRequest
 		_ = json.NewDecoder(io.LimitReader(r.Body, 1<<20)).Decode(&req)
 		resp, err := s.deps.ModelPack.InvalidateCache(r.Context(), &req)
 		writeCognitiveResponse(w, resp, err)
@@ -85,7 +85,7 @@ func (s *server) handleModelPacks(w http.ResponseWriter, r *http.Request) {
 				resp, err := s.deps.ModelPack.GetActive(r.Context())
 				writeCognitiveResponse(w, resp, err)
 			case http.MethodPost:
-				var req cognitive.SwitchRequest
+				var req snapshot.SwitchRequest
 				_ = json.NewDecoder(io.LimitReader(r.Body, 1<<20)).Decode(&req)
 				resp, err := s.deps.ModelPack.SwitchActive(r.Context(), &req)
 				writeCognitiveResponse(w, resp, err)
@@ -141,7 +141,7 @@ func (s *server) handleModelPackImport(w http.ResponseWriter, r *http.Request) {
 	}
 
 	// JSON {path}
-	var req cognitive.ImportRequest
+	var req snapshot.ImportRequest
 	if err := json.NewDecoder(io.LimitReader(r.Body, 1<<20)).Decode(&req); err != nil {
 		http.Error(w, "invalid json: "+err.Error(), http.StatusBadRequest)
 		return

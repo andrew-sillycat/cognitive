@@ -6,7 +6,8 @@ import (
 	"net/http"
 	"strings"
 
-	"dintal.io/harvest/cognitive"
+	"dintal.io/harvest/foundry/glossary"
+	platformerrors "dintal.io/harvest/platform/errors"
 )
 
 // 源域术语库 (Glossary, T-029) 路由处理。前缀 /api/source/glossary。
@@ -31,20 +32,20 @@ func (s *server) handleGlossaryTerms(w http.ResponseWriter, r *http.Request) {
 	}
 	switch r.Method {
 	case http.MethodGet:
-		filter := cognitive.SourceTermFilter{
+		filter := glossary.SourceTermFilter{
 			Category: r.URL.Query().Get("category"),
 			Query:    r.URL.Query().Get("q"),
 		}
 		resp, err := s.deps.SourceGlossary.ListTerms(r.Context(), filter)
 		writeCognitiveResponse(w, resp, err)
 	case http.MethodPost:
-		var t cognitive.SourceTerm
+		var t glossary.SourceTerm
 		if err := json.NewDecoder(io.LimitReader(r.Body, 1<<20)).Decode(&t); err != nil {
 			http.Error(w, "invalid json: "+err.Error(), http.StatusBadRequest)
 			return
 		}
 		resp, err := s.deps.SourceGlossary.CreateTerm(r.Context(), &t)
-		if ve, ok := err.(*cognitive.ValidationError); ok {
+		if ve, ok := err.(*platformerrors.ValidationError); ok {
 			w.Header().Set("Content-Type", "application/json; charset=utf-8")
 			w.WriteHeader(http.StatusBadRequest)
 			json.NewEncoder(w).Encode(ve)
@@ -101,7 +102,7 @@ func (s *server) handleGlossaryDictionaries(w http.ResponseWriter, r *http.Reque
 		resp, err := s.deps.SourceGlossary.ListDictionaries(r.Context())
 		writeCognitiveResponse(w, resp, err)
 	case http.MethodPost:
-		var d cognitive.Dictionary
+		var d glossary.Dictionary
 		if err := json.NewDecoder(r.Body).Decode(&d); err != nil {
 			http.Error(w, "invalid json: "+err.Error(), http.StatusBadRequest)
 			return
@@ -130,7 +131,7 @@ func (s *server) handleGlossaryDictEntries(w http.ResponseWriter, r *http.Reques
 		resp, err := s.deps.SourceGlossary.GetDictionaryEntries(r.Context(), key)
 		writeCognitiveResponse(w, resp, err)
 	case http.MethodPost:
-		var e cognitive.DictionaryEntry
+		var e glossary.DictionaryEntry
 		if err := json.NewDecoder(r.Body).Decode(&e); err != nil {
 			http.Error(w, "invalid json: "+err.Error(), http.StatusBadRequest)
 			return

@@ -6,7 +6,8 @@ import (
 	"net/http"
 	"strings"
 
-	"dintal.io/harvest/cognitive"
+	foundrydatasupply "dintal.io/harvest/foundry/datasupply"
+	platformerrors "dintal.io/harvest/platform/errors"
 )
 
 // handleDatasources E-01/E-02/E-05 路由分发: GET=list, POST=register
@@ -23,14 +24,14 @@ func (s *server) handleDatasources(w http.ResponseWriter, r *http.Request) {
 		result, err := s.deps.DataSupply.ListSources(r.Context(), category)
 		writeEWResponse(w, result, err)
 	case http.MethodPost:
-		var req cognitive.DataSupplyRegisterRequest
+		var req foundrydatasupply.DataSupplyRegisterRequest
 		if err := json.NewDecoder(io.LimitReader(r.Body, 1<<20)).Decode(&req); err != nil {
 			http.Error(w, "invalid json: "+err.Error(), http.StatusBadRequest)
 			return
 		}
 		result, err := s.deps.DataSupply.Register(r.Context(), req)
 		if err != nil {
-			if ve, ok := err.(*cognitive.ValidationError); ok {
+			if ve, ok := err.(*platformerrors.ValidationError); ok {
 				w.Header().Set("Content-Type", "application/json; charset=utf-8")
 				w.WriteHeader(http.StatusBadRequest)
 				json.NewEncoder(w).Encode(ve)
@@ -101,7 +102,7 @@ func (s *server) handleDatasourcesAnalyzeFile(w http.ResponseWriter, r *http.Req
 
 	result, err := s.deps.DataSupply.AnalyzeFile(r.Context(), header.Filename, file, suggestedName)
 	if err != nil {
-		if _, ok := err.(*cognitive.ImportFormatError); ok {
+		if _, ok := err.(*foundrydatasupply.ImportFormatError); ok {
 			w.Header().Set("Content-Type", "application/json; charset=utf-8")
 			w.WriteHeader(http.StatusUnprocessableEntity)
 			json.NewEncoder(w).Encode(map[string]string{
@@ -127,7 +128,7 @@ func (s *server) handleDatasourcesImportConfirm(w http.ResponseWriter, r *http.R
 		return
 	}
 
-	var req cognitive.ImportConfirmRequest
+	var req foundrydatasupply.ImportConfirmRequest
 	if err := json.NewDecoder(io.LimitReader(r.Body, 1<<20)).Decode(&req); err != nil {
 		http.Error(w, "invalid json: "+err.Error(), http.StatusBadRequest)
 		return
@@ -135,7 +136,7 @@ func (s *server) handleDatasourcesImportConfirm(w http.ResponseWriter, r *http.R
 
 	result, err := s.deps.DataSupply.ImportConfirm(r.Context(), req)
 	if err != nil {
-		if ve, ok := err.(*cognitive.ValidationError); ok {
+		if ve, ok := err.(*platformerrors.ValidationError); ok {
 			w.Header().Set("Content-Type", "application/json; charset=utf-8")
 			w.WriteHeader(http.StatusBadRequest)
 			json.NewEncoder(w).Encode(ve)
@@ -190,14 +191,14 @@ func (s *server) handleDatasourcesDetail(w http.ResponseWriter, r *http.Request)
 			writeEWResponse(w, result, err)
 		case http.MethodPatch:
 			// E-08: PATCH 编辑数据源
-			var req cognitive.DataSupplyUpdateRequest
+			var req foundrydatasupply.DataSupplyUpdateRequest
 			if err := json.NewDecoder(io.LimitReader(r.Body, 1<<20)).Decode(&req); err != nil {
 				http.Error(w, "invalid json: "+err.Error(), http.StatusBadRequest)
 				return
 			}
 			result, err := s.deps.DataSupply.UpdateSource(r.Context(), id, req)
 			if err != nil {
-				if _, ok := err.(*cognitive.DuplicateNameError); ok {
+				if _, ok := err.(*foundrydatasupply.DuplicateNameError); ok {
 					w.Header().Set("Content-Type", "application/json; charset=utf-8")
 					w.WriteHeader(http.StatusConflict)
 					json.NewEncoder(w).Encode(map[string]string{
@@ -262,7 +263,7 @@ func (s *server) handleDatasourcesDetail(w http.ResponseWriter, r *http.Request)
 		switch r.Method {
 		case http.MethodPost:
 			// E-10: POST 批量映射字段
-			var req cognitive.FieldMappingRequest
+			var req foundrydatasupply.FieldMappingRequest
 			if err := json.NewDecoder(io.LimitReader(r.Body, 1<<20)).Decode(&req); err != nil {
 				http.Error(w, "invalid json: "+err.Error(), http.StatusBadRequest)
 				return
@@ -281,7 +282,7 @@ func (s *server) handleDatasourcesDetail(w http.ResponseWriter, r *http.Request)
 			writeEWResponse(w, result, nil)
 		case http.MethodDelete:
 			// E-11: DELETE 批量取消映射
-			var req cognitive.FieldUnmappingRequest
+			var req foundrydatasupply.FieldUnmappingRequest
 			if err := json.NewDecoder(io.LimitReader(r.Body, 1<<20)).Decode(&req); err != nil {
 				http.Error(w, "invalid json: "+err.Error(), http.StatusBadRequest)
 				return

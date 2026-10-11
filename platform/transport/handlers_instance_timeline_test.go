@@ -8,23 +8,23 @@ import (
 	"testing"
 	"time"
 
-	"dintal.io/harvest/cognitive"
+	"dintal.io/harvest/foundry/instances"
 )
 
 type fakeTimelineStore struct {
-	query  cognitive.TimelineEventQuery
-	events []cognitive.TimelineEventRecord
+	query  instances.TimelineEventQuery
+	events []instances.TimelineEventRecord
 	total  int
 }
 
-func (f *fakeTimelineStore) QueryTimelineEvents(ctx context.Context, query cognitive.TimelineEventQuery) ([]cognitive.TimelineEventRecord, int, error) {
+func (f *fakeTimelineStore) QueryTimelineEvents(ctx context.Context, query instances.TimelineEventQuery) ([]instances.TimelineEventRecord, int, error) {
 	f.query = query
 	return f.events, f.total, nil
 }
 
 func TestHandleInstanceGraphTimelineReturnsTimelineJSON(t *testing.T) {
 	store := &fakeTimelineStore{
-		events: []cognitive.TimelineEventRecord{{
+		events: []instances.TimelineEventRecord{{
 			ID:               "evt-001",
 			Type:             "relation_added",
 			OccurredAt:       time.Date(2026, 6, 15, 10, 0, 0, 0, time.UTC),
@@ -36,7 +36,7 @@ func TestHandleInstanceGraphTimelineReturnsTimelineJSON(t *testing.T) {
 		}},
 		total: 1,
 	}
-	handler := NewHandler(Deps{InstanceTimeline: cognitive.NewInstanceTimelineService(store)})
+	handler := NewHandler(Deps{InstanceTimeline: instances.NewInstanceTimelineService(store)})
 	req := httptest.NewRequest(http.MethodGet, "/api/cognitive/instance-graph/timeline?instance_id=task-001&entity_type_key=Task&event_type=relation_added&limit=10&cursor=evt-002", nil)
 	rr := httptest.NewRecorder()
 
@@ -48,7 +48,7 @@ func TestHandleInstanceGraphTimelineReturnsTimelineJSON(t *testing.T) {
 	if store.query.InstanceID != "task-001" || store.query.EntityTypeKey != "Task" || store.query.EventType != "relation_added" || store.query.Limit != 10 || store.query.Cursor != "evt-002" {
 		t.Fatalf("query = %#v", store.query)
 	}
-	var got cognitive.InstanceTimelineResponse
+	var got instances.InstanceTimelineResponse
 	if err := json.Unmarshal(rr.Body.Bytes(), &got); err != nil {
 		t.Fatalf("decode response: %v", err)
 	}
@@ -61,7 +61,7 @@ func TestHandleInstanceGraphTimelineReturnsTimelineJSON(t *testing.T) {
 }
 
 func TestHandleInstanceGraphTimelineRequiresInstanceID(t *testing.T) {
-	handler := NewHandler(Deps{InstanceTimeline: cognitive.NewInstanceTimelineService(&fakeTimelineStore{})})
+	handler := NewHandler(Deps{InstanceTimeline: instances.NewInstanceTimelineService(&fakeTimelineStore{})})
 	req := httptest.NewRequest(http.MethodGet, "/api/cognitive/instance-graph/timeline?entity_type_key=Task", nil)
 	rr := httptest.NewRecorder()
 

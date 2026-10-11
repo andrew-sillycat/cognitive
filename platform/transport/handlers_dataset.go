@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	"dintal.io/harvest/cognitive"
+	foundrydatasupply "dintal.io/harvest/foundry/datasupply"
 	"dintal.io/harvest/foundry/datasupply/domain"
 	"dintal.io/harvest/foundry/datasupply/ports"
 	"github.com/google/uuid"
@@ -49,7 +49,7 @@ func (s *server) handleDatasetImport(w http.ResponseWriter, r *http.Request) {
 	filename := filepath.Base(header.Filename)
 	analysis, err := s.deps.DataSupply.AnalyzeFile(r.Context(), filename, strings.NewReader(string(content)), r.FormValue("name"))
 	if err != nil {
-		if _, ok := err.(*cognitive.ImportFormatError); ok {
+		if _, ok := err.(*foundrydatasupply.ImportFormatError); ok {
 			http.Error(w, err.Error(), http.StatusUnprocessableEntity)
 			return
 		}

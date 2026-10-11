@@ -23,7 +23,10 @@ import (
 	_ "github.com/go-sql-driver/mysql"
 	"gopkg.in/yaml.v3"
 
+	"dintal.io/harvest/aip/action"
+	aipask "dintal.io/harvest/aip/ask"
 	capruntime "dintal.io/harvest/aip/capability"
+	"dintal.io/harvest/aip/graph"
 	"dintal.io/harvest/aip/intent"
 	"dintal.io/harvest/aip/km"
 	aiplogic "dintal.io/harvest/aip/logic"
@@ -31,21 +34,33 @@ import (
 	"dintal.io/harvest/aip/observability/agentops"
 	"dintal.io/harvest/aip/reasoning"
 	"dintal.io/harvest/aip/recommend"
-	fderuntime "dintal.io/harvest/fde/runtime"
 	"dintal.io/harvest/aip/skill"
+	"dintal.io/harvest/aip/trace"
 	"dintal.io/harvest/cognitive"
 	"dintal.io/harvest/fde/factory"
+	fderuntime "dintal.io/harvest/fde/runtime"
 	"dintal.io/harvest/fde/sopdiscovery"
+	foundryassets "dintal.io/harvest/foundry/assets"
 	"dintal.io/harvest/foundry/businessmap"
+	"dintal.io/harvest/foundry/catalog"
 	"dintal.io/harvest/foundry/collector"
+	foundrydatasupply "dintal.io/harvest/foundry/datasupply"
 	datasupplyinfra "dintal.io/harvest/foundry/datasupply/infrastructure"
 	datasupplyports "dintal.io/harvest/foundry/datasupply/ports"
 	"dintal.io/harvest/foundry/entityworkbench"
+	"dintal.io/harvest/foundry/evidence"
+	foundrygateway "dintal.io/harvest/foundry/gateway"
+	"dintal.io/harvest/foundry/glossary"
 	"dintal.io/harvest/foundry/harvestschedule"
+	instances "dintal.io/harvest/foundry/instances"
+	"dintal.io/harvest/foundry/lineage"
+	"dintal.io/harvest/foundry/metamodel"
 	"dintal.io/harvest/foundry/pipeline"
+	"dintal.io/harvest/foundry/snapshot"
 	"dintal.io/harvest/internal/demo/provider"
 	"dintal.io/harvest/platform/authn"
 	"dintal.io/harvest/platform/jobcenter"
+	"dintal.io/harvest/platform/modelcatalog"
 	"dintal.io/harvest/platform/transport"
 	"dintal.io/ontology/loader"
 	"dintal.io/ontology/oag"
@@ -198,8 +213,8 @@ func main() {
 
 	// LiveSnapshot 是可热换的 SnapshotProvider：T-025 换包经 SetModel 原子提交，
 	// 全域依赖 CurrentModel() 的认知服务下次请求即见新模型（红线 2）。
-	snap := cognitive.NewLiveSnapshot(model)
-	resourceRuntimeRegistry := cognitive.NewRuntimeBusinessResourceRegistry()
+	snap := snapshot.NewLive(model)
+	resourceRuntimeRegistry := catalog.NewRuntimeBusinessResourceRegistry()
 	oagClient := cognitive.ServiceOAGClient{Service: oagService}
 
 	reasoningOAG := reasoning.ServiceOAGClient{Service: oagService}
@@ -318,7 +333,7 @@ func main() {
 		log.Printf("agentops upload enabled: %s", *agentopsBaseURL)
 	}
 	// QA 索引（Ask 留痕）：mysql 落库；sqlite 下软禁用为内存 noop（T-025 端点不依赖）。
-	var qaIndex cognitive.QAIndexWriter
+	var qaIndex aipask.QAIndexWriter
 	if storage.kind() == "sqlite" {
 		qaIndex = noopQAIndexWriter{}
 	} else {
@@ -332,15 +347,15 @@ func main() {
 	overlayStore := entityworkbench.NewMemOverlayStore()
 	proposalStore := entityworkbench.NewMemProposalStore()
 	// 数据源字段 schema 缓存：两后端一律持久化（进程重启不丢）；构造失败降级内存兜底。
-	var schemaCache cognitive.DataSourceSchemaCache = cognitive.NewMemSchemaCache()
+	var schemaCache foundrydatasupply.DataSourceSchemaCache = foundrydatasupply.NewMemSchemaCache()
 	if storage.kind() == "sqlite" {
-		if sc, err := cognitive.NewSQLiteSchemaCache(ctx, db); err != nil {
+		if sc, err := foundrydatasupply.NewSQLiteSchemaCache(ctx, db); err != nil {
 			log.Printf("warning: sqlite schema cache init failed, falling back to in-memory: %v", err)
 		} else {
 			schemaCache = sc
 		}
 	} else {
-		if sc, err := cognitive.NewMySQLSchemaCache(ctx, db); err != nil {
+		if sc, err := foundrydatasupply.NewMySQLSchemaCache(ctx, db); err != nil {
 			log.Printf("warning: mysql schema cache init failed, falling back to in-memory: %v", err)
 		} else {
 			schemaCache = sc
@@ -355,13 +370,13 @@ func main() {
 	// 持 LiveSnapshot —— 换包后术语页即见新模型（vocabulary 热换修复）。
 	// SQLite 下 term/business-domain store 含 NOW() 方言，写路径会失败 —— 传 nil 软禁用
 	// （VocabularyService 在 store==nil 时返回空列表，不 panic）；T-025 端点不碰这两张表。
-	var termStore cognitive.TermStore
-	var domainStore cognitive.BusinessDomainStore
+	var termStore glossary.TermStore
+	var domainStore glossary.BusinessDomainStore
 	if storage.kind() != "sqlite" {
-		termStore = cognitive.NewMySQLTermStore(db)
-		domainStore = cognitive.NewMySQLBusinessDomainStore(db)
+		termStore = glossary.NewMySQLTermStore(db)
+		domainStore = glossary.NewMySQLBusinessDomainStore(db)
 	}
-	vocabularyService := cognitive.NewVocabularyService(snap, termStore, domainStore, chatClient)
+	vocabularyService := glossary.NewVocabularyService(snap, termStore, domainStore, chatClient)
 	// 推荐引擎 + L2 数据画像缓存 + 周期调度器(指标探查;实时 L0/L1 + 周期 L2)
 	// L3 语义精修(P6):chatClient 非 nil 时接框架 LLM 做候选重排/置信度微调;nil 时退化到确定性结果。
 	recommendRefiner := cognitive.NewMetricRefiner(chatClient)
@@ -402,19 +417,23 @@ func main() {
 	}
 
 	// 能力编排：3 类 executor（det/validate 零 LLM；llm 走框架 chatClient，不 import LLM SDK）。
-	orchExecutors := map[string]cognitive.BlockExecutor{
-		schema.ActionEvalDeterministic: cognitive.NewDeterministicExecutor(),
-		schema.ActionEvalValidate:      cognitive.NewValidateExecutor(),
+	orchExecutors := map[string]action.BlockExecutor{
+		schema.ActionEvalDeterministic: action.NewDeterministicExecutor(),
+		schema.ActionEvalValidate:      action.NewValidateExecutor(),
 	}
 	if chatClient != nil {
-		orchExecutors[schema.ActionEvalLLM] = cognitive.NewLLMExecutor(chatClient, snap)
+		orchExecutors[schema.ActionEvalLLM] = action.NewLLMExecutor(chatClient, snap)
 	}
-	orchEngine := cognitive.NewOrchestrationEngine(snap, orchExecutors)
-	orchestrationService := cognitive.NewOrchestrationService(
+	orchEngine := action.NewOrchestrationEngine(snap, orchExecutors)
+	var orchProposals action.ProposalStore
+	if proposalStore != nil {
+		orchProposals = orchestrationProposalAdapter{store: proposalStore}
+	}
+	orchestrationService := action.NewOrchestrationService(
 		snap, orchEngine,
-		cognitive.NewMemOrchestrationDraftStore(),
-		cognitive.NewMemOrchestrationRunStore(),
-		proposalStore,
+		action.NewMemOrchestrationDraftStore(),
+		action.NewMemOrchestrationRunStore(),
+		orchProposals,
 	)
 
 	// 知识入图（T-023）：inbox 本地目录（Phase 1，真实 OBS 待 adapter）。
@@ -441,22 +460,22 @@ func main() {
 	}
 
 	// 数据源注册表：mysql/sqlite 各用同接口实现；SeedDucha 在 sqlite 下走 SQLiteDataSupplyStore（已修 NOW()→datetime('now')）。
-	var dataSupplyStore cognitive.DataSupplyStore
+	var dataSupplyStore foundrydatasupply.DataSupplyStore
 	if storage.kind() == "sqlite" {
-		sqliteDS := cognitive.NewSQLiteDataSupplyStore(db)
+		sqliteDS := foundrydatasupply.NewSQLiteDataSupplyStore(db)
 		if err := sqliteDS.SeedDucha(ctx); err != nil {
 			log.Printf("warning: seed ducha datasources: %v", err)
 		}
 		dataSupplyStore = sqliteDS
 	} else {
-		mysqlDS := cognitive.NewMySQLDataSupplyStore(db)
+		mysqlDS := foundrydatasupply.NewMySQLDataSupplyStore(db)
 		if err := mysqlDS.SeedDucha(ctx); err != nil {
 			log.Printf("warning: seed ducha datasources: %v", err)
 		}
 		dataSupplyStore = mysqlDS
 	}
-	dataSupplyService := cognitive.NewDataSupplyService(dataSupplyStore, snap, bindingStore)
-	businessResourceService := cognitive.NewBusinessResourceService(dataSupplyStore, snap, resourceRuntimeRegistry)
+	dataSupplyService := foundrydatasupply.NewDataSupplyService(dataSupplyStore, snap, bindingStore)
+	businessResourceService := catalog.NewBusinessResourceService(dataSupplyStore, snap, resourceRuntimeRegistry)
 	classificationStore, err := cognitive.NewSQLGovernanceClassificationStore(ctx, db, storage.kind())
 	if err != nil {
 		log.Printf("warning: governance classification store init failed, falling back to in-memory: %v", err)
@@ -469,39 +488,39 @@ func main() {
 
 	// 源域术语库 (Glossary, T-029)：术语可写落库(SQLite/MySQL 各一套，SQLite 不软禁用)，
 	// 字典从模型包派生(只读)。store 构造失败不致命，降级 mem 保进程可启动。
-	var sourceTermStore cognitive.SourceTermStore
+	var sourceTermStore glossary.SourceTermStore
 	if storage.kind() == "sqlite" {
-		if st, err := cognitive.NewSQLiteSourceTermStore(ctx, db); err != nil {
+		if st, err := glossary.NewSQLiteSourceTermStore(ctx, db); err != nil {
 			log.Printf("warning: source_term sqlite store, fallback to mem: %v", err)
-			sourceTermStore = cognitive.NewMemSourceTermStore()
+			sourceTermStore = glossary.NewMemSourceTermStore()
 		} else {
 			sourceTermStore = st
 		}
 	} else {
-		if st, err := cognitive.NewMySQLSourceTermStore(ctx, db); err != nil {
+		if st, err := glossary.NewMySQLSourceTermStore(ctx, db); err != nil {
 			log.Printf("warning: source_term mysql store, fallback to mem: %v", err)
-			sourceTermStore = cognitive.NewMemSourceTermStore()
+			sourceTermStore = glossary.NewMemSourceTermStore()
 		} else {
 			sourceTermStore = st
 		}
 	}
-	sourceGlossaryService := cognitive.NewSourceGlossaryService(snap, sourceTermStore, cognitive.NewMemSynonymStore(), cognitive.NewMemDictionaryStore())
+	sourceGlossaryService := glossary.NewSourceGlossaryService(snap, sourceTermStore, glossary.NewMemSynonymStore(), glossary.NewMemDictionaryStore())
 
-	assetStore := cognitive.NewMemAssetStore()
-	assetService := cognitive.NewAssetService(snap, assetStore)
+	assetStore := foundryassets.NewMemAssetStore()
+	assetService := foundryassets.NewAssetService(snap, assetStore)
 	// 实例时间线 / 能力运行 / 留痕：mysql 落 ontology store；sqlite 下软禁用为内存 noop
 	// （这些功能路径在本地换包测试中不被 T-025 八端点触碰；保持 Deps 可装配、进程可启动）。
-	var instanceTimeline *cognitive.InstanceTimelineService
+	var instanceTimeline *instances.InstanceTimelineService
 	var capRunStore capruntime.CapabilityRunStore
 	var ruleTraceStore cognitive.RuleTraceStore
 	var actionLogStore cognitive.ActionLogStore
 	if storage.kind() == "sqlite" {
-		instanceTimeline = cognitive.NewInstanceTimelineService(noopTimelineStore{})
+		instanceTimeline = instances.NewInstanceTimelineService(noopTimelineStore{})
 		capRunStore = capruntime.NewMemCapabilityRunStore()
 		ruleTraceStore = cognitive.NewMemRuleTraceStore()
 		actionLogStore = cognitive.NewMemActionLogStore()
 	} else {
-		instanceTimeline = cognitive.NewInstanceTimelineService(ontologyTimelineStore{store: mysqlstore.NewEventStore(db)})
+		instanceTimeline = instances.NewInstanceTimelineService(ontologyTimelineStore{store: mysqlstore.NewEventStore(db)})
 		capRunStore = mysqlstore.NewCapabilityRunStore(db)
 		ruleTraceStore = ruleTraceStoreAdapter{store: mysqlstore.NewRuleTraceStore(db)}
 		actionLogStore = actionLogStoreAdapter{store: mysqlstore.NewActionLogStore(db)}
@@ -512,15 +531,15 @@ func main() {
 	actionExecutor := capruntime.NewActionExecutor(snap, capEngine, actionLogStore)
 	capRuntime := capruntime.NewCapabilityRuntime(capEngine, logicEngine, actionExecutor, capRunStore, ruleTraceStore, actionLogStore)
 
-	aiFoundation := cognitive.NewAIFoundationService()
+	aiFoundation := modelcatalog.NewAIFoundationService()
 
-	graphTraverse := cognitive.NewGraphTraverseService(oagClient)
+	graphTraverse := graph.NewTraverseService(oagClient)
 
 	twinService := newTwinService(snap, oagClient, dataSupplyStore, bindingStore)
 
 	// 通用 CRUD Gateway — 所有写入操作的统一入口
-	gatewayStore := cognitive.NewRegistryGatewayAdapter(regStore)
-	objectGateway := cognitive.NewObjectGateway(snap, gatewayStore)
+	gatewayStore := foundrygateway.NewRegistryGatewayAdapter(regStore)
+	objectGateway := foundrygateway.NewObjectGateway(snap, gatewayStore)
 	if storage.kind() == "sqlite" {
 		objectGateway.SetProvenanceRecorder(sqlitestore.NewProvenanceStore(db))
 	} else {
@@ -652,12 +671,12 @@ func main() {
 
 	// 知识溯源 — 双追溯。knowledge 从快照+provenance 派生，reasoning 从内存 trace store seed。
 	// 回填 reasoning lookup，让 knowledge 详情能反查 linked_trace_refs（红线 R4 双向穿透）。
-	reasoningTraceStore := cognitive.NewMemReasoningTraceStore()
-	reasoningLineage := cognitive.NewReasoningLineageService(reasoningTraceStore)
-	knowledgeLineage := cognitive.NewKnowledgeLineageService(snap, bindingStore)
+	reasoningTraceStore := trace.NewMemReasoningTraceStore()
+	reasoningLineage := trace.NewReasoningLineageService(reasoningTraceStore)
+	knowledgeLineage := lineage.NewKnowledgeLineageService(snap, bindingStore)
 	knowledgeLineage.SetReasoningLookup(reasoningLineage)
 	// 视图投影层：把双追溯数据层压平成前端 三模式 契约（fact-assets/design-assets/reasoning-traces）。
-	lineageView := cognitive.NewLineageViewService(knowledgeLineage, reasoningLineage, snap)
+	lineageView := lineage.NewLineageViewService(knowledgeLineage, reasoningLineage, snap)
 
 	// 业务版图服务单独命名，供 Deps 与 CardService 复用同一实例。
 	businessMap := businessmap.NewBusinessMapService(snap, oagClient, bindingStore)
@@ -672,9 +691,9 @@ func main() {
 
 	// T-025 模型包装载工作台（8 端点）：依赖 model_pack 表（驱动无关）+ LiveSnapshot（热换）+
 	// 当前 model-pack 目录作导入导出的本地落点。SQLite/MySQL 均可装配。
-	modelPackService := cognitive.NewModelPackService(db, snap, *modelPack)
+	modelPackService := snapshot.NewModelPackService(db, snap, *modelPack)
 
-	dataSourceSvc := cognitive.NewDataSourceService(snap, bindingStore, schemaCache)
+	dataSourceSvc := foundrydatasupply.NewDataSourceService(snap, bindingStore, schemaCache)
 
 	// Workspace 存储层(SQLite/MySQL 共用主 db)
 	workspaceService := newWorkspaceService(ctx, *storeKind, db)
@@ -737,10 +756,10 @@ func main() {
 		Instance:           cognitive.NewInstanceService(snap, oagClient),
 		Twin:               twinService,
 		Analysis:           cognitive.NewAnalysisEngineWithTwin(twinService, snap, oagClient),
-		Ask:                cognitive.NewAskService(engine, agentopsClient, qaIndex),
-		Mapping:            cognitive.NewMappingService(snap, bindingStore, model.Version),
-		SourceSupply:       cognitive.NewSourceSupplyService(snap, bindingStore),
-		MetaModel:          cognitive.NewMetaModelService(snap),
+		Ask:                aipask.NewAskService(engine, agentopsClient, qaIndex),
+		Mapping:            foundrydatasupply.NewMappingService(snap, bindingStore, model.Version),
+		SourceSupply:       foundrydatasupply.NewSourceSupplyService(snap, bindingStore),
+		MetaModel:          metamodel.NewService(snap),
 		BusinessMap:        businessMap,
 		EntityWorkbench:    entityWorkbench,
 		Governance:         governanceProjection,
@@ -760,14 +779,14 @@ func main() {
 		FactoryBuilder:     factoryBuilderService,
 		FactoryCopilot:     factoryCopilotService,
 		FactoryPackImport:  factoryPackImportService,
-		MarketCatalog:      cognitive.NewMarketCatalogService(envOr("COGNITIVE_SOLUTIONS_ROOT", "cognitive-solutions")),
+		MarketCatalog:      catalog.NewMarketCatalogService(envOr("COGNITIVE_SOLUTIONS_ROOT", "cognitive-solutions")),
 		FactoryRepository:  factoryRepository,
 		DataSource:         dataSourceSvc,
 		InstanceGraph:      cognitive.NewInstanceGraphService(snap, oagClient, bindingStore),
 		InstanceTimeline:   instanceTimeline,
 		LogicList:          aiplogic.NewLogicListService(snap),
 		LogicDryRun:        aiplogic.NewLogicDryRunService(snap, chatClient),
-		RuleShelf:          cognitive.NewRuleShelfService(snap),
+		RuleShelf:          catalog.NewRuleShelfService(snap),
 		CapabilityDryRun:   capabilityDryRun,
 		AIWorkbench:        cognitive.NewAIWorkbenchService(snap, aiWorkbenchStore, cardRouter, capabilityDryRun).WithVocab(cognitive.NewVocabTermLookup(vocabularyService)).WithRecommendCache(recommendCache).WithEngine(recommendEngine),
 		LineageView:        lineageView,
@@ -786,7 +805,7 @@ func main() {
 		ObjectGateway:      objectGateway,
 		Workspace:          workspaceService,
 		KnowledgeEvolution: cognitive.NewKnowledgeEvolutionService(ingestService),
-		Evidence:           cognitive.NewEvidenceService(&evidenceStoreAdapter{db: db}),
+		Evidence:           evidence.NewService(&evidenceStoreAdapter{db: db}),
 		Snapshot:           snap,
 		ModelDomain:        model.Domain,
 		ModelVersion:       model.Version,
@@ -816,18 +835,18 @@ func main() {
 		ModelDomain:  model.Domain,
 		ModelVersion: model.Version,
 	}, mcpVerifier)
-	askService := cognitive.NewAskService(engine, agentopsClient, qaIndex)
-	metaModelService := cognitive.NewMetaModelService(snap)
+	askService := aipask.NewAskService(engine, agentopsClient, qaIndex)
+	metaModelService := metamodel.NewService(snap)
 	mcp.RegisterCommon(mcpServer, mcp.Deps{
 		Ask: mcp.AskFunc(func(ctx context.Context, req mcp.AskRequest) (any, error) {
-			return askService.Ask(ctx, cognitive.AskRequest{TenantID: req.TenantID, UserID: req.UserID, Query: req.Query})
+			return askService.Ask(ctx, aipask.AskRequest{TenantID: req.TenantID, UserID: req.UserID, Query: req.Query})
 		}),
 		MetaModel: mcp.MetaModelReader{
 			ListFunc: func(ctx context.Context) (any, error) {
-				return metaModelService.ListMetaModels(ctx)
+				return metaModelService.List(ctx)
 			},
 			TopologyFunc: func(ctx context.Context) (any, error) {
-				return metaModelService.GetMetaModelTopology(ctx)
+				return metaModelService.Topology(ctx)
 			},
 		},
 	})

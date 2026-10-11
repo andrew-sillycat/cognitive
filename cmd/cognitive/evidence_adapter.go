@@ -6,18 +6,18 @@ import (
 	"fmt"
 	"time"
 
-	"dintal.io/harvest/cognitive"
+	"dintal.io/harvest/foundry/evidence"
 	"dintal.io/harvest/foundry/factingestion"
 )
 
-// evidenceStoreAdapter 直接持有 *sql.DB 实现 cognitive.EvidenceStore。
+// evidenceStoreAdapter 直接持有 *sql.DB 实现 evidence.Store。
 // SQL 语句与 ontology/store/{sqlite,mysql}/evidence_store.go 一致，
 // 避免 harvest 反向 import ontology store 私有类型。
 type evidenceStoreAdapter struct {
 	db *sql.DB
 }
 
-func (s *evidenceStoreAdapter) CreateNode(ctx context.Context, n *cognitive.EvidenceNode) error {
+func (s *evidenceStoreAdapter) CreateNode(ctx context.Context, n *evidence.Node) error {
 	_, err := s.db.ExecContext(ctx,
 		`INSERT INTO evidence_node (id, def_id, source_uri, chunk_index, content_hash, schema_version)
 		 VALUES (?, ?, ?, ?, ?, ?)`,
@@ -28,8 +28,8 @@ func (s *evidenceStoreAdapter) CreateNode(ctx context.Context, n *cognitive.Evid
 	return nil
 }
 
-func (s *evidenceStoreAdapter) GetNode(ctx context.Context, id string) (*cognitive.EvidenceNode, error) {
-	var n cognitive.EvidenceNode
+func (s *evidenceStoreAdapter) GetNode(ctx context.Context, id string) (*evidence.Node, error) {
+	var n evidence.Node
 	var chunkIdx sql.NullInt64
 	err := s.db.QueryRowContext(ctx,
 		`SELECT id, def_id, source_uri, chunk_index, content_hash, schema_version, created_at
@@ -45,7 +45,7 @@ func (s *evidenceStoreAdapter) GetNode(ctx context.Context, id string) (*cogniti
 	return &n, nil
 }
 
-func (s *evidenceStoreAdapter) ListNodesBySource(ctx context.Context, sourceURI string) ([]*cognitive.EvidenceNode, error) {
+func (s *evidenceStoreAdapter) ListNodesBySource(ctx context.Context, sourceURI string) ([]*evidence.Node, error) {
 	rows, err := s.db.QueryContext(ctx,
 		`SELECT id, def_id, source_uri, chunk_index, content_hash, schema_version, created_at
 		 FROM evidence_node WHERE source_uri = ? ORDER BY chunk_index`, sourceURI)
@@ -53,9 +53,9 @@ func (s *evidenceStoreAdapter) ListNodesBySource(ctx context.Context, sourceURI 
 		return nil, err
 	}
 	defer rows.Close()
-	var out []*cognitive.EvidenceNode
+	var out []*evidence.Node
 	for rows.Next() {
-		var n cognitive.EvidenceNode
+		var n evidence.Node
 		var chunkIdx sql.NullInt64
 		if err := rows.Scan(&n.ID, &n.DefID, &n.SourceURI, &chunkIdx, &n.ContentHash, &n.SchemaVersion, &n.CreatedAt); err != nil {
 			return nil, err
@@ -69,7 +69,7 @@ func (s *evidenceStoreAdapter) ListNodesBySource(ctx context.Context, sourceURI 
 	return out, rows.Err()
 }
 
-func (s *evidenceStoreAdapter) LinkEvidence(ctx context.Context, ref *cognitive.EvidenceRef) error {
+func (s *evidenceStoreAdapter) LinkEvidence(ctx context.Context, ref *evidence.Ref) error {
 	if ref.CreatedAt == "" {
 		ref.CreatedAt = time.Now().UTC().Format(time.RFC3339)
 	}
@@ -83,7 +83,7 @@ func (s *evidenceStoreAdapter) LinkEvidence(ctx context.Context, ref *cognitive.
 	return nil
 }
 
-func (s *evidenceStoreAdapter) ListEvidenceForEntity(ctx context.Context, entityType, entityID string) ([]*cognitive.EvidenceRef, error) {
+func (s *evidenceStoreAdapter) ListEvidenceForEntity(ctx context.Context, entityType, entityID string) ([]*evidence.Ref, error) {
 	rows, err := s.db.QueryContext(ctx,
 		`SELECT id, entity_type, entity_id, property_key, evidence_node_id, confidence, created_at
 		 FROM entity_evidence_ref WHERE entity_type = ? AND entity_id = ? ORDER BY created_at`,
@@ -92,9 +92,9 @@ func (s *evidenceStoreAdapter) ListEvidenceForEntity(ctx context.Context, entity
 		return nil, err
 	}
 	defer rows.Close()
-	var out []*cognitive.EvidenceRef
+	var out []*evidence.Ref
 	for rows.Next() {
-		var r cognitive.EvidenceRef
+		var r evidence.Ref
 		var propKey sql.NullString
 		if err := rows.Scan(&r.ID, &r.EntityType, &r.EntityID, &propKey, &r.EvidenceNodeID, &r.Confidence, &r.CreatedAt); err != nil {
 			return nil, err
@@ -107,13 +107,13 @@ func (s *evidenceStoreAdapter) ListEvidenceForEntity(ctx context.Context, entity
 	return out, rows.Err()
 }
 
-// evidenceLinkerAdapter 把 cognitive.EvidenceService 适配为 factingestion.EvidenceLinker。
+// evidenceLinkerAdapter 把 evidence.Service 适配为 factingestion.EvidenceLinker。
 type evidenceLinkerAdapter struct {
-	svc *cognitive.EvidenceService
+	svc *evidence.Service
 }
 
 func (a *evidenceLinkerAdapter) CreateNode(ctx context.Context, in *factingestion.EvidenceNodeInput) (string, error) {
-	node, err := a.svc.WriteNode(ctx, cognitive.WriteEvidenceNodeRequest{
+	node, err := a.svc.WriteNode(ctx, evidence.WriteNodeRequest{
 		DefID:         in.DefID,
 		SourceURI:     in.SourceURI,
 		ChunkIndex:    in.ChunkIndex,
@@ -126,7 +126,7 @@ func (a *evidenceLinkerAdapter) CreateNode(ctx context.Context, in *factingestio
 }
 
 func (a *evidenceLinkerAdapter) LinkToEntity(ctx context.Context, entityType, entityID, nodeID string, confidence float64) error {
-	_, err := a.svc.LinkEvidence(ctx, cognitive.LinkEvidenceRequest{
+	_, err := a.svc.LinkEvidence(ctx, evidence.LinkRequest{
 		EntityType:     entityType,
 		EntityID:       entityID,
 		EvidenceNodeID: nodeID,

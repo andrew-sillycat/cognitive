@@ -3,7 +3,7 @@ package transport
 import (
 	"net/http"
 
-	"dintal.io/harvest/cognitive"
+	factory "dintal.io/harvest/fde/factory"
 )
 
 // handleFactoryRepository exposes non-secret repository wiring for the
@@ -15,7 +15,7 @@ func (s *server) handleFactoryRepository(w http.ResponseWriter, r *http.Request)
 		return
 	}
 	if s.deps.FactoryRepository == nil {
-		writeJSON(w, cognitive.FactoryRepositoryStatus{Provider: "gitea", Configured: false})
+		writeJSON(w, factory.FactoryRepositoryStatus{Provider: "gitea", Configured: false})
 		return
 	}
 	writeJSON(w, s.deps.FactoryRepository.Status())

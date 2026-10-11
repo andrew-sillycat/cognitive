@@ -3,7 +3,7 @@ package transport
 import (
 	"net/http"
 
-	"dintal.io/harvest/cognitive"
+	"dintal.io/harvest/foundry/lineage"
 )
 
 // 知识溯源 — 三模式视图（事实来源 / 设计来源 / 推理溯源）。
@@ -35,7 +35,7 @@ func (s *server) handleLineageFactAssets(w http.ResponseWriter, r *http.Request)
 		http.Error(w, "lineage view service not configured", http.StatusServiceUnavailable)
 		return
 	}
-	list, err := s.deps.LineageView.FactAssets(r.Context(), cognitive.ListKnowledgeAssetsParams{
+	list, err := s.deps.LineageView.FactAssets(r.Context(), lineage.ListKnowledgeAssetsParams{
 		Keyword: r.URL.Query().Get("keyword"),
 		Type:    r.URL.Query().Get("type"),
 		Status:  r.URL.Query().Get("status"),

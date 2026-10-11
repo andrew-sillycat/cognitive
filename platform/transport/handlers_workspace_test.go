@@ -9,7 +9,9 @@ import (
 	"strings"
 	"testing"
 
-	"dintal.io/harvest/cognitive"
+	"dintal.io/harvest/fde/factory"
+	fderuntime "dintal.io/harvest/fde/runtime"
+	fdeworkspace "dintal.io/harvest/fde/workspace"
 	"dintal.io/ontology/store/workspace"
 	_ "modernc.org/sqlite"
 )
@@ -24,7 +26,7 @@ func TestWorkspaceReleaseRoute(t *testing.T) {
 	if err := store.Migrate(context.Background()); err != nil {
 		t.Fatal(err)
 	}
-	workspaceService := cognitive.NewWorkspaceService(store)
+	workspaceService := fdeworkspace.NewWorkspaceService(store)
 	ws, err := workspaceService.Create(context.Background(), "路由测试", "")
 	if err != nil {
 		t.Fatal(err)
@@ -35,8 +37,8 @@ func TestWorkspaceReleaseRoute(t *testing.T) {
 	}
 	handler := NewHandler(Deps{
 		Workspace:      workspaceService,
-		FactoryRelease: cognitive.NewFactoryReleaseService(workspaceService, nil),
-		FactoryDiff:    cognitive.NewFactoryDiffService(workspaceService),
+		FactoryRelease: factory.NewFactoryReleaseService(workspaceService, nil),
+		FactoryDiff:    factory.NewFactoryDiffService(workspaceService),
 	})
 	req := httptest.NewRequest(http.MethodPost, "/api/workspace/"+ws.ID+"/release", strings.NewReader(`{"environment":"staging","revision":"v1.0.0"}`))
 	recorder := httptest.NewRecorder()
@@ -55,7 +57,7 @@ func TestWorkspaceReleaseRoute(t *testing.T) {
 		recorder = httptest.NewRecorder()
 		handler.ServeHTTP(recorder, req)
 		if target == response.ReleaseID {
-			var diff cognitive.FactoryDiffResponse
+			var diff factory.FactoryDiffResponse
 			if recorder.Code != http.StatusOK || json.Unmarshal(recorder.Body.Bytes(), &diff) != nil || diff.TargetReleaseID != target || len(diff.Items) != 0 {
 				t.Fatalf("historical diff = %d, body = %s", recorder.Code, recorder.Body.String())
 			}
@@ -119,7 +121,7 @@ func TestWorkspaceRollbackRouteRebindsRelease(t *testing.T) {
 	if err := store.Migrate(context.Background()); err != nil {
 		t.Fatal(err)
 	}
-	workspaceService := cognitive.NewWorkspaceService(store)
+	workspaceService := fdeworkspace.NewWorkspaceService(store)
 	ws, err := workspaceService.Create(context.Background(), "回滚路由测试", "")
 	if err != nil {
 		t.Fatal(err)
@@ -130,18 +132,18 @@ func TestWorkspaceRollbackRouteRebindsRelease(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	releaseService := cognitive.NewFactoryReleaseService(workspaceService, nil)
+	releaseService := factory.NewFactoryReleaseService(workspaceService, nil)
 	put(`{"goal":"目标","revision":"v1","candidates":[{"id":"x","title":"对象","kind":"object","source":"制度","state":"accepted"}]}`)
-	v1, err := releaseService.Release(context.Background(), ws.ID, cognitive.FactoryReleaseRequest{Environment: "staging", Revision: "v1"})
+	v1, err := releaseService.Release(context.Background(), ws.ID, factory.FactoryReleaseRequest{Environment: "staging", Revision: "v1"})
 	if err != nil {
 		t.Fatal(err)
 	}
 	put(`{"goal":"目标","revision":"v2","candidates":[{"id":"x","title":"对象增强","kind":"object","source":"制度-v2","state":"accepted"}]}`)
-	v2, err := releaseService.Release(context.Background(), ws.ID, cognitive.FactoryReleaseRequest{Environment: "staging", Revision: "v2"})
+	v2, err := releaseService.Release(context.Background(), ws.ID, factory.FactoryReleaseRequest{Environment: "staging", Revision: "v2"})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, err := releaseService.Deploy(context.Background(), ws.ID, cognitive.FactoryDeploymentRequest{ReleaseID: v2.ReleaseID, Environment: "staging"}); err != nil {
+	if _, err := releaseService.Deploy(context.Background(), ws.ID, factory.FactoryDeploymentRequest{ReleaseID: v2.ReleaseID, Environment: "staging"}); err != nil {
 		t.Fatal(err)
 	}
 	handler := NewHandler(Deps{Workspace: workspaceService, FactoryRelease: releaseService})
@@ -164,7 +166,7 @@ func TestWorkspaceReviewRoute(t *testing.T) {
 	if err := store.Migrate(context.Background()); err != nil {
 		t.Fatal(err)
 	}
-	workspaceService := cognitive.NewWorkspaceService(store)
+	workspaceService := fdeworkspace.NewWorkspaceService(store)
 	ws, err := workspaceService.Create(context.Background(), "评审路由测试", "")
 	if err != nil {
 		t.Fatal(err)
@@ -172,7 +174,7 @@ func TestWorkspaceReviewRoute(t *testing.T) {
 	if err := workspaceService.PutCognition(context.Background(), ws.ID, "solution", "draft", "primitive_draft", `{"goal":"目标","revision":"rev-1","candidates":[{"id":"x","title":"对象","kind":"object","source":"制度.md","state":"accepted"}]}`); err != nil {
 		t.Fatal(err)
 	}
-	handler := NewHandler(Deps{Workspace: workspaceService, FactoryReview: cognitive.NewFactoryReviewService(workspaceService)})
+	handler := NewHandler(Deps{Workspace: workspaceService, FactoryReview: factory.NewFactoryReviewService(workspaceService)})
 	req := httptest.NewRequest(http.MethodGet, "/api/workspace/"+ws.ID+"/review", nil)
 	recorder := httptest.NewRecorder()
 	handler.ServeHTTP(recorder, req)
@@ -203,12 +205,12 @@ func TestWorkspaceValidationCasesRoute(t *testing.T) {
 	if err := store.Migrate(context.Background()); err != nil {
 		t.Fatal(err)
 	}
-	workspaceService := cognitive.NewWorkspaceService(store)
+	workspaceService := fdeworkspace.NewWorkspaceService(store)
 	ws, err := workspaceService.Create(context.Background(), "人工案例路由测试", "")
 	if err != nil {
 		t.Fatal(err)
 	}
-	handler := NewHandler(Deps{Workspace: workspaceService, FactoryValidation: cognitive.NewFactoryValidationService(workspaceService, nil)})
+	handler := NewHandler(Deps{Workspace: workspaceService, FactoryValidation: factory.NewFactoryValidationService(workspaceService, nil)})
 	req := httptest.NewRequest(http.MethodPost, "/api/workspace/"+ws.ID+"/validate/cases", strings.NewReader(`{"cases":[{"id":"manual-1","input":"合同金额 20 万","expected_status":{"*":"pass"}}]}`))
 	req.Header.Set("Content-Type", "application/json")
 	recorder := httptest.NewRecorder()
@@ -234,7 +236,7 @@ func TestWorkspaceFeedbackCreatesBuildTaskRoute(t *testing.T) {
 	if err := store.Migrate(context.Background()); err != nil {
 		t.Fatal(err)
 	}
-	workspaceService := cognitive.NewWorkspaceService(store)
+	workspaceService := fdeworkspace.NewWorkspaceService(store)
 	ws, err := workspaceService.Create(context.Background(), "反馈任务路由测试", "")
 	if err != nil {
 		t.Fatal(err)
@@ -244,8 +246,8 @@ func TestWorkspaceFeedbackCreatesBuildTaskRoute(t *testing.T) {
 	}
 	handler := NewHandler(Deps{
 		Workspace:       workspaceService,
-		FactoryRelease:  cognitive.NewFactoryReleaseService(workspaceService, nil),
-		FactoryFeedback: cognitive.NewFactoryFeedbackService(workspaceService),
+		FactoryRelease:  factory.NewFactoryReleaseService(workspaceService, nil),
+		FactoryFeedback: factory.NewFactoryFeedbackService(workspaceService),
 	})
 	req := httptest.NewRequest(http.MethodPost, "/api/workspace/"+ws.ID+"/release", strings.NewReader(`{"environment":"staging"}`))
 	req.Header.Set("Content-Type", "application/json")
@@ -291,7 +293,7 @@ func TestWorkspaceRuntimeRunRouteUsesDeployedRelease(t *testing.T) {
 	if err := store.Migrate(context.Background()); err != nil {
 		t.Fatal(err)
 	}
-	workspaceService := cognitive.NewWorkspaceService(store)
+	workspaceService := fdeworkspace.NewWorkspaceService(store)
 	ws, err := workspaceService.Create(context.Background(), "运行路由测试", "")
 	if err != nil {
 		t.Fatal(err)
@@ -299,9 +301,9 @@ func TestWorkspaceRuntimeRunRouteUsesDeployedRelease(t *testing.T) {
 	if err := workspaceService.PutCognition(context.Background(), ws.ID, "solution", "draft", "primitive_draft", `{"goal":"合同评审","candidates":[{"id":"journey","title":"合同评审","kind":"journey","source":"制度.md","state":"accepted"},{"id":"review-action","title":"提交人工复核","kind":"action","source":"制度.md","state":"accepted"}]}`); err != nil {
 		t.Fatal(err)
 	}
-	releaseService := cognitive.NewFactoryReleaseService(workspaceService, nil)
-	feedbackService := cognitive.NewFactoryFeedbackService(workspaceService)
-	runtimeRunService := cognitive.NewFactoryRuntimeRunService(workspaceService).WithFeedbackService(feedbackService)
+	releaseService := factory.NewFactoryReleaseService(workspaceService, nil)
+	feedbackService := factory.NewFactoryFeedbackService(workspaceService)
+	runtimeRunService := fderuntime.NewFactoryRuntimeRunService(workspaceService).WithFeedbackService(feedbackService)
 	handler := NewHandler(Deps{Workspace: workspaceService, FactoryRelease: releaseService, FactoryFeedback: feedbackService, FactoryRuntimeRun: runtimeRunService})
 	req := httptest.NewRequest(http.MethodPost, "/api/workspace/"+ws.ID+"/release", strings.NewReader(`{"environment":"staging"}`))
 	req.Header.Set("Content-Type", "application/json")
@@ -373,7 +375,7 @@ func TestWorkspaceShadowRunRouteComparesReleaseVersions(t *testing.T) {
 	if err := store.Migrate(context.Background()); err != nil {
 		t.Fatal(err)
 	}
-	workspaceService := cognitive.NewWorkspaceService(store)
+	workspaceService := fdeworkspace.NewWorkspaceService(store)
 	ws, err := workspaceService.Create(context.Background(), "影子运行路由测试", "")
 	if err != nil {
 		t.Fatal(err)
@@ -384,19 +386,19 @@ func TestWorkspaceShadowRunRouteComparesReleaseVersions(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	releaseService := cognitive.NewFactoryReleaseService(workspaceService, nil)
+	releaseService := factory.NewFactoryReleaseService(workspaceService, nil)
 	put(`{"goal":"合同评审","candidates":[{"id":"journey","title":"合同评审","kind":"journey","source":"制度.md","state":"accepted"}]}`)
-	base, err := releaseService.Release(context.Background(), ws.ID, cognitive.FactoryReleaseRequest{Environment: "staging", Revision: "v1"})
+	base, err := releaseService.Release(context.Background(), ws.ID, factory.FactoryReleaseRequest{Environment: "staging", Revision: "v1"})
 	if err != nil {
 		t.Fatal(err)
 	}
 	put(`{"goal":"合同评审","candidates":[{"id":"journey","title":"合同评审增强","kind":"journey","source":"制度-v2.md","state":"accepted"},{"id":"notify","title":"通知评审人","kind":"action","source":"制度-v2.md","state":"accepted"}]}`)
-	candidate, err := releaseService.Release(context.Background(), ws.ID, cognitive.FactoryReleaseRequest{Environment: "staging", Revision: "v2"})
+	candidate, err := releaseService.Release(context.Background(), ws.ID, factory.FactoryReleaseRequest{Environment: "staging", Revision: "v2"})
 	if err != nil {
 		t.Fatal(err)
 	}
-	feedbackService := cognitive.NewFactoryFeedbackService(workspaceService)
-	runtimeRunService := cognitive.NewFactoryRuntimeRunService(workspaceService).WithFeedbackService(feedbackService)
+	feedbackService := factory.NewFactoryFeedbackService(workspaceService)
+	runtimeRunService := fderuntime.NewFactoryRuntimeRunService(workspaceService).WithFeedbackService(feedbackService)
 	handler := NewHandler(Deps{Workspace: workspaceService, FactoryRelease: releaseService, FactoryFeedback: feedbackService, FactoryRuntimeRun: runtimeRunService})
 	req := httptest.NewRequest(http.MethodPost, "/api/workspace/"+ws.ID+"/shadow-runs", strings.NewReader(`{"baseline_release_id":"`+base.ReleaseID+`","candidate_release_id":"`+candidate.ReleaseID+`","environment":"staging","input":"合同 C-001"}`))
 	req.Header.Set("Content-Type", "application/json")
@@ -449,7 +451,7 @@ func TestWorkspaceJourneyRoutePersistsStagesAndEvidence(t *testing.T) {
 	if err := store.Migrate(context.Background()); err != nil {
 		t.Fatal(err)
 	}
-	workspaceService := cognitive.NewWorkspaceService(store)
+	workspaceService := fdeworkspace.NewWorkspaceService(store)
 	ws, err := workspaceService.Create(context.Background(), "Journey 路由测试", "")
 	if err != nil {
 		t.Fatal(err)

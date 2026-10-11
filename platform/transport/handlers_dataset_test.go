@@ -9,7 +9,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"dintal.io/harvest/cognitive"
+	foundrydatasupply "dintal.io/harvest/foundry/datasupply"
 	"dintal.io/harvest/foundry/datasupply/domain"
 	"dintal.io/harvest/foundry/datasupply/infrastructure"
 	"dintal.io/harvest/foundry/datasupply/ports"
@@ -93,7 +93,7 @@ func TestDatasetDetailReturnsImmutableProfileAndBoundedPreview(t *testing.T) {
 
 func TestDatasetImportCreatesParsedProfile(t *testing.T) {
 	repo := infrastructure.NewMemDatasetRepo()
-	supply := cognitive.NewDataSupplyService(cognitive.NewMemDataSupplyStore(), nil, nil)
+	supply := foundrydatasupply.NewDataSupplyService(foundrydatasupply.NewMemDataSupplyStore(), nil, nil)
 	handler := NewHandler(Deps{DataSupply: supply, DatasetRepo: repo})
 	var body bytes.Buffer
 	form := multipart.NewWriter(&body)

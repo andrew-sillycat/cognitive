@@ -4,7 +4,7 @@ import (
 	"net/http"
 	"strconv"
 
-	"dintal.io/harvest/cognitive"
+	"dintal.io/harvest/foundry/catalog"
 )
 
 // GET /api/cognitive/rule-shelf?type=logic&page=1&page_size=10
@@ -21,7 +21,7 @@ func (s *server) handleRuleShelf(w http.ResponseWriter, r *http.Request) {
 	q := r.URL.Query()
 	page, _ := strconv.Atoi(q.Get("page"))
 	pageSize, _ := strconv.Atoi(q.Get("page_size"))
-	result, err := s.deps.RuleShelf.List(r.Context(), cognitive.RuleShelfParams{
+	result, err := s.deps.RuleShelf.List(r.Context(), catalog.RuleShelfParams{
 		AssetType: q.Get("type"), Keyword: q.Get("keyword"), Page: page, PageSize: pageSize,
 	})
 	writeCognitiveResponse(w, result, err)

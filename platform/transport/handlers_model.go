@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"strings"
 
-	"dintal.io/harvest/cognitive"
+	aipask "dintal.io/harvest/aip/ask"
 	"dintal.io/ontology/modelcheck"
 )
 
@@ -111,7 +111,7 @@ func (s *server) handleAsk(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "ask service not configured", http.StatusServiceUnavailable)
 		return
 	}
-	var req cognitive.AskRequest
+	var req aipask.AskRequest
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 		http.Error(w, "invalid json: "+err.Error(), http.StatusBadRequest)
 		return

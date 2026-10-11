@@ -5,7 +5,7 @@ import (
 	"net/http"
 	"strings"
 
-	"dintal.io/harvest/cognitive"
+	"dintal.io/harvest/foundry/evidence"
 )
 
 // POST /api/cognitive/evidence/nodes
@@ -18,7 +18,7 @@ func (s *server) handleEvidenceNodes(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
 		return
 	}
-	var req cognitive.WriteEvidenceNodeRequest
+	var req evidence.WriteNodeRequest
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 		http.Error(w, "invalid request body", http.StatusBadRequest)
 		return
@@ -41,7 +41,7 @@ func (s *server) handleEvidenceLink(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
 		return
 	}
-	var req cognitive.LinkEvidenceRequest
+	var req evidence.LinkRequest
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 		http.Error(w, "invalid request body", http.StatusBadRequest)
 		return
