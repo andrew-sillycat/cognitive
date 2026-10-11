@@ -5,7 +5,11 @@ import (
 	"net/http"
 	"strings"
 
-	"dintal.io/harvest/cognitive"
+	capruntime "dintal.io/harvest/aip/capability"
+	foundryanalysis "dintal.io/harvest/foundry/analysis"
+	"dintal.io/harvest/foundry/businessmap"
+	"dintal.io/harvest/foundry/instances"
+	platformcapability "dintal.io/harvest/platform/capability"
 )
 
 // GET /api/cognitive/scenarios
@@ -14,7 +18,7 @@ func (s *server) handleCognitiveScenarios(w http.ResponseWriter, r *http.Request
 		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
 		return
 	}
-	view, err := s.deps.Analysis.ListScenarios(r.Context(), cognitive.ListScenariosRequest{
+	view, err := s.deps.Analysis.ListScenarios(r.Context(), businessmap.ListScenariosRequest{
 		TenantID:   TenantID(r.Context()),
 		Status:     firstQuery(r, "status", "active"),
 		TimeWindow: r.URL.Query().Get("time_window"),
@@ -40,7 +44,7 @@ func (s *server) handleCognitiveScenarioDetail(w http.ResponseWriter, r *http.Re
 		http.NotFound(w, r)
 		return
 	}
-	view, err := s.deps.Analysis.GetScenarioDetail(r.Context(), cognitive.GetScenarioDetailRequest{
+	view, err := s.deps.Analysis.GetScenarioDetail(r.Context(), businessmap.GetScenarioDetailRequest{
 		TenantID:   TenantID(r.Context()),
 		ScenarioID: parts[0],
 		TimeWindow: r.URL.Query().Get("time_window"),
@@ -55,7 +59,7 @@ func (s *server) handleCognitivePlatformCapabilities(w http.ResponseWriter, r *h
 		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
 		return
 	}
-	view, err := s.deps.Analysis.GetPlatformCapabilities(r.Context(), cognitive.GetPlatformCapabilitiesRequest{
+	view, err := s.deps.Analysis.GetPlatformCapabilities(r.Context(), platformcapability.GetPlatformCapabilitiesRequest{
 		TenantID: TenantID(r.Context()),
 	})
 	writeCognitiveResponse(w, view, err)
@@ -85,7 +89,7 @@ func (s *server) handleCognitiveCapability(w http.ResponseWriter, r *http.Reques
 		http.NotFound(w, r)
 		return
 	}
-	view, err := s.deps.Analysis.GetCapabilityHealth(r.Context(), cognitive.GetCapabilityHealthRequest{
+	view, err := s.deps.Analysis.GetCapabilityHealth(r.Context(), foundryanalysis.GetCapabilityHealthRequest{
 		TenantID:     TenantID(r.Context()),
 		CapabilityID: parts[0],
 	})
@@ -102,7 +106,7 @@ func (s *server) handleCapabilityDryRun(w http.ResponseWriter, r *http.Request, 
 		http.Error(w, "capability dry-run service not configured", http.StatusServiceUnavailable)
 		return
 	}
-	var req cognitive.CapabilityDryRunRequest
+	var req capruntime.CapabilityDryRunRequest
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 		http.Error(w, "invalid request body", http.StatusBadRequest)
 		return
@@ -135,7 +139,7 @@ func (s *server) handleCognitiveEntity(w http.ResponseWriter, r *http.Request) {
 	}
 	entityType, entityID := parts[0], parts[1]
 	if len(parts) == 2 {
-		view, err := s.deps.Analysis.GetEntityDetail(r.Context(), cognitive.GetEntityDetailRequest{
+		view, err := s.deps.Analysis.GetEntityDetail(r.Context(), instances.GetEntityDetailRequest{
 			TenantID:   TenantID(r.Context()),
 			EntityType: entityType,
 			EntityID:   entityID,
@@ -146,7 +150,7 @@ func (s *server) handleCognitiveEntity(w http.ResponseWriter, r *http.Request) {
 	}
 	switch parts[2] {
 	case "neighborhood":
-		view, err := s.deps.Analysis.GetEntityNeighborhood(r.Context(), cognitive.GetEntityNeighborhoodRequest{
+		view, err := s.deps.Analysis.GetEntityNeighborhood(r.Context(), instances.GetEntityNeighborhoodRequest{
 			TenantID:       TenantID(r.Context()),
 			EntityType:     entityType,
 			EntityID:       entityID,
@@ -157,7 +161,7 @@ func (s *server) handleCognitiveEntity(w http.ResponseWriter, r *http.Request) {
 		})
 		writeCognitiveResponse(w, view, err)
 	case "evidence":
-		view, err := s.deps.Analysis.GetEntityEvidence(r.Context(), cognitive.GetEntityEvidenceRequest{
+		view, err := s.deps.Analysis.GetEntityEvidence(r.Context(), instances.GetEntityEvidenceRequest{
 			TenantID:   TenantID(r.Context()),
 			EntityType: entityType,
 			EntityID:   entityID,

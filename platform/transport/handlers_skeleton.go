@@ -4,7 +4,8 @@ import (
 	"net/http"
 	"strings"
 
-	"dintal.io/harvest/cognitive"
+	"dintal.io/harvest/foundry/businessmap"
+	"dintal.io/harvest/foundry/instances"
 )
 
 // GET /api/home/twin
@@ -24,7 +25,7 @@ func (s *server) handleCognitiveHomeTwin(w http.ResponseWriter, r *http.Request)
 		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
 		return
 	}
-	view, err := s.deps.Analysis.GetHomeTwinView(r.Context(), cognitive.GetHomeTwinViewRequest{
+	view, err := s.deps.Analysis.GetHomeTwinView(r.Context(), businessmap.GetHomeTwinViewRequest{
 		TenantID:        TenantID(r.Context()),
 		ModelVersion:    r.URL.Query().Get("model_version"),
 		SnapshotVersion: r.URL.Query().Get("snapshot_version"),
@@ -41,7 +42,7 @@ func (s *server) handleObjects(w http.ResponseWriter, r *http.Request) {
 	tenantID := TenantID(r.Context())
 	domain := strings.TrimSpace(r.URL.Query().Get("domain"))
 
-	cards, err := s.deps.Skeleton.ListBusinessObjects(r.Context(), cognitive.ListBusinessObjectsRequest{
+	cards, err := s.deps.Skeleton.ListBusinessObjects(r.Context(), businessmap.ListBusinessObjectsRequest{
 		TenantID:        tenantID,
 		CognitiveDomain: domain,
 	})
@@ -65,7 +66,7 @@ func (s *server) handleObjectDetail(w http.ResponseWriter, r *http.Request) {
 	}
 	tenantID := TenantID(r.Context())
 
-	detail, err := s.deps.Skeleton.GetEntityTypeDetail(r.Context(), cognitive.GetEntityTypeDetailRequest{
+	detail, err := s.deps.Skeleton.GetEntityTypeDetail(r.Context(), businessmap.GetEntityTypeDetailRequest{
 		TenantID:         tenantID,
 		EntityType:       entityType,
 		InstancePreviewN: 5,
@@ -90,7 +91,7 @@ func (s *server) handleInstance(w http.ResponseWriter, r *http.Request) {
 	}
 	tenantID := TenantID(r.Context())
 
-	overview, err := s.deps.Instance.GetOverview(r.Context(), cognitive.GetInstanceOverviewRequest{
+	overview, err := s.deps.Instance.GetOverview(r.Context(), instances.GetInstanceOverviewRequest{
 		TenantID: tenantID,
 		ObjectID: objectID,
 	})

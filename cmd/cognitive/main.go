@@ -55,10 +55,12 @@ import (
 	instances "dintal.io/harvest/foundry/instances"
 	"dintal.io/harvest/foundry/lineage"
 	"dintal.io/harvest/foundry/metamodel"
+	foundryoag "dintal.io/harvest/foundry/oag"
 	"dintal.io/harvest/foundry/pipeline"
 	"dintal.io/harvest/foundry/snapshot"
 	"dintal.io/harvest/internal/demo/provider"
 	"dintal.io/harvest/platform/authn"
+	platformcapability "dintal.io/harvest/platform/capability"
 	"dintal.io/harvest/platform/jobcenter"
 	"dintal.io/harvest/platform/modelcatalog"
 	"dintal.io/harvest/platform/transport"
@@ -752,10 +754,10 @@ func main() {
 	}
 
 	cognitiveHandler := transport.NewHandler(transport.Deps{
-		Skeleton:           cognitive.NewSkeletonService(snap, oagClient),
-		Instance:           cognitive.NewInstanceService(snap, oagClient),
+		Skeleton:           businessmap.NewSkeletonService(snap, oagClient),
+		Instance:           instances.NewInstanceService(snap, oagClient),
 		Twin:               twinService,
-		Analysis:           cognitive.NewAnalysisEngineWithTwin(twinService, snap, oagClient),
+		Analysis:           businessmap.NewAnalysisEngineWithTwin(twinService, snap, oagClient, platformcapability.NewPlatformCapabilityService(snap, oagClient).WithRecommendEngine(recommend.NewDefaultEngine(nil))),
 		Ask:                aipask.NewAskService(engine, agentopsClient, qaIndex),
 		Mapping:            foundrydatasupply.NewMappingService(snap, bindingStore, model.Version),
 		SourceSupply:       foundrydatasupply.NewSourceSupplyService(snap, bindingStore),
@@ -782,7 +784,7 @@ func main() {
 		MarketCatalog:      catalog.NewMarketCatalogService(envOr("COGNITIVE_SOLUTIONS_ROOT", "cognitive-solutions")),
 		FactoryRepository:  factoryRepository,
 		DataSource:         dataSourceSvc,
-		InstanceGraph:      cognitive.NewInstanceGraphService(snap, oagClient, bindingStore),
+		InstanceGraph:      instances.NewInstanceGraphService(snap, oagClient, bindingStore),
 		InstanceTimeline:   instanceTimeline,
 		LogicList:          aiplogic.NewLogicListService(snap),
 		LogicDryRun:        aiplogic.NewLogicDryRunService(snap, chatClient),
@@ -1081,8 +1083,8 @@ func redactDSN(dsn string) string {
 	return dsn[:colon+1] + "***" + dsn[at:]
 }
 
-func newTwinService(snap cognitive.SnapshotProvider, oagClient cognitive.OAGClient, ds cognitive.DataSupplyStore, bs cognitive.MappingStore) *cognitive.TwinService {
-	svc := cognitive.NewTwinService(snap, oagClient)
+func newTwinService(snap snapshot.Provider, oagClient foundryoag.Client, ds foundrydatasupply.DataSupplyStore, bs foundrydatasupply.MappingStore) *businessmap.TwinService {
+	svc := businessmap.NewTwinService(snap, oagClient)
 	svc.SetDataSupply(ds, bs)
 	return svc
 }

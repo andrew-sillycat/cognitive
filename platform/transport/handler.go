@@ -39,10 +39,10 @@ import (
 
 // Deps 装配 HTTP 处理所需的服务层依赖。由宿主构造后传入 NewHandler。
 type Deps struct {
-	Skeleton           *cognitive.SkeletonService
-	Instance           *cognitive.InstanceService
-	Twin               *cognitive.TwinService
-	Analysis           cognitive.AnalysisEngine
+	Skeleton           *businessmap.SkeletonService
+	Instance           *instances.InstanceService
+	Twin               *businessmap.TwinService
+	Analysis           businessmap.AnalysisEngine
 	Ask                *aipask.AskService
 	Mapping            *foundrydatasupply.MappingService
 	SourceSupply       *foundrydatasupply.SourceSupplyService
@@ -50,7 +50,7 @@ type Deps struct {
 	BusinessMap        *businessmap.BusinessMapService
 	EntityWorkbench    *entityworkbench.EntityWorkbenchService
 	DataSource         *foundrydatasupply.DataSourceService
-	InstanceGraph      *cognitive.InstanceGraphService
+	InstanceGraph      *instances.InstanceGraphService
 	DataSupply         *foundrydatasupply.DataSupplyService
 	DatasetRepo        datasupplyports.IDatasetRepository
 	BusinessResource   *catalog.BusinessResourceService

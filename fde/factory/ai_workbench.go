@@ -847,7 +847,7 @@ func newMeta(source string, phase int) platformcard.CardMeta {
 	return platformcard.CardMeta{Source: source, Collapsible: true, Deletable: false, Phase: phase}
 }
 
-// firstNonEmptyRaw 返回首个非空字符串。与 cognitive/twin.go 中的副本同源，改动需同步。
+// firstNonEmptyRaw 返回首个非空字符串。与 foundry/businessmap/twin.go 中的 firstNonEmptyRaw 同源（规范实现所在），改动需同步；cognitive 兼容层亦保留一份 firstNonEmpty。
 // 注意：本包 versioning_types.go 另有一个 strings.TrimSpace 变体 firstNonEmpty，语义不同，勿混用。
 func firstNonEmptyRaw(values ...string) string {
 	for _, value := range values {

@@ -4,7 +4,7 @@ import (
 	"net/http"
 	"strconv"
 
-	"dintal.io/harvest/cognitive"
+	"dintal.io/harvest/foundry/instances"
 )
 
 // handleInstanceGraph D-01: GET /api/cognitive/instance-graph
@@ -22,7 +22,7 @@ func (s *server) handleInstanceGraph(w http.ResponseWriter, r *http.Request) {
 	depth, _ := strconv.Atoi(q.Get("depth"))
 	limit, _ := strconv.Atoi(q.Get("limit"))
 
-	req := cognitive.InstanceGraphRequest{
+	req := instances.InstanceGraphRequest{
 		Domain:     q.Get("domain"),
 		EntityType: q.Get("entity_type"),
 		Depth:      depth,
