@@ -3,7 +3,27 @@ package cognitive
 import (
 	"context"
 	"testing"
+
+	"dintal.io/ontology/schema"
 )
+
+// governanceTestModel 含一个绑定了来源的 entity-type + 一个无来源的，用于覆盖映射/未映射两态。
+func governanceTestModel() *schema.OntologyModel {
+	alias := "退回原因"
+	return &schema.OntologyModel{
+		Version: "1.0", Domain: "ducha",
+		EntityTypes: map[string]schema.EntityTypeDef{
+			"CheckRecord": {
+				Alias:          "复核记录",
+				IdentityFields: []string{"GUID0"},
+				Properties: map[string]schema.PropertyDef{
+					"GUID0":        {Type: "string", Supply: schema.SupplyDef{Kind: schema.SupplySourced}},
+					"CHECK_REASON": {Type: "text", Supply: schema.SupplyDef{Kind: schema.SupplySourced}, Semantic: &schema.SemanticDef{Alias: alias, Aliases: []string{"审核原因", "无效原因"}}},
+				},
+			},
+		},
+	}
+}
 
 // TestPatchCognitionAliasSynonyms 验证 PATCH 写 alias/synonyms 到 overlay（本体补充层），不触本体模型。
 func TestPatchCognitionAliasSynonyms(t *testing.T) {

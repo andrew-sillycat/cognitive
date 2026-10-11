@@ -1,11 +1,54 @@
-package cognitive
+package governance
 
 import (
 	"context"
 	"testing"
 
+	"dintal.io/harvest/foundry/entityworkbench"
+	"dintal.io/harvest/foundry/snapshot"
 	"dintal.io/ontology/schema"
 )
+
+// memMappingStore 内存实现，验证 MappingService 的校验门 + CRUD 编排，不碰 DB。
+type memMappingStore struct {
+	data   map[string]map[string]*schema.SourceMappingDef // entityType -> key -> binding
+	audits []string
+}
+
+func newMemStore() *memMappingStore {
+	return &memMappingStore{data: map[string]map[string]*schema.SourceMappingDef{}}
+}
+
+func (m *memMappingStore) GetMapping(_ context.Context, et, key string) (*schema.SourceMappingDef, error) {
+	if m.data[et] == nil {
+		return nil, nil
+	}
+	return m.data[et][key], nil
+}
+func (m *memMappingStore) ListMappings(_ context.Context, et string) ([]*schema.SourceMappingDef, error) {
+	var out []*schema.SourceMappingDef
+	for _, b := range m.data[et] {
+		out = append(out, b)
+	}
+	return out, nil
+}
+func (m *memMappingStore) UpsertMapping(_ context.Context, et, version, actor string, b *schema.SourceMappingDef) (bool, error) {
+	if m.data[et] == nil {
+		m.data[et] = map[string]*schema.SourceMappingDef{}
+	}
+	_, existed := m.data[et][b.Key]
+	m.data[et][b.Key] = b
+	m.audits = append(m.audits, actor+":"+version)
+	return !existed, nil
+}
+func (m *memMappingStore) DeleteMapping(_ context.Context, et, version, actor, key string) (bool, error) {
+	if m.data[et] == nil || m.data[et][key] == nil {
+		return false, nil
+	}
+	delete(m.data[et], key)
+	m.audits = append(m.audits, "del:"+actor)
+	return true, nil
+}
 
 // governanceTestModel 含一个绑定了来源的 entity-type + 一个无来源的，用于覆盖映射/未映射两态。
 func governanceTestModel() *schema.OntologyModel {
@@ -25,11 +68,11 @@ func governanceTestModel() *schema.OntologyModel {
 	}
 }
 
-func newGovernanceSvc(t *testing.T) (*GovernanceProjectionService, *memMappingStore, *MemOverlayStore) {
+func newGovernanceSvc(t *testing.T) (*GovernanceProjectionService, *memMappingStore, *entityworkbench.MemOverlayStore) {
 	t.Helper()
-	snap := &mockLogicSnapshot{model: governanceTestModel()}
+	snap := snapshot.NewLive(governanceTestModel())
 	store := newMemStore()
-	overlays := NewMemOverlayStore()
+	overlays := entityworkbench.NewMemOverlayStore()
 	svc := NewGovernanceProjectionService(snap, store, overlays)
 	return svc, store, overlays
 }

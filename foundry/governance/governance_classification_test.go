@@ -1,10 +1,12 @@
-package cognitive
+package governance
 
 import (
 	"context"
 	"database/sql"
 	"testing"
 
+	"dintal.io/harvest/foundry/datasupply"
+	"dintal.io/harvest/foundry/snapshot"
 	"dintal.io/ontology/schema"
 	_ "modernc.org/sqlite"
 )
@@ -20,7 +22,7 @@ func TestGovernanceClassificationRunUsesRealSourceObjects(t *testing.T) {
 			},
 		},
 	}
-	data := NewEmptyMemDataSupplyStore()
+	data := datasupply.NewEmptyMemDataSupplyStore()
 	for _, record := range []*DataSourceRecord{
 		{ID: "db-1", Name: "财务库", Category: "db", Objects: []DataSourceObject{
 			{Name: "invoices"}, {Name: "finance_orders", Label: &label}, {Name: "opaque_table"},
@@ -32,7 +34,7 @@ func TestGovernanceClassificationRunUsesRealSourceObjects(t *testing.T) {
 		}
 	}
 	store := NewMemGovernanceClassificationStore()
-	svc := NewGovernanceProjectionService(NewLiveSnapshot(model), nil, nil).WithDataSupply(data).WithClassificationStore(store)
+	svc := NewGovernanceProjectionService(snapshot.NewLive(model), nil, nil).WithDataSupply(data).WithClassificationStore(store)
 
 	run, err := svc.RunClassification(context.Background(), GovernanceClassificationRunRequest{})
 	if err != nil {
@@ -113,7 +115,7 @@ func TestClassificationReportDoesNotMixMetricGovernanceDecisions(t *testing.T) {
 	}); err != nil {
 		t.Fatal(err)
 	}
-	svc := NewGovernanceProjectionService(NewLiveSnapshot(&schema.OntologyModel{}), nil, nil).WithClassificationStore(store)
+	svc := NewGovernanceProjectionService(snapshot.NewLive(&schema.OntologyModel{}), nil, nil).WithClassificationStore(store)
 	svc.metricDecisions = map[string]string{"unrelated-metric": "confirm"}
 
 	report, err := svc.ClassifyReport(ctx)
