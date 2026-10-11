@@ -54,6 +54,8 @@ func factoryDraftDigest(raw string) string {
 // records to the exact project draft that produced them.
 func DraftDigest(raw string) string { return factoryDraftDigest(raw) }
 
+// firstNonEmpty 返回首个 TrimSpace 后非空的值。
+// 注意与同包 ai_workbench.go 的 firstNonEmptyRaw（不 TrimSpace）语义不同，选用时留意。
 func firstNonEmpty(values ...string) string {
 	for _, value := range values {
 		if strings.TrimSpace(value) != "" {

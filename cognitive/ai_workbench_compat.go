@@ -2,6 +2,7 @@ package cognitive
 
 // AI Workbench（熔炉坊设计态应用服务）兼容层。
 // 真实实现已迁入 fde/factory；此处只留恒等别名与单行委托，cognitive API 面不变。
+// 确认仓内外无消费者后可整体删除（随 cognitive 兼容层退役）。
 
 import (
 	capabilityruntime "dintal.io/harvest/aip/capability"
