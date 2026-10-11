@@ -26,6 +26,15 @@ def main() -> int:
     # this set.  `backend` is not a valid Cognitive boundary: new code must be
     # placed under a domain package (platform/foundry/aip/fde) or an entrypoint.
     source_roots = ("ontology", "platform", "foundry", "aip", "fde", "cognitive", "cmd", "internal")
+
+    # Layer-direction rules (docs/2026-10-10-repository-layout-review-for-claude
+    # §4): ontology depends on nothing in harvest; foundry never imports aip or
+    # fde; aip never imports fde.
+    layer_forbidden = {
+        "ontology": ('"dintal.io/harvest',),
+        "foundry": ('"dintal.io/harvest/aip', '"dintal.io/harvest/fde'),
+        "aip": ('"dintal.io/harvest/fde',),
+    }
     for root_name in source_roots:
         root = ROOT / root_name
         if not root.exists():
@@ -45,13 +54,30 @@ def main() -> int:
             if root_name in {"foundry", "aip", "fde"} and "dintal.io/harvest/cognitive" in text:
                 errors.append(f"domain package imports transitional cognitive package: {path.relative_to(ROOT)}")
 
+            # Layer direction: ontology → platform → foundry → aip → fde.
+            # Patterns carry a leading quote so only Go import specs match, not
+            # prose in comments. platform is intentionally unconstrained here:
+            # transport is the assembly-adjacent HTTP adapter and may reference
+            # domain packages while handlers are being split.
+            for forbidden in layer_forbidden.get(root_name, ()):
+                if forbidden in text:
+                    errors.append(
+                        f"layer violation in {path.relative_to(ROOT)}: "
+                        f"must not import {forbidden.lstrip(chr(34))}"
+                    )
+
+            # Only cmd/cognitive assembles the binary; nothing may import back
+            # into an entrypoint.
+            if root_name != "cmd" and '"dintal.io/harvest/cmd' in text:
+                errors.append(f"domain code imports cmd entrypoint: {path.relative_to(ROOT)}")
+
     if errors:
         print("layout check failed:", file=sys.stderr)
         for error in errors:
             print(f"- {error}", file=sys.stderr)
         return 1
 
-    print("layout check passed: current source uses ontology/platform/foundry/aip/fde/cmd/web boundaries")
+    print("layout check passed: current source uses ontology/platform/foundry/aip/fde/cmd/web boundaries with layer direction enforced")
     return 0
 
 
