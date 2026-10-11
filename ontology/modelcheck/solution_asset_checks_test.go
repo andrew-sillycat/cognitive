@@ -144,3 +144,202 @@ func TestValidateModelAcceptsDeclaredEvaluationSuite(t *testing.T) {
 		t.Fatalf("declared evaluation suite rejected: %+v", report.Issues)
 	}
 }
+
+func TestValidateModelChecksJourneyActionContract(t *testing.T) {
+	m := &schema.OntologyModel{
+		Version: "1",
+		Domain:  "test",
+		EntityTypes: map[string]schema.EntityTypeDef{
+			"Contract": {IdentityFields: []string{"id"}, Properties: map[string]schema.PropertyDef{"id": {Type: "string"}}},
+		},
+		Actions: []schema.ActionDef{{ID: "notify", TargetEntity: "Contract"}},
+		Journeys: []schema.JourneyDef{{
+			ID:                "review",
+			Name:              "合同评审",
+			TrackedObjectType: "Contract",
+			Stages:            []schema.JourneyStageDef{{ID: "s1", Name: "受理"}},
+			ActionContract: &schema.JourneyActionContract{
+				AllowedActionRefs: []string{"missing_action"},
+				StageConstraints: []schema.StageActionConstraint{
+					{Stage: "missing_stage", ActionRefs: []string{"notify"}},
+				},
+			},
+		}},
+	}
+
+	report := ValidateModel(m)
+	var danglingAction, danglingStage bool
+	for _, issue := range report.Issues {
+		if issue.Code == "journey.allowed_action_dangling" {
+			danglingAction = true
+		}
+		if issue.Code == "journey.stage_constraint_stage_dangling" {
+			danglingStage = true
+		}
+	}
+	if !danglingAction || !danglingStage {
+		t.Fatalf("expected action and stage constraint issues, got %+v", report.Issues)
+	}
+}
+
+func TestValidateModelAcceptsCompleteJourneyActionContract(t *testing.T) {
+	m := &schema.OntologyModel{
+		Version: "1",
+		Domain:  "test",
+		EntityTypes: map[string]schema.EntityTypeDef{
+			"Contract": {IdentityFields: []string{"id"}, Properties: map[string]schema.PropertyDef{"id": {Type: "string"}}},
+		},
+		Actions: []schema.ActionDef{{ID: "notify", TargetEntity: "Contract"}},
+		Journeys: []schema.JourneyDef{{
+			ID:                "review",
+			Name:              "合同评审",
+			TrackedObjectType: "Contract",
+			Stages:            []schema.JourneyStageDef{{ID: "s1", Name: "受理"}},
+			ActionContract: &schema.JourneyActionContract{
+				AllowedActionRefs: []string{"notify"},
+				StageConstraints: []schema.StageActionConstraint{
+					{Stage: "s1", ActionRefs: []string{"notify"}},
+				},
+			},
+		}},
+	}
+
+	report := ValidateModel(m)
+	if !report.OK {
+		t.Fatalf("complete action contract rejected: %+v", report.Issues)
+	}
+}
+
+func TestValidateModelRejectsUnknownGuardCheckName(t *testing.T) {
+	m := &schema.OntologyModel{
+		Version: "1",
+		Domain:  "test",
+		EntityTypes: map[string]schema.EntityTypeDef{
+			"Contract": {IdentityFields: []string{"id"}, Properties: map[string]schema.PropertyDef{"id": {Type: "string"}}},
+		},
+		Journeys: []schema.JourneyDef{{
+			ID:                "review",
+			TrackedObjectType: "Contract",
+			Stages:            []schema.JourneyStageDef{{ID: "s1", Name: "受理"}},
+			GuardContract: &schema.JourneyGuardContract{
+				Checks: []string{"identity", "permission", "typo_check"},
+			},
+		}},
+	}
+
+	report := ValidateModel(m)
+	found := false
+	for _, issue := range report.Issues {
+		if issue.Code == "journey.guard_check_unknown" {
+			found = true
+		}
+	}
+	if !found {
+		t.Fatalf("expected guard_check_unknown issue, got %+v", report.Issues)
+	}
+}
+
+func TestValidateModelAcceptsNamedGuardContract(t *testing.T) {
+	m := &schema.OntologyModel{
+		Version: "1",
+		Domain:  "test",
+		EntityTypes: map[string]schema.EntityTypeDef{
+			"Contract": {IdentityFields: []string{"id"}, Properties: map[string]schema.PropertyDef{"id": {Type: "string"}}},
+		},
+		Journeys: []schema.JourneyDef{{
+			ID:                "review",
+			TrackedObjectType: "Contract",
+			Stages:            []schema.JourneyStageDef{{ID: "s1", Name: "受理"}},
+			GuardContract: &schema.JourneyGuardContract{
+				IdentityCheck:    true,
+				PermissionCheck:  true,
+				LogicCheck:       true,
+				EvidenceCheck:    true,
+				StateCheck:       true,
+				ApprovalCheck:    true,
+				IdempotencyCheck: true,
+				FreshnessCheck:   true,
+				FailClosed:       true,
+			},
+		}},
+	}
+
+	report := ValidateModel(m)
+	if !report.OK {
+		t.Fatalf("named guard contract rejected: %+v", report.Issues)
+	}
+}
+
+func TestValidateModelChecksJourneyInternalReferences(t *testing.T) {
+	m := &schema.OntologyModel{
+		Version: "1",
+		Domain:  "test",
+		EntityTypes: map[string]schema.EntityTypeDef{
+			"Contract": {IdentityFields: []string{"id"}, Properties: map[string]schema.PropertyDef{"id": {Type: "string"}}},
+		},
+		Journeys: []schema.JourneyDef{{
+			ID:                "review",
+			TrackedObjectType: "Contract",
+			Stages: []schema.JourneyStageDef{
+				{ID: "s1", Name: "受理"},
+			},
+			Branches: []schema.JourneyBranchDef{
+				{ID: "b1", Name: "大额", Stages: []string{"missing_branch_stage"}},
+			},
+			Timeouts: []schema.JourneyTimeout{
+				{ID: "t1", Stage: "missing_timeout_stage", Duration: "P2D", Action: "escalate"},
+			},
+		}},
+	}
+
+	report := ValidateModel(m)
+	var branchDangling, timeoutDangling bool
+	for _, issue := range report.Issues {
+		if issue.Code == "journey.branch_stage_dangling" {
+			branchDangling = true
+		}
+		if issue.Code == "journey.timeout_stage_dangling" {
+			timeoutDangling = true
+		}
+	}
+	if !branchDangling || !timeoutDangling {
+		t.Fatalf("expected branch and timeout dangling issues, got %+v", report.Issues)
+	}
+}
+
+func TestValidateModelChecksJourneyTransitionAndWaitReferences(t *testing.T) {
+	m := &schema.OntologyModel{
+		Version: "1",
+		Domain:  "test",
+		EntityTypes: map[string]schema.EntityTypeDef{
+			"Contract": {IdentityFields: []string{"id"}, Properties: map[string]schema.PropertyDef{"id": {Type: "string"}}},
+		},
+		Journeys: []schema.JourneyDef{{
+			ID:                "review",
+			TrackedObjectType: "Contract",
+			Stages: []schema.JourneyStageDef{
+				{ID: "s1", Name: "受理", Transitions: []schema.JourneyTransition{
+					{NextStage: "missing_next_stage"},
+				}},
+				{ID: "s2", Name: "评审", NextStages: []string{"missing_legacy_next"}, WaitFor: &schema.JourneyWaitDef{WaitType: "event", TimeoutRef: "missing_timeout"}},
+			},
+		}},
+	}
+
+	report := ValidateModel(m)
+	var transitionDangling, nextStageDangling, waitTimeoutDangling bool
+	for _, issue := range report.Issues {
+		if issue.Code == "journey.transition_stage_dangling" {
+			transitionDangling = true
+		}
+		if issue.Code == "journey.next_stage_dangling" {
+			nextStageDangling = true
+		}
+		if issue.Code == "journey.wait_timeout_dangling" {
+			waitTimeoutDangling = true
+		}
+	}
+	if !transitionDangling || !nextStageDangling || !waitTimeoutDangling {
+		t.Fatalf("expected transition/next/wait issues, got %+v", report.Issues)
+	}
+}

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>定义库 — 企业本体</title>
+<style>
+:root{--ink:#2e2e2e;--muted:#716a63;--faint:#968f86;--bg:#faf9f6;--card:#fff;--line:#e4ddd5;--accent:#ad7448;--accent-soft:#f3e7dc;--blue:#587887;--blue-soft:#e9f0f2;--radius:13px}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}button,input,select{font:inherit}a{color:inherit;text-decoration:none}
+.main{min-height:100vh;padding:25px 30px 54px}.eyebrow{margin-bottom:7px;color:var(--accent);font:850 9px/1.2 "SFMono-Regular",Consolas,monospace;letter-spacing:.13em;text-transform:uppercase}.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:20px}.page-head h1{margin:0;font:800 27px/1.15 Georgia,"Songti SC",serif}.page-head p{max-width:780px;margin:7px 0 0;color:var(--muted);font-size:12px;line-height:1.65}.head-actions{display:flex;gap:8px}.btn{display:inline-flex;min-height:34px;align-items:center;justify-content:center;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--muted);font-size:11px;font-weight:820;cursor:pointer}.btn:hover{border-color:#cfb49e;color:#8d5934}.btn.primary{border-color:#1d4ed8;background:#2563eb;color:#fff}
+.type-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.type-card{position:relative;min-height:154px;display:flex;flex-direction:column;padding:17px;border:1px solid var(--line);border-radius:7px;background:#fff;text-align:left;transition:.14s ease}.type-card:hover{border-color:#cfb49e;background:#fff;box-shadow:0 8px 24px rgba(71,51,34,.07)}.type-mark{width:32px;height:32px;display:grid;place-items:center;margin-bottom:20px;border-radius:6px;background:var(--accent-soft);color:var(--accent);font:850 11px/1 Georgia,serif}.type-card.standard .type-mark{background:var(--blue-soft);color:var(--blue)}.type-card b{font-size:14px}.type-card small{display:block;margin-top:7px;color:var(--muted);font-size:11px;line-height:1.55}.type-count{position:absolute;top:17px;right:17px;color:#65806b;font-size:9px;font-weight:850}.type-open{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:17px;color:#966039;font-size:10px;font-weight:900}.type-open:after{content:'→';transition:transform .14s}.type-card:hover .type-open:after{transform:translateX(3px)}.boundary{display:grid;grid-template-columns:auto 1fr;gap:12px;margin-top:16px;padding:12px 14px;border:1px dashed #d6c5b6;border-radius:6px;color:var(--muted);font-size:10px;line-height:1.55}.boundary b{color:var(--accent)}.create-dialog{width:min(690px,94vw);padding:0;border:1px solid var(--line);border-radius:10px;background:#fff;box-shadow:0 28px 80px rgba(38,29,23,.22)}.create-dialog::backdrop{background:rgba(30,26,22,.34);backdrop-filter:blur(3px)}.create-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:17px 18px;border-bottom:1px solid var(--line)}.create-head h2{margin:3px 0 0;font-size:19px}.create-head p{margin:5px 0 0;color:var(--muted);font-size:11px}.icon-btn{width:30px;height:30px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--muted);font-size:18px;cursor:pointer}.create-options{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:16px}.create-option{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:7px;background:#fff}.create-option:hover{border-color:#c9a98f;background:#fdfaf7}.create-option i{display:grid;place-items:center;width:32px;height:32px;border-radius:5px;background:var(--accent-soft);color:var(--accent);font-style:normal;font-weight:900}.create-option b,.create-option small{display:block}.create-option small{margin-top:2px;color:var(--muted);font-size:10px}.create-option>span:last-child{color:var(--accent);font-weight:900}.create-foot{display:flex;justify-content:space-between;gap:14px;padding:12px 18px;border-top:1px solid var(--line);color:var(--muted);font-size:10px}.create-foot button{margin-left:auto}
+@media(max-width:900px){.type-strip{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.main{padding:18px 14px 48px}.page-head{align-items:flex-start;flex-direction:column}.type-strip,.create-options{grid-template-columns:1fr}}
+<style>.page-head{align-items:center;margin-bottom:12px;padding-bottom:9px;border-bottom:1px solid var(--line)}.page-head h1{font-family:inherit;font-size:22px}.type-strip{gap:1px;border:1px solid var(--line);border-radius:7px;background:var(--line);overflow:hidden}.type-card{min-height:118px;border:0;border-radius:0;box-shadow:none}.boundary{display:none}</style>
+<link rel="stylesheet" href="cognitive-nav.css">
+<script src="cognitive-nav.js" defer></script>
+</head>
+<body>
+<main class="main">
+  <header class="page-head">
+    <h1>定义库</h1>
+    <div class="head-actions"><button class="btn primary" onclick="openCreateMenu()">+ New</button></div>
+  </header>
+  <section class="type-strip" aria-label="定义能力入口">
+    <a class="type-card" href="glossary.html?view=catalog"><span class="type-mark">T</span><b>术语管理</b><small>维护标准词、释义、同义归一、领域范围与分类体系。</small><span class="type-count">已接入</span><span class="type-open">进入术语目录</span></a>
+    <a class="type-card standard" href="business-map-data-standard.html"><span class="type-mark">S</span><b>数据标准</b><small>定义数据元素的类型、格式、值域、口径及编码码表。</small><span class="type-count">已接入</span><span class="type-open">进入标准目录</span></a>
+    <a class="type-card" href="business-map-entity.html"><span class="type-mark">O</span><b>对象定义</b><small>治理对象身份、属性、生命周期与不可变 Schema Revision。</small><span class="type-count">已接入</span><span class="type-open">进入对象目录</span></a>
+    <a class="type-card" href="business-map-relation.html"><span class="type-mark">R</span><b>关系定义</b><small>维护关系端点、方向、基数、属性和跨领域契约。</small><span class="type-count">已接入</span><span class="type-open">进入关系目录</span></a>
+    <a class="type-card" href="business-map-logic.html"><span class="type-mark">L</span><b>逻辑定义</b><small>治理判断、计算、推断、冲突优先级与测试验证。</small><span class="type-count">已接入</span><span class="type-open">进入逻辑目录</span></a>
+    <a class="type-card" href="business-map-action.html"><span class="type-mark">A</span><b>行动定义</b><small>定义对象状态变化、副作用、授权门禁和实现绑定。</small><span class="type-count">已接入</span><span class="type-open">进入行动目录</span></a>
+  </section>
+</main>
+<dialog class="create-dialog" id="createDefinitionDialog">
+  <header class="create-head"><div><h2>New definition</h2></div><button class="icon-btn" type="button" aria-label="关闭" onclick="closeCreateMenu()">×</button></header>
+  <div class="create-options">
+    <a class="create-option" href="glossary.html?view=catalog&amp;new=1&amp;from=definition-library"><i>T</i><span><b>术语</b><small>标准词、释义、同义词、领域与来源</small></span><span>→</span></a>
+    <a class="create-option" href="business-map-data-standard.html?new=1&amp;from=definition-library"><i>S</i><span><b>数据标准</b><small>术语引用、类型、格式、值域与安全级别</small></span><span>→</span></a>
+    <a class="create-option" href="entity-workbench-old.html?mode=create&amp;source=definition-library"><i>O</i><span><b>对象</b><small>在完整 Entity Workbench 中基于结构模板创建草稿</small></span><span>→</span></a>
+    <a class="create-option" href="create-relation.html?new=1&amp;source=definition-library"><i>R</i><span><b>关系</b><small>源对象、目标对象、方向、基数与属性</small></span><span>→</span></a>
+    <a class="create-option" href="create-logic-simple.html?new=1&amp;from=definition-library"><i>L</i><span><b>Logic / Policy</b><small>业务判断、输入输出、证据与验证样例</small></span><span>→</span></a>
+    <a class="create-option" href="business-map-action.html?new=1&amp;from=definition-library"><i>A</i><span><b>Action</b><small>对象状态变化、副作用、资源与确认门禁</small></span><span>→</span></a>
+  </div>
+  <footer class="create-foot"><span></span><button class="btn" type="button" onclick="closeCreateMenu()">取消</button></footer>
+</dialog>
+<script>
+function openCreateMenu(){document.getElementById('createDefinitionDialog').showModal()}
+function closeCreateMenu(){document.getElementById('createDefinitionDialog').close()}
+</script>
+</body>
+</html>

@@ -62,11 +62,92 @@ var additiveMigrations = []string{
 	`ALTER TABLE entity ADD COLUMN inline_values TEXT`,
 	`ALTER TABLE entity ADD COLUMN feature_refs TEXT`,
 	`ALTER TABLE entity ADD COLUMN schema_release_ref TEXT`,
+	`ALTER TABLE logic_def ADD COLUMN governs_json TEXT`,
+	`ALTER TABLE logic_def ADD COLUMN effective_from TEXT`,
+	`ALTER TABLE logic_def ADD COLUMN effective_until TEXT`,
+	`ALTER TABLE logic_def ADD COLUMN approver_role TEXT`,
+	`ALTER TABLE fact_assertion ADD COLUMN graph_ref TEXT NOT NULL DEFAULT 'default'`,
+	`ALTER TABLE fact_assertion ADD COLUMN layer TEXT NOT NULL DEFAULT 'abox'`,
+	`ALTER TABLE fact_assertion ADD COLUMN value_kind TEXT NOT NULL DEFAULT 'literal'`,
 }
 
 // terminalSchema 是 migrations + alterMigrations 合并后的最终建表 DDL，已做 SQLite 方言转换。
 // 表顺序与 mysql/migrate.go 的 migrations 保持一致，便于对照。
 var terminalSchema = []string{
+	`CREATE TABLE IF NOT EXISTS fact_assertion (
+		id TEXT PRIMARY KEY,
+		tenant_id TEXT NOT NULL,
+		graph_ref TEXT NOT NULL DEFAULT 'default',
+		layer TEXT NOT NULL DEFAULT 'abox',
+		object_ref TEXT NOT NULL,
+		property_ref TEXT NOT NULL,
+		value_json TEXT NOT NULL,
+		value_kind TEXT NOT NULL DEFAULT 'literal',
+		valid_from TEXT NOT NULL,
+		valid_to TEXT,
+		recorded_at TEXT NOT NULL,
+		source_refs TEXT NOT NULL DEFAULT '[]',
+		evidence_refs TEXT NOT NULL DEFAULT '[]',
+		status TEXT NOT NULL DEFAULT 'confirmed',
+		supersedes_id TEXT,
+		content_digest TEXT
+	)`,
+	`CREATE INDEX IF NOT EXISTS idx_fact_lookup ON fact_assertion (tenant_id, graph_ref, layer, object_ref, property_ref, recorded_at)`,
+	`CREATE INDEX IF NOT EXISTS idx_fact_valid ON fact_assertion (tenant_id, graph_ref, layer, object_ref, property_ref, valid_from, valid_to)`,
+	`CREATE TABLE IF NOT EXISTS fact_change (
+		id TEXT PRIMARY KEY,
+		fact_id TEXT NOT NULL,
+		previous_id TEXT,
+		reason TEXT,
+		actor TEXT NOT NULL,
+		recorded_at TEXT NOT NULL,
+		evidence_refs TEXT NOT NULL DEFAULT '[]'
+	)`,
+	`CREATE INDEX IF NOT EXISTS idx_fact_change_fact ON fact_change (fact_id, recorded_at)`,
+	`CREATE TABLE IF NOT EXISTS fact_snapshot (
+		id TEXT PRIMARY KEY,
+		tenant_id TEXT NOT NULL,
+		scope_ref TEXT,
+		source_watermark TEXT NOT NULL DEFAULT '{}',
+		observed_at TEXT,
+		recorded_at TEXT NOT NULL,
+		fact_digest TEXT,
+		evidence_digest TEXT
+	)`,
+	`CREATE INDEX IF NOT EXISTS idx_fact_snapshot_tenant_time ON fact_snapshot (tenant_id, recorded_at)`,
+	`CREATE TABLE IF NOT EXISTS fact_source (
+		id TEXT PRIMARY KEY,
+		tenant_id TEXT NOT NULL,
+		kind TEXT NOT NULL,
+		uri TEXT NOT NULL,
+		content_digest TEXT,
+		collected_at TEXT,
+		authority_level TEXT,
+		sensitivity TEXT
+	)`,
+	`CREATE INDEX IF NOT EXISTS idx_fact_source_tenant ON fact_source (tenant_id, collected_at)`,
+	`CREATE TABLE IF NOT EXISTS fact_evidence (
+		id TEXT PRIMARY KEY,
+		tenant_id TEXT NOT NULL,
+		source_id TEXT NOT NULL,
+		locator TEXT,
+		content_digest TEXT,
+		extractor_version TEXT,
+		model_id TEXT,
+		prompt_hash TEXT,
+		confidence REAL,
+		status TEXT NOT NULL DEFAULT 'valid'
+	)`,
+	`CREATE INDEX IF NOT EXISTS idx_fact_evidence_source ON fact_evidence (tenant_id, source_id)`,
+	`CREATE TABLE IF NOT EXISTS fact_evidence_link (
+		id TEXT PRIMARY KEY,
+		tenant_id TEXT NOT NULL,
+		fact_id TEXT NOT NULL,
+		evidence_id TEXT NOT NULL,
+		UNIQUE (tenant_id, fact_id, evidence_id)
+	)`,
+	`CREATE INDEX IF NOT EXISTS idx_fact_evidence_link_fact ON fact_evidence_link (tenant_id, fact_id)`,
+	`CREATE INDEX IF NOT EXISTS idx_fact_evidence_link_evidence ON fact_evidence_link (tenant_id, evidence_id)`,
 	// ── L0 本体定义层 ──────────────────────────────────────────────────────
 	`CREATE TABLE IF NOT EXISTS schema_version (
 		version         TEXT PRIMARY KEY,
@@ -189,6 +270,10 @@ var terminalSchema = []string{
 		condition_json  TEXT,
 		evidence_json   TEXT,
 		trace_json      TEXT,
+		governs_json    TEXT,
+		effective_from  TEXT,
+		effective_until TEXT,
+		approver_role   TEXT,
 		schema_version  TEXT NOT NULL,
 		created_at      TEXT NOT NULL DEFAULT (datetime('now'))
 	)`,

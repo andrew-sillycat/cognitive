@@ -1,0 +1,138 @@
+{
+  "canvas": {
+    "width": 1210,
+    "height": 1138,
+    "fps": 20,
+    "frames": 41
+  },
+  "signature": "@笨猫",
+  "title": {
+    "prefix": "企业 AI 的可控架构",
+    "highlight": "Agent 与本体的契约",
+    "subtitle": "三层契约：感官 OAG / 手脚 Action Gateway / 监控 Governance"
+  },
+  "input_title": "Agent 输入",
+  "inputs": [
+    {
+      "label": "用户意图",
+      "icon": "file",
+      "color": "#7ee3d6"
+    },
+    {
+      "label": "TBox 元模型",
+      "icon": "db",
+      "color": "#ff7ab6"
+    },
+    {
+      "label": "ABox 快照",
+      "icon": "folder",
+      "color": "#f4b64e"
+    },
+    {
+      "label": "证据文档",
+      "icon": "file",
+      "color": "#7ee3d6"
+    }
+  ],
+  "core": {
+    "title": "推理运行时",
+    "subtitle": "(Agent Runtime with Three-Layer Contract)",
+    "cards": [
+      {
+        "title": "OAG 查询",
+        "body": "TBox→Schema\n时空快照\n权限投影",
+        "icon": "scan"
+      },
+      {
+        "title": "推理决策",
+        "body": "规则匹配\n证据绑定\n置信度评分",
+        "icon": "shield"
+      },
+      {
+        "title": "Action 提交",
+        "body": "意图与执行分离\n幂等性保护\nWhat-if 沙盒",
+        "icon": "package"
+      }
+    ]
+  },
+  "decision": {
+    "title": "可执行?",
+    "body": "置信度>阈值\n前置条件满足"
+  },
+  "output": {
+    "label": "结果 + Trace",
+    "icon": "file"
+  },
+  "loop_label": "低置信度 → 人工复核 → 改进提示词/TBox → 回放测试",
+  "retry_label": "前置条件不满足 / 权限不足",
+  "left_panel": {
+    "title": "语义控制面",
+    "badge": "TBox + Logic",
+    "cards": [
+      {
+        "title": "实体定义",
+        "body": "Project / Org\n属性 / 约束",
+        "icon": "db"
+      },
+      {
+        "title": "关系定义",
+        "body": "managed_by\ninvested_by",
+        "icon": "file"
+      },
+      {
+        "title": "业务规则",
+        "body": "逾期30天→高风险\n未响应3次→高风险",
+        "icon": "shield"
+      }
+    ]
+  },
+  "center_panel": {
+    "title": "知识图谱底座",
+    "subtitle": "(ABox 事实快照 + 证据绑定)",
+    "footer": "MVCC 快照隔离",
+    "cards": [
+      {
+        "title": "实体实例",
+        "body": "Project:P-2026-001\n逾期32天",
+        "icon": "folder"
+      },
+      {
+        "title": "关系实例",
+        "body": "managed_by\n住建局",
+        "icon": "file"
+      },
+      {
+        "title": "证据文档",
+        "body": "policy.pdf#page=3\nRAG 检索",
+        "icon": "file"
+      },
+      {
+        "title": "快照索引",
+        "body": "snap-20260815\n时空隔离",
+        "icon": "hash"
+      }
+    ]
+  },
+  "right_panel": {
+    "title": "推理溯源",
+    "incoming_label": "PROV-O 建模",
+    "return_label": "可审计 / 可回放",
+    "cards": [
+      {
+        "title": "Trace 图谱",
+        "body": "Entity/Activity/Agent\n证据链路",
+        "icon": "db"
+      },
+      {
+        "title": "回放测试",
+        "body": "新模型/TBox\n一致性验证",
+        "icon": "package"
+      },
+      {
+        "title": "持续改进",
+        "body": "低置信度分析\n瓶颈识别",
+        "icon": "file"
+      }
+    ]
+  }
+}

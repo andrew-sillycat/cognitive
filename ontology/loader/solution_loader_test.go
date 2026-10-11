@@ -5,6 +5,8 @@ import (
 	"path/filepath"
 	"testing"
 	"unicode"
+
+	"dintal.io/ontology/schema"
 )
 
 func TestLoadSolutionProjectsEconomicDomainIntoRuntimeModel(t *testing.T) {
@@ -19,8 +21,9 @@ func TestLoadSolutionProjectsEconomicDomainIntoRuntimeModel(t *testing.T) {
 	if loaded.SolutionID != "futian-economic-analysis" || loaded.Version != "0.6.1" || loaded.Model.Domain != "futian_economic_analysis" {
 		t.Fatalf("unexpected solution identity: %#v model=%#v", loaded, loaded.Model)
 	}
-	if len(loaded.Model.EntityTypes) != 25 || len(loaded.Model.Relations) != 24 || len(loaded.Model.Logic) != 6 || len(loaded.Model.Policies) != 5 || len(loaded.Model.Actions) != 5 {
-		t.Fatalf("unexpected projection counts: entities=%d relations=%d logic=%d policies=%d actions=%d", len(loaded.Model.EntityTypes), len(loaded.Model.Relations), len(loaded.Model.Logic), len(loaded.Model.Policies), len(loaded.Model.Actions))
+	// Logic = 6 条事理 + 5 个 Policy 的 17 条条款编译出的 constraint Logic
+	if len(loaded.Model.EntityTypes) != 25 || len(loaded.Model.Relations) != 24 || len(loaded.Model.Logic) != 23 || len(loaded.Model.PolicyPacks) != 5 || len(loaded.Model.Actions) != 5 {
+		t.Fatalf("unexpected projection counts: entities=%d relations=%d logic=%d policies=%d actions=%d", len(loaded.Model.EntityTypes), len(loaded.Model.Relations), len(loaded.Model.Logic), len(loaded.Model.PolicyPacks), len(loaded.Model.Actions))
 	}
 	foundClaimSubjectRelation := false
 	for _, relation := range loaded.Model.Relations {
@@ -92,8 +95,18 @@ func TestLoadSolutionProjectsEconomicDomainIntoRuntimeModel(t *testing.T) {
 	if !foundAction {
 		t.Fatalf("action projection is incomplete")
 	}
-	if loaded.Model.Policies[0].Domain != "economic_monitoring" || len(loaded.Model.Policies[0].Rules) == 0 {
-		t.Fatalf("policy projection is incomplete: %#v", loaded.Model.Policies[0])
+	pack := loaded.Model.PolicyPacks[0]
+	if pack.Domain != "economic_monitoring" || len(pack.LogicRefs) == 0 {
+		t.Fatalf("policy pack projection is incomplete: %#v", pack)
+	}
+	var constraint *schema.LogicDef
+	for i := range loaded.Model.Logic {
+		if loaded.Model.Logic[i].ID == pack.LogicRefs[0] {
+			constraint = &loaded.Model.Logic[i]
+		}
+	}
+	if constraint == nil || constraint.LogicType != schema.LogicTypeConstraint || constraint.Intent == "" || constraint.Scope == nil || constraint.Scope.Domain != "economic_monitoring" {
+		t.Fatalf("policy rule did not compile into a constraint logic: %#v", constraint)
 	}
 	if loaded.ContentHash == "" || len(loaded.Files) < 10 {
 		t.Fatalf("solution provenance is incomplete: hash=%q files=%d", loaded.ContentHash, len(loaded.Files))

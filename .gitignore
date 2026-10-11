@@ -1,28 +1,70 @@
+/bin/
 .DS_Store
-
-# doc-providers 本地工具环境（含 GB 级 venv 与模型缓存，不入库）
-doc-providers/.venv-*/
-doc-providers/.cache/
-doc-providers/output/
-
-# Python
+**/node_modules/
+**/__pycache__/
+**/.cache/
+**/.gocache/
+**/.venv/
+**/.env
+**/*.sqlite*
+# CognitiveFactory source is part of the repository. Keep only local build and
+# runtime state out of version control.
+/CognitiveFactory/runtime/artifacts/
+/CognitiveFactory/runtime/data/derived/
+/CognitiveFactory/runtime/data/quarantine/
+/CognitiveFactory/runtime/data/source/
+/CognitiveSolution/
 __pycache__/
-*.py[cod]
+*.pyc
+*.pyo
+.DS_Store
 *.egg-info/
-.pytest_cache/
-
-# Node / pnpm
-node_modules/
 dist/
-.vite/
-*.local
+build/
+.env
+.venv/
+venv/
+node_modules/
 
-# Go
-*.test
-*.out
-coverage.out
+# build artifacts
+/cognitive-server
+/harvest-query-trace
+/bin/
 
-# IDE
-.idea/
-.vscode/
-*.swp
+# go 编译产物二进制（运行时生成，不入库）
+/engine-verify
+/harvest-cli
+/harvest-e2e
+/harvest-trace
+/intent-test
+/review-server
+/schema-plan-demo
+/schema-plan-web
+/sync-ducha
+
+# sqlite 本地数据文件(运行时生成,不入库)
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.sqlite3
+
+# go build cache
+/.gocache/
+
+# 误放进引擎仓的前端工程副本与临时 plans，不属于 harvest 引擎代码
+/apps/
+/docs/superpowers/
+
+# model_packs 通过 symlink 引用 dintal-document/architecture/50-model-packs
+/model_packs/ducha
+/model_packs/auto_retail
+
+/.cache/
+
+# 本地运行状态与敏感配置（2026-10-11 第一阶段基线提交前补充）
+/config.yaml
+/var/
+/_backup/
+/_shots/
+/.claude/
+*.tsbuildinfo

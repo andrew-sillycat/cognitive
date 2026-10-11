@@ -1,10 +1,4 @@
 #!/bin/sh
 set -eu
-ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
-export PADDLE_PDX_CACHE_HOME="${PADDLE_PDX_CACHE_HOME:-$ROOT/.cache/paddlex}"
-export XDG_CACHE_HOME="${XDG_CACHE_HOME:-$ROOT/.cache/xdg}"
-export PYTHONPYCACHEPREFIX="${PYTHONPYCACHEPREFIX:-$ROOT/.cache/pycache-paddleocr}"
-export PADDLE_DEVICE=cpu
-export PADDLEOCR_DISABLE_AUTO_LOGGING_CONFIG=1
-mkdir -p "$PADDLE_PDX_CACHE_HOME" "$XDG_CACHE_HOME" "$PYTHONPYCACHEPREFIX"
-exec "$ROOT/.venv-paddleocr/bin/python" "$ROOT/paddleocr/provider.py" "$@"
+ROOT=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+exec python3 "$ROOT/provider.py" "$@"

@@ -36,7 +36,12 @@ func checkLogic(m *schema.OntologyModel, r *ModelValidationReport) map[string]st
 		if strings.TrimSpace(l.Intent) == "" {
 			r.add(SeverityError, "logic.intent_missing", loc, "intent is required; intent is the first-class judgment, expression is only its crystallization")
 		}
-		if l.AppliesTo == "" {
+		// constraint 是治理约束,可以不挂宿主对象,但必须能定位生效范围。
+		if l.AppliesTo == "" && l.LogicType == schema.LogicTypeConstraint {
+			if l.Scope == nil && len(l.Governs) == 0 {
+				r.add(SeverityError, "logic.constraint_unscoped", loc, "constraint logic requires applies_to, scope or governs")
+			}
+		} else if l.AppliesTo == "" {
 			r.add(SeverityError, "logic.applies_to_missing", loc, "applies_to is required")
 		} else if _, ok := m.EntityTypes[l.AppliesTo]; !ok {
 			r.add(SeverityError, "logic.applies_to_dangling", loc, "applies_to %q is not a declared entity_type", l.AppliesTo)
@@ -55,7 +60,17 @@ func checkLogic(m *schema.OntologyModel, r *ModelValidationReport) map[string]st
 		}
 		// reasoning 缺负向下界 = 空壳智能裁决，对位 expression_missing。
 		// 正向约束(strength/on_conflict)管"多硬、冲突怎么办"，管不住推理路径本身。
-		if (l.Resolution.Kind == "" || l.Resolution.Kind == schema.ResolutionReasoning) && len(l.Prohibitions) == 0 {
+		if l.LogicType == schema.LogicTypeCalculation {
+			r.add(SeverityWarning, "logic.calculation_deprecated", loc, "logic_type=calculation is deprecated; pure computation belongs to FunctionSpec")
+		}
+		if l.ApproverRole != "" && l.Strength != schema.StrengthFirm {
+			r.add(SeverityWarning, "logic.approver_role_unused", loc, "approver_role only applies to strength=firm, got %q", l.Strength)
+		}
+		if l.EffectiveFrom != "" && l.EffectiveUntil != "" && l.EffectiveUntil <= l.EffectiveFrom {
+			r.add(SeverityError, "logic.effective_range_invalid", loc, "effective_until %q must be after effective_from %q", l.EffectiveUntil, l.EffectiveFrom)
+		}
+		// constraint 本身就是边界,不要求再声明负向下界。
+		if (l.Resolution.Kind == "" || l.Resolution.Kind == schema.ResolutionReasoning) && l.LogicType != schema.LogicTypeConstraint && len(l.Prohibitions) == 0 {
 			r.add(SeverityWarning, "logic.prohibitions_missing", loc,
 				"resolution.kind=reasoning but prohibitions is empty; reasoning logic without negative bounds has no floor")
 		}
@@ -111,24 +126,47 @@ func checkLogic(m *schema.OntologyModel, r *ModelValidationReport) map[string]st
 	return ids
 }
 
-func checkPolicies(m *schema.OntologyModel, r *ModelValidationReport) {
-	ids := make(map[string]struct{}, len(m.Policies))
-	for i, policy := range m.Policies {
-		loc := fmt.Sprintf("policies[%d]", i)
-		if policy.ID == "" {
-			r.add(SeverityError, "policy.id_missing", loc, "policy id is required")
-		} else {
-			if _, duplicate := ids[policy.ID]; duplicate {
-				r.add(SeverityError, "policy.id_duplicate", "policy."+policy.ID, "duplicate policy id %q", policy.ID)
+// checkLogicGovernance 校验治理 Logic 的 governs 闭合到已声明的 Action/Journey。
+func checkLogicGovernance(m *schema.OntologyModel, r *ModelValidationReport) {
+	targets := make(map[string]struct{}, len(m.Actions)+len(m.Journeys))
+	for _, action := range m.Actions {
+		targets[action.ID] = struct{}{}
+	}
+	for _, journey := range m.Journeys {
+		targets[journey.ID] = struct{}{}
+	}
+	for _, l := range m.Logic {
+		for _, target := range l.Governs {
+			if _, ok := targets[target]; !ok {
+				r.add(SeverityError, "logic.governs_dangling", "logic."+l.ID, "governs %q is not a declared action or journey", target)
 			}
-			ids[policy.ID] = struct{}{}
-			loc = "policy." + policy.ID
 		}
-		if strings.TrimSpace(policy.Name) == "" {
-			r.add(SeverityError, "policy.name_missing", loc, "policy name is required")
+	}
+}
+
+func checkPolicyPacks(m *schema.OntologyModel, logicIDs map[string]struct{}, r *ModelValidationReport) {
+	ids := make(map[string]struct{}, len(m.PolicyPacks))
+	for i, pack := range m.PolicyPacks {
+		loc := fmt.Sprintf("policy_packs[%d]", i)
+		if pack.ID == "" {
+			r.add(SeverityError, "policy.id_missing", loc, "policy pack id is required")
+		} else {
+			if _, duplicate := ids[pack.ID]; duplicate {
+				r.add(SeverityError, "policy.id_duplicate", "policy."+pack.ID, "duplicate policy pack id %q", pack.ID)
+			}
+			ids[pack.ID] = struct{}{}
+			loc = "policy." + pack.ID
 		}
-		if len(policy.Rules) == 0 {
-			r.add(SeverityError, "policy.rules_missing", loc, "at least one policy rule is required")
+		if strings.TrimSpace(pack.Name) == "" {
+			r.add(SeverityError, "policy.name_missing", loc, "policy pack name is required")
+		}
+		if len(pack.LogicRefs) == 0 {
+			r.add(SeverityError, "policy.logic_refs_missing", loc, "policy pack requires at least one logic_ref")
+		}
+		for _, ref := range pack.LogicRefs {
+			if _, ok := logicIDs[ref]; !ok {
+				r.add(SeverityError, "policy.logic_ref_dangling", loc, "logic_ref %q is not a declared logic id", ref)
+			}
 		}
 	}
 }

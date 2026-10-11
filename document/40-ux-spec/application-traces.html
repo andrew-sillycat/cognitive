@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>运行追溯 — Cognitive</title>
+  <link rel="stylesheet" href="application-traces.css">
+  <link rel="stylesheet" href="cognitive-nav.css">
+  <link rel="stylesheet" href="ux-authenticity-guard.css">
+  <script src="cognitive-nav.js" defer></script>
+</head>
+<body class="ux-context-pending" data-ux-label="Application Trace Repository" data-ux-required="application_id,trace_source_revision" data-ux-fixture="event-routing-trace-import" data-ux-direct-copy="运行追溯必须由应用和追溯源版本进入；直接打开页面不会读取本机目录或执行真实导入。" data-ux-fixture-copy="当前数据取自 EventRouting 追溯契约的静态快照，用于验证全量运行、案例、ActionLog、图数据包和保留策略的交互。" data-ux-return-href="ai-workbench.html" data-ux-return-label="返回知识项目">
+<main class="rt-page">
+  <header class="rt-head">
+    <div>
+      <div class="rt-eyebrow">KNOWLEDGE ENGINEERING / RUN TRACE</div>
+      <h1>运行追溯</h1>
+      <p>接收外部应用产生的可观察运行事实，统一查看输入、动作、证据、知识版本、输出和评测差异。</p>
+    </div>
+    <div class="rt-actions">
+      <button class="rt-button" type="button" onclick="openConnection()">接入设置</button>
+      <button class="rt-button primary" type="button" onclick="syncTrace(this)">同步追溯</button>
+    </div>
+  </header>
+
+  <section class="rt-source-bar" aria-label="追溯源">
+    <div class="rt-app-select"><span class="rt-app-mark">ER</span><span><small>当前应用</small><b>EventRouting</b></span><button type="button" onclick="toast('当前原型只接入 EventRouting')">切换</button></div>
+    <div><small>追溯源</small><b>V6 Evidence Routing / Eval Harness</b></div>
+    <div><small>知识版本</small><b><code>2026-07-30.1815</code></b></div>
+    <div><small>接入状态</small><b class="rt-good"><i></i>契约通过</b></div>
+    <div><small>最近同步</small><b id="lastSync">19:06 · 4 个数据包</b></div>
+  </section>
+
+  <section class="rt-kpis" aria-label="运行追溯概览">
+    <div><small>运行批次</small><b>99</b><span>V6 Eval JSON 已建立指纹</span></div>
+    <div><small>验证案例</small><b>100</b><span>328 个当前 WorkItem</span></div>
+    <div><small>实例图</small><b>1,250</b><span>节点 · 4,767 条边</span></div>
+    <div><small>受治理知识</small><b>17 / 514</b><span>文件 / 可寻址条目</span></div>
+  </section>
+
+  <nav class="rt-tabs" aria-label="运行追溯视图">
+    <button class="active" type="button" data-view="runs" onclick="switchView('runs',this)">运行批次 <span>99</span></button>
+    <button type="button" data-view="cases" onclick="switchView('cases',this)">案例追溯 <span>100</span></button>
+    <button type="button" data-view="packages" onclick="switchView('packages',this)">数据包 <span>4</span></button>
+    <button type="button" data-view="retention" onclick="switchView('retention',this)">接入与保留</button>
+  </nav>
+
+  <section class="rt-view active" id="view-runs">
+    <div class="rt-toolbar">
+      <div class="rt-segments" role="group" aria-label="运行状态">
+        <button class="active" type="button" data-run-filter="all" onclick="setRunFilter('all',this)">全部</button>
+        <button type="button" data-run-filter="success" onclick="setRunFilter('success',this)">完成</button>
+        <button type="button" data-run-filter="error" onclick="setRunFilter('error',this)">异常</button>
+      </div>
+      <label class="rt-search"><span>搜索</span><input id="runSearch" type="search" placeholder="运行 ID、模型或版本" oninput="renderRuns()"></label>
+    </div>
+    <div class="rt-table" role="table" aria-label="运行批次列表">
+      <div class="rt-row head" role="row"><span>运行</span><span>模型 / Prompt</span><span>案例</span><span>契约</span><span>业务结果</span><span>状态</span><span></span></div>
+      <div id="runRows"></div>
+    </div>
+    <footer class="rt-table-foot"><span id="runSummary"></span><div><button type="button" disabled>&larr;</button><span>1 / 20</span><button type="button" onclick="toast('已切换到下一页运行记录')">&rarr;</button></div></footer>
+  </section>
+
+  <section class="rt-view" id="view-cases" hidden>
+    <div class="rt-toolbar">
+      <div class="rt-segments" role="group" aria-label="案例状态">
+        <button class="active" type="button" data-case-filter="all" onclick="setCaseFilter('all',this)">全部案例</button>
+        <button type="button" data-case-filter="difference" onclick="setCaseFilter('difference',this)">存在差异</button>
+        <button type="button" data-case-filter="error" onclick="setCaseFilter('error',this)">执行异常</button>
+      </div>
+      <label class="rt-search"><span>搜索</span><input id="caseQuery" type="search" placeholder="标题或 CASE ID" oninput="renderCases()"></label>
+    </div>
+    <div class="rt-case-layout">
+      <section class="rt-case-list" id="caseRows" aria-label="案例列表"></section>
+      <aside class="rt-case-detail" id="caseDetail">
+        <div class="rt-empty-detail"><span>选择案例</span><b>查看完整追溯链</b><p>输入、WorkItem、意图、规则、候选、输出和评测差异保持分层。</p></div>
+      </aside>
+    </div>
+    <footer class="rt-table-foot"><span id="caseSummary"></span><div><button type="button" disabled>&larr;</button><span>1 / 10</span><button type="button" onclick="toast('已切换到下一页案例')">&rarr;</button></div></footer>
+  </section>
+
+  <section class="rt-view" id="view-packages" hidden>
+    <div class="rt-section-head"><div><span class="rt-eyebrow">TRACE DATASETS</span><h2>数据包与隔离边界</h2><p>查看器只读取编译后的统一契约，不直接解释异构业务 JSON。</p></div><button class="rt-button" type="button" onclick="validatePackages()">重新校验</button></div>
+    <div class="rt-package-list">
+      <article><span class="rt-package-icon">R</span><div><b>EvaluationRun / ActionLog</b><code>eval/logs/v6-skill-eval-*.json</code><p>运行输入引用、阶段动作、工具与模型、输出、错误、耗时和版本。</p></div><i class="good">99 个 · 已索引</i></article>
+      <article><span class="rt-package-icon">G</span><div><b>Source Graph</b><code>validation-instance-graph.json</code><p>100 案、328 个 WorkItem、知识条目、规则命中和候选单位；只用于追溯与影响分析。</p></div><i class="good">契约 v1.1</i></article>
+      <article class="eval"><span class="rt-package-icon">S</span><div><b>Score Overlay</b><code>validation-instance-score-overlay.json</code><p>规则命中与临时参考的后验评分，不得进入模型上下文或正式知识。</p></div><i class="warn">evaluation_only</i></article>
+      <article class="eval"><span class="rt-package-icon">D</span><div><b>Routing Difference Overlay</b><code>validation-instance-routing-overlay.json</code><p>主协办关系 matched / missing / extra，用于复盘失败关系。</p></div><i class="warn">runtime_consumable=false</i></article>
+    </div>
+  </section>
+
+  <section class="rt-view" id="view-retention" hidden>
+    <div class="rt-retention-grid">
+      <section>
+        <div class="rt-section-head compact"><div><span class="rt-eyebrow">INGESTION</span><h2>EventRouting 文件适配器</h2></div><span class="rt-state ok">运行中</span></div>
+        <div class="rt-definition-list">
+          <div><small>扫描目录</small><code>/EventRouting/业务编排/V6-证据路由/eval/logs</code></div>
+          <div><small>图清单</small><code>validation_instance_graph/out/validation-instance-graph-manifest.json</code></div>
+          <div><small>幂等键</small><code>application_id + source_uri + sha256</code></div>
+          <div><small>同步方式</small><b>文件增量扫描 · 未来可替换为 Claw Push API</b></div>
+        </div>
+      </section>
+      <section>
+        <div class="rt-section-head compact"><div><span class="rt-eyebrow">RETENTION</span><h2>日志保留与清理</h2></div><button class="rt-button" type="button" onclick="openRetention()">调整</button></div>
+        <div class="rt-policy-lines">
+          <div><span>原始 Payload</span><b>30 天</b><small>加密对象存储；到期自动删除</small></div>
+          <div><span>结构化 Trace</span><b>长期</b><small>只保留可观察字段、哈希和对象引用</small></div>
+          <div><span>证据正文</span><b>不复制</b><small>保存 EvidenceRef，按原权限回源</small></div>
+          <div><span>评测覆盖层</span><b>随评测套件</b><small>与运行知识物理和权限隔离</small></div>
+        </div>
+      </section>
+    </div>
+    <section class="rt-contract">
+      <div><span class="rt-eyebrow">NORMALIZED CONTRACT</span><h2>Cognitive 实际接收什么</h2></div>
+      <div class="rt-contract-flow">
+        <span>ApplicationTraceSource</span><i>&rarr;</i><span>EvaluationRun</span><i>&rarr;</i><span>CaseTrace</span><i>&rarr;</i><span>ActionLog</span><i>&rarr;</i><span>KnowledgeFinding</span>
+      </div>
+      <p>平台不接收隐藏思维链；ActionLog 只包含动作类型、输入/输出引用、证据引用、知识版本、工具/模型、状态、耗时、错误和 PolicyDecision。</p>
+    </section>
+  </section>
+</main>
+
+<div class="rt-mask" id="drawerMask" onclick="closeDrawer()"></div>
+<aside class="rt-drawer" id="runDrawer" aria-hidden="true" aria-label="运行详情">
+  <header><div><span class="rt-eyebrow">EVALUATION RUN</span><h2 id="drawerTitle">运行详情</h2></div><button type="button" aria-label="关闭" onclick="closeDrawer()">&times;</button></header>
+  <div class="rt-drawer-tabs"><button class="active" type="button" onclick="drawerTab('summary',this)">概览</button><button type="button" onclick="drawerTab('actions',this)">ActionLog</button><button type="button" onclick="drawerTab('graph',this)">实例图</button><button type="button" onclick="drawerTab('files',this)">源文件</button></div>
+  <div class="rt-drawer-body" id="drawerBody"></div>
+  <footer><button class="rt-button" type="button" onclick="closeDrawer()">关闭</button><button class="rt-button primary" type="button" onclick="createExperimentFromRun()">从失败案例创建知识实验</button></footer>
+</aside>
+
+<script>
+const runs=[
+  {id:'20260730-190204',time:'今天 19:02',model:'deepseek-v4-flash',prompt:'dd51b5101d704550',cases:1,completed:0,contract:'0 / 1',score:'执行中断',status:'error',statusLabel:'异常'},
+  {id:'20260730-180632',time:'今天 18:06',model:'deepseek-v4-flash',prompt:'dd51b5101d704550',cases:1,completed:1,contract:'1 / 1',score:'100% · 单案例',status:'success',statusLabel:'完成'},
+  {id:'20260730-180427',time:'今天 18:04',model:'deepseek-v4-flash',prompt:'dd51b5101d704550',cases:1,completed:0,contract:'0 / 1',score:'执行中断',status:'error',statusLabel:'异常'},
+  {id:'20260730-174752',time:'今天 17:47',model:'deepseek-v4-flash',prompt:'dd51b5101d704550',cases:1,completed:1,contract:'1 / 1',score:'0% · 存在差异',status:'success',statusLabel:'完成'},
+  {id:'20260730-173803',time:'今天 17:38',model:'deepseek-v4-flash',prompt:'dd51b5101d704550',cases:1,completed:1,contract:'1 / 1',score:'0% · 存在差异',status:'success',statusLabel:'完成'}
+];
+const cases=[
+  {id:'a01aa4dc7',title:'广东省2025年度安全生产考核巡查反馈意见',type:'difference',badge:'主协办差异',workitems:3,actual:'未形成有效拟办',reference:'应急局 / 各街道办、区安委会各成员单位',error:'file_manifest_incomplete'},
+  {id:'a0640a4ed',title:'加快推进“美丽城区—美丽单元—美丽细胞”体系建设',type:'difference',badge:'协办缺失',workitems:4,actual:'生态环境相关候选',reference:'按当前 WorkItem 复核',error:''},
+  {id:'a0bedb97d',title:'商场和门店外摆经营活动规范征求意见',type:'difference',badge:'候选冲突',workitems:2,actual:'城管局',reference:'多部门职责边界待复核',error:''},
+  {id:'a0f7a67e9',title:'办理港中大福田生物医药创新研发中心场地租赁手续',type:'error',badge:'契约异常',workitems:2,actual:'运行未完成',reference:'临时参考仅用于评测',error:'stage_output_invalid'},
+  {id:'a11182a43',title:'中央财政城镇保障性安居工程补助资金预算执行提醒',type:'difference',badge:'责任链差异',workitems:3,actual:'住建局候选',reference:'需检查资金执行 WorkItem',error:''}
+];
+let runFilter='all';
+let caseFilter='all';
+let activeRun=runs[0];
+
+function esc(value){return String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]))}
+function switchView(view,button){document.querySelectorAll('.rt-tabs button').forEach(item=>item.classList.toggle('active',item===button));document.querySelectorAll('.rt-view').forEach(item=>{const active=item.id===`view-${view}`;item.classList.toggle('active',active);item.hidden=!active})}
+function setRunFilter(filter,button){runFilter=filter;document.querySelectorAll('[data-run-filter]').forEach(item=>item.classList.toggle('active',item===button));renderRuns()}
+function renderRuns(){const query=(document.getElementById('runSearch').value||'').trim().toLowerCase();const list=runs.filter(item=>(runFilter==='all'||item.status===runFilter)&&(!query||`${item.id} ${item.model} ${item.prompt}`.toLowerCase().includes(query)));document.getElementById('runRows').innerHTML=list.map(item=>`<button class="rt-row item" type="button" onclick="openRun('${item.id}')"><span><b>RUN-${item.id}</b><small>${item.time}</small></span><span><b>${item.model}</b><small>prompt ${item.prompt}</small></span><span><b>${item.completed} / ${item.cases}</b><small>完成 / 选择</small></span><span><b>${item.contract}</b><small>有效</small></span><span><b>${item.score}</b><small>临时参考口径</small></span><span><i class="rt-state ${item.status}">${item.statusLabel}</i></span><span class="rt-open">&rarr;</span></button>`).join('')||'<div class="rt-empty">没有符合当前条件的运行。</div>';document.getElementById('runSummary').textContent=`显示 ${list.length} 条 · 全部 99 个运行批次`}
+function setCaseFilter(filter,button){caseFilter=filter;document.querySelectorAll('[data-case-filter]').forEach(item=>item.classList.toggle('active',item===button));renderCases()}
+function renderCases(){const query=(document.getElementById('caseQuery').value||'').trim().toLowerCase();const list=cases.filter(item=>(caseFilter==='all'||item.type===caseFilter)&&(!query||`${item.id} ${item.title}`.toLowerCase().includes(query)));document.getElementById('caseRows').innerHTML=list.map((item,index)=>`<button class="rt-case ${index===0?'selected':''}" type="button" onclick="selectCase('${item.id}',this)"><span><b>CASE:${item.id}</b><i class="${item.type}">${item.badge}</i></span><strong>${esc(item.title)}</strong><small>${item.workitems} 个 WorkItem · ${item.error||'执行完成'}</small></button>`).join('')||'<div class="rt-empty">没有符合当前条件的案例。</div>';document.getElementById('caseSummary').textContent=`显示 ${list.length} 条 · 图数据包共 100 案`;if(list.length)showCase(list[0])}
+function selectCase(id,button){document.querySelectorAll('.rt-case').forEach(item=>item.classList.toggle('selected',item===button));const item=cases.find(row=>row.id===id);if(item)showCase(item)}
+function showCase(item){document.getElementById('caseDetail').innerHTML=`<header><span class="rt-eyebrow">CASE TRACE</span><h2>${esc(item.title)}</h2><code>CASE:${item.id}</code></header><div class="rt-case-diff"><div><small>当前运行</small><b>${esc(item.actual)}</b></div><i>&ne;</i><div><small>评测参考</small><b>${esc(item.reference)}</b></div></div><div class="rt-trace-chain"><button type="button">InputRef<small>文包与文件角色</small></button><i>&rarr;</i><button type="button">${item.workitems} WorkItem<small>事项拆分</small></button><i>&rarr;</i><button type="button">Rule Match<small>证据与候选</small></button><i>&rarr;</i><button type="button">Output<small>主协办计划</small></button></div><div class="rt-detail-lines"><div><small>知识基线</small><code>2026-07-30.1815</code></div><div><small>评测隔离</small><code>evaluation_only=true</code></div><div><small>执行异常</small><b>${item.error||'无'}</b></div></div><footer><button class="rt-button" type="button" onclick="openRun('20260730-174752')">查看所属运行</button><button class="rt-button primary" type="button" onclick="location.href='rehearsal-scenarios.html?source=trace&case_id=${item.id}&fixture=event-routing-knowledge-experiments'">创建知识实验</button></footer>`}
+function openRun(id){activeRun=runs.find(item=>item.id===id)||runs[0];document.getElementById('drawerTitle').textContent=`RUN-${activeRun.id}`;document.getElementById('runDrawer').classList.add('open');document.getElementById('drawerMask').classList.add('open');document.getElementById('runDrawer').setAttribute('aria-hidden','false');drawerTab('summary',document.querySelector('.rt-drawer-tabs button'))}
+function closeDrawer(){document.getElementById('runDrawer').classList.remove('open');document.getElementById('drawerMask').classList.remove('open');document.getElementById('runDrawer').setAttribute('aria-hidden','true')}
+function drawerTab(tab,button){document.querySelectorAll('.rt-drawer-tabs button').forEach(item=>item.classList.toggle('active',item===button));const content={summary:`<div class="rt-drawer-summary"><div><small>模型</small><b>${activeRun.model}</b></div><div><small>Prompt Revision</small><code>${activeRun.prompt}</code></div><div><small>案例</small><b>${activeRun.completed} / ${activeRun.cases} 完成</b></div><div><small>业务结果</small><b>${activeRun.score}</b></div></div><div class="rt-callout"><b>追溯完整性</b><p>运行文件、知识版本、Prompt Revision 和案例结果已绑定；评测参考仍是 development-only，不构成正式准确率。</p></div>`,actions:`<ol class="rt-action-log"><li><span>01</span><div><b>scan_file_manifest</b><small>输入：Case Bundle Ref · 输出：FileEvidenceManifest</small><code>policy: hidden_reference excluded</code></div><i class="success">完成</i></li><li><span>02</span><div><b>extract_responsibility_evidence</b><small>输入：primary_text + allowed attachments</small><code>evidence_refs: 12</code></div><i class="success">完成</i></li><li><span>03</span><div><b>routing_adjudication</b><small>输入：WorkItem + governed knowledge + candidates</small><code>knowledge_revision: 2026-07-30.1815</code></div><i class="${activeRun.status}">${activeRun.statusLabel}</i></li></ol><p class="rt-boundary-note">ActionLog 记录可观察动作和引用，不保存隐藏思维链。</p>`,graph:`<div class="rt-mini-graph"><span>CASE</span><i>&rarr;</i><span>WORKITEM</span><i>&rarr;</i><span>RULE</span><i>&rarr;</i><span>UNIT</span></div><div class="rt-detail-lines"><div><small>Source Graph</small><b>1,250 节点 / 4,767 边</b></div><div><small>Score Overlay</small><code>evaluation_only=true</code></div><div><small>Routing Overlay</small><code>runtime_consumable=false</code></div></div>`,files:`<div class="rt-file-list"><div><b>v6-skill-eval-${activeRun.id}.json</b><small>EvaluationRun 与逐案结果</small></div><div><b>validation-instance-graph-manifest.json</b><small>图数据包清单</small></div><div><b>validation-instance-score-overlay.json</b><small>评测评分覆盖层</small></div><div><b>validation-instance-routing-overlay.json</b><small>主协办差异覆盖层</small></div></div>`};document.getElementById('drawerBody').innerHTML=content[tab]}
+function createExperimentFromRun(){location.href='rehearsal-scenarios.html?source=run&run_id='+activeRun.id+'&fixture=event-routing-knowledge-experiments'}
+function openConnection(){switchView('retention',document.querySelector('[data-view=retention]'));toast('已打开 EventRouting 接入与保留设置')}
+function syncTrace(button){button.disabled=true;button.textContent='正在校验 4 个数据包...';setTimeout(()=>{button.disabled=false;button.textContent='同步追溯';document.getElementById('lastSync').textContent='刚刚 · 无新增 · 指纹一致';toast('同步完成：99 个运行批次，100 个案例，4 个数据包')},900)}
+function validatePackages(){toast('4 个数据包契约通过；评测覆盖层隔离有效')}
+function openRetention(){toast('保留策略修改需要数据治理审批')}
+function toast(message){document.querySelector('.rt-toast')?.remove();const node=document.createElement('div');node.className='rt-toast';node.textContent=message;document.body.append(node);setTimeout(()=>node.remove(),2600)}
+document.addEventListener('keydown',event=>{if(event.key==='Escape')closeDrawer()});
+renderRuns();renderCases();
+const traceParams=new URLSearchParams(location.search);
+const initialFilter=traceParams.get('filter');
+const initialView=traceParams.get('view')||(initialFilter?'cases':'');
+if(initialFilter&&['all','difference','error'].includes(initialFilter)){
+  caseFilter=initialFilter;
+  document.querySelectorAll('[data-case-filter]').forEach(item=>item.classList.toggle('active',item.dataset.caseFilter===initialFilter));
+  renderCases();
+}
+if(initialView&&document.getElementById(`view-${initialView}`))switchView(initialView,document.querySelector(`[data-view="${initialView}"]`));
+</script>
+<script src="ux-authenticity-guard.js"></script>
+</body>
+</html>

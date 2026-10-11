@@ -220,6 +220,9 @@ func migrateLifecycleValues(ctx context.Context, db *sql.DB, table, srcCol strin
 
 // alterMigrations 已建表的列演进（每条单独 ALTER，命中 Duplicate column 视为幂等）
 var alterMigrations = []string{
+	`ALTER TABLE fact_assertion ADD COLUMN graph_ref VARCHAR(255) NOT NULL DEFAULT 'default' AFTER tenant_id`,
+	`ALTER TABLE fact_assertion ADD COLUMN layer VARCHAR(16) NOT NULL DEFAULT 'abox' AFTER graph_ref`,
+	`ALTER TABLE fact_assertion ADD COLUMN value_kind VARCHAR(16) NOT NULL DEFAULT 'literal' AFTER value_json`,
 	`ALTER TABLE model_pack ADD COLUMN content_hash VARCHAR(64) NOT NULL DEFAULT ''`,
 	`ALTER TABLE model_pack ADD COLUMN model_pack_type VARCHAR(32) NOT NULL DEFAULT 'l1_solution_package'`,
 	`ALTER TABLE model_pack ADD COLUMN cognitive_domains JSON`,
@@ -270,6 +273,10 @@ var alterMigrations = []string{
 	`ALTER TABLE logic_def ADD COLUMN condition_json JSON`,
 	`ALTER TABLE logic_def ADD COLUMN evidence_json JSON`,
 	`ALTER TABLE logic_def ADD COLUMN trace_json JSON`,
+	`ALTER TABLE logic_def ADD COLUMN governs_json JSON`,
+	`ALTER TABLE logic_def ADD COLUMN effective_from VARCHAR(64)`,
+	`ALTER TABLE logic_def ADD COLUMN effective_until VARCHAR(64)`,
+	`ALTER TABLE logic_def ADD COLUMN approver_role VARCHAR(128)`,
 	// logic_type / trigger_on 旧库停在窄 ENUM；建表已放宽为 VARCHAR（trigger_on 承载触发事件/动作名，
 	// logic_type 容纳 constraint 等新类），旧库 MODIFY 对齐。MODIFY 幂等。
 	`ALTER TABLE logic_def MODIFY COLUMN logic_type VARCHAR(32) NOT NULL DEFAULT 'validation'`,
@@ -277,6 +284,80 @@ var alterMigrations = []string{
 }
 
 var migrations = []string{
+	`CREATE TABLE IF NOT EXISTS fact_assertion (
+		id VARCHAR(191) PRIMARY KEY,
+		tenant_id VARCHAR(191) NOT NULL,
+		graph_ref VARCHAR(255) NOT NULL DEFAULT 'default',
+		layer VARCHAR(16) NOT NULL DEFAULT 'abox',
+		object_ref VARCHAR(255) NOT NULL,
+		property_ref VARCHAR(255) NOT NULL,
+		value_json JSON NOT NULL,
+		value_kind VARCHAR(16) NOT NULL DEFAULT 'literal',
+		valid_from DATETIME(6) NOT NULL,
+		valid_to DATETIME(6) NULL,
+		recorded_at DATETIME(6) NOT NULL,
+		source_refs JSON NOT NULL,
+		evidence_refs JSON NOT NULL,
+		status VARCHAR(32) NOT NULL DEFAULT 'confirmed',
+		supersedes_id VARCHAR(191),
+		content_digest VARCHAR(255),
+		INDEX idx_fact_lookup (tenant_id, graph_ref, layer, object_ref, property_ref, recorded_at),
+		INDEX idx_fact_valid (tenant_id, graph_ref, layer, object_ref, property_ref, valid_from, valid_to)
+	) ENGINE=InnoDB`,
+	`CREATE TABLE IF NOT EXISTS fact_change (
+		id VARCHAR(191) PRIMARY KEY,
+		fact_id VARCHAR(191) NOT NULL,
+		previous_id VARCHAR(191),
+		reason TEXT,
+		actor VARCHAR(191) NOT NULL,
+		recorded_at DATETIME(6) NOT NULL,
+		evidence_refs JSON NOT NULL,
+		INDEX idx_fact_change_fact (fact_id, recorded_at)
+	) ENGINE=InnoDB`,
+	`CREATE TABLE IF NOT EXISTS fact_snapshot (
+		id VARCHAR(191) PRIMARY KEY,
+		tenant_id VARCHAR(191) NOT NULL,
+		scope_ref VARCHAR(255),
+		source_watermark JSON NOT NULL,
+		observed_at DATETIME(6) NULL,
+		recorded_at DATETIME(6) NOT NULL,
+		fact_digest VARCHAR(255),
+		evidence_digest VARCHAR(255),
+		INDEX idx_fact_snapshot_tenant_time (tenant_id, recorded_at)
+	) ENGINE=InnoDB`,
+	`CREATE TABLE IF NOT EXISTS fact_source (
+		id VARCHAR(191) PRIMARY KEY,
+		tenant_id VARCHAR(191) NOT NULL,
+		kind VARCHAR(64) NOT NULL,
+		uri TEXT NOT NULL,
+		content_digest VARCHAR(255),
+		collected_at DATETIME(6),
+		authority_level VARCHAR(64),
+		sensitivity VARCHAR(64),
+		INDEX idx_fact_source_tenant (tenant_id, collected_at)
+	) ENGINE=InnoDB`,
+	`CREATE TABLE IF NOT EXISTS fact_evidence (
+		id VARCHAR(191) PRIMARY KEY,
+		tenant_id VARCHAR(191) NOT NULL,
+		source_id VARCHAR(191) NOT NULL,
+		locator TEXT,
+		content_digest VARCHAR(255),
+		extractor_version VARCHAR(191),
+		model_id VARCHAR(191),
+		prompt_hash VARCHAR(255),
+		confidence DOUBLE,
+		status VARCHAR(32) NOT NULL DEFAULT 'valid',
+		INDEX idx_fact_evidence_source (tenant_id, source_id)
+	) ENGINE=InnoDB`,
+	`CREATE TABLE IF NOT EXISTS fact_evidence_link (
+		id VARCHAR(191) PRIMARY KEY,
+		tenant_id VARCHAR(191) NOT NULL,
+		fact_id VARCHAR(191) NOT NULL,
+		evidence_id VARCHAR(191) NOT NULL,
+		UNIQUE KEY uq_fact_evidence (tenant_id, fact_id, evidence_id),
+		INDEX idx_fact_evidence_link_fact (tenant_id, fact_id),
+		INDEX idx_fact_evidence_link_evidence (tenant_id, evidence_id)
+	) ENGINE=InnoDB`,
 	// L0 — 本体定义层
 	`CREATE TABLE IF NOT EXISTS schema_version (
 		version         VARCHAR(20) PRIMARY KEY,
@@ -387,6 +468,10 @@ var migrations = []string{
 		condition_json  JSON,
 		evidence_json   JSON,
 		trace_json      JSON,
+		governs_json    JSON,
+		effective_from  VARCHAR(64),
+		effective_until VARCHAR(64),
+		approver_role   VARCHAR(128),
 		schema_version  VARCHAR(20) NOT NULL,
 		created_at      DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
 		INDEX idx_applies (applies_to),

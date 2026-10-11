@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>不是新 CRM，是新范式：以 Journey 为核心的 Context Engine</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #0a0a0f;
+    color: #e4e4e7;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    line-height: 1.8;
+    font-size: 16px;
+  }
+  .container { max-width: 680px; margin: 0 auto; padding: 0 20px; }
+
+  /* Hero */
+  .hero { padding: 60px 0 40px; text-align: center; border-bottom: 1px solid rgba(94,234,212,0.15); }
+  .hero-tag {
+    display: inline-block;
+    padding: 4px 16px;
+    background: rgba(94,234,212,0.1);
+    border: 1px solid rgba(94,234,212,0.3);
+    border-radius: 20px;
+    color: #5eead4;
+    font-size: 13px;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+  }
+  .hero h1 {
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.5;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, #fff 30%, #5eead4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero-sub {
+    font-size: 15px;
+    color: #a1a1aa;
+    line-height: 1.8;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+  .hero-meta {
+    margin-top: 24px;
+    font-size: 12px;
+    color: #71717a;
+  }
+  .hero-meta span { margin: 0 8px; }
+
+  /* 章节 */
+  .chapter { padding: 40px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .chapter-num {
+    font-size: 12px;
+    color: #5eead4;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  .chapter h2 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #fff;
+  }
+  .chapter h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 28px 0 14px;
+    color: #5eead4;
+  }
+  .chapter p { margin-bottom: 16px; color: #d4d4d8; }
+  .chapter strong { color: #fff; }
+
+  /* 核心判断卡片 */
+  .thesis-card {
+    background: linear-gradient(135deg, rgba(94,234,212,0.08), rgba(56,189,248,0.05));
+    border: 1px solid rgba(94,234,212,0.2);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px 0;
+  }
+  .thesis-label {
+    font-size: 12px;
+    color: #5eead4;
+    font-weight: 600;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+  }
+  .thesis-text {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #e4e4e7;
+  }
+  .thesis-text p { margin-bottom: 10px; }
+  .thesis-text p:last-child { margin-bottom: 0; }
+
+  /* 对比表 */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 13px;
+  }
+  .compare-table th {
+    background: rgba(94,234,212,0.1);
+    color: #5eead4;
+    padding: 10px 8px;
+    text-align: left;
+    font-weight: 600;
+    border-bottom: 1px solid rgba(94,234,212,0.2);
+  }
+  .compare-table td {
+    padding: 10px 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    color: #d4d4d8;
+    vertical-align: top;
+  }
+  .compare-table tr:hover { background: rgba(255,255,255,0.02); }
+
+  /* 双栏对比 */
+  .dual-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 20px 0;
+  }
+  .dual-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 18px;
+  }
+  .dual-card.old { border-color: rgba(248,113,113,0.2); }
+  .dual-card.new { border-color: rgba(94,234,212,0.2); }
+  .dual-card-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .dual-card.old .dual-card-title { color: #f87171; }
+  .dual-card.new .dual-card-title { color: #5eead4; }
+  .dual-card ul { list-style: none; }
+  .dual-card li {
+    font-size: 13px;
+    color: #a1a1aa;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    line-height: 1.6;
+  }
+  .dual-card li:last-child { border-bottom: none; }
+
+  /* 操作流 */
+  .op-flow {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 16px 0;
+  }
+  .op-flow-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 14px;
+  }
+  .op-step {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+    align-items: flex-start;
+  }
+  .op-step-num {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .old .op-step-num { background: rgba(248,113,113,0.15); color: #f87171; }
+  .new .op-step-num { background: rgba(94,234,212,0.15); color: #5eead4; }
+  .op-step-text {
+    font-size: 13px;
+    color: #d4d4d8;
+    line-height: 1.7;
+    flex: 1;
+  }
+  .op-step-text strong { color: #fff; }
+
+  /* 提示框 */
+  .note {
+    background: rgba(251,191,36,0.08);
+    border-left: 3px solid #fbbf24;
+    padding: 14px 16px;
+    border-radius: 0 8px 8px 0;
+    margin: 20px 0;
+    font-size: 14px;
+    color: #fde68a;
+    line-height: 1.7;
+  }
+  .note-cyan {
+    background: rgba(94,234,212,0.08);
+    border-left: 3px solid #5eead4;
+    padding: 14px 16px;
+    border-radius: 0 8px 8px 0;
+    margin: 20px 0;
+    font-size: 14px;
+    color: #99f6e4;
+    line-height: 1.7;
+  }
+  .note-red {
+    background: rgba(248,113,113,0.08);
+    border-left: 3px solid #f87171;
+    padding: 14px 16px;
+    border-radius: 0 8px 8px 0;
+    margin: 20px 0;
+    font-size: 14px;
+    color: #fca5a5;
+    line-height: 1.7;
+  }
+
+  /* Journey 卡片 */
+  .journey-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 20px 0;
+  }
+  .journey-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 14px;
+  }
+  .journey-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #5eead4;
+    margin-bottom: 6px;
+  }
+  .journey-meta {
+    font-size: 12px;
+    color: #a1a1aa;
+    line-height: 1.6;
+  }
+  .journey-meta span { display: block; margin-bottom: 2px; }
+  .journey-meta strong { color: #d4d4d8; font-weight: 500; }
+
+  /* 架构层 */
+  .arch-layer {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 8px;
+  }
+  .arch-layer-label {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #0a0a0f;
+    margin-bottom: 10px;
+  }
+  .arch-layer-content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .arch-node {
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .arch-arrow {
+    text-align: center;
+    color: #52525b;
+    font-size: 14px;
+    margin: 4px 0;
+  }
+
+  /* Code block */
+  .code-block {
+    background: rgba(0,0,0,0.3);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 16px;
+    margin: 16px 0;
+    font-family: 'Monaco', 'Courier New', monospace;
+    font-size: 12px;
+    color: #a1a1aa;
+    line-height: 1.6;
+    overflow-x: auto;
+  }
+  .code-block .key { color: #5eead4; }
+  .code-block .str { color: #fbbf24; }
+  .code-block .comment { color: #71717a; }
+
+  /* 结尾 */
+  .ending {
+    padding: 50px 0;
+    text-align: center;
+  }
+  .ending h2 {
+    font-size: 20px;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, #fff, #5eead4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .ending p {
+    font-size: 14px;
+    color: #a1a1aa;
+    max-width: 520px;
+    margin: 0 auto 24px;
+    line-height: 1.8;
+  }
+
+  @media (max-width: 480px) {
+    .hero h1 { font-size: 20px; }
+    .dual-col { grid-template-columns: 1fr; }
+    .journey-grid { grid-template-columns: 1fr; }
+    .compare-table { font-size: 12px; }
+    .compare-table th, .compare-table td { padding: 8px 6px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-tag">笨猫看AI · 架构深度</div>
+    <h1>不是新 CRM，是新范式<br>以 Journey 为核心的 Context Engine</h1>
+    <p class="hero-sub">
+      核心不是重构 CRM 或新建 CRM，而是构建 Context Engine——基于对"人事物"的理解，
+      让 Agent 在正确的时刻获得正确的上下文。Journey 是 Context 的组织单元，不是流程定义。
+      这是从"记录系统"到"理解引擎"的范式转变。
+    </p>
+    <div class="hero-meta">
+      <span>2026-09-17</span>·<span>AI Native 架构 + Context Engineering</span>·<span>给架构师和业务操盘手看</span>
+    </div>
+  </div>
+
+  <!-- 核心判断 -->
+  <div class="chapter">
+    <div class="chapter-num">核心判断</div>
+    <h2>三句话看懂范式转变</h2>
+    <div class="thesis-card">
+      <div class="thesis-label">THESIS</div>
+      <div class="thesis-text">
+        <p><strong>1. 传统 CRM 是"记录系统"：</strong>记录"发生了什么"（事件日志），但不理解"正在发生什么、为什么发生、应该做什么"。数据是人工录入的负担，质量取决于人的意愿和耐心。</p>
+        <p><strong>2. AI Native 是"理解引擎"：</strong>核心是 Context Engine——基于对"人（客户/销售）、事（业务目标）、物（产品/工具）"的理解，在正确的时刻为 Agent 提供正确的上下文。数据是理解的副产物，不是录入的目标。</p>
+        <p><strong>3. Journey 是 Context 的组织单元：</strong>Journey 不是流程定义，而是"一个目标下，需要什么上下文"的声明。8 类 Context Block（Journey/Tool/Rule/Memory/Knowledge/Workflow/Glossary/Response）通过条件动态组合，形成网络而非流水线。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 01 范式转变 -->
+  <div class="chapter">
+    <div class="chapter-num">01 · 范式转变的本质</div>
+    <h2>从"记录发生了什么"到"理解正在发生什么"</h2>
+
+    <p>传统销售系统的核心问题，不是"功能不够多"或"界面不够好"，而是<strong>底层范式错了</strong>。</p>
+
+    <h3>传统范式：系统 = 记录工具</h3>
+
+    <p>CRM 的设计逻辑是"记录销售做了什么"：</p>
+    <ul style="list-style: none; padding-left: 0;">
+      <li style="padding: 6px 0; color: #a1a1aa;">• 打了电话 → 填跟进记录</li>
+      <li style="padding: 6px 0; color: #a1a1aa;">• 客户有需求 → 创建商机</li>
+      <li style="padding: 6px 0; color: #a1a1aa;">• 报价发出 → 推进阶段</li>
+      <li style="padding: 6px 0; color: #a1a1aa;">• 合同签了 → 标记成交</li>
+    </ul>
+
+    <p>系统的职责是<strong>存储数据</strong>，不是<strong>理解业务</strong>。它不知道：</p>
+    <ul style="list-style: none; padding-left: 0;">
+      <li style="padding: 6px 0; color: #a1a1aa;">• 这个客户为什么有需求？（痛点是什么）</li>
+      <li style="padding: 6px 0; color: #a1a1aa;">• 这个报价为什么是这个数字？（基于什么规则）</li>
+      <li style="padding: 6px 0; color: #a1a1aa;">• 这个阶段为什么卡住了？（缺什么条件）</li>
+      <li style="padding: 6px 0; color: #a1a1aa;">• 下一步应该做什么？（最优路径是什么）</li>
+    </ul>
+
+    <div class="note-red">
+      <strong>传统范式的根本缺陷：</strong>把复杂的业务简化为"字段+状态机"，丢失了业务的<strong>语义和因果关系</strong>。
+      销售填了"客户预算 100 万"，但系统不知道这个预算是确定的还是估算的、是年度预算还是项目预算、是否有竞品在争夺。
+      所有理解都在人的脑子里，系统只是一个"记事本"。
+    </div>
+
+    <h3>AI Native 范式：系统 = 理解引擎</h3>
+
+    <p>AI Native 的设计逻辑是"理解业务在发生什么"：</p>
+    <ul style="list-style: none; padding-left: 0;">
+      <li style="padding: 6px 0; color: #a1a1aa;">• <strong>人（Who）：</strong>这个客户是谁？决策链是什么？销售的风格和经验如何？</li>
+      <li style="padding: 6px 0; color: #a1a1aa;">• <strong>事（What）：</strong>客户的目标是什么？当前处于什么阶段？遇到什么障碍？</li>
+      <li style="padding: 6px 0; color: #a1a1aa;">• <strong>物（Which）：</strong>需要什么产品？调用什么工具？参考什么知识？</li>
+    </ul>
+
+    <p>系统的职责是<strong>Context Engine</strong>——在正确的时刻，为 Agent 提供正确的上下文，让 Agent 能够：</p>
+    <ul style="list-style: none; padding-left: 0;">
+      <li style="padding: 6px 0; color: #a1a1aa;">• 理解客户说的话背后的真实需求</li>
+      <li style="padding: 6px 0; color: #a1a1aa;">• 判断当前状态距离目标还有多远</li>
+      <li style="padding: 6px 0; color: #a1a1aa;">• 推理下一步应该做什么、怎么做</li>
+      <li style="padding: 6px 0; color: #a1a1aa;">• 自主调用工具、执行操作、沉淀数据</li>
+    </ul>
+
+    <div class="note-cyan">
+      <strong>Context Engine 的核心能力：</strong>不是"存储更多数据"，而是"理解业务语义"。
+      当客户说"预算有点紧"，Context Engine 知道这意味着：触发"价格敏感"标签、加载折扣政策、准备 ROI 论证材料、
+      参考类似客户的成交案例。这不是规则引擎的 if-else，而是基于业务理解的<strong>上下文推理</strong>。
+    </div>
+
+    <h3>对比：两种范式的根本差异</h3>
+
+    <table class="compare-table">
+      <tr>
+        <th>维度</th>
+        <th>记录系统（传统 CRM）</th>
+        <th>理解引擎（Context Engine）</th>
+      </tr>
+      <tr>
+        <td><strong>核心能力</strong></td>
+        <td>存储数据</td>
+        <td>理解语义和因果关系</td>
+      </tr>
+      <tr>
+        <td><strong>数据来源</strong></td>
+        <td>人工录入</td>
+        <td>执行过程的副产物</td>
+      </tr>
+      <tr>
+        <td><strong>知识位置</strong></td>
+        <td>在人的脑子里</td>
+        <td>在 Context Blocks 里（可执行）</td>
+      </tr>
+      <tr>
+        <td><strong>流程驱动</strong></td>
+        <td>人推进（点按钮）</td>
+        <td>事件触发（自动激活相关上下文）</td>
+      </tr>
+      <tr>
+        <td><strong>异常处理</strong></td>
+        <td>流程外，靠人应变</td>
+        <td>上下文内，Agent 推理</td>
+      </tr>
+      <tr>
+        <td><strong>复用单元</strong></td>
+        <td>整个流程模板</td>
+        <td>Context Block（细粒度组合）</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- 02 传统模式 -->
+  <div class="chapter">
+    <div class="chapter-num">02 · 传统模式</div>
+    <h2>记录系统的操作体验</h2>
+
+    <p>先看一个销售的典型一天。他打开 CRM，然后做什么？</p>
+
+    <div class="op-flow old">
+      <div class="op-flow-title">销售小张的上午（记录系统）</div>
+      <div class="op-step">
+        <div class="op-step-num">1</div>
+        <div class="op-step-text">打开 CRM，找到"今日待跟进"列表，<strong>逐个点开客户卡片</strong></div>
+      </div>
+      <div class="op-step">
+        <div class="op-step-num">2</div>
+        <div class="op-step-text">给客户打电话，打完后<strong>手动填写跟进记录</strong>（客户说了什么、意向如何、下一步）</div>
+      </div>
+      <div class="op-step">
+        <div class="op-step-num">3</div>
+        <div class="op-step-text">如果客户有需求，<strong>手动创建商机</strong>，填金额、阶段、预计成交日、竞争对手</div>
+      </div>
+      <div class="op-step">
+        <div class="op-step-num">4</div>
+        <div class="op-step-text">做方案时，<strong>去产品库翻文档</strong>，去报价表查价格，去案例库找参考</div>
+      </div>
+      <div class="op-step">
+        <div class="op-step-num">5</div>
+        <div class="op-step-text">报价需要审批，<strong>在系统里走审批流</strong>，等经理批完再发给客户</div>
+      </div>
+      <div class="op-step">
+        <div class="op-step-num">6</div>
+        <div class="op-step-text">合同签了，<strong>手动把商机阶段拖到"已成交"</strong>，再去另一个系统录订单</div>
+      </div>
+      <div class="op-step">
+        <div class="op-step-num">7</div>
+        <div class="op-step-text">周五下午，<strong>花 2 小时补录本周的跟进记录</strong>（因为平时太忙没填）</div>
+      </div>
+    </div>
+
+    <div class="note">
+      <strong>核心问题：</strong>销售一天中 <strong>30-40% 的时间花在"操作系统"上</strong>——填字段、推阶段、找资料、走审批。
+      真正和客户沟通、理解需求、建立关系的时间被挤压。管理层看到的 pipeline 数据，
+      是销售"愿意填多少"和"记得填多少"的结果，不是真实业务的实时镜像。
+    </div>
+  </div>
+
+  <!-- 03 Context Engine -->
+  <div class="chapter">
+    <div class="chapter-num">03 · Context Engine</div>
+    <h2>理解引擎的核心架构</h2>
+
+    <p>Context Engine 不是一个新系统，而是一套<strong>组织和加载上下文的机制</strong>。它的核心问题是：</p>
+
+    <div class="thesis-card">
+      <div class="thesis-text">
+        <p><strong>在什么情况下（When），Agent 需要知道什么信息（What），从哪里获取（Where），如何判断相关性（How）？</strong></p>
+      </div>
+    </div>
+
+    <h3>Context Engine 的三层架构</h3>
+
+    <div class="dual-col">
+      <div class="dual-card new">
+        <div class="dual-card-title">Context Block 层</div>
+        <ul>
+          <li><strong>Journey：</strong>目标定义（trigger + outcome）</li>
+          <li><strong>Memory：</strong>客户历史、对话记忆、状态</li>
+          <li><strong>Knowledge：</strong>产品文档、案例库、行业知识</li>
+          <li><strong>Tool：</strong>外部系统调用（CRM/报价/审批）</li>
+          <li><strong>Rule/Policy：</strong>业务规则、合规护栏</li>
+          <li><strong>Workflow：</strong>需要特定顺序的步骤</li>
+          <li><strong>Glossary：</strong>业务术语、产品名称</li>
+          <li><strong>Response：</strong>品牌语气、话术风格</li>
+        </ul>
+      </div>
+      <div class="dual-card new">
+        <div class="dual-card-title">Condition 层</div>
+        <ul>
+          <li><strong>基于状态：</strong>Journey 激活、字段非空</li>
+          <li><strong>基于观察：</strong>客户提到某话题、风险信号</li>
+          <li><strong>基于时间：</strong>到期前 N 天、超时未跟进</li>
+          <li><strong>基于组合：</strong>AND/OR/NOT 逻辑</li>
+        </ul>
+        <div style="margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.06);">
+          <strong style="color:#5eead4;">条件决定什么时候激活哪些 Context Blocks</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="dual-card new" style="margin-top:16px;">
+      <div class="dual-card-title">Progressive Disclosure 层</div>
+      <ul>
+        <li>不是一次性加载所有上下文，而是<strong>按需渐进式披露</strong></li>
+        <li>每个时刻只加载和当前目标相关的 Context Blocks</li>
+        <li>无关信息会竞争模型注意力、增加幻觉风险、浪费 token</li>
+        <li>类比：不是把整本产品手册塞给销售，而是在需要时翻到相关页</li>
+      </ul>
+    </div>
+
+    <h3>一个完整示例：需求发现 Journey</h3>
+
+    <div class="code-block">
+<span class="comment"># Context Block 定义（组合式架构）</span>
+
+<span class="key">context_blocks:</span>
+
+  <span class="comment"># Journey Block：定义目标和边界</span>
+  - <span class="key">type:</span> journey
+    <span class="key">id:</span> <span class="str">"discovery"</span>
+    <span class="key">trigger:</span>
+      - SQL 确认（线索认证通过）
+      - 首次会议已预约
+      - 客户主动咨询产品功能
+    <span class="key">outcome:</span>
+      <span class="key">success:</span> 需求文档完整 + 决策链清晰
+      <span class="key">failure:</span> 客户拒绝沟通 OR 需求超出范围
+
+  <span class="comment"># Memory Block：需要记住什么</span>
+  - <span class="key">type:</span> memory
+    <span class="key">id:</span> <span class="str">"discovery_session"</span>
+    <span class="key">conditions:</span>
+      when: journey_active(<span class="str">"discovery"</span>)
+    <span class="key">slots:</span>
+      - pain_points: [列表，实时更新]
+      - decision_makers: [姓名+职位+影响力]
+      - budget_range: {min, max, confidence}
+      - competitors: [已知竞品]
+
+  <span class="comment"># Knowledge Block：需要什么知识</span>
+  - <span class="key">type:</span> knowledge
+    <span class="key">id:</span> <span class="str">"discovery_frameworks"</span>
+    <span class="key">conditions:</span>
+      when: journey_active(<span class="str">"discovery"</span>)
+    <span class="key">content:</span>
+      - 行业痛点库（按行业/规模分类）
+      - SPIN 提问框架
+      - 竞品对比矩阵
+
+  <span class="comment"># Rule Block：业务护栏</span>
+  - <span class="key">type:</span> rule
+    <span class="key">id:</span> <span class="str">"discovery_gates"</span>
+    <span class="key">conditions:</span>
+      when: journey_active(<span class="str">"discovery"</span>)
+    <span class="key">rules:</span>
+      - <span class="str">"至少识别 3 个痛点才算完成"</span>
+      - <span class="str">"预算 3 次拒绝透露 → 用行业均值估算"</span>
+      - <span class="str">"决策链 ≥4 人 → 标记复杂销售"</span>
+
+  <span class="comment"># Tool Block：需要什么工具</span>
+  - <span class="key">type:</span> tool
+    <span class="key">id:</span> <span class="str">"decision_chain_builder"</span>
+    <span class="key">conditions:</span>
+      when: journey_active(<span class="str">"discovery"</span>)
+           AND mentioned_person
+    <span class="key">tool:</span> 构建决策链图谱（自动识别职位关系）
+    </div>
+
+    <div class="note-cyan">
+      <strong>关键洞察：</strong>Journey 本身不包含 Memory/Knowledge/Rule/Tool，它们是<strong>并列的 Context Blocks</strong>，
+      通过 Conditions 动态组合。这是<strong>组合式架构</strong>，不是层次式架构。同一个 Memory Block 可以被多个 Journey 共享，
+      同一个 Journey 可以在不同条件下激活不同的 Knowledge Blocks。
+    </div>
+  </div>
+
+  <!-- 04 理解引擎的操作体验 -->
+  <div class="chapter">
+    <div class="chapter-num">04 · 理解引擎的操作体验</div>
+    <h2>销售不再"操作"，而是"审查"</h2>
+
+    <div class="op-flow new">
+      <div class="op-flow-title">销售小张的上午（理解引擎）</div>
+      <div class="op-step">
+        <div class="op-step-num">1</div>
+        <div class="op-step-text">打开工作台，<strong>Context Engine 已自动生成"今日重点"</strong>：3 个客户有风险信号、2 个商机到了关键节点、1 个合同待审批</div>
+      </div>
+      <div class="op-step">
+        <div class="op-step-num">2</div>
+        <div class="op-step-text">给客户打电话，<strong>Agent 实时理解对话</strong>，自动提取需求、预算、决策人、竞品，写入 Memory Block</div>
+      </div>
+      <div class="op-step">
+        <div class="op-step-num">3</div>
+        <div class="op-step-text">客户表达需求后，<strong>Context Engine 自动触发"需求发现 Journey"</strong>，加载相关 Knowledge Block（行业痛点、SPIN 框架、竞品信息）</div>
+      </div>
+      <div class="op-step">
+        <div class="op-step-num">4</div>
+        <div class="op-step-text">做方案时，<strong>Agent 基于上下文自动生成方案</strong>——从产品库选配置、从案例库找参考、从定价规则算价格，销售审查调整</div>
+      </div>
+      <div class="op-step">
+        <div class="op-step-num">5</div>
+        <div class="op-step-text">报价需要审批，<strong>Agent 自动校验 Rule Block</strong>，在权限内直接通过，超权限提交审批流并生成理由</div>
+      </div>
+      <div class="op-step">
+        <div class="op-step-num">6</div>
+        <div class="op-step-text">合同签了，<strong>Context Engine 自动切换上下文</strong>，激活"上线交付 Journey"，通知相关方、生成任务</div>
+      </div>
+      <div class="op-step">
+        <div class="op-step-num">7</div>
+        <div class="op-step-text">周五下午，<strong>销售审查本周的 Journey 执行结果</strong>，标记失败案例、调整护栏、优化上下文策略</div>
+      </div>
+    </div>
+
+    <div class="note-cyan">
+      <strong>核心变化：</strong>销售从"操作者"变成"审查者+优化者"。数据不再是"录"的，而是 Agent 执行的副产物。
+      知识不再是"找"的，而是 Context Engine 按需加载的。流程不再是"推"的，而是条件触发的。
+      管理不再是"看报表"，而是实时感知 Journey 成功率和异常模式。
+    </div>
+
+    <h3>同一场景：两种体验对比</h3>
+
+    <p>以"客户提出一个新需求"为例：</p>
+
+    <table class="compare-table">
+      <tr>
+        <th>步骤</th>
+        <th>记录系统（7 步人工）</th>
+        <th>理解引擎（1 步触发）</th>
+      </tr>
+      <tr>
+        <td><strong>识别</strong></td>
+        <td>销售通话中记下需求</td>
+        <td>Agent 实时识别需求语义</td>
+      </tr>
+      <tr>
+        <td><strong>记录</strong></td>
+        <td>挂电话后打开 CRM 找客户</td>
+        <td>自动定位客户 Memory Block</td>
+      </tr>
+      <tr>
+        <td><strong>创建</strong></td>
+        <td>手动创建商机，填字段</td>
+        <td>自动触发"需求发现 Journey"</td>
+      </tr>
+      <tr>
+        <td><strong>查询</strong></td>
+        <td>去产品库翻文档查价格</td>
+        <td>Context Engine 加载相关 Knowledge</td>
+      </tr>
+      <tr>
+        <td><strong>匹配</strong></td>
+        <td>手动判断产品、算价格</td>
+        <td>Agent 自动匹配产品、计算价格</td>
+      </tr>
+      <tr>
+        <td><strong>沉淀</strong></td>
+        <td>手动写跟进、设提醒</td>
+        <td>自动更新 Memory、生成待办</td>
+      </tr>
+      <tr>
+        <td><strong>耗时</strong></td>
+        <td style="color:#f87171;">15-30 分钟，数据可能遗漏</td>
+        <td style="color:#5eead4;">实时，数据完整且结构化</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- 05 Journey 从哪里来 -->
+  <div class="chapter">
+    <div class="chapter-num">05 · Journey 从哪里来</div>
+    <h2>从历史数据挖掘 Context Blocks</h2>
+
+    <p>Context Engine 不是凭空设计的，而是<strong>从历史业务实践中归纳出来</strong>。这是一个"观察 → 识别模式 → 抽象定义 → 验证优化"的循环。</p>
+
+    <h3>五步挖掘法</h3>
+
+    <div class="op-flow">
+      <div class="op-step">
+        <div class="op-step-num" style="background:rgba(94,234,212,0.15);color:#5eead4;">1</div>
+        <div class="op-step-text">
+          <strong>采集原始数据</strong><br>
+          收集 10,000+ 条销售对话记录、CRM 操作日志、成交/流失案例、客户反馈
+        </div>
+      </div>
+      <div class="op-step">
+        <div class="op-step-num" style="background:rgba(94,234,212,0.15);color:#5eead4;">2</div>
+        <div class="op-step-text">
+          <strong>识别高频目标模式</strong><br>
+          客户反复出现的目标是什么？（查询账户、提交索赔、取消订阅、需求评估）
+        </div>
+      </div>
+      <div class="op-step">
+        <div class="op-step-num" style="background:rgba(94,234,212,0.15);color:#5eead4;">3</div>
+        <div class="op-step-text">
+          <strong>聚类异常和分支</strong><br>
+          什么情况下流程中断？常见的异常路径有哪些？资深销售如何应对？
+        </div>
+      </div>
+      <div class="op-step">
+        <div class="op-step-num" style="background:rgba(94,234,212,0.15);color:#5eead4;">4</div>
+        <div class="op-step-text">
+          <strong>提取隐式规则</strong><br>
+          Top sales 的成功案例里，有哪些模式是新人不知道的？（如"预算 3 次拒绝后用行业均值估算"）
+        </div>
+      </div>
+      <div class="op-step">
+        <div class="op-step-num" style="background:rgba(94,234,212,0.15);color:#5eead4;">5</div>
+        <div class="op-step-text">
+          <strong>形成候选 Context Blocks</strong><br>
+          将模式抽象为 Journey + 配套的 Memory/Knowledge/Rule/Tool，业务专家验证、调整、合并
+        </div>
+      </div>
+    </div>
+
+    <h3>案例：线索认证 Journey 的发现</h3>
+
+    <div class="note">
+      <strong>观察：</strong>68% 的线索在首次接触后被放弃，但只有 23% 有明确的放弃理由记录。<br><br>
+      <strong>分析：</strong>分析高转化销售的操作，发现他们在前 3 分钟会快速判断：行业匹配度、规模匹配度、需求紧急度、预算可能性。<br><br>
+      <strong>抽象：</strong>形成"线索认证 Journey"，包括：
+      <ul style="list-style:none;margin-top:8px;padding-left:0;">
+        <li>• <strong>Knowledge Block：</strong>目标客户画像、行业适配矩阵</li>
+        <li>• <strong>Rule Block：</strong>4 个维度评分 < 6 分 → 礼貌拒绝</li>
+        <li>• <strong>Memory Block：</strong>记录拒绝原因和潜在时机</li>
+      </ul>
+      <strong>结果：</strong>线索认证时间从平均 20 分钟降至 5 分钟，有效线索占比从 32% 提升至 58%。
+    </div>
+
+    <h3>L2C 拆成 8 个 Journey 的逻辑</h3>
+
+    <p>传统 L2C 是线性流水线，AI Native 拆成 8 个独立 Journey，每个有自己的目标和上下文：</p>
+
+    <div class="journey-grid">
+      <div class="journey-card">
+        <div class="journey-name">① 线索认证</div>
+        <div class="journey-meta">
+          <span><strong>目标：</strong>判断线索是否值得跟进</span>
+          <span><strong>触发：</strong>新线索进入</span>
+          <span><strong>核心上下文：</strong>目标画像、评分规则</span>
+        </div>
+      </div>
+      <div class="journey-card">
+        <div class="journey-name">② 需求发现</div>
+        <div class="journey-meta">
+          <span><strong>目标：</strong>挖掘需求、决策链、预算</span>
+          <span><strong>触发：</strong>SQL 确认/首次会议</span>
+          <span><strong>核心上下文：</strong>SPIN 框架、痛点库</span>
+        </div>
+      </div>
+      <div class="journey-card">
+        <div class="journey-name">③ 方案设计</div>
+        <div class="journey-meta">
+          <span><strong>目标：</strong>生成定制化方案</span>
+          <span><strong>触发：</strong>需求明确</span>
+          <span><strong>核心上下文：</strong>产品库、案例库</span>
+        </div>
+      </div>
+      <div class="journey-card">
+        <div class="journey-name">④ 报价谈判</div>
+        <div class="journey-meta">
+          <span><strong>目标：</strong>推进签约</span>
+          <span><strong>触发：</strong>方案确认</span>
+          <span><strong>核心上下文：</strong>定价规则、折扣权限</span>
+        </div>
+      </div>
+      <div class="journey-card">
+        <div class="journey-name">⑤ 上线交付</div>
+        <div class="journey-meta">
+          <span><strong>目标：</strong>客户成功上线</span>
+          <span><strong>触发：</strong>合同签署</span>
+          <span><strong>核心上下文：</strong>实施流程、验收标准</span>
+        </div>
+      </div>
+      <div class="journey-card">
+        <div class="journey-name">⑥ 采用增购</div>
+        <div class="journey-meta">
+          <span><strong>目标：</strong>提升使用率、挖掘增购</span>
+          <span><strong>触发：</strong>使用数据异常</span>
+          <span><strong>核心上下文：</strong>使用模式、升级路径</span>
+        </div>
+      </div>
+      <div class="journey-card">
+        <div class="journey-name">⑦ 续约保卫</div>
+        <div class="journey-meta">
+          <span><strong>目标：</strong>防止流失、促成续约</span>
+          <span><strong>触发：</strong>到期前 90 天/风险信号</span>
+          <span><strong>核心上下文：</strong>健康度评分、挽留策略</span>
+        </div>
+      </div>
+      <div class="journey-card">
+        <div class="journey-name">⑧ 退货退款</div>
+        <div class="journey-meta">
+          <span><strong>目标：</strong>最大化挽留、合规处理</span>
+          <span><strong>触发：</strong>客户提出退货</span>
+          <span><strong>核心上下文：</strong>退货政策、挽留话术</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="note-cyan">
+      <strong>不是流水线，是网络：</strong>Journey 之间可以跳转、并发、回溯。谈判中发现新需求 → 跳回"需求发现"；
+      退货分析出问题 → 触发"续约保卫"的风险标记；使用数据异常 → 自动启动"采用增购"。
+      每个 Journey 独立度量、独立优化，但共享 Memory/Knowledge/Tool。
+    </div>
+  </div>
+
+  <!-- 06 共享上下文层 -->
+  <div class="chapter">
+    <div class="chapter-num">06 · 共享上下文层</div>
+    <h2>一次沉淀，全程复用</h2>
+
+    <p>8 个 Journey 能形成网络的前提，是底层有一套<strong>共享的上下文层</strong>。传统 CRM 每个模块数据割裂，AI Native 的 Context Engine 让所有 Journey 共享同一套"人事物"的理解。</p>
+
+    <div class="arch-layer">
+      <div class="arch-layer-label" style="background:linear-gradient(135deg,#5eead4,#38bdf8);">Memory Layer（客户记忆层）</div>
+      <div class="arch-layer-content">
+        <span class="arch-node" style="background:rgba(45,212,191,0.15);color:#5eead4;">客户画像</span>
+        <span class="arch-node" style="background:rgba(45,212,191,0.15);color:#5eead4;">决策链图谱</span>
+        <span class="arch-node" style="background:rgba(45,212,191,0.15);color:#5eead4;">对话历史</span>
+        <span class="arch-node" style="background:rgba(45,212,191,0.15);color:#5eead4;">偏好和禁忌</span>
+        <span class="arch-node" style="background:rgba(45,212,191,0.15);color:#5eead4;">承诺和待办</span>
+        <span class="arch-node" style="background:rgba(45,212,191,0.15);color:#5eead4;">风险信号</span>
+      </div>
+      <p style="margin-top:12px;font-size:13px;color:#a1a1aa;">所有 Journey 共享，一次识别客户决策人，后续 Journey 自动复用</p>
+    </div>
+
+    <div class="arch-layer">
+      <div class="arch-layer-label" style="background:linear-gradient(135deg,#38bdf8,#818cf8);">Knowledge Layer（业务知识层）</div>
+      <div class="arch-layer-content">
+        <span class="arch-node" style="background:rgba(56,189,248,0.15);color:#38bdf8;">产品库</span>
+        <span class="arch-node" style="background:rgba(56,189,248,0.15);color:#38bdf8;">定价规则</span>
+        <span class="arch-node" style="background:rgba(56,189,248,0.15);color:#38bdf8;">成功案例</span>
+        <span class="arch-node" style="background:rgba(56,189,248,0.15);color:#38bdf8;">竞品对比</span>
+        <span class="arch-node" style="background:rgba(56,189,248,0.15);color:#38bdf8;">行业痛点</span>
+        <span class="arch-node" style="background:rgba(56,189,248,0.15);color:#38bdf8;">合规政策</span>
+      </div>
+      <p style="margin-top:12px;font-size:13px;color:#a1a1aa;">按需加载，不同 Journey 激活不同的 Knowledge Block</p>
+    </div>
+
+    <div class="arch-layer">
+      <div class="arch-layer-label" style="background:linear-gradient(135deg,#818cf8,#c084fc);">Tool & Policy Layer（工具和规则层）</div>
+      <div class="arch-layer-content">
+        <span class="arch-node" style="background:rgba(129,140,248,0.15);color:#818cf8;">CRM 读写</span>
+        <span class="arch-node" style="background:rgba(129,140,248,0.15);color:#818cf8;">报价引擎</span>
+        <span class="arch-node" style="background:rgba(129,140,248,0.15);color:#818cf8;">合同系统</span>
+        <span class="arch-node" style="background:rgba(129,140,248,0.15);color:#818cf8;">审批流</span>
+        <span class="arch-node" style="background:rgba(129,140,248,0.15);color:#818cf8;">权限校验</span>
+        <span class="arch-node" style="background:rgba(129,140,248,0.15);color:#818cf8;">审计日志</span>
+      </div>
+      <p style="margin-top:12px;font-size:13px;color:#a1a1aa;">Agent 调用工具前自动校验权限和规则</p>
+    </div>
+
+    <h3>Progressive Disclosure 的实际运作</h3>
+
+    <p>Context Engine 不是一次性把所有上下文塞给 Agent，而是根据当前状态动态加载：</p>
+
+    <div class="code-block">
+<span class="comment"># 时刻 1：客户说"我们想了解你们的产品"</span>
+<span class="key">激活上下文：</span>
+  - Journey: <span class="str">"需求发现"</span>（trigger 匹配）
+  - Memory: 该客户的历史对话（如果有）
+  - Knowledge: 产品简介、行业案例（通用层）
+<span class="key">不加载：</span>定价规则、合同模板、实施流程（当前不相关）
+
+<span class="comment"># 时刻 2：客户说"预算大概 50 万"</span>
+<span class="key">更新 Memory：</span>budget_range = {min:40万, max:60万, confidence:0.6}
+<span class="key">新增上下文：</span>
+  - Knowledge: 50 万价格区间的产品配置、类似客户案例
+  - Rule: 该价格区间的折扣权限
+<span class="key">仍不加载：</span>100 万以上的高端产品（超出预算）
+
+<span class="comment"># 时刻 3：客户说"决策流程可能要 3 个月"</span>
+<span class="key">更新 Memory：</span>decision_cycle = "长周期"
+<span class="key">新增上下文：</span>
+  - Workflow: 长周期跟进策略（多阶段 nurturing）
+  - Knowledge: 决策周期管理最佳实践
+<span class="key">移除上下文：</span>快速成交话术（不再相关）
+    </div>
+
+    <div class="note-cyan">
+      <strong>类比：</strong>传统 CRM 像一本厚厚的百科全书，销售每次都要从头翻找。Context Engine 像一个聪明的助手，
+      根据当前对话自动翻到相关页，并在旁边贴上便签："上次这个客户关心的是价格，这次可能需要看 ROI 案例"。
+    </div>
+  </div>
+
+  <!-- 07 Journey 的生命周期 -->
+  <div class="chapter">
+    <div class="chapter-num">07 · Journey 的生命周期</div>
+    <h2>持续演进，不是一次设计</h2>
+
+    <p>Journey 和 Context Blocks 不是设计一次就不变的，而是<strong>从实践中归纳 → 在实战中验证 → 基于反馈优化</strong>的持续循环。</p>
+
+    <h3>八个阶段</h3>
+
+    <div class="op-flow">
+      <div class="op-step">
+        <div class="op-step-num" style="background:rgba(94,234,212,0.15);color:#5eead4;">1</div>
+        <div class="op-step-text"><strong>识别</strong>：从历史数据中发现高频模式</div>
+      </div>
+      <div class="op-step">
+        <div class="op-step-num" style="background:rgba(94,234,212,0.15);color:#5eead4;">2</div>
+        <div class="op-step-text"><strong>设计</strong>：定义 trigger/outcome/guardrails，配置 Context Blocks</div>
+      </div>
+      <div class="op-step">
+        <div class="op-step-num" style="background:rgba(94,234,212,0.15);color:#5eead4;">3</div>
+        <div class="op-step-text"><strong>验证</strong>：小范围试点（10-20 个案例），看成功率和异常率</div>
+      </div>
+      <div class="op-step">
+        <div class="op-step-num" style="background:rgba(94,234,212,0.15);color:#5eead4;">4</div>
+        <div class="op-step-text"><strong>推广</strong>：覆盖全部销售团队，监控执行质量</div>
+      </div>
+      <div class="op-step">
+        <div class="op-step-num" style="background:rgba(94,234,212,0.15);color:#5eead4;">5</div>
+        <div class="op-step-text"><strong>监控</strong>：实时追踪成功率、转人工率、异常模式</div>
+      </div>
+      <div class="op-step">
+        <div class="op-step-num" style="background:rgba(94,234,212,0.15);color:#5eead4;">6</div>
+        <div class="op-step-text"><strong>优化</strong>：分析失败案例，调整护栏、补充知识、改进条件</div>
+      </div>
+      <div class="op-step">
+        <div class="op-step-num" style="background:rgba(94,234,212,0.15);color:#5eead4;">7</div>
+        <div class="op-step-text"><strong>分裂/合并</strong>：业务变化导致 Journey 重组（如大客户单独拆出）</div>
+      </div>
+      <div class="op-step">
+        <div class="op-step-num" style="background:rgba(251,146,60,0.15);color:#fb923c;">8</div>
+        <div class="op-step-text"><strong>日落</strong>：低使用率/高转接率的 Journey 下线，避免冗余</div>
+      </div>
+    </div>
+
+    <h3>优化案例：报价谈判的折扣授权</h3>
+
+    <div class="note">
+      <strong>初始设计（基于传统流程）：</strong><br>
+      所有折扣都需要审批，Agent 无权直接批准。<br><br>
+
+      <strong>运营 3 个月后的数据：</strong><br>
+      • 85% 的折扣请求在 15% 以内<br>
+      • 审批周期平均 2 天，导致 18% 的客户流失<br>
+      • 销售反馈："等审批的时候客户已经签了竞品"<br><br>
+
+      <strong>优化后的 Rule Block：</strong><br>
+      <code style="color:#5eead4;">折扣 ≤15% → Agent 直接批准（记录审计日志）</code><br>
+      <code style="color:#5eead4;">15% < 折扣 ≤25% → 提交销售经理审批</code><br>
+      <code style="color:#5eead4;">折扣 >25% → 提交总监审批 + 附 ROI 论证</code><br><br>
+
+      <strong>结果：</strong><br>
+      报价响应速度从 2 天降至 2 小时，成交率提升 18%，审批工作量减少 85%
+    </div>
+
+    <h3>三类失败模式与应对</h3>
+
+    <table class="compare-table">
+      <tr>
+        <th>失败类型</th>
+        <th>典型情况</th>
+        <th>应对策略</th>
+      </tr>
+      <tr>
+        <td><strong>理解错误</strong></td>
+        <td>Agent 误判客户意图（如把"随便看看"理解为"明确采购意向"）</td>
+        <td>在 trigger 条件里加明确性校验；增加"意向确认"环节</td>
+      </tr>
+      <tr>
+        <td><strong>工具失效</strong></td>
+        <td>Agent 调用工具返回错误数据（如过期的价格）</td>
+        <td>关键工具调用后增加数据校验；高风险操作增加人工审查卡点</td>
+      </tr>
+      <tr>
+        <td><strong>边界不清</strong></td>
+        <td>客户情况在设计时没考虑到（如跨国部署）</td>
+        <td>Journey 明确"适用范围"；监控转人工原因，及时补充边界</td>
+      </tr>
+    </table>
+
+    <div class="note-cyan">
+      <strong>真实数据：</strong>"需求发现"Journey 第一个月成功率 62%，转人工率 28%。分析转人工原因：
+      45% 是需求超出产品范围，32% 是客户要求和决策人直接沟通，23% 是 Agent 理解错误。
+      优化后：成功率提升至 79%，转人工率降至 18%（且转人工的都是"应该转"的高价值客户）。
+    </div>
+  </div>
+
+  <!-- 08 组织转型 -->
+  <div class="chapter">
+    <div class="chapter-num">08 · 组织转型</div>
+    <h2>从操作者到上下文设计者</h2>
+
+    <p>Context Engine 的落地，不只是技术切换，更是<strong>组织能力的重构</strong>。销售的角色要从"操作 CRM"转向"设计和审查 Context"。</p>
+
+    <h3>三步培养路径</h3>
+
+    <div class="dual-col">
+      <div class="dual-card new">
+        <div class="dual-card-title">阶段 1：观察者（1-2 月）</div>
+        <ul>
+          <li><strong>目标：</strong>理解"什么是 Context Engine"</li>
+          <li>销售继续传统工作方式</li>
+          <li>Agent 在影子模式下运行，记录所有交互</li>
+          <li>每周 review：Agent 会怎么做？差异在哪？</li>
+          <li>识别销售个人的"隐性策略"</li>
+        </ul>
+        <div style="margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.06);font-size:12px;color:#5eead4;">
+          效果：销售不抵触，逐步理解 Agent 能力边界
+        </div>
+      </div>
+      <div class="dual-card new">
+        <div class="dual-card-title">阶段 2：协作者（2-4 月）</div>
+        <ul>
+          <li><strong>目标：</strong>人机分工协作</li>
+          <li>低价值场景交给 Agent（线索认证、跟进提醒）</li>
+          <li>高价值场景销售主导（大客户谈判）</li>
+          <li>销售审查 Agent 执行结果，标记错误</li>
+          <li>每两周 Journey 优化会：分析失败、调整护栏</li>
+        </ul>
+        <div style="margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.06);font-size:12px;color:#5eead4;">
+          效果：节省 20-30% 时间，积累审查经验
+        </div>
+      </div>
+    </div>
+
+    <div class="dual-card new" style="margin-top:16px;">
+      <div class="dual-card-title">阶段 3：设计者（4 月后）</div>
+      <ul>
+        <li><strong>目标：</strong>成为 Context 的设计者和优化者</li>
+        <li>Agent 接管 60-70% 标准场景</li>
+        <li>销售专注于：高价值客户关系、复杂场景介入、新 Journey 设计、成功率监控</li>
+        <li>Top sales 的策略被沉淀为 Context Blocks，复制给团队</li>
+      </ul>
+      <div style="margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.06);font-size:12px;color:#5eead4;">
+        效果：团队效率提升 40-60%，新人上手周期从 3 月降至 1 月
+      </div>
+    </div>
+
+    <h3>处理抵抗的三个关键</h3>
+
+    <table class="compare-table">
+      <tr>
+        <th>担心</th>
+        <th>本质</th>
+        <th>应对</th>
+      </tr>
+      <tr>
+        <td><strong>被监控</strong></td>
+        <td>担心审计日志用于考核</td>
+        <td>明确日志用于优化系统，不是监控个人；销售可随时接管 Agent</td>
+      </tr>
+      <tr>
+        <td><strong>失去自主权</strong></td>
+        <td>担心被 Agent 限制</td>
+        <td>允许销售随时接管；复杂客户可完全由人主导</td>
+      </tr>
+      <tr>
+        <td><strong>被替代</strong></td>
+        <td>担心失业</td>
+        <td>明确 Agent 替代的是"填 CRM"，不是"建立关系"；Top sales 业绩因时间释放反而提升</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- 09 ROI 与适用场景 -->
+  <div class="chapter">
+    <div class="chapter-num">09 · ROI 与适用场景</div>
+    <h2>什么时候值得做？</h2>
+
+    <h3>成本收益测算（50 人销售团队）</h3>
+
+    <table class="compare-table">
+      <tr>
+        <th>项目</th>
+        <th>金额</th>
+        <th>说明</th>
+      </tr>
+      <tr>
+        <td colspan="3" style="background:rgba(248,113,113,0.1);"><strong>成本侧</strong></td>
+      </tr>
+      <tr>
+        <td>Context Blocks 设计（一次性）</td>
+        <td>50 万</td>
+        <td>2 个 BA × 3 月 × 5 万/月 + 业务专家参与 20 万</td>
+      </tr>
+      <tr>
+        <td>系统开发与集成（一次性）</td>
+        <td>70 万</td>
+        <td>Agent 平台部署 30 万 + 工具集成 40 万</td>
+      </tr>
+      <tr>
+        <td>运营与优化（持续）</td>
+        <td>40 万/年</td>
+        <td>1 个 Journey 运营 30 万/年 + 模型调用 10 万/年</td>
+      </tr>
+      <tr>
+        <td><strong>首年总成本</strong></td>
+        <td><strong>160 万</strong></td>
+        <td>次年起 40 万/年</td>
+      </tr>
+      <tr>
+        <td colspan="3" style="background:rgba(94,234,212,0.1);"><strong>收益侧</strong></td>
+      </tr>
+      <tr>
+        <td>销售时间释放</td>
+        <td>600 万/年</td>
+        <td>50 人 × 30% 时间 × 40 万年薪</td>
+      </tr>
+      <tr>
+        <td>数据质量提升</td>
+        <td>100 万/年</td>
+        <td>Pipeline 准确度 60%→90%，减少资源错配</td>
+      </tr>
+      <tr>
+        <td>新人培养加速</td>
+        <td>60 万/年</td>
+        <td>上手周期 3 月→1 月，年招 10 人节省 2 月培养成本</td>
+      </tr>
+      <tr>
+        <td>赢单率提升</td>
+        <td>500 万/年</td>
+        <td>响应速度提升，赢单率 25%→30%，年 pipeline 1 亿</td>
+      </tr>
+      <tr>
+        <td><strong>首年总收益</strong></td>
+        <td><strong>1,260 万</strong></td>
+        <td>扣除成本后净收益 1,100 万</td>
+      </tr>
+      <tr style="background:rgba(94,234,212,0.15);">
+        <td><strong>ROI</strong></td>
+        <td><strong>688%</strong></td>
+        <td>Break-even 第 2 个月</td>
+      </tr>
+    </table>
+
+    <h3>小规模团队（10 人销售）</h3>
+
+    <div class="note">
+      成本可降至：首年 80 万（Context 设计 30 万 + 系统 30 万 + 运营 20 万），次年 20 万/年<br>
+      收益约：首年 250 万（时间释放 120 万 + 数据质量 20 万 + 新人培养 10 万 + 赢单率 100 万）<br>
+      <strong>ROI：213%</strong>，Break-even 第 4 个月
+    </div>
+
+    <h3>什么场景不适合 Context Engine？</h3>
+
+    <table class="compare-table">
+      <tr>
+        <th>场景</th>
+        <th>为什么不适合</th>
+        <th>替代方案</th>
+      </tr>
+      <tr>
+        <td><strong>高度定制化战略客户</strong></td>
+        <td>每个客户都独特，没有可复用模式</td>
+        <td>保留手工模式，Agent 只做记录和辅助分析</td>
+      </tr>
+      <tr>
+        <td><strong>强关系驱动行业</strong></td>
+        <td>成交靠私人关系，不是流程</td>
+        <td>Agent 不主导，只做提醒和材料准备</td>
+      </tr>
+      <tr>
+        <td><strong>极低频大额订单</strong></td>
+        <td>年成交 3-5 单，每单 CEO 亲自谈</td>
+        <td>不值得为此设计 Journey，用 Agent 做尽调</td>
+      </tr>
+      <tr>
+        <td><strong>高情感化场景</strong></td>
+        <td>客户决策依赖信任和安全感</td>
+        <td>Agent 只做幕后工作，客户面由人建立连接</td>
+      </tr>
+    </table>
+
+    <div class="note-cyan">
+      <strong>结论：</strong>Context Engine 适用于"有规律可循 + 高频 + 可标准化"的场景。团队规模 ≥10 人时 ROI 为正，规模越大收益越高。
+      但不是所有销售都该被 Agent 接管——高价值、高情感、高定制的部分仍需人主导。
+    </div>
+  </div>
+
+  <!-- 10 转型挑战 -->
+  <div class="chapter">
+    <div class="chapter-num">10 · 转型挑战</div>
+    <h2>不是技术挑战，是认知转变</h2>
+
+    <p>从记录系统到理解引擎，最大的挑战不是技术实现，而是<strong>组织对"什么是业务系统"的认知转变</strong>。</p>
+
+    <h3>三个关键挑战</h3>
+
+    <div class="dual-col">
+      <div class="dual-card old">
+        <div class="dual-card-title">挑战 1：从"招销售"到"招 BA + 运营"</div>
+        <ul>
+          <li>传统：销售能力 = 关系能力 + 产品知识 + 勤奋</li>
+          <li>AI Native：需要 BA 抽象业务为 Context Blocks</li>
+          <li>需要运营人员持续监控 Journey 成功率</li>
+          <li>销售角色：全能执行者 → 关系维护 + Context 审查</li>
+        </ul>
+      </div>
+      <div class="dual-card old">
+        <div class="dual-card-title">挑战 2：从"记录"到"执行"</div>
+        <ul>
+          <li>传统 CRM 是数据库（记录发生了什么）</li>
+          <li>Context Engine 是执行引擎（Agent 自主做事）</li>
+          <li>需要工具集成、Action Guard、审计日志</li>
+          <li>不是给 CRM 加 AI 插件，是底层架构重构</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="dual-card old" style="margin-top:16px;">
+      <div class="dual-card-title">挑战 3：从"看 pipeline"到"看 Journey 成功率"</div>
+      <ul>
+        <li>传统：pipeline 金额、阶段转化率、销售个人业绩</li>
+        <li>AI Native：每个 Journey 的成功率、Agent 自主解决率、异常率、转人工原因分布</li>
+        <li>度量对象从"人"变成"Journey"</li>
+        <li>管理方式从"看报表"变成"优化 Context"</li>
+      </ul>
+    </div>
+
+    <div class="note-red">
+      <strong>最大的风险：</strong>把 Context Engine 当成"新 CRM"来实施。如果只是换个系统、数据迁移、培训操作，
+      那就又回到了"操作系统"的老路。真正的转变是：<strong>让组织理解业务的方式，从"填字段"变成"设计上下文"</strong>。
+    </div>
+  </div>
+
+  <!-- 结语 -->
+  <div class="ending">
+    <h2>不是新 CRM，是新范式</h2>
+    <p>
+      传统系统的核心是"记录发生了什么"，AI Native 的核心是"理解正在发生什么"。
+      Context Engine 不是重构 CRM，而是构建一套基于"人事物"理解的上下文工程体系。
+      Journey 是 Context 的组织单元，不是流程定义。
+    </p>
+    <p>
+      这就像从"手工记账"到"财务系统"的跃迁——不是把账本电子化，而是让系统理解业务的财务语义。
+      销售的价值不会消失，但会从"操作能力"转向"上下文设计能力"。
+    </p>
+    <p style="color:#5eead4;font-weight:600;margin-top:24px;">
+      未来企业的竞争力，不在于拥有多少销售，而在于沉淀了多少可执行的业务理解。
+    </p>
+  </div>
+
+</div>
+
+</body>
+</html>
+<!-- 内容由 AI 生成，基于 Sierra Context Engineering 架构思想 -->

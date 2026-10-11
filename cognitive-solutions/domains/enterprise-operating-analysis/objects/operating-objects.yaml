@@ -1,0 +1,555 @@
+api_version: cognitive.io/v1alpha1
+kind: ObjectCatalog
+metadata:
+  id: enterprise-operating-objects
+  owner_domain: domain://enterprise-operating-analysis
+  version: 0.1.0
+spec:
+  definitions:
+  - id: enterprise
+    name: 企业
+    name_en: Enterprise
+    aggregate_role: root
+    identity:
+    - enterprise_id
+    attributes:
+    - name: enterprise_id
+      type: string
+      required: true
+      evidence_class: proposed
+    - name: name
+      type: string
+      required: true
+      evidence_class: proposed
+    review_status: candidate
+    definition_status: proposed_schema
+    concept_evidence:
+      source_ref: huasheng-h1-2026-ppt
+      pages:
+      - 4
+      excerpt: 集团合计
+      evidence_class: source-explicit
+  - id: business-group
+    name: 业务群
+    name_en: BusinessGroup
+    aggregate_role: organizational_unit
+    identity:
+    - business_group_id
+    attributes:
+    - name: business_group_id
+      type: string
+      required: true
+      evidence_class: proposed
+    - name: name
+      type: string
+      required: true
+      evidence_class: proposed
+    review_status: candidate
+    definition_status: proposed_schema
+    concept_evidence:
+      source_ref: huasheng-h1-2026-ppt
+      pages:
+      - 4
+      excerpt: BG名称、负责人、合同额（万）、收入（万）、净利润（万）
+      evidence_class: source-explicit
+  - id: business-unit
+    name: 业务单元
+    name_en: BusinessUnit
+    aggregate_role: organizational_unit
+    identity:
+    - business_unit_id
+    attributes:
+    - name: business_unit_id
+      type: string
+      required: true
+      evidence_class: proposed
+    - name: name
+      type: string
+      required: true
+      evidence_class: proposed
+    review_status: candidate
+    definition_status: proposed_schema
+    concept_evidence:
+      evidence_class: unreviewed
+      source_refs: []
+  - id: business-track
+    name: 战略赛道
+    name_en: BusinessTrack
+    aggregate_role: analytical_subject
+    identity:
+    - track_id
+    attributes:
+    - name: track_id
+      type: string
+      required: true
+      evidence_class: proposed
+    - name: name
+      type: string
+      required: true
+      evidence_class: proposed
+    review_status: candidate
+    definition_status: proposed_schema
+    concept_evidence:
+      source_ref: huasheng-h1-2026-ppt
+      pages:
+      - 13
+      excerpt: 出海业务；算力业务（含算力/AI）；国产化替代；AI业务（含国产替代/AI）
+      evidence_class: source-explicit
+  - id: customer
+    name: 客户
+    name_en: Customer
+    aggregate_role: business_subject
+    identity:
+    - customer_id
+    attributes:
+    - name: customer_id
+      type: string
+      required: true
+      evidence_class: proposed
+    - name: name
+      type: string
+      required: true
+      evidence_class: proposed
+    - name: customer_level
+      type: string
+      required: false
+      evidence_class: proposed
+    review_status: candidate
+    definition_status: proposed_schema
+    concept_evidence:
+      source_ref: huasheng-h1-2026-ppt
+      pages:
+      - 17
+      - 21
+      - 22
+      excerpt: 北京银行；香江客户；国税总局
+      evidence_class: source-explicit
+  - id: opportunity
+    name: 商机
+    name_en: Opportunity
+    aggregate_role: business_object
+    identity:
+    - opportunity_id
+    attributes:
+    - name: opportunity_id
+      type: string
+      required: true
+      evidence_class: proposed
+    - name: name
+      type: string
+      required: true
+      evidence_class: proposed
+    - name: stage
+      type: string
+      required: false
+      evidence_class: proposed
+    - name: amount
+      type: decimal
+      required: false
+      evidence_class: proposed
+    review_status: candidate
+    definition_status: proposed_schema
+    concept_evidence:
+      source_ref: huasheng-h1-2026-ppt
+      pages:
+      - 13
+      - 22
+      excerpt: Q3重大商机项目明细；后续新商机（26年Q3招标）
+      evidence_class: source-explicit
+  - id: project
+    name: 项目
+    name_en: Project
+    aggregate_role: business_object
+    identity:
+    - project_id
+    attributes:
+    - name: project_id
+      type: string
+      required: true
+      evidence_class: proposed
+    - name: name
+      type: string
+      required: true
+      evidence_class: proposed
+    - name: status
+      type: string
+      required: false
+      evidence_class: proposed
+    review_status: candidate
+    definition_status: proposed_schema
+    concept_evidence:
+      source_ref: huasheng-h1-2026-ppt
+      pages:
+      - 17
+      - 22
+      excerpt: 遗留大项目跟进；重点项目·国税项目
+      evidence_class: source-explicit
+  - id: contract
+    name: 合同
+    name_en: Contract
+    aggregate_role: business_object
+    identity:
+    - contract_id
+    attributes:
+    - name: contract_id
+      type: string
+      required: true
+      evidence_class: proposed
+    - name: amount
+      type: decimal
+      required: false
+      evidence_class: proposed
+    - name: status
+      type: string
+      required: false
+      evidence_class: proposed
+    review_status: candidate
+    definition_status: proposed_schema
+    concept_evidence:
+      source_ref: huasheng-h1-2026-ppt
+      pages:
+      - 17
+      - 21
+      excerpt: 合同总额；4个订单回款进度对比
+      evidence_class: source-explicit
+  - id: receivable
+    name: 应收账款
+    name_en: Receivable
+    aggregate_role: financial_object
+    identity:
+    - receivable_id
+    attributes:
+    - name: receivable_id
+      type: string
+      required: true
+      evidence_class: proposed
+    - name: amount
+      type: decimal
+      required: false
+      evidence_class: proposed
+    - name: due_date
+      type: date
+      required: false
+      evidence_class: proposed
+    - name: status
+      type: enum:open|due|overdue|settled
+      required: true
+      evidence_class: proposed
+    review_status: candidate
+    definition_status: proposed_schema
+    concept_evidence:
+      source_ref: huasheng-h1-2026-ppt
+      pages:
+      - 17
+      - 21
+      excerpt: 未收金额；逾期应收
+      evidence_class: source-explicit
+  - id: period
+    name: 分析期间
+    name_en: Period
+    aggregate_role: reference
+    identity:
+    - period_id
+    attributes:
+    - name: period_id
+      type: string
+      required: true
+      evidence_class: proposed
+    - name: period_type
+      type: enum:month|quarter|half_year|year
+      required: true
+      evidence_class: proposed
+    - name: starts_at
+      type: date
+      required: true
+      evidence_class: proposed
+    - name: ends_at
+      type: date
+      required: true
+      evidence_class: proposed
+    review_status: candidate
+    definition_status: proposed_schema
+    concept_evidence:
+      evidence_class: unreviewed
+      source_refs: []
+  - id: metric-definition
+    name: 指标定义
+    name_en: MetricDefinition
+    aggregate_role: definition
+    identity:
+    - metric_id
+    - version
+    attributes:
+    - name: metric_id
+      type: string
+      required: true
+      evidence_class: proposed
+    - name: version
+      type: string
+      required: true
+      evidence_class: proposed
+    - name: name
+      type: string
+      required: true
+      evidence_class: proposed
+    - name: formula
+      type: string
+      required: true
+      evidence_class: proposed
+    - name: unit
+      type: string
+      required: true
+      evidence_class: proposed
+    review_status: candidate
+    definition_status: proposed_schema
+    concept_evidence:
+      evidence_class: unreviewed
+      source_refs: []
+  - id: metric-observation
+    name: 指标事实
+    name_en: MetricObservation
+    aggregate_role: fact
+    identity:
+    - observation_id
+    attributes:
+    - name: observation_id
+      type: string
+      required: true
+      evidence_class: proposed
+    - name: value
+      type: decimal
+      required: false
+      evidence_class: proposed
+    - name: value_qualifier
+      type: enum:exact|approximate|missing|range
+      required: true
+      evidence_class: proposed
+    - name: quality_state
+      type: enum:candidate|verified|conflicted|rejected
+      required: true
+      evidence_class: proposed
+    - name: unit
+      type: string
+      required: true
+      evidence_class: proposed
+    - name: evidence_refs
+      type: list:string
+      required: true
+      evidence_class: proposed
+    review_status: candidate
+    definition_status: proposed_schema
+    concept_evidence:
+      evidence_class: unreviewed
+      source_refs: []
+  - id: risk-issue
+    name: 风险问题
+    name_en: RiskIssue
+    aggregate_role: analytical_fact
+    identity:
+    - risk_id
+    attributes:
+    - name: risk_id
+      type: string
+      required: true
+      evidence_class: proposed
+    - name: level
+      type: enum:low|medium|high|critical
+      required: true
+      evidence_class: proposed
+    - name: statement
+      type: string
+      required: true
+      evidence_class: proposed
+    - name: status
+      type: enum:open|mitigating|closed
+      required: true
+      evidence_class: proposed
+    review_status: candidate
+    definition_status: proposed_schema
+    concept_evidence:
+      evidence_class: unreviewed
+      source_refs: []
+  - id: decision
+    name: 管理决策
+    name_en: Decision
+    aggregate_role: decision
+    identity:
+    - decision_id
+    attributes:
+    - name: decision_id
+      type: string
+      required: true
+      evidence_class: proposed
+    - name: statement
+      type: string
+      required: true
+      evidence_class: proposed
+    - name: status
+      type: enum:proposed|confirmed|rejected
+      required: true
+      evidence_class: proposed
+    review_status: candidate
+    definition_status: proposed_schema
+    concept_evidence:
+      evidence_class: unreviewed
+      source_refs: []
+  - id: action-item
+    name: 行动项
+    name_en: ActionItem
+    aggregate_role: action
+    identity:
+    - action_id
+    attributes:
+    - name: action_id
+      type: string
+      required: true
+      evidence_class: proposed
+    - name: statement
+      type: string
+      required: true
+      evidence_class: proposed
+    - name: owner_ref
+      type: string
+      required: false
+      evidence_class: proposed
+    - name: status
+      type: enum:open|in_progress|closed
+      required: true
+      evidence_class: proposed
+    review_status: candidate
+    definition_status: proposed_schema
+    concept_evidence:
+      evidence_class: unreviewed
+      source_refs: []
+  - id: evidence
+    name: 证据
+    name_en: Evidence
+    aggregate_role: evidence
+    identity:
+    - evidence_id
+    attributes:
+    - name: evidence_id
+      type: string
+      required: true
+      evidence_class: proposed
+    - name: source_ref
+      type: string
+      required: true
+      evidence_class: proposed
+    - name: locator
+      type: string
+      required: true
+      evidence_class: proposed
+    - name: evidence_status
+      type: enum:observed|derived|confirmed
+      required: true
+      evidence_class: proposed
+    review_status: candidate
+    definition_status: proposed_schema
+    concept_evidence:
+      evidence_class: unreviewed
+      source_refs: []
+  - id: business-review
+    name: 经营复盘
+    name_en: BusinessReview
+    aggregate_role: root
+    identity:
+    - review_id
+    attributes:
+    - name: review_id
+      type: string
+      required: true
+      evidence_class: proposed
+    - name: title
+      type: string
+      required: true
+      evidence_class: proposed
+    - name: status
+      type: enum:draft|analyzing|reviewing|published
+      required: true
+      evidence_class: proposed
+    review_status: candidate
+    definition_status: proposed_schema
+    concept_evidence:
+      evidence_class: unreviewed
+      source_refs: []
+  - id: topic
+    name: 分析主题
+    name_en: Topic
+    aggregate_role: planning
+    identity:
+    - topic_id
+    attributes:
+    - name: topic_id
+      type: string
+      required: true
+      evidence_class: proposed
+    - name: question
+      type: string
+      required: true
+      evidence_class: proposed
+    - name: priority
+      type: integer
+      required: true
+      evidence_class: proposed
+    review_status: candidate
+    definition_status: proposed_schema
+    concept_evidence:
+      evidence_class: unreviewed
+      source_refs: []
+  - id: data-snapshot
+    name: 数据快照
+    name_en: DataSnapshot
+    aggregate_role: release
+    identity:
+    - snapshot_id
+    attributes:
+    - name: snapshot_id
+      type: string
+      required: true
+      evidence_class: proposed
+    - name: as_of
+      type: datetime
+      required: true
+      evidence_class: proposed
+    - name: source_versions
+      type: list:string
+      required: true
+      evidence_class: proposed
+    - name: content_digest
+      type: string
+      required: true
+      evidence_class: proposed
+    review_status: candidate
+    definition_status: proposed_schema
+    concept_evidence:
+      evidence_class: unreviewed
+      source_refs: []
+  - id: report-artifact
+    name: 报告产物
+    name_en: ReportArtifact
+    aggregate_role: output
+    identity:
+    - report_id
+    attributes:
+    - name: report_id
+      type: string
+      required: true
+      evidence_class: proposed
+    - name: format
+      type: enum:html|ppt|dashboard
+      required: true
+      evidence_class: proposed
+    - name: status
+      type: enum:draft|reviewed|published
+      required: true
+      evidence_class: proposed
+    - name: content_ref
+      type: string
+      required: true
+      evidence_class: proposed
+    review_status: candidate
+    definition_status: proposed_schema
+    concept_evidence:
+      evidence_class: unreviewed
+      source_refs: []

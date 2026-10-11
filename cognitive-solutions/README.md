@@ -2,14 +2,14 @@
 
 `cognitive-solutions` 是 Cognitive 平台的声明式领域与行业解决方案内容库。
 
-它与 `cognitive-ontology`、`cognitive-backend`、`cognitive-app` 平级，但不承载运行时代码：
+它与 `ontology`、根 Go 服务模块、`web` 平级，但不承载运行时代码：
 
 | 工程 | 职责 |
 |---|---|
 | `cognitive-solutions` | 领域发布、解决方案声明、依赖锁、流水线/映射/UI 配置与验收样例 |
-| `cognitive-ontology` | Domain DSL、SemanticContract、Solution Manifest 的校验与快照编译 |
-| `cognitive-backend` | 扫描目录、解析依赖、环境激活、运行时快照与审计 API |
-| `cognitive-app` | 解决方案目录、依赖影响、启用/升级/回退的管理界面 |
+| `ontology` | Domain DSL、SemanticContract、Solution Manifest 的校验与快照编译 |
+| `foundry` / `aip` / `cmd/cognitive` | 扫描目录、解析依赖、环境激活、运行时快照与审计 API |
+| `web` | 解决方案目录、依赖影响、启用/升级/回退的管理界面 |
 
 ## 为什么独立
 
@@ -86,8 +86,8 @@ Phase 1 只支持本地只读 roots：
 | 旧位置 | 处理 |
 |---|---|
 | `cognitive-document/50-model-packs/` | 设计样例迁入本仓；文档仓仅保留设计说明和迁移索引 |
-| `cognitive-backend/model_packs/` | 内容迁出；后端保留 catalog/activation 运行时代码 |
-| `cognitive-backend/skill_packs/` | Skill 可继续独立扫描；被解决方案引用时只写 Skill ID 与版本约束 |
+| `model_packs/` | 内容迁出；后端保留 catalog/activation 运行时代码 |
+| `skill_packs/` | Skill 可继续独立扫描；被解决方案引用时只写 Skill ID 与版本约束 |
 | `cognitive-ontology/modelpack/` | 重构为通用声明校验、领域编译和快照构建，不保存方案内容 |
 | `cognitive-ontology/testdata/model_packs/` | 仅保留加载器测试夹具 |
 

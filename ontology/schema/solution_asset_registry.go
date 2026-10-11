@@ -185,3 +185,29 @@ func deliveryManifestMetaDef() MetaModelDef {
 		{Field: "resource_refs", Target: "resource_binding", Cardinality: "N:M", Description: "交付资源"},
 	}, []string{"DeliveryManifest 不重新定义语义，只固定发布版本和交付边界"})
 }
+
+// evaluationSuiteMetaDef EvaluationSuite 元模型的自描述 — 治理类。
+// 定义发布前必须通过的验收契约，被 Journey/方案资产的 evaluation_contract 引用。
+func evaluationSuiteMetaDef() MetaModelDef {
+	return MetaModelDef{
+		Name:        "evaluation_suite",
+		Alias:       "评测套件",
+		Description: "定义发布前必须通过的验收契约 — 数据集、案例、指标与阈值",
+		Category:    MetaCategoryGovernance,
+		Fields: []MetaFieldDef{
+			{Name: "id", Alias: "标识", Type: "string", Required: true, Description: "评测套件唯一标识"},
+			{Name: "dataset_refs", Alias: "数据集引用", Type: "array", Required: false, Description: "评测数据集"},
+			{Name: "eval_cases", Alias: "评测案例", Type: "array", Required: true, Description: "回放案例（given/expect）"},
+			{Name: "metrics", Alias: "指标", Type: "array", Required: false, Description: "评测指标"},
+			{Name: "pass_thresholds", Alias: "通过阈值", Type: "array", Required: false, Description: "指标与最低通过值"},
+			{Name: "replay_policy", Alias: "回放策略", Type: "string", Required: false, Description: "重放策略"},
+		},
+		References: []MetaRefDef{
+			{Field: "suite_refs", Target: "evaluation_suite", Cardinality: "N:M", Description: "Journey 的 evaluation_contract 引用评测套件"},
+		},
+		Constraints: []string{
+			"案例与阈值是验收判据，不得当作业务指标口径",
+			"Journey 的 suite_refs 必须闭合到已声明的评测套件",
+		},
+	}
+}

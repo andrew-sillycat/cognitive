@@ -1,0 +1,138 @@
+{
+  "canvas": {
+    "width": 1210,
+    "height": 1138,
+    "fps": 20,
+    "frames": 41
+  },
+  "signature": "@笨猫",
+  "title": {
+    "prefix": "本体不是数据库",
+    "highlight": "混合推理与语义驱动",
+    "subtitle": "确定性推理下沉 TBox，概率性推理交给 Agent"
+  },
+  "input_title": "触发来源",
+  "inputs": [
+    {
+      "label": "CEP 事件",
+      "icon": "scan",
+      "color": "#ff7ab6"
+    },
+    {
+      "label": "用户意图",
+      "icon": "file",
+      "color": "#7ee3d6"
+    },
+    {
+      "label": "状态跃迁",
+      "icon": "hash",
+      "color": "#f4b64e"
+    },
+    {
+      "label": "定时任务",
+      "icon": "file",
+      "color": "#7ee3d6"
+    }
+  ],
+  "core": {
+    "title": "混合推理链",
+    "subtitle": "(Deductive by Ontology + Inductive by Agent)",
+    "cards": [
+      {
+        "title": "本体演绎",
+        "body": "传递性穿透\n属性派生\n分类推理",
+        "icon": "db"
+      },
+      {
+        "title": "子图投影",
+        "body": "本体视图裁剪\n省Token防幻觉",
+        "icon": "scan"
+      },
+      {
+        "title": "Agent 归纳",
+        "body": "创造性决策\n不确定性判断",
+        "icon": "shield"
+      }
+    ]
+  },
+  "decision": {
+    "title": "需干预?",
+    "body": "Agent 概率判断\n本体无法替代"
+  },
+  "output": {
+    "label": "流程本体驱动",
+    "icon": "package"
+  },
+  "loop_label": "修改流程只需改 TBox，Agent 自动按新流程执行",
+  "retry_label": "无需干预 / 证据不足",
+  "left_panel": {
+    "title": "TBox 内建推理",
+    "badge": "确定性",
+    "cards": [
+      {
+        "title": "传递性",
+        "body": "subsidiary_of*\n股权自动穿透",
+        "icon": "db"
+      },
+      {
+        "title": "属性派生",
+        "body": "is_overdue\nLogic 投影计算",
+        "icon": "hash"
+      },
+      {
+        "title": "分类推理",
+        "body": "HighRiskProject\nOWL 自动归类",
+        "icon": "shield"
+      }
+    ]
+  },
+  "center_panel": {
+    "title": "语义事件流",
+    "subtitle": "(CEP + Event Ontology 主动唤醒)",
+    "footer": "从轮询到订阅",
+    "cards": [
+      {
+        "title": "原子事件",
+        "body": "BudgetOverrun\nManagerResigned",
+        "icon": "file"
+      },
+      {
+        "title": "CEP 匹配",
+        "body": "3天内3次\n时序模式",
+        "icon": "scan"
+      },
+      {
+        "title": "复合事件",
+        "body": "RiskEscalation\n携带子图",
+        "icon": "hash"
+      },
+      {
+        "title": "Agent 订阅",
+        "body": "事件唤醒\n秒级响应",
+        "icon": "shield"
+      }
+    ]
+  },
+  "right_panel": {
+    "title": "流程本体",
+    "incoming_label": "查询流程定义",
+    "return_label": "配置化驱动",
+    "cards": [
+      {
+        "title": "流程建模",
+        "body": "BPMN 本体\nApprovalTask",
+        "icon": "package"
+      },
+      {
+        "title": "语义执行",
+        "body": "查 TBox 编排\n代码零改动",
+        "icon": "file"
+      },
+      {
+        "title": "流程溯源",
+        "body": "流程版本\n可追溯",
+        "icon": "db"
+      }
+    ]
+  }
+}

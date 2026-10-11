@@ -141,10 +141,14 @@ type LogicDefRow struct {
 	Expression     string
 	AppliesTo      string
 	OnConflict     string
+	Governs        []string
+	EffectiveFrom  string
+	EffectiveUntil string
+	ApproverRole   string
 }
 
 func (s *SchemaStore) ListLogic(ctx context.Context) ([]*LogicDefRow, error) {
-	rows, err := s.db.QueryContext(ctx, "SELECT id,name,COALESCE(intent,''),logic_type,COALESCE(resolution_kind,'reasoning'),COALESCE(supply_kind,'declared'),COALESCE(expression,''),applies_to,COALESCE(on_conflict,'') FROM logic_def")
+	rows, err := s.db.QueryContext(ctx, "SELECT id,name,COALESCE(intent,''),logic_type,COALESCE(resolution_kind,'reasoning'),COALESCE(supply_kind,'declared'),COALESCE(expression,''),applies_to,COALESCE(on_conflict,''),COALESCE(governs_json,JSON_ARRAY()),COALESCE(effective_from,''),COALESCE(effective_until,''),COALESCE(approver_role,'') FROM logic_def")
 	if err != nil {
 		return nil, err
 	}
@@ -152,7 +156,9 @@ func (s *SchemaStore) ListLogic(ctx context.Context) ([]*LogicDefRow, error) {
 	var result []*LogicDefRow
 	for rows.Next() {
 		var r LogicDefRow
-		rows.Scan(&r.ID, &r.Name, &r.Intent, &r.LogicType, &r.ResolutionKind, &r.SupplyKind, &r.Expression, &r.AppliesTo, &r.OnConflict)
+		var governs []byte
+		rows.Scan(&r.ID, &r.Name, &r.Intent, &r.LogicType, &r.ResolutionKind, &r.SupplyKind, &r.Expression, &r.AppliesTo, &r.OnConflict, &governs, &r.EffectiveFrom, &r.EffectiveUntil, &r.ApproverRole)
+		_ = json.Unmarshal(governs, &r.Governs)
 		result = append(result, &r)
 	}
 	return result, nil

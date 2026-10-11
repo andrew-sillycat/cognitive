@@ -226,7 +226,7 @@ func logicMetaDef() MetaModelDef {
 			{Name: "version", Alias: "版本", Type: "string", Required: false, Description: "Logic 实现版本"},
 			{Name: "status", Alias: "状态", Type: "string", Required: false, Description: "Logic 资产治理状态"},
 			{Name: "intent", Alias: "判断意图", Type: "string", Required: true, Description: "自然语言判断意图 — 一等真相"},
-			{Name: "logic_type", Alias: "事理类型", Type: "enum", Required: true, Description: "事理的分类", EnumValues: []string{"validation", "calculation", "inference", "risk", "trigger"}},
+			{Name: "logic_type", Alias: "事理类型", Type: "enum", Required: true, Description: "事理的分类;calculation 已弃用,纯计算归 FunctionSpec", EnumValues: []string{"validation", "inference", "risk", "trigger", "constraint", "calculation"}},
 			{Name: "supply", Alias: "来历轴", Type: "object", Required: true, Description: "事理知识由谁供给: declared/expert/learned/sourced"},
 			{Name: "resolution", Alias: "裁决方式", Type: "object", Required: true, Description: "如何做出判断: reasoning(基线)/deterministic(结晶)/hybrid/model/orchestrated"},
 			{Name: "implementation", Alias: "实现形态", Type: "string", Required: false, Description: "expression/decision_table/pipeline/sort 等运行实现"},
@@ -235,7 +235,12 @@ func logicMetaDef() MetaModelDef {
 			{Name: "output", Alias: "函数输出", Type: "object", Required: false, Description: "类型化 Logic Function 返回契约"},
 			{Name: "model_ref", Alias: "模型引用", Type: "string", Required: false, Description: "resolution=model 时引用的 ModelVersionDef", RefTarget: "model_version"},
 			{Name: "workflow_ref", Alias: "工作流引用", Type: "string", Required: false, Description: "resolution=orchestrated 时引用的运行时 Workflow"},
-			{Name: "applies_to", Alias: "作用实体", Type: "string", Required: true, Description: "该事理作用于哪个实体类型", RefTarget: "entity_type"},
+			{Name: "applies_to", Alias: "作用实体", Type: "string", Required: true, Description: "该事理作用于哪个实体类型;constraint 可空", RefTarget: "entity_type"},
+			{Name: "governs", Alias: "治理目标", Type: "array", Required: false, Description: "受本条约束的 Action/Journey ID"},
+			{Name: "strength", Alias: "约束强度", Type: "enum", Required: false, Description: "hard/firm/soft/advisory", EnumValues: []string{"hard", "firm", "soft", "advisory"}},
+			{Name: "effective_from", Alias: "生效起点", Type: "string", Required: false, Description: "ISO 8601 生效时点"},
+			{Name: "effective_until", Alias: "失效时点", Type: "string", Required: false, Description: "ISO 8601 失效时点"},
+			{Name: "approver_role", Alias: "审批角色", Type: "string", Required: false, Description: "strength=firm 时可审批覆盖本条的角色"},
 			{Name: "trigger_on", Alias: "触发条件", Type: "string", Required: false, Description: "何时触发该事理评估"},
 			{Name: "action_ref", Alias: "行动引用", Type: "string", Required: false, Description: "裁决后触发的行动", RefTarget: "action"},
 		},
@@ -249,6 +254,8 @@ func logicMetaDef() MetaModelDef {
 			"resolution.kind=deterministic 时 expression 必须有值",
 			"resolution.kind=model 时 model_ref 必须有值",
 			"supply.kind=expert 时 descriptor 应包含专家归属信息",
+			"logic_type=constraint 承载治理约束(原 Policy 条款),须有 applies_to、scope 或 governs 之一",
+			"governs 必须闭合到已声明的 Action 或 Journey",
 		},
 	}
 }
@@ -257,8 +264,8 @@ func logicMetaDef() MetaModelDef {
 func policyMetaDef() MetaModelDef {
 	return MetaModelDef{
 		Name:        "policy",
-		Alias:       "策略",
-		Description: "约束 Logic、Action 与发布消费边界的治理规则集合",
+		Alias:       "策略包",
+		Description: "治理 Logic 的发布分组 — 不是语义原语,约束条款本身是 constraint 类 Logic",
 		Category:    MetaCategoryGovernance,
 		Fields: []MetaFieldDef{
 			{Name: "id", Alias: "标识", Type: "string", Required: true, Description: "Policy 唯一 ID"},
@@ -266,11 +273,15 @@ func policyMetaDef() MetaModelDef {
 			{Name: "version", Alias: "版本", Type: "string", Required: false, Description: "Policy 版本"},
 			{Name: "status", Alias: "状态", Type: "string", Required: false, Description: "Policy 资产治理状态"},
 			{Name: "domain", Alias: "所属领域", Type: "string", Required: false, Description: "Policy 的领域语义所有权"},
-			{Name: "rules", Alias: "约束条款", Type: "array", Required: true, Description: "可审计的治理约束"},
+			{Name: "logic_refs", Alias: "成员事理", Type: "array", Required: true, Description: "包内治理 Logic 的 ID", RefTarget: "logic"},
+		},
+		References: []MetaRefDef{
+			{Field: "logic_refs", Target: "logic", Cardinality: "N:M", Description: "策略包按发布需要分组治理 Logic"},
 		},
 		Constraints: []string{
-			"id、name 和至少一条 rules 必填",
-			"Policy 只表达治理约束，不替代可执行 Logic 或 Action",
+			"id、name 和至少一条 logic_refs 必填",
+			"logic_refs 必须闭合到已声明的 Logic",
+			"PolicyPack 不承载语义,只做命名、版本和成员清单",
 		},
 	}
 }

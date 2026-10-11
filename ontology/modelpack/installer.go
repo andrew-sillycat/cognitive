@@ -257,17 +257,17 @@ func writeRelations(ctx context.Context, tx *sql.Tx, d dialect, m *schema.Ontolo
 
 func writeLogic(ctx context.Context, tx *sql.Tx, d dialect, m *schema.OntologyModel, version string) error {
 	upsert := upsertClause(d, "id",
-		[]string{"name", "description", "intent", "logic_type", "resolution_kind", "supply_kind", "supply_descriptor", "expression", "model_ref", "workflow_ref", "applies_to", "trigger_on", "on_conflict", "schema_version"})
+		[]string{"name", "description", "intent", "logic_type", "resolution_kind", "supply_kind", "supply_descriptor", "expression", "model_ref", "workflow_ref", "applies_to", "trigger_on", "on_conflict", "priority", "strength", "scope_json", "reads_json", "writes_json", "condition_json", "evidence_json", "trace_json", "governs_json", "effective_from", "effective_until", "approver_role", "schema_version"})
 	for _, l := range m.Logic {
 		_, err := tx.ExecContext(ctx,
-			`INSERT INTO logic_def (id, name, description, intent, logic_type, resolution_kind, supply_kind, supply_descriptor, expression, model_ref, workflow_ref, applies_to, trigger_on, on_conflict, schema_version)
-			 VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) `+upsert,
+			`INSERT INTO logic_def (id, name, description, intent, logic_type, resolution_kind, supply_kind, supply_descriptor, expression, model_ref, workflow_ref, applies_to, trigger_on, on_conflict, priority, strength, scope_json, reads_json, writes_json, condition_json, evidence_json, trace_json, governs_json, effective_from, effective_until, approver_role, schema_version)
+			 VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?) `+upsert,
 			l.ID, l.Name, l.Description, l.Intent, l.LogicType,
 			defaultStr(l.Resolution.Kind, schema.ResolutionReasoning),
 			l.Supply.Kind, mustJSON(l.Supply.Descriptor),
 			l.Expression, l.ModelRef, l.WorkflowRef,
 			l.AppliesTo, defaultStr(l.TriggerOn, "on_write"),
-			l.OnConflict, version,
+			l.OnConflict, l.Priority, l.Strength, mustJSON(l.Scope), mustJSON(l.Reads), mustJSON(l.Writes), mustJSON(l.Condition), mustJSON(l.Evidence), mustJSON(l.Trace), mustJSON(l.Governs), l.EffectiveFrom, l.EffectiveUntil, l.ApproverRole, version,
 		)
 		if err != nil {
 			return fmt.Errorf("logic %s: %w", l.ID, err)

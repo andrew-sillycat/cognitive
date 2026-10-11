@@ -51,7 +51,7 @@ def validate_manifest_shape(path, manifest)
 end
 
 def validate_local_paths(solution_dir, manifest)
-  path_groups = %w[procedures orchestrations pipelines mappings policies views tool_contracts]
+  path_groups = %w[procedures orchestrations pipelines mappings policies views journeys context_blocks datasets evidence data_sources tool_contracts]
   components = manifest.dig("spec", "components") || {}
   paths = path_groups.flat_map { |group| components[group] || [] }
   paths.concat(manifest.dig("spec", "activation", "health_checks") || [])

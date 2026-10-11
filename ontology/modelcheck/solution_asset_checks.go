@@ -175,6 +175,28 @@ func checkJourneys(m *schema.OntologyModel, r *ModelValidationReport) {
 		} else if _, ok := m.EntityTypes[tracked]; !ok {
 			r.add(SeverityError, "journey.tracked_object_dangling", loc, "tracked object type %q is not declared", tracked)
 		}
+		stageIDs := make(map[string]struct{}, len(journey.Stages))
+		for _, stage := range journey.Stages {
+			stageIDs[stage.ID] = struct{}{}
+		}
+		timeoutIDs := make(map[string]struct{}, len(journey.Timeouts))
+		for _, timeout := range journey.Timeouts {
+			timeoutIDs[timeout.ID] = struct{}{}
+		}
+		for bi, branch := range journey.Branches {
+			branchLoc := fmt.Sprintf("%s.branches[%d]", loc, bi)
+			for _, stageRef := range branch.Stages {
+				if _, ok := stageIDs[stageRef]; !ok {
+					r.add(SeverityError, "journey.branch_stage_dangling", branchLoc, "branch stage %q is not declared", stageRef)
+				}
+			}
+		}
+		for ti, timeout := range journey.Timeouts {
+			timeoutLoc := fmt.Sprintf("%s.timeouts[%d]", loc, ti)
+			if _, ok := stageIDs[timeout.Stage]; !ok {
+				r.add(SeverityError, "journey.timeout_stage_dangling", timeoutLoc, "timeout stage %q is not declared", timeout.Stage)
+			}
+		}
 		if journey.MemoryContract != nil {
 			for j, write := range journey.MemoryContract.Writes {
 				writeLoc := fmt.Sprintf("%s.memory_contract.writes[%d]", loc, j)
@@ -197,10 +219,40 @@ func checkJourneys(m *schema.OntologyModel, r *ModelValidationReport) {
 				}
 			}
 		}
+		if journey.GuardContract != nil {
+			guard := journey.GuardContract
+			for _, check := range guard.Checks {
+				if !validGuardCheck(check) {
+					r.add(SeverityError, "journey.guard_check_unknown", loc, "guard check %q is not one of %s", check, strings.Join(schema.JourneyGuardCheckNames, "/"))
+				}
+			}
+		}
 		if journey.EvaluationContract != nil {
 			for _, suiteRef := range journey.EvaluationContract.SuiteRefs {
 				if !suiteDeclared(m.EvaluationSuites, suiteRef) {
 					r.add(SeverityError, "journey.evaluation_suite_dangling", loc, "evaluation suite %q is not declared", suiteRef)
+				}
+			}
+		}
+		if journey.ActionContract != nil {
+			for _, actionRef := range journey.ActionContract.AllowedActionRefs {
+				if _, ok := actionIDs[actionRef]; !ok {
+					r.add(SeverityError, "journey.allowed_action_dangling", loc, "allowed action %q is not declared", actionRef)
+				}
+			}
+			stageIDs := map[string]struct{}{}
+			for _, stage := range journey.Stages {
+				stageIDs[stage.ID] = struct{}{}
+			}
+			for j, constraint := range journey.ActionContract.StageConstraints {
+				constraintLoc := fmt.Sprintf("%s.action_contract.stage_constraints[%d]", loc, j)
+				if _, ok := stageIDs[constraint.Stage]; !ok {
+					r.add(SeverityError, "journey.stage_constraint_stage_dangling", constraintLoc, "stage %q is not declared", constraint.Stage)
+				}
+				for _, actionRef := range constraint.ActionRefs {
+					if _, ok := actionIDs[actionRef]; !ok {
+						r.add(SeverityError, "journey.allowed_action_dangling", constraintLoc, "allowed action %q is not declared", actionRef)
+					}
 				}
 			}
 		}
@@ -221,10 +273,22 @@ func checkJourneys(m *schema.OntologyModel, r *ModelValidationReport) {
 					r.add(SeverityError, "journey.event_dangling", stageLoc, "event %q is not declared", eventRef)
 				}
 			}
+			for _, nextStage := range stage.NextStages {
+				if _, ok := stageIDs[nextStage]; !ok {
+					r.add(SeverityError, "journey.next_stage_dangling", stageLoc, "next stage %q is not declared", nextStage)
+				}
+			}
+			if stage.WaitFor != nil && stage.WaitFor.TimeoutRef != "" {
+				if _, ok := timeoutIDs[stage.WaitFor.TimeoutRef]; !ok {
+					r.add(SeverityError, "journey.wait_timeout_dangling", stageLoc, "wait timeout %q is not declared", stage.WaitFor.TimeoutRef)
+				}
+			}
 			for ti, transition := range stage.Transitions {
 				transitionLoc := fmt.Sprintf("%s.transitions[%d]", stageLoc, ti)
 				if strings.TrimSpace(transition.NextStage) == "" {
 					r.add(SeverityError, "journey.transition_target_missing", transitionLoc, "next_stage is required")
+				} else if _, ok := stageIDs[transition.NextStage]; !ok {
+					r.add(SeverityError, "journey.transition_stage_dangling", transitionLoc, "transition stage %q is not declared", transition.NextStage)
 				}
 				if transition.EventRef != "" {
 					if _, ok := eventIDs[transition.EventRef]; !ok {
@@ -239,6 +303,24 @@ func checkJourneys(m *schema.OntologyModel, r *ModelValidationReport) {
 func logicDeclared(items []schema.LogicDef, id string) bool {
 	for _, item := range items {
 		if item.ID == id {
+			return true
+		}
+	}
+	return false
+}
+
+func suiteDeclared(items []schema.EvaluationSuite, id string) bool {
+	for _, item := range items {
+		if item.ID == id {
+			return true
+		}
+	}
+	return false
+}
+
+func validGuardCheck(check string) bool {
+	for _, name := range schema.JourneyGuardCheckNames {
+		if name == check {
 			return true
 		}
 	}

@@ -1,6 +1,10 @@
 package loader
 
-import "testing"
+import (
+	"testing"
+
+	"dintal.io/ontology/schema"
+)
 
 func TestParseFinalSolutionAssetsAndJourneyContract(t *testing.T) {
 	model, err := Parse([]byte(`
@@ -95,5 +99,165 @@ delivery_manifests:
 	}
 	if len(model.ResourceBindings) != 1 || len(model.HarnessBindings) != 1 || len(model.DeliveryManifests) != 1 {
 		t.Fatalf("delivery contracts not parsed: resources=%d harnesses=%d manifests=%d", len(model.ResourceBindings), len(model.HarnessBindings), len(model.DeliveryManifests))
+	}
+}
+
+func TestParseEvaluationSuiteAndJourneyReference(t *testing.T) {
+	model, err := Parse([]byte(`
+version: "1"
+domain: "test"
+entity_types:
+  Contract:
+    identity_fields: [id]
+    properties:
+      id: {type: string}
+evaluation_suites:
+  - id: review_acceptance
+    dataset_refs: [golden_contracts]
+    eval_cases:
+      - id: case_1
+        given: ["合同金额 > 100万"]
+        expect: ["触发评审"]
+    pass_thresholds:
+      - metric: accuracy
+        operator: ">="
+        value: 0.9
+journeys:
+  - id: contract_review
+    subject_type: Contract
+    tracked_object_type: Contract
+    stages:
+      - id: review
+    evaluation_contract:
+      suite_refs: [review_acceptance]
+`))
+	if err != nil {
+		t.Fatalf("Parse: %v", err)
+	}
+	if len(model.EvaluationSuites) != 1 {
+		t.Fatalf("evaluation suites not parsed: %+v", model.EvaluationSuites)
+	}
+	suite := model.EvaluationSuites[0]
+	if suite.ID != "review_acceptance" || len(suite.EvalCases) != 1 || len(suite.PassThresholds) != 1 {
+		t.Fatalf("suite content wrong: %+v", suite)
+	}
+	if suite.PassThresholds[0].Metric != "accuracy" || suite.PassThresholds[0].Value != 0.9 {
+		t.Fatalf("threshold wrong: %+v", suite.PassThresholds[0])
+	}
+}
+
+func TestCheckSolutionAssetRefsRejectsDanglingJourneySuite(t *testing.T) {
+	m := &schema.OntologyModel{
+		Version: "1",
+		Domain:  "test",
+		EntityTypes: map[string]schema.EntityTypeDef{
+			"Contract": {IdentityFields: []string{"id"}, Properties: map[string]schema.PropertyDef{"id": {Type: "string"}}},
+		},
+		Journeys: []schema.JourneyDef{{
+			ID:                "review",
+			TrackedObjectType: "Contract",
+			Stages:            []schema.JourneyStageDef{{ID: "s1", Name: "受理"}},
+			EvaluationContract: &schema.JourneyEvaluationContract{
+				SuiteRefs: []string{"missing_suite"},
+			},
+		}},
+	}
+	if err := checkSolutionAssetRefs(m); err == nil {
+		t.Fatal("expected dangling journey evaluation suite to be rejected")
+	}
+
+	m.EvaluationSuites = []schema.EvaluationSuite{{DefinitionEnvelope: schema.DefinitionEnvelope{ID: "missing_suite"}}}
+	if err := checkSolutionAssetRefs(m); err != nil {
+		t.Fatalf("declared suite should pass: %v", err)
+	}
+}
+
+func TestCheckSolutionAssetRefsRejectsJourneyActionContractGaps(t *testing.T) {
+	m := &schema.OntologyModel{
+		Version: "1",
+		Domain:  "test",
+		EntityTypes: map[string]schema.EntityTypeDef{
+			"Contract": {IdentityFields: []string{"id"}, Properties: map[string]schema.PropertyDef{"id": {Type: "string"}}},
+		},
+		Journeys: []schema.JourneyDef{{
+			ID:                "review",
+			TrackedObjectType: "Contract",
+			Stages:            []schema.JourneyStageDef{{ID: "s1", Name: "受理"}},
+			ActionContract: &schema.JourneyActionContract{
+				AllowedActionRefs: []string{"missing_action"},
+				StageConstraints: []schema.StageActionConstraint{
+					{Stage: "s1", ActionRefs: []string{"missing_action"}},
+				},
+			},
+		}},
+	}
+	if err := checkSolutionAssetRefs(m); err == nil {
+		t.Fatal("expected dangling allowed action to be rejected by pack gate")
+	}
+
+	m.Actions = []schema.ActionDef{{ID: "missing_action", TargetEntity: "Contract"}}
+	if err := checkSolutionAssetRefs(m); err != nil {
+		t.Fatalf("declared action should pass: %v", err)
+	}
+
+	m.Journeys[0].ActionContract.StageConstraints[0].Stage = "missing_stage"
+	if err := checkSolutionAssetRefs(m); err == nil {
+		t.Fatal("expected dangling stage constraint to be rejected by pack gate")
+	}
+}
+
+func TestParseNormalizesJourneyGuardChecksToBooleans(t *testing.T) {
+	model, err := Parse([]byte(`
+version: "1"
+domain: "test"
+entity_types:
+  Contract:
+    identity_fields: [id]
+    properties:
+      id: {type: string}
+journeys:
+  - id: review
+    tracked_object_type: Contract
+    stages:
+      - id: s1
+    guard_contract:
+      checks: [identity, evidence, freshness]
+      fail_closed: true
+`))
+	if err != nil {
+		t.Fatalf("Parse: %v", err)
+	}
+	guard := model.Journeys[0].GuardContract
+	if guard == nil || !guard.IdentityCheck || !guard.EvidenceCheck || !guard.FreshnessCheck || !guard.FailClosed {
+		t.Fatalf("guard checks not normalized: %+v", guard)
+	}
+	if guard.PermissionCheck || guard.LogicCheck || guard.StateCheck || guard.ApprovalCheck || guard.IdempotencyCheck {
+		t.Fatalf("unrelated checks should stay off: %+v", guard)
+	}
+}
+
+func TestCheckSolutionAssetRefsRejectsJourneyInternalGaps(t *testing.T) {
+	m := &schema.OntologyModel{
+		Version: "1",
+		Domain:  "test",
+		EntityTypes: map[string]schema.EntityTypeDef{
+			"Contract": {IdentityFields: []string{"id"}, Properties: map[string]schema.PropertyDef{"id": {Type: "string"}}},
+		},
+		Journeys: []schema.JourneyDef{{
+			ID:                "review",
+			TrackedObjectType: "Contract",
+			Stages: []schema.JourneyStageDef{
+				{ID: "s1", Name: "受理", Transitions: []schema.JourneyTransition{{NextStage: "missing"}}},
+			},
+			Branches: []schema.JourneyBranchDef{
+				{ID: "b1", Name: "b", Stages: []string{"missing_stage"}},
+			},
+			Timeouts: []schema.JourneyTimeout{
+				{ID: "t1", Stage: "missing_stage", Duration: "P2D", Action: "escalate"},
+			},
+		}},
+	}
+	if err := checkSolutionAssetRefs(m); err == nil {
+		t.Fatal("expected journey internal gaps to be rejected by pack gate")
 	}
 }

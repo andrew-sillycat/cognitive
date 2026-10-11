@@ -29,7 +29,7 @@ func ValidateMapping(ename string, et *schema.EntityTypeDef, binding *schema.Sou
 	return r
 }
 
-func checkEntities(m *schema.OntologyModel, logicIDs map[string]struct{}, r *ModelValidationReport) {
+func checkEntities(m *schema.OntologyModel, logicIDs, functionIDs map[string]struct{}, r *ModelValidationReport) {
 	for ename, source := range m.EntityTypes {
 		et := source
 		if err := et.NormalizeObjectFeatures(); err != nil {
@@ -43,7 +43,7 @@ func checkEntities(m *schema.OntologyModel, logicIDs map[string]struct{}, r *Mod
 			mappingKeys[bs.Key] = bs
 		}
 
-		checkPropertySupply(ename, &et, logicIDs, mappingKeys, r)
+		checkPropertySupply(ename, &et, logicIDs, functionIDs, mappingKeys, r)
 		checkPropertyScope(ename, &et, r)
 		checkPropertyAssetSet(ename, &et, r)
 		checkPropertySchedule(ename, &et, r)
@@ -75,22 +75,33 @@ func checkCognitiveDomain(ename string, et *schema.EntityTypeDef, r *ModelValida
 }
 
 // checkPropertySupply 校验属性来历轴闭合：
-//   - derived → descriptor.logic_ref 必须命中已声明 logic
+//   - derived → descriptor.function_ref 必须命中已声明 FunctionSpec
+//   - 旧包的 descriptor.logic_ref 保留兼容，并提示迁移
 //   - sourced → descriptor.source_ref 必须命中本实体某 bound_source
 //   - relational → descriptor.relates_to 应非空
 //   - stateful → descriptor.state_machine_ref 应非空
-func checkPropertySupply(ename string, et *schema.EntityTypeDef, logicIDs map[string]struct{}, mappingKeys map[string]schema.SourceMappingDef, r *ModelValidationReport) {
+func checkPropertySupply(ename string, et *schema.EntityTypeDef, logicIDs, functionIDs map[string]struct{}, mappingKeys map[string]schema.SourceMappingDef, r *ModelValidationReport) {
 	for pname, pd := range et.Properties {
 		loc := fmt.Sprintf("entity.%s.property.%s", ename, pname)
 		switch pd.Supply.Kind {
 		case "", schema.SupplyDeclared, schema.SupplyNone:
 			// declared 无需上游；none 是已知缺口，不报。
 		case schema.SupplyDerived:
-			ref := pd.Supply.Descriptor["logic_ref"]
-			if ref == "" {
-				r.add(SeverityWarning, "property.derived_no_logic_ref", loc, "supply=derived but descriptor.logic_ref is empty")
-			} else if _, ok := logicIDs[ref]; !ok {
-				r.add(SeverityError, "property.derived_logic_dangling", loc, "supply=derived logic_ref %q is not a declared logic", ref)
+			functionRef := pd.Supply.Descriptor["function_ref"]
+			legacyLogicRef := pd.Supply.Descriptor["logic_ref"]
+			switch {
+			case functionRef != "":
+				if _, ok := functionIDs[functionRef]; !ok {
+					r.add(SeverityError, "property.derived_function_dangling", loc, "supply=derived function_ref %q is not a declared FunctionSpec", functionRef)
+				}
+			case legacyLogicRef != "":
+				if _, ok := logicIDs[legacyLogicRef]; !ok {
+					r.add(SeverityError, "property.derived_logic_dangling", loc, "legacy supply=derived logic_ref %q is not a declared logic", legacyLogicRef)
+				} else {
+					r.add(SeverityWarning, "property.derived_logic_ref_deprecated", loc, "supply=derived logic_ref is deprecated; use function_ref")
+				}
+			default:
+				r.add(SeverityWarning, "property.derived_no_function_ref", loc, "supply=derived but descriptor.function_ref is empty")
 			}
 		case schema.SupplySourced:
 			ref := pd.Supply.Descriptor["source_ref"]

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>知识实验 — Cognitive</title>
+  <link rel="stylesheet" href="knowledge-experiments.css">
+  <link rel="stylesheet" href="cognitive-nav.css">
+  <link rel="stylesheet" href="ux-authenticity-guard.css">
+  <script src="cognitive-nav.js" defer></script>
+</head>
+<body class="ux-context-pending" data-ux-label="Knowledge Experiment Registry" data-ux-required="experiment_registry_revision" data-ux-fixture="event-routing-knowledge-experiments" data-ux-direct-copy="当前展示知识实验目录的本地交互原型；新建、筛选和状态变化不会写入正式知识仓库。" data-ux-fixture-copy="实验、案例、知识版本和推演结果来自 EventRouting 契约的合成交互样例；临时参考只用于评测。" data-ux-return-href="ai-workbench.html" data-ux-return-label="返回知识项目">
+<main class="kx-page">
+  <header class="kx-page-head">
+    <div>
+      <div class="kx-eyebrow">KNOWLEDGE ENGINEERING / EXPERIMENTS</div>
+      <h1>知识实验</h1>
+      <p>从失败案例、运行发现或人工问题出发，先形成可读报告和业务评论，再把结论变成有证据、可回归、可审批的知识变更。</p>
+    </div>
+    <div class="kx-actions">
+      <a class="kx-button" href="application-traces.html?application_id=EventRouting&trace_source_revision=2026-07-30.1815&filter=difference&fixture=event-routing-trace-import">从运行追溯选择案例</a>
+      <button class="kx-button primary" type="button" onclick="openCreate('case')">+ 新建知识实验</button>
+    </div>
+  </header>
+
+  <section class="kx-flow" aria-label="知识实验工作流">
+    <div><span>1</span><b>发现问题</b><small>失败案例、运行发现或人工问题</small></div>
+    <div><span>2</span><b>复盘与评论</b><small>报告承载结论、证据和业务意见</small></div>
+    <div><span>3</span><b>形成提案</b><small>事实、规则、边界与权限 ChangeSet</small></div>
+    <div><span>4</span><b>重新推演</b><small>外部 Claw 执行，平台比较前后结果</small></div>
+    <div><span>5</span><b>审查发布</b><small>通过门禁后写入正式知识版本</small></div>
+  </section>
+
+  <section class="kx-summary" aria-label="知识实验概览">
+    <div><small>进行中的实验</small><b id="activeCount">4</b><span>2 个等待业务评论</span></div>
+    <div><small>本周修正案例</small><b>18</b><span>来自 3 个知识变更</span></div>
+    <div><small>待审查 ChangeSet</small><b>3</b><span>1 个已通过回归门</span></div>
+    <div><small>可复现推演</small><b>97%</b><span>版本、输入和 ActionLog 完整</span></div>
+  </section>
+
+  <section class="kx-catalog">
+    <div class="kx-toolbar">
+      <div class="kx-tabs" role="group" aria-label="实验状态">
+        <button class="active" type="button" data-status="all" onclick="setStatus('all',this)">全部</button>
+        <button type="button" data-status="draft" onclick="setStatus('draft',this)">草稿</button>
+        <button type="button" data-status="experiment" onclick="setStatus('experiment',this)">实验中</button>
+        <button type="button" data-status="review" onclick="setStatus('review',this)">待审查</button>
+        <button type="button" data-status="published" onclick="setStatus('published',this)">已发布</button>
+      </div>
+      <div class="kx-filters">
+        <input class="kx-search" id="experimentSearch" type="search" placeholder="搜索问题、实验或 CASE ID" oninput="renderRows()">
+        <select id="appFilter" aria-label="按应用筛选" onchange="renderRows()"><option value="all">全部应用</option><option value="EventRouting">EventRouting</option><option value="经济运行监测">经济运行监测</option></select>
+      </div>
+    </div>
+    <div class="kx-table" role="table" aria-label="知识实验列表">
+      <div class="kx-row head" role="row"><span>实验 / 问题</span><span>应用</span><span>知识基线</span><span>状态</span><span>最近推演</span><span>负责人</span><span></span></div>
+      <div id="experimentRows"></div>
+    </div>
+    <footer class="kx-catalog-foot"><span id="rowSummary">共 0 个实验</span><div class="kx-pager"><button type="button" disabled aria-label="上一页">&larr;</button><span>1 / 1</span><button type="button" disabled aria-label="下一页">&rarr;</button></div></footer>
+  </section>
+</main>
+
+<div class="kx-mask" id="drawerMask" onclick="closeDrawer()"></div>
+<aside class="kx-drawer" id="createDrawer" aria-hidden="true" aria-label="新建知识实验">
+  <header><div><span class="kx-eyebrow">NEW KNOWLEDGE EXPERIMENT</span><h2>新建知识实验</h2></div><button class="kx-close" type="button" aria-label="关闭" onclick="closeDrawer()">&times;</button></header>
+  <div class="kx-drawer-body">
+    <div class="kx-form-note">实验必须从一个明确问题开始。图谱、报告和规则候选都由该问题及其证据范围生成，不要求先画一张图。</div>
+    <div class="kx-field"><label for="newExperimentName">实验名称</label><input id="newExperimentName" placeholder="例如：校外培训监管责任知识修正"></div>
+    <div class="kx-field"><label for="newExperimentApp">所属应用</label><select id="newExperimentApp" onchange="updateCasePicker()"><option>EventRouting</option><option>经济运行监测</option></select></div>
+    <div class="kx-field"><label>问题从哪里来</label><div class="kx-source-options"><button class="selected" type="button" data-source="case" onclick="selectSource('case',this)"><b>失败案例</b><small>从 Eval 或人工复核结果开始</small></button><button type="button" data-source="run" onclick="selectSource('run',this)"><b>运行发现</b><small>从 ActionLog 和运行差异开始</small></button><button type="button" data-source="manual" onclick="selectSource('manual',this)"><b>人工问题</b><small>直接描述待验证的业务判断</small></button></div><div id="sourceDetail"></div></div>
+    <div class="kx-field"><label for="newQuestion">要解决的业务问题</label><textarea id="newQuestion" placeholder="说明实际结果、期望判断，以及为什么认为知识可能有问题"></textarea></div>
+    <div class="kx-field"><label for="newBaseline">知识基线</label><select id="newBaseline"><option>knowledge@2026-07-30.0854</option><option>选择其他已发布版本...</option></select></div>
+    <div class="kx-field"><label for="newTarget">验证目标</label><input id="newTarget" value="业务准确率 >= 90%；越权访问 = 0；成功案例回归 = 100%"></div>
+  </div>
+  <footer><button class="kx-button" type="button" onclick="closeDrawer()">取消</button><button class="kx-button primary" type="button" onclick="createExperiment()">确认创建</button></footer>
+</aside>
+
+<script>
+const experiments=[
+  {id:'EXP-024',title:'校外培训监管事项主责归口错误',caseId:'CASE-037',source:'失败案例 · 职责知识缺失',app:'EventRouting',baseline:'knowledge@2026-07-30.0854',state:'experiment',stateLabel:'实验中',result:'91.3% · +6.6pp',resultTone:'good',owner:'王晓雯',updated:'今天 11:12'},
+  {id:'EXP-023',title:'培训收费检查的教育与市监职责冲突',caseId:'CASE-081',source:'运行发现 · 候选冲突',app:'EventRouting',baseline:'knowledge@2026-07-29.1740',state:'review',stateLabel:'待审查',result:'89.8% · 1 案待复核',resultTone:'warn',owner:'李伟',updated:'今天 09:46'},
+  {id:'EXP-021',title:'“各相关部门”集体主体裁剪规则',caseId:'CASE-074',source:'失败案例 · 范围过宽',app:'EventRouting',baseline:'knowledge@2026-07-28.1632',state:'published',stateLabel:'已发布',result:'93.1% · 已通过',resultTone:'good',owner:'陈璐',updated:'昨天 17:20'},
+  {id:'EXP-018',title:'职业技能培训责任边界补充',caseId:'CASE-052',source:'失败案例 · 边界缺失',app:'EventRouting',baseline:'knowledge@2026-07-25.1014',state:'draft',stateLabel:'草稿',result:'尚未推演',resultTone:'warn',owner:'赵明',updated:'7 月 29 日'},
+  {id:'EXP-014',title:'金融业回落对地区生产总值增速影响',caseId:'ECON-014',source:'人工问题 · 归因知识',app:'经济运行监测',baseline:'economic-kos@2.7',state:'experiment',stateLabel:'实验中',result:'14/16 关系通过',resultTone:'warn',owner:'周敏',updated:'7 月 28 日'}
+];
+let activeStatus='all';
+let sourceMode='case';
+const incomingTrace=new URLSearchParams(location.search);
+
+function escapeHtml(value){return String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]))}
+function setStatus(status,button){activeStatus=status;document.querySelectorAll('.kx-tabs button').forEach(item=>item.classList.toggle('active',item===button));renderRows()}
+function filteredExperiments(){const query=(document.getElementById('experimentSearch').value||'').trim().toLowerCase(),app=document.getElementById('appFilter').value;return experiments.filter(item=>(activeStatus==='all'||item.state===activeStatus)&&(app==='all'||item.app===app)&&(!query||`${item.id} ${item.caseId} ${item.title} ${item.source}`.toLowerCase().includes(query)))}
+function renderRows(){const list=filteredExperiments();document.getElementById('experimentRows').innerHTML=list.length?list.map(item=>`<article class="kx-row item" role="row" tabindex="0" onclick="openExperiment('${item.id}')" onkeydown="if(event.key==='Enter')openExperiment('${item.id}')"><div class="kx-title"><span class="kx-mark">${item.id.slice(-2)}</span><span><b>${escapeHtml(item.title)}</b><small>${item.id} · ${item.caseId} · ${escapeHtml(item.source)}</small></span></div><div class="kx-cell"><b>${escapeHtml(item.app)}</b><small>应用知识域</small></div><div class="kx-cell"><b>${escapeHtml(item.baseline)}</b><small>不可变引用</small></div><span class="kx-state ${item.state}">${item.stateLabel}</span><div class="kx-cell"><b class="kx-result ${item.resultTone}">${escapeHtml(item.result)}</b><small>${item.updated}</small></div><div class="kx-cell"><b>${escapeHtml(item.owner)}</b><small>${item.updated}</small></div><button class="kx-open" type="button" aria-label="打开 ${escapeHtml(item.id)}">&rarr;</button></article>`).join(''):'<div class="kx-empty">没有符合当前条件的知识实验。</div>';document.getElementById('rowSummary').textContent=`共 ${list.length} 个实验 · 当前页显示全部`}
+function openExperiment(id){const item=experiments.find(exp=>exp.id===id);if(!item)return;if(id==='EXP-024')location.href=`scenario-graph.html?experiment_id=${id}&case_id=${item.caseId}&fixture=event-routing-knowledge-experiment`;else toast(`${id} 为目录样例；完整详情原型已落在 EXP-024`)}
+
+function openCreate(mode='case'){sourceMode=mode;document.querySelectorAll('[data-source]').forEach(item=>item.classList.toggle('selected',item.dataset.source===mode));updateCasePicker();document.getElementById('createDrawer').classList.add('open');document.getElementById('drawerMask').classList.add('open');document.getElementById('createDrawer').setAttribute('aria-hidden','false');setTimeout(()=>document.getElementById('newExperimentName').focus(),30)}
+function closeDrawer(){document.getElementById('createDrawer').classList.remove('open');document.getElementById('drawerMask').classList.remove('open');document.getElementById('createDrawer').setAttribute('aria-hidden','true')}
+function selectSource(mode,button){sourceMode=mode;document.querySelectorAll('[data-source]').forEach(item=>item.classList.toggle('selected',item===button));updateCasePicker()}
+function updateCasePicker(){const app=document.getElementById('newExperimentApp').value,host=document.getElementById('sourceDetail'),caseId=incomingTrace.get('case_id'),runId=incomingTrace.get('run_id');if(sourceMode==='case')host.innerHTML=app==='EventRouting'?`<div class="kx-case-picker"><span><b>${caseId?`CASE:${caseId} · 来自运行追溯`:'CASE-037 · 校外培训监管事项归口错误'}</b><small>${caseId?'已绑定原 CaseTrace、ActionLog 与评测覆盖层':'来源：V6 EvaluationRun · 实际文体局 / 临时参考教育局'}</small></span><i>失败案例</i></div>`:'<div class="kx-case-picker"><span><b>ECON-014 · 金融业增加值回落</b><small>来源：经济运行月报人工复核</small></span><i>待分析</i></div>';else if(sourceMode==='run')host.innerHTML=`<div class="kx-case-picker"><span><b>${runId?`RUN-${runId}`:'选择 EvaluationRun / ActionLog'}</b><small>${runId?'已引用该运行的失败案例和可观察动作':'只引用可观察输入、动作、输出和版本，不采集隐藏推理过程'}</small></span><i>运行发现</i></div>`;else host.innerHTML='<div class="kx-case-picker"><span><b>由业务人员直接提出问题</b><small>创建后再补充证据范围、知识基线和验证案例</small></span><i>人工输入</i></div>'}
+function createExperiment(){const name=document.getElementById('newExperimentName').value.trim(),question=document.getElementById('newQuestion').value.trim();if(!name||!question)return toast('请填写实验名称和要解决的业务问题');const id=`EXP-${String(experiments.length+25).padStart(3,'0')}`;experiments.unshift({id,title:name,caseId:sourceMode==='case'?(incomingTrace.get('case_id')||'CASE-037'):(incomingTrace.get('run_id')||'MANUAL'),source:{case:'失败案例',run:'运行发现',manual:'人工问题'}[sourceMode],app:document.getElementById('newExperimentApp').value,baseline:document.getElementById('newBaseline').value,state:'draft',stateLabel:'草稿',result:'尚未推演',resultTone:'warn',owner:'当前用户',updated:'刚刚'});closeDrawer();activeStatus='all';document.querySelectorAll('.kx-tabs button').forEach(item=>item.classList.toggle('active',item.dataset.status==='all'));document.getElementById('activeCount').textContent=Number(document.getElementById('activeCount').textContent)+1;renderRows();toast(`${id} 已创建；下一步生成复盘报告并邀请业务评论`)}
+function toast(message){document.querySelector('.kx-toast')?.remove();const node=document.createElement('div');node.className='kx-toast';node.textContent=message;document.body.append(node);setTimeout(()=>node.remove(),2600)}
+document.addEventListener('keydown',event=>{if(event.key==='Escape')closeDrawer()});
+updateCasePicker();renderRows();
+if(incomingTrace.get('source')==='run')openCreate('run');
+else if(incomingTrace.get('source')==='trace')openCreate('case');
+</script>
+<script src="ux-authenticity-guard.js"></script>
+</body>
+</html>

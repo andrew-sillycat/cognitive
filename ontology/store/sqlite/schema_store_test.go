@@ -83,3 +83,30 @@ func TestSchemaStorePersistsFederatedDefinitions(t *testing.T) {
 		t.Fatalf("relation definitions: %#v, %v", relations, err)
 	}
 }
+
+func TestSchemaStorePersistsLogicGovernanceFields(t *testing.T) {
+	ctx := context.Background()
+	db, err := Open(ctx, "file:"+filepath.Join(t.TempDir(), "logic.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer db.Close()
+	if err := Migrate(ctx, db); err != nil {
+		t.Fatal(err)
+	}
+	model := &schema.OntologyModel{Version: "1.0", Domain: "sales", Logic: []schema.LogicDef{{
+		ID: "sales.review", Name: "销售复核", Intent: "需复核", LogicType: schema.LogicTypeConstraint,
+		Governs: []string{"submit-contract"}, EffectiveFrom: "2026-01-01", EffectiveUntil: "2026-12-31", ApproverRole: "finance_reviewer",
+	}}}
+	if err := SyncModelToDB(ctx, db, model); err != nil {
+		t.Fatal(err)
+	}
+	rows, err := NewSchemaStore(db).ListLogic(ctx)
+	if err != nil || len(rows) != 1 {
+		t.Fatalf("logic rows: %#v, %v", rows, err)
+	}
+	got := rows[0]
+	if got.EffectiveFrom != "2026-01-01" || got.EffectiveUntil != "2026-12-31" || got.ApproverRole != "finance_reviewer" || len(got.Governs) != 1 || got.Governs[0] != "submit-contract" {
+		t.Fatalf("logic governance fields = %#v", got)
+	}
+}

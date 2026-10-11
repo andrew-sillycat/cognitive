@@ -27,7 +27,23 @@
     "spec": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["compatibility", "domains"],
+      "required": ["compatibility"],
+      "anyOf": [
+        {
+          "required": ["domains"],
+          "properties": {
+            "domains": { "minItems": 1 }
+          }
+        },
+        {
+          "required": ["local"],
+          "properties": {
+            "local": {
+              "required": ["ontology"]
+            }
+          }
+        }
+      ],
       "properties": {
         "compatibility": {
           "type": "object",
@@ -40,7 +56,6 @@
         },
         "domains": {
           "type": "array",
-          "minItems": 1,
           "items": {
             "type": "object",
             "additionalProperties": false,
@@ -50,6 +65,16 @@
               "version": { "type": "string" },
               "contract": { "type": "string" },
               "required": { "type": "boolean", "default": true }
+            }
+          }
+        },
+        "local": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "ontology": {
+              "type": "string",
+              "pattern": "^(?!/)(?!.*\\.\\.).+$"
             }
           }
         },
@@ -64,6 +89,11 @@
             "mappings": { "$ref": "#/$defs/pathList" },
             "policies": { "$ref": "#/$defs/pathList" },
             "views": { "$ref": "#/$defs/pathList" },
+            "journeys": { "$ref": "#/$defs/pathList" },
+            "context_blocks": { "$ref": "#/$defs/pathList" },
+            "datasets": { "$ref": "#/$defs/pathList" },
+            "evidence": { "$ref": "#/$defs/pathList" },
+            "data_sources": { "$ref": "#/$defs/pathList" },
             "tool_contracts": { "$ref": "#/$defs/pathList" },
             "skills": { "$ref": "#/$defs/refList" },
             "mcps": { "$ref": "#/$defs/refList" },

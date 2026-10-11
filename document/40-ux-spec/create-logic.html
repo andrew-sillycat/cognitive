@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>沉淀逻辑 — Cognitive</title>
+<style>
+:root{--green:#B57A4E;--ink:#2E2E2E;--muted:#6E6862;--faint:#8A847C;--paper:#FFFFFF;--sand:#FAF9F6;--line:#E5DFD7;--soft:rgba(181,122,78,.14);--gold:#A66A2E;--gold-soft:rgba(166,106,46,.14);--red:#C76B5B;--blue:#B57A4E}
+*{box-sizing:border-box;margin:0;padding:0}body{min-height:100vh;background:radial-gradient(circle at 14% 8%,rgba(181,122,78,.10),transparent 30%),radial-gradient(circle at 82% 2%,rgba(166,106,46,.08),transparent 32%),var(--sand);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}a{color:inherit;text-decoration:none}.global-nav{position:fixed;inset:0 auto 0 0;width:180px;background:#FAF9F6;border-right:1px solid #FFFFFF;color:#2E2E2E;padding:18px 12px}.brand{font-weight:800;margin:0 4px 18px}.nav-section{margin:18px 4px 6px;font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#8A847C}.nav-item{display:block;border-radius:10px;padding:10px 12px;font-size:13px;font-weight:650;color:#6E6862}.nav-item:hover{color:#2E2E2E;background:#FFFFFF}.nav-item.active{background:#FFFFFF;color:#B57A4E;border-left:2px solid #B57A4E}.local-nav{position:fixed;inset:0 auto 0 180px;width:120px;background:#FAF9F6;border-right:1px solid #FFFFFF;padding:22px 0}.local-title{padding:0 16px 12px;font-size:13px;font-weight:800;color:#2E2E2E}.local-item{display:block;padding:9px 16px;border-left:3px solid transparent;font-size:13px;color:#6E6862}.local-item:hover{color:#2E2E2E;background:#FFFFFF}.local-item.active{border-left-color:#B57A4E;background:#FFFFFF;font-weight:800;color:#B57A4E}main{margin-left:180px;padding:30px 36px 70px;max-width:1160px}.back{display:inline-block;margin-bottom:18px;font-size:12px;color:#6E6862}.hero{position:relative;overflow:hidden;border:1px solid #E5DFD7;border-radius:26px;background:linear-gradient(135deg,#FFFFFF,#FAF9F6);box-shadow:0 18px 42px rgba(0,0,0,.25);padding:28px 30px;margin-bottom:18px}.eyebrow{margin-bottom:10px;font-size:11px;font-weight:850;letter-spacing:.13em;text-transform:uppercase;color:#B57A4E}h1{font-family:Georgia,"Times New Roman",serif;font-size:36px;line-height:1.1;color:#B57A4E;margin-bottom:10px}.lead{max-width:820px;color:#6E6862;font-size:14px;line-height:1.85}.hero-badge{position:absolute;right:26px;top:26px;border:1px solid #E5DFD7;border-radius:999px;background:#FAF9F6;padding:7px 12px;color:#B57A4E;font-size:11px;font-weight:850}.panel{background:#FFFFFF;border:1px solid #E5DFD7;border-radius:22px;box-shadow:0 14px 32px rgba(0,0,0,.18);padding:24px 26px;margin-bottom:18px}.panel-title{display:flex;align-items:center;gap:10px;margin-bottom:17px;color:#2E2E2E;font-size:12px;font-weight:850;letter-spacing:.08em;text-transform:uppercase}.step{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:999px;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#FFFFFF;font-size:11px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}.field{display:grid;gap:6px}.field.full{grid-column:1/-1}label{font-size:11px;font-weight:800;color:#6E6862}small{font-size:10px;color:#8A847C;line-height:1.45}input,select,textarea,button{font:inherit}input,select,textarea{width:100%;border:1px solid #E5DFD7;border-radius:12px;background:#FAF9F6;color:#2E2E2E;font-size:12px;padding:10px 12px}input::placeholder,textarea::placeholder{color:#8A847C}textarea{min-height:92px;resize:vertical;line-height:1.6}.status-choice{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.choice{border:2px solid #FFFFFF;border-radius:16px;background:#FAF9F6;padding:13px;cursor:pointer;color:#2E2E2E}.choice:hover{border-color:#E5DFD7}.choice[aria-pressed="true"]{border-color:#B57A4E;background:linear-gradient(180deg,rgba(181,122,78,.12),#FAF9F6)}.choice-title{font-size:13px;font-weight:850;color:#B57A4E;margin-bottom:5px}.choice-copy{font-size:10px;color:#6E6862;line-height:1.55}.chips{display:flex;gap:7px;flex-wrap:wrap;border:1px solid #E5DFD7;border-radius:12px;background:#FAF9F6;padding:8px}.chip{border-radius:8px;background:rgba(181,122,78,.14);color:#B57A4E;font-size:10px;font-weight:850;padding:5px 8px}.chip-input{border:0;padding:4px;min-width:180px;outline:0;background:transparent;color:#2E2E2E}.mapping{display:grid;grid-template-columns:1fr 42px 1fr;gap:12px;align-items:start}.arrow{padding-top:34px;text-align:center;color:#B57A4E;font-size:22px;font-weight:900}.listbox{border:1px solid #E5DFD7;border-radius:14px;background:#FAF9F6;padding:12px}.list-title{font-size:11px;font-weight:850;color:#B57A4E;margin-bottom:8px}.list-item{font-family:'SF Mono',Menlo,monospace;font-size:11px;color:#6E6862;padding:6px 0;border-bottom:1px solid #FFFFFF}.list-item:last-child{border-bottom:0}.evidence-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}.e-card{border:1px solid #E5DFD7;border-radius:14px;background:#FAF9F6;padding:12px}.e-title{font-size:12px;font-weight:850;color:#B57A4E;margin-bottom:5px}.e-copy{font-size:10px;color:#6E6862;line-height:1.55}.advanced{border:1px dashed #E5DFD7;border-radius:18px;background:rgba(181,122,78,.04);padding:14px;margin-top:14px}.advanced summary{cursor:pointer;font-size:12px;font-weight:850;color:#B57A4E}.advanced-body{margin-top:14px}.actions{display:flex;justify-content:flex-end;gap:10px}.btn{border:1px solid #E5DFD7;border-radius:12px;background:#FFFFFF;color:#2E2E2E;font-weight:850;font-size:13px;padding:11px 18px;cursor:pointer}.btn:hover{background:#FAF9F6}.btn.primary{background:linear-gradient(135deg,#2563eb,#1d4ed8);border-color:transparent;color:#FFFFFF}.footer-note{border:1px solid rgba(166,106,46,.22);border-radius:16px;background:rgba(166,106,46,.08);color:#A66A2E;font-size:12px;line-height:1.75;padding:13px 15px;margin-bottom:18px}.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}@media(max-width:1050px){.global-nav,.local-nav{display:none}main{margin-left:0}.layout,.grid,.grid-3,.status-choice,.mapping,.evidence-grid{grid-template-columns:1fr}.arrow{display:none}}
+
+.mapping-empty{padding:12px 0 4px;color:#8A847C;font-size:11px;line-height:1.6}.mapping-add{margin-top:8px;border:1px dashed #D5CDC3;border-radius:9px;background:#FFFFFF;color:#B57A4E;font-size:11px;font-weight:800;padding:8px 10px;cursor:pointer}.draft-state{display:flex;align-items:center;gap:10px;border:1px solid rgba(181,122,78,.28);border-radius:14px;background:rgba(181,122,78,.06);padding:12px 14px}.draft-state b{font-size:12px;color:#B57A4E}.draft-state span{font-size:11px;color:#6E6862}.preview-intent{white-space:pre-wrap}
+.logic-boundary{display:flex;align-items:center;gap:9px;margin-bottom:18px;padding:11px 13px;border-left:3px solid #B57A4E;background:rgba(181,122,78,.06);color:#6E6862;font-size:12px;line-height:1.6}.logic-boundary b{color:#2E2E2E}.logic-expression{display:grid;gap:10px;margin-top:16px}.logic-line{display:grid;grid-template-columns:58px minmax(0,1fr);gap:10px;align-items:start}.logic-key{display:grid;place-items:center;height:38px;padding:0 6px;border-radius:10px;background:#2E2E2E;color:#FFFFFF;font-size:12px;font-weight:900;text-align:center;line-height:1.2}.logic-line.then .logic-key{background:#B57A4E}
+/* 负向下界与三态：视觉上和正向声明分开，防止被当成可选项跳过 */
+.logic-line.never .logic-key{background:#B55B50}.logic-line.ask .logic-key{background:#9A692D}
+.logic-line.never textarea{border-color:rgba(181,91,80,.4);background:#FDF6F5}.logic-line.ask textarea{border-color:rgba(154,105,45,.35);background:#FDFAF3}
+.logic-line.never small{color:#B55B50}.logic-line.ask small{color:#9A692D}.logic-line textarea{min-height:82px}.logic-preview{display:grid;gap:12px;margin:16px 0}.logic-preview-line{display:grid;grid-template-columns:28px 1fr;gap:9px;align-items:start;font-size:12px;line-height:1.65}.logic-preview-line span{font-weight:900;color:#8A847C}.logic-preview-line.then span{color:#B57A4E}.preview-state{display:inline-flex;margin-top:4px;color:#B57A4E;font-size:11px;font-weight:800}
+.admission-gate{margin-bottom:12px;padding:13px 14px;border:1px solid #E5DFD7;border-radius:14px;background:#FAF9F6}.admission-gate strong{display:block;margin-bottom:7px;color:#2E2E2E;font-size:12px}.admission-tags{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:7px}.admission-tags span{padding:4px 8px;border-radius:999px;background:rgba(181,122,78,.12);color:#B57A4E;font-size:10px;font-weight:850}.admission-gate p{color:#8A847C;font-size:11px;line-height:1.55}
+
+.ont-tabs{display:flex;gap:0;border-bottom:2px solid #E5DFD7;margin-bottom:20px}
+.ont-tab{padding:9px 18px;font-size:13px;font-weight:700;color:#8A847C;text-decoration:none;border-bottom:2px solid transparent;margin-bottom:-2px;transition:.12s;white-space:nowrap}
+.ont-tab:hover{color:#2E2E2E}
+.ont-tab.active{color:#B57A4E;border-bottom-color:#B57A4E}
+
+
+
+/* Unified left navigation geometry */
+.g-sidebar,.sidebar,.global-nav{width:180px!important;box-sizing:border-box}
+.g-sidebar .brand,.sidebar .brand,.global-nav .brand{min-height:56px;box-sizing:border-box}
+.g-sidebar nav,.sidebar .nav,.global-nav{box-sizing:border-box}
+.g-item,.nav a,.nav-item{font-size:13px!important;font-weight:650!important;padding:10px 12px!important;margin:2px 8px!important;border-radius:10px!important;gap:12px!important;line-height:1.25!important;box-sizing:border-box}
+.g-icon,.nav-icon{width:24px!important;min-width:24px!important;height:24px!important;display:flex!important;align-items:center!important;justify-content:center!important;font-size:16px!important;line-height:1!important;flex-shrink:0!important}
+.g-section,.nav-sec,.nav-section{padding:12px 16px 4px!important}
+.g-section-label,.nav-sec,.nav-section{font-size:9px!important;font-weight:800!important;letter-spacing:1px!important;text-transform:uppercase!important}
+.main,#main,main{margin-left:180px}
+@media(max-width:860px){.main,#main,main{margin-left:0}}
+
+
+
+/* Unified left navigation placement */
+.g-sidebar,.sidebar,.global-nav{position:fixed!important;top:0!important;left:0!important;bottom:0!important;height:100vh!important;z-index:50!important;display:flex!important;flex-direction:column!important;background:#FAF9F6!important;border-right:1px solid #FFFFFF!important;color:#2E2E2E!important}
+.g-sidebar nav,.sidebar .nav{flex:1!important;padding:12px 0!important;display:flex!important;flex-direction:column!important;gap:2px!important;overflow:auto!important}
+.main,#main,main,.shell{margin-left:180px!important}
+@media(max-width:860px){.g-sidebar,.sidebar,.global-nav{display:none!important}.main,#main,main,.shell{margin-left:0!important}}
+
+
+
+/* Unified left navigation typography */
+.g-sidebar .brand,.sidebar .brand,.global-nav .brand{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif!important;font-size:18px!important;font-weight:700!important;letter-spacing:1px!important;color:#2E2E2E!important;line-height:1!important}
+.g-sidebar .brand-text,.sidebar .brand-text,.global-nav .brand-text{font-size:18px!important;font-weight:700!important;color:#2E2E2E!important}
+
+
+
+/* Compact left navigation */
+.g-sidebar,.sidebar,.global-nav{width:180px!important;min-width:180px!important}
+.g-item,.nav a,.nav-item{gap:10px!important;padding:9px 18px!important;margin:0!important;font-size:13px!important;border-left:2px solid transparent!important}
+.g-icon,.nav-icon{width:20px!important;min-width:20px!important;height:20px!important;font-size:16px!important;text-align:center!important}
+.g-section,.nav-sec,.nav-section{padding:8px 18px 4px!important}
+.main,#main,main,.shell{margin-left:180px!important}
+.local-nav{left:180px!important;inset:0 auto 0 180px!important}
+body:has(.local-nav) main{margin-left:300px!important}
+@media(max-width:860px){.main,#main,main,.shell{margin-left:0!important}body:has(.local-nav) main{margin-left:0!important}}
+
+
+
+/* Larger group labels */
+.g-section-label,.nav-sec,.nav-section{font-size:10px!important;font-weight:800!important;letter-spacing:.04em!important;color:#8A847C!important}
+
+
+
+.g-people{margin:6px 8px 4px;padding:8px 10px;border-radius:9px;background:#F3EFEA;border:1px solid #FFFFFF;display:flex;align-items:center;gap:8px;font-size:11px;color:#6E6862;flex-shrink:0}
+.g-people .gp-av{width:22px;height:22px;border-radius:50%;background:rgba(181,122,78,.18);color:#B57A4E;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0}
+.g-people .gp-name{color:#2E2E2E;font-weight:700}
+.g-people .gp-org{margin-left:auto;color:#8A847C;font-size:10px}
+
+.ws-exit{margin:6px 8px 12px;padding:8px 10px;border-radius:9px;background:rgba(181,122,78,.08);border:1px solid rgba(181,122,78,.25);display:flex;align-items:center;gap:8px;font-size:11px;font-weight:800;color:#B57A4E;text-decoration:none;flex-shrink:0;transition:.12s}
+.ws-exit:hover{background:rgba(181,122,78,.16)}
+.ws-exit .ws-exit-ico{font-size:13px}
+.ws-exit .ws-exit-txt{flex:1;line-height:1.3}
+.ws-exit .ws-exit-sub{display:block;font-size:9px;color:#8A847C;font-weight:600;margin-top:1px}
+</style><link rel="stylesheet" href="cognitive-nav.css">
+<script src="cognitive-nav.js" defer></script>
+<link rel="stylesheet" href="ux-authenticity-guard.css">
+</head>
+<body class="ontology-pair-page logic-action-page ux-context-pending" data-ux-label="Logic Draft" data-ux-required="kos_workspace_id,logic_draft_id" data-ux-fixture="logic-editor-demo" data-ux-direct-copy="Logic 草稿在企业本体 工作区中创建；所属领域在编辑器内选择。type 用于区分逻辑子类。禁止推理与转人工条件是必填项：它们构成判定下界。" data-ux-fixture-copy="类型、所属领域、判断条件、结论和负向下界均为合成交互样例；保存只产生本地草稿，不写入 Repository。" data-ux-return-href="business-map-logic.html" data-ux-return-label="返回 Logic">
+<main>
+<a class="back" href="business-map-logic.html">← 返回 Logic</a>
+<section class="hero"><div class="hero-badge" id="definitionBadge">LogicDef</div><div class="eyebrow" id="pageEyebrow">Input → Decision</div><h1 id="pageTitle">新建 Logic</h1><p class="lead" id="pageLead">Logic 表达如何判断：读取对象事实，返回可复用、可验证的业务结论。</p></section>
+<div class="layout"><div>
+  <section class="panel">
+    <div class="panel-title"><span class="step">1</span>定义判断</div>
+    <div class="admission-gate"><strong>满足任意一项，才值得创建 Logic</strong><div class="admission-tags"><span>重复使用</span><span>频繁变化</span><span>必须统一口径</span></div><p>都不满足时无需沉淀。通用函数进入 Tool，外部适配进入 API / MCP，流程进入 Action / Procedure。</p></div>
+    <div class="logic-boundary"><b>最小模型</b><span>对象事实 → 当满足某个条件 → 返回一个结论</span></div>
+    <div class="grid">
+      <div class="field"><label>类型 *</label><select id="logicType" onchange="updatePreview()"><option value="推理">推理</option><option value="计算">计算</option><option value="约束">约束</option><option value="证据约束">证据约束</option><option value="其他">其他</option></select></div>
+      <div class="field"><label>所属领域 *</label><select id="domain" onchange="updatePreview()"><option value="">选择语义所有领域</option><option>经济运行监测</option><option>政务公文办理</option><option>督办管理</option><option>组织治理</option><option>供应链</option></select></div>
+      <div class="field"><label>定义 key *</label><input id="logicKey" placeholder="小写字母与下划线，如 approval_threshold" oninput="updatePreview()"></div>
+      <div class="field"><label>中文名称（可选）</label><input id="name" placeholder="不填则根据判断内容生成" oninput="updatePreview()"></div>
+      <div class="field full"><label>作用对象 *</label><input id="object" placeholder="从当前领域或已导入语义契约中搜索对象" oninput="updatePreview()"></div>
+    </div>
+    <div class="logic-expression">
+      <div class="logic-line"><div class="logic-key">当</div><div class="field"><label>判断什么 *</label><textarea id="condition" placeholder="例如：订单金额超过审批阈值" oninput="updatePreview()"></textarea></div></div>
+      <div class="logic-line then"><div class="logic-key">则</div><div class="field"><label>返回什么结论 *</label><textarea id="conclusion" placeholder="例如：需要人工复核" oninput="updatePreview()"></textarea><small>只返回结论，不在这里发送通知、修改数据或调用工具。</small></div></div>
+      <div class="logic-line never"><div class="logic-key">但不许</div><div class="field"><label>禁止推理 *</label><textarea id="prohibitions" placeholder="每行一条。例如：&#10;不得因单位被提及、收件或对口就直接定责&#10;不得仅凭标题关键词下结论" oninput="updatePreview()"></textarea><small>上面的「当…则…」说该判什么，这里说不许怎么判。缺这一栏的智能裁决没有下界，只能存草稿，不能标为可运行。</small></div></div>
+      <div class="logic-line ask"><div class="logic-key">拿不准</div><div class="field"><label>转人工条件 *</label><textarea id="reviewWhen" placeholder="每行一条。例如：&#10;关键事实缺失，无法确认对象&#10;多个候选得分接近无法区分" oninput="updatePreview()"></textarea><small>判定是三态：命中 / 未命中 / 转人工。列不出转人工条件，意味着证据不足时会被迫硬猜。</small></div></div>
+    </div>
+  </section>
+  <section class="card">
+    <h2 class="card-title">边界与召回<span class="card-hint">可后补，但越早写越省事</span></h2>
+    <div class="grid">
+      <div class="field"><label>边界与反例</label><textarea id="boundaries" placeholder="每行一条。例如：&#10;地点只是背景或抄送信息&#10;历史总结类叙述"></textarea><small>不该命中的典型形态，用来防过召。</small></div>
+      <div class="field"><label>召回线索</label><textarea id="surfaceCues" placeholder="用顿号或换行分隔。例如：牵头、承办、请于…前反馈"></textarea><small>决定这条定义什么时候被翻出来参与判断；线索命中只影响「是否进入候选」，不构成判定依据。</small></div>
+    </div>
+  </section>
+  <div class="actions"><button class="btn" onclick="location.href='business-map-logic.html'">取消</button><button class="btn primary" onclick="saveLogicDraft()">保存草稿</button></div>
+</div></div>
+</main><script>
+const pageQuery=new URLSearchParams(location.search);
+function initialType(){
+  const type=pageQuery.get('type');
+  if(type==='推理'||type==='计算'||type==='约束'||type==='证据约束'||type==='其他')return type;
+  if(pageQuery.get('kind')==='policy')return '约束';
+  return '推理';
+}
+function applyTypeMode(){
+  document.getElementById('logicType').value=initialType();
+}
+function updatePreview(){}
+function saveLogicDraft(){
+  const read=id=>document.getElementById(id).value.trim(),type=read('logicType'),domain=read('domain'),key=read('logicKey'),name=read('name'),object=read('object'),condition=read('condition'),conclusion=read('conclusion');
+  const lines=id=>read(id).split(/\n|、/).map(s=>s.trim()).filter(Boolean);
+  const prohibitions=lines('prohibitions'),reviewWhen=lines('reviewWhen'),boundaries=lines('boundaries'),surfaceCues=lines('surfaceCues');
+  if(!domain){document.getElementById('domain').focus();cognitiveNotice('请选择所属领域。',{tone:'warn'});return}
+  if(!/^[a-z][a-z0-9_]*$/.test(key)){document.getElementById('logicKey').focus();cognitiveNotice('定义 key 只能使用小写字母、数字和下划线。',{tone:'warn'});return}
+  if(!object||!condition||!conclusion){const target=!object?'object':!condition?'condition':'conclusion';document.getElementById(target).focus();cognitiveNotice('请完整填写作用对象、判断条件和返回结论。',{tone:'warn'});return}
+  if(!prohibitions.length){document.getElementById('prohibitions').focus();cognitiveNotice('请至少写一条禁止推理。只有正向条件的定义没有判定下界。',{tone:'warn'});return}
+  if(!reviewWhen.length){document.getElementById('reviewWhen').focus();cognitiveNotice('请至少写一条转人工条件，否则证据不足时只能硬猜。',{tone:'warn'});return}
+  let drafts=[];try{drafts=JSON.parse(localStorage.getItem('cognitive-kos-logic-drafts-v1')||'[]')}catch(_){}
+  if(drafts.some(item=>item.key===key)){cognitiveNotice('当前工作区已存在相同 key。',{tone:'warn'});return}
+  const draft={id:'logic-draft-'+Date.now().toString(36),kind:'logic',type,key,name:name||condition.slice(0,24),domain_ref:domain,object_ref:object,condition,conclusion,
+    prohibitions,review_when:reviewWhen,boundaries,surface_cues:surfaceCues,status:'draft',created_at:new Date().toISOString()};
+  drafts.unshift(draft);localStorage.setItem('cognitive-kos-logic-drafts-v1',JSON.stringify(drafts));cognitiveNotice('Logic 草稿已保存。',{tone:'good'});setTimeout(()=>location.href='business-map-logic.html?draft_id='+encodeURIComponent(draft.id),420)
+}
+applyTypeMode();
+updatePreview();
+</script>
+<script src="ux-authenticity-guard.js"></script></body></html>

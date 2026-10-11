@@ -74,7 +74,7 @@ type GuardDecision struct {
 	Checks       []GuardCheck  `yaml:"checks,omitempty" json:"checks,omitempty"`
 	Decision     string        `yaml:"decision" json:"decision"`
 	Reason       string        `yaml:"reason,omitempty" json:"reason,omitempty"`
-	PolicyRefs   []string      `yaml:"policy_refs,omitempty" json:"policy_refs,omitempty"`
+	LogicRefs    []string      `yaml:"logic_refs,omitempty" json:"logic_refs,omitempty"` // 参与裁决的治理 Logic
 	EvidenceRefs []EvidenceRef `yaml:"evidence_refs,omitempty" json:"evidence_refs,omitempty"`
 	DecidedAt    string        `yaml:"decided_at,omitempty" json:"decided_at,omitempty"`
 }

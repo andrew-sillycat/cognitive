@@ -695,7 +695,7 @@ risk:
 
 它不负责 Journey 状态、业务决策、本体定义或模型 Prompt。
 
-首期可以作为 backend 内部模块实现：
+首期可以作为 Cognitive 平台内部模块实现，由 `platform`、`foundry` 和 `aip` 按职责承载：
 
 ```text
 ResourceRegistry
@@ -989,7 +989,7 @@ CRM Event
 
 1. 固化本规范和 JourneyDefinition v1。
 2. 为 Journey 增加对 Event、Function、Logic、Policy、Action、Evidence 的直接引用。
-3. 将 JourneyInstance 和执行记录迁移到 backend/runtime 包。
+3. 将 JourneyInstance 和执行记录交给外部 Harness 的运行时包；CognitiveFactory 只保存设计态契约、版本和发布绑定。
 4. 增加 ResourceBinding、风险元数据和统一 Executor。
 5. 对旧模型包提供只读兼容加载，将 Capability/Orchestration 编译为临时运行结构。
 6. 迁移一个真实领域包并完成事件、证据、权限和 Action 回执闭环。

@@ -1,0 +1,46 @@
+api_version: cognitive.io/v1alpha1
+kind: PolicyCatalog
+metadata:
+  id: enterprise-operating-policies
+  owner_domain: domain://enterprise-operating-analysis
+  version: 0.1.0
+spec:
+  definitions:
+  - id: evidence-before-claim
+    name: 结论必须有证据
+    version: 1.0.0
+    rules:
+    - verified 或 derived 指标必须关联 evidence
+    - confirmed decision 必须引用指标、风险或外部事件
+    - 模型假设不得直接进入 published report
+    evidence_class: proposed
+    review_status: requires_source_review
+    source_refs: []
+  - id: scope-before-calculation
+    name: 计算前必须明确范围
+    version: 1.0.0
+    rules:
+    - 指标必须绑定对象、期间、单位和统计状态
+    - 缺失值不得按零参与计算
+    - 回款率必须记录其分子分母的业务范围
+    evidence_class: proposed
+    review_status: requires_source_review
+    source_refs: []
+  - id: immutable-published-review
+    name: 已发布复盘不可覆盖
+    version: 1.0.0
+    rules:
+    - 已发布快照、报告和决策不可原位修改
+    - 变更必须产生新版本并引用 supersedes
+    evidence_class: proposed
+    review_status: requires_source_review
+    source_refs: []
+  - id: high-risk-human-gate
+    name: 高风险行动人工门禁
+    version: 1.0.0
+    rules:
+    - 批量写入、外部通知和资金行动必须人工确认
+    - 权限变更、付款和法律承诺不得由模型直接执行
+    evidence_class: proposed
+    review_status: requires_source_review
+    source_refs: []

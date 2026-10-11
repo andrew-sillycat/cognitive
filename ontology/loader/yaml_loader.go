@@ -50,9 +50,73 @@ func normalizeModel(m *schema.OntologyModel) error {
 		}
 		m.EntityTypes[etName] = et
 	}
+	normalizeCalculationFunctions(m)
 	normalizeSolutionAssets(m)
 	normalizeDictionaries(m)
 	return nil
+}
+
+// normalizeCalculationFunctions migrates the legacy derived-property shape in
+// memory without changing source YAML: a calculation Logic gets a same-ID
+// FunctionSpec, and properties switch from logic_ref to function_ref.
+func normalizeCalculationFunctions(m *schema.OntologyModel) {
+	if m == nil {
+		return
+	}
+	logicByID := make(map[string]schema.LogicDef, len(m.Logic))
+	functionIDs := make(map[string]struct{}, len(m.Functions))
+	for _, logic := range m.Logic {
+		logicByID[logic.ID] = logic
+	}
+	for _, fn := range m.Functions {
+		functionIDs[fn.ID] = struct{}{}
+	}
+	for _, logic := range m.Logic {
+		if logic.LogicType != schema.LogicTypeCalculation {
+			continue
+		}
+		if _, exists := functionIDs[logic.ID]; exists {
+			continue
+		}
+		fn := schema.FunctionSpec{
+			DefinitionEnvelope: schema.DefinitionEnvelope{ID: logic.ID, Name: logic.Name, Version: logic.Version, Status: logic.Status, Description: logic.Description},
+			Deterministic:      logic.Resolution.Kind == schema.ResolutionDeterministic || logic.Resolution.Kind == schema.ResolutionHybrid,
+		}
+		for _, in := range logic.Inputs {
+			fn.Inputs = append(fn.Inputs, schema.FunctionPort{Name: in.Name, Type: in.Type, Required: in.Required})
+		}
+		if logic.Output != nil {
+			fn.Outputs = append(fn.Outputs, schema.FunctionPort{Name: logic.Output.Name, Type: logic.Output.Type, Required: logic.Output.Required})
+		} else if len(logic.Writes) > 0 {
+			fn.Outputs = append(fn.Outputs, schema.FunctionPort{Name: logic.Writes[0], Type: "string"})
+		} else {
+			fn.Outputs = append(fn.Outputs, schema.FunctionPort{Name: "result", Type: "string"})
+		}
+		if logic.Expression != "" {
+			fn.ImplementationRef = logic.Expression
+			if len(fn.ImplementationRef) < len("expr://") || fn.ImplementationRef[:len("expr://")] != "expr://" {
+				fn.ImplementationRef = "expr://" + fn.ImplementationRef
+			}
+		}
+		m.Functions = append(m.Functions, fn)
+		functionIDs[logic.ID] = struct{}{}
+	}
+	for ename, entity := range m.EntityTypes {
+		for pname, property := range entity.Properties {
+			if property.Supply.Kind != schema.SupplyDerived || property.Supply.Descriptor == nil || property.Supply.Descriptor["function_ref"] != "" {
+				continue
+			}
+			legacyRef := property.Supply.Descriptor["logic_ref"]
+			logic, ok := logicByID[legacyRef]
+			if !ok || logic.LogicType != schema.LogicTypeCalculation {
+				continue
+			}
+			property.Supply.Descriptor["function_ref"] = legacyRef
+			delete(property.Supply.Descriptor, "logic_ref")
+			entity.Properties[pname] = property
+		}
+		m.EntityTypes[ename] = entity
+	}
 }
 
 // normalizeSolutionAssets keeps the final vocabulary canonical while allowing
@@ -92,6 +156,38 @@ func normalizeSolutionAssets(m *schema.OntologyModel) {
 		}
 		if item.Kind == "" {
 			item.Kind = item.MethodKind
+		}
+	}
+	normalizeJourneyGuards(m)
+}
+
+// normalizeJourneyGuards 把 guard_contract.checks 遗留简写归一到具名布尔，
+// 使运行时只读布尔单一形状；未知检查名留给 modelcheck 报 error。
+func normalizeJourneyGuards(m *schema.OntologyModel) {
+	for i := range m.Journeys {
+		guard := m.Journeys[i].GuardContract
+		if guard == nil {
+			continue
+		}
+		for _, check := range guard.Checks {
+			switch check {
+			case "identity":
+				guard.IdentityCheck = true
+			case "permission":
+				guard.PermissionCheck = true
+			case "logic", "policy":
+				guard.LogicCheck = true
+			case "evidence":
+				guard.EvidenceCheck = true
+			case "state":
+				guard.StateCheck = true
+			case "approval":
+				guard.ApprovalCheck = true
+			case "idempotency":
+				guard.IdempotencyCheck = true
+			case "freshness":
+				guard.FreshnessCheck = true
+			}
 		}
 	}
 }

@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>人·事·物：AI Native 销售体系的底层逻辑</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #0a0a0f;
+    color: #e4e4e7;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    line-height: 1.8;
+    font-size: 16px;
+  }
+  .container { max-width: 680px; margin: 0 auto; padding: 0 20px; }
+
+  /* Hero */
+  .hero { padding: 60px 0 40px; text-align: center; border-bottom: 1px solid rgba(94,234,212,0.15); }
+  .hero-tag {
+    display: inline-block;
+    padding: 4px 16px;
+    background: rgba(94,234,212,0.1);
+    border: 1px solid rgba(94,234,212,0.3);
+    border-radius: 20px;
+    color: #5eead4;
+    font-size: 13px;
+    margin-bottom: 20px;
+    letter-spacing: 1px;
+  }
+  .hero h1 {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, #fff 30%, #5eead4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero-sub {
+    font-size: 15px;
+    color: #a1a1aa;
+    line-height: 1.8;
+    max-width: 580px;
+    margin: 0 auto;
+  }
+  .hero-meta {
+    margin-top: 24px;
+    font-size: 12px;
+    color: #71717a;
+  }
+  .hero-meta span { margin: 0 8px; }
+
+  /* 章节 */
+  .chapter { padding: 40px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .chapter-num {
+    font-size: 12px;
+    color: #5eead4;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  .chapter h2 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #fff;
+  }
+  .chapter h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 28px 0 14px;
+    color: #5eead4;
+  }
+  .chapter p { margin-bottom: 16px; color: #d4d4d8; }
+  .chapter strong { color: #fff; }
+
+  /* 核心判断卡片 */
+  .thesis-card {
+    background: linear-gradient(135deg, rgba(94,234,212,0.08), rgba(56,189,248,0.05));
+    border: 1px solid rgba(94,234,212,0.2);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px 0;
+  }
+  .thesis-label {
+    font-size: 12px;
+    color: #5eead4;
+    font-weight: 600;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+  }
+  .thesis-text {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #e4e4e7;
+  }
+  .thesis-text p { margin-bottom: 10px; }
+  .thesis-text p:last-child { margin-bottom: 0; }
+
+  /* 对比表 */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 13px;
+  }
+  .compare-table th {
+    background: rgba(94,234,212,0.1);
+    color: #5eead4;
+    padding: 10px 8px;
+    text-align: left;
+    font-weight: 600;
+    border-bottom: 1px solid rgba(94,234,212,0.2);
+  }
+  .compare-table td {
+    padding: 10px 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    color: #d4d4d8;
+    vertical-align: top;
+  }
+  .compare-table tr:hover { background: rgba(255,255,255,0.02); }
+
+  /* 双栏对比 */
+  .dual-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 20px 0;
+  }
+  .dual-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 18px;
+  }
+  .dual-card.old { border-color: rgba(248,113,113,0.2); }
+  .dual-card.new { border-color: rgba(94,234,212,0.2); }
+  .dual-card-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .dual-card.old .dual-card-title { color: #f87171; }
+  .dual-card.new .dual-card-title { color: #5eead4; }
+  .dual-card ul { list-style: none; }
+  .dual-card li {
+    font-size: 13px;
+    color: #a1a1aa;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    line-height: 1.6;
+  }
+  .dual-card li:last-child { border-bottom: none; }
+
+  /* 操作流 */
+  .op-flow {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 16px 0;
+  }
+  .op-flow-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 14px;
+  }
+  .op-step {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+    align-items: flex-start;
+  }
+  .op-step-num {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .old .op-step-num { background: rgba(248,113,113,0.15); color: #f87171; }
+  .new .op-step-num { background: rgba(94,234,212,0.15); color: #5eead4; }
+  .op-step-text {
+    font-size: 13px;
+    color: #d4d4d8;
+    line-height: 1.7;
+    flex: 1;
+  }
+  .op-step-text strong { color: #fff; }
+
+  /* 提示框 */
+  .note {
+    background: rgba(251,191,36,0.08);
+    border-left: 3px solid #fbbf24;
+    padding: 14px 16px;
+    border-radius: 0 8px 8px 0;
+    margin: 20px 0;
+    font-size: 14px;
+    color: #fde68a;
+    line-height: 1.7;
+  }
+  .note-cyan {
+    background: rgba(94,234,212,0.08);
+    border-left: 3px solid #5eead4;
+    padding: 14px 16px;
+    border-radius: 0 8px 8px 0;
+    margin: 20px 0;
+    font-size: 14px;
+    color: #99f6e4;
+    line-height: 1.7;
+  }
+  .note-red {
+    background: rgba(248,113,113,0.08);
+    border-left: 3px solid #f87171;
+    padding: 14px 16px;
+    border-radius: 0 8px 8px 0;
+    margin: 20px 0;
+    font-size: 14px;
+    color: #fca5a5;
+    line-height: 1.7;
+  }
+
+  /* 人事物三角 */
+  .ontology-triangle {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 30px 24px;
+    margin: 20px 0;
+    text-align: center;
+  }
+  .triangle-row {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    margin-bottom: 20px;
+  }
+  .triangle-node {
+    text-align: center;
+  }
+  .triangle-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    font-weight: 700;
+    margin: 0 auto 10px;
+  }
+  .triangle-node.people .triangle-icon { background: rgba(94,234,212,0.15); color: #5eead4; border: 2px solid rgba(94,234,212,0.3); }
+  .triangle-node.events .triangle-icon { background: rgba(56,189,248,0.15); color: #38bdf8; border: 2px solid rgba(56,189,248,0.3); }
+  .triangle-node.objects .triangle-icon { background: rgba(192,132,252,0.15); color: #c084fc; border: 2px solid rgba(192,132,252,0.3); }
+  .triangle-label {
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .triangle-desc {
+    font-size: 12px;
+    color: #a1a1aa;
+    line-height: 1.5;
+    max-width: 140px;
+    margin: 0 auto;
+  }
+  .triangle-center {
+    background: linear-gradient(135deg, rgba(94,234,212,0.1), rgba(56,189,248,0.08));
+    border: 1px solid rgba(94,234,212,0.25);
+    border-radius: 10px;
+    padding: 14px 24px;
+    display: inline-block;
+    margin-top: 12px;
+  }
+  .triangle-center-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #5eead4;
+    margin-bottom: 4px;
+  }
+  .triangle-center-desc {
+    font-size: 12px;
+    color: #a1a1aa;
+    line-height: 1.5;
+  }
+
+  /* Journey 卡片 */
+  .journey-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 20px 0;
+  }
+  .journey-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 14px;
+  }
+  .journey-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #5eead4;
+    margin-bottom: 6px;
+  }
+  .journey-meta {
+    font-size: 12px;
+    color: #a1a1aa;
+    line-height: 1.6;
+  }
+  .journey-meta span { display: block; margin-bottom: 2px; }
+  .journey-meta strong { color: #d4d4d8; font-weight: 500; }
+
+  /* 架构层 */
+  .arch-layer {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 8px;
+  }
+  .arch-layer-label {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #0a0a0f;
+    margin-bottom: 10px;
+  }
+  .arch-layer-content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .arch-node {
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .arch-arrow {
+    text-align: center;
+    color: #52525b;
+    font-size: 14px;
+    margin: 4px 0;
+  }
+
+  /* Code block */
+  .code-block {
+    background: rgba(0,0,0,0.3);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 16px;
+    margin: 16px 0;
+    font-family: 'Monaco', 'Courier New', monospace;
+    font-size: 12px;
+    color: #a1a1aa;
+    line-height: 1.6;
+    overflow-x: auto;
+  }
+  .code-block .key { color: #5eead4; }
+  .code-block .str { color: #fbbf24; }
+  .code-block .comment { color: #71717a; }
+
+  /* 结尾 */
+  .ending {
+    padding: 50px 0;
+    text-align: center;
+  }
+  .ending h2 {
+    font-size: 20px;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, #fff, #5eead4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .ending p {
+    font-size: 14px;
+    color: #a1a1aa;
+    max-width: 540px;
+    margin: 0 auto 24px;
+    line-height: 1.8;
+  }
+
+  @media (max-width: 480px) {
+    .hero h1 { font-size: 22px; }
+    .dual-col { grid-template-columns: 1fr; }
+    .journey-grid { grid-template-columns: 1fr; }
+    .compare-table { font-size: 12px; }
+    .compare-table th, .compare-table td { padding: 8px 6px; }
+    .triangle-row { gap: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-tag">笨猫看AI · 架构深度</div>
+    <h1>人·事·物<br>AI Native 销售体系的底层逻辑</h1>
+    <p class="hero-sub">
+      核心不是重构 CRM，也不是新建 CRM，而是从"人操作流程、物被记录"的二维结构，
+      转向"人·事·物"统一建模——以 Journey 为核心的 Context Engine，
+      让系统理解谁（人）在什么场景（事）下需要什么（物）的什么信息。
+    </p>
+    <div class="hero-meta">
+      <span>2026-09-17</span>·<span>人事物本体 + Context Engineering</span>·<span>给架构师和业务操盘手看</span>
+    </div>
+  </div>
+
+  <!-- 核心判断 -->
+  <div class="chapter">
+    <div class="chapter-num">核心判断</div>
+    <h2>三句话看懂范式转变</h2>
+    <div class="thesis-card">
+      <div class="thesis-label">THESIS</div>
+      <div class="thesis-text">
+        <p><strong>1. 传统销售是"人+事"二维结构：</strong>人（销售）操作事（流程阶段），物（客户/产品/数据）是被动记录的对象。物不会说话、不会关联，人的上限决定了系统的上限。</p>
+        <p><strong>2. AI Native 是"人·事·物"三维模型：</strong>人（角色和关系）、事（Journey 和目标）、物（业务对象和状态）被统一建模。Context Engine 理解三者关系，按需编排上下文——从"人找事、事找物"变成"物找人、事找人"。</p>
+        <p><strong>3. Journey 是上下文引擎，不是流程：</strong>传统流程是 if-then 决策树，固定路径。Journey 是目标引导 + 上下文动态加载 + 护栏约束——同一个 Journey，不同的人、不同的物，执行路径完全不同。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 01 传统模式的二维困境 -->
+  <div class="chapter">
+    <div class="chapter-num">01 · 传统模式</div>
+    <h2>人操作事，物被记录：二维结构的根本局限</h2>
+
+    <p>传统销售体系的本质是<strong>"人+事"的二维结构</strong>：
+    人（销售）是操作者，事（流程阶段）是操作对象，物（客户、产品、订单、数据）是被记录的被动实体。</p>
+
+    <div class="dual-col">
+      <div class="dual-card old">
+        <div class="dual-card-title">人（销售）</div>
+        <ul>
+          <li>是唯一的"理解者"——只有人能理解客户意图</li>
+          <li>是唯一的"执行者"——只有人能推进流程</li>
+          <li>是唯一的"关联者"——只有人能把客户、产品、数据串起来</li>
+          <li>人的能力上限 = 系统的能力上限</li>
+        </ul>
+      </div>
+      <div class="dual-card old">
+        <div class="dual-card-title">事（流程）</div>
+        <ul>
+          <li>是固定的阶段序列（线索→认证→发现→方案→报价→签约）</li>
+          <li>是 if-then 决策树，不能跳跃、不能并行</li>
+          <li>是人推进的——人不点"下一阶段"，事就不动</li>
+          <li>事的设计假设了"标准客户"，但客户从来不标准</li>
+        </ul>
+      </div>
+    </div>
+    <div class="dual-col">
+      <div class="dual-card old" style="grid-column: 1 / -1;">
+        <div class="dual-card-title">物（客户/产品/数据）</div>
+        <ul>
+          <li>是被动记录——客户信息存在 CRM 里，不会主动说话</li>
+          <li>是孤立的——客户数据、产品数据、订单数据在不同系统，不关联</li>
+          <li>是滞后的——销售填了才更新，不填就是空的或旧的</li>
+          <li>是无状态的——记录"是什么"（静态属性），不记录"正在发生什么变化"（动态状态）</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="note">
+      <strong>二维结构的死循环：</strong>事和物决定了人的上限——客户数据散落在 5 个系统，销售就得花 40% 时间找数据；
+      流程是固定的，客户提了流程外的需求，销售就得"绕路"处理。
+      而人又决定了事和物的质量——销售愿意填多少，数据就有多准；销售怎么理解客户，流程就怎么走。
+      <strong>这是一个"人找事、事找物"的被动结构，效率和质量都取决于人。</strong>
+    </div>
+
+    <h3>销售的一天：在二维结构里挣扎</h3>
+
+    <div class="op-flow old">
+      <div class="op-flow-title">销售小张的上午（传统模式）</div>
+      <div class="op-step">
+        <div class="op-step-num">1</div>
+        <div class="op-step-text"><strong>人找事：</strong>打开 CRM，逐个点开客户卡片，判断"今天该跟进谁"</div>
+      </div>
+      <div class="op-step">
+        <div class="op-step-num">2</div>
+        <div class="op-step-text"><strong>事找物：</strong>给客户打电话，挂了之后去产品库翻方案、去报价表查价格、去案例库找参考</div>
+      </div>
+      <div class="op-step">
+        <div class="op-step-num">3</div>
+        <div class="op-step-text"><strong>人记录物：</strong>手动填写跟进记录、创建商机、更新阶段、设提醒</div>
+      </div>
+      <div class="op-step">
+        <div class="op-step-num">4</div>
+        <div class="op-step-text"><strong>物不关联：</strong>客户的订单状态在 ERP、合同在法务系统、使用数据在产品后台——销售要自己去 3 个系统查，然后在脑子里拼起来</div>
+      </div>
+      <div class="op-step">
+        <div class="op-step-num">5</div>
+        <div class="op-step-text"><strong>周五补录：</strong>花 2 小时补录本周的跟进记录（因为平时太忙没填）</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 02 人事物三维模型 -->
+  <div class="chapter">
+    <div class="chapter-num">02 · AI Native 模型</div>
+    <h2>人·事·物：从二维到三维的本质跃迁</h2>
+
+    <p>AI Native 的本质不是"给 CRM 加个 AI"，而是<strong>把人、事、物统一建模成系统能理解的结构</strong>，
+    让系统理解三者之间的关系和状态，而不是只记录孤立的数据。</p>
+
+    <div class="ontology-triangle">
+      <div class="triangle-row">
+        <div class="triangle-node people">
+          <div class="triangle-icon">人</div>
+          <div class="triangle-label">People</div>
+          <div class="triangle-desc">角色、关系、决策权、偏好、交互历史</div>
+        </div>
+        <div class="triangle-node events">
+          <div class="triangle-icon">事</div>
+          <div class="triangle-label">Events</div>
+          <div class="triangle-desc">Journey、目标、触发、状态转换、结果</div>
+        </div>
+        <div class="triangle-node objects">
+          <div class="triangle-icon">物</div>
+          <div class="triangle-label">Objects</div>
+          <div class="triangle-desc">业务对象、属性、关系、实时状态流</div>
+        </div>
+      </div>
+      <div class="triangle-center">
+        <div class="triangle-center-title">Context Engine（上下文引擎）</div>
+        <div class="triangle-center-desc">理解"谁在什么场景下需要什么的什么信息"，动态编排上下文</div>
+      </div>
+    </div>
+
+    <h3>人：从"联系人"到"关系网络中的角色"</h3>
+    <table class="compare-table">
+      <tr>
+        <th>维度</th>
+        <th>传统 CRM（二维）</th>
+        <th>AI Native 模型（三维）</th>
+      </tr>
+      <tr>
+        <td><strong>人的定义</strong></td>
+        <td>联系人（姓名、电话、职位）</td>
+        <td>角色 + 关系网络 + 决策权 + 偏好 + 交互记忆</td>
+      </tr>
+      <tr>
+        <td><strong>人的关系</strong></td>
+        <td>属于哪个公司（单维度）</td>
+        <td>决策链图谱（谁影响谁、谁拍板、谁是阻碍、谁的话有分量）</td>
+      </tr>
+      <tr>
+        <td><strong>人的状态</strong></td>
+        <td>静态字段（职位、级别）</td>
+        <td>动态状态（最近态度变化、新承诺、风险信号、活跃度）</td>
+      </tr>
+      <tr>
+        <td><strong>人的权限</strong></td>
+        <td>不建模（销售自己判断）</td>
+        <td>显式建模（什么角色能审批什么、能看什么数据、能承诺什么）</td>
+      </tr>
+    </table>
+
+    <h3>事：从"流程阶段"到"目标引导的 Journey"</h3>
+    <table class="compare-table">
+      <tr>
+        <th>维度</th>
+        <th>传统流程（二维）</th>
+        <th>AI Native Journey（三维）</th>
+      </tr>
+      <tr>
+        <td><strong>事的定义</strong></td>
+        <td>阶段序列（阶段1→阶段2→阶段3）</td>
+        <td>目标 + 触发条件 + 成功标准 + 护栏（goal-oriented）</td>
+      </tr>
+      <tr>
+        <td><strong>事的路径</strong></td>
+        <td>固定路径，不能跳跃/并行</td>
+        <td>动态路径，可并行、可跳跃、可回溯</td>
+      </tr>
+      <tr>
+        <td><strong>事的触发</strong></td>
+        <td>人工推进（人点按钮）</td>
+        <td>事件驱动（物的状态变化、人的行为信号自动触发）</td>
+      </tr>
+      <tr>
+        <td><strong>事的异常</strong></td>
+        <td>流程外的需求 = 人工绕路</td>
+        <td>异常是 Journey 的一部分，有明确的 escalation 规则</td>
+      </tr>
+    </table>
+
+    <h3>物：从"数据记录"到"有状态的业务对象"</h3>
+    <table class="compare-table">
+      <tr>
+        <th>维度</th>
+        <th>传统数据（二维）</th>
+        <th>AI Native 模型（三维）</th>
+      </tr>
+      <tr>
+        <td><strong>物的定义</strong></td>
+        <td>表和字段（客户表、产品表、订单表）</td>
+        <td>业务对象（有属性、有关系、有行为、有实时状态）</td>
+      </tr>
+      <tr>
+        <td><strong>物的关系</strong></td>
+        <td>外键关联（技术层面）</td>
+        <td>语义关系（客户→持有→订阅、订单→包含→商品、合同→约束→权益）</td>
+      </tr>
+      <tr>
+        <td><strong>物的状态</strong></td>
+        <td>静态值（订单状态=已发货）</td>
+        <td>实时状态流（订单正在配送、预计明天到、客户已签收、满意度待评）</td>
+      </tr>
+      <tr>
+        <td><strong>物的变化</strong></td>
+        <td>人改了才变</td>
+        <td>物的变化自动产生信号，触发事（Journey），推荐人去行动</td>
+      </tr>
+    </table>
+
+    <div class="note-cyan">
+      <strong>关键转变：</strong>在传统模式里，物是死的——客户数据躺在 CRM 里，不会主动告诉你"这个客户有风险"。
+      在 AI Native 模型里，物是活的——客户的使用率下降、订单异常、决策人变动，
+      这些物的状态变化会自动产生信号，触发对应的 Journey，推荐对应的人去行动。
+      <strong>从"人找事、事找物"变成"物找人、事找人"。</strong>
+    </div>
+  </div>
+
+  <!-- 03 Journey 是上下文引擎 -->
+  <div class="chapter">
+    <div class="chapter-num">03 · 核心概念</div>
+    <h2>Journey 是上下文引擎，不是流程</h2>
+
+    <p>这是最容易被误解的地方。很多人把 Journey 当成"更智能的流程"，但本质完全不同。</p>
+
+    <div class="dual-col">
+      <div class="dual-card old">
+        <div class="dual-card-title">传统流程（Flow）</div>
+        <ul>
+          <li>if-then 决策树，路径固定</li>
+          <li>节点是"动作"（打电话、发邮件、填表单）</li>
+          <li>上下文是节点的输入输出，静态传递</li>
+          <li>同一个流程，所有客户走同一条路</li>
+          <li>异常 = 流程崩溃或转人工</li>
+          <li>设计工具：Visio、流程图、BPM</li>
+        </ul>
+      </div>
+      <div class="dual-card new">
+        <div class="dual-card-title">AI Native Journey</div>
+        <ul>
+          <li>目标引导 + 护栏约束，路径动态</li>
+          <li>节点是"上下文块"（知识、规则、工具、记忆）</li>
+          <li>上下文是按需加载的，渐进式披露</li>
+          <li>同一个 Journey，不同人/不同物，路径完全不同</li>
+          <li>异常 = Journey 的一部分，有 escalation 规则</li>
+          <li>设计工具：自然语言 + Context Graph + Ghostwriter</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>同一个 Journey，为什么路径不同？</h3>
+
+    <p>以"报价谈判 Journey"为例。目标是一样的（报价并推进签约），但 Context Engine 会根据<strong>人</strong>和<strong>物</strong>的不同，加载完全不同的上下文：</p>
+
+    <table class="compare-table">
+      <tr>
+        <th>场景</th>
+        <th>人（角色）</th>
+        <th>物（客户状态）</th>
+        <th>Context Engine 加载的上下文</th>
+        <th>执行路径</th>
+      </tr>
+      <tr>
+        <td><strong>场景 A</strong></td>
+        <td>CFO（决策者）</td>
+        <td>老客户、年付、无逾期</td>
+        <td>续约折扣规则、历史报价、竞品动态、CFO 偏好（关注 ROI）</td>
+        <td>直接给方案 + ROI 测算，快速推进签约</td>
+      </tr>
+      <tr>
+        <td><strong>场景 B</strong></td>
+        <td>采购经理（执行者）</td>
+        <td>新客户、首次合作、有竞品</td>
+        <td>新客户准入规则、竞品对比、采购流程模板、审批链</td>
+        <td>先做资质审核，再给方案，需要多轮沟通</td>
+      </tr>
+      <tr>
+        <td><strong>场景 C</strong></td>
+        <td>CEO（决策者）</td>
+        <td>战略客户、有定制需求</td>
+        <td>战略客户政策、定制化能力、高管对接流程、特殊审批</td>
+        <td>触发高管对接 Journey，定制方案，走特殊审批</td>
+      </tr>
+    </table>
+
+    <div class="note-cyan">
+      <strong>Journey 的本质：</strong>不是"第几步做什么"，而是"在当前的人、事、物状态下，Agent 应该知道什么、能做什么、不能做什么"。
+      Journey 定义的是<strong>目标和边界</strong>，Context Engine 负责<strong>动态编排上下文</strong>，Agent 负责<strong>在边界内自主推理和执行</strong>。
+    </div>
+
+    <h3>Context Engine 的架构：8 类 Context Block</h3>
+
+    <p>Context Engine 通过 <strong>8 类 Context Block</strong> 组织上下文，通过 <strong>Conditions</strong> 决定何时激活哪些 Block：</p>
+
+    <div class="dual-col">
+      <div class="dual-card new">
+        <div class="dual-card-title">Context Block 类型</div>
+        <ul>
+          <li><strong>Journey：</strong>目标定义（trigger + outcome）</li>
+          <li><strong>Memory：</strong>客户历史、对话记忆、槽位状态</li>
+          <li><strong>Knowledge：</strong>产品文档、案例库、行业知识</li>
+          <li><strong>Tool：</strong>外部系统调用（CRM/报价/审批）</li>
+          <li><strong>Rule/Policy：</strong>业务规则、合规护栏</li>
+          <li><strong>Workflow：</strong>需要特定顺序的步骤指导</li>
+          <li><strong>Glossary：</strong>业务术语、产品名称</li>
+          <li><strong>Response：</strong>品牌语气、话术风格</li>
+        </ul>
+      </div>
+      <div class="dual-card new">
+        <div class="dual-card-title">Condition 激活机制</div>
+        <ul>
+          <li><strong>基于状态：</strong>Journey 激活、字段非空、权限满足</li>
+          <li><strong>基于观察：</strong>客户提到某话题、风险信号出现</li>
+          <li><strong>基于时间：</strong>到期前 N 天、超时未跟进</li>
+          <li><strong>基于组合：</strong>AND/OR/NOT 逻辑组合</li>
+        </ul>
+        <div style="margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.06);font-size:12px;color:#5eead4;">
+          条件决定在当前人事物状态下激活哪些 Context Blocks
+        </div>
+      </div>
+    </div>
+
+    <h3>一个完整示例：需求发现 Journey</h3>
+
+    <div class="code-block">
+<span class="comment"># Context Block 定义（组合式架构）</span>
+
+<span class="key">context_blocks:</span>
+
+  <span class="comment"># Journey Block：定义目标和边界</span>
+  - <span class="key">type:</span> journey
+    <span class="key">id:</span> <span class="str">"discovery"</span>
+    <span class="key">trigger:</span>
+      - SQL 确认（线索认证通过）
+      - 首次会议已预约
+      - 客户主动咨询产品功能
+    <span class="key">outcome:</span>
+      <span class="key">success:</span> 需求文档完整 + 决策链清晰 + 预算明确
+      <span class="key">failure:</span> 客户拒绝沟通 OR 需求超出服务范围
+
+  <span class="comment"># Memory Block：需要记住什么（人的信息）</span>
+  - <span class="key">type:</span> memory
+    <span class="key">id:</span> <span class="str">"discovery_session"</span>
+    <span class="key">conditions:</span>
+      when: journey_active(<span class="str">"discovery"</span>)
+    <span class="key">slots:</span>
+      - pain_points: [列表，实时更新]
+      - decision_makers: [姓名+职位+影响力+偏好]
+      - budget_range: {min, max, confidence, source}
+      - competitors: [已知竞品+客户对比维度]
+      - next_meeting: {date, agenda, participants}
+
+  <span class="comment"># Knowledge Block：需要什么知识（物的信息）</span>
+  - <span class="key">type:</span> knowledge
+    <span class="key">id:</span> <span class="str">"discovery_frameworks"</span>
+    <span class="key">conditions:</span>
+      when: journey_active(<span class="str">"discovery"</span>)
+    <span class="key">content:</span>
+      - 行业痛点库（按行业/规模/成熟度分类）
+      - SPIN 提问框架（情况/问题/暗示/需求-回报）
+      - 竞品对比矩阵（功能/价格/实施周期）
+
+  <span class="comment"># Rule Block：业务护栏（事的边界）</span>
+  - <span class="key">type:</span> rule
+    <span class="key">id:</span> <span class="str">"discovery_gates"</span>
+    <span class="key">conditions:</span>
+      when: journey_active(<span class="str">"discovery"</span>)
+    <span class="key">rules:</span>
+      - <span class="str">"至少识别 3 个痛点才算完成"</span>
+      - <span class="str">"预算 3 次拒绝透露 → 用行业均值估算+标记低置信度"</span>
+      - <span class="str">"决策链 ≥4 人 → 标记复杂销售+建议引入售前"</span>
+      - <span class="str">"客户提到竞品 → 必须了解对比维度和倾向性"</span>
+
+  <span class="comment"># Tool Block：需要什么工具（物的操作）</span>
+  - <span class="key">type:</span> tool
+    <span class="key">id:</span> <span class="str">"decision_chain_builder"</span>
+    <span class="key">conditions:</span>
+      when: journey_active(<span class="str">"discovery"</span>)
+           AND mentioned_person
+    <span class="key">tool:</span> 构建决策链图谱（自动识别职位关系+影响力评分）
+    </div>
+
+    <div class="note">
+      <strong>关键洞察：</strong>Journey 本身不包含 Memory/Knowledge/Rule/Tool，它们是<strong>并列的 Context Blocks</strong>，
+      通过 Conditions 动态组合。这是<strong>组合式架构</strong>，不是层次式架构。同一个 Memory Block 可以被多个 Journey 共享，
+      同一个 Journey 可以在不同条件下激活不同的 Knowledge Blocks。<strong>人事物的理解被分层沉淀，按需组合。</strong>
+    </div>
+  </div>
+
+  <!-- 04 操作体验转变 -->
+  <div class="chapter">
+    <div class="chapter-num">04 · 操作体验</div>
+    <h2>从"人找事、事找物"到"物找人、事找人"</h2>
+
+    <div class="op-flow new">
+      <div class="op-flow-title">销售小张的上午（AI Native 模式）</div>
+      <div class="op-step">
+        <div class="op-step-num">1</div>
+        <div class="op-step-text"><strong>物找人：</strong>打开工作台，Context Engine 已根据物的状态变化自动生成"今日重点"——3 个客户使用率下降（物的信号）、2 个商机到了关键节点（事的状态）、1 个合同待审批（人的权限匹配）</div>
+      </div>
+      <div class="op-step">
+        <div class="op-step-num">2</div>
+        <div class="op-step-text"><strong>事找人：</strong>给客户打电话，Agent 实时识别意图，自动触发"需求发现 Journey"，Context Engine 加载该客户的历史交互（人层）、行业痛点和 SPIN 框架（物层）、当前商机状态（事层）</div>
+      </div>
+      <div class="op-step">
+        <div class="op-step-num">3</div>
+        <div class="op-step-text"><strong>物自动关联：</strong>Agent 自动把客户的订单（ERP）、合同（法务系统）、使用数据（产品后台）、决策链（CRM）关联起来呈现，不需要销售去 4 个系统查</div>
+      </div>
+      <div class="op-step">
+        <div class="op-step-num">4</div>
+        <div class="op-step-text"><strong>人审查，不录入：</strong>Agent 自动提取需求、识别决策人、创建商机、生成方案、计算报价。销售只需要审查和调整高风险决策（如超折扣审批、定制承诺），不需要手动填任何字段</div>
+      </div>
+      <div class="op-step">
+        <div class="op-step-num">5</div>
+        <div class="op-step-text"><strong>周五不补录：</strong>所有数据都是执行过程中自动沉淀的（人的交互→Memory Block，物的变化→Object State，事的进展→Journey Status）。销售在审查本周 Journey 的执行结果，调整下周的目标和护栏</div>
+      </div>
+    </div>
+
+    <h3>操作范式的五个根本差异</h3>
+
+    <table class="compare-table">
+      <tr>
+        <th>维度</th>
+        <th>传统（人找事、事找物）</th>
+        <th>AI Native（物找人、事找人）</th>
+      </tr>
+      <tr>
+        <td><strong>人的动作</strong></td>
+        <td>输入数据、点击按钮、推进流程</td>
+        <td>定义目标、审查结果、调整护栏</td>
+      </tr>
+      <tr>
+        <td><strong>数据来源</strong></td>
+        <td>人工录入（人愿意填多少）</td>
+        <td>执行副产物（人的交互+物的变化自动沉淀）</td>
+      </tr>
+      <tr>
+        <td><strong>流程驱动</strong></td>
+        <td>人工推进（人不点就不动）</td>
+        <td>事件触发（物的变化、人的行为自动启动事）</td>
+      </tr>
+      <tr>
+        <td><strong>知识获取</strong></td>
+        <td>人主动查找（去多个系统翻）</td>
+        <td>Context Engine 按需加载（Journey 自动注入相关人事物上下文）</td>
+      </tr>
+      <tr>
+        <td><strong>管理方式</strong></td>
+        <td>看报表（滞后的汇总）</td>
+        <td>实时感知（物的信号自动预警+推荐事+匹配人）</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- 05 Journey 从哪里来 -->
+  <div class="chapter">
+    <div class="chapter-num">05 · Journey 从哪里来</div>
+    <h2>从历史业务实践中归纳人事物模式</h2>
+
+    <p>Context Engine 不是凭空设计的，而是<strong>从历史业务实践中归纳人事物的模式</strong>。这是一个"观察 → 识别模式 → 抽象定义 → 验证优化"的循环。</p>
+
+    <h3>五步挖掘法</h3>
+
+    <div class="op-flow">
+      <div class="op-step">
+        <div class="op-step-num" style="background:rgba(94,234,212,0.15);color:#5eead4;">1</div>
+        <div class="op-step-text">
+          <strong>采集原始数据</strong><br>
+          收集 10,000+ 条销售对话记录、CRM 操作日志、成交/流失案例、客户反馈、系统事件日志
+        </div>
+      </div>
+      <div class="op-step">
+        <div class="op-step-num" style="background:rgba(94,234,212,0.15);color:#5eead4;">2</div>
+        <div class="op-step-text">
+          <strong>识别人事物模式</strong><br>
+          <strong>人：</strong>哪些角色反复出现？决策链的典型结构？<br>
+          <strong>事：</strong>哪些目标高频重复？触发条件是什么？<br>
+          <strong>物：</strong>哪些业务对象的状态变化会触发行动？
+        </div>
+      </div>
+      <div class="op-step">
+        <div class="op-step-num" style="background:rgba(94,234,212,0.15);color:#5eead4;">3</div>
+        <div class="op-step-text">
+          <strong>聚类异常和分支</strong><br>
+          什么情况下事中断？人的哪些行为导致物的异常变化？资深销售如何应对复杂决策链？
+        </div>
+      </div>
+      <div class="op-step">
+        <div class="op-step-num" style="background:rgba(94,234,212,0.15);color:#5eead4;">4</div>
+        <div class="op-step-text">
+          <strong>提取隐式规则</strong><br>
+          Top sales 的成功案例里，有哪些人事物的关联规则是新人不知道的？（如"CFO 关注 ROI，CTO 关注稳定性"）
+        </div>
+      </div>
+      <div class="op-step">
+        <div class="op-step-num" style="background:rgba(94,234,212,0.15);color:#5eead4;">5</div>
+        <div class="op-step-text">
+          <strong>形成候选 Context Blocks</strong><br>
+          将模式抽象为 Journey + 配套的 Memory/Knowledge/Rule/Tool，业务专家验证、调整、合并
+        </div>
+      </div>
+    </div>
+
+    <h3>案例：线索认证 Journey 的发现</h3>
+
+    <div class="note">
+      <strong>观察（人事物数据）：</strong><br>
+      • <strong>人：</strong>68% 的线索在首次接触后被放弃，但只有 23% 有明确的放弃理由<br>
+      • <strong>事：</strong>高转化销售在前 3 分钟快速判断：行业/规模/需求/预算四个维度<br>
+      • <strong>物：</strong>工商信息、历史交互记录、行业标签对判断有显著影响<br><br>
+
+      <strong>抽象（Context Blocks）：</strong><br>
+      • <strong>Journey：</strong>"线索认证"，目标是判断是否值得跟进<br>
+      • <strong>Knowledge Block：</strong>目标客户画像（人层）、行业适配矩阵（物层）<br>
+      • <strong>Rule Block：</strong>4 个维度评分 < 6 分 → 礼貌拒绝（事的边界）<br>
+      • <strong>Memory Block：</strong>记录拒绝原因和潜在时机（人的历史）<br><br>
+
+      <strong>结果：</strong>线索认证时间从平均 20 分钟降至 5 分钟，有效线索占比从 32% 提升至 58%
+    </div>
+
+    <h3>L2C 的 8 个 Journey：人事物的设计逻辑</h3>
+
+    <p>传统 L2C 是线性流水线。AI Native 模式下，L2C 拆成 <strong>8 个独立的 Journey</strong>，
+    每个 Journey 都明确涉及哪些人（角色）、要达成什么事（目标）、操作哪些物（业务对象）：</p>
+
+    <div class="journey-grid">
+      <div class="journey-card">
+        <div class="journey-name">① 线索认证</div>
+        <div class="journey-meta">
+          <span><strong>人：</strong>SDR、销售</span>
+          <span><strong>事：</strong>判断线索是否值得跟进</span>
+          <span><strong>物：</strong>线索对象、工商信息、历史交互</span>
+          <span><strong>触发：</strong>新线索进入系统</span>
+        </div>
+      </div>
+      <div class="journey-card">
+        <div class="journey-name">② 需求发现</div>
+        <div class="journey-meta">
+          <span><strong>人：</strong>销售、客户决策链</span>
+          <span><strong>事：</strong>挖掘需求、决策链、预算</span>
+          <span><strong>物：</strong>客户画像、行业痛点、竞品对象</span>
+          <span><strong>触发：</strong>SQL 确认/首次会议</span>
+        </div>
+      </div>
+      <div class="journey-card">
+        <div class="journey-name">③ 方案设计</div>
+        <div class="journey-meta">
+          <span><strong>人：</strong>销售、售前、客户技术负责人</span>
+          <span><strong>事：</strong>生成定制化方案</span>
+          <span><strong>物：</strong>产品库、案例库、配置规则对象</span>
+          <span><strong>触发：</strong>需求明确</span>
+        </div>
+      </div>
+      <div class="journey-card">
+        <div class="journey-name">④ 报价谈判</div>
+        <div class="journey-meta">
+          <span><strong>人：</strong>销售、审批人、客户采购</span>
+          <span><strong>事：</strong>推进签约</span>
+          <span><strong>物：</strong>报价对象、折扣规则、合同模板</span>
+          <span><strong>触发：</strong>方案确认</span>
+        </div>
+      </div>
+      <div class="journey-card">
+        <div class="journey-name">⑤ 上线交付</div>
+        <div class="journey-meta">
+          <span><strong>人：</strong>交付经理、客户成功、客户 IT</span>
+          <span><strong>事：</strong>客户成功上线</span>
+          <span><strong>物：</strong>实施计划对象、培训材料、项目任务</span>
+          <span><strong>触发：</strong>合同签署</span>
+        </div>
+      </div>
+      <div class="journey-card">
+        <div class="journey-name">⑥ 采用增购</div>
+        <div class="journey-meta">
+          <span><strong>人：</strong>客户成功、销售、客户业务负责人</span>
+          <span><strong>事：</strong>提升使用率、挖掘增购</span>
+          <span><strong>物：</strong>使用数据对象、健康度模型、增购产品</span>
+          <span><strong>触发：</strong>使用数据异常</span>
+        </div>
+      </div>
+      <div class="journey-card">
+        <div class="journey-name">⑦ 续约保卫</div>
+        <div class="journey-meta">
+          <span><strong>人：</strong>客户成功、销售、客户决策人</span>
+          <span><strong>事：</strong>防止流失、促成续约</span>
+          <span><strong>物：</strong>续约规则、流失风险模型、竞品动态</span>
+          <span><strong>触发：</strong>到期前 90 天/风险信号</span>
+        </div>
+      </div>
+      <div class="journey-card">
+        <div class="journey-name">⑧ 退货退款</div>
+        <div class="journey-meta">
+          <span><strong>人：</strong>客服、销售、客户</span>
+          <span><strong>事：</strong>最大化挽留、合规处理</span>
+          <span><strong>物：</strong>订单对象、库存、支付、退货政策</span>
+          <span><strong>触发：</strong>客户提出退货</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="note-cyan">
+      <strong>不是流水线，是网络：</strong>8 个 Journey 共享同一套人事物模型。
+      谈判中（事④）发现客户决策人变动（人的变化）→ 自动跳回需求发现（事②）；
+      退货（事⑧）分析出客户对某产品不满意（物的信号）→ 触发续约保卫（事⑦）的风险标记；
+      使用数据异常（物的变化）→ 自动启动采用增购（事⑥）的干预。
+      <strong>物的变化触发事，事的变化涉及人，人的行为改变物——三者形成闭环。</strong>
+    </div>
+  </div>
+
+  <!-- 06 Context Engine 架构 -->
+  <div class="chapter">
+    <div class="chapter-num">06 · 架构基础</div>
+    <h2>Context Engine：人事物的三层编排</h2>
+
+    <p>Journey 能形成网络的前提，是底层有一个<strong>Context Engine（上下文引擎）</strong>。
+    它不是简单的"把历史记录拼在一起"，而是理解人、事、物三者的关系和状态，按需动态编排上下文。</p>
+
+    <div class="arch-layer">
+      <div class="arch-layer-label" style="background:linear-gradient(135deg,#5eead4,#38bdf8);">人层（People Layer）</div>
+      <div class="arch-layer-content">
+        <span class="arch-node" style="background:rgba(45,212,191,0.15);color:#5eead4;">角色图谱</span>
+        <span class="arch-node" style="background:rgba(45,212,191,0.15);color:#5eead4;">决策链关系</span>
+        <span class="arch-node" style="background:rgba(45,212,191,0.15);color:#5eead4;">权限分级</span>
+        <span class="arch-node" style="background:rgba(45,212,191,0.15);color:#5eead4;">偏好和禁忌</span>
+        <span class="arch-node" style="background:rgba(45,212,191,0.15);color:#5eead4;">交互记忆</span>
+      </div>
+      <p style="margin-top:12px;font-size:13px;color:#a1a1aa;">理解"谁在参与"——不只是联系人，而是关系网络中的角色</p>
+    </div>
+
+    <div class="arch-layer">
+      <div class="arch-layer-label" style="background:linear-gradient(135deg,#38bdf8,#818cf8);">事层（Events Layer）</div>
+      <div class="arch-layer-content">
+        <span class="arch-node" style="background:rgba(56,189,248,0.15);color:#38bdf8;">Journey 网络</span>
+        <span class="arch-node" style="background:rgba(56,189,248,0.15);color:#38bdf8;">目标和触发</span>
+        <span class="arch-node" style="background:rgba(56,189,248,0.15);color:#38bdf8;">状态机</span>
+        <span class="arch-node" style="background:rgba(56,189,248,0.15);color:#38bdf8;">护栏和 escalation</span>
+        <span class="arch-node" style="background:rgba(56,189,248,0.15);color:#38bdf8;">事件路由</span>
+      </div>
+      <p style="margin-top:12px;font-size:13px;color:#a1a1aa;">理解"正在发生什么事"——不只是阶段，而是目标引导的 Journey</p>
+    </div>
+
+    <div class="arch-layer">
+      <div class="arch-layer-label" style="background:linear-gradient(135deg,#818cf8,#c084fc);">物层（Objects Layer）</div>
+      <div class="arch-layer-content">
+        <span class="arch-node" style="background:rgba(129,140,248,0.15);color:#818cf8;">业务对象模型</span>
+        <span class="arch-node" style="background:rgba(129,140,248,0.15);color:#818cf8;">属性和关系</span>
+        <span class="arch-node" style="background:rgba(129,140,248,0.15);color:#818cf8;">实时状态流</span>
+        <span class="arch-node" style="background:rgba(129,140,248,0.15);color:#818cf8;">变化信号</span>
+        <span class="arch-node" style="background:rgba(129,140,248,0.15);color:#818cf8;">知识和术语</span>
+      </div>
+      <p style="margin-top:12px;font-size:13px;color:#a1a1aa;">理解"涉及什么业务对象"——不只是数据记录，而是有状态的实体</p>
+    </div>
+
+    <div class="note">
+      <strong>渐进式披露（Progressive Disclosure）：</strong>Context Engine 不是把所有人、所有事、所有物的信息一次性塞给 Agent。
+      它理解"当前这个事（Journey）、涉及这些人（角色）、操作这些物（业务对象），需要什么上下文"，
+      只加载最相关的信息。无关信息会竞争模型注意力，增加幻觉风险。
+    </div>
+
+    <h3>Context Engine 的五个核心能力</h3>
+
+    <table class="compare-table">
+      <tr>
+        <th>能力</th>
+        <th>做什么</th>
+        <th>例子（人事物视角）</th>
+      </tr>
+      <tr>
+        <td><strong>关系理解</strong></td>
+        <td>理解人、事、物之间的语义关系</td>
+        <td>"这个客户的 CFO（人）之前在竞品公司工作过" → 自动加载竞品信息（物）和 CFO 的历史偏好（人）</td>
+      </tr>
+      <tr>
+        <td><strong>状态感知</strong></td>
+        <td>实时感知物的状态变化和人的行为信号</td>
+        <td>"客户使用率（物）连续 2 周下降 30%" → 自动触发采用增购 Journey（事）并通知客户成功（人）</td>
+      </tr>
+      <tr>
+        <td><strong>上下文编排</strong></td>
+        <td>根据当前事和人，动态加载相关物的信息</td>
+        <td>报价谈判 Journey（事）+ CFO 角色（人）→ 加载 ROI 模板、历史报价（物）、CFO 偏好的沟通方式（人）</td>
+      </tr>
+      <tr>
+        <td><strong>事件路由</strong></td>
+        <td>物的变化触发事，事的变化通知人</td>
+        <td>"合同签署"（物的状态变化）→ 触发上线交付 Journey（事）→ 通知交付经理（人）</td>
+      </tr>
+      <tr>
+        <td><strong>记忆沉淀</strong></td>
+        <td>执行过程中自动沉淀人事物的新信息</td>
+        <td>通话中发现客户新决策人（人）→ 自动更新决策链图谱（人层）+ 创建跟进任务（事层）+ 关联客户对象（物层）</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- 07 转型挑战 -->
+  <div class="chapter">
+    <div class="chapter-num">07 · 转型挑战</div>
+    <h2>从二维到三维：三个关键挑战</h2>
+
+    <div class="op-flow">
+      <div class="op-step">
+        <div class="op-step-num" style="background:rgba(248,113,113,0.15);color:#f87171;">1</div>
+        <div class="op-step-text">
+          <strong>业务建模：从"建表"到"建人事物模型"</strong><br>
+          传统系统设计是"建表"——客户表、产品表、订单表，字段是技术属性。AI Native 需要"建人事物模型"——客户（人）有什么关系网络、订单（物）的什么状态变化会触发什么事、报价谈判（事）涉及哪些人和物。这需要 BA 有领域建模能力，不是 IT 能独立完成的。<strong>模型的深度决定了 Context Engine 的理解上限。</strong>
+        </div>
+      </div>
+      <div class="op-step">
+        <div class="op-step-num" style="background:rgba(251,146,60,0.15);color:#fb923c;">2</div>
+        <div class="op-step-text">
+          <strong>物的激活：从"死数据"到"活信号"</strong><br>
+          传统数据是静态记录，物的变化不会主动通知任何人。AI Native 需要物的状态变化能产生信号、触发事（Journey）、推荐人去行动。这需要打通核心系统（CRM/ERP/产品后台），建立实时状态流和事件订阅机制。<strong>物不激活，人事物闭环就转不起来。</strong>
+        </div>
+      </div>
+      <div class="op-step">
+        <div class="op-step-num" style="background:rgba(251,191,36,0.15);color:#fbbf24;">3</div>
+        <div class="op-step-text">
+          <strong>人的转型：从"操作者"到"上下文设计者+审查者"</strong><br>
+          销售不再花 40% 时间填 CRM，但需要能设计 Journey（定义目标、护栏、异常）、审查 Agent 执行结果、处理高价值客户的复杂关系。组织需要从"招销售"转向"招 BA（建人事物模型）+ 运营（监控 Journey）+ 高价值销售（处理复杂人际关系）"。<strong>度量体系也要从"看个人业绩"转向"看 Journey 成功率"。</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="note-red">
+      <strong>最大的风险：</strong>把 AI Native 当成"CRM 升级"来实施。如果只是换个系统、数据迁移、培训操作，
+      那就又回到了"人操作、物被记录"的二维老路。真正的转变是：<strong>从记录"发生了什么"，到建模"人事物的关系和状态"，
+      让系统理解业务语义，而不只是存储数据。</strong>
+    </div>
+  </div>
+
+  <!-- 结语 -->
+  <div class="ending">
+    <h2>不是 CRM 升级，是底层逻辑重构</h2>
+    <p>
+      传统销售体系的底层假设是"人是唯一的理解者和执行者"，所以系统只需要记录人做了什么。
+      AI Native 的底层假设是"系统能理解人事物的关系并自主执行"，所以系统需要建立模型、编排上下文、感知变化。
+    </p>
+    <p>
+      事和物决定了人的上限——当物能主动说话（状态变化产生信号）、事能自动推进（Journey 自动触发），
+      人就从繁琐的操作中解放出来，去做只有人能做的事：建立信任、处理复杂关系、做高价值判断。
+    </p>
+    <p style="color:#5eead4;font-weight:600;margin-top:24px;">
+      这不是给 CRM 加个 AI 插件，而是从"人+事"二维结构到"人·事·物"三维模型的范式转变。
+    </p>
+  </div>
+
+</div>
+
+</body>
+</html>
+<!-- 内容基于 Sierra Context Engineering 架构思想，强化人事物本体视角 -->

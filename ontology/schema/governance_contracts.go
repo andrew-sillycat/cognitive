@@ -51,7 +51,6 @@ type ReleaseRecord struct {
 	ID                 string   `yaml:"id" json:"id"`
 	CommitRef          string   `yaml:"commit_ref" json:"commit_ref"`
 	OntologyRevision   string   `yaml:"ontology_revision" json:"ontology_revision"`
-	PolicyRevision     string   `yaml:"policy_revision" json:"policy_revision"`
 	LogicRevision      string   `yaml:"logic_revision" json:"logic_revision"`
 	JourneyRevision    string   `yaml:"journey_revision" json:"journey_revision"`
 	AnalysisRevision   string   `yaml:"analysis_revision" json:"analysis_revision"`
@@ -65,19 +64,19 @@ type ReleaseRecord struct {
 // itself owns datasets, cases, metrics and pass thresholds.
 type EvaluationSuite struct {
 	DefinitionEnvelope `yaml:",inline" json:",inline"`
-	DatasetRefs        []string            `yaml:"dataset_refs,omitempty" json:"dataset_refs,omitempty"`
-	EvalCases          []EvaluationCase    `yaml:"eval_cases,omitempty" json:"eval_cases,omitempty"`
-	Metrics            []string            `yaml:"metrics,omitempty" json:"metrics,omitempty"`
-	PassThresholds     []PassThreshold     `yaml:"pass_thresholds,omitempty" json:"pass_thresholds,omitempty"`
-	ReplayPolicy       string              `yaml:"replay_policy,omitempty" json:"replay_policy,omitempty"`
+	DatasetRefs        []string         `yaml:"dataset_refs,omitempty" json:"dataset_refs,omitempty"`
+	EvalCases          []EvaluationCase `yaml:"eval_cases,omitempty" json:"eval_cases,omitempty"`
+	Metrics            []string         `yaml:"metrics,omitempty" json:"metrics,omitempty"`
+	PassThresholds     []PassThreshold  `yaml:"pass_thresholds,omitempty" json:"pass_thresholds,omitempty"`
+	ReplayPolicy       string           `yaml:"replay_policy,omitempty" json:"replay_policy,omitempty"`
 }
 
 // EvaluationCase is one scenario a suite replays against the definition.
 type EvaluationCase struct {
-	ID          string   `yaml:"id" json:"id"`
-	Name        string   `yaml:"name,omitempty" json:"name,omitempty"`
-	Given       []string `yaml:"given,omitempty" json:"given,omitempty"`
-	Expect      []string `yaml:"expect,omitempty" json:"expect,omitempty"`
+	ID           string   `yaml:"id" json:"id"`
+	Name         string   `yaml:"name,omitempty" json:"name,omitempty"`
+	Given        []string `yaml:"given,omitempty" json:"given,omitempty"`
+	Expect       []string `yaml:"expect,omitempty" json:"expect,omitempty"`
 	EvidenceRefs []string `yaml:"evidence_refs,omitempty" json:"evidence_refs,omitempty"`
 }
 

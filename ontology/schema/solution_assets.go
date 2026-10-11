@@ -203,7 +203,6 @@ type DeliveryManifest struct {
 	DefinitionEnvelope `yaml:",inline" json:",inline"`
 	ReleaseRef         string   `yaml:"release_ref,omitempty" json:"release_ref,omitempty"`
 	OntologyRevision   string   `yaml:"ontology_revision,omitempty" json:"ontology_revision,omitempty"`
-	PolicyRevision     string   `yaml:"policy_revision,omitempty" json:"policy_revision,omitempty"`
 	LogicRevision      string   `yaml:"logic_revision,omitempty" json:"logic_revision,omitempty"`
 	JourneyRevision    string   `yaml:"journey_revision,omitempty" json:"journey_revision,omitempty"`
 	AnalysisRevision   string   `yaml:"analysis_revision,omitempty" json:"analysis_revision,omitempty"`

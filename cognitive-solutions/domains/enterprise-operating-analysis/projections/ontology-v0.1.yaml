@@ -1,0 +1,34 @@
+api_version: cognitive.io/v1alpha1
+kind: OntologyProjection
+metadata:
+  id: enterprise-operating-analysis-projection
+  owner_domain: domain://enterprise-operating-analysis
+  version: 0.1.0
+  metamodel_epoch: cognitive-center-v0.2
+spec:
+  object_defaults:
+    storage_primary: registry
+    attachments: evidence
+    conflict_strategy: human_review
+    lifecycle_state: experimental
+  object_bindings:
+    - {id: enterprise, primary_display: name, intent_visibility: primary}
+    - {id: business-track, primary_display: name, intent_visibility: primary}
+    - {id: customer, primary_display: name, intent_visibility: primary}
+    - {id: project, primary_display: name, intent_visibility: primary}
+    - {id: metric-observation, primary_display: observation_id, intent_visibility: primary}
+    - {id: risk-issue, primary_display: statement, intent_visibility: primary}
+    - {id: business-review, primary_display: title, intent_visibility: primary}
+    - {id: report-artifact, primary_display: report_id, intent_visibility: supporting}
+  logic_bindings:
+    - {id: achievement-rate, applies_to: metric-observation, logic_type: calculation, intent: 计算实际值相对目标值的达成率, resolution: deterministic}
+    - {id: collection-rate, applies_to: metric-observation, logic_type: calculation, intent: 按明确范围计算回款率, resolution: deterministic}
+    - {id: track-pressure-level, applies_to: risk-issue, logic_type: inference, intent: 依据经营事实和外部威胁判断赛道压力, resolution: deterministic}
+    - {id: contribution-ranking, applies_to: metric-observation, logic_type: calculation, intent: 对指标贡献和拖累排序, resolution: deterministic}
+    - {id: topic-priority, applies_to: topic, logic_type: decision, intent: 为经营复盘主题排序, resolution: deterministic}
+  action_bindings:
+    - {id: create-data-snapshot, target_entity: data-snapshot, runtime_owner: cognitive-orchestration}
+    - {id: confirm-metric-facts, target_entity: metric-observation, runtime_owner: cognitive-orchestration}
+    - {id: confirm-management-decision, target_entity: decision, runtime_owner: cognitive-orchestration}
+    - {id: publish-operating-report, target_entity: report-artifact, runtime_owner: cognitive-orchestration}
+    - {id: close-action-item, target_entity: action-item, runtime_owner: cognitive-orchestration}

@@ -1,9 +1,0 @@
-#!/bin/sh
-set -eu
-ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
-export HF_HOME="${HF_HOME:-$ROOT/.cache/huggingface}"
-export MODELSCOPE_CACHE="${MODELSCOPE_CACHE:-$ROOT/.cache/modelscope}"
-export XDG_CACHE_HOME="${XDG_CACHE_HOME:-$ROOT/.cache/xdg}"
-export PYTHONPYCACHEPREFIX="${PYTHONPYCACHEPREFIX:-$ROOT/.cache/pycache-mineru}"
-mkdir -p "$HF_HOME" "$MODELSCOPE_CACHE" "$XDG_CACHE_HOME" "$PYTHONPYCACHEPREFIX"
-exec "$ROOT/.venv-mineru/bin/python" "$ROOT/mineru/provider.py" "$@"

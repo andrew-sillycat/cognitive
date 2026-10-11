@@ -40,6 +40,42 @@ func TestParseAcceptsValidCognitiveDomain(t *testing.T) {
 	}
 }
 
+func TestParseMigratesLegacyCalculationToFunctionForDerivedProperty(t *testing.T) {
+	model, err := Parse([]byte(`
+version: "1.0"
+domain: test
+logic:
+  - id: achievement-rate
+    name: 达成率
+    intent: 计算达成率
+    logic_type: calculation
+    applies_to: Brand
+    resolution: {kind: deterministic}
+    inputs:
+      - {name: actual, type: decimal, required: true}
+      - {name: target, type: decimal, required: true}
+    output: {name: rate, type: decimal}
+    expression: actual / target
+entity_types:
+  Brand:
+    identity_fields: [name]
+    properties:
+      name: {type: string, required: true}
+      rate:
+        type: decimal
+        supply: {kind: derived, descriptor: {logic_ref: achievement-rate}}
+`))
+	if err != nil {
+		t.Fatalf("parse: %v", err)
+	}
+	if len(model.Functions) != 1 || model.Functions[0].ID != "achievement-rate" {
+		t.Fatalf("functions = %#v", model.Functions)
+	}
+	if got := model.EntityTypes["Brand"].Properties["rate"].Supply.Descriptor; got["function_ref"] != "achievement-rate" || got["logic_ref"] != "" {
+		t.Fatalf("derived descriptor = %#v", got)
+	}
+}
+
 func TestParseNormalizesFeaturesVocabulary(t *testing.T) {
 	model, err := Parse([]byte(`
 version: "1.0"

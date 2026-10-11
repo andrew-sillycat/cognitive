@@ -1,0 +1,272 @@
+import { createRouter, createWebHashHistory, type LocationQuery, type RouteRecordRaw } from 'vue-router'
+
+/**
+ * Legacy supply-axis routes (access/schedule/governance) redirect into the unified
+ * data-source workbench. Preserve the incoming query and normalise the datasource anchor
+ * (src ↔ datasource_id) so the three segments keep a shared datasource_id context.
+ */
+function mergeWorkbenchQuery(to: { query: LocationQuery }, seg: 'connect' | 'schedule' | 'profile'): Record<string, string> {
+  const query: Record<string, string> = {}
+  for (const [key, value] of Object.entries(to.query)) {
+    if (typeof value === 'string') query[key] = value
+  }
+  const anchor = query.datasource_id || query.src
+  if (anchor) {
+    query.datasource_id = anchor
+    query.src = anchor
+  }
+  query.seg = seg
+  return query
+}
+
+const routes: RouteRecordRaw[] = [
+  {
+    path: '/',
+    redirect: '/cognitive/home'
+  },
+  {
+    path: '/cognitive',
+    component: () => import('@/fde/layout/CognitiveCenterLayout.vue'),
+    children: [
+      {
+        path: '',
+        redirect: 'home'
+      },
+      {
+        path: 'home',
+        name: 'CognitiveHome',
+        component: () => import('@/fde/views/CognitiveHomeView.vue')
+      },
+      {
+        path: 'projects',
+        name: 'CognitiveProjects',
+        component: () => import('@/fde/views/FactoryProjectsView.vue')
+      },
+      {
+        path: 'research',
+        name: 'CognitiveResearch',
+        component: () => import('@/fde/views/ResearchManagementView.vue')
+      },
+      {
+        path: 'settings',
+        name: 'CognitiveFactorySettings',
+        component: () => import('@/fde/views/FactorySettingsView.vue')
+      },
+      {
+        path: 'validation',
+        name: 'CognitiveValidationCenter',
+        component: () => import('@/fde/views/ValidationCenterView.vue')
+      },
+      {
+        path: 'runtime',
+        name: 'CognitiveRuntimeCenter',
+        redirect: (to) => ({ name: 'CognitiveFactoryWorkbench', query: to.query })
+      },
+      {
+        path: 'enterprise-library',
+        name: 'CognitiveEnterpriseOntologyLibrary',
+        component: () => import('@/fde/views/EnterpriseOntologyLibraryView.vue')
+      },
+      {
+        path: 'market',
+        name: 'CognitiveAssetMarket',
+        component: () => import('@/fde/views/MarketCatalogView.vue')
+      },
+      {
+        path: 'glossary',
+        name: 'CognitiveGlossary',
+        component: () => import('@/fde/views/GlossaryView.vue')
+      },
+      {
+        path: 'ontology/ai-design',
+        name: 'CognitiveOntologyAiDesign',
+        component: () => import('@/fde/views/OntologyAiDesignView.vue')
+      },
+      {
+        path: 'ontology/definitions',
+        name: 'CognitiveOntologyDefinitionLibrary',
+        component: () => import('@/fde/views/OntologyDefinitionLibraryView.vue')
+      },
+      {
+        path: 'ontology/journeys',
+        name: 'CognitiveJourneyDefinitions',
+        component: () => import('@/fde/views/JourneyDefinitionCatalogView.vue')
+      },
+      {
+        path: 'data-standards',
+        name: 'CognitiveDataStandards',
+        component: () => import('@/fde/views/DataStandardsView.vue')
+      },
+      {
+        path: 'business-map',
+        name: 'CognitiveBusinessMap',
+        component: () => import('@/fde/views/BusinessMapView.vue')
+      },
+      {
+        path: 'object-explorer',
+        name: 'CognitiveObjectExplorer',
+        component: () => import('@/fde/views/ObjectExplorerView.vue')
+      },
+      {
+        path: 'rule-center',
+        name: 'CognitiveRuleCenter',
+        component: () => import('@/fde/views/RuleCenterView.vue')
+      },
+      {
+        path: 'experience-center',
+        name: 'CognitiveExperienceCenter',
+        component: () => import('@/fde/views/BusinessScenariosView.vue')
+      },
+      {
+        path: 'resource-catalog',
+        name: 'CognitiveResourceCatalog',
+        component: () => import('@/fde/views/ResourceCatalogView.vue')
+      },
+      {
+        // BR-PRD 4→2: 供给轴统一入口，三段（接入/调度/画像）合一。
+        path: 'data-source-workbench',
+        name: 'CognitiveDataSourceWorkbench',
+        component: () => import('@/fde/views/DataSourceWorkbenchView.vue')
+      },
+      {
+        // 兼容旧「数据源接入」路由 → 工作台接入段（AC-N3）。
+        path: 'data-source-access',
+        name: 'CognitiveDataSourceAccess',
+        redirect: (to) => ({ name: 'CognitiveDataSourceWorkbench', query: mergeWorkbenchQuery(to, 'connect') })
+      },
+      {
+        path: 'metamodel',
+        name: 'CognitiveMetamodel',
+        redirect: { name: 'CognitiveDataSourceWorkbench' }
+      },
+      {
+        // 兼容旧「采集调度」路由 → 工作台调度段（AC-N3）。
+        path: 'collection-schedule',
+        name: 'CognitiveCollectionSchedule',
+        redirect: (to) => ({ name: 'CognitiveDataSourceWorkbench', query: mergeWorkbenchQuery(to, 'schedule') })
+      },
+      {
+        // 兼容旧「数据目录/元数据画像」路由 → 工作台画像段（AC-N2 / AC-N3）。
+        path: 'meta-governance',
+        name: 'CognitiveMetaGovernance',
+        redirect: (to) => ({ name: 'CognitiveDataSourceWorkbench', query: mergeWorkbenchQuery(to, 'profile') })
+      },
+      {
+        path: 'model-pack-loading',
+        name: 'CognitiveModelPackLoading',
+        component: () => import('@/fde/views/ModelPackLoadingView.vue')
+      },
+      {
+        path: 'ai-foundation',
+        name: 'CognitiveAiFoundation',
+        component: () => import('@/fde/views/AiFoundationView.vue')
+      },
+      {
+        path: 'agent-chat',
+        name: 'CognitiveAgentChat',
+        component: () => import('@/fde/views/AgentChatView.vue')
+      },
+      {
+        path: 'ai-workbench',
+        name: 'CognitiveAiWorkbench',
+        component: () => import('@/fde/views/AiWorkbenchView.vue')
+      },
+      {
+        path: 'factory',
+        name: 'CognitiveFactoryWorkbench',
+        component: () => import('@/fde/views/FactoryWorkbenchView.vue')
+      },
+      {
+        path: 'delivery',
+        name: 'CognitiveDeliveryManagement',
+        component: () => import('@/fde/views/FactoryWorkbenchView.vue')
+      },
+      {
+        path: 'capability-orchestration',
+        name: 'CognitiveCapabilityOrchestration',
+        // 兼容旧入口：Capability / Orchestration 已从目标元模型移除，统一进入 Journey 定义目录。
+        redirect: { name: 'CognitiveJourneyDefinitions' }
+      },
+      {
+        path: 'knowledge-into-graph',
+        name: 'CognitiveKnowledgeIntoGraph',
+        component: () => import('@/fde/views/KnowledgeIntoGraphView.vue')
+      },
+      {
+        path: 'knowledge-into-graph/backfills/:backfillId',
+        name: 'CognitivePipelineBackfillDetail',
+        component: () => import('@/fde/views/PipelineBackfillDetailView.vue')
+      },
+      {
+        path: 'graph-formation/:taskId',
+        name: 'CognitiveGraphFormationDetail',
+        component: () => import('@/fde/views/GraphFormationDetailView.vue')
+      },
+      {
+        path: 'lineage',
+        name: 'CognitiveLineage',
+        component: () => import('@/fde/views/KnowledgeLineageView.vue')
+      },
+      {
+        path: 'knowledge-pipeline',
+        name: 'CognitiveKnowledgePipeline',
+        component: () => import('@/fde/views/KnowledgePipelineView.vue')
+      },
+      {
+        path: 'instance-graph',
+        name: 'CognitiveInstanceGraph',
+        component: () => import('@/fde/views/InstanceGraphView.vue')
+      },
+      {
+        path: 'permission-governance',
+        name: 'CognitivePermissionGovernance',
+        component: () => import('@/fde/views/PermissionGovernanceView.vue')
+      },
+      {
+        path: 'map/entity/:entityType',
+        name: 'CognitiveEntityWorkbench',
+        component: () => import('@/fde/views/EntityWorkbenchPlaceholderView.vue')
+      },
+      {
+        path: 'map/create-entity',
+        name: 'CognitiveCreateEntity',
+        component: () => import('@/fde/views/CreateEntityView.vue')
+      },
+      {
+        path: 'map/create-relation',
+        name: 'CognitiveCreateRelation',
+        component: () => import('@/fde/views/CreateRelationView.vue')
+      },
+      {
+        path: 'map/entity/:entityType/property/:propertyKey',
+        name: 'CognitivePropertyDetail',
+        component: () => import('@/fde/views/PropertyDetailPlaceholderView.vue')
+      },
+      {
+        path: 'map/entity/:entityType/sources/file/:assetId',
+        name: 'CognitiveFileAssetProcessing',
+        component: () => import('@/fde/views/FileProcessingPlaceholderView.vue')
+      },
+      {
+        path: 'metamodel/collector/:collectorId',
+        name: 'CognitiveFileCollector',
+        component: () => import('@/fde/views/FileDirectoryCollectorView.vue')
+      }
+    ]
+  },
+  {
+    path: '/workspace/:pathMatch(.*)*',
+    redirect: '/cognitive/home'
+  },
+  {
+    path: '/explore/ai-workbench',
+    redirect: '/cognitive/ai-workbench'
+  }
+]
+
+const router = createRouter({
+  history: createWebHashHistory(),
+  routes
+})
+
+export default router

@@ -63,7 +63,7 @@ type LogicDef struct {
 	Expression     string        `yaml:"expression,omitempty"`     // Intent 结晶后的确定性表达式
 	ModelRef       string        `yaml:"model_ref,omitempty"`      // resolution.kind=model → ModelVersionDef
 	WorkflowRef    string        `yaml:"workflow_ref,omitempty"`   // resolution.kind=orchestrated → 运行时 Workflow(A5 接缝)
-	AppliesTo      string        `yaml:"applies_to"`
+	AppliesTo      string        `yaml:"applies_to"`               // 宿主对象类型;logic_type=constraint 可空(按 scope/governs 生效)
 	TriggerOn      string        `yaml:"trigger_on,omitempty"`
 	OnConflict     string        `yaml:"on_conflict,omitempty"`
 	Anomaly        *AnomalyDef   `yaml:"anomaly,omitempty"` // logic_type=risk 时可选
@@ -92,7 +92,24 @@ type LogicDef struct {
 	ReviewWhen    []string           `yaml:"review_when,omitempty"`    // 本条自身证据不足→转人工(区别于 on_conflict 的规则间冲突)
 	ExclusiveWith []string           `yaml:"exclusive_with,omitempty"` // 互斥事理 ID:同一裁决轮内不得同时成立
 	Retrieval     *LogicRetrievalDef `yaml:"retrieval,omitempty"`      // 召回态触发:第五种 trigger mode
+
+	// ── 治理语义 —— 原 PolicyDef 的 applies_to/有效期/审批要求并入 Logic,Policy 不再是独立原语 ──
+
+	Governs        []string `yaml:"governs,omitempty"`         // 受本条约束的 Action/Journey ID;Guard 据此收集适用事理
+	EffectiveFrom  string   `yaml:"effective_from,omitempty"`  // 生效起点(ISO 8601),空=随发布生效
+	EffectiveUntil string   `yaml:"effective_until,omitempty"` // 失效时点(ISO 8601),空=长期有效
+	ApproverRole   string   `yaml:"approver_role,omitempty"`   // strength=firm 时可审批覆盖本条的角色
 }
+
+// LogicType 常量。calculation 已弃用:纯计算归 FunctionSpec,Logic 只做判断。
+const (
+	LogicTypeValidation  = "validation"
+	LogicTypeCalculation = "calculation" // Deprecated: 迁移到 FunctionSpec
+	LogicTypeInference   = "inference"
+	LogicTypeRisk        = "risk"
+	LogicTypeTrigger     = "trigger"
+	LogicTypeConstraint  = "constraint" // 治理约束:原 Policy 条款的落点
+)
 
 // LogicRetrievalDef 召回态触发声明 —— reasoning 型事理的真实"触发"不是事件,是被 RAG 召回。
 // TriggerOn 只有事件语义且是单 string,装不下召回线索,故独立成结构。
@@ -112,15 +129,15 @@ type LogicPortDef struct {
 	Description string `yaml:"description,omitempty" json:"description,omitempty"`
 }
 
-// PolicyDef is a governed rule constraint published by a domain. Policies
-// govern Logic/Action usage and are not executable Logic implementations.
-type PolicyDef struct {
-	ID      string   `yaml:"id" json:"id"`
-	Name    string   `yaml:"name" json:"name"`
-	Version string   `yaml:"version,omitempty" json:"version,omitempty"`
-	Status  string   `yaml:"status,omitempty" json:"status,omitempty"`
-	Domain  string   `yaml:"domain,omitempty" json:"domain,omitempty"`
-	Rules   []string `yaml:"rules,omitempty" json:"rules,omitempty"`
+// PolicyPack 是一组治理 Logic 的发布分组,不是语义原语。约束条款本身是
+// logic_type=constraint 的 LogicDef;Pack 只负责命名、版本和成员清单。
+type PolicyPack struct {
+	ID        string   `yaml:"id" json:"id"`
+	Name      string   `yaml:"name" json:"name"`
+	Version   string   `yaml:"version,omitempty" json:"version,omitempty"`
+	Status    string   `yaml:"status,omitempty" json:"status,omitempty"`
+	Domain    string   `yaml:"domain,omitempty" json:"domain,omitempty"`
+	LogicRefs []string `yaml:"logic_refs,omitempty" json:"logic_refs,omitempty"`
 }
 
 // ResolutionDef 裁决方式 — 智能是基线,确定性是结晶。

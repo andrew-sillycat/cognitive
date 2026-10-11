@@ -1,0 +1,164 @@
+api_version: cognitive.io/v1alpha1
+kind: DataSourceCatalog
+metadata:
+  id: huasheng-operating-data-sources
+  solution_ref: solution://huasheng-enterprise-operating-analysis
+  version: 0.1.0
+  status: preview
+spec:
+  principle: 业务对象和指标只绑定语义字段；连接地址、凭据和查询实现由运行时绑定
+  ingestion_policy:
+    modes: [api_pull, file_upload, bi_query]
+    canonical_flow: source_receipt -> immutable_snapshot -> quality_gate -> semantic_mapping -> fact_review -> release
+    period_field_is_business_time: true
+    received_at_is_ingestion_time: true
+    overwrite: forbidden
+    correction: append_new_revision
+  storage_policy:
+    raw_zone:
+      purpose: 保存原始上传文件或 API 原始响应，便于重放
+      uri_template: object://cognitive-raw/{tenant_id}/{source_id}/{dataset_id}/{period}/{revision}/{content_sha256}
+      immutable: true
+      retention: governed_by_tenant_policy
+    normalized_zone:
+      purpose: 保存通过字段映射和质量校验后的标准记录
+      partition_by: [tenant_id, dataset_id, period]
+      revision_column: source_revision
+      snapshot_column: snapshot_id
+    fact_zone:
+      purpose: 保存可供本体和 Journey 使用的事实
+      write_mode: append_only
+      publish_requires: [quality_passed, evidence_bound, reviewer_or_authoritative_source]
+    monthly_close:
+      close_key: tenant_id+dataset_id+period
+      close_action: create_period_release
+      reopen_action: create_new_revision_and_supersede
+      historical_release_immutable: true
+  source_kinds:
+    - warehouse
+    - excel
+    - bi
+    - crm
+    - erp
+    - api
+    - manual
+  sources:
+    - id: enterprise-warehouse
+      name: 企业数仓经营事实
+      kind: warehouse
+      adapter: sql-semantic-model
+      authority: authoritative
+      access_mode: read_only
+      connection_ref: runtime://connection/enterprise-warehouse
+      refresh:
+        mode: scheduled
+        schedule: daily-02:00
+        late_data_policy: create_new_snapshot
+      storage:
+        dataset_id: finance-operating-facts
+        period_partition: month_or_quarter
+        release_policy: authoritative_period_close
+      assets:
+        - id: finance-operating-facts
+          semantic_model_ref: runtime://warehouse/finance-operating-facts
+          target: metric-observation
+          snapshot_mode: immutable
+          mappings:
+            metric_id: metric_code
+            object_ref: subject_id
+            period: period_code
+            value: value
+            unit: unit
+            quality_state: verified
+          quality_gates: [metric_code_not_null, period_not_null, unit_not_null, duplicate_key_zero]
+        - id: contract-and-receivable-facts
+          semantic_model_ref: runtime://warehouse/contract-receivable-facts
+          target: contract|receivable
+          snapshot_mode: immutable
+          mappings:
+            contract_id: contract_code
+            customer_ref: customer_code
+            amount: amount
+            due_date: due_date
+            status: status
+          quality_gates: [currency_is_cny_or_convertible, contract_code_not_null]
+    - id: controlled-excel-upload
+      name: 预定义经营分析 Excel
+      kind: excel
+      adapter: template-upload
+      authority: candidate
+      access_mode: manual_upload
+      connection_ref: runtime://upload/huasheng-operating-template
+      refresh:
+        mode: on_demand
+        schedule: null
+        late_data_policy: quarantine_new_run
+      storage:
+        dataset_id: controlled-excel-facts
+        period_partition: month
+        release_policy: reviewer_approval_required
+      template:
+        template_ref: template://huasheng-operating-analysis/v1
+        sheets: [metric_facts, opportunities, projects, receivables]
+        header_row: 1
+        data_start_row: 2
+        required_columns: [object_ref, metric_id, period, value, unit, evidence_ref]
+        file_rules:
+          accepted_extensions: [xlsx, csv]
+          one_period_per_file: true
+          filename_pattern: "{dataset_id}_{period}_{revision}.{ext}"
+          duplicate_content: reject
+          missing_period: reject
+      assets:
+        - id: controlled-excel-facts
+          target: metric-observation
+          snapshot_mode: immutable
+          mappings:
+            object_ref: object_ref
+            metric_id: metric_id
+            period: period
+            value: value
+            unit: unit
+            evidence_refs: evidence_ref
+            quality_state: candidate
+          quality_gates: [template_version_match, required_columns_present, numeric_value_parseable]
+    - id: bi-semantic-model
+      name: BI 经营分析语义模型
+      kind: bi
+      adapter: semantic-query-api
+      authority: derived
+      access_mode: read_only
+      connection_ref: runtime://connection/bi-semantic-model
+      refresh:
+        mode: on_demand
+        schedule: null
+        late_data_policy: preserve_query_snapshot
+      storage:
+        dataset_id: bi-executive-measures
+        period_partition: query_as_of
+        release_policy: snapshot_only
+      assets:
+        - id: bi-executive-measures
+          semantic_model_ref: runtime://bi/model/executive-operating
+          target: metric-observation
+          snapshot_mode: query_snapshot
+          mappings:
+            measure: metric_id
+            dimension_object: object_ref
+            dimension_period: period
+            measure_value: value
+            measure_unit: unit
+          quality_gates: [semantic_model_version_locked, query_result_digest_present]
+  binding_rules:
+    - target: metric-observation
+      precedence: [enterprise-warehouse, controlled-excel-upload, bi-semantic-model]
+      conflict_policy: authoritative_source_wins_then_human_review
+    - target: contract|receivable
+      precedence: [enterprise-warehouse]
+      conflict_policy: block_publish_on_conflict
+  runtime_boundary:
+    credentials: forbidden
+    arbitrary_sql: forbidden
+    arbitrary_code: forbidden
+    external_writes: forbidden
+    required_receipts: [source_snapshot, mapping_version, quality_report]

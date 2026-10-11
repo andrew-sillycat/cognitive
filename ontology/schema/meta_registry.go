@@ -85,6 +85,7 @@ func buildRegistry() map[string]MetaModelDef {
 		"report_section_spec":  reportSectionSpecMetaDef(),
 		"report_template_spec": reportTemplateSpecMetaDef(),
 		"workflow":             workflowMetaDef(),
+		"evaluation_suite":     evaluationSuiteMetaDef(),
 	}
 	return registry
 }

@@ -45,6 +45,7 @@ type Manifest struct {
 	ResourceBindingsFile  string               `yaml:"resource_bindings_file,omitempty"`
 	HarnessBindingsFile   string               `yaml:"harness_bindings_file,omitempty"`
 	DeliveryManifestsFile string               `yaml:"delivery_manifests_file,omitempty"`
+	EvaluationSuitesFile  string               `yaml:"evaluation_suites_file,omitempty"`
 	StorageBindingsFile   string               `yaml:"storage_bindings_file,omitempty"`
 	BusinessResourcesFile string               `yaml:"business_resources_file,omitempty"`
 	SeedData              []string             `yaml:"seed_data,omitempty"`

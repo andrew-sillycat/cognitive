@@ -128,7 +128,7 @@ func (p *Projector) countInstances(metaModelName string) int {
 	case "logic":
 		return len(p.ontology.Logic)
 	case "policy":
-		return len(p.ontology.Policies)
+		return len(p.ontology.PolicyPacks)
 	case "action":
 		return len(p.ontology.Actions)
 	case "event_type":

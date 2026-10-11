@@ -633,10 +633,19 @@ func compileSolutionDomain(model *schema.OntologyModel, domainKey string, assets
 				if policy.ID == "" || policy.Name == "" || len(policy.Rules) == 0 {
 					return fmt.Errorf("policy requires id, name and rules")
 				}
-				model.Policies = append(model.Policies, schema.PolicyDef{
-					ID: policy.ID, Name: policy.Name, Version: policy.Version, Status: policy.Status,
-					Domain: domainKey, Rules: policy.Rules,
-				})
+				// 每条自然语言条款编译成一条 constraint Logic,Policy 只保留成员清单。
+				pack := schema.PolicyPack{ID: policy.ID, Name: policy.Name, Version: policy.Version, Status: policy.Status, Domain: domainKey}
+				for index, rule := range policy.Rules {
+					logicID := fmt.Sprintf("%s.rule-%d", policy.ID, index+1)
+					model.Logic = append(model.Logic, schema.LogicDef{
+						ID: logicID, Name: policy.Name, Version: policy.Version, Status: policy.Status, Intent: rule, LogicType: schema.LogicTypeConstraint,
+						Supply:     schema.SupplyDef{Kind: schema.SupplyDeclared, Descriptor: map[string]string{"domain": domainKey, "version": policy.Version, "status": policy.Status, "policy_pack": policy.ID}},
+						Resolution: schema.ResolutionDef{Kind: schema.ResolutionReasoning},
+						Scope:      &schema.LogicScopeDef{Domain: domainKey}, Strength: schema.StrengthFirm, OnConflict: schema.ConflictRequireHumanReview,
+					})
+					pack.LogicRefs = append(pack.LogicRefs, logicID)
+				}
+				model.PolicyPacks = append(model.PolicyPacks, pack)
 			}
 		case "ActionCatalog":
 			var catalog solutionActionCatalog

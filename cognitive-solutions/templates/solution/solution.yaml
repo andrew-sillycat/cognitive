@@ -17,11 +17,11 @@ spec:
   compatibility:
     platform: ">=0.1.0"
     metamodel_epoch: cognitive-center-v0.2
-  domains:
-    - ref: domain://replace-with-domain
-      version: 0.1.0
-      contract: public
-      required: true
+  domains: []
+  # 从 0 到 1 的方案可以直接携带本地 ontology.yaml。
+  # 与 domains 二选一；共享领域方案仍使用 domains.lock.yaml。
+  local:
+    ontology: ontology.yaml
   components:
     capabilities: []
     procedures: []

@@ -1,6 +1,0 @@
-.DS_Store
-
-# build artifacts
-/ontologyctl
-/ontology-viewer
-/bin/

@@ -7,24 +7,24 @@ import (
 
 // OntologyModel 本体顶层容器 — 一个行业领域的完整知识定义
 type OntologyModel struct {
-	Version                string                    `yaml:"version"`
-	Domain                 string                    `yaml:"domain"`
-	Description            string                    `yaml:"description"`
-	Source                 *ModelSourceDef           `yaml:"source,omitempty"`
-	Governance             *GovernanceDef            `yaml:"governance,omitempty"`
-	CognitiveDomains       []CognitiveDomainDef      `yaml:"cognitive_domains,omitempty"`
-	EntityTypes            map[string]EntityTypeDef  `yaml:"entity_types"`
-	BusinessResources      []BusinessResourceDef     `yaml:"business_resources,omitempty"`
-	StorageBindings        []StorageBindingDef       `yaml:"storage_bindings,omitempty"`
-	Relations              []RelationDef             `yaml:"relations,omitempty"`
-	Logic                  []LogicDef                `yaml:"logic,omitempty"`
-	Policies               []PolicyDef               `yaml:"policies,omitempty"`
-	Actions                []ActionDef               `yaml:"actions,omitempty"`
-	EventTypes             []EventTypeDef            `yaml:"event_types,omitempty"`
-	Interfaces             []InterfaceDef            `yaml:"interfaces,omitempty"`
-	Hypotheses             []HypothesisDef           `yaml:"hypotheses,omitempty"`
-	ModelVersions          []ModelVersionDef         `yaml:"model_versions,omitempty"`
-	IntentHints            *IntentHintsDef           `yaml:"intent_hints,omitempty"`
+	Version           string                   `yaml:"version"`
+	Domain            string                   `yaml:"domain"`
+	Description       string                   `yaml:"description"`
+	Source            *ModelSourceDef          `yaml:"source,omitempty"`
+	Governance        *GovernanceDef           `yaml:"governance,omitempty"`
+	CognitiveDomains  []CognitiveDomainDef     `yaml:"cognitive_domains,omitempty"`
+	EntityTypes       map[string]EntityTypeDef `yaml:"entity_types"`
+	BusinessResources []BusinessResourceDef    `yaml:"business_resources,omitempty"`
+	StorageBindings   []StorageBindingDef      `yaml:"storage_bindings,omitempty"`
+	Relations         []RelationDef            `yaml:"relations,omitempty"`
+	Logic             []LogicDef               `yaml:"logic,omitempty"`
+	PolicyPacks       []PolicyPack             `yaml:"policy_packs,omitempty"`
+	Actions           []ActionDef              `yaml:"actions,omitempty"`
+	EventTypes        []EventTypeDef           `yaml:"event_types,omitempty"`
+	Interfaces        []InterfaceDef           `yaml:"interfaces,omitempty"`
+	Hypotheses        []HypothesisDef          `yaml:"hypotheses,omitempty"`
+	ModelVersions     []ModelVersionDef        `yaml:"model_versions,omitempty"`
+	IntentHints       *IntentHintsDef          `yaml:"intent_hints,omitempty"`
 	// LegacyScenarioPolicies is an input-only compatibility lane for old packs.
 	// It is deliberately absent from the meta-model registry and JSON contracts.
 	LegacyScenarioPolicies []LegacyScenarioPolicyDef `yaml:"capabilities,omitempty" json:"-"`
@@ -681,7 +681,7 @@ const (
 // SupplyDef 来历轴 — 值/事理由谁供给,本质是变更权威。
 type SupplyDef struct {
 	Kind       string             `yaml:"kind"`                 // property: declared/sourced/derived/relational/stateful/none; logic: declared/expert/learned/sourced
-	Descriptor map[string]string  `yaml:"descriptor,omitempty"` // 按 kind 取一支,一律是指针/值: declared_value/source_ref/logic_ref/relates_to/state_machine_ref 或 expert 归属字段
+	Descriptor map[string]string  `yaml:"descriptor,omitempty"` // 按 kind 取一支: declared_value/source_ref/function_ref(旧 logic_ref)/relates_to/state_machine_ref 或 expert 归属字段
 	Schedule   *SupplyScheduleDef `yaml:"schedule,omitempty"`   // [P2] 调度声明 — 仅 kind=sourced 时有效
 }
 
@@ -712,7 +712,7 @@ const (
 const (
 	SupplyDeclared   = "declared"   // 值写死 pack, 无上游供给者(主力)
 	SupplySourced    = "sourced"    // 由供给者(人/系统)供给, descriptor.source_ref → SourceMapping
-	SupplyDerived    = "derived"    // 引擎按一等事理计算, descriptor.logic_ref → LogicDef
+	SupplyDerived    = "derived"    // 引擎按 FunctionSpec 计算, descriptor.function_ref；旧包可暂用 logic_ref
 	SupplyRelational = "relational" // 投影自他对象, descriptor.relates_to
 	SupplyStateful   = "stateful"   // 状态机随事件转移, descriptor.state_machine_ref
 	SupplyNone       = "none"       // 已识别但来历未接的缺口

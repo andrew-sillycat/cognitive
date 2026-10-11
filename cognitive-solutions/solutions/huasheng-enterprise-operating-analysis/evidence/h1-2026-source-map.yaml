@@ -1,0 +1,21 @@
+api_version: cognitive.io/v1alpha1
+kind: EvidenceMap
+metadata:
+  id: huasheng-h1-2026-evidence
+  solution_ref: solution://huasheng-enterprise-operating-analysis
+  version: 0.1.0
+spec:
+  source:
+    alias: 2026年H1经分会PPT
+    classification: restricted_local
+    path: /Users/andredw/workspace/工程项目/华胜天成/2026年H1经分会PPT-2026.7.14-v2.0.pptx
+  references:
+    - {id: "evidence:ppt-page-4", locator: slide 4, status: observed}
+    - {id: "evidence:ppt-page-13", locator: slide 13, status: observed}
+    - {id: "evidence:ppt-page-17", locator: slide 17, status: observed}
+    - {id: "evidence:ppt-page-21", locator: slide 21, status: observed}
+    - {id: "evidence:ppt-page-22", locator: slide 22, status: observed}
+    - {id: "evidence:ppt-page-25", locator: slide 25, status: observed}
+    - {id: "evidence:ppt-page-47", locator: slide 47, status: observed}
+    - {id: "evidence:ppt-page-49", locator: slide 49, status: observed}
+    - {id: "evidence:ppt-page-52", locator: slide 52, status: observed}

@@ -279,7 +279,17 @@ func LoadPack(rootPath string) (*LoadedPack, error) {
 			return nil, fmt.Errorf("%s: %w", manifest.DeliveryManifestsFile, err)
 		}
 	}
+	if manifest.EvaluationSuitesFile != "" {
+		bytes, err := os.ReadFile(filepath.Join(rootPath, manifest.EvaluationSuitesFile))
+		if err != nil {
+			return nil, fmt.Errorf("read evaluation suites: %w", err)
+		}
+		if err := mergeEvaluationSuitesFile(bytes, model); err != nil {
+			return nil, fmt.Errorf("%s: %w", manifest.EvaluationSuitesFile, err)
+		}
+	}
 	normalizeSolutionAssets(model)
+	normalizeCalculationFunctions(model)
 
 	// 编排引用的 block 必须是已声明的 action（闭合校验）
 	if err := checkOrchestrationBlocks(model); err != nil {
@@ -958,6 +968,24 @@ func mergeDeliveryManifestsFile(b []byte, model *schema.OntologyModel) error {
 	return nil
 }
 
+type evaluationSuitesFile struct {
+	EvaluationSuites []schema.EvaluationSuite `yaml:"evaluation_suites"`
+}
+
+func mergeEvaluationSuitesFile(b []byte, model *schema.OntologyModel) error {
+	var f evaluationSuitesFile
+	if err := yaml.Unmarshal(b, &f); err != nil {
+		return fmt.Errorf("parse: %w", err)
+	}
+	for _, item := range f.EvaluationSuites {
+		if item.ID == "" {
+			return fmt.Errorf("evaluation suite missing id")
+		}
+		model.EvaluationSuites = append(model.EvaluationSuites, item)
+	}
+	return nil
+}
+
 func mergeOrchestrationsFile(b []byte, model *schema.OntologyModel) error {
 	var f orchestrationsFile
 	if err := yaml.Unmarshal(b, &f); err != nil {
@@ -1163,9 +1191,65 @@ func checkSolutionAssetRefs(m *schema.OntologyModel) error {
 				}
 			}
 		}
+		if journey.EvaluationContract != nil {
+			for _, suiteRef := range journey.EvaluationContract.SuiteRefs {
+				if !suiteDeclared(m.EvaluationSuites, suiteRef) {
+					return fmt.Errorf("journey %q: evaluation suite %q not declared", journey.ID, suiteRef)
+				}
+			}
+		}
+		if journey.ActionContract != nil {
+			for _, actionRef := range journey.ActionContract.AllowedActionRefs {
+				if _, ok := actionIDs[actionRef]; !ok {
+					return fmt.Errorf("journey %q: allowed action %q not declared", journey.ID, actionRef)
+				}
+			}
+			stageIDs := map[string]struct{}{}
+			for _, stage := range journey.Stages {
+				stageIDs[stage.ID] = struct{}{}
+			}
+			for _, constraint := range journey.ActionContract.StageConstraints {
+				if _, ok := stageIDs[constraint.Stage]; !ok {
+					return fmt.Errorf("journey %q: stage constraint stage %q not declared", journey.ID, constraint.Stage)
+				}
+				for _, actionRef := range constraint.ActionRefs {
+					if _, ok := actionIDs[actionRef]; !ok {
+						return fmt.Errorf("journey %q: allowed action %q not declared", journey.ID, actionRef)
+					}
+				}
+			}
+		}
 		if journey.CompletionContract != nil && journey.CompletionContract.OutcomeEvent != "" {
 			if !eventDeclared(m.EventTypes, journey.CompletionContract.OutcomeEvent) {
 				return fmt.Errorf("journey %q: outcome event %q not declared", journey.ID, journey.CompletionContract.OutcomeEvent)
+			}
+		}
+		stageIDs := map[string]struct{}{}
+		for _, stage := range journey.Stages {
+			stageIDs[stage.ID] = struct{}{}
+		}
+		for _, stage := range journey.Stages {
+			for _, transition := range stage.Transitions {
+				if _, ok := stageIDs[transition.NextStage]; !ok {
+					return fmt.Errorf("journey %q: transition stage %q not declared", journey.ID, transition.NextStage)
+				}
+			}
+			for _, nextStage := range stage.NextStages {
+				if _, ok := stageIDs[nextStage]; !ok {
+					return fmt.Errorf("journey %q: next stage %q not declared", journey.ID, nextStage)
+				}
+			}
+		}
+		for _, branch := range journey.Branches {
+			for _, stageRef := range branch.Stages {
+				if _, ok := stageIDs[stageRef]; !ok {
+					return fmt.Errorf("journey %q: branch stage %q not declared", journey.ID, stageRef)
+				}
+			}
+		}
+		for _, timeout := range journey.Timeouts {
+			if _, ok := stageIDs[timeout.Stage]; !ok {
+				return fmt.Errorf("journey %q: timeout stage %q not declared", journey.ID, timeout.Stage)
 			}
 		}
 	}
@@ -1202,13 +1286,20 @@ func checkCrossRefs(m *schema.OntologyModel) error {
 		}
 	}
 	logicIDs := map[string]struct{}{}
+	functionIDs := map[string]struct{}{}
 	for _, l := range m.Logic {
 		logicIDs[l.ID] = struct{}{}
+		if l.AppliesTo == "" && l.LogicType == schema.LogicTypeConstraint {
+			continue // 治理约束可不挂宿主对象,范围由 scope/governs 决定
+		}
 		if _, ok := m.EntityTypes[l.AppliesTo]; !ok {
 			return fmt.Errorf("logic %q: applies_to %q not declared as entity_type", l.ID, l.AppliesTo)
 		}
 	}
-	// 属性来历闭合: derived→logic_ref / sourced→source_ref / field_map 落 binds_entity 属性
+	for _, fn := range m.Functions {
+		functionIDs[fn.ID] = struct{}{}
+	}
+	// 属性来历闭合: derived→function_ref（旧 logic_ref 兼容）/ sourced→source_ref / field_map 落 binds_entity 属性
 	for ename, et := range m.EntityTypes {
 		mappingKeys := map[string]schema.SourceMappingDef{}
 		for _, bs := range et.BoundMappings {
@@ -1217,9 +1308,13 @@ func checkCrossRefs(m *schema.OntologyModel) error {
 		for pname, pd := range et.Properties {
 			switch pd.Supply.Kind {
 			case schema.SupplyDerived:
-				if ref := pd.Supply.Descriptor["logic_ref"]; ref != "" {
+				if ref := pd.Supply.Descriptor["function_ref"]; ref != "" {
+					if _, ok := functionIDs[ref]; !ok {
+						return fmt.Errorf("property %s.%s: derived function_ref %q not declared", ename, pname, ref)
+					}
+				} else if ref := pd.Supply.Descriptor["logic_ref"]; ref != "" {
 					if _, ok := logicIDs[ref]; !ok {
-						return fmt.Errorf("property %s.%s: derived logic_ref %q not declared", ename, pname, ref)
+						return fmt.Errorf("property %s.%s: legacy derived logic_ref %q not declared", ename, pname, ref)
 					}
 				}
 			case schema.SupplySourced:
@@ -1387,4 +1482,13 @@ func checkCognitiveDomains(model *schema.OntologyModel, declared []modelpack.Cog
 		}
 	}
 	return nil
+}
+
+func suiteDeclared(items []schema.EvaluationSuite, id string) bool {
+	for _, item := range items {
+		if item.ID == id {
+			return true
+		}
+	}
+	return false
 }

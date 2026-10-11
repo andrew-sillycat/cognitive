@@ -42,6 +42,7 @@ type JourneyDef struct {
 	ActivationContract *JourneyActivationContract `yaml:"activation_contract,omitempty" json:"activation_contract,omitempty"`
 	ContextContract    *JourneyContextContract    `yaml:"context_contract,omitempty" json:"context_contract,omitempty"`
 	DecisionContract   *JourneyDecisionContract   `yaml:"decision_contract,omitempty" json:"decision_contract,omitempty"`
+	ActionContract     *JourneyActionContract     `yaml:"action_contract,omitempty" json:"action_contract,omitempty"`
 	GuardContract      *JourneyGuardContract      `yaml:"guard_contract,omitempty" json:"guard_contract,omitempty"`
 	CompletionContract *JourneyCompletionContract `yaml:"completion_contract,omitempty" json:"completion_contract,omitempty"`
 	MemoryContract     *JourneyMemoryContract     `yaml:"memory_contract,omitempty" json:"memory_contract,omitempty"`
@@ -72,9 +73,45 @@ type JourneyDecisionContract struct {
 	DecisionRecordSchema   string   `yaml:"decision_record_schema,omitempty" json:"decision_record_schema,omitempty"`
 }
 
+// JourneyGuardContract declares which checks gate every Action of the
+// Journey. The eight named booleans are the canonical form; the legacy
+// Checks list stays readable and is normalized onto the booleans.
 type JourneyGuardContract struct {
-	Checks     []string `yaml:"checks,omitempty" json:"checks,omitempty"`
-	FailClosed bool     `yaml:"fail_closed" json:"fail_closed"`
+	IdentityCheck    bool `yaml:"identity_check,omitempty" json:"identity_check,omitempty"`
+	PermissionCheck  bool `yaml:"permission_check,omitempty" json:"permission_check,omitempty"`
+	LogicCheck       bool `yaml:"logic_check,omitempty" json:"logic_check,omitempty"` // 校验 governs 本 Action 的治理 Logic
+	EvidenceCheck    bool `yaml:"evidence_check,omitempty" json:"evidence_check,omitempty"`
+	StateCheck       bool `yaml:"state_check,omitempty" json:"state_check,omitempty"`
+	ApprovalCheck    bool `yaml:"approval_check,omitempty" json:"approval_check,omitempty"`
+	IdempotencyCheck bool `yaml:"idempotency_check,omitempty" json:"idempotency_check,omitempty"`
+	FreshnessCheck   bool `yaml:"freshness_check,omitempty" json:"freshness_check,omitempty"`
+	FailClosed       bool `yaml:"fail_closed" json:"fail_closed"`
+	// Checks 是遗留简写（"identity"/"permission"/…），归一化到上面的具名布尔。
+	Checks []string `yaml:"checks,omitempty" json:"checks,omitempty"`
+}
+
+// JourneyGuardCheckNames 合法 guard 检查名 — Checks 遗留简写只接受这些;
+// "policy" 是 "logic" 的旧名,同样归一到 LogicCheck。
+var JourneyGuardCheckNames = []string{
+	"identity", "permission", "logic", "policy", "evidence",
+	"state", "approval", "idempotency", "freshness",
+}
+
+// JourneyActionContract constrains which Actions a Journey may run, at which
+// stage, under which approval rule. Stage-level ActionRefs must stay within
+// this contract.
+type JourneyActionContract struct {
+	AllowedActionRefs []string                `yaml:"allowed_action_refs,omitempty" json:"allowed_action_refs,omitempty"`
+	StageConstraints  []StageActionConstraint `yaml:"stage_constraints,omitempty" json:"stage_constraints,omitempty"`
+	ParameterSchema   string                  `yaml:"parameter_schema,omitempty" json:"parameter_schema,omitempty"`
+	ApprovalRequired  bool                    `yaml:"approval_required,omitempty" json:"approval_required,omitempty"`
+	ExpectedEffects   []string                `yaml:"expected_effects,omitempty" json:"expected_effects,omitempty"`
+}
+
+// StageActionConstraint binds a set of Actions to one stage of the Journey.
+type StageActionConstraint struct {
+	Stage      string   `yaml:"stage" json:"stage"` // 引用 JourneyStageDef.ID
+	ActionRefs []string `yaml:"action_refs" json:"action_refs"`
 }
 
 type JourneyCompletionContract struct {
