@@ -7,7 +7,8 @@ import (
 	fderuntime "dintal.io/harvest/fde/runtime"
 )
 
-// Runtime execution belongs to AIP or an external Harness. These aliases and
+// Runtime execution belongs to FDE design-time validation or an external
+// Harness. These aliases and
 // the thin wrapper preserve the old cognitive API for embedders while keeping
 // the implementation out of the CognitiveFactory design-time package.
 type FactoryRuntimeRunRequest = fderuntime.FactoryRuntimeRunRequest

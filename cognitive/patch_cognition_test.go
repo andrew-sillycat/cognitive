@@ -8,6 +8,7 @@ import (
 )
 
 // governanceTestModel 含一个绑定了来源的 entity-type + 一个无来源的，用于覆盖映射/未映射两态。
+// 与 foundry/governance/governance_projection_test.go 中的副本同源，改动需同步。
 func governanceTestModel() *schema.OntologyModel {
 	alias := "退回原因"
 	return &schema.OntologyModel{
