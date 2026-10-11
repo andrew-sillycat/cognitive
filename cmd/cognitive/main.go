@@ -681,7 +681,7 @@ func main() {
 	// 业务版图服务单独命名，供 Deps 与 CardService 复用同一实例。
 	businessMap := businessmap.NewBusinessMapService(snap, oagClient, bindingStore)
 	// 卡片底座产卡编排层：S4 探索诊断卡片流（诊断/缺口/统计/溯源/追踪），只读。
-	cardService := cognitive.NewCardService(businessMap, lineageView)
+	cardService := businessmap.NewCardService(businessMap, lineageView)
 
 	// 拟办状态迁移应用（§16，M2）：状态机引擎 + Task 聚合根 + 可插拔路由 + 溯源。
 	// 路由用 LogicRoutingPlanner（跑职责匹配规则；本体无规则时返回空链，不伪造）。

@@ -1,6 +1,9 @@
 package cognitive
 
-import platformcard "dintal.io/harvest/platform/card"
+import (
+	"dintal.io/harvest/foundry/businessmap"
+	platformcard "dintal.io/harvest/platform/card"
+)
 
 type Card = platformcard.Card
 type CardType = platformcard.CardType
@@ -44,3 +47,44 @@ const (
 	ActionWarn    = platformcard.ActionWarn
 	ActionLink    = platformcard.ActionLink
 )
+
+// --- card 产卡编排（实现已迁入 foundry/businessmap，此处留恒等别名保持 API 表面不变）---
+
+type CardService = businessmap.CardService
+type ExploreCardsResponse = businessmap.ExploreCardsResponse
+
+func NewCardService(businessMap *BusinessMapService, lineage *LineageViewService) *CardService {
+	return businessmap.NewCardService(businessMap, lineage)
+}
+
+func NewErrorCard(id, summary string, retry *CardTarget) Card {
+	return businessmap.NewErrorCard(id, summary, retry)
+}
+
+func NewEmptyCard(id, hint string) Card {
+	return businessmap.NewEmptyCard(id, hint)
+}
+
+func NewNextStepCard(id, summary string, steps []CardAction) Card {
+	return businessmap.NewNextStepCard(id, summary, steps)
+}
+
+func NewLineageCard(asset FactAsset) Card {
+	return businessmap.NewLineageCard(asset)
+}
+
+func NewTraceCard(view ReasoningTraceView) Card {
+	return businessmap.NewTraceCard(view)
+}
+
+func NewStatsCard(summary *BusinessMapSummary) Card {
+	return businessmap.NewStatsCard(summary)
+}
+
+func NewGapCard(summary *BusinessMapSummary) Card {
+	return businessmap.NewGapCard(summary)
+}
+
+func NewDiagnosisCard(summary *BusinessMapSummary) Card {
+	return businessmap.NewDiagnosisCard(summary)
+}

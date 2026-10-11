@@ -69,7 +69,7 @@ type Deps struct {
 	CapabilityDryRun   *capruntime.CapabilityDryRunService
 	AIWorkbench        *cognitive.AIWorkbenchService
 	LineageView        *lineage.LineageViewService
-	Cards              *cognitive.CardService
+	Cards              *businessmap.CardService
 	Drafting           *cognitive.DraftingService
 	Governance         *cognitive.GovernanceProjectionService
 	Orchestration      *action.OrchestrationService
