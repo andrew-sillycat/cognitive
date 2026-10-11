@@ -10,7 +10,7 @@ import (
 	"sync"
 	"time"
 
-	"dintal.io/harvest/aip/cluster"
+	"dintal.io/harvest/foundry/cluster"
 	"dintal.io/ontology/schema"
 )
 

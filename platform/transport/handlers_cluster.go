@@ -5,7 +5,7 @@ import (
 	"io"
 	"net/http"
 
-	"dintal.io/harvest/aip/cluster"
+	"dintal.io/harvest/foundry/cluster"
 )
 
 // handleClusterSpec 返回聚类/分类算法说明。GET /api/cognitive/cluster/spec?kind=db|file

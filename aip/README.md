@@ -15,7 +15,6 @@
 - `graph/`：受权限约束的业务图遍历消费；
 - `intent/`：意图识别与候选 Journey 路由；
 - `recommend/`：从本体结构、实例画像和已有术语生成候选指标；
-- `cluster/`：语义聚类和确定性分类算法；
 - `km/`、`kmclient/`：上下文记忆与知识检索适配；
 - `mcp/`、`skill/`：工具协议和可执行能力；
 - `trace/`、`observability/`：决策、行动和运行留痕。

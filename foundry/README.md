@@ -24,5 +24,6 @@
 - `pipeline/`：数据与语义管线定义及执行。
 - `pipeline/document.go`：文档解析、OCR、抽取和多模态聊天的稳定连接器契约；不直接写入本体。
 - `supplyruntime/`：数据接入运行工作区契约，供 `factingestion/` 等数据接入链路消费。
+- `cluster/`：语义聚类和确定性分类等底层算法能力（自 aip 下移，余弦相似度为包内私有实现）；
 
 不建立 `definition/` 和 `instance/` 两套存储。定义与事实都是 `ontology/fact.Statement`，通过 `layer=tbox|abox` 查询。FDE 只提交 ChangeSet，AIP 只消费 Foundry 发布快照。

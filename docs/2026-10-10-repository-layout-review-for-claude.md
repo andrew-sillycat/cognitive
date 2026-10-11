@@ -162,7 +162,7 @@ cognitive/
 | `aip/graph/` | AIP 业务图遍历消费 | 已迁移 |
 | `aip/intent/`, `aip/skill/` | AIP 意图与能力选择 | 已迁移 |
 | `aip/recommend/` | AIP 候选指标与语义推荐 | 已迁移 |
-| `aip/cluster/` | AIP 语义聚类与确定性分类 | 已迁移 |
+| `foundry/cluster/` | Foundry 语义聚类与确定性分类 | 已迁移 |
 | `aip/mcp/` | AIP 工具协议与最小装配契约 | 已迁移 |
 | `aip/km/`, `aip/kmclient/` | AIP 上下文记忆和知识适配 | 已迁移 |
 | `aip/trace/`, `aip/observability/` | AIP 运行留痕和观测 | 已迁移 |
