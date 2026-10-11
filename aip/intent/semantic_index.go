@@ -214,7 +214,7 @@ func (si *SemanticIndex) topMatch(queryVec []float64, matrix [][]float64) (int, 
 }
 
 // CosineSim 计算两个等长向量的余弦相似度,值域 [-1,1]。
-// 长度不等或为空返回 0。导出供 aip/cluster 语义聚类复用。
+// 长度不等或为空返回 0。foundry/cluster 持有自己的私有副本（同源，见该包注释）。
 func CosineSim(a, b []float64) float64 {
 	if len(a) != len(b) || len(a) == 0 {
 		return 0

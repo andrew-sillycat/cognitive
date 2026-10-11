@@ -51,6 +51,7 @@ type ReviewTrigger interface {
 }
 
 // ReviewAssigneeReader 审核任务受理人读取窄接口（装配层用适配器满足；engine 不依赖 fde 具体类型）
+// AssigneeOf 的 ok 表示“任务存在”，与原 Get 非 nil 语义一致；受理人为空字符串也算存在。
 type ReviewAssigneeReader interface {
 	AssigneeOf(taskID string) (string, bool)
 }
