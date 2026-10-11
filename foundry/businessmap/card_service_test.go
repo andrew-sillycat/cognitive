@@ -27,6 +27,7 @@ func (fakeReasoningTraceSource) TracesReadingAsset(ctx context.Context, assetID 
 	return []lineage.LinkedTraceRef{}
 }
 
+// lineageTestModel 与 cognitive/lineage_test.go 中的副本同源，改动需同步。
 func lineageTestModel() *schema.OntologyModel {
 	return &schema.OntologyModel{
 		Version: "0.2.0",

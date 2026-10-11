@@ -8,6 +8,7 @@ import (
 	"dintal.io/ontology/schema"
 )
 
+// lineageTestModel 与 foundry/businessmap/card_service_test.go 中的副本同源，改动需同步。
 func lineageTestModel() *schema.OntologyModel {
 	return &schema.OntologyModel{
 		Version: "0.2.0",

@@ -12,6 +12,7 @@ import (
 // 拟办（drafting）卡构造器依赖 cognitive 本地的 DraftingTask 聚合，暂留 cognitive 兼容层。
 
 // newMeta 通用 meta：可折叠、恒不可删（PRD 红线 4）。
+// 与 cognitive/card_builders.go 中的副本同源，改动需同步。
 func newMeta(source string, phase int) platformcard.CardMeta {
 	return platformcard.CardMeta{Source: source, Collapsible: true, Deletable: false, Phase: phase}
 }
