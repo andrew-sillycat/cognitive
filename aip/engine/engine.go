@@ -11,7 +11,6 @@ import (
 	"dintal.io/harvest/aip/intent/planner"
 	"dintal.io/harvest/aip/kmclient"
 	"dintal.io/harvest/aip/trace"
-	"dintal.io/harvest/fde/review"
 	"dintal.io/ontology/provenance"
 	"dintal.io/ontology/registry"
 	"dintal.io/ontology/runtime"
@@ -35,8 +34,8 @@ type Engine struct {
 	ontTrace    *trace.OntologyTracer
 	qTrace      *trace.QueryTracer
 	seq         int
-	trigger     *review.Trigger
-	reviewQueue *review.Queue
+	trigger     ReviewTrigger
+	reviewQueue ReviewAssigneeReader
 	tracker     provenance.Tracker
 }
 
@@ -44,6 +43,16 @@ type Engine struct {
 type Registry interface {
 	Put(ctx context.Context, e *registry.Entity) error
 	Query(ctx context.Context, f registry.EntityFilter) ([]*registry.Entity, error)
+}
+
+// ReviewTrigger 审核任务提交窄接口（*review.Trigger 自动满足；engine 不依赖 fde 具体类型）
+type ReviewTrigger interface {
+	Submit(entityID, entityType, taskID string) error
+}
+
+// ReviewAssigneeReader 审核任务受理人读取窄接口（装配层用适配器满足；engine 不依赖 fde 具体类型）
+type ReviewAssigneeReader interface {
+	AssigneeOf(taskID string) (string, bool)
 }
 
 type Config struct {

@@ -6,7 +6,6 @@ import (
 	"sort"
 	"strings"
 
-	"dintal.io/harvest/aip/trace"
 	"dintal.io/harvest/foundry/datasupply"
 	"dintal.io/harvest/foundry/snapshot"
 	"dintal.io/ontology/schema"
@@ -25,7 +24,7 @@ type KnowledgeLineageService struct {
 // ReasoningTraceLookup 抽象出"按 knowledge asset id 反查推理记录"的最小依赖，
 // 让 knowledge service 不直接依赖 reasoning store 的具体类型，仅消费跨链引用。
 type ReasoningTraceLookup interface {
-	TracesReadingAsset(ctx context.Context, assetID string) []trace.LinkedTraceRef
+	TracesReadingAsset(ctx context.Context, assetID string) []LinkedTraceRef
 }
 
 func NewKnowledgeLineageService(snapshot snapshot.Provider, store datasupply.MappingStore) *KnowledgeLineageService {
@@ -104,13 +103,13 @@ type LogicAssetProvenance struct {
 
 // KnowledgeAssetDetail 知识资产详情（三类 provenance 互斥出现 + 跨链跳转）。
 type KnowledgeAssetDetail struct {
-	Asset              KnowledgeAsset         `json:"asset"`
-	Fields             []FieldProvenance      `json:"fields,omitempty"`              // type=object 时的字段来源明细
-	ValueProvenance    *ValueProvenance       `json:"value_provenance,omitempty"`    // type=object 主字段
-	RelationProvenance *RelationProvenance    `json:"relation_provenance,omitempty"` // type=relation
-	LogicProvenance    *LogicAssetProvenance  `json:"logic_provenance,omitempty"`    // type=logic
-	Projection         string                 `json:"projection"`                    // 图谱投影描述
-	LinkedTraceRefs    []trace.LinkedTraceRef `json:"linked_trace_refs"`             // 红线 R4：可跳推理追溯
+	Asset              KnowledgeAsset        `json:"asset"`
+	Fields             []FieldProvenance     `json:"fields,omitempty"`              // type=object 时的字段来源明细
+	ValueProvenance    *ValueProvenance      `json:"value_provenance,omitempty"`    // type=object 主字段
+	RelationProvenance *RelationProvenance   `json:"relation_provenance,omitempty"` // type=relation
+	LogicProvenance    *LogicAssetProvenance `json:"logic_provenance,omitempty"`    // type=logic
+	Projection         string                `json:"projection"`                    // 图谱投影描述
+	LinkedTraceRefs    []LinkedTraceRef      `json:"linked_trace_refs"`             // 红线 R4：可跳推理追溯
 }
 
 // --- Query params ---
@@ -239,7 +238,7 @@ func (s *KnowledgeLineageService) GetAsset(ctx context.Context, assetID string) 
 		detail.LinkedTraceRefs = s.reasoning.TracesReadingAsset(ctx, assetID)
 	}
 	if detail.LinkedTraceRefs == nil {
-		detail.LinkedTraceRefs = []trace.LinkedTraceRef{}
+		detail.LinkedTraceRefs = []LinkedTraceRef{}
 	}
 	return detail, nil
 }

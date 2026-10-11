@@ -5,7 +5,6 @@ import (
 	"fmt"
 	"time"
 
-	"dintal.io/harvest/fde/review"
 	"dintal.io/ontology/provenance"
 	"dintal.io/ontology/registry"
 )
@@ -81,8 +80,8 @@ func (e *Engine) Collect(ctx context.Context, req CollectRequest) (*CollectResul
 		taskID := fmt.Sprintf("review-%s-%s", ent.ID, req.Field)
 		if err := e.trigger.Submit(ent.ID, ent.EntityType, taskID); err == nil {
 			result.ReviewTasks = append(result.ReviewTasks, taskID)
-			if task := e.reviewQueue.Get(taskID); task != nil {
-				result.Assignees = append(result.Assignees, task.Assignee)
+			if assignee, ok := e.reviewQueue.AssigneeOf(taskID); ok {
+				result.Assignees = append(result.Assignees, assignee)
 			}
 		}
 	}
@@ -117,7 +116,7 @@ func containsAny(s string, subs ...string) bool {
 }
 
 // SetReview 注入审核组件（Engine 创建后调用）
-func (e *Engine) SetReview(trigger *review.Trigger, queue *review.Queue) {
+func (e *Engine) SetReview(trigger ReviewTrigger, queue ReviewAssigneeReader) {
 	e.trigger = trigger
 	e.reviewQueue = queue
 }

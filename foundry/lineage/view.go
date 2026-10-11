@@ -7,7 +7,6 @@ import (
 	"strconv"
 	"strings"
 
-	"dintal.io/harvest/aip/trace"
 	"dintal.io/harvest/foundry/snapshot"
 	"dintal.io/ontology/schema"
 )
@@ -19,11 +18,11 @@ import (
 // 视图层不持有数据，只 reshape；保持只读（红线 R5）。
 type LineageViewService struct {
 	knowledge *KnowledgeLineageService
-	reasoning *trace.ReasoningLineageService
+	reasoning ReasoningTraceSource
 	snapshot  snapshot.Provider
 }
 
-func NewLineageViewService(k *KnowledgeLineageService, r *trace.ReasoningLineageService, s snapshot.Provider) *LineageViewService {
+func NewLineageViewService(k *KnowledgeLineageService, r ReasoningTraceSource, s snapshot.Provider) *LineageViewService {
 	return &LineageViewService{knowledge: k, reasoning: r, snapshot: s}
 }
 
@@ -414,7 +413,7 @@ func (s *LineageViewService) ReasoningTraces(ctx context.Context) ([]ReasoningTr
 }
 
 // composeSource 组装事实来源串：field_path · provenance_ref（满足前端约束 #2 钻取）。
-func composeSource(r trace.ReasoningRead) string {
+func composeSource(r ReasoningRead) string {
 	if r.ProvenanceRef != "" {
 		return r.FieldPath + " · " + r.ProvenanceRef
 	}
