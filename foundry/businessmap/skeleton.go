@@ -30,7 +30,7 @@ func NewSkeletonService(snapshot snapshot.Provider, oagClient foundryoag.Client)
 func (s *SkeletonService) ListBusinessObjects(ctx context.Context, req ListBusinessObjectsRequest) ([]BusinessObjectCard, error) {
 	model := s.snapshot.CurrentModel()
 	if model == nil {
-		return nil, fmt.Errorf("cognitive: ontology snapshot is nil")
+		return nil, fmt.Errorf("businessmap: ontology snapshot is nil")
 	}
 
 	relationCounts := countRelationsByEntity(model.Relations)
@@ -68,15 +68,15 @@ func (s *SkeletonService) ListBusinessObjects(ctx context.Context, req ListBusin
 // InstancePreviewN 默认 5；上限由 OAG normalizeRequest 限到 100。
 func (s *SkeletonService) GetEntityTypeDetail(ctx context.Context, req GetEntityTypeDetailRequest) (*EntityTypeDetail, error) {
 	if req.EntityType == "" {
-		return nil, fmt.Errorf("cognitive: entity_type is required")
+		return nil, fmt.Errorf("businessmap: entity_type is required")
 	}
 	model := s.snapshot.CurrentModel()
 	if model == nil {
-		return nil, fmt.Errorf("cognitive: ontology snapshot is nil")
+		return nil, fmt.Errorf("businessmap: ontology snapshot is nil")
 	}
 	def, ok := model.EntityTypes[req.EntityType]
 	if !ok {
-		return nil, fmt.Errorf("cognitive: entity_type %q not found in ontology", req.EntityType)
+		return nil, fmt.Errorf("businessmap: entity_type %q not found in ontology", req.EntityType)
 	}
 
 	previewN := req.InstancePreviewN
@@ -123,7 +123,7 @@ func (s *SkeletonService) countVerifiedInstances(ctx context.Context, tenantID, 
 		Constraints: newAgentDefaultConstraints(tenantID, 100),
 	})
 	if err != nil {
-		return 0, fmt.Errorf("cognitive: count verified instances: %w", err)
+		return 0, fmt.Errorf("businessmap: count verified instances: %w", err)
 	}
 	return len(result.Objects), nil
 }
@@ -138,7 +138,7 @@ func (s *SkeletonService) fetchInstancePreview(ctx context.Context, tenantID, en
 		Constraints: newAgentDefaultConstraints(tenantID, 100),
 	})
 	if err != nil {
-		return nil, 0, fmt.Errorf("cognitive: fetch instance preview: %w", err)
+		return nil, 0, fmt.Errorf("businessmap: fetch instance preview: %w", err)
 	}
 	count := len(result.Objects)
 	if n > count {
@@ -246,6 +246,7 @@ func lookupEntityIdentity(model *schema.OntologyModel, entityType string) []stri
 	return def.IdentityFields
 }
 
+// extractIdentity 与 foundry/instances/types.go 中的同名实现同源，改动需同步。
 func extractIdentity(props map[string]any, identity []string) map[string]any {
 	if len(identity) == 0 || len(props) == 0 {
 		return nil

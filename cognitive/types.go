@@ -1,12 +1,7 @@
-// Package cognitive 实现认知中心 业务版图工作台 的服务层。
-//
-// 业务版图承担四象中的"理"（骨架视图）和"事"（实例视图）。本包**只**通过
-// [本体契约] 的 schema/Snapshot 接口读 L0 骨架，**只**通过 [事实消费] OAG
-// business_graph_query 读 L1 事实，绝不直连 MySQL Registry。
-//
-// 与 [认知中心] §1.5 / §1.6 数据读取契约对齐：
-//   - L0 EntityTypeDef / PropertyDef / RelationDef / RuleDef → 本体契约接口
-//   - L1 Entity / RelationInstance                          → OAG object_lookup / object_search
+// Package cognitive 是过渡兼容层：认知中心各领域实现已按职责迁入
+// platform/foundry/aip/fde，本包只保留恒等别名与单行委托，维持旧 API 与测试入口。
+// 业务版图读模型的真实实现见 foundry/businessmap 与 foundry/instances（含完整
+// L0/L1 数据读取契约文档）；确认无消费者后本包随各领域迁移完成逐步退役。
 package cognitive
 
 import (
@@ -17,6 +12,7 @@ import (
 
 // 业务版图读模型类型已迁入 foundry/businessmap 与 foundry/instances，
 // 本文件仅保留恒等别名，兼容既有消费方与测试。
+// 确认仓内外无消费者后随 cognitive 兼容层整体删除。
 
 type BusinessObjectCard = businessmap.BusinessObjectCard
 

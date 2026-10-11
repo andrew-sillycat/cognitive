@@ -556,17 +556,3 @@ func propColor(isWarning bool) string {
 	// 颜色由前端决定，后端不提供色值
 	return ""
 }
-
-func domainDisplayName(domain string) string {
-	// 不再硬编码——调用方应使用 model.DomainLabel(key)。
-	// 此函数仅作 fallback，当 model 不可用时使用。
-	if domain == "" || domain == "_unspecified" {
-		return "未分类"
-	}
-	return domain
-}
-
-func domainColor(domain string) string {
-	// 颜色由前端决定，后端不再提供硬编码色值。
-	return ""
-}

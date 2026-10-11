@@ -67,5 +67,5 @@ func (s *ScenarioService) GetScenarioDetail(ctx context.Context, req GetScenario
 			}, nil
 		}
 	}
-	return nil, fmt.Errorf("cognitive: scenario not found: %s", req.ScenarioID)
+	return nil, fmt.Errorf("businessmap: scenario not found: %s", req.ScenarioID)
 }

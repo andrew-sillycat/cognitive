@@ -80,7 +80,7 @@ func (s *TwinService) SetDataSupply(ds datasupply.DataSupplyStore, bs datasupply
 func (s *TwinService) GetTwinGraph(ctx context.Context, tenantID string) (*TwinGraph, error) {
 	model := s.snapshot.CurrentModel()
 	if model == nil {
-		return nil, fmt.Errorf("cognitive: ontology snapshot is nil")
+		return nil, fmt.Errorf("businessmap: ontology snapshot is nil")
 	}
 
 	relationCounts := countRelationsByEntity(model.Relations)
@@ -210,8 +210,12 @@ func (s *TwinService) GetHomeTwinView(ctx context.Context, req GetHomeTwinViewRe
 	return view, nil
 }
 
-// firstNonEmptyRaw 与 cognitive 兼容层保留的 firstNonEmpty 同源（自 cognitive 迁入时分别拷贝）：
-// 不做空白裁剪，与本包 business_map.go 的 firstNonEmpty（裁剪版）语义不同。
+// firstNonEmptyRaw 不裁剪空白，是 canonical 实现。同源副本共四处，改动需互相同步：
+//
+//	cognitive/twin.go(firstNonEmpty)、foundry/instances/types.go(firstNonEmptyRaw)、
+//	fde/factory/ai_workbench.go(firstNonEmptyRaw)。
+//
+// 注意与本包 business_map.go 的 firstNonEmpty（裁剪版）语义不同。
 func firstNonEmptyRaw(values ...string) string {
 	for _, value := range values {
 		if value != "" {

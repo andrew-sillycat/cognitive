@@ -35,10 +35,10 @@ func NewInstanceService(snapshot snapshot.Provider, oagClient foundryoag.Client)
 // 没有合法上下文时主区显示入口引导，而不是空白）。
 func (s *InstanceService) GetOverview(ctx context.Context, req GetInstanceOverviewRequest) (*InstanceOverview, error) {
 	if req.ObjectID == "" {
-		return nil, fmt.Errorf("cognitive: object_id is required for instance overview")
+		return nil, fmt.Errorf("instances: object_id is required for instance overview")
 	}
 	if s.oag == nil {
-		return nil, fmt.Errorf("cognitive: oag client is nil")
+		return nil, fmt.Errorf("instances: oag client is nil")
 	}
 
 	result, err := s.oag.BusinessGraphQuery(ctx, oag.QueryRequest{
@@ -47,7 +47,7 @@ func (s *InstanceService) GetOverview(ctx context.Context, req GetInstanceOvervi
 		Constraints: newAgentDefaultConstraints(req.TenantID, 1),
 	})
 	if err != nil {
-		return nil, fmt.Errorf("cognitive: lookup instance: %w", err)
+		return nil, fmt.Errorf("instances: lookup instance: %w", err)
 	}
 	if len(result.Objects) == 0 {
 		return nil, nil
@@ -58,10 +58,10 @@ func (s *InstanceService) GetOverview(ctx context.Context, req GetInstanceOvervi
 
 func (s *InstanceService) GetEntityDetail(ctx context.Context, req GetEntityDetailRequest) (*EntityDetailView, error) {
 	if req.EntityID == "" {
-		return nil, fmt.Errorf("cognitive: entity_id is required")
+		return nil, fmt.Errorf("instances: entity_id is required")
 	}
 	if s.oag == nil {
-		return nil, fmt.Errorf("cognitive: oag client is nil")
+		return nil, fmt.Errorf("instances: oag client is nil")
 	}
 	result, err := s.oag.BusinessGraphQuery(ctx, oag.QueryRequest{
 		QueryType:   oag.QueryObjectLookup,
@@ -69,10 +69,10 @@ func (s *InstanceService) GetEntityDetail(ctx context.Context, req GetEntityDeta
 		Constraints: newAgentDefaultConstraints(req.TenantID, 1),
 	})
 	if err != nil {
-		return nil, fmt.Errorf("cognitive: lookup entity detail: %w", err)
+		return nil, fmt.Errorf("instances: lookup entity detail: %w", err)
 	}
 	if len(result.Objects) == 0 {
-		return nil, fmt.Errorf("cognitive: entity not found: %s", req.EntityID)
+		return nil, fmt.Errorf("instances: entity not found: %s", req.EntityID)
 	}
 	object := result.Objects[0]
 	return &EntityDetailView{
@@ -92,10 +92,10 @@ func (s *InstanceService) GetEntityDetail(ctx context.Context, req GetEntityDeta
 
 func (s *InstanceService) GetEntityNeighborhood(ctx context.Context, req GetEntityNeighborhoodRequest) (*EntityNeighborhoodView, error) {
 	if req.EntityID == "" {
-		return nil, fmt.Errorf("cognitive: entity_id is required")
+		return nil, fmt.Errorf("instances: entity_id is required")
 	}
 	if s.oag == nil {
-		return nil, fmt.Errorf("cognitive: oag client is nil")
+		return nil, fmt.Errorf("instances: oag client is nil")
 	}
 	limit := req.Limit
 	if limit <= 0 {
@@ -117,7 +117,7 @@ func (s *InstanceService) GetEntityNeighborhood(ctx context.Context, req GetEnti
 		},
 	})
 	if err != nil {
-		return nil, fmt.Errorf("cognitive: lookup entity neighborhood: %w", err)
+		return nil, fmt.Errorf("instances: lookup entity neighborhood: %w", err)
 	}
 	center := EntityNeighborhoodNodeView{EntityType: req.EntityType, EntityID: req.EntityID, Title: req.EntityID, LifecycleState: string(registry.LifecycleActive)}
 	if len(result.Objects) > 0 {
@@ -144,7 +144,7 @@ func (s *InstanceService) GetEntityNeighborhood(ctx context.Context, req GetEnti
 
 func (s *InstanceService) GetEntityEvidence(ctx context.Context, req GetEntityEvidenceRequest) (*EntityEvidenceView, error) {
 	if req.EntityID == "" {
-		return nil, fmt.Errorf("cognitive: entity_id is required")
+		return nil, fmt.Errorf("instances: entity_id is required")
 	}
 	return &EntityEvidenceView{
 		EntityType: req.EntityType,

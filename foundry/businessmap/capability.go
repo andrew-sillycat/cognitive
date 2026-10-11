@@ -38,11 +38,11 @@ func (s *CapabilityService) GetCapabilityHealth(ctx context.Context, req foundry
 		capabilityID = CapabilityOntologyHealth
 	}
 	if capabilityID != CapabilityOntologyHealth {
-		return nil, fmt.Errorf("cognitive: unsupported capability %q (phase 1 only ontology-health)", capabilityID)
+		return nil, fmt.Errorf("businessmap: unsupported capability %q (phase 1 only ontology-health)", capabilityID)
 	}
 	model := s.snapshot.CurrentModel()
 	if model == nil {
-		return nil, fmt.Errorf("cognitive: ontology snapshot is nil")
+		return nil, fmt.Errorf("businessmap: ontology snapshot is nil")
 	}
 	return s.analyzeOntologyHealth(ctx, req.TenantID, model)
 }
@@ -116,7 +116,7 @@ func (s *CapabilityService) detectEmptyTypes(ctx context.Context, tenantID strin
 	for _, name := range names {
 		count, err := countInstancesVia(ctx, s.oag, tenantID, name)
 		if err != nil {
-			return nil, false, fmt.Errorf("cognitive: ontology-health empty-type probe: %w", err)
+			return nil, false, fmt.Errorf("businessmap: ontology-health empty-type probe: %w", err)
 		}
 		if count == 0 {
 			empty = append(empty, name)

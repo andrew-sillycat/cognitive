@@ -7,6 +7,7 @@ import (
 )
 
 // AnalysisEngine 已迁入 foundry/businessmap，本文件仅保留恒等别名与旧构造签名兼容。
+// 确认仓内外无消费者后随 cognitive 兼容层整体删除。
 
 type AnalysisEngine = businessmap.AnalysisEngine
 

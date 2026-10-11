@@ -12,9 +12,9 @@ import (
 
 // PlatformCapabilityReader 抽象平台能力清单读取。
 //
-// businessmap 不能引用 aip（分层约束），而 platform/capability 的服务构造依赖
-// aip/recommend。这里只声明读取接口，*platformcapability.PlatformCapabilityService
-// 结构化满足它，由调用方完成装配。
+// platform/capability 的服务装配链（WithRecommendEngine）依赖 aip/recommend，
+// 而 foundry 不得直接 import aip（分层约束只拦直接引用）。这里只声明读取接口，
+// *platformcapability.PlatformCapabilityService 结构化满足它，由调用方完成装配。
 type PlatformCapabilityReader interface {
 	GetPlatformCapabilities(ctx context.Context, req platformcapability.GetPlatformCapabilitiesRequest) (*platformcapability.PlatformCapabilityListView, error)
 }
