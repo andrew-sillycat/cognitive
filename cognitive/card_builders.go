@@ -7,7 +7,7 @@ package cognitive
 // card_compat.go 的类型别名继续导出迁入符号，API 表面不变。
 
 // newMeta 通用 meta：可折叠、恒不可删（PRD 红线 4）。
-// 与 foundry/businessmap/card_builders.go 中的副本同源，改动需同步。
+// 与 foundry/businessmap/card_builders.go、fde/factory/ai_workbench.go 中的副本同源，改动需同步。
 func newMeta(source string, phase int) CardMeta {
 	return CardMeta{Source: source, Collapsible: true, Deletable: false, Phase: phase}
 }

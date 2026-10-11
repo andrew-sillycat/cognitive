@@ -1,4 +1,4 @@
-package cognitive
+package factory
 
 import (
 	"context"
@@ -6,8 +6,18 @@ import (
 	"strings"
 	"testing"
 
+	platformcard "dintal.io/harvest/platform/card"
+	"dintal.io/harvest/platform/pagination"
 	"dintal.io/ontology/schema"
 )
+
+// mockLogicSnapshot 是 cognitive/logic_test_compat_test.go 中同名 fixture 的语义等价副本
+// （CurrentModel 返回固定 model）；test-only，不反向引入 compat 包依赖，改动需同步。
+type mockLogicSnapshot struct {
+	model *schema.OntologyModel
+}
+
+func (m *mockLogicSnapshot) CurrentModel() *schema.OntologyModel { return m.model }
 
 // newAIWorkbenchModel 造一个带 EntityTypes/Relations 的 model，验证 model_pack/实体来自 snapshot 而非硬编码。
 func newAIWorkbenchModel() *schema.OntologyModel {
@@ -160,7 +170,7 @@ func TestPostMessageChitchatNoCards(t *testing.T) {
 
 func TestListEntitiesFromSnapshot(t *testing.T) {
 	svc := newWorkbenchService()
-	page, err := svc.ListEntities(context.Background(), "default", PageParams{Page: 1, PageSize: 20})
+	page, err := svc.ListEntities(context.Background(), "default", pagination.PageParams{Page: 1, PageSize: 20})
 	if err != nil {
 		t.Fatalf("ListEntities: %v", err)
 	}
@@ -293,9 +303,9 @@ func TestDiscoverMetricsCardShape(t *testing.T) {
 	}
 
 	cards := svc.store.Cards("default")
-	var metric *Card
+	var metric *platformcard.Card
 	for i := range cards {
-		if cards[i].Type == CardTypeMetric {
+		if cards[i].Type == platformcard.CardTypeMetric {
 			metric = &cards[i]
 			break
 		}
@@ -337,7 +347,7 @@ func TestDiscoverMetricsCardShape(t *testing.T) {
 		t.Errorf("dimensions %+v missing 时间", dims)
 	}
 	// confirm 动作存在且 confidence≥0.7 时为 primary
-	var confirm *CardAction
+	var confirm *platformcard.CardAction
 	for i := range metric.Actions {
 		if metric.Actions[i].ID == "confirm" {
 			confirm = &metric.Actions[i]
@@ -346,7 +356,7 @@ func TestDiscoverMetricsCardShape(t *testing.T) {
 	if confirm == nil {
 		t.Fatal("metric card missing confirm action")
 	}
-	if confirm.Kind != ActionPrimary {
+	if confirm.Kind != platformcard.ActionPrimary {
 		t.Errorf("confirm kind = %v, want primary for high confidence", confirm.Kind)
 	}
 }
@@ -363,9 +373,9 @@ func TestDiscoverMetricsLowConfidenceWarn(t *testing.T) {
 		t.Fatalf("DiscoverMetrics: %v", err)
 	}
 	cards := svc.store.Cards("default")
-	var metric *Card
+	var metric *platformcard.Card
 	for i := range cards {
-		if cards[i].Type == CardTypeMetric && cards[i].Payload["name"] != "未发现度量" {
+		if cards[i].Type == platformcard.CardTypeMetric && cards[i].Payload["name"] != "未发现度量" {
 			metric = &cards[i]
 		}
 	}
@@ -376,7 +386,7 @@ func TestDiscoverMetricsLowConfidenceWarn(t *testing.T) {
 		t.Errorf("confidence = %v, want < 0.7 (no host, no time)", conf)
 	}
 	for _, a := range metric.Actions {
-		if a.ID == "confirm" && a.Kind != ActionWarn {
+		if a.ID == "confirm" && a.Kind != platformcard.ActionWarn {
 			t.Errorf("low-confidence confirm kind = %v, want warn", a.Kind)
 		}
 	}
@@ -493,7 +503,7 @@ func TestConfirmProposalNotFound(t *testing.T) {
 
 func TestGetCardsPaginated(t *testing.T) {
 	svc := newWorkbenchService()
-	page, err := svc.GetCards(context.Background(), "default", PageParams{Page: 1, PageSize: 10})
+	page, err := svc.GetCards(context.Background(), "default", pagination.PageParams{Page: 1, PageSize: 10})
 	if err != nil {
 		t.Fatalf("GetCards: %v", err)
 	}
@@ -505,7 +515,7 @@ func TestGetCardsPaginated(t *testing.T) {
 		t.Errorf("data len = %d, want 5", len(page.Data))
 	}
 	// Phase 2 卡片必须标 phase==2（红线 A13）
-	phaseByType := map[CardType]int{}
+	phaseByType := map[platformcard.CardType]int{}
 	for _, c := range page.Data {
 		phaseByType[c.Type] = c.Meta.Phase
 	}

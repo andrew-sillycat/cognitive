@@ -67,7 +67,7 @@ type Deps struct {
 	LogicDryRun        *aiplogic.LogicDryRunService
 	RuleShelf          *catalog.RuleShelfService
 	CapabilityDryRun   *capruntime.CapabilityDryRunService
-	AIWorkbench        *cognitive.AIWorkbenchService
+	AIWorkbench        *factory.AIWorkbenchService
 	LineageView        *lineage.LineageViewService
 	Cards              *businessmap.CardService
 	Drafting           *cognitive.DraftingService

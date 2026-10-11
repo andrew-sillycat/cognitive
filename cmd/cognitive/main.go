@@ -365,7 +365,7 @@ func main() {
 	if err != nil {
 		log.Fatalf("cognitive-server: entity type proposal store: %v", err)
 	}
-	aiWorkbenchStore := cognitive.NewMemAIWorkbenchStore()
+	aiWorkbenchStore := factory.NewMemAIWorkbenchStore()
 	// 业务词汇/术语服务(供 Deps 与 AI 工作台 L1 指标类比复用同一实例)
 	// 持 LiveSnapshot —— 换包后术语页即见新模型（vocabulary 热换修复）。
 	// SQLite 下 term/business-domain store 含 NOW() 方言，写路径会失败 —— 传 nil 软禁用
@@ -788,7 +788,7 @@ func main() {
 		LogicDryRun:        aiplogic.NewLogicDryRunService(snap, chatClient),
 		RuleShelf:          catalog.NewRuleShelfService(snap),
 		CapabilityDryRun:   capabilityDryRun,
-		AIWorkbench:        cognitive.NewAIWorkbenchService(snap, aiWorkbenchStore, cardRouter, capabilityDryRun).WithVocab(cognitive.NewVocabTermLookup(vocabularyService)).WithRecommendCache(recommendCache).WithEngine(recommendEngine),
+		AIWorkbench:        factory.NewAIWorkbenchService(snap, aiWorkbenchStore, cardRouter, capabilityDryRun).WithVocab(cognitive.NewVocabTermLookup(vocabularyService)).WithRecommendCache(recommendCache).WithEngine(recommendEngine),
 		LineageView:        lineageView,
 		Cards:              cardService,
 		Drafting:           draftingService,
@@ -1100,18 +1100,18 @@ func loadLLMConfig(path string) (provider.Config, error) {
 	return cfg, nil
 }
 
-// cardRouterAdapter 把 intent.Router 适配成 cognitive.CardIntentRouter。
+// cardRouterAdapter 把 intent.Router 适配成 factory.CardIntentRouter。
 // AI 工作台卡片生成的语义匹配复用同一套 L0/L2/L3 路由,不重复造。
 type cardRouterAdapter struct {
 	router *intent.Router
 }
 
-func (a cardRouterAdapter) Route(query string) cognitive.CardRouteResult {
+func (a cardRouterAdapter) Route(query string) factory.CardRouteResult {
 	in := a.router.Route(query)
 	if in == nil {
-		return cognitive.CardRouteResult{}
+		return factory.CardRouteResult{}
 	}
-	return cognitive.CardRouteResult{
+	return factory.CardRouteResult{
 		CapabilityID: in.CapabilityID,
 		Confidence:   in.Confidence,
 		ResolvedBy:   in.ResolvedBy,

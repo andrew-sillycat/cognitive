@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"dintal.io/harvest/cognitive"
+	factory "dintal.io/harvest/fde/factory"
 	"dintal.io/ontology/schema"
 )
 
@@ -28,7 +28,7 @@ func newWorkbenchHandler() http.Handler {
 		},
 		Relations: []schema.RelationDef{{Type: "belongs_to", SourceEntity: "Task", TargetEntity: "Unit"}},
 	}
-	svc := cognitive.NewAIWorkbenchService(&mockWorkbenchSnapshot{model: model}, cognitive.NewMemAIWorkbenchStore(), nil, nil)
+	svc := factory.NewAIWorkbenchService(&mockWorkbenchSnapshot{model: model}, factory.NewMemAIWorkbenchStore(), nil, nil)
 	return NewHandler(Deps{AIWorkbench: svc})
 }
 

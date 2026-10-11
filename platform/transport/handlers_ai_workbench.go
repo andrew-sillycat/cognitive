@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"strings"
 
-	"dintal.io/harvest/cognitive"
+	factory "dintal.io/harvest/fde/factory"
 	"dintal.io/harvest/platform/pagination"
 )
 
@@ -23,7 +23,7 @@ func (s *server) handleAIWorkbenchSessionsRoot(w http.ResponseWriter, r *http.Re
 		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
 		return
 	}
-	var req cognitive.CreateSessionRequest
+	var req factory.CreateSessionRequest
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 		http.Error(w, "invalid request body", http.StatusBadRequest)
 		return
@@ -82,7 +82,7 @@ func (s *server) handleAIWorkbenchSessions(w http.ResponseWriter, r *http.Reques
 			http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
 			return
 		}
-		var req cognitive.PostMessageRequest
+		var req factory.PostMessageRequest
 		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 			http.Error(w, "invalid request body", http.StatusBadRequest)
 			return
@@ -110,7 +110,7 @@ func (s *server) handleAIWorkbenchSessions(w http.ResponseWriter, r *http.Reques
 			http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
 			return
 		}
-		var req cognitive.DiscoverMetricsRequest
+		var req factory.DiscoverMetricsRequest
 		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 			http.Error(w, "invalid request body", http.StatusBadRequest)
 			return
@@ -131,7 +131,7 @@ func (s *server) handleAIWorkbenchSessions(w http.ResponseWriter, r *http.Reques
 			http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
 			return
 		}
-		var req cognitive.GenerateCardsRequest
+		var req factory.GenerateCardsRequest
 		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 			http.Error(w, "invalid request body", http.StatusBadRequest)
 			return
@@ -220,7 +220,7 @@ func (s *server) handleAIWorkbenchProposalConfirm(w http.ResponseWriter, r *http
 		return
 	}
 
-	var req cognitive.ConfirmProposalRequest
+	var req factory.ConfirmProposalRequest
 	// confirm 允许空 body（默认 decision=confirm）。
 	if r.Body != nil {
 		_ = json.NewDecoder(r.Body).Decode(&req)
@@ -234,13 +234,13 @@ func (s *server) handleAIWorkbenchProposalConfirm(w http.ResponseWriter, r *http
 func writeAIWorkbenchResponse(w http.ResponseWriter, value any, err error) {
 	if err != nil {
 		switch {
-		case errors.Is(err, cognitive.ErrWorkbenchNotFound):
+		case errors.Is(err, factory.ErrWorkbenchNotFound):
 			http.Error(w, err.Error(), http.StatusNotFound)
-		case errors.Is(err, cognitive.ErrWorkbenchConflict):
+		case errors.Is(err, factory.ErrWorkbenchConflict):
 			http.Error(w, err.Error(), http.StatusConflict)
-		case errors.Is(err, cognitive.ErrWorkbenchBadRequest):
+		case errors.Is(err, factory.ErrWorkbenchBadRequest):
 			http.Error(w, err.Error(), http.StatusBadRequest)
-		case errors.Is(err, cognitive.ErrWorkbenchUnprocessable):
+		case errors.Is(err, factory.ErrWorkbenchUnprocessable):
 			http.Error(w, err.Error(), http.StatusUnprocessableEntity)
 		case strings.Contains(err.Error(), "not found"):
 			http.Error(w, err.Error(), http.StatusNotFound)

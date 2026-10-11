@@ -1,4 +1,4 @@
-package cognitive
+package factory
 
 import (
 	"context"
@@ -12,6 +12,7 @@ import (
 	"time"
 
 	"dintal.io/harvest/aip/recommend"
+	platformcard "dintal.io/harvest/platform/card"
 )
 
 // 熔炉坊文档上传（契约 §5）与指标口径发现（契约 §6）——确定性启发式实现。
@@ -254,7 +255,7 @@ func (s *AIWorkbenchService) DiscoverMetrics(ctx context.Context, sessionID stri
 	drillDims := metricDrillDimensions(result.Candidates)
 
 	candidates := []MetricCandidate{}
-	metricCards := []Card{}
+	metricCards := []platformcard.Card{}
 	for _, c := range result.Candidates {
 		switch c.Kind {
 		case "metric":
@@ -359,7 +360,7 @@ func metricCardPayloadFrom(c recommend.Candidate, proposalID string, drillDims [
 		Layer:       str(c.Payload["layer"]),
 		Calculation: str(c.Payload["calculation"]),
 		HostEntity:  str(c.Payload["host_entity"]),
-		Scope:       firstNonEmpty(str(c.Payload["scope"]), "type"),
+		Scope:       firstNonEmptyRaw(str(c.Payload["scope"]), "type"),
 		Confidence:  c.Confidence,
 		TermType:    "measure",
 		ProposalID:  proposalID,
@@ -402,11 +403,11 @@ func strSlice(v any) []string {
 
 // newMetricCard 单条指标卡（T-016 §4）。一卡一指标，payload 自带渲染全字段。
 // confirm 走提案接口；Web 用 payload.name 填 selected_candidates 实现按条确认。
-func newMetricCard(proposalID string, p MetricCardPayload) Card {
-	confirmKind := ActionPrimary
-	summary := fmt.Sprintf("%s · over %s · scope=%s", layerLabel(p.Layer), firstNonEmpty(p.HostEntity, "—"), p.Scope)
+func newMetricCard(proposalID string, p MetricCardPayload) platformcard.Card {
+	confirmKind := platformcard.ActionPrimary
+	summary := fmt.Sprintf("%s · over %s · scope=%s", layerLabel(p.Layer), firstNonEmptyRaw(p.HostEntity, "—"), p.Scope)
 	if p.Confidence < 0.7 {
-		confirmKind = ActionWarn // 低置信度：confirm 标 warn（T-016 §8）
+		confirmKind = platformcard.ActionWarn // 低置信度：confirm 标 warn（T-016 §8）
 		summary = "置信度偏低，建议人工复核 · " + summary
 	}
 
@@ -427,18 +428,18 @@ func newMetricCard(proposalID string, p MetricCardPayload) Card {
 	}
 
 	confirmAPI := "/api/ai-workbench/proposals/" + proposalID + "/confirm"
-	return Card{
+	return platformcard.Card{
 		ID:      "metric:" + slugify(p.Name),
-		Type:    CardTypeMetric,
+		Type:    platformcard.CardTypeMetric,
 		Title:   p.Name,
-		Status:  CardStatusPending,
+		Status:  platformcard.CardStatusPending,
 		Summary: summary,
 		Payload: payload,
-		Actions: []CardAction{
+		Actions: []platformcard.CardAction{
 			{ID: "confirm", Label: "确认写入本体", Kind: confirmKind,
-				Target: &CardTarget{Method: "POST", API: confirmAPI}, Phase: 1},
-			{ID: "edit", Label: "修正口径", Kind: ActionDefault, Phase: 1},
-			{ID: "dismiss", Label: "排除", Kind: ActionWarn, Phase: 1},
+				Target: &platformcard.CardTarget{Method: "POST", API: confirmAPI}, Phase: 1},
+			{ID: "edit", Label: "修正口径", Kind: platformcard.ActionDefault, Phase: 1},
+			{ID: "dismiss", Label: "排除", Kind: platformcard.ActionWarn, Phase: 1},
 		},
 		Meta:         newMeta("AI 口径发现", 1),
 		SourceModule: "discover-metrics",
@@ -447,12 +448,12 @@ func newMetricCard(proposalID string, p MetricCardPayload) Card {
 }
 
 // newEmptyMetricCard 未发现可聚合度量时的诚实空卡（仍挂提案，维度可作为术语确认）。
-func newEmptyMetricCard(proposalID string, dims []MetricDimension) Card {
-	return Card{
+func newEmptyMetricCard(proposalID string, dims []MetricDimension) platformcard.Card {
+	return platformcard.Card{
 		ID:      "metric:empty:" + proposalID,
-		Type:    CardTypeMetric,
+		Type:    platformcard.CardTypeMetric,
 		Title:   "未发现可聚合度量",
-		Status:  CardStatusPending,
+		Status:  platformcard.CardStatusPending,
 		Summary: fmt.Sprintf("上传表中没有可作度量基础的列；已识别 %d 个可下钻维度。", len(dims)),
 		Payload: map[string]any{
 			"name":        "未发现度量",
@@ -465,8 +466,8 @@ func newEmptyMetricCard(proposalID string, dims []MetricDimension) Card {
 			"dimensions":  dims,
 			"evidence":    []MetricEvidence{},
 		},
-		Actions: []CardAction{
-			{ID: "dismiss", Label: "排除", Kind: ActionWarn, Phase: 1},
+		Actions: []platformcard.CardAction{
+			{ID: "dismiss", Label: "排除", Kind: platformcard.ActionWarn, Phase: 1},
 		},
 		Meta:         newMeta("AI 口径发现", 1),
 		SourceModule: "discover-metrics",

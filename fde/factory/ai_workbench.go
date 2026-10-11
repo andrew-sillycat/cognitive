@@ -1,11 +1,15 @@
-package cognitive
+package factory
 
 import (
 	"context"
 	"errors"
 	"fmt"
 
+	capabilityruntime "dintal.io/harvest/aip/capability"
 	"dintal.io/harvest/aip/recommend"
+	"dintal.io/harvest/foundry/snapshot"
+	platformcard "dintal.io/harvest/platform/card"
+	"dintal.io/harvest/platform/pagination"
 )
 
 // AIWorkbenchService 实现熔炉坊（AI Forge）应用服务，契约见 30-interface/ai-workbench.md v1.0。
@@ -19,13 +23,13 @@ import (
 //   - discover-metrics 候选不直接落库，必须经 confirm 写入术语库。
 //   - dry_run / publish_check 卡片标 phase=2，不作为 Phase 1 必需链路（Acceptance A13）。
 type AIWorkbenchService struct {
-	snapshot SnapshotProvider
+	snapshot snapshot.Provider
 	store    *MemAIWorkbenchStore
-	router   CardIntentRouter              // 语义匹配:应用描述 → Capability(可选,nil 时 GenerateCards 不可用)
-	dryRun   *CapabilityDryRunService      // 引擎投影:Capability → CapabilityTrace
-	engine   *recommend.Engine             // 推荐引擎(指标探查等);nil 时 lazy 构建默认引擎
-	vocab    recommend.TermLookup          // 已有术语/指标(L1 类比);可选,nil 时 L1 降级
-	cache    recommend.RecommendationStore // L2 数据画像缓存(调度器预计算);nil 时 L2 无结果
+	router   CardIntentRouter                           // 语义匹配:应用描述 → Capability(可选,nil 时 GenerateCards 不可用)
+	dryRun   *capabilityruntime.CapabilityDryRunService // 引擎投影:Capability → capabilityruntime.CapabilityTrace
+	engine   *recommend.Engine                          // 推荐引擎(指标探查等);nil 时 lazy 构建默认引擎
+	vocab    recommend.TermLookup                       // 已有术语/指标(L1 类比);可选,nil 时 L1 降级
+	cache    recommend.RecommendationStore              // L2 数据画像缓存(调度器预计算);nil 时 L2 无结果
 }
 
 // WithVocab 注入术语库适配器，使指标探查的 L1 类比探针可用。返回自身以便链式装配。
@@ -61,8 +65,8 @@ type CardRouteResult struct {
 	ResolvedBy   string // rule/embedding/llm —— 可追溯:哪层匹配的
 }
 
-func NewAIWorkbenchService(snapshot SnapshotProvider, store *MemAIWorkbenchStore, router CardIntentRouter, dryRun *CapabilityDryRunService) *AIWorkbenchService {
-	return &AIWorkbenchService{snapshot: snapshot, store: store, router: router, dryRun: dryRun}
+func NewAIWorkbenchService(snap snapshot.Provider, store *MemAIWorkbenchStore, router CardIntentRouter, dryRun *capabilityruntime.CapabilityDryRunService) *AIWorkbenchService {
+	return &AIWorkbenchService{snapshot: snap, store: store, router: router, dryRun: dryRun}
 }
 
 // --- Sentinel 错误（transport 层按类映射 HTTP 状态码）---
@@ -181,9 +185,9 @@ type PostMessageRequest struct {
 
 // PostMessageResponse 发消息响应：消息 + 子意图 + 编排卡片（契约 §3）。
 type PostMessageResponse struct {
-	Message WorkbenchMessage `json:"message"`
-	Intent  WorkbenchIntent  `json:"intent"`
-	Cards   []Card           `json:"cards"`
+	Message WorkbenchMessage    `json:"message"`
+	Intent  WorkbenchIntent     `json:"intent"`
+	Cards   []platformcard.Card `json:"cards"`
 }
 
 type WorkbenchMessage struct {
@@ -316,7 +320,7 @@ func (s *AIWorkbenchService) PostMessage(ctx context.Context, id string, req Pos
 	intent := detectSubIntent(sess.Scenario, req.Content)
 	resp := &PostMessageResponse{
 		Intent: intent,
-		Cards:  []Card{},
+		Cards:  []platformcard.Card{},
 	}
 
 	switch intent.Type {
@@ -381,7 +385,7 @@ func detectSubIntent(scenario Scenario, content string) WorkbenchIntent {
 // --- 会话可用实体（消费 Ontology Model，契约 §4）---
 
 // ListEntities 投影当前模型包里可参与编排的 EntityType（非新定义，仅查询投影）。
-func (s *AIWorkbenchService) ListEntities(ctx context.Context, id string, params PageParams) (*Paginated[WorkbenchEntity], error) {
+func (s *AIWorkbenchService) ListEntities(ctx context.Context, id string, params pagination.PageParams) (*pagination.Paginated[WorkbenchEntity], error) {
 	if _, ok := s.store.GetSession(id); !ok {
 		return nil, fmt.Errorf("%w: session %q", ErrWorkbenchNotFound, id)
 	}
@@ -408,19 +412,19 @@ func (s *AIWorkbenchService) ListEntities(ctx context.Context, id string, params
 		}
 	}
 	sortEntitiesByID(entities) // 稳定顺序，便于分页与测试
-	page := Paginate(entities, params)
+	page := pagination.Paginate(entities, params)
 	return &page, nil
 }
 
 // --- 卡片流（契约 §8）---
 
 // GetCards 分页返回会话卡片流（会话恢复时拉取已有卡片）。
-func (s *AIWorkbenchService) GetCards(ctx context.Context, id string, params PageParams) (*Paginated[Card], error) {
+func (s *AIWorkbenchService) GetCards(ctx context.Context, id string, params pagination.PageParams) (*pagination.Paginated[platformcard.Card], error) {
 	if _, ok := s.store.GetSession(id); !ok {
 		return nil, fmt.Errorf("%w: session %q", ErrWorkbenchNotFound, id)
 	}
 	cards := s.store.Cards(id)
-	page := Paginate(cards, params)
+	page := pagination.Paginate(cards, params)
 	return &page, nil
 }
 
@@ -587,11 +591,11 @@ type GenerateCardsRequest struct {
 
 // GenerateCardsResponse 生成结果,带可追溯字段(为什么生成这些卡)。
 type GenerateCardsResponse struct {
-	Cards             []Card  `json:"cards"`
-	MatchedCapability string  `json:"matched_capability"`
-	MatchReason       string  `json:"match_reason"`
-	Confidence        float64 `json:"confidence"`
-	ResolvedBy        string  `json:"resolved_by"`
+	Cards             []platformcard.Card `json:"cards"`
+	MatchedCapability string              `json:"matched_capability"`
+	MatchReason       string              `json:"match_reason"`
+	Confidence        float64             `json:"confidence"`
+	ResolvedBy        string              `json:"resolved_by"`
 }
 
 // GenerateCards 按应用描述生成卡片(日抛应用投影)。
@@ -608,7 +612,7 @@ func (s *AIWorkbenchService) GenerateCards(ctx context.Context, sessionID string
 	// ① 语义支撑:描述 → Capability
 	match := s.router.Route(req.Description)
 	resp := &GenerateCardsResponse{
-		Cards:             []Card{},
+		Cards:             []platformcard.Card{},
 		MatchedCapability: match.CapabilityID,
 		Confidence:        match.Confidence,
 		ResolvedBy:        match.ResolvedBy,
@@ -628,7 +632,7 @@ func (s *AIWorkbenchService) GenerateCards(ctx context.Context, sessionID string
 
 	// ② 模板支撑 + 引擎投影:命中能力 → 生成 dry_run 卡,payload 填真实 trace
 	if s.dryRun != nil {
-		trace, err := s.dryRun.DryRunCapability(ctx, CapabilityDryRunRequest{
+		trace, err := s.dryRun.DryRunCapability(ctx, capabilityruntime.CapabilityDryRunRequest{
 			CapabilityID: match.CapabilityID,
 			Input:        req.Description,
 			Context:      req.Context,
@@ -649,23 +653,23 @@ func (s *AIWorkbenchService) GenerateCards(ctx context.Context, sessionID string
 
 // --- 卡片构造器（熔炉坊专属，包级函数，便于 store seed 复用）---
 
-func dataAccessCard() Card {
-	return Card{
+func dataAccessCard() platformcard.Card {
+	return platformcard.Card{
 		ID:      "card-data-access",
-		Type:    CardTypeDataAccess,
+		Type:    platformcard.CardTypeDataAccess,
 		Title:   "选择或扫描 raw 数据源",
-		Status:  CardStatusPending,
+		Status:  platformcard.CardStatusPending,
 		Summary: "此卡只承载当前任务需要的数据接入动作；完整数据源管理跳转到「数据供给」。",
 		Payload: map[string]any{
 			"source_module":     "数字世界 / 数据供给",
 			"available_actions": []string{"选择已有数据源", "扫描新文件"},
 			"write_boundary":    "不直接写本体，只生成扫描上下文",
 		},
-		Actions: []CardAction{
-			{ID: "select_source", Label: "从数据供给选择", Kind: ActionDefault, Phase: 1},
-			{ID: "scan_file", Label: "扫描职责清单", Kind: ActionPrimary, Phase: 1},
-			{ID: "open_data_supply", Label: "打开数据供给", Kind: ActionLink,
-				Target: &CardTarget{Route: "/cognitive/data-supply"}, Phase: 1},
+		Actions: []platformcard.CardAction{
+			{ID: "select_source", Label: "从数据供给选择", Kind: platformcard.ActionDefault, Phase: 1},
+			{ID: "scan_file", Label: "扫描职责清单", Kind: platformcard.ActionPrimary, Phase: 1},
+			{ID: "open_data_supply", Label: "打开数据供给", Kind: platformcard.ActionLink,
+				Target: &platformcard.CardTarget{Route: "/cognitive/data-supply"}, Phase: 1},
 		},
 		Meta:         newMeta("数字世界 / 数据供给", 1),
 		SourceModule: "数字世界 / 数据供给",
@@ -673,12 +677,12 @@ func dataAccessCard() Card {
 	}
 }
 
-func scanResultCard() Card {
-	return Card{
+func scanResultCard() platformcard.Card {
+	return platformcard.Card{
 		ID:      "card-scan-result",
-		Type:    CardTypeScanResult,
+		Type:    platformcard.CardTypeScanResult,
 		Title:   "职责清单 Excel 已扫描",
-		Status:  CardStatusDone,
+		Status:  platformcard.CardStatusDone,
 		Summary: "扫描结果进入当前上下文，可用于生成对象、字段、逻辑候选。",
 		Payload: map[string]any{
 			"metrics": []map[string]any{
@@ -688,11 +692,11 @@ func scanResultCard() Card {
 				{"label": "路由关键词", "value": 263},
 			},
 		},
-		Actions: []CardAction{
-			{ID: "view_schema", Label: "查看 Schema 摘要", Kind: ActionDefault, Phase: 1},
-			{ID: "open_data_supply", Label: "去数据供给看完整数据源", Kind: ActionLink,
-				Target: &CardTarget{Route: "/cognitive/data-supply"}, Phase: 1},
-			{ID: "generate_proposal", Label: "生成建模提案", Kind: ActionPrimary, Phase: 1},
+		Actions: []platformcard.CardAction{
+			{ID: "view_schema", Label: "查看 Schema 摘要", Kind: platformcard.ActionDefault, Phase: 1},
+			{ID: "open_data_supply", Label: "去数据供给看完整数据源", Kind: platformcard.ActionLink,
+				Target: &platformcard.CardTarget{Route: "/cognitive/data-supply"}, Phase: 1},
+			{ID: "generate_proposal", Label: "生成建模提案", Kind: platformcard.ActionPrimary, Phase: 1},
 		},
 		Meta:         newMeta("数字世界 / 数据供给", 1),
 		SourceModule: "数字世界 / 数据供给",
@@ -700,12 +704,12 @@ func scanResultCard() Card {
 	}
 }
 
-func changeProposalCard() Card {
-	return Card{
+func changeProposalCard() platformcard.Card {
+	return platformcard.Card{
 		ID:      "card-change-proposal",
-		Type:    CardTypeChangeProposal,
+		Type:    platformcard.CardTypeChangeProposal,
 		Title:   "建议新增 / 更新 4 类认知资产",
-		Status:  CardStatusPending,
+		Status:  platformcard.CardStatusPending,
 		Summary: "变更先进入提案，不直接写主线；FDE 确认后才写入业务版图 / model pack。",
 		Payload: map[string]any{
 			"proposal_id": "proposal-person-fields",
@@ -722,13 +726,13 @@ func changeProposalCard() Card {
 			},
 			"validation_result": "passed",
 		},
-		Actions: []CardAction{
-			{ID: "open_diff", Label: "打开 Diff", Kind: ActionDefault, Phase: 1},
-			{ID: "ask_revise", Label: "让 AI 修改", Kind: ActionWarn, Phase: 1},
-			{ID: "confirm", Label: "确认写入", Kind: ActionPrimary,
-				Target: &CardTarget{Method: "POST", API: "/api/ai-workbench/proposals/proposal-person-fields/confirm"}, Phase: 1},
-			{ID: "open_business_map", Label: "打开业务版图", Kind: ActionLink,
-				Target: &CardTarget{Route: "/cognitive/business-map/entity"}, Phase: 1},
+		Actions: []platformcard.CardAction{
+			{ID: "open_diff", Label: "打开 Diff", Kind: platformcard.ActionDefault, Phase: 1},
+			{ID: "ask_revise", Label: "让 AI 修改", Kind: platformcard.ActionWarn, Phase: 1},
+			{ID: "confirm", Label: "确认写入", Kind: platformcard.ActionPrimary,
+				Target: &platformcard.CardTarget{Method: "POST", API: "/api/ai-workbench/proposals/proposal-person-fields/confirm"}, Phase: 1},
+			{ID: "open_business_map", Label: "打开业务版图", Kind: platformcard.ActionLink,
+				Target: &platformcard.CardTarget{Route: "/cognitive/business-map/entity"}, Phase: 1},
 		},
 		Meta:         newMeta("认知世界 / 业务版图", 1),
 		SourceModule: "认知世界 / 业务版图",
@@ -737,19 +741,19 @@ func changeProposalCard() Card {
 }
 
 // dryRunCard 拟办 dry-run 卡。trace 非 nil 时填真实投影结果,nil 时为占位(全量列出用)。
-func dryRunCard(trace *CapabilityTrace) Card {
-	card := Card{
+func dryRunCard(trace *capabilityruntime.CapabilityTrace) platformcard.Card {
+	card := platformcard.Card{
 		ID:      "card-dry-run",
-		Type:    CardTypeDryRun,
+		Type:    platformcard.CardTypeDryRun,
 		Title:   "拟办意见生成 dry-run",
-		Status:  CardStatusPhase2,
+		Status:  platformcard.CardStatusPhase2,
 		Summary: "Phase 2 接真实 CapabilityRuntime；当前展示命中逻辑、输出和证据形态。",
-		Actions: []CardAction{
-			{ID: "view_evidence", Label: "查看证据", Kind: ActionDefault, Phase: 2},
-			{ID: "mark_correct", Label: "标记正确", Kind: ActionDefault, Phase: 2},
-			{ID: "mark_issue", Label: "标记问题", Kind: ActionWarn, Phase: 2},
-			{ID: "open_capability", Label: "打开业务能力", Kind: ActionLink,
-				Target: &CardTarget{Route: "/cognitive/business-map/capability"}, Phase: 2},
+		Actions: []platformcard.CardAction{
+			{ID: "view_evidence", Label: "查看证据", Kind: platformcard.ActionDefault, Phase: 2},
+			{ID: "mark_correct", Label: "标记正确", Kind: platformcard.ActionDefault, Phase: 2},
+			{ID: "mark_issue", Label: "标记问题", Kind: platformcard.ActionWarn, Phase: 2},
+			{ID: "open_capability", Label: "打开业务能力", Kind: platformcard.ActionLink,
+				Target: &platformcard.CardTarget{Route: "/cognitive/business-map/capability"}, Phase: 2},
 		},
 		Meta:         newMeta("认知世界 / 业务能力", 2),
 		SourceModule: "认知世界 / 业务能力",
@@ -776,12 +780,12 @@ func dryRunCard(trace *CapabilityTrace) Card {
 	return card
 }
 
-func publishCheckCard() Card {
-	return Card{
+func publishCheckCard() platformcard.Card {
+	return platformcard.Card{
 		ID:      "card-publish-check",
-		Type:    CardTypeReleaseCheck,
+		Type:    platformcard.CardTypeReleaseCheck,
 		Title:   "行业包发布前检查",
-		Status:  CardStatusPhase2,
+		Status:  platformcard.CardStatusPhase2,
 		Summary: "检查未确认提案、Phase 2 缺口、证据要求和 changelog。",
 		Payload: map[string]any{
 			"rows": []map[string]any{
@@ -791,9 +795,9 @@ func publishCheckCard() Card {
 				{"label": "版本", "value": "建议 v1.0.0"},
 			},
 		},
-		Actions: []CardAction{
-			{ID: "generate_changelog", Label: "生成 changelog", Kind: ActionDefault, Phase: 2},
-			{ID: "publish", Label: "发布 v1.0", Kind: ActionPrimary, Disabled: true, Phase: 2},
+		Actions: []platformcard.CardAction{
+			{ID: "generate_changelog", Label: "生成 changelog", Kind: platformcard.ActionDefault, Phase: 2},
+			{ID: "publish", Label: "发布 v1.0", Kind: platformcard.ActionPrimary, Disabled: true, Phase: 2},
 		},
 		Meta:         newMeta("熔炉坊 / 行业包管理", 2),
 		SourceModule: "熔炉坊 / 行业包管理",
@@ -802,15 +806,15 @@ func publishCheckCard() Card {
 }
 
 // newAnnotationHintCard 发消息识别到 discover_metrics 时追加的引导卡。
-func newAnnotationHintCard() Card {
-	return Card{
+func newAnnotationHintCard() platformcard.Card {
+	return platformcard.Card{
 		ID:      newWorkbenchID("card"),
-		Type:    CardTypeAnnotation,
+		Type:    platformcard.CardTypeAnnotation,
 		Title:   "字段标注引导",
-		Status:  CardStatusPending,
+		Status:  platformcard.CardStatusPending,
 		Summary: "选择参与编排的实体并上传数据表，然后发现指标口径。",
-		Actions: []CardAction{
-			{ID: "discover_metrics", Label: "发现指标口径", Kind: ActionPrimary, Phase: 1},
+		Actions: []platformcard.CardAction{
+			{ID: "discover_metrics", Label: "发现指标口径", Kind: platformcard.ActionPrimary, Phase: 1},
 		},
 		Meta:         newMeta("熔炉坊 / 指标设计", 1),
 		SourceModule: "熔炉坊 / 指标设计",
@@ -819,18 +823,47 @@ func newAnnotationHintCard() Card {
 }
 
 // newDiagnosisHintCard 发消息识别到 diagnose 时追加的诊断引导卡。
-func newDiagnosisHintCard() Card {
-	return Card{
+func newDiagnosisHintCard() platformcard.Card {
+	return platformcard.Card{
 		ID:      newWorkbenchID("card"),
-		Type:    CardTypeDiagnosis,
+		Type:    platformcard.CardTypeDiagnosis,
 		Title:   "本体缺口诊断",
-		Status:  CardStatusPending,
+		Status:  platformcard.CardStatusPending,
 		Summary: "只读分析当前本体的覆盖与缺口，不写入主线。",
-		Actions: []CardAction{
-			{ID: "view_detail", Label: "查看详情", Kind: ActionDefault, Phase: 1},
+		Actions: []platformcard.CardAction{
+			{ID: "view_detail", Label: "查看详情", Kind: platformcard.ActionDefault, Phase: 1},
 		},
 		Meta:         newMeta("认知世界 / 业务版图", 1),
 		SourceModule: "认知世界 / 业务版图",
 		CreatedAt:    nowRFC3339(),
 	}
+}
+
+// --- 本地小工具（跨包副本，同源需同步）---
+
+// newMeta 通用 meta：可折叠、恒不可删（PRD 红线 4）。
+// 与 cognitive/card_builders.go、foundry/businessmap/card_builders.go 中的副本同源，改动需同步。
+func newMeta(source string, phase int) platformcard.CardMeta {
+	return platformcard.CardMeta{Source: source, Collapsible: true, Deletable: false, Phase: phase}
+}
+
+// firstNonEmptyRaw 返回首个非空字符串。与 cognitive/twin.go 中的副本同源，改动需同步。
+// 注意：本包 versioning_types.go 另有一个 strings.TrimSpace 变体 firstNonEmpty，语义不同，勿混用。
+func firstNonEmptyRaw(values ...string) string {
+	for _, value := range values {
+		if value != "" {
+			return value
+		}
+	}
+	return ""
+}
+
+// containsString 报告 items 是否含 target。与 cognitive/business_map_compat.go 中的副本同源，改动需同步。
+func containsString(items []string, target string) bool {
+	for _, item := range items {
+		if item == target {
+			return true
+		}
+	}
+	return false
 }

@@ -1,7 +1,9 @@
-package cognitive
+package factory
 
 import (
 	"sync"
+
+	platformcard "dintal.io/harvest/platform/card"
 )
 
 // MemAIWorkbenchStore 是熔炉坊的内存会话存储（FDE 设计态演示，无持久化需求）。
@@ -17,7 +19,7 @@ type MemAIWorkbenchStore struct {
 // workbenchSessionState 单会话内存状态。
 type workbenchSessionState struct {
 	session     *WorkbenchSession
-	cards       []Card
+	cards       []platformcard.Card
 	docs        map[string]*WorkbenchDocument
 	context     map[string][]ContextLoadItem // category → items
 	loadedID    map[string]string            // ref_id → category（卸载时定位分类）
@@ -77,7 +79,7 @@ func (s *MemAIWorkbenchStore) GetSession(id string) (*WorkbenchSession, bool) {
 }
 
 // AppendCard 追加一张卡到会话流。
-func (s *MemAIWorkbenchStore) AppendCard(id string, card Card) {
+func (s *MemAIWorkbenchStore) AppendCard(id string, card platformcard.Card) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	st, ok := s.sessions[id]
@@ -88,14 +90,14 @@ func (s *MemAIWorkbenchStore) AppendCard(id string, card Card) {
 }
 
 // Cards 返回会话卡片流副本。
-func (s *MemAIWorkbenchStore) Cards(id string) []Card {
+func (s *MemAIWorkbenchStore) Cards(id string) []platformcard.Card {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	st, ok := s.sessions[id]
 	if !ok {
-		return []Card{}
+		return []platformcard.Card{}
 	}
-	out := make([]Card, len(st.cards))
+	out := make([]platformcard.Card, len(st.cards))
 	copy(out, st.cards)
 	return out
 }
@@ -260,8 +262,8 @@ func seedDefaultSession() *WorkbenchSession {
 }
 
 // seedDefaultCards 默认会话的五类能力卡（兼容历史 Data Binding 五卡视图）。
-func seedDefaultCards() []Card {
-	return []Card{
+func seedDefaultCards() []platformcard.Card {
+	return []platformcard.Card{
 		dataAccessCard(),
 		scanResultCard(),
 		changeProposalCard(),
