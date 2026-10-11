@@ -31,7 +31,7 @@ import (
 	"dintal.io/harvest/aip/observability/agentops"
 	"dintal.io/harvest/aip/reasoning"
 	"dintal.io/harvest/aip/recommend"
-	aipruntime "dintal.io/harvest/aip/runtime"
+	fderuntime "dintal.io/harvest/fde/runtime"
 	"dintal.io/harvest/aip/skill"
 	"dintal.io/harvest/cognitive"
 	"dintal.io/harvest/fde/factory"
@@ -704,7 +704,7 @@ func main() {
 	factoryDiffService := factory.NewFactoryDiffService(workspaceService)
 	factoryMergeService := factory.NewFactoryMergeService(workspaceService, factoryCommitService)
 	factoryFeedbackService := factory.NewFactoryFeedbackService(workspaceService)
-	factoryRuntimeRunService := aipruntime.NewFactoryRuntimeRunService(workspaceService).
+	factoryRuntimeRunService := fderuntime.NewFactoryRuntimeRunService(workspaceService).
 		WithFeedbackService(factoryFeedbackService).
 		WithLogicGuard(aiplogic.NewLogicGuard(snap, aiplogic.NewLogicDryRunService(snap, chatClient))).
 		WithActionAuthorizer(transport.NewFactoryPrincipalActionAuthorizer())

@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"time"
 
-	"dintal.io/harvest/aip/supplyruntime"
+	"dintal.io/harvest/foundry/supplyruntime"
 	"dintal.io/ontology/provenance"
 	"dintal.io/ontology/registry"
 )

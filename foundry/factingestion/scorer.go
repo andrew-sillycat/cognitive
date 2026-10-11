@@ -1,6 +1,6 @@
 package factingestion
 
-import "dintal.io/harvest/aip/supplyruntime"
+import "dintal.io/harvest/foundry/supplyruntime"
 
 func EvidenceScore(refs []supplyruntime.EvidenceRef, rawItemID string) float64 {
 	if len(refs) == 0 || rawItemID == "" {

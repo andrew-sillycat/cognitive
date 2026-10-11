@@ -3,7 +3,7 @@ package factingestion
 import (
 	"context"
 
-	"dintal.io/harvest/aip/supplyruntime"
+	"dintal.io/harvest/foundry/supplyruntime"
 )
 
 type EvaluationConclusion string

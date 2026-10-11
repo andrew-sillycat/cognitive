@@ -84,7 +84,7 @@
 - SQLite 本地运行会将数据集目录和不可变 profile 写入 `cognitive_factory_dataset`，验证引用 `dataset_id`、`revision`、`digest`；MySQL 装配暂时继续使用内存适配器，待数据集迁移方案确定后切换同一端口。
 - 版本发布与交付绑定：`fde/factory/release.go`；资产仓库版本视图：`web/src/fde/views/EnterpriseOntologyLibraryView.vue`
 - 设计提交与提交 Diff：`cognitive/factory_commit.go`、`cognitive/factory_diff.go`；项目空间的“提交检查点”会把当前草稿保存到 `main` 分支，资产仓库展示分支、父提交、摘要和定义数量。
-- 设计态推演与运行包：`aip/runtime/` 仅作为可选的本地/宿主适配器，用于验证和联调，不是 CognitiveFactory 的产品运行中心；生产 Journey、Action、运行状态和 HTML/PPT 产物由外部 Harness 负责，CognitiveFactory 只登记交付包与反馈。
+- 设计态推演与运行包：`fde/runtime/` 仅作为可选的本地/宿主适配器，用于验证和联调，不是 CognitiveFactory 的产品运行中心；生产 Journey、Action、运行状态和 HTML/PPT 产物由外部 Harness 负责，CognitiveFactory 只登记交付包与反馈。
 - 无数据集项目的人工案例接口：`GET/POST /api/workspace/{id}/validate/cases`。验证中心的“补充案例”只保存输入、事实和预期状态，不写入正式本体；之后仍需运行结构、引用和发布检查。
 - 项目语义投影：`GET /api/workspace/{id}/semantic`；项目 Journey 状态：`GET /api/workspace/{id}/journey`；交付包和反馈：`GET/POST /api/workspace/{id}/deployments`、`GET/POST /api/workspace/{id}/feedback`
 - 验证、评测、模拟和 What-if：`fde/factory/validation.go`

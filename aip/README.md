@@ -18,8 +18,6 @@
 - `cluster/`：语义聚类和确定性分类算法；
 - `km/`、`kmclient/`：上下文记忆与知识检索适配；
 - `mcp/`、`skill/`：工具协议和可执行能力；
-- `supplyruntime/`：运行工作区；
-- `runtime/`：可选的设计态模拟/宿主适配器。它不构成 CognitiveFactory 的产品运行中心，生产 Journey、Action 和运行状态由外部 Harness 承载；
 - `trace/`、`observability/`：决策、行动和运行留痕。
 
 运行服务只读取明确的 `release_ref`，不得读取 FDE 草稿。

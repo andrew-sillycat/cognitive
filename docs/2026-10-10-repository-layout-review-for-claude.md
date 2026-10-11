@@ -153,6 +153,7 @@ cognitive/
 | `foundry/entityworkbench/` | Foundry 对象工作台、字段覆盖、来源映射与对象提案投影 | 已迁移 |
 | `foundry/analysis/` | Foundry 场景、质量、就绪度和本体健康投影及评分 | 已迁移 |
 | `foundry/pipeline/` | Foundry 数据与语义管线、不可变 Row/Blob 制品存储 | 已迁移 |
+| `foundry/supplyruntime/` | Foundry 数据接入运行工作区契约 | 已迁移 |
 | `aip/engine/`, `aip/reasoning/` | AIP 判断与推理 | 已迁移 |
 | `aip/logic/`, `aip/function/` | AIP 确定性 Logic/Function 原语、Guard、dry-run 和执行留痕 | 已迁移 |
 | `aip/capability/` | AIP 事件路由、Action 门禁、能力运行和 dry-run | 已迁移 |
@@ -164,12 +165,12 @@ cognitive/
 | `aip/cluster/` | AIP 语义聚类与确定性分类 | 已迁移 |
 | `aip/mcp/` | AIP 工具协议与最小装配契约 | 已迁移 |
 | `aip/km/`, `aip/kmclient/` | AIP 上下文记忆和知识适配 | 已迁移 |
-| `aip/mcp/`, `aip/supplyruntime/` | AIP 工具协议和运行工作区 | 已迁移 |
 | `aip/trace/`, `aip/observability/` | AIP 运行留痕和观测 | 已迁移 |
 | `fde/changeflow/`, `fde/refinement/`, `fde/review/` | FDE 变更、细化和评审 | 已迁移 |
 | `fde/schema_plan/`, `fde/sopdiscovery/` | FDE 设计计划和 SOP 发现 | 已迁移 |
 | `fde/workspace/` | FDE 项目空间、来源引用和项目 Journey | 已迁移 |
 | `fde/factory/` | FDE Agent 配置、评审门禁和运行反馈 | 已迁移 |
+| `fde/runtime/` | FDE 设计态验证适配、运行记录与 Shadow Run | 已迁移 |
 | `cognitive/` | 历史兼容服务包 | 按垂直职责继续拆分 |
 | `web/` | 唯一 Web 工作台 | 已迁移 |
 | `packages/` | Web 共享包 | 已迁移 |

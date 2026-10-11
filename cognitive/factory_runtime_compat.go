@@ -4,44 +4,44 @@ import (
 	"context"
 	"net/http"
 
-	aipruntime "dintal.io/harvest/aip/runtime"
+	fderuntime "dintal.io/harvest/fde/runtime"
 )
 
 // Runtime execution belongs to AIP or an external Harness. These aliases and
 // the thin wrapper preserve the old cognitive API for embedders while keeping
 // the implementation out of the CognitiveFactory design-time package.
-type FactoryRuntimeRunRequest = aipruntime.FactoryRuntimeRunRequest
-type FactoryRuntimeEvidence = aipruntime.FactoryRuntimeEvidence
-type FactoryRuntimeActionProposal = aipruntime.FactoryRuntimeActionProposal
-type FactoryRuntimeActionDecisionRequest = aipruntime.FactoryRuntimeActionDecisionRequest
-type FactoryRuntimeActionReceipt = aipruntime.FactoryRuntimeActionReceipt
-type FactoryRuntimeExecutionReceipt = aipruntime.FactoryRuntimeExecutionReceipt
-type FactoryResourceBindingExecutor = aipruntime.FactoryResourceBindingExecutor
-type FactoryRuntimeActionAuthorizer = aipruntime.FactoryRuntimeActionAuthorizer
-type FactoryRuntimeActionAuthorizerFunc = aipruntime.FactoryRuntimeActionAuthorizerFunc
-type FactoryRuntimeRunEvent = aipruntime.FactoryRuntimeRunEvent
-type FactoryRuntimeRunRecord = aipruntime.FactoryRuntimeRunRecord
-type FactoryShadowRunRequest = aipruntime.FactoryShadowRunRequest
-type FactoryShadowRunBatchRequest = aipruntime.FactoryShadowRunBatchRequest
-type FactoryShadowSample = aipruntime.FactoryShadowSample
-type FactoryShadowBatchRecord = aipruntime.FactoryShadowBatchRecord
-type FactoryShadowBatchAssessmentRequest = aipruntime.FactoryShadowBatchAssessmentRequest
-type FactoryShadowBatchAssessment = aipruntime.FactoryShadowBatchAssessment
-type FactoryShadowDifference = aipruntime.FactoryShadowDifference
-type FactoryShadowRunRecord = aipruntime.FactoryShadowRunRecord
-type FactoryHTTPActionBinding = aipruntime.FactoryHTTPActionBinding
-type FactoryHTTPResourceBindingExecutor = aipruntime.FactoryHTTPResourceBindingExecutor
-type FactoryResourceBindingRetryPolicy = aipruntime.FactoryResourceBindingRetryPolicy
+type FactoryRuntimeRunRequest = fderuntime.FactoryRuntimeRunRequest
+type FactoryRuntimeEvidence = fderuntime.FactoryRuntimeEvidence
+type FactoryRuntimeActionProposal = fderuntime.FactoryRuntimeActionProposal
+type FactoryRuntimeActionDecisionRequest = fderuntime.FactoryRuntimeActionDecisionRequest
+type FactoryRuntimeActionReceipt = fderuntime.FactoryRuntimeActionReceipt
+type FactoryRuntimeExecutionReceipt = fderuntime.FactoryRuntimeExecutionReceipt
+type FactoryResourceBindingExecutor = fderuntime.FactoryResourceBindingExecutor
+type FactoryRuntimeActionAuthorizer = fderuntime.FactoryRuntimeActionAuthorizer
+type FactoryRuntimeActionAuthorizerFunc = fderuntime.FactoryRuntimeActionAuthorizerFunc
+type FactoryRuntimeRunEvent = fderuntime.FactoryRuntimeRunEvent
+type FactoryRuntimeRunRecord = fderuntime.FactoryRuntimeRunRecord
+type FactoryShadowRunRequest = fderuntime.FactoryShadowRunRequest
+type FactoryShadowRunBatchRequest = fderuntime.FactoryShadowRunBatchRequest
+type FactoryShadowSample = fderuntime.FactoryShadowSample
+type FactoryShadowBatchRecord = fderuntime.FactoryShadowBatchRecord
+type FactoryShadowBatchAssessmentRequest = fderuntime.FactoryShadowBatchAssessmentRequest
+type FactoryShadowBatchAssessment = fderuntime.FactoryShadowBatchAssessment
+type FactoryShadowDifference = fderuntime.FactoryShadowDifference
+type FactoryShadowRunRecord = fderuntime.FactoryShadowRunRecord
+type FactoryHTTPActionBinding = fderuntime.FactoryHTTPActionBinding
+type FactoryHTTPResourceBindingExecutor = fderuntime.FactoryHTTPResourceBindingExecutor
+type FactoryResourceBindingRetryPolicy = fderuntime.FactoryResourceBindingRetryPolicy
 
 // The wrapper keeps workspace visible to old package-local integrations. New
-// callers should use aip/runtime directly or connect an external Harness.
+// callers should use fde/runtime directly or connect an external Harness.
 type FactoryRuntimeRunService struct {
 	workspace *WorkspaceService
-	inner     *aipruntime.FactoryRuntimeRunService
+	inner     *fderuntime.FactoryRuntimeRunService
 }
 
 func NewFactoryRuntimeRunService(workspace *WorkspaceService) *FactoryRuntimeRunService {
-	return &FactoryRuntimeRunService{workspace: workspace, inner: aipruntime.NewFactoryRuntimeRunService(workspace)}
+	return &FactoryRuntimeRunService{workspace: workspace, inner: fderuntime.NewFactoryRuntimeRunService(workspace)}
 }
 
 func (s *FactoryRuntimeRunService) WithResourceBindingExecutor(executor FactoryResourceBindingExecutor) *FactoryRuntimeRunService {
@@ -121,9 +121,9 @@ func (s *FactoryRuntimeRunService) AssessShadowBatch(ctx context.Context, worksp
 }
 
 func NewFactoryHTTPResourceBindingExecutor(client *http.Client, bindings map[string]FactoryHTTPActionBinding) *FactoryHTTPResourceBindingExecutor {
-	return aipruntime.NewFactoryHTTPResourceBindingExecutor(client, bindings)
+	return fderuntime.NewFactoryHTTPResourceBindingExecutor(client, bindings)
 }
 
 func NewRetryingFactoryResourceBindingExecutor(inner FactoryResourceBindingExecutor, policy FactoryResourceBindingRetryPolicy) FactoryResourceBindingExecutor {
-	return aipruntime.NewRetryingFactoryResourceBindingExecutor(inner, policy)
+	return fderuntime.NewRetryingFactoryResourceBindingExecutor(inner, policy)
 }
