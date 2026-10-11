@@ -5,6 +5,8 @@
 **性质：** 只读分析。本文件不移动、不删除、不提交任何代码。
 **依据文档：** `2026-10-10-foundry-aip-aifde-repository-remediation.md`（治理方案）、`2026-10-10-repository-layout-review-for-claude.md`（执行基线）。
 
+> **实施状态更新（2026-10-11 晚）：§6.1 与 §6.2 已全部落地。** 基线已提交（`2e79d7e`）；层间违规五组（含治理族迁移带入的 `foundry/governance→aip/cluster`）已全部修复——`supplyruntime`→foundry、`runtime`→fde/runtime、`cluster`→foundry、lineage/engine 依赖倒置（`70d5a28`、`aedbc43`、`9ea1ca3`）；`check_layout.py` 已上线层间方向守卫（`c23b6e3`）。治理族测试已随实现迁入 `foundry/governance`（`aa5ce3b`）。下文 P0/P1 为修复前的历史记录，P3-P5 与 §4-§6 其余部分仍为当前计划。
+
 ---
 
 ## 0. 结论摘要
