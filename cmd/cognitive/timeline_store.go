@@ -3,7 +3,8 @@ package main
 import (
 	"context"
 
-	"dintal.io/harvest/cognitive"
+	aipask "dintal.io/harvest/aip/ask"
+	instances "dintal.io/harvest/foundry/instances"
 	mysqlstore "dintal.io/ontology/store/mysql"
 )
 
@@ -11,7 +12,7 @@ type ontologyTimelineStore struct {
 	store *mysqlstore.EventStore
 }
 
-func (s ontologyTimelineStore) QueryTimelineEvents(ctx context.Context, query cognitive.TimelineEventQuery) ([]cognitive.TimelineEventRecord, int, error) {
+func (s ontologyTimelineStore) QueryTimelineEvents(ctx context.Context, query instances.TimelineEventQuery) ([]instances.TimelineEventRecord, int, error) {
 	records, total, err := s.store.QueryTimelineEvents(ctx, mysqlstore.TimelineEventQuery{
 		InstanceID:    query.InstanceID,
 		EntityTypeKey: query.EntityTypeKey,
@@ -22,9 +23,9 @@ func (s ontologyTimelineStore) QueryTimelineEvents(ctx context.Context, query co
 	if err != nil {
 		return nil, 0, err
 	}
-	out := make([]cognitive.TimelineEventRecord, 0, len(records))
+	out := make([]instances.TimelineEventRecord, 0, len(records))
 	for _, record := range records {
-		out = append(out, cognitive.TimelineEventRecord{
+		out = append(out, instances.TimelineEventRecord{
 			ID:               record.ID,
 			Type:             record.Type,
 			OccurredAt:       record.OccurredAt,
@@ -46,24 +47,24 @@ func (s ontologyTimelineStore) QueryTimelineEvents(ctx context.Context, query co
 	return out, total, nil
 }
 
-func convertTimelineEvidenceRefs(refs []mysqlstore.TimelineEvidenceRef) []cognitive.TimelineEvidenceRef {
+func convertTimelineEvidenceRefs(refs []mysqlstore.TimelineEvidenceRef) []instances.TimelineEvidenceRef {
 	if len(refs) == 0 {
 		return nil
 	}
-	out := make([]cognitive.TimelineEvidenceRef, 0, len(refs))
+	out := make([]instances.TimelineEvidenceRef, 0, len(refs))
 	for _, ref := range refs {
-		out = append(out, cognitive.TimelineEvidenceRef{ID: ref.ID, Name: ref.Name, Type: ref.Type})
+		out = append(out, instances.TimelineEvidenceRef{ID: ref.ID, Name: ref.Name, Type: ref.Type})
 	}
 	return out
 }
 
-// mysqlQAIndexAdapter 把 mysqlstore.QAIndexStore 适配到 cognitive.QAIndexWriter。
-// cognitive.QAIndexRecord 已改为后端无关类型，此处翻译为 mysqlstore 同名 record。
+// mysqlQAIndexAdapter 把 mysqlstore.QAIndexStore 适配到 aipask.QAIndexWriter。
+// aipask.QAIndexRecord 已改为后端无关类型，此处翻译为 mysqlstore 同名 record。
 type mysqlQAIndexAdapter struct {
 	store *mysqlstore.QAIndexStore
 }
 
-func (a *mysqlQAIndexAdapter) Insert(ctx context.Context, records []cognitive.QAIndexRecord) error {
+func (a *mysqlQAIndexAdapter) Insert(ctx context.Context, records []aipask.QAIndexRecord) error {
 	rows := make([]mysqlstore.QAIndexRecord, 0, len(records))
 	for _, r := range records {
 		rows = append(rows, mysqlstore.QAIndexRecord{

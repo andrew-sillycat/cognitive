@@ -4,12 +4,12 @@ import (
 	"context"
 	"fmt"
 
-	"dintal.io/harvest/cognitive"
+	foundrydatasupply "dintal.io/harvest/foundry/datasupply"
 	"dintal.io/harvest/foundry/harvestschedule"
 )
 
 type dataSupplyScheduleInfoProvider struct {
-	store cognitive.DataSupplyStore
+	store foundrydatasupply.DataSupplyStore
 }
 
 func (p dataSupplyScheduleInfoProvider) Info(ctx context.Context, srcID string) (harvestschedule.DataSourceInfo, error) {

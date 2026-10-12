@@ -3,12 +3,12 @@ package main
 import (
 	"context"
 
-	"dintal.io/harvest/cognitive"
+	"dintal.io/harvest/aip/trace"
 	mysqlstore "dintal.io/ontology/store/mysql"
 )
 
-// 运行时留痕的 cmd 适配器（T-020 Phase 2）：把 cognitive.RuleTrace/ActionLog 与 ontology
-// mysqlstore 的 row 类型互译，满足 cognitive.RuleTraceStore / ActionLogStore 接口。
+// 运行时留痕的 cmd 适配器（T-020 Phase 2）：把 trace.RuleTrace/ActionLog 与 ontology
+// mysqlstore 的 row 类型互译，满足 trace.RuleTraceStore / ActionLogStore 接口。
 // harvest 不直接持有 *sql.DB；DB 归 ontology store 管，cmd 只做装配 + 翻译（照 timeline_store.go）。
 
 // --- RuleTraceStore 适配 ---
@@ -17,7 +17,7 @@ type ruleTraceStoreAdapter struct {
 	store *mysqlstore.RuleTraceStore
 }
 
-func (a ruleTraceStoreAdapter) Append(ctx context.Context, traces []cognitive.RuleTrace) error {
+func (a ruleTraceStoreAdapter) Append(ctx context.Context, traces []trace.RuleTrace) error {
 	rows := make([]mysqlstore.RuleTraceRow, 0, len(traces))
 	for _, t := range traces {
 		rows = append(rows, mysqlstore.RuleTraceRow{
@@ -46,19 +46,19 @@ func (a ruleTraceStoreAdapter) Append(ctx context.Context, traces []cognitive.Ru
 	return a.store.Append(ctx, rows)
 }
 
-func (a ruleTraceStoreAdapter) ListByRun(ctx context.Context, capabilityRunID string) ([]cognitive.RuleTrace, error) {
+func (a ruleTraceStoreAdapter) ListByRun(ctx context.Context, capabilityRunID string) ([]trace.RuleTrace, error) {
 	rows, err := a.store.ListByRun(ctx, capabilityRunID)
 	if err != nil {
 		return nil, err
 	}
-	out := make([]cognitive.RuleTrace, 0, len(rows))
+	out := make([]trace.RuleTrace, 0, len(rows))
 	for _, r := range rows {
 		out = append(out, ruleTraceFromRow(r))
 	}
 	return out, nil
 }
 
-func (a ruleTraceStoreAdapter) Get(ctx context.Context, traceID string) (*cognitive.RuleTrace, error) {
+func (a ruleTraceStoreAdapter) Get(ctx context.Context, traceID string) (*trace.RuleTrace, error) {
 	r, err := a.store.Get(ctx, traceID)
 	if err != nil || r == nil {
 		return nil, err
@@ -67,8 +67,8 @@ func (a ruleTraceStoreAdapter) Get(ctx context.Context, traceID string) (*cognit
 	return &t, nil
 }
 
-func ruleTraceFromRow(r mysqlstore.RuleTraceRow) cognitive.RuleTrace {
-	return cognitive.RuleTrace{
+func ruleTraceFromRow(r mysqlstore.RuleTraceRow) trace.RuleTrace {
+	return trace.RuleTrace{
 		TraceID:         r.TraceID,
 		RuleID:          r.RuleID,
 		RuleName:        r.RuleName,
@@ -98,7 +98,7 @@ type actionLogStoreAdapter struct {
 	store *mysqlstore.ActionLogStore
 }
 
-func (a actionLogStoreAdapter) Append(ctx context.Context, logs []cognitive.ActionLog) error {
+func (a actionLogStoreAdapter) Append(ctx context.Context, logs []trace.ActionLog) error {
 	rows := make([]mysqlstore.ActionLogRow, 0, len(logs))
 	for _, l := range logs {
 		effects := make([]mysqlstore.ActionEffectRow, 0, len(l.EffectsIntent))
@@ -126,20 +126,20 @@ func (a actionLogStoreAdapter) Append(ctx context.Context, logs []cognitive.Acti
 	return a.store.Append(ctx, rows)
 }
 
-func (a actionLogStoreAdapter) ListByRun(ctx context.Context, capabilityRunID string) ([]cognitive.ActionLog, error) {
+func (a actionLogStoreAdapter) ListByRun(ctx context.Context, capabilityRunID string) ([]trace.ActionLog, error) {
 	rows, err := a.store.ListByRun(ctx, capabilityRunID)
 	if err != nil {
 		return nil, err
 	}
-	out := make([]cognitive.ActionLog, 0, len(rows))
+	out := make([]trace.ActionLog, 0, len(rows))
 	for _, r := range rows {
-		effects := make([]cognitive.ActionEffect, 0, len(r.EffectsIntent))
+		effects := make([]trace.ActionEffect, 0, len(r.EffectsIntent))
 		for _, e := range r.EffectsIntent {
-			effects = append(effects, cognitive.ActionEffect{
+			effects = append(effects, trace.ActionEffect{
 				EffectType: e.EffectType, Target: e.Target, Expression: e.Expression,
 			})
 		}
-		out = append(out, cognitive.ActionLog{
+		out = append(out, trace.ActionLog{
 			LogID:           r.LogID,
 			ActionID:        r.ActionID,
 			ActionName:      r.ActionName,

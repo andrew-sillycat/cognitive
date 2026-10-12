@@ -36,7 +36,6 @@ import (
 	"dintal.io/harvest/aip/recommend"
 	"dintal.io/harvest/aip/skill"
 	"dintal.io/harvest/aip/trace"
-	"dintal.io/harvest/cognitive"
 	"dintal.io/harvest/fde/factory"
 	fderuntime "dintal.io/harvest/fde/runtime"
 	"dintal.io/harvest/fde/sopdiscovery"
@@ -219,7 +218,7 @@ func main() {
 	// 全域依赖 CurrentModel() 的认知服务下次请求即见新模型（红线 2）。
 	snap := snapshot.NewLive(model)
 	resourceRuntimeRegistry := catalog.NewRuntimeBusinessResourceRegistry()
-	oagClient := cognitive.ServiceOAGClient{Service: oagService}
+	oagClient := foundryoag.ServiceClient{Service: oagService}
 
 	reasoningOAG := reasoning.ServiceOAGClient{Service: oagService}
 
@@ -383,10 +382,10 @@ func main() {
 	vocabularyService := glossary.NewVocabularyService(snap, termStore, domainStore, chatClient)
 	// 推荐引擎 + L2 数据画像缓存 + 周期调度器(指标探查;实时 L0/L1 + 周期 L2)
 	// L3 语义精修(P6):chatClient 非 nil 时接框架 LLM 做候选重排/置信度微调;nil 时退化到确定性结果。
-	recommendRefiner := cognitive.NewMetricRefiner(chatClient)
+	recommendRefiner := recommend.NewMetricRefiner(chatClient)
 	recommendEngine := recommend.NewDefaultEngine(recommendRefiner)
 	recommendCache := recommend.NewMemRecommendationStore()
-	recommendQuery := cognitive.NewOAGReadOnlyQuery(oagClient, "")
+	recommendQuery := recommend.NewOAGReadOnlyQuery(oagClient, "")
 	recommendScheduler := recommend.NewScheduler(recommendEngine, recommendCache, nil)
 	// 注册周期目标:对全部实体跑 L2 数据画像(batch)
 	recommendScheduler.Register(recommend.ScheduleTarget{
@@ -407,7 +406,7 @@ func main() {
 		defer recommendScheduler.Stop()
 	}
 	// 能力级 dry-run(供 Deps 与 AI 工作台卡片生成复用同一实例)
-	capabilityDryRun := cognitive.NewCapabilityDryRunService(snap, aiplogic.NewLogicDryRunService(snap, chatClient), oagClient)
+	capabilityDryRun := capruntime.NewCapabilityDryRunService(snap, aiplogic.NewLogicDryRunService(snap, chatClient), oagClient)
 	// AI 工作台卡片生成的语义匹配:复用 intentRouter(L0/L2/L3),适配成 CardIntentRouter
 	cardRouter := cardRouterAdapter{router: intentRouter}
 
@@ -516,13 +515,13 @@ func main() {
 	// （这些功能路径在本地换包测试中不被 T-025 八端点触碰；保持 Deps 可装配、进程可启动）。
 	var instanceTimeline *instances.InstanceTimelineService
 	var capRunStore capruntime.CapabilityRunStore
-	var ruleTraceStore cognitive.RuleTraceStore
-	var actionLogStore cognitive.ActionLogStore
+	var ruleTraceStore trace.RuleTraceStore
+	var actionLogStore trace.ActionLogStore
 	if storage.kind() == "sqlite" {
 		instanceTimeline = instances.NewInstanceTimelineService(noopTimelineStore{})
 		capRunStore = capruntime.NewMemCapabilityRunStore()
-		ruleTraceStore = cognitive.NewMemRuleTraceStore()
-		actionLogStore = cognitive.NewMemActionLogStore()
+		ruleTraceStore = trace.NewMemRuleTraceStore()
+		actionLogStore = trace.NewMemActionLogStore()
 	} else {
 		instanceTimeline = instances.NewInstanceTimelineService(ontologyTimelineStore{store: mysqlstore.NewEventStore(db)})
 		capRunStore = mysqlstore.NewCapabilityRunStore(db)
@@ -786,7 +785,7 @@ func main() {
 		LogicDryRun:        aiplogic.NewLogicDryRunService(snap, chatClient),
 		RuleShelf:          catalog.NewRuleShelfService(snap),
 		CapabilityDryRun:   capabilityDryRun,
-		AIWorkbench:        factory.NewAIWorkbenchService(snap, aiWorkbenchStore, cardRouter, capabilityDryRun).WithVocab(cognitive.NewVocabTermLookup(vocabularyService)).WithRecommendCache(recommendCache).WithEngine(recommendEngine),
+		AIWorkbench:        factory.NewAIWorkbenchService(snap, aiWorkbenchStore, cardRouter, capabilityDryRun).WithVocab(recommend.NewVocabularyTermLookup(vocabularyService)).WithRecommendCache(recommendCache).WithEngine(recommendEngine),
 		LineageView:        lineageView,
 		Cards:              cardService,
 		DataSupply:         dataSupplyService,
