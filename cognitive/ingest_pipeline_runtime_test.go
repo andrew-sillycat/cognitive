@@ -288,7 +288,7 @@ func TestValidatePipelineReferenceClosure_ResolvesBatchAndPersistedEntities(t *t
 
 	t.Run("same atomic batch", func(t *testing.T) {
 		gateway := NewObjectGateway(snapshot, newPipelineRuntimeGatewayStore())
-		accepted, issues, err := validatePipelineReferenceClosure(ctx, gateway, snapshot, request, []pipeline.Row{parentRow, childRow})
+		accepted, issues, err := pipeline.ValidatePipelineReferenceClosure(ctx, gateway, snapshot, request, []pipeline.Row{parentRow, childRow})
 		if err != nil || len(accepted) != 2 || len(issues) != 0 {
 			t.Fatalf("same-batch reference must close: accepted=%#v issues=%#v err=%v", accepted, issues, err)
 		}
@@ -296,7 +296,7 @@ func TestValidatePipelineReferenceClosure_ResolvesBatchAndPersistedEntities(t *t
 
 	t.Run("missing dependency", func(t *testing.T) {
 		gateway := NewObjectGateway(snapshot, newPipelineRuntimeGatewayStore())
-		accepted, issues, err := validatePipelineReferenceClosure(ctx, gateway, snapshot, request, []pipeline.Row{childRow})
+		accepted, issues, err := pipeline.ValidatePipelineReferenceClosure(ctx, gateway, snapshot, request, []pipeline.Row{childRow})
 		if err != nil || len(accepted) != 0 || len(issues) != 1 || !strings.Contains(fmt.Sprint(issues[0]["_quality_issue"]), "does not resolve to Parent") {
 			t.Fatalf("missing reference must be quarantined: accepted=%#v issues=%#v err=%v", accepted, issues, err)
 		}
@@ -307,7 +307,7 @@ func TestValidatePipelineReferenceClosure_ResolvesBatchAndPersistedEntities(t *t
 		if err := store.UpsertEntity(ctx, &registry.Entity{ID: parentID, EntityType: "Parent", TenantID: "tenant-a"}); err != nil {
 			t.Fatal(err)
 		}
-		accepted, issues, err := validatePipelineReferenceClosure(ctx, NewObjectGateway(snapshot, store), snapshot, request, []pipeline.Row{childRow})
+		accepted, issues, err := pipeline.ValidatePipelineReferenceClosure(ctx, NewObjectGateway(snapshot, store), snapshot, request, []pipeline.Row{childRow})
 		if err != nil || len(accepted) != 1 || len(issues) != 0 {
 			t.Fatalf("persisted same-tenant reference must close: accepted=%#v issues=%#v err=%v", accepted, issues, err)
 		}
@@ -327,7 +327,7 @@ func TestValidatePipelineReferenceClosure_ResolvesBatchAndPersistedEntities(t *t
 			if err := store.UpsertEntity(ctx, &registry.Entity{ID: parentID, EntityType: test.entityType, TenantID: test.tenantID}); err != nil {
 				t.Fatal(err)
 			}
-			accepted, issues, err := validatePipelineReferenceClosure(ctx, NewObjectGateway(snapshot, store), snapshot, request, []pipeline.Row{childRow})
+			accepted, issues, err := pipeline.ValidatePipelineReferenceClosure(ctx, NewObjectGateway(snapshot, store), snapshot, request, []pipeline.Row{childRow})
 			if err != nil || len(accepted) != 0 || len(issues) != 1 || !strings.Contains(fmt.Sprint(issues[0]["_quality_issue"]), test.wantIssue) {
 				t.Fatalf("invalid persisted reference must be quarantined: accepted=%#v issues=%#v err=%v", accepted, issues, err)
 			}
@@ -353,7 +353,7 @@ func TestValidatePipelineReferenceClosure_ResolvesBatchAndPersistedEntities(t *t
 		}
 		graphRequest.Inputs = map[string][]pipeline.ArtifactRef{"accepted": {missingArtifact}}
 		graphRequest.WriteGrant = &pipeline.WriteGrant{Approved: true, VersionDigest: graphRequest.VersionDigest, SelectionDigest: missingArtifact.Digest}
-		if _, err := executePipelineGraphUpsert(ctx, artifactStore, snapshot, gateway, graphRequest); err == nil || !strings.Contains(err.Error(), "reviewed selection is not reference-closed") {
+		if _, err := pipeline.ExecutePipelineGraphUpsert(ctx, artifactStore, snapshot, gateway, graphRequest); err == nil || !strings.Contains(err.Error(), "reviewed selection is not reference-closed") {
 			t.Fatalf("graph sink must reject a reviewed dangling ref, got %v", err)
 		}
 		if store.entityCount() != 0 {
@@ -366,7 +366,7 @@ func TestValidatePipelineReferenceClosure_ResolvesBatchAndPersistedEntities(t *t
 		}
 		graphRequest.Inputs = map[string][]pipeline.ArtifactRef{"accepted": {closedArtifact}}
 		graphRequest.WriteGrant = &pipeline.WriteGrant{Approved: true, VersionDigest: graphRequest.VersionDigest, SelectionDigest: closedArtifact.Digest}
-		outputs, err := executePipelineGraphUpsert(ctx, artifactStore, snapshot, gateway, graphRequest)
+		outputs, err := pipeline.ExecutePipelineGraphUpsert(ctx, artifactStore, snapshot, gateway, graphRequest)
 		if err != nil || store.entityCount() != 2 || len(outputs["receipt"]) != 1 || outputs["receipt"][0].Count != 2 {
 			t.Fatalf("closed reviewed subset must write atomically: outputs=%#v count=%d err=%v", outputs, store.entityCount(), err)
 		}

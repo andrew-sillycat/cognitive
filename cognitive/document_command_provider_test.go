@@ -125,7 +125,7 @@ esac`)
 	blocks := []pipeline.Row{{
 		"text": "MinerU 表格结构", "_source_block": 3, "_ocr_required": false, "_ocr_image_base64": encoded,
 	}}
-	preparePipelineDocumentOCRBlocks(blocks, map[string]any{"only_if_needed": false})
+	pipeline.PreparePipelineDocumentOCRBlocks(blocks, map[string]any{"only_if_needed": false})
 	result, err := provider.RecognizeDocument(context.Background(), blocks, map[string]any{"engine": "paddleocr", "languages": "zh-CN"})
 	if err != nil {
 		t.Fatal(err)
@@ -214,7 +214,7 @@ func TestEconomicCommandExtractorCandidatesValidateAgainstSolutionSchemas(t *tes
 			t.Fatalf("target %s: candidates=%d want=%d err=%v", targetRef, len(rows), count, extractErr)
 		}
 		for index, row := range rows {
-			_, problems := validatePipelineCandidate(row, schema.TargetKindEntity, targetRef, loaded.Model)
+			_, problems := pipeline.ValidatePipelineCandidate(row, schema.TargetKindEntity, targetRef, loaded.Model)
 			if len(problems) > 0 {
 				t.Fatalf("target %s candidate %d violates published schema: %v row=%#v", targetRef, index, problems, row)
 			}

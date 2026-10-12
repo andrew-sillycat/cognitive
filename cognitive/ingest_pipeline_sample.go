@@ -1,11 +1,8 @@
 package cognitive
 
 import (
-	"bufio"
 	"context"
 	"encoding/base64"
-	"encoding/csv"
-	"encoding/json"
 	"fmt"
 	"io"
 	"os"
@@ -124,7 +121,7 @@ func (s ingestTaskSampleSource) LoadSample(_ context.Context, node pipeline.Defi
 		return []pipeline.Row{{
 			"_document_content_base64": base64.StdEncoding.EncodeToString(content),
 			"_source_path":             s.task.SourcePath,
-			"_media_type":              normalizePipelineDocumentMediaType(strings.TrimSpace(fmt.Sprint(node.Config["media_type"])), s.task.SourcePath),
+			"_media_type":              pipeline.NormalizePipelineDocumentMediaType(strings.TrimSpace(fmt.Sprint(node.Config["media_type"])), s.task.SourcePath),
 		}}, nil
 	}
 	format := strings.ToLower(strings.TrimSpace(fmt.Sprint(node.Config["format"])))
@@ -138,70 +135,10 @@ func (s ingestTaskSampleSource) LoadSample(_ context.Context, node pipeline.Defi
 	defer file.Close()
 	switch format {
 	case "csv":
-		return readCSVSample(file, s.task.SourcePath, limit)
+		return pipeline.ReadCSVSample(file, s.task.SourcePath, limit)
 	case "jsonl":
-		return readJSONLSample(file, s.task.SourcePath, limit)
+		return pipeline.ReadJSONLSample(file, s.task.SourcePath, limit)
 	default:
 		return nil, fmt.Errorf("sample parser for %q is not available; use csv or jsonl", format)
 	}
-}
-
-// readCSVSample 与 foundry/pipeline 的同源（自 cognitive 迁出时分别拷贝，改动需同步）：
-// 同时供本包样本源与管线生产 source-file 适配器读取。
-func readCSVSample(reader io.Reader, sourcePath string, limit int) ([]pipeline.Row, error) {
-	csvReader := csv.NewReader(reader)
-	csvReader.TrimLeadingSpace = true
-	headers, err := csvReader.Read()
-	if err != nil {
-		return nil, fmt.Errorf("read csv header: %w", err)
-	}
-	seen := map[string]bool{}
-	for i, header := range headers {
-		headers[i] = strings.TrimSpace(header)
-		if headers[i] == "" || seen[headers[i]] {
-			return nil, fmt.Errorf("csv header is empty or duplicated at column %d", i+1)
-		}
-		seen[headers[i]] = true
-	}
-	rows := make([]pipeline.Row, 0, limit)
-	for len(rows) < limit {
-		values, err := csvReader.Read()
-		if err == io.EOF {
-			break
-		}
-		if err != nil {
-			return nil, fmt.Errorf("read csv row %d: %w", len(rows)+2, err)
-		}
-		row := pipeline.Row{"_source_path": sourcePath, "_source_row": len(rows) + 2}
-		for i, header := range headers {
-			row[header] = values[i]
-		}
-		rows = append(rows, row)
-	}
-	return rows, nil
-}
-
-// readJSONLSample 与 foundry/pipeline 的同源（自 cognitive 迁出时分别拷贝，改动需同步）。
-func readJSONLSample(reader io.Reader, sourcePath string, limit int) ([]pipeline.Row, error) {
-	scanner := bufio.NewScanner(reader)
-	scanner.Buffer(make([]byte, 64*1024), 2*1024*1024)
-	rows := make([]pipeline.Row, 0, limit)
-	line := 0
-	for scanner.Scan() && len(rows) < limit {
-		line++
-		if strings.TrimSpace(scanner.Text()) == "" {
-			continue
-		}
-		row := pipeline.Row{}
-		if err := json.Unmarshal(scanner.Bytes(), &row); err != nil {
-			return nil, fmt.Errorf("decode jsonl line %d: %w", line, err)
-		}
-		row["_source_path"] = sourcePath
-		row["_source_row"] = line
-		rows = append(rows, row)
-	}
-	if err := scanner.Err(); err != nil {
-		return nil, err
-	}
-	return rows, nil
 }

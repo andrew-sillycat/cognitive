@@ -97,7 +97,7 @@ func TestDocumentPipelineRuntime_DOCXSampleArtifactsGrantAndOntologyWrite(t *tes
 		t.Fatalf("DOCX structure was flattened incorrectly: %#v", blocks)
 	}
 	chunks, err := artifactStore.GetRows(ctx, chunkRefs[0])
-	if err != nil || !pipelineValuePresent(chunks[0]["_evidence_ref"]) || !pipelineValuePresent(chunks[0]["_chunk_id"]) {
+	if err != nil || !pipeline.PipelineValuePresent(chunks[0]["_evidence_ref"]) || !pipeline.PipelineValuePresent(chunks[0]["_chunk_id"]) {
 		t.Fatalf("chunk evidence anchors are missing: chunks=%#v err=%v", chunks, err)
 	}
 
@@ -254,12 +254,12 @@ func TestChunkPipelineDocument_EnforcesTokenBudgetAndEvidenceSpans(t *testing.T)
 		"_source_path": "/evidence/a.md", "_source_page": 1, "_source_row": 1, "_source_block": 1,
 		"_char_start": 0, "_char_end": len([]rune(text)), "heading_path": "测试",
 	}}
-	chunks := chunkPipelineDocument(blocks, "section-aware", 64)
+	chunks := pipeline.ChunkPipelineDocument(blocks, "section-aware", 64)
 	if len(chunks) < 2 {
 		t.Fatalf("oversized block was not split: %#v", chunks)
 	}
 	for _, chunk := range chunks {
-		if pipelineAnyInt(chunk["_token_estimate"], 0) > 64 || !pipelineValuePresent(chunk["_evidence_ref"]) {
+		if pipeline.PipelineAnyInt(chunk["_token_estimate"], 0) > 64 || !pipeline.PipelineValuePresent(chunk["_evidence_ref"]) {
 			t.Fatalf("chunk exceeded budget or lost evidence: %#v", chunk)
 		}
 	}
@@ -271,11 +271,11 @@ func TestNormalizePipelineDocumentLayout_PreservesTableRowsAndCells(t *testing.T
 		"block_kind": "table_row", "text": text, "_document_digest": "sha256:doc",
 		"_source_path": "/evidence/a.pdf", "_source_page": 2, "_source_row": 4, "_source_block": 4,
 	}}
-	normalized := normalizePipelineDocumentLayout(blocks, "table-first")
+	normalized := pipeline.NormalizePipelineDocumentLayout(blocks, "table-first")
 	if len(normalized) != 1 || normalized[0]["text"] != text {
 		t.Fatalf("layout destroyed table structure: %#v", normalized)
 	}
-	chunks := chunkPipelineDocument(normalized, "section-aware", 800)
+	chunks := pipeline.ChunkPipelineDocument(normalized, "section-aware", 800)
 	if len(chunks) != 1 || !strings.Contains(fmt.Sprint(chunks[0]["text"]), "金融业（占41.1%）\t19.8") {
 		t.Fatalf("chunking destroyed table structure: %#v", chunks)
 	}
@@ -293,7 +293,7 @@ func (fixedPipelineDocumentExtractor) ExtractDocumentCandidates(_ context.Contex
 		"_candidate_kind": request.Target.Kind, "_target_ref": request.Target.Ref,
 		"_chunk_id": chunk["_chunk_id"], "_confidence": 0.96,
 	}
-	copyPipelineDocumentEvidence(candidate, chunk)
+	pipeline.CopyPipelineDocumentEvidence(candidate, chunk)
 	return []pipeline.Row{candidate}, nil
 }
 

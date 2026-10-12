@@ -341,13 +341,13 @@ func (s *IngestService) attachPipelineWriteReceipts(ctx context.Context, run *Pi
 }
 
 func projectPipelineReviewCandidate(row pipeline.Row, version *PipelineVersion, qualityIssue string) PipelineReviewCandidate {
-	confidence, _ := pipelineConfigFloatValue(row["_confidence"])
+	confidence, _ := pipeline.PipelineConfigFloatValue(row["_confidence"])
 	targetKind, targetRef := pipelineReviewCandidateTarget(row, version)
 	return PipelineReviewCandidate{
 		ID: candidateIDForReview(row, version), TargetKind: targetKind, TargetRef: targetRef,
-		Properties: pipelineCandidateProperties(row), FromEntityID: cleanPipelineReviewValue(row["_from_entity_id"]),
+		Properties: pipeline.PipelineCandidateProperties(row), FromEntityID: cleanPipelineReviewValue(row["_from_entity_id"]),
 		ToEntityID: cleanPipelineReviewValue(row["_to_entity_id"]), Confidence: confidence,
-		SourceRef: pipelineCandidateSourceID(row), EvidenceSpan: cleanPipelineReviewValue(row["_evidence_excerpt"]), QualityIssue: qualityIssue,
+		SourceRef: pipeline.PipelineCandidateSourceID(row), EvidenceSpan: cleanPipelineReviewValue(row["_evidence_excerpt"]), QualityIssue: qualityIssue,
 	}
 }
 
@@ -356,7 +356,7 @@ func candidateIDForReview(row pipeline.Row, version *PipelineVersion) string {
 		return id
 	}
 	targetKind, targetRef := pipelineReviewCandidateTarget(row, version)
-	return pipelineCandidateID(row, targetKind, targetRef)
+	return pipeline.PipelineCandidateID(row, targetKind, targetRef)
 }
 
 func pipelineReviewCandidateTarget(row pipeline.Row, version *PipelineVersion) (string, string) {
@@ -379,17 +379,4 @@ func cleanPipelineReviewValue(value any) string {
 		return ""
 	}
 	return text
-}
-
-func pipelineConfigFloatValue(value any) (float64, bool) {
-	switch typed := value.(type) {
-	case float64:
-		return typed, true
-	case float32:
-		return float64(typed), true
-	case int:
-		return float64(typed), true
-	default:
-		return 0, false
-	}
 }
