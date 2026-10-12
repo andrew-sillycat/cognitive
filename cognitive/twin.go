@@ -17,14 +17,3 @@ type TwinService = businessmap.TwinService
 func NewTwinService(snapshot SnapshotProvider, oagClient OAGClient) *TwinService {
 	return businessmap.NewTwinService(snapshot, oagClient)
 }
-
-// firstNonEmpty 与 foundry/businessmap 的 firstNonEmptyRaw 同源（自 cognitive 迁出时分别拷贝）：
-// 不做空白裁剪。仍被本包 document_command_provider.go 与 ingest_pipeline_document_runtime.go 使用。
-func firstNonEmpty(values ...string) string {
-	for _, value := range values {
-		if value != "" {
-			return value
-		}
-	}
-	return ""
-}

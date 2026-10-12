@@ -210,10 +210,9 @@ func (s *TwinService) GetHomeTwinView(ctx context.Context, req GetHomeTwinViewRe
 	return view, nil
 }
 
-// firstNonEmptyRaw 不裁剪空白，是 canonical 实现。同源副本共四处，改动需互相同步：
+// firstNonEmptyRaw 不裁剪空白，是 canonical 实现。同源副本共三处，改动需互相同步：
 //
-//	cognitive/twin.go(firstNonEmpty)、foundry/instances/types.go(firstNonEmptyRaw)、
-//	fde/factory/ai_workbench.go(firstNonEmptyRaw)。
+//	foundry/instances/types.go(firstNonEmptyRaw)、fde/factory/ai_workbench.go(firstNonEmptyRaw)。
 //
 // 注意与本包 business_map.go 的 firstNonEmpty（裁剪版）语义不同。
 func firstNonEmptyRaw(values ...string) string {

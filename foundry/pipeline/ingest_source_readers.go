@@ -10,8 +10,7 @@ import (
 )
 
 // 本文件承载管线生产 source-file 适配器与评审/样本投影共用的只读 helper。
-// 以下函数与 foundry/factingestion（自 cognitive 迁出时分别拷贝）同源，改动需同步：
-// 结构化 source 读取在本包，入图任务样本源在 factingestion 各自持有一份。
+// 本包是唯一实现源；factingestion 不持副本，经本包导出复用同一实现。
 
 // readCSVSample 读取 CSV 源为 Row 列表（首行表头，_source_path/_source_row 回链）。
 func readCSVSample(reader io.Reader, sourcePath string, limit int) ([]Row, error) {

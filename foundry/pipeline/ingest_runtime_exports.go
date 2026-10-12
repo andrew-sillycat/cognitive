@@ -9,11 +9,13 @@ import (
 	"dintal.io/ontology/schema"
 )
 
-// 迁移期导出包装（Slice 2）。下列实现本体保持未导出，与 cognitive 迁出前一致；
-// 这里仅以薄导出复用同一实现，供两类调用方使用：
-//  1. cognitive 兼容层在 Slice 3 之前的评审/样本编排（跨包引用候选投影与源读取）；
-//  2. cognitive 侧既有的白盒测试（executePipelineGraphUpsert / chunk 等内部行为断言）。
-// 待认知编排随 IngestService 迁入 factingestion、白盒测试随迁本包后，这些导出可逐一回收。
+// 迁移期导出包装（Slice 2）。实现本体保持未导出，与 cognitive 迁出前一致；
+// 这里仅以薄导出复用同一实现。调用方分两类：
+//  1. cognitive 侧既有白盒测试（executePipelineGraphUpsert / chunk 等内部行为断言）
+//     —— 测试随迁本包后，仅供测试的导出可逐一回收；
+//  2. factingestion 的生产代码（ReadCSVSample/ReadJSONLSample/PipelineConfigFloatValue/
+//     NormalizePipelineDocumentMediaType/PipelineCandidateID 等）
+//     —— 属正式包间复用，不可随兼容层退役回收。
 
 func ExecutePipelineGraphUpsert(ctx context.Context, store PipelineRowArtifactStore, snapshotProvider snapshot.Provider, gateway *foundrygateway.ObjectGateway, request RuntimeNodeRequest) (map[string][]ArtifactRef, error) {
 	return executePipelineGraphUpsert(ctx, store, snapshotProvider, gateway, request)
