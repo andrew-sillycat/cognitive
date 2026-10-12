@@ -39,7 +39,12 @@ func TestSQLPipelineDefinitionStore_PersistsAndLocksRevision(t *testing.T) {
 		t.Fatalf("stale update must be rejected: updated=%v err=%v", updated, err)
 	}
 
-	reopened := &SQLPipelineDefinitionStore{db: db, dialect: PipelineStoreSQLite}
+	// 经导出构造器在同一 DB 上“重开”存储（迁移幂等，不破坏已持久化数据），
+	// 替代原先直接构造未导出字段的方式，以兼容实现迁入 foundry/pipeline 后的封装。
+	reopened, err := NewSQLPipelineDefinitionStore(ctx, db, PipelineStoreSQLite)
+	if err != nil {
+		t.Fatal(err)
+	}
 	got, err := reopened.Get(ctx, "sql-1")
 	if err != nil || got == nil || got.Metadata.Revision != 2 {
 		t.Fatalf("persisted revision not recovered: got=%#v err=%v", got, err)

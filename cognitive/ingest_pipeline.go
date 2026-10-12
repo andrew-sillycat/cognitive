@@ -6,154 +6,40 @@ import (
 	"encoding/json"
 	"fmt"
 	"path/filepath"
-	"sort"
 	"strings"
-	"sync"
 	"time"
 
 	"dintal.io/harvest/foundry/pipeline"
 	"dintal.io/ontology/schema"
 )
 
-// PipelineDefinitionStore 保存可变草稿；发布版持久化会在 PipelineVersion 仓中独立实现。
-type PipelineDefinitionStore interface {
-	Get(ctx context.Context, taskID string) (*pipeline.Definition, error)
-	Save(ctx context.Context, taskID string, definition pipeline.Definition) error
-	SaveIfRevision(ctx context.Context, taskID string, definition pipeline.Definition, expectedRevision int) (bool, error)
-}
+// 管线定义/版本存储契约与 DTO 已迁入 foundry/pipeline，此处保留恒等别名与单行委托。
+// IngestService 的编排方法随主服务在 Slice 3 一并迁入 foundry/factingestion。
 
-type MemPipelineDefinitionStore struct {
-	mu   sync.RWMutex
-	data map[string]pipeline.Definition
-}
+type PipelineDefinitionStore = pipeline.PipelineDefinitionStore
 
-type PipelineVersion struct {
-	ID          string                 `json:"id"`
-	TaskID      string                 `json:"task_id"`
-	Revision    int                    `json:"revision"`
-	Definition  pipeline.Definition    `json:"definition"`
-	Plan        pipeline.ExecutionPlan `json:"plan"`
-	Digest      string                 `json:"digest"`
-	PublishedAt string                 `json:"published_at"`
-	PublishedBy string                 `json:"published_by,omitempty"`
-}
+type MemPipelineDefinitionStore = pipeline.MemPipelineDefinitionStore
 
-type PipelineVersionStore interface {
-	GetVersion(ctx context.Context, taskID string, revision int) (*PipelineVersion, error)
-	ListVersions(ctx context.Context, taskID string) ([]PipelineVersion, error)
-	CreateVersion(ctx context.Context, version PipelineVersion) error
-}
+type PipelineVersion = pipeline.PipelineVersion
 
-type MemPipelineVersionStore struct {
-	mu   sync.RWMutex
-	data map[string]map[int]PipelineVersion
-}
+type PipelineVersionStore = pipeline.PipelineVersionStore
+
+type MemPipelineVersionStore = pipeline.MemPipelineVersionStore
+
+type PipelineSaveResult = pipeline.PipelineSaveResult
+
+type PipelinePublishResult = pipeline.PipelinePublishResult
+
+type PipelineRunSummary = pipeline.PipelineRunSummary
+
+type PipelineOperatorAvailability = pipeline.PipelineOperatorAvailability
 
 func NewMemPipelineVersionStore() *MemPipelineVersionStore {
-	return &MemPipelineVersionStore{data: make(map[string]map[int]PipelineVersion)}
-}
-
-func (s *MemPipelineVersionStore) GetVersion(_ context.Context, taskID string, revision int) (*PipelineVersion, error) {
-	s.mu.RLock()
-	defer s.mu.RUnlock()
-	version, ok := s.data[taskID][revision]
-	if !ok {
-		return nil, nil
-	}
-	clone, err := clonePipelineVersion(version)
-	return &clone, err
-}
-
-func (s *MemPipelineVersionStore) ListVersions(_ context.Context, taskID string) ([]PipelineVersion, error) {
-	s.mu.RLock()
-	defer s.mu.RUnlock()
-	versions := make([]PipelineVersion, 0, len(s.data[taskID]))
-	for _, version := range s.data[taskID] {
-		clone, err := clonePipelineVersion(version)
-		if err != nil {
-			return nil, err
-		}
-		versions = append(versions, clone)
-	}
-	sortPipelineVersions(versions)
-	return versions, nil
-}
-
-func (s *MemPipelineVersionStore) CreateVersion(_ context.Context, version PipelineVersion) error {
-	clone, err := clonePipelineVersion(version)
-	if err != nil {
-		return err
-	}
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	if s.data[version.TaskID] == nil {
-		s.data[version.TaskID] = make(map[int]PipelineVersion)
-	}
-	if _, exists := s.data[version.TaskID][version.Revision]; exists {
-		return fmt.Errorf("pipeline version already exists: task=%s revision=%d", version.TaskID, version.Revision)
-	}
-	s.data[version.TaskID][version.Revision] = clone
-	return nil
+	return pipeline.NewMemPipelineVersionStore()
 }
 
 func NewMemPipelineDefinitionStore() *MemPipelineDefinitionStore {
-	return &MemPipelineDefinitionStore{data: make(map[string]pipeline.Definition)}
-}
-
-func (s *MemPipelineDefinitionStore) Get(_ context.Context, taskID string) (*pipeline.Definition, error) {
-	s.mu.RLock()
-	defer s.mu.RUnlock()
-	definition, ok := s.data[taskID]
-	if !ok {
-		return nil, nil
-	}
-	clone, err := clonePipelineDefinition(definition)
-	return &clone, err
-}
-
-func (s *MemPipelineDefinitionStore) Save(_ context.Context, taskID string, definition pipeline.Definition) error {
-	clone, err := clonePipelineDefinition(definition)
-	if err != nil {
-		return err
-	}
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	s.data[taskID] = clone
-	return nil
-}
-
-func (s *MemPipelineDefinitionStore) SaveIfRevision(_ context.Context, taskID string, definition pipeline.Definition, expectedRevision int) (bool, error) {
-	clone, err := clonePipelineDefinition(definition)
-	if err != nil {
-		return false, err
-	}
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	current, ok := s.data[taskID]
-	if !ok || current.Metadata.Revision != expectedRevision {
-		return false, nil
-	}
-	s.data[taskID] = clone
-	return true, nil
-}
-
-type PipelineSaveResult struct {
-	Definition pipeline.Definition       `json:"definition"`
-	Validation pipeline.ValidationResult `json:"validation"`
-}
-
-type PipelinePublishResult struct {
-	Definition pipeline.Definition       `json:"definition"`
-	Validation pipeline.ValidationResult `json:"validation"`
-	Version    *PipelineVersion          `json:"version,omitempty"`
-}
-
-type PipelineRunSummary struct {
-	ID          string `json:"id"`
-	StartedAt   string `json:"started_at"`
-	Status      string `json:"status"`
-	Description string `json:"description"`
-	DurationMS  int64  `json:"duration_ms"`
+	return pipeline.NewMemPipelineDefinitionStore()
 }
 
 func (s *IngestService) ListPipelineOperators() []pipeline.OperatorDescriptor {
@@ -163,13 +49,6 @@ func (s *IngestService) ListPipelineOperators() []pipeline.OperatorDescriptor {
 func (s *IngestService) WithPipelineDefinitionTemplates(templates []pipeline.DefinitionTemplate) *IngestService {
 	s.pipelineDefinitionTemplates = append([]pipeline.DefinitionTemplate(nil), templates...)
 	return s
-}
-
-type PipelineOperatorAvailability struct {
-	State            string `json:"state"` // ready | conditional | unavailable
-	RuntimeAvailable bool   `json:"runtime_available"`
-	SampleAvailable  bool   `json:"sample_available"`
-	Note             string `json:"note,omitempty"`
 }
 
 // WithPipelineOperatorAvailability records deployment facts that cannot be
@@ -698,6 +577,8 @@ func isDocumentPipelineFormat(format string) bool {
 	}
 }
 
+// clonePipelineDefinition 与 foundry/pipeline 的同源（自 cognitive 迁出时分别拷贝，改动需同步）：
+// 仍被本包 PublishPipelineDefinition 与 ingest_pipeline_backfill.go 的 Reuse 编排使用。
 func clonePipelineDefinition(definition pipeline.Definition) (pipeline.Definition, error) {
 	data, err := json.Marshal(definition)
 	if err != nil {
@@ -710,26 +591,10 @@ func clonePipelineDefinition(definition pipeline.Definition) (pipeline.Definitio
 	return clone, nil
 }
 
-func clonePipelineVersion(version PipelineVersion) (PipelineVersion, error) {
-	data, err := json.Marshal(version)
-	if err != nil {
-		return PipelineVersion{}, err
-	}
-	var clone PipelineVersion
-	if err := json.Unmarshal(data, &clone); err != nil {
-		return PipelineVersion{}, err
-	}
-	return clone, nil
-}
-
 func pipelineDefinitionDigest(definition pipeline.Definition) (string, error) {
 	data, err := json.Marshal(definition)
 	if err != nil {
 		return "", err
 	}
 	return fmt.Sprintf("sha256:%x", sha256.Sum256(data)), nil
-}
-
-func sortPipelineVersions(versions []PipelineVersion) {
-	sort.Slice(versions, func(i, j int) bool { return versions[i].Revision > versions[j].Revision })
 }

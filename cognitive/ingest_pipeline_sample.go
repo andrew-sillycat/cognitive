@@ -10,82 +10,25 @@ import (
 	"io"
 	"os"
 	"path/filepath"
-	"sort"
 	"strings"
-	"sync"
 	"time"
 
 	"dintal.io/harvest/foundry/pipeline"
 )
 
-type PipelineSampleRun struct {
-	ID       string                   `json:"id"`
-	TaskID   string                   `json:"task_id"`
-	Revision int                      `json:"revision"`
-	Result   pipeline.SampleRunResult `json:"result"`
-}
+// 样本试跑契约与内存存储已迁入 foundry/pipeline，此处保留恒等别名与单行委托。
+// IngestService 的样本编排与样本源实现随主服务在 Slice 3 一并迁入 foundry/factingestion。
 
-type PipelineSampleRunStore interface {
-	CreateSampleRun(ctx context.Context, run PipelineSampleRun) error
-	GetSampleRun(ctx context.Context, runID string) (*PipelineSampleRun, error)
-	ListSampleRuns(ctx context.Context, taskID string) ([]PipelineSampleRun, error)
-}
+type PipelineSampleRun = pipeline.PipelineSampleRun
 
-type MemPipelineSampleRunStore struct {
-	mu   sync.RWMutex
-	data map[string]PipelineSampleRun
-}
+type PipelineSampleRunStore = pipeline.PipelineSampleRunStore
+
+type MemPipelineSampleRunStore = pipeline.MemPipelineSampleRunStore
+
+type PipelineSampleRunResponse = pipeline.PipelineSampleRunResponse
 
 func NewMemPipelineSampleRunStore() *MemPipelineSampleRunStore {
-	return &MemPipelineSampleRunStore{data: make(map[string]PipelineSampleRun)}
-}
-
-func (s *MemPipelineSampleRunStore) CreateSampleRun(_ context.Context, run PipelineSampleRun) error {
-	clone, err := clonePipelineSampleRun(run)
-	if err != nil {
-		return err
-	}
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	if _, exists := s.data[run.ID]; exists {
-		return fmt.Errorf("pipeline sample run already exists: %s", run.ID)
-	}
-	s.data[run.ID] = clone
-	return nil
-}
-
-func (s *MemPipelineSampleRunStore) GetSampleRun(_ context.Context, runID string) (*PipelineSampleRun, error) {
-	s.mu.RLock()
-	defer s.mu.RUnlock()
-	run, ok := s.data[runID]
-	if !ok {
-		return nil, nil
-	}
-	clone, err := clonePipelineSampleRun(run)
-	return &clone, err
-}
-
-func (s *MemPipelineSampleRunStore) ListSampleRuns(_ context.Context, taskID string) ([]PipelineSampleRun, error) {
-	s.mu.RLock()
-	defer s.mu.RUnlock()
-	runs := make([]PipelineSampleRun, 0)
-	for _, run := range s.data {
-		if run.TaskID != taskID {
-			continue
-		}
-		clone, err := clonePipelineSampleRun(run)
-		if err != nil {
-			return nil, err
-		}
-		runs = append(runs, clone)
-	}
-	sort.Slice(runs, func(i, j int) bool { return runs[i].Result.StartedAt > runs[j].Result.StartedAt })
-	return runs, nil
-}
-
-type PipelineSampleRunResponse struct {
-	Validation pipeline.ValidationResult `json:"validation"`
-	Run        *PipelineSampleRun        `json:"run,omitempty"`
+	return pipeline.NewMemPipelineSampleRunStore()
 }
 
 func (s *IngestService) WithPipelineSampleRunStore(store PipelineSampleRunStore) *IngestService {
@@ -203,6 +146,8 @@ func (s ingestTaskSampleSource) LoadSample(_ context.Context, node pipeline.Defi
 	}
 }
 
+// readCSVSample 与 foundry/pipeline 的同源（自 cognitive 迁出时分别拷贝，改动需同步）：
+// 同时供本包样本源与管线生产 source-file 适配器读取。
 func readCSVSample(reader io.Reader, sourcePath string, limit int) ([]pipeline.Row, error) {
 	csvReader := csv.NewReader(reader)
 	csvReader.TrimLeadingSpace = true
@@ -236,6 +181,7 @@ func readCSVSample(reader io.Reader, sourcePath string, limit int) ([]pipeline.R
 	return rows, nil
 }
 
+// readJSONLSample 与 foundry/pipeline 的同源（自 cognitive 迁出时分别拷贝，改动需同步）。
 func readJSONLSample(reader io.Reader, sourcePath string, limit int) ([]pipeline.Row, error) {
 	scanner := bufio.NewScanner(reader)
 	scanner.Buffer(make([]byte, 64*1024), 2*1024*1024)
@@ -258,16 +204,4 @@ func readJSONLSample(reader io.Reader, sourcePath string, limit int) ([]pipeline
 		return nil, err
 	}
 	return rows, nil
-}
-
-func clonePipelineSampleRun(run PipelineSampleRun) (PipelineSampleRun, error) {
-	data, err := json.Marshal(run)
-	if err != nil {
-		return PipelineSampleRun{}, err
-	}
-	var clone PipelineSampleRun
-	if err := json.Unmarshal(data, &clone); err != nil {
-		return PipelineSampleRun{}, err
-	}
-	return clone, nil
 }

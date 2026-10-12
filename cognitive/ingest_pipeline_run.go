@@ -2,134 +2,28 @@ package cognitive
 
 import (
 	"context"
-	"encoding/json"
 	"fmt"
-	"sort"
 	"strings"
-	"sync"
 	"time"
 
 	"dintal.io/harvest/foundry/pipeline"
 )
 
-type PipelineProductionRun struct {
-	ID              string                               `json:"id"`
-	TaskID          string                               `json:"task_id"`
-	TenantID        string                               `json:"tenant_id"`
-	VersionID       string                               `json:"version_id"`
-	Revision        int                                  `json:"revision"`
-	VersionDigest   string                               `json:"version_digest"`
-	TriggeredBy     string                               `json:"triggered_by,omitempty"`
-	Attempts        int                                  `json:"attempts"`
-	Status          string                               `json:"status"`
-	WriteGrant      *pipeline.WriteGrant                 `json:"write_grant,omitempty"`
-	ReviewDecisions map[string]PipelineCandidateDecision `json:"review_decisions,omitempty"`
-	ReviewHistory   []PipelineCandidateDecisionEvent     `json:"review_history,omitempty"`
-	ReviewSource    *PipelineReviewSource                `json:"review_source,omitempty"`
-	Result          pipeline.ProductionRunResult         `json:"result"`
-	CreatedAt       string                               `json:"created_at"`
-	UpdatedAt       string                               `json:"updated_at"`
-}
+// 生产 Run 契约与内存存储已迁入 foundry/pipeline，此处保留恒等别名与单行委托。
+// IngestService 的运行编排方法随主服务在 Slice 3 一并迁入 foundry/factingestion。
 
-type PipelineProductionRunStore interface {
-	CreateProductionRun(ctx context.Context, run PipelineProductionRun) error
-	SaveProductionRun(ctx context.Context, run PipelineProductionRun) error
-	GetProductionRun(ctx context.Context, runID string) (*PipelineProductionRun, error)
-	ListProductionRuns(ctx context.Context, taskID string) ([]PipelineProductionRun, error)
-	ListRecoverableProductionRuns(ctx context.Context) ([]PipelineProductionRun, error)
-}
+type PipelineProductionRun = pipeline.PipelineProductionRun
 
-type MemPipelineProductionRunStore struct {
-	mu   sync.RWMutex
-	data map[string]PipelineProductionRun
-}
+type PipelineProductionRunStore = pipeline.PipelineProductionRunStore
+
+type MemPipelineProductionRunStore = pipeline.MemPipelineProductionRunStore
+
+type StartPipelineProductionRunRequest = pipeline.StartPipelineProductionRunRequest
+
+type ResumePipelineProductionRunRequest = pipeline.ResumePipelineProductionRunRequest
 
 func NewMemPipelineProductionRunStore() *MemPipelineProductionRunStore {
-	return &MemPipelineProductionRunStore{data: map[string]PipelineProductionRun{}}
-}
-
-func (s *MemPipelineProductionRunStore) CreateProductionRun(_ context.Context, run PipelineProductionRun) error {
-	clone, err := clonePipelineProductionRun(run)
-	if err != nil {
-		return err
-	}
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	if _, exists := s.data[run.ID]; exists {
-		return fmt.Errorf("pipeline production run already exists: %s", run.ID)
-	}
-	s.data[run.ID] = clone
-	return nil
-}
-
-func (s *MemPipelineProductionRunStore) SaveProductionRun(_ context.Context, run PipelineProductionRun) error {
-	clone, err := clonePipelineProductionRun(run)
-	if err != nil {
-		return err
-	}
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	if _, exists := s.data[run.ID]; !exists {
-		return fmt.Errorf("pipeline production run not found: %s", run.ID)
-	}
-	s.data[run.ID] = clone
-	return nil
-}
-
-func (s *MemPipelineProductionRunStore) GetProductionRun(_ context.Context, runID string) (*PipelineProductionRun, error) {
-	s.mu.RLock()
-	defer s.mu.RUnlock()
-	run, exists := s.data[runID]
-	if !exists {
-		return nil, nil
-	}
-	clone, err := clonePipelineProductionRun(run)
-	return &clone, err
-}
-
-func (s *MemPipelineProductionRunStore) ListProductionRuns(_ context.Context, taskID string) ([]PipelineProductionRun, error) {
-	s.mu.RLock()
-	defer s.mu.RUnlock()
-	runs := make([]PipelineProductionRun, 0)
-	for _, run := range s.data {
-		if run.TaskID != taskID {
-			continue
-		}
-		clone, err := clonePipelineProductionRun(run)
-		if err != nil {
-			return nil, err
-		}
-		runs = append(runs, clone)
-	}
-	sort.Slice(runs, func(i, j int) bool { return runs[i].CreatedAt > runs[j].CreatedAt })
-	return runs, nil
-}
-
-func (s *MemPipelineProductionRunStore) ListRecoverableProductionRuns(_ context.Context) ([]PipelineProductionRun, error) {
-	s.mu.RLock()
-	defer s.mu.RUnlock()
-	runs := make([]PipelineProductionRun, 0)
-	for _, run := range s.data {
-		if run.Status != pipeline.ProductionRunPending && run.Status != pipeline.ProductionRunRunning {
-			continue
-		}
-		clone, err := clonePipelineProductionRun(run)
-		if err != nil {
-			return nil, err
-		}
-		runs = append(runs, clone)
-	}
-	sort.Slice(runs, func(i, j int) bool { return runs[i].CreatedAt < runs[j].CreatedAt })
-	return runs, nil
-}
-
-type StartPipelineProductionRunRequest struct {
-	Revision     int  `json:"revision"`
-	ApproveWrite bool `json:"approve_write"`
-}
-
-type ResumePipelineProductionRunRequest struct {
-	ApproveWrite bool `json:"approve_write"`
+	return pipeline.NewMemPipelineProductionRunStore()
 }
 
 func (s *IngestService) WithPipelineProductionRunStore(store PipelineProductionRunStore) *IngestService {
@@ -364,16 +258,4 @@ func newPipelineWriteGrant(actor, versionDigest string, now time.Time) (*pipelin
 		return nil, &IngestRequestError{Message: "approve_write requires an authenticated user"}
 	}
 	return &pipeline.WriteGrant{Approved: true, ApprovedBy: actor, ApprovedAt: now.Format(time.RFC3339Nano), VersionDigest: versionDigest}, nil
-}
-
-func clonePipelineProductionRun(run PipelineProductionRun) (PipelineProductionRun, error) {
-	raw, err := json.Marshal(run)
-	if err != nil {
-		return PipelineProductionRun{}, err
-	}
-	var clone PipelineProductionRun
-	if err := json.Unmarshal(raw, &clone); err != nil {
-		return PipelineProductionRun{}, err
-	}
-	return clone, nil
 }
