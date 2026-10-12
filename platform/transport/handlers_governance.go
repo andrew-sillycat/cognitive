@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"strings"
 
-	"dintal.io/harvest/cognitive"
+	"dintal.io/harvest/foundry/governance"
 )
 
 // handleProjectionMetadataGovernance 处理元数据治理视图投影：
@@ -45,7 +45,7 @@ func (s *server) handleProjectionMetadataGovernance(w http.ResponseWriter, r *ht
 
 func (s *server) handleGovernancePost(w http.ResponseWriter, r *http.Request, rest string) {
 	if rest == "overview/classification-runs" {
-		var req cognitive.GovernanceClassificationRunRequest
+		var req governance.GovernanceClassificationRunRequest
 		if err := json.NewDecoder(io.LimitReader(r.Body, 1<<20)).Decode(&req); err != nil && err != io.EOF {
 			http.Error(w, "invalid json: "+err.Error(), http.StatusBadRequest)
 			return
@@ -56,7 +56,7 @@ func (s *server) handleGovernancePost(w http.ResponseWriter, r *http.Request, re
 	}
 
 	if rest == "overview/decisions" {
-		var req cognitive.GovernanceClassificationDecisionRequest
+		var req governance.GovernanceClassificationDecisionRequest
 		if err := json.NewDecoder(io.LimitReader(r.Body, 1<<20)).Decode(&req); err != nil {
 			http.Error(w, "invalid json: "+err.Error(), http.StatusBadRequest)
 			return
@@ -71,7 +71,7 @@ func (s *server) handleGovernancePost(w http.ResponseWriter, r *http.Request, re
 
 	// overview/fix
 	if rest == "overview/fix" {
-		var req cognitive.GovernanceFixRequest
+		var req governance.GovernanceFixRequest
 		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 			http.Error(w, "invalid json: "+err.Error(), http.StatusBadRequest)
 			return
@@ -92,7 +92,7 @@ func (s *server) handleGovernancePost(w http.ResponseWriter, r *http.Request, re
 		}
 		switch {
 		case len(parts) == 2 && parts[1] == "recommend-biz":
-			var req cognitive.RecommendBizRequest
+			var req governance.RecommendBizRequest
 			if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 				http.Error(w, "invalid json: "+err.Error(), http.StatusBadRequest)
 				return

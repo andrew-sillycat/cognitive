@@ -17,7 +17,6 @@ import (
 	capruntime "dintal.io/harvest/aip/capability"
 	"dintal.io/harvest/aip/graph"
 	aiplogic "dintal.io/harvest/aip/logic"
-	"dintal.io/harvest/cognitive"
 	factory "dintal.io/harvest/fde/factory"
 	fderuntime "dintal.io/harvest/fde/runtime"
 	fdeworkspace "dintal.io/harvest/fde/workspace"
@@ -31,6 +30,7 @@ import (
 	"dintal.io/harvest/foundry/factingestion"
 	foundrygateway "dintal.io/harvest/foundry/gateway"
 	"dintal.io/harvest/foundry/glossary"
+	"dintal.io/harvest/foundry/governance"
 	instances "dintal.io/harvest/foundry/instances"
 	"dintal.io/harvest/foundry/lineage"
 	"dintal.io/harvest/foundry/metamodel"
@@ -71,7 +71,7 @@ type Deps struct {
 	AIWorkbench        *factory.AIWorkbenchService
 	LineageView        *lineage.LineageViewService
 	Cards              *businessmap.CardService
-	Governance         *cognitive.GovernanceProjectionService
+	Governance         *governance.GovernanceProjectionService
 	Orchestration      *action.OrchestrationService
 	Ingest             *factingestion.IngestService
 	ModelPack          *snapshot.ModelPackService

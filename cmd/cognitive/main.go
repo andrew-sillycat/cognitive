@@ -52,6 +52,7 @@ import (
 	"dintal.io/harvest/foundry/factingestion"
 	foundrygateway "dintal.io/harvest/foundry/gateway"
 	"dintal.io/harvest/foundry/glossary"
+	"dintal.io/harvest/foundry/governance"
 	"dintal.io/harvest/foundry/harvestschedule"
 	instances "dintal.io/harvest/foundry/instances"
 	"dintal.io/harvest/foundry/lineage"
@@ -414,7 +415,7 @@ func main() {
 	entityWorkbench.SetEntityTypeProposalStore(entityTypeProposalStore)
 
 	// 治理投影 — 复用与 entity-workbench 同源依赖（snapshot/binding/overlay），只读组合。
-	governanceProjection := cognitive.NewGovernanceProjectionService(snap, bindingStore, overlayStore)
+	governanceProjection := governance.NewGovernanceProjectionService(snap, bindingStore, overlayStore)
 	if chatClient != nil {
 		governanceProjection.WithChat(chatClient) // recommend-biz 接框架 LLM；nil 时返回空建议
 	}
@@ -479,10 +480,10 @@ func main() {
 	}
 	dataSupplyService := foundrydatasupply.NewDataSupplyService(dataSupplyStore, snap, bindingStore)
 	businessResourceService := catalog.NewBusinessResourceService(dataSupplyStore, snap, resourceRuntimeRegistry)
-	classificationStore, err := cognitive.NewSQLGovernanceClassificationStore(ctx, db, storage.kind())
+	classificationStore, err := governance.NewSQLGovernanceClassificationStore(ctx, db, storage.kind())
 	if err != nil {
 		log.Printf("warning: governance classification store init failed, falling back to in-memory: %v", err)
-		governanceProjection.WithClassificationStore(cognitive.NewMemGovernanceClassificationStore())
+		governanceProjection.WithClassificationStore(governance.NewMemGovernanceClassificationStore())
 	} else {
 		governanceProjection.WithClassificationStore(classificationStore)
 	}
@@ -914,7 +915,7 @@ func main() {
 		if sourceID, ok := params["src_id"].(string); ok && sourceID != "" {
 			sourceIDs = []string{sourceID}
 		}
-		run, runErr := governanceProjection.RunClassification(execCtx, cognitive.GovernanceClassificationRunRequest{SourceIDs: sourceIDs})
+		run, runErr := governanceProjection.RunClassification(execCtx, governance.GovernanceClassificationRunRequest{SourceIDs: sourceIDs})
 		if runErr != nil {
 			return jobcenter.ExecResult{}, runErr
 		}
