@@ -55,12 +55,6 @@ const (
 	CardTypeGap     CardType = "gap"
 	CardTypeTrace   CardType = "trace"
 	CardTypeStats   CardType = "stats"
-
-	// 拟办状态迁移（§16）
-	CardTypeTaskSource    CardType = "task_source"    // 来源卡：来文元信息
-	CardTypeTaskExtract   CardType = "task_extract"   // 提炼卡：摘要/要点/识别单位
-	CardTypeApprovalChain CardType = "approval_chain" // 审批链路卡
-	CardTypeApprovalStep  CardType = "approval_step"  // 审批步骤卡：当前待批人 + 操作入口
 )
 
 // CardStatus 卡片状态 —— 操作后翻转（卡不消失，PRD §五）。

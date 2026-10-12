@@ -9,10 +9,9 @@ import (
 
 // 卡片构造器 —— 把各场景数据投影成通用 Card 信封。
 // 通用卡（Error/Empty/NextStep）任何场景可复用；S4 卡（Lineage/Trace…）挂已有溯源数据。
-// 拟办（drafting）卡构造器依赖 cognitive 本地的 DraftingTask 聚合，暂留 cognitive 兼容层。
 
 // newMeta 通用 meta：可折叠、恒不可删（PRD 红线 4）。
-// 与 cognitive/card_builders.go、fde/factory/ai_workbench.go 中的副本同源，改动需同步。
+// 与 fde/factory/ai_workbench.go 中的副本同源，改动需同步。
 func newMeta(source string, phase int) platformcard.CardMeta {
 	return platformcard.CardMeta{Source: source, Collapsible: true, Deletable: false, Phase: phase}
 }

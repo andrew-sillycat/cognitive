@@ -71,7 +71,6 @@ type Deps struct {
 	AIWorkbench        *factory.AIWorkbenchService
 	LineageView        *lineage.LineageViewService
 	Cards              *businessmap.CardService
-	Drafting           *cognitive.DraftingService
 	Governance         *cognitive.GovernanceProjectionService
 	Orchestration      *action.OrchestrationService
 	Ingest             *factingestion.IngestService
@@ -219,8 +218,6 @@ func NewHandler(deps Deps) http.Handler {
 	mux.HandleFunc("/api/cognitive/lineage/design-assets", s.handleLineageDesignAssets)
 	mux.HandleFunc("/api/cognitive/lineage/reasoning-traces", s.handleLineageReasoningTraces)
 	mux.HandleFunc("/api/cognitive/cards/explore", s.handleExploreCards)
-	mux.HandleFunc("/api/cognitive/drafting/tasks", s.handleDraftingTasks)
-	mux.HandleFunc("/api/cognitive/drafting/tasks/", s.handleDraftingTasks)
 	mux.HandleFunc("/api/cognitive/cluster/spec", s.handleClusterSpec)
 	mux.HandleFunc("/api/cognitive/cluster/by-embedding", s.handleClusterByEmbedding)
 	mux.HandleFunc("/api/cognitive/cluster/by-rule", s.handleClusterByRule)

@@ -686,12 +686,6 @@ func main() {
 	// 卡片底座产卡编排层：S4 探索诊断卡片流（诊断/缺口/统计/溯源/追踪），只读。
 	cardService := businessmap.NewCardService(businessMap, lineageView)
 
-	// 拟办状态迁移应用（§16，M2）：状态机引擎 + Task 聚合根 + 可插拔路由 + 溯源。
-	// 路由用 LogicRoutingPlanner（跑职责匹配规则；本体无规则时返回空链，不伪造）。
-	draftingPlanner := cognitive.NewLogicRoutingPlanner(logicEngine)
-	draftingService := cognitive.NewDraftingService(
-		cognitive.NewMemDraftingTaskStore(), capRunStore, actionLogStore, ruleTraceStore, draftingPlanner)
-
 	// T-025 模型包装载工作台（8 端点）：依赖 model_pack 表（驱动无关）+ LiveSnapshot（热换）+
 	// 当前 model-pack 目录作导入导出的本地落点。SQLite/MySQL 均可装配。
 	modelPackService := snapshot.NewModelPackService(db, snap, *modelPack)
@@ -794,7 +788,6 @@ func main() {
 		AIWorkbench:        factory.NewAIWorkbenchService(snap, aiWorkbenchStore, cardRouter, capabilityDryRun).WithVocab(cognitive.NewVocabTermLookup(vocabularyService)).WithRecommendCache(recommendCache).WithEngine(recommendEngine),
 		LineageView:        lineageView,
 		Cards:              cardService,
-		Drafting:           draftingService,
 		DataSupply:         dataSupplyService,
 		DatasetRepo:        datasetRepo,
 		BusinessResource:   businessResourceService,

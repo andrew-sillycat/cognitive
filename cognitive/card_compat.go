@@ -30,10 +30,6 @@ const (
 	CardTypeGap            = platformcard.CardTypeGap
 	CardTypeTrace          = platformcard.CardTypeTrace
 	CardTypeStats          = platformcard.CardTypeStats
-	CardTypeTaskSource     = platformcard.CardTypeTaskSource
-	CardTypeTaskExtract    = platformcard.CardTypeTaskExtract
-	CardTypeApprovalChain  = platformcard.CardTypeApprovalChain
-	CardTypeApprovalStep   = platformcard.CardTypeApprovalStep
 
 	CardStatusPending   = platformcard.CardStatusPending
 	CardStatusDone      = platformcard.CardStatusDone

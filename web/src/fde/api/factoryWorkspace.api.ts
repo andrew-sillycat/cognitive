@@ -535,22 +535,6 @@ export interface FactoryWorkspaceSourcesResponse {
   sources: string[]
 }
 
-export interface FactoryRuntimeTask {
-  task_id: string
-  title: string
-  status: string
-  created_at?: string
-  updated_at?: string
-  source?: { text?: string; received_at?: string }
-  routing_chain?: Array<{ dept_name?: string; approvers?: Array<{ status?: string; name?: string; person_id?: string }> }>
-}
-
-export interface FactoryRuntimeTrace {
-  task: FactoryRuntimeTask & { run_id?: string }
-  rule_traces: Array<{ trace_id?: string; rule_name?: string; status?: string; reason?: string; occurred_at?: string }>
-  action_logs: Array<{ log_id?: string; action_name?: string; status?: string; verdict?: string; reason?: string; occurred_at?: string }>
-}
-
 export interface FactoryWorkspaceJourneyEvent {
   id: string
   type: string
@@ -932,14 +916,6 @@ export function mergeFactoryWorkspaceCommits(workspaceId: string, body: { base_c
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ ...body, apply: body.apply || false, actor: body.actor || 'cognitive-factory-ui' })
   })
-}
-
-export function listFactoryRuntimeTasks(): Promise<ServiceResult<FactoryRuntimeTask[]>> {
-  return request<FactoryRuntimeTask[]>('/api/cognitive/drafting/tasks')
-}
-
-export function getFactoryRuntimeTrace(taskId: string): Promise<ServiceResult<FactoryRuntimeTrace>> {
-  return request<FactoryRuntimeTrace>(`/api/cognitive/drafting/tasks/${encodeURIComponent(taskId)}/trace`)
 }
 
 export function getFactoryWorkspaceJourney(workspaceId: string): Promise<ServiceResult<FactoryWorkspaceJourney>> {
