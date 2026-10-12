@@ -12,24 +12,25 @@ import (
 	"testing"
 	"time"
 
-	"dintal.io/harvest/cognitive"
+	"dintal.io/harvest/foundry/factingestion"
 	"dintal.io/harvest/foundry/pipeline"
+	"dintal.io/harvest/foundry/snapshot"
 	"dintal.io/ontology/schema"
 )
 
 func TestIngestPipelineHTTP_EditSaveValidate(t *testing.T) {
 	ctx := context.Background()
-	tasks := cognitive.NewMemIngestTaskStore()
+	tasks := factingestion.NewMemIngestTaskStore()
 	sourcePath := filepath.Join(t.TempDir(), "organizations.csv")
 	if err := os.WriteFile(sourcePath, []byte("org_code,name\nA01,甲单位\nA02,乙单位\n"), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	task := &cognitive.IngestTask{ID: "ingest-http-1", TenantID: "org-runtime", Name: "组织清单", SourcePath: sourcePath, TargetTypes: []string{"Organization"}}
+	task := &factingestion.IngestTask{ID: "ingest-http-1", TenantID: "org-runtime", Name: "组织清单", SourcePath: sourcePath, TargetTypes: []string{"Organization"}}
 	if err := tasks.Create(ctx, task); err != nil {
 		t.Fatal(err)
 	}
-	snapshot := cognitive.StaticSnapshot{Model: &schema.OntologyModel{Version: "0.2.0", EntityTypes: map[string]schema.EntityTypeDef{"Organization": {}}}}
-	ingest := cognitive.NewIngestService(snapshot, tasks, nil, "").WithPipelineRuntimeAdapters(transportRuntimeAdapters())
+	snap := snapshot.Static{Model: &schema.OntologyModel{Version: "0.2.0", EntityTypes: map[string]schema.EntityTypeDef{"Organization": {}}}}
+	ingest := factingestion.NewIngestService(snap, tasks, nil, "").WithPipelineRuntimeAdapters(transportRuntimeAdapters())
 	handler := NewHandler(Deps{Ingest: ingest})
 
 	registryResp := httptest.NewRecorder()
@@ -77,7 +78,7 @@ func TestIngestPipelineHTTP_EditSaveValidate(t *testing.T) {
 	if putResp.Code != http.StatusOK {
 		t.Fatalf("save pipeline status=%d body=%s", putResp.Code, putResp.Body.String())
 	}
-	var saved cognitive.PipelineSaveResult
+	var saved pipeline.PipelineSaveResult
 	if err := json.Unmarshal(putResp.Body.Bytes(), &saved); err != nil {
 		t.Fatal(err)
 	}
@@ -93,7 +94,7 @@ func TestIngestPipelineHTTP_EditSaveValidate(t *testing.T) {
 	if sampleResp.Code != http.StatusOK {
 		t.Fatalf("sample run status=%d body=%s", sampleResp.Code, sampleResp.Body.String())
 	}
-	var sample cognitive.PipelineSampleRunResponse
+	var sample pipeline.PipelineSampleRunResponse
 	if err := json.Unmarshal(sampleResp.Body.Bytes(), &sample); err != nil || sample.Run == nil || sample.Run.Result.Status != "success" {
 		t.Fatalf("invalid sample run: err=%v body=%s", err, sampleResp.Body.String())
 	}
@@ -107,7 +108,7 @@ func TestIngestPipelineHTTP_EditSaveValidate(t *testing.T) {
 	if publishResp.Code != http.StatusOK {
 		t.Fatalf("publish pipeline status=%d body=%s", publishResp.Code, publishResp.Body.String())
 	}
-	var published cognitive.PipelinePublishResult
+	var published pipeline.PipelinePublishResult
 	if err := json.Unmarshal(publishResp.Body.Bytes(), &published); err != nil {
 		t.Fatal(err)
 	}
@@ -123,8 +124,8 @@ func TestIngestPipelineHTTP_EditSaveValidate(t *testing.T) {
 		t.Fatalf("list versions status=%d body=%s", versionsResp.Code, versionsResp.Body.String())
 	}
 	var versions struct {
-		Items []cognitive.PipelineVersion `json:"items"`
-		Total int                         `json:"total"`
+		Items []pipeline.PipelineVersion `json:"items"`
+		Total int                        `json:"total"`
 	}
 	if err := json.Unmarshal(versionsResp.Body.Bytes(), &versions); err != nil || versions.Total != 1 || versions.Items[0].Revision != 2 {
 		t.Fatalf("invalid versions response: err=%v body=%s", err, versionsResp.Body.String())
@@ -138,7 +139,7 @@ func TestIngestPipelineHTTP_EditSaveValidate(t *testing.T) {
 	if startRunResp.Code != http.StatusOK {
 		t.Fatalf("start production run status=%d body=%s", startRunResp.Code, startRunResp.Body.String())
 	}
-	var productionRun cognitive.PipelineProductionRun
+	var productionRun pipeline.PipelineProductionRun
 	if err := json.Unmarshal(startRunResp.Body.Bytes(), &productionRun); err != nil || productionRun.ID == "" {
 		t.Fatalf("invalid production run: err=%v body=%s", err, startRunResp.Body.String())
 	}
@@ -167,9 +168,9 @@ func TestIngestPipelineHTTP_CreateTaskFromInboxAndOpenEditableDefinition(t *test
 	if err := os.WriteFile(sourcePath, []byte("org_code,name\nA01,甲单位\n"), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	tasks := cognitive.NewMemIngestTaskStore()
-	snapshot := cognitive.StaticSnapshot{Model: &schema.OntologyModel{Domain: "enterprise-knowledge", Version: "0.2.0", EntityTypes: map[string]schema.EntityTypeDef{"Organization": {Alias: "组织"}}}}
-	handler := NewHandler(Deps{Ingest: cognitive.NewIngestService(snapshot, tasks, nil, dir), Snapshot: snapshot})
+	tasks := factingestion.NewMemIngestTaskStore()
+	snap := snapshot.Static{Model: &schema.OntologyModel{Domain: "enterprise-knowledge", Version: "0.2.0", EntityTypes: map[string]schema.EntityTypeDef{"Organization": {Alias: "组织"}}}}
+	handler := NewHandler(Deps{Ingest: factingestion.NewIngestService(snap, tasks, nil, dir), Snapshot: snap})
 
 	typesResp := httptest.NewRecorder()
 	handler.ServeHTTP(typesResp, httptest.NewRequest(http.MethodGet, "/api/ontology/model-pack/active/types", nil))
@@ -195,8 +196,8 @@ func TestIngestPipelineHTTP_CreateTaskFromInboxAndOpenEditableDefinition(t *test
 	if createResp.Code != http.StatusOK {
 		t.Fatalf("create status=%d body=%s", createResp.Code, createResp.Body.String())
 	}
-	var task cognitive.IngestTask
-	if err := json.Unmarshal(createResp.Body.Bytes(), &task); err != nil || task.ID == "" || task.TenantID != "org-http" || task.Status != cognitive.IngestStatusDraft || task.OntologyDomain != "enterprise-knowledge" || task.OntologyVersion != "0.2.0" {
+	var task factingestion.IngestTask
+	if err := json.Unmarshal(createResp.Body.Bytes(), &task); err != nil || task.ID == "" || task.TenantID != "org-http" || task.Status != factingestion.IngestStatusDraft || task.OntologyDomain != "enterprise-knowledge" || task.OntologyVersion != "0.2.0" {
 		t.Fatalf("invalid created task: err=%v body=%s", err, createResp.Body.String())
 	}
 
@@ -240,13 +241,13 @@ func TestIngestBackfillHTTP_CreatesOrderedTenantScopedPeriodTasks(t *testing.T) 
 	if err := os.WriteFile(feb, []byte("二月"), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	snapshot := cognitive.StaticSnapshot{Model: &schema.OntologyModel{
+	snap := snapshot.Static{Model: &schema.OntologyModel{
 		Domain: "economic", Version: "1.0.0",
 		EntityTypes: map[string]schema.EntityTypeDef{
 			"Fact": {IdentityFields: []string{"code"}, Properties: map[string]schema.PropertyDef{"code": {Type: "string", Required: true}}},
 		},
 	}}
-	handler := NewHandler(Deps{Ingest: cognitive.NewIngestService(snapshot, cognitive.NewMemIngestTaskStore(), nil, ""), Snapshot: snapshot})
+	handler := NewHandler(Deps{Ingest: factingestion.NewIngestService(snap, factingestion.NewMemIngestTaskStore(), nil, ""), Snapshot: snap})
 	body, _ := json.Marshal(map[string]any{
 		"name": "2025 月度历史回填", "target_types": []string{"Fact"},
 		"ontology_domain": "economic", "ontology_version": "1.0.0",
@@ -264,11 +265,11 @@ func TestIngestBackfillHTTP_CreatesOrderedTenantScopedPeriodTasks(t *testing.T) 
 	if createResponse.Code != http.StatusOK {
 		t.Fatalf("create backfill status=%d body=%s", createResponse.Code, createResponse.Body.String())
 	}
-	var backfill cognitive.PipelineBackfill
+	var backfill pipeline.PipelineBackfill
 	if err := json.Unmarshal(createResponse.Body.Bytes(), &backfill); err != nil {
 		t.Fatal(err)
 	}
-	if backfill.ID == "" || backfill.Status != cognitive.PipelineBackfillPipelineDesign || len(backfill.Items) != 2 || backfill.Items[0].PeriodCode != "2025-M01-YTD" {
+	if backfill.ID == "" || backfill.Status != pipeline.PipelineBackfillPipelineDesign || len(backfill.Items) != 2 || backfill.Items[0].PeriodCode != "2025-M01-YTD" {
 		t.Fatalf("invalid created backfill: %#v", backfill)
 	}
 	reuseBody, _ := json.Marshal(map[string]any{"source_item_id": backfill.Items[0].ID})
@@ -323,7 +324,7 @@ func transportRuntimeAdapters() pipeline.RuntimeAdapterRegistry {
 	return pipeline.NewStaticRuntimeAdapterRegistry(adapters)
 }
 
-func waitForProductionRunHTTP(t *testing.T, handler http.Handler, taskID, runID, status string) cognitive.PipelineProductionRun {
+func waitForProductionRunHTTP(t *testing.T, handler http.Handler, taskID, runID, status string) pipeline.PipelineProductionRun {
 	t.Helper()
 	deadline := time.Now().Add(2 * time.Second)
 	for time.Now().Before(deadline) {
@@ -334,7 +335,7 @@ func waitForProductionRunHTTP(t *testing.T, handler http.Handler, taskID, runID,
 		if response.Code != http.StatusOK {
 			t.Fatalf("get production run status=%d body=%s", response.Code, response.Body.String())
 		}
-		var run cognitive.PipelineProductionRun
+		var run pipeline.PipelineProductionRun
 		if err := json.Unmarshal(response.Body.Bytes(), &run); err != nil {
 			t.Fatal(err)
 		}
@@ -344,5 +345,5 @@ func waitForProductionRunHTTP(t *testing.T, handler http.Handler, taskID, runID,
 		time.Sleep(5 * time.Millisecond)
 	}
 	t.Fatalf("production run %s did not reach %s", runID, status)
-	return cognitive.PipelineProductionRun{}
+	return pipeline.PipelineProductionRun{}
 }

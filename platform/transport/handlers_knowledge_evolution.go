@@ -5,7 +5,7 @@ import (
 	"net/http"
 	"strings"
 
-	"dintal.io/harvest/cognitive"
+	"dintal.io/harvest/foundry/factingestion"
 )
 
 // handleKnowledgeEvolution 处理知识演进 · 入图候选人裁：
@@ -36,7 +36,7 @@ func (s *server) handleKnowledgeEvolution(w http.ResponseWriter, r *http.Request
 			http.Error(w, "candidate id is required", http.StatusBadRequest)
 			return
 		}
-		var req cognitive.IntoGraphDecideRequest
+		var req factingestion.IntoGraphDecideRequest
 		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 			http.Error(w, "invalid json: "+err.Error(), http.StatusBadRequest)
 			return

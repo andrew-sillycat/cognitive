@@ -4,6 +4,8 @@ import (
 	"context"
 	"fmt"
 	"testing"
+
+	"dintal.io/harvest/foundry/factingestion"
 )
 
 type knowledgeEvolutionSourceStub struct {
@@ -101,7 +103,7 @@ func TestKnowledgeEvolutionProjectsPersistedPipelineReviews(t *testing.T) {
 func TestKnowledgeEvolutionDecisionWritesBackToPipelineRun(t *testing.T) {
 	source := newKnowledgeEvolutionSourceStub()
 	service := NewKnowledgeEvolutionService(source)
-	id := evolutionCandidateID("run-1", "candidate-entity")
+	id := factingestion.EvolutionCandidateID("run-1", "candidate-entity")
 	candidate, err := service.Decide(context.Background(), "tenant-a", "reviewer-a", id, IntoGraphDecideRequest{Verdict: "confirmed", Reason: "证据充分"})
 	if err != nil || candidate.Verdict == nil || *candidate.Verdict != "confirmed" || source.decisions != 1 {
 		t.Fatalf("pipeline-backed decision failed: candidate=%#v decisions=%d err=%v", candidate, source.decisions, err)
@@ -113,7 +115,7 @@ func TestKnowledgeEvolutionDecisionWritesBackToPipelineRun(t *testing.T) {
 	if _, err := service.Decide(context.Background(), "tenant-a", "reviewer-a", "missing", IntoGraphDecideRequest{Verdict: "confirmed"}); err == nil {
 		t.Fatal("unknown candidate must fail")
 	}
-	issueID := evolutionCandidateID("run-1", "candidate-issue")
+	issueID := factingestion.EvolutionCandidateID("run-1", "candidate-issue")
 	if _, err := service.Decide(context.Background(), "tenant-a", "reviewer-a", issueID, IntoGraphDecideRequest{Verdict: "confirmed"}); err == nil {
 		t.Fatal("quality-isolated candidate must not be manually confirmed")
 	}

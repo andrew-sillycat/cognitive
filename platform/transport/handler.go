@@ -28,6 +28,7 @@ import (
 	datasupplyports "dintal.io/harvest/foundry/datasupply/ports"
 	"dintal.io/harvest/foundry/entityworkbench"
 	"dintal.io/harvest/foundry/evidence"
+	"dintal.io/harvest/foundry/factingestion"
 	foundrygateway "dintal.io/harvest/foundry/gateway"
 	"dintal.io/harvest/foundry/glossary"
 	instances "dintal.io/harvest/foundry/instances"
@@ -73,7 +74,7 @@ type Deps struct {
 	Drafting           *cognitive.DraftingService
 	Governance         *cognitive.GovernanceProjectionService
 	Orchestration      *action.OrchestrationService
-	Ingest             *cognitive.IngestService
+	Ingest             *factingestion.IngestService
 	ModelPack          *snapshot.ModelPackService
 	FactoryRelease     FactoryReleaseControl
 	FactoryCommit      *factory.FactoryCommitService
@@ -91,7 +92,7 @@ type Deps struct {
 	FactoryRepository  factory.FactoryRepositoryDescriptor
 	MarketCatalog      *catalog.MarketCatalogService
 	Workspace          *fdeworkspace.WorkspaceService
-	KnowledgeEvolution *cognitive.KnowledgeEvolutionService
+	KnowledgeEvolution *factingestion.KnowledgeEvolutionService
 	Evidence           *evidence.Service
 	Snapshot           snapshot.Provider
 	ModelDomain        string

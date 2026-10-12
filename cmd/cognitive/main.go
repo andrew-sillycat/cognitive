@@ -49,6 +49,7 @@ import (
 	datasupplyports "dintal.io/harvest/foundry/datasupply/ports"
 	"dintal.io/harvest/foundry/entityworkbench"
 	"dintal.io/harvest/foundry/evidence"
+	"dintal.io/harvest/foundry/factingestion"
 	foundrygateway "dintal.io/harvest/foundry/gateway"
 	"dintal.io/harvest/foundry/glossary"
 	"dintal.io/harvest/foundry/harvestschedule"
@@ -440,14 +441,14 @@ func main() {
 
 	// 知识入图（T-023）：inbox 本地目录（Phase 1，真实 OBS 待 adapter）。
 	ingestInboxDir := envOr("HARVEST_INGEST_INBOX", "")
-	ingestTasks, err := cognitive.NewSQLIngestTaskStore(ctx, db, storage.kind())
+	ingestTasks, err := factingestion.NewSQLIngestTaskStore(ctx, db, storage.kind())
 	if err != nil {
 		log.Fatalf("cognitive-server: initialize ingest task store: %v", err)
 	}
-	ingestService := cognitive.NewIngestService(snap, ingestTasks, proposalStore, ingestInboxDir).
+	ingestService := factingestion.NewIngestService(snap, ingestTasks, proposalStore, ingestInboxDir).
 		WithPipelineOperatorRegistry(operatorRegistry).
 		WithPipelineDefinitionTemplates(solutionPipelineTemplates)
-	if pipelineDraftStore, err := cognitive.NewSQLPipelineDefinitionStore(ctx, db, storage.kind()); err != nil {
+	if pipelineDraftStore, err := pipeline.NewSQLPipelineDefinitionStore(ctx, db, storage.kind()); err != nil {
 		log.Printf("warning: pipeline definition store init failed, falling back to in-memory: %v", err)
 	} else {
 		ingestService.WithPipelineDefinitionStore(pipelineDraftStore).
@@ -455,7 +456,7 @@ func main() {
 			WithPipelineSampleRunStore(pipelineDraftStore).
 			WithPipelineProductionRunStore(pipelineDraftStore)
 	}
-	if backfillStore, err := cognitive.NewSQLPipelineBackfillStore(ctx, db, storage.kind()); err != nil {
+	if backfillStore, err := pipeline.NewSQLPipelineBackfillStore(ctx, db, storage.kind()); err != nil {
 		log.Printf("warning: pipeline backfill store init failed, falling back to in-memory: %v", err)
 	} else {
 		ingestService.WithPipelineBackfillStore(backfillStore)
@@ -547,15 +548,15 @@ func main() {
 	} else {
 		objectGateway.SetProvenanceRecorder(mysqlstore.NewProvenanceStore(db))
 	}
-	pipelineArtifactStore, err := cognitive.NewFilePipelineArtifactStore(*pipelineArtifacts)
+	pipelineArtifactStore, err := pipeline.NewFilePipelineArtifactStore(*pipelineArtifacts)
 	if err != nil {
 		log.Fatalf("cognitive-server: initialize pipeline artifact store: %v", err)
 	}
-	pipelineRuntime, err := cognitive.NewStructuredPipelineRuntimeAdapters(pipelineArtifactStore, ingestTasks, snap, objectGateway, 0)
+	pipelineRuntime, err := pipeline.NewStructuredPipelineRuntimeAdapters(pipelineArtifactStore, factingestion.PipelineSourceTaskStore(ingestTasks), snap, objectGateway, 0)
 	if err != nil {
 		log.Fatalf("cognitive-server: initialize pipeline runtime adapters: %v", err)
 	}
-	var documentExtractor cognitive.PipelineDocumentExtractor
+	var documentExtractor pipeline.DocumentExtractor
 	extractorCommand := resolveOptionalProviderCommand(*documentExtractorCommand, filepath.Join("doc-providers", "schema-extractor", "run"))
 	switch strings.ToLower(strings.TrimSpace(*documentExtractorMode)) {
 	case "disabled":
@@ -565,7 +566,7 @@ func main() {
 			log.Printf("cognitive-server: schema-bound document extraction unavailable; parsing and chunking remain available")
 			break
 		}
-		provider, providerErr := cognitive.NewCommandDocumentExtractor(extractorCommand, *documentProviderWorkDir, snap)
+		provider, providerErr := pipeline.NewCommandDocumentExtractor(extractorCommand, *documentProviderWorkDir, snap)
 		if providerErr != nil {
 			log.Fatalf("cognitive-server: initialize document candidate extractor: %v", providerErr)
 		}
@@ -575,7 +576,7 @@ func main() {
 		if extractorCommand == "" {
 			log.Fatalf("cognitive-server: document-extractor=command requires --document-extractor-command or a local provider")
 		}
-		provider, providerErr := cognitive.NewCommandDocumentExtractor(extractorCommand, *documentProviderWorkDir, snap)
+		provider, providerErr := pipeline.NewCommandDocumentExtractor(extractorCommand, *documentProviderWorkDir, snap)
 		if providerErr != nil {
 			log.Fatalf("cognitive-server: initialize document candidate extractor: %v", providerErr)
 		}
@@ -585,12 +586,12 @@ func main() {
 		if chatClient == nil {
 			log.Fatalf("cognitive-server: document-extractor=chat requires an approved chat provider")
 		}
-		documentExtractor = cognitive.NewSchemaBoundChatDocumentExtractor(chatClient, snap)
+		documentExtractor = pipeline.NewSchemaBoundChatDocumentExtractor(chatClient, snap)
 	default:
 		log.Fatalf("cognitive-server: unsupported document extractor mode %q", *documentExtractorMode)
 	}
 	if documentExtractor != nil {
-		ingestService.WithPipelineOperatorAvailability("document.extract@1", cognitive.PipelineOperatorAvailability{
+		ingestService.WithPipelineOperatorAvailability("document.extract@1", pipeline.PipelineOperatorAvailability{
 			State: "ready", RuntimeAvailable: true, SampleAvailable: true,
 			Note: "Schema-bound 候选抽取 Provider 已装配；结果保留证据并进入人工确认门禁",
 		})
@@ -603,14 +604,14 @@ func main() {
 		parserCommand = resolveOptionalProviderCommand("", filepath.Join("doc-providers", "local-parser", "run"))
 	}
 	ocrCommand := resolveOptionalProviderCommand(*documentOCRCommand, filepath.Join("doc-providers", "paddleocr", "run"))
-	var documentParser cognitive.PipelineDocumentParser
+	var documentParser pipeline.DocumentParser
 	if parserCommand != "" {
-		provider, providerErr := cognitive.NewCommandDocumentParser(parserCommand, *documentProviderWorkDir)
+		provider, providerErr := pipeline.NewCommandDocumentParser(parserCommand, *documentProviderWorkDir)
 		if providerErr != nil {
 			log.Fatalf("cognitive-server: initialize document parser provider: %v", providerErr)
 		}
 		documentParser = provider
-		ingestService.WithPipelineOperatorAvailability("document.parse@1", cognitive.PipelineOperatorAvailability{
+		ingestService.WithPipelineOperatorAvailability("document.parse@1", pipeline.PipelineOperatorAvailability{
 			State: "ready", RuntimeAvailable: true, SampleAvailable: true,
 			Note: "文档解析 Provider 已装配；支持 PDF/PPTX/XLSX 基础文本和来源坐标",
 		})
@@ -618,14 +619,14 @@ func main() {
 	} else {
 		log.Printf("cognitive-server: PDF/PPTX parser provider unavailable; TXT/Markdown/DOCX remain available")
 	}
-	var documentOCR cognitive.PipelineDocumentOCR
+	var documentOCR pipeline.DocumentOCR
 	if ocrCommand != "" {
-		provider, providerErr := cognitive.NewCommandDocumentOCR(ocrCommand, *documentProviderWorkDir)
+		provider, providerErr := pipeline.NewCommandDocumentOCR(ocrCommand, *documentProviderWorkDir)
 		if providerErr != nil {
 			log.Fatalf("cognitive-server: initialize document OCR provider: %v", providerErr)
 		}
 		documentOCR = provider
-		ingestService.WithPipelineOperatorAvailability("document.ocr@1", cognitive.PipelineOperatorAvailability{
+		ingestService.WithPipelineOperatorAvailability("document.ocr@1", pipeline.PipelineOperatorAvailability{
 			State: "ready", RuntimeAvailable: true, SampleAvailable: true,
 			Note: "PaddleOCR Provider 已装配（CPU）；默认仅处理缺失文本的图像，可配置强制复核",
 		})
@@ -633,7 +634,7 @@ func main() {
 	} else {
 		log.Printf("cognitive-server: scanned-page OCR provider unavailable")
 	}
-	documentRuntime, err := cognitive.NewDocumentPipelineRuntimeAdapters(pipelineArtifactStore, ingestTasks, documentParser, documentOCR, documentExtractor, 0)
+	documentRuntime, err := pipeline.NewDocumentPipelineRuntimeAdapters(pipelineArtifactStore, factingestion.PipelineSourceTaskStore(ingestTasks), documentParser, documentOCR, documentExtractor, 0)
 	if err != nil {
 		log.Fatalf("cognitive-server: initialize document pipeline runtime adapters: %v", err)
 	}
@@ -662,7 +663,7 @@ func main() {
 	}
 	pipelineRuntimeRegistry := pipeline.ChainRuntimeAdapterRegistries(pipelineRuntime, documentRuntime, kmRegistry)
 	ingestService.WithPipelineRuntimeAdapters(pipelineRuntimeRegistry).
-		WithPipelineSampleExecutors(cognitive.NewDocumentPipelineSampleExecutors(documentParser, documentOCR, documentExtractor)).
+		WithPipelineSampleExecutors(pipeline.NewDocumentPipelineSampleExecutors(documentParser, documentOCR, documentExtractor)).
 		WithPipelineArtifactStore(pipelineArtifactStore)
 	registerOperatorBusinessResources(resourceRuntimeRegistry, operatorRegistry, pipelineRuntimeRegistry)
 	if recovered, err := ingestService.RecoverPipelineProductionRuns(ctx); err != nil {
@@ -806,7 +807,7 @@ func main() {
 		Vocabulary:         vocabularyService,
 		ObjectGateway:      objectGateway,
 		Workspace:          workspaceService,
-		KnowledgeEvolution: cognitive.NewKnowledgeEvolutionService(ingestService),
+		KnowledgeEvolution: factingestion.NewKnowledgeEvolutionService(ingestService),
 		Evidence:           evidence.NewService(&evidenceStoreAdapter{db: db}),
 		Snapshot:           snap,
 		ModelDomain:        model.Domain,

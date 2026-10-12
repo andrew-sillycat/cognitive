@@ -93,7 +93,11 @@ func TestPipelineBackfill_ProjectsChildRunsAndAdvancesChronologically(t *testing
 		}
 		sources[index] = PipelineBackfillSourceInput{PeriodCode: period, SourcePath: path}
 	}
-	svc := NewIngestService(NewLiveSnapshot(backfillTestModel()), NewMemIngestTaskStore(), nil, "")
+	versionStore := NewMemPipelineVersionStore()
+	runStore := NewMemPipelineProductionRunStore()
+	svc := NewIngestService(NewLiveSnapshot(backfillTestModel()), NewMemIngestTaskStore(), nil, "").
+		WithPipelineVersionStore(versionStore).
+		WithPipelineProductionRunStore(runStore)
 	created, err := svc.CreatePipelineBackfill(ctx, CreatePipelineBackfillRequest{Name: "顺序回填", Sources: sources, TargetTypes: []string{"Fact"}}, "fde", "tenant-a")
 	if err != nil {
 		t.Fatal(err)
@@ -103,7 +107,7 @@ func TestPipelineBackfill_ProjectsChildRunsAndAdvancesChronologically(t *testing
 	if err != nil {
 		t.Fatal(err)
 	}
-	if err := svc.versions.CreateVersion(ctx, PipelineVersion{
+	if err := versionStore.CreateVersion(ctx, PipelineVersion{
 		ID: "pipeline://test/first", TaskID: first.TaskID, Revision: 1,
 		Definition: *firstDefinition, Digest: "sha256:first", PublishedAt: time.Now().UTC().Format(time.RFC3339),
 	}); err != nil {
@@ -120,14 +124,14 @@ func TestPipelineBackfill_ProjectsChildRunsAndAdvancesChronologically(t *testing
 		Result:    pipeline.ProductionRunResult{Status: pipeline.ProductionRunAwaitingWriteGrant},
 		CreatedAt: time.Now().UTC().Format(time.RFC3339Nano), UpdatedAt: time.Now().UTC().Format(time.RFC3339Nano),
 	}
-	if err := svc.runs.CreateProductionRun(ctx, run); err != nil {
+	if err := runStore.CreateProductionRun(ctx, run); err != nil {
 		t.Fatal(err)
 	}
 	projected, err = svc.AdvancePipelineBackfill(ctx, created.ID, "fde", "tenant-a")
 	if err != nil || projected.Status != PipelineBackfillAwaitingReview || projected.Items[0].NextAction != "review_and_approve" {
 		t.Fatalf("advance must preserve the current human gate: %#v err=%v", projected, err)
 	}
-	runs, _ := svc.runs.ListProductionRuns(ctx, first.TaskID)
+	runs, _ := runStore.ListProductionRuns(ctx, first.TaskID)
 	if len(runs) != 1 {
 		t.Fatalf("advance duplicated an active period run: %#v", runs)
 	}
@@ -135,7 +139,7 @@ func TestPipelineBackfill_ProjectsChildRunsAndAdvancesChronologically(t *testing
 	run.Status = pipeline.ProductionRunSucceeded
 	run.Result.Status = pipeline.ProductionRunSucceeded
 	run.UpdatedAt = time.Now().UTC().Add(time.Second).Format(time.RFC3339Nano)
-	if err := svc.runs.SaveProductionRun(ctx, run); err != nil {
+	if err := runStore.SaveProductionRun(ctx, run); err != nil {
 		t.Fatal(err)
 	}
 	projected, err = svc.GetPipelineBackfill(ctx, created.ID, "tenant-a")
