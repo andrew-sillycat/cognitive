@@ -1,16 +1,18 @@
-package cognitive
+package businessmap
 
 import (
 	"context"
 	"errors"
 	"testing"
 
+	"dintal.io/harvest/foundry/instances"
 	"dintal.io/ontology/loader"
 	"dintal.io/ontology/oag"
 	"dintal.io/ontology/registry"
 	"dintal.io/ontology/schema"
 )
 
+// 这些 helper 与 cognitive、foundry/instances、internal/integration 的 skeleton_fixture_test.go 同源；改动需同步。
 // 测试用 ontology — 三个 EntityType 各占一个 cognitive_domain，
 // 一条关系，一条规则，足以覆盖 list / detail / overview 三条路径。
 func newTestModel() *schema.OntologyModel {
@@ -259,9 +261,9 @@ func TestInstanceServiceGetOverview(t *testing.T) {
 			"trim-1": {ObjectID: "trim-1", ObjectType: "VehicleTrim", PrimaryProps: map[string]any{"brand": "比亚迪", "model": "汉EV", "price": 25.0}, LifecycleState: registry.LifecycleActive},
 		},
 	}
-	svc := NewInstanceService(staticSnapshot{model: model}, oagClient)
+	svc := instances.NewInstanceService(staticSnapshot{model: model}, oagClient)
 
-	got, err := svc.GetOverview(context.Background(), GetInstanceOverviewRequest{ObjectID: "trim-1"})
+	got, err := svc.GetOverview(context.Background(), instances.GetInstanceOverviewRequest{ObjectID: "trim-1"})
 	if err != nil {
 		t.Fatalf("overview: %v", err)
 	}
@@ -280,8 +282,8 @@ func TestInstanceServiceGetOverview(t *testing.T) {
 }
 
 func TestInstanceServiceGetOverviewNotFound(t *testing.T) {
-	svc := NewInstanceService(staticSnapshot{model: newTestModel()}, &fakeOAG{})
-	got, err := svc.GetOverview(context.Background(), GetInstanceOverviewRequest{ObjectID: "missing"})
+	svc := instances.NewInstanceService(staticSnapshot{model: newTestModel()}, &fakeOAG{})
+	got, err := svc.GetOverview(context.Background(), instances.GetInstanceOverviewRequest{ObjectID: "missing"})
 	if err != nil {
 		t.Fatalf("overview: %v", err)
 	}
@@ -291,15 +293,15 @@ func TestInstanceServiceGetOverviewNotFound(t *testing.T) {
 }
 
 func TestInstanceServiceGetOverviewMissingID(t *testing.T) {
-	svc := NewInstanceService(staticSnapshot{model: newTestModel()}, &fakeOAG{})
-	_, err := svc.GetOverview(context.Background(), GetInstanceOverviewRequest{})
+	svc := instances.NewInstanceService(staticSnapshot{model: newTestModel()}, &fakeOAG{})
+	_, err := svc.GetOverview(context.Background(), instances.GetInstanceOverviewRequest{})
 	if err == nil {
 		t.Fatal("expected error for missing object_id")
 	}
 }
 
 func TestInstanceServiceGetEntityDetail(t *testing.T) {
-	service := NewInstanceService(staticSnapshot{model: newTestModel()}, &fakeOAG{
+	service := instances.NewInstanceService(staticSnapshot{model: newTestModel()}, &fakeOAG{
 		objectsByID: map[string]oag.BusinessObjectView{
 			"company-1": {
 				ObjectID:       "company-1",
@@ -310,7 +312,7 @@ func TestInstanceServiceGetEntityDetail(t *testing.T) {
 		},
 	})
 
-	view, err := service.GetEntityDetail(context.Background(), GetEntityDetailRequest{
+	view, err := service.GetEntityDetail(context.Background(), instances.GetEntityDetailRequest{
 		TenantID:   "tenant-001",
 		EntityType: "Brand",
 		EntityID:   "company-1",
@@ -332,14 +334,14 @@ func TestInstanceServiceGetEntityDetail(t *testing.T) {
 }
 
 func TestInstanceServiceGetEntityNeighborhood(t *testing.T) {
-	service := NewInstanceService(staticSnapshot{model: newTestModel()}, &fakeOAG{
+	service := instances.NewInstanceService(staticSnapshot{model: newTestModel()}, &fakeOAG{
 		objectsByID: map[string]oag.BusinessObjectView{
 			"company-1": {ObjectID: "company-1", ObjectType: "Brand", LifecycleState: registry.LifecycleActive},
 		},
 		relations: []oag.BusinessRelationView{{RelationID: "rel-1", FromObjectID: "company-1", ToObjectID: "process-1", RelationType: "owns", LifecycleState: registry.LifecycleActive}},
 	})
 
-	view, err := service.GetEntityNeighborhood(context.Background(), GetEntityNeighborhoodRequest{
+	view, err := service.GetEntityNeighborhood(context.Background(), instances.GetEntityNeighborhoodRequest{
 		TenantID:       "tenant-001",
 		EntityType:     "Brand",
 		EntityID:       "company-1",
@@ -360,13 +362,13 @@ func TestInstanceServiceGetEntityNeighborhood(t *testing.T) {
 }
 
 func TestInstanceServiceGetEntityEvidence(t *testing.T) {
-	service := NewInstanceService(staticSnapshot{model: newTestModel()}, &fakeOAG{
+	service := instances.NewInstanceService(staticSnapshot{model: newTestModel()}, &fakeOAG{
 		objectsByID: map[string]oag.BusinessObjectView{
 			"company-1": {ObjectID: "company-1", ObjectType: "Brand", LifecycleState: registry.LifecycleActive},
 		},
 	})
 
-	view, err := service.GetEntityEvidence(context.Background(), GetEntityEvidenceRequest{
+	view, err := service.GetEntityEvidence(context.Background(), instances.GetEntityEvidenceRequest{
 		TenantID:   "tenant-001",
 		EntityType: "Brand",
 		EntityID:   "company-1",

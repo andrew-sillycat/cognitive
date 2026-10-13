@@ -1,8 +1,9 @@
-package cognitive
+package analysis
 
 import "testing"
 
-func TestScenarioReadinessOutputDataFormat(t *testing.T) {
+// 目标已有同名用例；保留迁入覆盖，以 Migration 后缀避免覆盖或重名。
+func TestScenarioReadinessOutputDataFormatMigration(t *testing.T) {
 	scenario := ScenarioSummaryView{
 		ID:                   "lead-followup",
 		Title:                "线索跟进提醒",

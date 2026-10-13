@@ -1,9 +1,10 @@
-package cognitive
+package businessmap
 
 import (
 	"context"
 	"testing"
 
+	foundryanalysis "dintal.io/harvest/foundry/analysis"
 	"dintal.io/ontology/schema"
 )
 
@@ -50,7 +51,7 @@ func ontologyHealthTestModel() *schema.OntologyModel {
 func TestOntologyHealthStructuralGaps(t *testing.T) {
 	svc := NewCapabilityService(staticSnapshot{model: ontologyHealthTestModel()}, nil) // oag=nil：空类型不参与
 
-	view, err := svc.GetCapabilityHealth(context.Background(), GetCapabilityHealthRequest{TenantID: "t1"})
+	view, err := svc.GetCapabilityHealth(context.Background(), foundryanalysis.GetCapabilityHealthRequest{TenantID: "t1"})
 	if err != nil {
 		t.Fatalf("GetCapabilityHealth() error = %v", err)
 	}
@@ -63,21 +64,21 @@ func TestOntologyHealthStructuralGaps(t *testing.T) {
 		t.Fatalf("EmptyTypes = %d, want 0 (unmeasured, not fabricated)", view.Quality.EmptyTypes)
 	}
 
-	gapByType := map[OntologyGapType][]string{}
+	gapByType := map[foundryanalysis.OntologyGapType][]string{}
 	for _, g := range view.Gaps {
-		gapByType[OntologyGapType(g.Type)] = append(gapByType[OntologyGapType(g.Type)], g.Anchor.ID)
+		gapByType[foundryanalysis.OntologyGapType(g.Type)] = append(gapByType[foundryanalysis.OntologyGapType(g.Type)], g.Anchor.ID)
 	}
 
-	if got := gapByType[OntologyGapOrphanType]; len(got) != 1 || got[0] != "Ghost" {
+	if got := gapByType[foundryanalysis.OntologyGapOrphanType]; len(got) != 1 || got[0] != "Ghost" {
 		t.Fatalf("orphan_type anchors = %v, want [Ghost]", got)
 	}
-	if got := gapByType[OntologyGapDefinition]; len(got) != 1 || got[0] != "Ghost" {
+	if got := gapByType[foundryanalysis.OntologyGapDefinition]; len(got) != 1 || got[0] != "Ghost" {
 		t.Fatalf("definition_gap anchors = %v, want [Ghost]", got)
 	}
-	if got := gapByType[OntologyGapRule]; len(got) != 1 || got[0] != "Widget.size" {
+	if got := gapByType[foundryanalysis.OntologyGapRule]; len(got) != 1 || got[0] != "Widget.size" {
 		t.Fatalf("rule_gap anchors = %v, want [Widget.size]", got)
 	}
-	if _, ok := gapByType[OntologyGapEmptyType]; ok {
+	if _, ok := gapByType[foundryanalysis.OntologyGapEmptyType]; ok {
 		t.Fatal("empty_type gaps must not appear when oag is unavailable")
 	}
 
@@ -104,7 +105,7 @@ func TestOntologyHealthEmptyTypeMeasuredWithOAG(t *testing.T) {
 	// fakeOAG 对所有类型返回空 Objects → 实例数 0 → 全部判为空类型，且 measured=true。
 	svc := NewCapabilityService(staticSnapshot{model: ontologyHealthTestModel()}, &fakeOAG{})
 
-	view, err := svc.GetCapabilityHealth(context.Background(), GetCapabilityHealthRequest{TenantID: "t1"})
+	view, err := svc.GetCapabilityHealth(context.Background(), foundryanalysis.GetCapabilityHealthRequest{TenantID: "t1"})
 	if err != nil {
 		t.Fatalf("GetCapabilityHealth() error = %v", err)
 	}
@@ -118,7 +119,7 @@ func TestOntologyHealthEmptyTypeMeasuredWithOAG(t *testing.T) {
 
 func TestOntologyHealthRejectsUnknownCapability(t *testing.T) {
 	svc := NewCapabilityService(staticSnapshot{model: ontologyHealthTestModel()}, nil)
-	_, err := svc.GetCapabilityHealth(context.Background(), GetCapabilityHealthRequest{CapabilityID: "source-supply-health"})
+	_, err := svc.GetCapabilityHealth(context.Background(), foundryanalysis.GetCapabilityHealthRequest{CapabilityID: "source-supply-health"})
 	if err == nil {
 		t.Fatal("expected error for unsupported capability, got nil")
 	}

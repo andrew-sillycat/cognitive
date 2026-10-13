@@ -1,14 +1,20 @@
-package cognitive
+package integration
 
 import (
 	"context"
 	"testing"
 
+	"dintal.io/harvest/aip/recommend"
+	"dintal.io/harvest/foundry/businessmap"
+	"dintal.io/harvest/foundry/instances"
+	foundryoag "dintal.io/harvest/foundry/oag"
+	"dintal.io/harvest/foundry/snapshot"
+	platformcapability "dintal.io/harvest/platform/capability"
 	"dintal.io/ontology/oag"
 )
 
 func TestAnalysisEngineBuildsWorkbenchViews(t *testing.T) {
-	engine := NewAnalysisEngine(staticSnapshot{model: newTestModel()}, &fakeOAG{
+	engine := newWorkbenchAnalysisEngine(staticSnapshot{model: newTestModel()}, &fakeOAG{
 		objectsByType: map[string][]oag.BusinessObjectView{
 			"Brand": {{ObjectID: "brand_1", ObjectType: "Brand", PrimaryProps: map[string]any{"name": "上汽"}}},
 		},
@@ -17,7 +23,7 @@ func TestAnalysisEngineBuildsWorkbenchViews(t *testing.T) {
 		},
 	})
 
-	home, err := engine.GetHomeTwinView(context.Background(), GetHomeTwinViewRequest{TenantID: "tenant_1"})
+	home, err := engine.GetHomeTwinView(context.Background(), businessmap.GetHomeTwinViewRequest{TenantID: "tenant_1"})
 	if err != nil {
 		t.Fatalf("GetHomeTwinView() error = %v", err)
 	}
@@ -25,7 +31,7 @@ func TestAnalysisEngineBuildsWorkbenchViews(t *testing.T) {
 		t.Fatalf("home entity types = %d, want 3", home.Stats.EntityTypes)
 	}
 
-	scenarios, err := engine.ListScenarios(context.Background(), ListScenariosRequest{TenantID: "tenant_1"})
+	scenarios, err := engine.ListScenarios(context.Background(), businessmap.ListScenariosRequest{TenantID: "tenant_1"})
 	if err != nil {
 		t.Fatalf("ListScenarios() error = %v", err)
 	}
@@ -33,7 +39,7 @@ func TestAnalysisEngineBuildsWorkbenchViews(t *testing.T) {
 		t.Fatal("ListScenarios() returned no scenarios")
 	}
 
-	detail, err := engine.GetScenarioDetail(context.Background(), GetScenarioDetailRequest{TenantID: "tenant_1", ScenarioID: scenarios.Items[0].ID})
+	detail, err := engine.GetScenarioDetail(context.Background(), businessmap.GetScenarioDetailRequest{TenantID: "tenant_1", ScenarioID: scenarios.Items[0].ID})
 	if err != nil {
 		t.Fatalf("GetScenarioDetail() error = %v", err)
 	}
@@ -59,7 +65,7 @@ func TestAnalysisEngineBuildsWorkbenchViews(t *testing.T) {
 		t.Fatal("analysis required data is empty")
 	}
 
-	entity, err := engine.GetEntityDetail(context.Background(), GetEntityDetailRequest{TenantID: "tenant_1", EntityType: "Brand", EntityID: "brand_1"})
+	entity, err := engine.GetEntityDetail(context.Background(), instances.GetEntityDetailRequest{TenantID: "tenant_1", EntityType: "Brand", EntityID: "brand_1"})
 	if err != nil {
 		t.Fatalf("GetEntityDetail() error = %v", err)
 	}
@@ -67,7 +73,7 @@ func TestAnalysisEngineBuildsWorkbenchViews(t *testing.T) {
 		t.Fatalf("entity title = %q, want 上汽", entity.Title)
 	}
 
-	neighborhood, err := engine.GetEntityNeighborhood(context.Background(), GetEntityNeighborhoodRequest{TenantID: "tenant_1", EntityType: "Brand", EntityID: "brand_1"})
+	neighborhood, err := engine.GetEntityNeighborhood(context.Background(), instances.GetEntityNeighborhoodRequest{TenantID: "tenant_1", EntityType: "Brand", EntityID: "brand_1"})
 	if err != nil {
 		t.Fatalf("GetEntityNeighborhood() error = %v", err)
 	}
@@ -75,11 +81,20 @@ func TestAnalysisEngineBuildsWorkbenchViews(t *testing.T) {
 		t.Fatalf("neighborhood center = %q, want brand_1", neighborhood.Center.EntityID)
 	}
 
-	evidence, err := engine.GetEntityEvidence(context.Background(), GetEntityEvidenceRequest{TenantID: "tenant_1", EntityType: "Brand", EntityID: "brand_1"})
+	evidence, err := engine.GetEntityEvidence(context.Background(), instances.GetEntityEvidenceRequest{TenantID: "tenant_1", EntityType: "Brand", EntityID: "brand_1"})
 	if err != nil {
 		t.Fatalf("GetEntityEvidence() error = %v", err)
 	}
 	if len(evidence.Items) == 0 {
 		t.Fatal("GetEntityEvidence() returned no evidence")
 	}
+}
+
+// newWorkbenchAnalysisEngine 保留 cognitive/engine.go 的真实装配路径。
+// recommend 属于 AIP，因此这个跨层装配用例位于 internal/integration，
+// 不在 foundry 中反向 import AIP，也不以 nil/空 reader 替换平台能力服务。
+func newWorkbenchAnalysisEngine(snapshot snapshot.Provider, oagClient foundryoag.Client) businessmap.AnalysisEngine {
+	return businessmap.NewAnalysisEngine(snapshot, oagClient,
+		platformcapability.NewPlatformCapabilityService(snapshot, oagClient).
+			WithRecommendEngine(recommend.NewDefaultEngine(nil)))
 }

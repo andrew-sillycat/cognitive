@@ -1,4 +1,4 @@
-package cognitive
+package instances
 
 import (
 	"context"
