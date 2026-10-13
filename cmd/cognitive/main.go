@@ -37,7 +37,6 @@ import (
 	"dintal.io/harvest/aip/skill"
 	"dintal.io/harvest/aip/trace"
 	"dintal.io/harvest/fde/factory"
-	fderuntime "dintal.io/harvest/fde/runtime"
 	"dintal.io/harvest/fde/sopdiscovery"
 	foundryassets "dintal.io/harvest/foundry/assets"
 	"dintal.io/harvest/foundry/businessmap"
@@ -720,10 +719,6 @@ func main() {
 	factoryDiffService := factory.NewFactoryDiffService(workspaceService)
 	factoryMergeService := factory.NewFactoryMergeService(workspaceService, factoryCommitService)
 	factoryFeedbackService := factory.NewFactoryFeedbackService(workspaceService)
-	factoryRuntimeRunService := fderuntime.NewFactoryRuntimeRunService(workspaceService).
-		WithFeedbackService(factoryFeedbackService).
-		WithLogicGuard(aiplogic.NewLogicGuard(snap, aiplogic.NewLogicDryRunService(snap, chatClient))).
-		WithActionAuthorizer(transport.NewFactoryPrincipalActionAuthorizer())
 	factoryAgentProfileService := factory.NewFactoryAgentProfileService(workspaceService)
 	factorySourceEvidenceService := factory.NewFactorySourceEvidenceService(workspaceService).WithDocumentParser(documentParser).WithDocumentOCR(documentOCR)
 	factoryBuilderService := factory.NewFactorySemanticBuilderService(workspaceService, snap, chatClient).
@@ -770,7 +765,6 @@ func main() {
 		FactoryDiff:        factoryDiffService,
 		FactoryMerge:       factoryMergeService,
 		FactoryFeedback:    factoryFeedbackService,
-		FactoryRuntimeRun:  factoryRuntimeRunService,
 		FactoryAgents:      factoryAgentProfileService,
 		FactoryEvidence:    factorySourceEvidenceService,
 		FactoryBuilder:     factoryBuilderService,

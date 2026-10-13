@@ -20,6 +20,33 @@ COGNITIVE_PKG = "dintal.io/harvest/cognitive"
 ARCHIVE_LEGACY_PKG = "dintal.io/harvest/old_argue"
 ARCHIVE_MODULE_PKG = "dintal.io/archive/old_argue"
 
+# The retired FDE runtime package (fde/runtime) was archived to old_argue. No
+# current source root may import it; the local Run / shadow / action-execution
+# closure is gone from the active tree.
+FDE_RUNTIME_PKG = "dintal.io/harvest/fde/runtime"
+
+# Retired FDE runtime frontend closure: the DTOs, callable API entry points and
+# the runtime-center route. Matched as exact identifiers only — never a bare
+# "runtime" substring, which would false-positive on unrelated runtime words.
+import re as _re  # noqa: E402
+
+_FDE_RETIRED_FRONTEND_IDENTS = (
+    "runFactoryWorkspaceRelease", "getFactoryWorkspaceRun",
+    "decideFactoryRuntimeAction", "executeFactoryRuntimeAction",
+    "listFactoryWorkspaceRuns", "listFactoryWorkspaceShadowRuns",
+    "runFactoryWorkspaceShadow", "runFactoryWorkspaceShadowBatch",
+    "listFactoryWorkspaceShadowBatches", "assessFactoryWorkspaceShadowBatch",
+    "FactoryRuntimeRunRecord", "FactoryRuntimeEvidence",
+    "FactoryRuntimeActionProposal", "FactoryRuntimeActionReceipt",
+    "FactoryRuntimeExecutionReceipt", "FactoryRuntimeRunEvent",
+    "FactoryShadowRunRecord", "FactoryShadowDifference", "FactoryShadowSample",
+    "FactoryShadowBatchRecord", "FactoryShadowBatchAssessment",
+    "CognitiveRuntimeCenter",
+)
+_FDE_RETIRED_FRONTEND_RE = _re.compile(
+    r"\b(" + "|".join(_FDE_RETIRED_FRONTEND_IDENTS) + r")\b"
+)
+
 _HEX = set("0123456789abcdefABCDEF")
 _OCTAL = set("01234567")
 
@@ -772,6 +799,30 @@ def check_layout(root: Path) -> list[str]:
                 if any(_matches(p, archived) for p in imports):
                     errors.append(f"imports archived old_argue package: {relpath}")
                     break
+
+            # The retired FDE runtime package (fde/runtime) is archived: the
+            # local Run / decision / execute / shadow / report closure must not
+            # be imported by any current source root.
+            if any(_matches(p, FDE_RUNTIME_PKG) for p in imports):
+                errors.append(f"imports retired fde/runtime package: {relpath}")
+
+    # Retired FDE runtime frontend closure: the DTOs, callable API entry points
+    # and the runtime-center route must not reappear in current web source.
+    # Matching is exact-identifier only, so unrelated runtime words are fine.
+    web_root = root / "web" / "src"
+    if web_root.exists():
+        for path in web_root.rglob("*"):
+            if not path.is_file():
+                continue
+            if path.suffix not in (".ts", ".vue", ".tsx"):
+                continue
+            text = path.read_text(encoding="utf-8")
+            match = _FDE_RETIRED_FRONTEND_RE.search(text)
+            if match:
+                errors.append(
+                    f"retired fde runtime frontend identifier "
+                    f"{match.group(0)!r} in {path.relative_to(root)}"
+                )
 
     # The archive module must stay outside every build/deploy configuration:
     # not a workspace/replace target in go.work, not covered by a pnpm-workspace

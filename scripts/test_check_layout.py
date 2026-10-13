@@ -255,6 +255,47 @@ class CheckLayoutRegressionTest(unittest.TestCase):
         }
         self.assertEqual(self.run_check(files), [])
 
+    def test_fde_runtime_import_rejected(self):
+        errors = self.run_check({"fde/factory/f.go": 'package f\nimport "dintal.io/harvest/fde/runtime"\n'})
+        self.assertTrue(any("fde/runtime" in e for e in errors), errors)
+
+    def test_fde_runtime_import_old_argue_archive_not_scanned(self):
+        # The archived fde/runtime files live under old_argue and are not scanned.
+        files = {
+            "old_argue/fde/runtime/run.go": 'package runtime\nimport "dintal.io/harvest/fde/runtime"\n',
+            "platform/transport/h.go": 'package t\n',
+        }
+        self.assertEqual(self.run_check(files), [])
+
+    def test_fde_retired_frontend_identifier_rejected(self):
+        errors = self.run_check({"web/src/fde/api/a.ts": "export function runFactoryWorkspaceRelease() {}\n"})
+        self.assertTrue(any("retired fde runtime" in e and "runFactoryWorkspaceRelease" in e for e in errors), errors)
+
+    def test_fde_retired_frontend_dto_rejected(self):
+        errors = self.run_check({"web/src/fde/api/a.ts": "export interface FactoryShadowRunRecord {}\n"})
+        self.assertTrue(any("retired fde runtime" in e and "FactoryShadowRunRecord" in e for e in errors), errors)
+
+    def test_fde_retired_route_identifier_rejected(self):
+        errors = self.run_check({"web/src/router/index.ts": "name: 'CognitiveRuntimeCenter'\n"})
+        self.assertTrue(any("retired fde runtime" in e and "CognitiveRuntimeCenter" in e for e in errors), errors)
+
+    def test_fde_retired_frontend_bare_runtime_word_not_false_positive(self):
+        # The word "runtime" alone (or a comment about it) is not a retired
+        # entry point; only the exact identifiers are banned.
+        files = {
+            "web/src/fde/api/a.ts": "// runtime is a generic concept\nexport const runtimeCheck = 1\n",
+            "platform/transport/h.go": "package t\n",
+        }
+        self.assertEqual(self.run_check(files), [])
+
+    def test_fde_retired_frontend_identifier_substring_not_false_positive(self):
+        # A longer identifier that merely contains the banned token is allowed.
+        files = {
+            "web/src/fde/api/a.ts": "export const runFactoryWorkspaceReleaseV2 = 1\n",
+            "platform/transport/h.go": "package t\n",
+        }
+        self.assertEqual(self.run_check(files), [])
+
     def test_go_work_referencing_archive_rejected(self):
         files = {
             "go.work": "go 1.25.0\nuse (\n\t./ontology\n\t./old_argue\n)\n",

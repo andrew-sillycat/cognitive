@@ -58,11 +58,6 @@ const routes: RouteRecordRaw[] = [
         component: () => import('@/fde/views/ValidationCenterView.vue')
       },
       {
-        path: 'runtime',
-        name: 'CognitiveRuntimeCenter',
-        redirect: (to) => ({ name: 'CognitiveFactoryWorkbench', query: to.query })
-      },
-      {
         path: 'enterprise-library',
         name: 'CognitiveEnterpriseOntologyLibrary',
         component: () => import('@/fde/views/EnterpriseOntologyLibraryView.vue')
