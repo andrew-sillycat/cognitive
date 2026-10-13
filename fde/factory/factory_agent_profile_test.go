@@ -1,14 +1,17 @@
-package cognitive
+package factory_test
 
 import (
 	"context"
 	"testing"
+
+	"dintal.io/harvest/fde/factory"
+	fderuntime "dintal.io/harvest/fde/runtime"
 )
 
 func TestFactoryAgentProfileUpsertListAndGet(t *testing.T) {
 	_, workspaces, workspaceID := newFactoryReleaseTestService(t)
-	service := NewFactoryAgentProfileService(workspaces)
-	profile, err := service.Upsert(context.Background(), workspaceID, FactoryAgentProfileRequest{
+	service := factory.NewFactoryAgentProfileService(workspaces)
+	profile, err := service.Upsert(context.Background(), workspaceID, factory.FactoryAgentProfileRequest{
 		Name: "合同评审 Agent", Status: "active", JourneyRefs: []string{"contract-review", "contract-review"},
 		AllowedActionIDs: []string{"review-action"}, RiskCeiling: "high", Model: "test-model",
 	})
@@ -33,19 +36,19 @@ func TestFactoryRuntimeRunPinsActiveAgentAndBlocksDisallowedActions(t *testing.T
 	if err := workspaces.PutCognition(context.Background(), workspaceID, "solution", "draft", "primitive_draft", `{"goal":"合同评审","revision":"rev-agent","candidates":[{"id":"contract-review","title":"合同评审","kind":"journey","source":"制度.md","state":"accepted"},{"id":"review-action","title":"提交人工复核","kind":"action","source":"制度.md","state":"accepted","payload":{"target_object_ref":"Contract"}},{"id":"pay-action","title":"发起付款","kind":"action","source":"制度.md","state":"accepted"},{"id":"notify-action","title":"通知客户","kind":"action","source":"制度.md","state":"accepted","payload":{"target_object_ref":"Customer"}}]}`); err != nil {
 		t.Fatal(err)
 	}
-	released, err := releaseService.Release(context.Background(), workspaceID, FactoryReleaseRequest{Environment: "staging"})
+	released, err := releaseService.Release(context.Background(), workspaceID, factory.FactoryReleaseRequest{Environment: "staging"})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, err := releaseService.Deploy(context.Background(), workspaceID, FactoryDeploymentRequest{ReleaseID: released.ReleaseID, Environment: "staging"}); err != nil {
+	if _, err := releaseService.Deploy(context.Background(), workspaceID, factory.FactoryDeploymentRequest{ReleaseID: released.ReleaseID, Environment: "staging"}); err != nil {
 		t.Fatal(err)
 	}
-	agents := NewFactoryAgentProfileService(workspaces)
-	profile, err := agents.Upsert(context.Background(), workspaceID, FactoryAgentProfileRequest{Name: "合同评审 Agent", Status: "active", AllowedActionIDs: []string{"review-action", "notify-action"}, ObjectScopes: []string{"Contract"}})
+	agents := factory.NewFactoryAgentProfileService(workspaces)
+	profile, err := agents.Upsert(context.Background(), workspaceID, factory.FactoryAgentProfileRequest{Name: "合同评审 Agent", Status: "active", AllowedActionIDs: []string{"review-action", "notify-action"}, ObjectScopes: []string{"Contract"}})
 	if err != nil {
 		t.Fatal(err)
 	}
-	run, err := NewFactoryRuntimeRunService(workspaces).Run(context.Background(), workspaceID, FactoryRuntimeRunRequest{ReleaseID: released.ReleaseID, Environment: "staging", AgentID: profile.ID})
+	run, err := fderuntime.NewFactoryRuntimeRunService(workspaces).Run(context.Background(), workspaceID, fderuntime.FactoryRuntimeRunRequest{ReleaseID: released.ReleaseID, Environment: "staging", AgentID: profile.ID})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -71,27 +74,27 @@ func TestFactoryRuntimeRechecksAgentScopeBeforeExternalExecution(t *testing.T) {
 	if err := workspaces.PutCognition(context.Background(), workspaceID, "solution", "draft", "primitive_draft", draft); err != nil {
 		t.Fatal(err)
 	}
-	released, err := releaseService.Release(context.Background(), workspaceID, FactoryReleaseRequest{Environment: "staging"})
+	released, err := releaseService.Release(context.Background(), workspaceID, factory.FactoryReleaseRequest{Environment: "staging"})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, err := releaseService.Deploy(context.Background(), workspaceID, FactoryDeploymentRequest{ReleaseID: released.ReleaseID, Environment: "staging"}); err != nil {
+	if _, err := releaseService.Deploy(context.Background(), workspaceID, factory.FactoryDeploymentRequest{ReleaseID: released.ReleaseID, Environment: "staging"}); err != nil {
 		t.Fatal(err)
 	}
-	agents := NewFactoryAgentProfileService(workspaces)
-	profile, err := agents.Upsert(context.Background(), workspaceID, FactoryAgentProfileRequest{Name: "范围 Agent", Status: "active", AllowedActionIDs: []string{"notify"}, ObjectScopes: []string{"Customer"}})
+	agents := factory.NewFactoryAgentProfileService(workspaces)
+	profile, err := agents.Upsert(context.Background(), workspaceID, factory.FactoryAgentProfileRequest{Name: "范围 Agent", Status: "active", AllowedActionIDs: []string{"notify"}, ObjectScopes: []string{"Customer"}})
 	if err != nil {
 		t.Fatal(err)
 	}
-	runs := NewFactoryRuntimeRunService(workspaces)
-	run, err := runs.Run(context.Background(), workspaceID, FactoryRuntimeRunRequest{ReleaseID: released.ReleaseID, Environment: "staging", AgentID: profile.ID})
+	runs := fderuntime.NewFactoryRuntimeRunService(workspaces)
+	run, err := runs.Run(context.Background(), workspaceID, fderuntime.FactoryRuntimeRunRequest{ReleaseID: released.ReleaseID, Environment: "staging", AgentID: profile.ID})
 	if err != nil || len(run.ActionProposals) != 1 {
 		t.Fatalf("run = %+v err=%v", run, err)
 	}
-	if _, err := runs.DecideAction(context.Background(), workspaceID, run.RunID, "notify", FactoryRuntimeActionDecisionRequest{Decision: "approve"}); err != nil {
+	if _, err := runs.DecideAction(context.Background(), workspaceID, run.RunID, "notify", fderuntime.FactoryRuntimeActionDecisionRequest{Decision: "approve"}); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := agents.Upsert(context.Background(), workspaceID, FactoryAgentProfileRequest{ID: profile.ID, Name: profile.Name, Status: "active", AllowedActionIDs: []string{"notify"}, ObjectScopes: []string{"Contract"}}); err != nil {
+	if _, err := agents.Upsert(context.Background(), workspaceID, factory.FactoryAgentProfileRequest{ID: profile.ID, Name: profile.Name, Status: "active", AllowedActionIDs: []string{"notify"}, ObjectScopes: []string{"Contract"}}); err != nil {
 		t.Fatal(err)
 	}
 	executor := &factoryTestBindingExecutor{}

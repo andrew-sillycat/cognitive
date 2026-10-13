@@ -1,4 +1,4 @@
-package cognitive
+package factory
 
 import (
 	"context"
@@ -9,9 +9,9 @@ import (
 	"dintal.io/harvest/foundry/pipeline"
 )
 
-type factoryEvidenceParserFunc func(context.Context, PipelineDocumentParseRequest) ([]pipeline.Row, error)
+type factoryEvidenceParserFunc func(context.Context, pipeline.DocumentParseRequest) ([]pipeline.Row, error)
 
-func (f factoryEvidenceParserFunc) ParseDocument(ctx context.Context, req PipelineDocumentParseRequest) ([]pipeline.Row, error) {
+func (f factoryEvidenceParserFunc) ParseDocument(ctx context.Context, req pipeline.DocumentParseRequest) ([]pipeline.Row, error) {
 	return f(ctx, req)
 }
 
@@ -55,7 +55,7 @@ func TestFactorySourceEvidenceExtractTextCreatesStableLineAnchors(t *testing.T) 
 
 func TestFactorySourceEvidenceParseDocumentPersistsParserCoordinates(t *testing.T) {
 	_, workspaces, workspaceID := newFactoryReleaseTestService(t)
-	service := NewFactorySourceEvidenceService(workspaces).WithDocumentParser(factoryEvidenceParserFunc(func(_ context.Context, req PipelineDocumentParseRequest) ([]pipeline.Row, error) {
+	service := NewFactorySourceEvidenceService(workspaces).WithDocumentParser(factoryEvidenceParserFunc(func(_ context.Context, req pipeline.DocumentParseRequest) ([]pipeline.Row, error) {
 		if req.SourcePath != "briefing.pptx" || req.DocumentDigest != "sha256:brief" {
 			t.Fatalf("parser request lost source binding: %#v", req)
 		}
@@ -77,7 +77,7 @@ func TestFactorySourceEvidenceParseDocumentRunsOCRForScannedBlocks(t *testing.T)
 	_, workspaces, workspaceID := newFactoryReleaseTestService(t)
 	ocrCalled := false
 	service := NewFactorySourceEvidenceService(workspaces).
-		WithDocumentParser(factoryEvidenceParserFunc(func(_ context.Context, _ PipelineDocumentParseRequest) ([]pipeline.Row, error) {
+		WithDocumentParser(factoryEvidenceParserFunc(func(_ context.Context, _ pipeline.DocumentParseRequest) ([]pipeline.Row, error) {
 			return []pipeline.Row{{"text": "", "_source_page": 4, "_source_block": 2, "_ocr_required": true, "_ocr_image_base64": "cG5n"}}, nil
 		})).
 		WithDocumentOCR(factoryEvidenceOCRFunc(func(_ context.Context, blocks []pipeline.Row, config map[string]any) ([]pipeline.Row, error) {
@@ -98,7 +98,7 @@ func TestFactorySourceEvidenceParseDocumentRunsOCRForScannedBlocks(t *testing.T)
 
 func TestFactorySourceEvidenceRejectsScannedBlocksWithoutOCR(t *testing.T) {
 	_, workspaces, workspaceID := newFactoryReleaseTestService(t)
-	service := NewFactorySourceEvidenceService(workspaces).WithDocumentParser(factoryEvidenceParserFunc(func(_ context.Context, _ PipelineDocumentParseRequest) ([]pipeline.Row, error) {
+	service := NewFactorySourceEvidenceService(workspaces).WithDocumentParser(factoryEvidenceParserFunc(func(_ context.Context, _ pipeline.DocumentParseRequest) ([]pipeline.Row, error) {
 		return []pipeline.Row{{"text": "", "_ocr_required": true}}, nil
 	}))
 	_, err := service.ParseDocument(context.Background(), workspaceID, FactorySourceEvidenceParseRequest{SourceRef: "scan.pdf", MediaType: "pdf", ContentBase64: base64.StdEncoding.EncodeToString([]byte("pdf"))})

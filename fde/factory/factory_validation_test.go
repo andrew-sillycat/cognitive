@@ -1,12 +1,14 @@
-package cognitive
+package factory
 
 import (
 	"context"
 	"strings"
 	"testing"
 
+	aiplogic "dintal.io/harvest/aip/logic"
 	datasupplydomain "dintal.io/harvest/foundry/datasupply/domain"
 	datasupplyinfra "dintal.io/harvest/foundry/datasupply/infrastructure"
+	"dintal.io/harvest/foundry/snapshot"
 	"dintal.io/ontology/schema"
 )
 
@@ -50,7 +52,7 @@ func TestFactoryValidationRejectsRelationWithUnknownEndpoint(t *testing.T) {
 	if err := workspaces.PutCognition(context.Background(), workspaceID, "solution", "draft", "primitive_draft", `{"goal":"关系闭包","candidates":[{"id":"contract","title":"合同","kind":"object","source":"制度.md","state":"accepted"},{"id":"contract_supplier","title":"合同属于供应商","kind":"relation","source":"制度.md","state":"accepted","payload":{"source_ref":"contract","target_ref":"supplier"}}]}`); err != nil {
 		t.Fatal(err)
 	}
-	result, err := NewFactoryValidationService(workspaces, nil).WithSnapshot(StaticSnapshot{Model: &schema.OntologyModel{EntityTypes: map[string]schema.EntityTypeDef{"customer": {}}}}).Validate(context.Background(), workspaceID, FactoryValidationRequest{})
+	result, err := NewFactoryValidationService(workspaces, nil).WithSnapshot(snapshot.Static{Model: &schema.OntologyModel{EntityTypes: map[string]schema.EntityTypeDef{"customer": {}}}}).Validate(context.Background(), workspaceID, FactoryValidationRequest{})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -64,7 +66,7 @@ func TestFactoryValidationAllowsRelationToActiveEnterpriseObject(t *testing.T) {
 	if err := workspaces.PutCognition(context.Background(), workspaceID, "solution", "draft", "primitive_draft", `{"goal":"关系闭包","candidates":[{"id":"contract","title":"合同","kind":"object","source":"制度.md","state":"accepted"},{"id":"contract_supplier","title":"合同属于供应商","kind":"relation","source":"制度.md","state":"accepted","payload":{"source_ref":"contract","target_ref":"supplier"}}]}`); err != nil {
 		t.Fatal(err)
 	}
-	result, err := NewFactoryValidationService(workspaces, nil).WithSnapshot(StaticSnapshot{Model: &schema.OntologyModel{EntityTypes: map[string]schema.EntityTypeDef{"supplier": {}}}}).Validate(context.Background(), workspaceID, FactoryValidationRequest{})
+	result, err := NewFactoryValidationService(workspaces, nil).WithSnapshot(snapshot.Static{Model: &schema.OntologyModel{EntityTypes: map[string]schema.EntityTypeDef{"supplier": {}}}}).Validate(context.Background(), workspaceID, FactoryValidationRequest{})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -115,7 +117,7 @@ func TestFactoryValidationEvaluatesManualCases(t *testing.T) {
 	if err := workspaces.PutCognition(context.Background(), workspaceID, "solution", "draft", "primitive_draft", `{"goal":"规则评测","candidates":[{"id":"period-growth-delta","title":"增长差额","kind":"logic","source":"指标定义.md","state":"accepted"}]}`); err != nil {
 		t.Fatal(err)
 	}
-	dryRun := NewLogicDryRunService(StaticSnapshot{Model: loadEconomicRuleShelfModel(t)}, nil)
+	dryRun := aiplogic.NewLogicDryRunService(snapshot.Static{Model: loadEconomicRuleShelfModel(t)}, nil)
 	result, err := NewFactoryValidationService(workspaces, nil).WithLogicDryRun(dryRun).Validate(context.Background(), workspaceID, FactoryValidationRequest{
 		Mode:  "eval",
 		Cases: []FactoryValidationCase{{ID: "growth-1", Facts: map[string]string{"current_growth_rate": "10.5", "baseline_growth_rate": "7.0"}, ExpectedStatus: map[string]string{"period-growth-delta": "matched"}}},
@@ -162,7 +164,7 @@ func TestFactoryValidationDatasetRowsBecomeWildcardCases(t *testing.T) {
 	if err := repo.Save(context.Background(), dataset); err != nil {
 		t.Fatal(err)
 	}
-	cases, err := factoryValidationCasesFromDataset(context.Background(), repo, "ds-1")
+	cases, err := ValidationCasesFromDataset(context.Background(), repo, "ds-1")
 	if err != nil {
 		t.Fatal(err)
 	}

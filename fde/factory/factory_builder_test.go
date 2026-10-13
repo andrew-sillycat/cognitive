@@ -1,4 +1,4 @@
-package cognitive
+package factory
 
 import (
 	"context"
@@ -8,6 +8,7 @@ import (
 	"testing"
 	"time"
 
+	fdeworkspace "dintal.io/harvest/fde/workspace"
 	datasupplydomain "dintal.io/harvest/foundry/datasupply/domain"
 	datasupplyinfra "dintal.io/harvest/foundry/datasupply/infrastructure"
 	"dintal.io/ontology/store/workspace"
@@ -52,7 +53,7 @@ func newFactoryBuilderTestService(t *testing.T, chat FactorySemanticBuilderChat)
 	if err := store.Migrate(context.Background()); err != nil {
 		t.Fatal(err)
 	}
-	workspaces := NewWorkspaceService(store)
+	workspaces := fdeworkspace.NewWorkspaceService(store)
 	ws, err := workspaces.Create(context.Background(), "候选构建测试", "")
 	if err != nil {
 		t.Fatal(err)

@@ -1,4 +1,4 @@
-package cognitive
+package factory
 
 import (
 	"context"
@@ -8,6 +8,7 @@ import (
 	"path/filepath"
 	"testing"
 
+	fdeworkspace "dintal.io/harvest/fde/workspace"
 	"dintal.io/ontology/store/workspace"
 	_ "modernc.org/sqlite"
 )
@@ -38,7 +39,7 @@ func TestFactoryPackImportProjectsCandidatesIntoDraft(t *testing.T) {
 	if err := store.Migrate(context.Background()); err != nil {
 		t.Fatal(err)
 	}
-	workspaces := NewWorkspaceService(store)
+	workspaces := fdeworkspace.NewWorkspaceService(store)
 	ws, err := workspaces.Create(context.Background(), "样例工程", "")
 	if err != nil {
 		t.Fatal(err)
