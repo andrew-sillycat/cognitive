@@ -1,4 +1,4 @@
-package cognitive
+package catalog
 
 import (
 	"context"
@@ -6,16 +6,18 @@ import (
 	"testing"
 	"time"
 
+	"dintal.io/harvest/foundry/datasupply"
+	"dintal.io/harvest/foundry/snapshot"
 	"dintal.io/ontology/schema"
 )
 
 func TestBusinessResourceCatalogMergesRealRegistriesByResourceRef(t *testing.T) {
 	updated := time.Date(2026, 7, 21, 9, 30, 0, 0, time.UTC)
-	data := NewEmptyMemDataSupplyStore()
-	if err := data.Create(context.Background(), &DataSourceRecord{
+	data := datasupply.NewEmptyMemDataSupplyStore()
+	if err := data.Create(context.Background(), &datasupply.DataSourceRecord{
 		ID: "orders", Name: "订单库", Category: "db", Type: "PostgreSQL", Level: "read",
 		Status: "ok", ConnectorRef: "connector.orders", Connection: map[string]any{"host": "orders.internal", "port": 5432},
-		Objects: []DataSourceObject{{Name: "orders", Fields: []DataSourceObjField{{Name: "id"}, {Name: "amount"}}}}, UpdatedAt: updated,
+		Objects: []datasupply.DataSourceObject{{Name: "orders", Fields: []datasupply.DataSourceObjField{{Name: "id"}, {Name: "amount"}}}}, UpdatedAt: updated,
 	}); err != nil {
 		t.Fatal(err)
 	}
@@ -32,7 +34,7 @@ func TestBusinessResourceCatalogMergesRealRegistriesByResourceRef(t *testing.T) 
 		ImplementationRef: "skill://risk@1", LifecycleStage: schema.BusinessResourceStageSupply,
 	})
 
-	service := NewBusinessResourceService(data, StaticSnapshot{Model: model}, runtime)
+	service := NewBusinessResourceService(data, snapshot.Static{Model: model}, runtime)
 	response, err := service.List(context.Background(), BusinessResourceListRequest{})
 	if err != nil {
 		t.Fatalf("list resources: %v", err)
@@ -61,7 +63,7 @@ func TestBusinessResourceCatalogFiltersWithoutChangingTypeCounts(t *testing.T) {
 	runtime := NewRuntimeBusinessResourceRegistry()
 	runtime.Upsert(RuntimeBusinessResource{ID: "api", Name: "Catalog API", Type: "api", ResourceRef: "api://catalog@1", Status: BusinessResourceReady})
 	runtime.Upsert(RuntimeBusinessResource{ID: "tool", Name: "Search Tool", Type: "tool", ResourceRef: "tool://search@1", Status: BusinessResourceUnavailable})
-	service := NewBusinessResourceService(nil, StaticSnapshot{Model: &schema.OntologyModel{}}, runtime)
+	service := NewBusinessResourceService(nil, snapshot.Static{Model: &schema.OntologyModel{}}, runtime)
 
 	response, err := service.List(context.Background(), BusinessResourceListRequest{Type: "tool", Status: BusinessResourceUnavailable, Query: "search"})
 	if err != nil {

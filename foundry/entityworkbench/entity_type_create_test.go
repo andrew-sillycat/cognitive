@@ -1,9 +1,10 @@
-package cognitive
+package entityworkbench
 
 import (
 	"context"
 	"testing"
 
+	"dintal.io/harvest/foundry/snapshot"
 	"dintal.io/ontology/schema"
 )
 
@@ -18,7 +19,7 @@ func (s *captureEntityTypeProposalStore) CreateProposal(_ context.Context, propo
 
 func TestCreateEntityTypeAcceptsObjectShellWithoutSourceBinding(t *testing.T) {
 	service := NewEntityWorkbenchService(
-		StaticSnapshot{Model: &schema.OntologyModel{Version: "r1", Domain: "operations", EntityTypes: map[string]schema.EntityTypeDef{}}},
+		snapshot.Static{Model: &schema.OntologyModel{Version: "r1", Domain: "operations", EntityTypes: map[string]schema.EntityTypeDef{}}},
 		nil, nil, nil, nil,
 	)
 	service.SetEntityTypeProposalStore(NewMemEntityTypeProposalStore())
@@ -52,7 +53,7 @@ func TestCreateEntityTypeAcceptsObjectShellWithoutSourceBinding(t *testing.T) {
 
 func TestCreateEntityTypeKeepsLegacySourceBindingGate(t *testing.T) {
 	service := NewEntityWorkbenchService(
-		StaticSnapshot{Model: &schema.OntologyModel{Version: "r1", Domain: "operations", EntityTypes: map[string]schema.EntityTypeDef{}}},
+		snapshot.Static{Model: &schema.OntologyModel{Version: "r1", Domain: "operations", EntityTypes: map[string]schema.EntityTypeDef{}}},
 		nil, nil, nil, nil,
 	)
 	service.SetEntityTypeProposalStore(NewMemEntityTypeProposalStore())
@@ -71,7 +72,7 @@ func TestCreateEntityTypeKeepsLegacySourceBindingGate(t *testing.T) {
 
 func TestCreateEntityTypePreservesObjectAndIdentitySynonyms(t *testing.T) {
 	service := NewEntityWorkbenchService(
-		StaticSnapshot{Model: &schema.OntologyModel{Version: "r1", Domain: "operations", EntityTypes: map[string]schema.EntityTypeDef{}}},
+		snapshot.Static{Model: &schema.OntologyModel{Version: "r1", Domain: "operations", EntityTypes: map[string]schema.EntityTypeDef{}}},
 		nil, nil, nil, nil,
 	)
 	store := &captureEntityTypeProposalStore{}

@@ -1,4 +1,4 @@
-package cognitive
+package datasupply
 
 import (
 	"context"

@@ -1,9 +1,10 @@
-package cognitive
+package datasupply
 
 import (
 	"context"
 	"testing"
 
+	"dintal.io/harvest/foundry/snapshot"
 	"dintal.io/ontology/schema"
 )
 
@@ -30,7 +31,7 @@ func coverageTestModel() *schema.OntologyModel {
 
 func newCoverageSvc() (*SourceSupplyService, *memMappingStore) {
 	store := newMemStore()
-	svc := NewSourceSupplyService(StaticSnapshot{Model: coverageTestModel()}, store)
+	svc := NewSourceSupplyService(snapshot.Static{Model: coverageTestModel()}, store)
 	return svc, store
 }
 

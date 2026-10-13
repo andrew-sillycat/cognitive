@@ -1,14 +1,15 @@
-package cognitive
+package datasupply
 
 import (
 	"context"
 	"testing"
 
+	"dintal.io/harvest/foundry/snapshot"
 	"dintal.io/ontology/schema"
 )
 
 // memMappingStore 内存实现，验证 MappingService 的校验门 + CRUD 编排，不碰 DB。
-// 与 foundry/governance/governance_projection_test.go 中的副本同源，改动需同步。
+// 与 cognitive/mapping_fixture_test.go、foundry/governance/governance_projection_test.go 中的副本同源，改动需同步。
 type memMappingStore struct {
 	data   map[string]map[string]*schema.SourceMappingDef // entityType -> key -> binding
 	audits []string
@@ -66,7 +67,7 @@ func mappingTestModel() *schema.OntologyModel {
 
 func newMappingSvc() (*MappingService, *memMappingStore) {
 	store := newMemStore()
-	svc := NewMappingService(StaticSnapshot{Model: mappingTestModel()}, store, "1.0")
+	svc := NewMappingService(snapshot.Static{Model: mappingTestModel()}, store, "1.0")
 	return svc, store
 }
 
