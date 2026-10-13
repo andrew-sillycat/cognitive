@@ -1,4 +1,4 @@
-package cognitive
+package snapshot
 
 import (
 	"testing"

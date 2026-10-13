@@ -2,9 +2,9 @@ package capability
 
 import "dintal.io/ontology/schema"
 
-// These minimal fixtures are copied from cognitive/logic_test_compat_test.go
-// for the migrated capability tests. The originals remain in cognitive because
-// patch_cognition_test.go still uses mockLogicSnapshot; no production API is added.
+// These minimal fixtures were migrated from cognitive/logic_test_compat_test.go
+// for the capability tests. The original helper file was removed after its
+// remaining cognitive consumers migrated; no production API is added.
 type mockLogicSnapshot struct {
 	model *schema.OntologyModel
 }

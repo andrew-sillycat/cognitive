@@ -9,6 +9,7 @@ import (
 
 // 与 foundry/businessmap/skeleton_test.go 的测试 fixture 同源，迁自 cognitive/skeleton_test.go。
 // 仅为包内测试保留/复制；模型、快照和 OAG 行为的改动需同步，不扩大生产 API。
+// 模型、快照同时与 platform/capability/migration_fixture_test.go 同源；原 cognitive helper 已移除。
 // 测试用 ontology — 三个 EntityType 各占一个 cognitive_domain，
 // 一条关系，一条规则，足以覆盖 list / detail / overview 三条路径。
 func newTestModel() *schema.OntologyModel {

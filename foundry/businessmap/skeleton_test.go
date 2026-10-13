@@ -12,7 +12,8 @@ import (
 	"dintal.io/ontology/schema"
 )
 
-// 这些 helper 与 cognitive、foundry/instances、internal/integration 的 skeleton_fixture_test.go 同源；改动需同步。
+// 这些 helper 的模型和快照与 foundry/instances、internal/integration 的 skeleton_fixture_test.go
+// 及 platform/capability/migration_fixture_test.go 同源；改动需同步。
 // 测试用 ontology — 三个 EntityType 各占一个 cognitive_domain，
 // 一条关系，一条规则，足以覆盖 list / detail / overview 三条路径。
 func newTestModel() *schema.OntologyModel {

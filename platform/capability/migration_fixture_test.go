@@ -1,13 +1,10 @@
-package cognitive
+package capability
 
 import "dintal.io/ontology/schema"
 
-// 与 foundry/businessmap/skeleton_test.go 的测试 fixture 同源，迁自 cognitive/skeleton_test.go。
-// 仅为包内测试保留/复制；模型、快照和 OAG 行为的改动需同步，不扩大生产 API。
-// 剩余消费者：ingest_service_test.go（staticSnapshot），
-// platform_capability_test.go（staticSnapshot、newTestModel）；无剩余 fakeOAG 消费者，故不保留。
-// 测试用 ontology — 三个 EntityType 各占一个 cognitive_domain，
-// 一条关系，一条规则，足以覆盖 list / detail / overview 三条路径。
+// 模型和快照迁自 cognitive/skeleton_fixture_test.go；仅为包内测试保留。
+// 与 foundry/businessmap、foundry/instances、internal/integration 的模型和快照 fixture 同源；改动需同步。
+// containsString 保持原 cognitive/business_map_compat.go 的行为，不扩大生产 API。
 func newTestModel() *schema.OntologyModel {
 	return &schema.OntologyModel{
 		Version: "1.0",
@@ -56,3 +53,12 @@ func newTestModel() *schema.OntologyModel {
 type staticSnapshot struct{ model *schema.OntologyModel }
 
 func (s staticSnapshot) CurrentModel() *schema.OntologyModel { return s.model }
+
+func containsString(items []string, target string) bool {
+	for _, item := range items {
+		if item == target {
+			return true
+		}
+	}
+	return false
+}
