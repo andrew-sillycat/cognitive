@@ -1,4 +1,4 @@
-package cognitive
+package factingestion
 
 import (
 	"context"
@@ -8,6 +8,8 @@ import (
 	"testing"
 	"time"
 
+	"dintal.io/harvest/foundry/entityworkbench"
+	foundrysnapshot "dintal.io/harvest/foundry/snapshot"
 	"dintal.io/ontology/schema"
 )
 
@@ -23,8 +25,8 @@ func ingestTestModel() *schema.OntologyModel {
 
 func newIngestSvc(t *testing.T, inboxDir string) *IngestService {
 	t.Helper()
-	snap := staticSnapshot{model: ingestTestModel()}
-	return NewIngestService(snap, NewMemIngestTaskStore(), NewMemProposalStore(), inboxDir)
+	snap := foundrysnapshot.Static{Model: ingestTestModel()}
+	return NewIngestService(snap, NewMemIngestTaskStore(), entityworkbench.NewMemProposalStore(), inboxDir)
 }
 
 func TestIngestListInboxFiles(t *testing.T) {
@@ -121,7 +123,7 @@ func TestIngestCreateTaskDesignOnlyWaitsForPublishedPipeline(t *testing.T) {
 		t.Fatal(err)
 	}
 	tasks := NewMemIngestTaskStore()
-	svc := NewIngestService(StaticSnapshot{Model: &schema.OntologyModel{
+	svc := NewIngestService(foundrysnapshot.Static{Model: &schema.OntologyModel{
 		Version: "0.2.0", EntityTypes: map[string]schema.EntityTypeDef{"Organization": {}},
 	}}, tasks, nil, dir)
 	task, err := svc.CreateTask(ctx, IngestCreateTaskRequest{
@@ -153,7 +155,7 @@ func TestIngestCreateTaskDesignOnlyWaitsForPublishedPipeline(t *testing.T) {
 }
 
 func TestIngestCreateTaskRejectsUnknownOrAmbiguousOntologyTarget(t *testing.T) {
-	svc := NewIngestService(StaticSnapshot{Model: &schema.OntologyModel{
+	svc := NewIngestService(foundrysnapshot.Static{Model: &schema.OntologyModel{
 		EntityTypes: map[string]schema.EntityTypeDef{"Organization": {}},
 		Relations:   []schema.RelationDef{{Type: "responsible_for"}},
 	}}, NewMemIngestTaskStore(), nil, "")

@@ -1,4 +1,4 @@
-package cognitive
+package factingestion
 
 import (
 	"context"
@@ -6,6 +6,7 @@ import (
 	"path/filepath"
 	"testing"
 
+	"dintal.io/harvest/foundry/pipeline"
 	_ "modernc.org/sqlite"
 )
 
@@ -16,7 +17,7 @@ func TestSQLIngestTaskStore_PersistsFullTaskAndIsolatesTenant(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	store, err := NewSQLIngestTaskStore(ctx, db, PipelineStoreSQLite)
+	store, err := NewSQLIngestTaskStore(ctx, db, pipeline.PipelineStoreSQLite)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -45,7 +46,7 @@ func TestSQLIngestTaskStore_PersistsFullTaskAndIsolatesTenant(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer reopenedDB.Close()
-	reopened, err := NewSQLIngestTaskStore(ctx, reopenedDB, PipelineStoreSQLite)
+	reopened, err := NewSQLIngestTaskStore(ctx, reopenedDB, pipeline.PipelineStoreSQLite)
 	if err != nil {
 		t.Fatal(err)
 	}

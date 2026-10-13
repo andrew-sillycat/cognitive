@@ -1,4 +1,4 @@
-package cognitive
+package factingestion
 
 import (
 	"context"
@@ -8,7 +8,9 @@ import (
 	"testing"
 	"time"
 
+	foundrygateway "dintal.io/harvest/foundry/gateway"
 	"dintal.io/harvest/foundry/pipeline"
+	foundrysnapshot "dintal.io/harvest/foundry/snapshot"
 	"dintal.io/ontology/schema"
 )
 
@@ -22,12 +24,12 @@ func TestPipelineBackfill_CreateSortsMaterializesAndIsTenantScoped(t *testing.T)
 			t.Fatal(err)
 		}
 	}
-	snapshot := NewLiveSnapshot(backfillTestModel())
+	snapshot := foundrysnapshot.NewLive(backfillTestModel())
 	tasks := NewMemIngestTaskStore()
 	svc := NewIngestService(snapshot, tasks, nil, "")
-	created, err := svc.CreatePipelineBackfill(ctx, CreatePipelineBackfillRequest{
+	created, err := svc.CreatePipelineBackfill(ctx, pipeline.CreatePipelineBackfillRequest{
 		Name: "2025 月度回填",
-		Sources: []PipelineBackfillSourceInput{
+		Sources: []pipeline.PipelineBackfillSourceInput{
 			{PeriodCode: "2025-M02-YTD", SourcePath: source02},
 			{PeriodCode: "2025-M01-YTD", SourcePath: source01},
 		},
@@ -36,14 +38,14 @@ func TestPipelineBackfill_CreateSortsMaterializesAndIsTenantScoped(t *testing.T)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if created.Status != PipelineBackfillPipelineDesign || created.NextAction != "sample_and_publish" || len(created.Items) != 2 {
+	if created.Status != pipeline.PipelineBackfillPipelineDesign || created.NextAction != "sample_and_publish" || len(created.Items) != 2 {
 		t.Fatalf("unexpected created backfill: %#v", created)
 	}
 	if created.Items[0].PeriodCode != "2025-M01-YTD" || created.Items[0].Sequence != 1 || created.Items[1].PeriodCode != "2025-M02-YTD" {
 		t.Fatalf("period order is not deterministic: %#v", created.Items)
 	}
 	for _, item := range created.Items {
-		if item.TaskID == "" || item.State != PipelineBackfillPipelineDesign || item.NextAction != "sample_and_publish" {
+		if item.TaskID == "" || item.State != pipeline.PipelineBackfillPipelineDesign || item.NextAction != "sample_and_publish" {
 			t.Fatalf("backfill item was not materialized into a design task: %#v", item)
 		}
 		definition, err := svc.GetPipelineDefinition(ctx, item.TaskID)
@@ -59,8 +61,8 @@ func TestPipelineBackfill_CreateSortsMaterializesAndIsTenantScoped(t *testing.T)
 		t.Fatal("cross-tenant backfill lookup must not disclose existence")
 	}
 
-	_, err = svc.CreatePipelineBackfill(ctx, CreatePipelineBackfillRequest{
-		Name: "重复期间", TargetTypes: []string{"Fact"}, Sources: []PipelineBackfillSourceInput{
+	_, err = svc.CreatePipelineBackfill(ctx, pipeline.CreatePipelineBackfillRequest{
+		Name: "重复期间", TargetTypes: []string{"Fact"}, Sources: []pipeline.PipelineBackfillSourceInput{
 			{PeriodCode: "2025-M01-YTD", SourcePath: source01},
 			{PeriodCode: "2025-M01-YTD", SourcePath: source02},
 		},
@@ -73,9 +75,9 @@ func TestPipelineBackfill_CreateSortsMaterializesAndIsTenantScoped(t *testing.T)
 	if err := os.WriteFile(emptySource, nil, 0o600); err != nil {
 		t.Fatal(err)
 	}
-	_, err = svc.CreatePipelineBackfill(ctx, CreatePipelineBackfillRequest{
+	_, err = svc.CreatePipelineBackfill(ctx, pipeline.CreatePipelineBackfillRequest{
 		Name: "空文件", TargetTypes: []string{"Fact"},
-		Sources: []PipelineBackfillSourceInput{{PeriodCode: "2025-M03-YTD", SourcePath: emptySource}},
+		Sources: []pipeline.PipelineBackfillSourceInput{{PeriodCode: "2025-M03-YTD", SourcePath: emptySource}},
 	}, "fde", "tenant-a")
 	if !errors.As(err, &requestErr) {
 		t.Fatalf("empty backfill source must be rejected before task materialization, got %v", err)
@@ -85,20 +87,20 @@ func TestPipelineBackfill_CreateSortsMaterializesAndIsTenantScoped(t *testing.T)
 func TestPipelineBackfill_ProjectsChildRunsAndAdvancesChronologically(t *testing.T) {
 	ctx := context.Background()
 	dir := t.TempDir()
-	sources := make([]PipelineBackfillSourceInput, 2)
+	sources := make([]pipeline.PipelineBackfillSourceInput, 2)
 	for index, period := range []string{"2025-M01-YTD", "2025-M02-YTD"} {
 		path := filepath.Join(dir, period+".txt")
 		if err := os.WriteFile(path, []byte(period), 0o600); err != nil {
 			t.Fatal(err)
 		}
-		sources[index] = PipelineBackfillSourceInput{PeriodCode: period, SourcePath: path}
+		sources[index] = pipeline.PipelineBackfillSourceInput{PeriodCode: period, SourcePath: path}
 	}
-	versionStore := NewMemPipelineVersionStore()
-	runStore := NewMemPipelineProductionRunStore()
-	svc := NewIngestService(NewLiveSnapshot(backfillTestModel()), NewMemIngestTaskStore(), nil, "").
+	versionStore := pipeline.NewMemPipelineVersionStore()
+	runStore := pipeline.NewMemPipelineProductionRunStore()
+	svc := NewIngestService(foundrysnapshot.NewLive(backfillTestModel()), NewMemIngestTaskStore(), nil, "").
 		WithPipelineVersionStore(versionStore).
 		WithPipelineProductionRunStore(runStore)
-	created, err := svc.CreatePipelineBackfill(ctx, CreatePipelineBackfillRequest{Name: "顺序回填", Sources: sources, TargetTypes: []string{"Fact"}}, "fde", "tenant-a")
+	created, err := svc.CreatePipelineBackfill(ctx, pipeline.CreatePipelineBackfillRequest{Name: "顺序回填", Sources: sources, TargetTypes: []string{"Fact"}}, "fde", "tenant-a")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -107,18 +109,18 @@ func TestPipelineBackfill_ProjectsChildRunsAndAdvancesChronologically(t *testing
 	if err != nil {
 		t.Fatal(err)
 	}
-	if err := versionStore.CreateVersion(ctx, PipelineVersion{
+	if err := versionStore.CreateVersion(ctx, pipeline.PipelineVersion{
 		ID: "pipeline://test/first", TaskID: first.TaskID, Revision: 1,
 		Definition: *firstDefinition, Digest: "sha256:first", PublishedAt: time.Now().UTC().Format(time.RFC3339),
 	}); err != nil {
 		t.Fatal(err)
 	}
 	projected, err := svc.GetPipelineBackfill(ctx, created.ID, "tenant-a")
-	if err != nil || projected.Status != PipelineBackfillReady || projected.Items[0].State != PipelineBackfillReady || projected.Items[1].State != PipelineBackfillPipelineDesign {
+	if err != nil || projected.Status != pipeline.PipelineBackfillReady || projected.Items[0].State != pipeline.PipelineBackfillReady || projected.Items[1].State != pipeline.PipelineBackfillPipelineDesign {
 		t.Fatalf("first published period should be the only ready item: %#v err=%v", projected, err)
 	}
 
-	run := PipelineProductionRun{
+	run := pipeline.PipelineProductionRun{
 		ID: "run-first", TaskID: first.TaskID, TenantID: "tenant-a", Revision: 1,
 		Status:    pipeline.ProductionRunAwaitingWriteGrant,
 		Result:    pipeline.ProductionRunResult{Status: pipeline.ProductionRunAwaitingWriteGrant},
@@ -128,7 +130,7 @@ func TestPipelineBackfill_ProjectsChildRunsAndAdvancesChronologically(t *testing
 		t.Fatal(err)
 	}
 	projected, err = svc.AdvancePipelineBackfill(ctx, created.ID, "fde", "tenant-a")
-	if err != nil || projected.Status != PipelineBackfillAwaitingReview || projected.Items[0].NextAction != "review_and_approve" {
+	if err != nil || projected.Status != pipeline.PipelineBackfillAwaitingReview || projected.Items[0].NextAction != "review_and_approve" {
 		t.Fatalf("advance must preserve the current human gate: %#v err=%v", projected, err)
 	}
 	runs, _ := runStore.ListProductionRuns(ctx, first.TaskID)
@@ -143,7 +145,7 @@ func TestPipelineBackfill_ProjectsChildRunsAndAdvancesChronologically(t *testing
 		t.Fatal(err)
 	}
 	projected, err = svc.GetPipelineBackfill(ctx, created.ID, "tenant-a")
-	if err != nil || projected.Items[0].State != PipelineBackfillCompleted || projected.Items[1].State != PipelineBackfillPipelineDesign || projected.NextAction != "sample_and_publish" {
+	if err != nil || projected.Items[0].State != pipeline.PipelineBackfillCompleted || projected.Items[1].State != pipeline.PipelineBackfillPipelineDesign || projected.NextAction != "sample_and_publish" {
 		t.Fatalf("completed period must reveal the next design checkpoint: %#v err=%v", projected, err)
 	}
 }
@@ -151,30 +153,30 @@ func TestPipelineBackfill_ProjectsChildRunsAndAdvancesChronologically(t *testing
 func TestPipelineBackfill_EndToEndSerializesTwoPublishedPeriodRuns(t *testing.T) {
 	ctx := context.Background()
 	dir := t.TempDir()
-	sources := make([]PipelineBackfillSourceInput, 2)
+	sources := make([]pipeline.PipelineBackfillSourceInput, 2)
 	for index, period := range []string{"2025-M01-YTD", "2025-M02-YTD"} {
 		path := filepath.Join(dir, period+".csv")
 		content := "code,name\n" + period + "," + period + "事实\n"
 		if err := os.WriteFile(path, []byte(content), 0o600); err != nil {
 			t.Fatal(err)
 		}
-		sources[index] = PipelineBackfillSourceInput{PeriodCode: period, SourcePath: path}
+		sources[index] = pipeline.PipelineBackfillSourceInput{PeriodCode: period, SourcePath: path}
 	}
-	snapshot := NewLiveSnapshot(backfillTestModel())
+	snapshot := foundrysnapshot.NewLive(backfillTestModel())
 	tasks := NewMemIngestTaskStore()
-	artifactStore, err := NewFilePipelineRowArtifactStore(filepath.Join(dir, "artifacts"))
+	artifactStore, err := pipeline.NewFilePipelineRowArtifactStore(filepath.Join(dir, "artifacts"))
 	if err != nil {
 		t.Fatal(err)
 	}
 	gatewayStore := newPipelineRuntimeGatewayStore()
-	runtimeAdapters, err := NewStructuredPipelineRuntimeAdapters(artifactStore, tasks, snapshot, NewObjectGateway(snapshot, gatewayStore), 100)
+	runtimeAdapters, err := pipeline.NewStructuredPipelineRuntimeAdapters(artifactStore, PipelineSourceTaskStore(tasks), snapshot, foundrygateway.NewObjectGateway(snapshot, gatewayStore), 100)
 	if err != nil {
 		t.Fatal(err)
 	}
 	svc := NewIngestService(snapshot, tasks, nil, "").
 		WithPipelineRuntimeAdapters(runtimeAdapters).
 		WithPipelineArtifactStore(artifactStore)
-	backfill, err := svc.CreatePipelineBackfill(ctx, CreatePipelineBackfillRequest{Name: "双期运行", Sources: sources, TargetTypes: []string{"Fact"}}, "fde", "tenant-a")
+	backfill, err := svc.CreatePipelineBackfill(ctx, pipeline.CreatePipelineBackfillRequest{Name: "双期运行", Sources: sources, TargetTypes: []string{"Fact"}}, "fde", "tenant-a")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -207,13 +209,13 @@ func TestPipelineBackfill_EndToEndSerializesTwoPublishedPeriodRuns(t *testing.T)
 		t.Fatalf("only the first period may start: %#v err=%v", backfill, err)
 	}
 	firstRun := waitForProductionRun(t, svc, backfill.Items[0].RunID, pipeline.ProductionRunAwaitingWriteGrant)
-	if _, err := svc.ResumePipelineProductionRun(ctx, backfill.Items[0].TaskID, firstRun.ID, ResumePipelineProductionRunRequest{ApproveWrite: true}, "fde", "tenant-a"); err != nil {
+	if _, err := svc.ResumePipelineProductionRun(ctx, backfill.Items[0].TaskID, firstRun.ID, pipeline.ResumePipelineProductionRunRequest{ApproveWrite: true}, "fde", "tenant-a"); err != nil {
 		t.Fatal(err)
 	}
 	waitForProductionRun(t, svc, firstRun.ID, pipeline.ProductionRunSucceeded)
 
 	backfill, err = svc.GetPipelineBackfill(ctx, backfill.ID, "tenant-a")
-	if err != nil || backfill.Items[0].State != PipelineBackfillCompleted || backfill.Items[1].State != PipelineBackfillReady {
+	if err != nil || backfill.Items[0].State != pipeline.PipelineBackfillCompleted || backfill.Items[1].State != pipeline.PipelineBackfillReady {
 		t.Fatalf("second period must become ready only after first succeeds: %#v err=%v", backfill, err)
 	}
 	backfill, err = svc.AdvancePipelineBackfill(ctx, backfill.ID, "fde", "tenant-a")
@@ -221,13 +223,13 @@ func TestPipelineBackfill_EndToEndSerializesTwoPublishedPeriodRuns(t *testing.T)
 		t.Fatalf("second period did not start: %#v err=%v", backfill, err)
 	}
 	secondRun := waitForProductionRun(t, svc, backfill.Items[1].RunID, pipeline.ProductionRunAwaitingWriteGrant)
-	if _, err := svc.ResumePipelineProductionRun(ctx, backfill.Items[1].TaskID, secondRun.ID, ResumePipelineProductionRunRequest{ApproveWrite: true}, "fde", "tenant-a"); err != nil {
+	if _, err := svc.ResumePipelineProductionRun(ctx, backfill.Items[1].TaskID, secondRun.ID, pipeline.ResumePipelineProductionRunRequest{ApproveWrite: true}, "fde", "tenant-a"); err != nil {
 		t.Fatal(err)
 	}
 	waitForProductionRun(t, svc, secondRun.ID, pipeline.ProductionRunSucceeded)
 
 	backfill, err = svc.GetPipelineBackfill(ctx, backfill.ID, "tenant-a")
-	if err != nil || backfill.Status != PipelineBackfillCompleted || gatewayStore.entityCount() != 2 {
+	if err != nil || backfill.Status != pipeline.PipelineBackfillCompleted || gatewayStore.entityCount() != 2 {
 		t.Fatalf("two-period loop did not close: backfill=%#v entities=%d err=%v", backfill, gatewayStore.entityCount(), err)
 	}
 }
@@ -235,16 +237,16 @@ func TestPipelineBackfill_EndToEndSerializesTwoPublishedPeriodRuns(t *testing.T)
 func TestPipelineBackfill_ReusesPublishedDesignAsIndependentPeriodDraft(t *testing.T) {
 	ctx := context.Background()
 	dir := t.TempDir()
-	sources := make([]PipelineBackfillSourceInput, 2)
+	sources := make([]pipeline.PipelineBackfillSourceInput, 2)
 	for index, period := range []string{"2025-M01-YTD", "2025-M02-YTD"} {
 		path := filepath.Join(dir, period+".csv")
 		if err := os.WriteFile(path, []byte("code,name\n"+period+","+period+"事实\n"), 0o600); err != nil {
 			t.Fatal(err)
 		}
-		sources[index] = PipelineBackfillSourceInput{PeriodCode: period, SourcePath: path}
+		sources[index] = pipeline.PipelineBackfillSourceInput{PeriodCode: period, SourcePath: path}
 	}
-	svc := NewIngestService(NewLiveSnapshot(backfillTestModel()), NewMemIngestTaskStore(), nil, "")
-	backfill, err := svc.CreatePipelineBackfill(ctx, CreatePipelineBackfillRequest{
+	svc := NewIngestService(foundrysnapshot.NewLive(backfillTestModel()), NewMemIngestTaskStore(), nil, "")
+	backfill, err := svc.CreatePipelineBackfill(ctx, pipeline.CreatePipelineBackfillRequest{
 		Name: "月报设计复用", Sources: sources, TargetTypes: []string{"Fact"},
 	}, "fde", "tenant-a")
 	if err != nil {
@@ -275,7 +277,7 @@ func TestPipelineBackfill_ReusesPublishedDesignAsIndependentPeriodDraft(t *testi
 		t.Fatalf("publish source design: result=%#v err=%v", published, err)
 	}
 
-	reused, err := svc.ReusePipelineBackfillDesign(ctx, backfill.ID, targetItem.ID, ReusePipelineBackfillDesignRequest{
+	reused, err := svc.ReusePipelineBackfillDesign(ctx, backfill.ID, targetItem.ID, pipeline.ReusePipelineBackfillDesignRequest{
 		SourceItemID: sourceItem.ID,
 	}, "fde-2", "tenant-a")
 	if err != nil {
@@ -311,10 +313,10 @@ func TestPipelineBackfill_ReusesPublishedDesignAsIndependentPeriodDraft(t *testi
 	if projected.Items[1].DesignSourceItemID != sourceItem.ID || projected.Items[1].DesignSourceRevision != published.Version.Revision || projected.Items[1].DesignSourceDigest != published.Version.Digest || projected.Items[1].DesignReusedBy != "fde-2" {
 		t.Fatalf("design provenance was not recorded: %#v", projected.Items[1])
 	}
-	if projected.Items[1].State != PipelineBackfillPipelineDesign || projected.Items[1].NextAction != "sample_and_publish" {
+	if projected.Items[1].State != pipeline.PipelineBackfillPipelineDesign || projected.Items[1].NextAction != "sample_and_publish" {
 		t.Fatalf("target period bypassed its own gate: %#v", projected.Items[1])
 	}
-	if _, err := svc.ReusePipelineBackfillDesign(ctx, backfill.ID, targetItem.ID, ReusePipelineBackfillDesignRequest{SourceItemID: sourceItem.ID}, "fde", "tenant-b"); err == nil {
+	if _, err := svc.ReusePipelineBackfillDesign(ctx, backfill.ID, targetItem.ID, pipeline.ReusePipelineBackfillDesignRequest{SourceItemID: sourceItem.ID}, "fde", "tenant-b"); err == nil {
 		t.Fatal("cross-tenant design reuse must be rejected")
 	}
 }

@@ -1,4 +1,4 @@
-package cognitive
+package pipeline
 
 import (
 	"archive/zip"
@@ -11,13 +11,13 @@ import (
 	"strings"
 	"testing"
 
-	"dintal.io/harvest/foundry/pipeline"
+	foundrysnapshot "dintal.io/harvest/foundry/snapshot"
 	"dintal.io/ontology/loader"
 	"dintal.io/ontology/schema"
 )
 
 func TestLocalDocumentParserProviderContract(t *testing.T) {
-	command := filepath.Clean(filepath.Join("..", "doc-providers", "local-parser", "run"))
+	command := filepath.Clean(filepath.Join("..", "..", "doc-providers", "local-parser", "run"))
 	if _, err := os.Stat(command); err != nil {
 		t.Skipf("local parser provider is not checked out: %v", err)
 	}
@@ -35,7 +35,7 @@ func TestLocalDocumentParserProviderContract(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	blocks, err := provider.ParseDocument(context.Background(), PipelineDocumentParseRequest{
+	blocks, err := provider.ParseDocument(context.Background(), DocumentParseRequest{
 		MediaType: "pptx", SourcePath: "/materials/briefing.pptx", DocumentDigest: "sha256:test", Content: document.Bytes(),
 	})
 	if err != nil {
@@ -62,7 +62,7 @@ esac`)
 	if err != nil {
 		t.Fatal(err)
 	}
-	blocks, err := provider.ParseDocument(context.Background(), PipelineDocumentParseRequest{
+	blocks, err := provider.ParseDocument(context.Background(), DocumentParseRequest{
 		MediaType: "pdf", SourcePath: "/evidence/report.pdf", DocumentDigest: "sha256:abc", Content: []byte("%PDF"), Config: map[string]any{"parser": "auto"},
 	})
 	if err != nil || len(blocks) != 1 {
@@ -84,7 +84,7 @@ esac`)
 		t.Fatal(err)
 	}
 	encoded := base64.StdEncoding.EncodeToString([]byte("png"))
-	blocks, err := provider.RecognizeDocument(context.Background(), []pipeline.Row{
+	blocks, err := provider.RecognizeDocument(context.Background(), []Row{
 		{"text": "", "_source_block": 7, "_source_page": 1, "_ocr_required": true, "_ocr_image_base64": encoded},
 		{"text": "原生文本", "_source_block": 8, "_source_page": 1, "_ocr_required": false},
 	}, map[string]any{"languages": "zh-CN,en"})
@@ -105,7 +105,7 @@ func TestCommandDocumentOCRRejectsMissingImageEvidence(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	_, err = provider.RecognizeDocument(context.Background(), []pipeline.Row{{"_ocr_required": true}}, nil)
+	_, err = provider.RecognizeDocument(context.Background(), []Row{{"_ocr_required": true}}, nil)
 	if err == nil || !strings.Contains(err.Error(), "_ocr_image_base64") {
 		t.Fatalf("missing OCR evidence must fail closed, got %v", err)
 	}
@@ -122,10 +122,10 @@ esac`)
 		t.Fatal(err)
 	}
 	encoded := base64.StdEncoding.EncodeToString([]byte("png"))
-	blocks := []pipeline.Row{{
+	blocks := []Row{{
 		"text": "MinerU 表格结构", "_source_block": 3, "_ocr_required": false, "_ocr_image_base64": encoded,
 	}}
-	pipeline.PreparePipelineDocumentOCRBlocks(blocks, map[string]any{"only_if_needed": false})
+	preparePipelineDocumentOCRBlocks(blocks, map[string]any{"only_if_needed": false})
 	result, err := provider.RecognizeDocument(context.Background(), blocks, map[string]any{"engine": "paddleocr", "languages": "zh-CN"})
 	if err != nil {
 		t.Fatal(err)
@@ -153,15 +153,15 @@ esac`)
 			},
 		},
 	}}
-	provider, err := NewCommandDocumentExtractor(command, t.TempDir(), StaticSnapshot{Model: model})
+	provider, err := NewCommandDocumentExtractor(command, t.TempDir(), foundrysnapshot.Static{Model: model})
 	if err != nil {
 		t.Fatal(err)
 	}
-	rows, err := provider.ExtractDocumentCandidates(context.Background(), PipelineDocumentExtractRequest{
-		Target:          pipeline.OntologyTarget{Kind: "entity", Ref: "Finding", ModelVersion: "0.2.0"},
+	rows, err := provider.ExtractDocumentCandidates(context.Background(), DocumentExtractRequest{
+		Target:          OntologyTarget{Kind: "entity", Ref: "Finding", ModelVersion: "0.2.0"},
 		Config:          map[string]any{"min_confidence": 0.7},
 		DocumentContext: map[string]any{"tenant_id": "tenant-a"},
-		Chunks: []pipeline.Row{{
+		Chunks: []Row{{
 			"_chunk_id": "chunk-1", "_source_path": "/evidence/report.pdf", "_source_page": 2,
 			"_source_row": 7, "_document_digest": "sha256:abc", "text": "指标保持增长。",
 		}},
@@ -175,20 +175,20 @@ esac`)
 }
 
 func TestEconomicCommandExtractorCandidatesValidateAgainstSolutionSchemas(t *testing.T) {
-	solutionRoot := filepath.Clean(filepath.Join("..", "cognitive-solutions", "solutions", "futian-economic-analysis"))
+	solutionRoot := filepath.Clean(filepath.Join("..", "..", "cognitive-solutions", "solutions", "futian-economic-analysis"))
 	loaded, err := loader.LoadSolution(solutionRoot)
 	if err != nil {
 		t.Fatal(err)
 	}
-	command := filepath.Clean(filepath.Join("..", "doc-providers", "schema-extractor", "run"))
-	provider, err := NewCommandDocumentExtractor(command, t.TempDir(), StaticSnapshot{Model: loaded.Model})
+	command := filepath.Clean(filepath.Join("..", "..", "doc-providers", "schema-extractor", "run"))
+	provider, err := NewCommandDocumentExtractor(command, t.TempDir(), foundrysnapshot.Static{Model: loaded.Model})
 	if err != nil {
 		t.Fatal(err)
 	}
 	table := "行业\t1-10月模拟\t增速\t拉动力\t1-9月\t拉动力\t比1-9月\t拉动力\n" +
 		"金融业（占41.1%）\t2167\t19.8\t7.45\t21.4\t8.03\t-1.6\t-0.58\n" +
 		"营利性服务业（占19.0%）\t1002\t5.0\t0.94\t5.4\t1.03\t-0.4\t-0.09"
-	chunks := []pipeline.Row{
+	chunks := []Row{
 		{"_chunk_id": "chunk-table", "_document_digest": "sha256:abc", "_document_provider": "mineru", "_document_provider_version": "3.4.4", "_source_path": "/evidence/report.pdf", "_source_page": 3, "_source_row": 8, "_source_block_start": 8, "_source_block_end": 9, "_evidence_ref": "/evidence/report.pdf#page=3&blocks=8-9", "text": table},
 		{"_chunk_id": "chunk-claim", "_document_digest": "sha256:abc", "_document_provider": "mineru", "_document_provider_version": "3.4.4", "_source_path": "/evidence/report.pdf", "_source_page": 4, "_source_row": 10, "_source_block_start": 10, "_source_block_end": 10, "_evidence_ref": "/evidence/report.pdf#page=4&blocks=10-10", "text": "金融业增速回落，主要是受证券交易额增速放缓影响。"},
 	}
@@ -205,8 +205,8 @@ func TestEconomicCommandExtractorCandidatesValidateAgainstSolutionSchemas(t *tes
 		"methodology-revision": 1, "monitoring-release": 1,
 	}
 	for targetRef, count := range expected {
-		rows, extractErr := provider.ExtractDocumentCandidates(context.Background(), PipelineDocumentExtractRequest{
-			Target:          pipeline.OntologyTarget{Kind: schema.TargetKindEntity, Ref: targetRef, Domain: loaded.Model.Domain, ModelVersion: loaded.Model.Version},
+		rows, extractErr := provider.ExtractDocumentCandidates(context.Background(), DocumentExtractRequest{
+			Target:          OntologyTarget{Kind: schema.TargetKindEntity, Ref: targetRef, Domain: loaded.Model.Domain, ModelVersion: loaded.Model.Version},
 			Config:          map[string]any{"target_schema_ref": "entity://" + targetRef, "min_confidence": 0.65},
 			DocumentContext: documentContext, Chunks: chunks,
 		})
@@ -214,7 +214,7 @@ func TestEconomicCommandExtractorCandidatesValidateAgainstSolutionSchemas(t *tes
 			t.Fatalf("target %s: candidates=%d want=%d err=%v", targetRef, len(rows), count, extractErr)
 		}
 		for index, row := range rows {
-			_, problems := pipeline.ValidatePipelineCandidate(row, schema.TargetKindEntity, targetRef, loaded.Model)
+			_, problems := validatePipelineCandidate(row, schema.TargetKindEntity, targetRef, loaded.Model)
 			if len(problems) > 0 {
 				t.Fatalf("target %s candidate %d violates published schema: %v row=%#v", targetRef, index, problems, row)
 			}

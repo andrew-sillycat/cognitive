@@ -1,4 +1,4 @@
-package cognitive
+package factingestion
 
 import (
 	"context"
@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"dintal.io/harvest/foundry/factingestion"
 	"dintal.io/harvest/foundry/pipeline"
+	foundrysnapshot "dintal.io/harvest/foundry/snapshot"
 	"dintal.io/ontology/loader"
 	"dintal.io/ontology/schema"
 )
@@ -22,8 +22,8 @@ func TestIngestPipelineDefinition_EditSaveValidate(t *testing.T) {
 	if err := tasks.Create(ctx, task); err != nil {
 		t.Fatal(err)
 	}
-	sampleStore := NewMemPipelineSampleRunStore()
-	svc := NewIngestService(StaticSnapshot{Model: &schema.OntologyModel{Version: "0.2.0", EntityTypes: map[string]schema.EntityTypeDef{"Organization": {}}}}, tasks, nil, "").
+	sampleStore := pipeline.NewMemPipelineSampleRunStore()
+	svc := NewIngestService(foundrysnapshot.Static{Model: &schema.OntologyModel{Version: "0.2.0", EntityTypes: map[string]schema.EntityTypeDef{"Organization": {}}}}, tasks, nil, "").
 		WithPipelineSampleRunStore(sampleStore)
 
 	definition, err := svc.GetPipelineDefinition(ctx, task.ID)
@@ -55,7 +55,7 @@ func TestIngestPipelineDefinition_EditSaveValidate(t *testing.T) {
 	if blockedPublish.Version != nil || blockedPublish.Validation.Valid {
 		t.Fatalf("publish without successful sample must be blocked: %#v", blockedPublish)
 	}
-	if err := sampleStore.CreateSampleRun(ctx, PipelineSampleRun{
+	if err := sampleStore.CreateSampleRun(ctx, pipeline.PipelineSampleRun{
 		ID: "sample-publish-2", TaskID: task.ID, Revision: 2,
 		Result: pipeline.SampleRunResult{Status: "success", Revision: 2, StartedAt: "2026-07-19T05:00:00Z"},
 	}); err != nil {
@@ -99,7 +99,7 @@ func TestIngestPipelineSampleRun_ReadsRealCSVAndDoesNotWrite(t *testing.T) {
 	if err := tasks.Create(ctx, task); err != nil {
 		t.Fatal(err)
 	}
-	svc := NewIngestService(StaticSnapshot{Model: &schema.OntologyModel{Version: "0.2.0", EntityTypes: map[string]schema.EntityTypeDef{"Organization": {}}}}, tasks, nil, "")
+	svc := NewIngestService(foundrysnapshot.Static{Model: &schema.OntologyModel{Version: "0.2.0", EntityTypes: map[string]schema.EntityTypeDef{"Organization": {}}}}, tasks, nil, "")
 	definition, err := svc.GetPipelineDefinition(ctx, task.ID)
 	if err != nil {
 		t.Fatal(err)
@@ -133,7 +133,7 @@ func TestIngestPipelineDefinition_DocumentProfileIncludesOCRAndExtraction(t *tes
 	if err := tasks.Create(ctx, task); err != nil {
 		t.Fatal(err)
 	}
-	svc := NewIngestService(StaticSnapshot{Model: &schema.OntologyModel{Version: "0.2.0", EntityTypes: map[string]schema.EntityTypeDef{"Organization": {}}}}, tasks, nil, "")
+	svc := NewIngestService(foundrysnapshot.Static{Model: &schema.OntologyModel{Version: "0.2.0", EntityTypes: map[string]schema.EntityTypeDef{"Organization": {}}}}, tasks, nil, "")
 	definition, err := svc.GetPipelineDefinition(ctx, task.ID)
 	if err != nil {
 		t.Fatal(err)
@@ -172,7 +172,7 @@ func TestIngestPipelineDefinition_DocumentProfileBuildsParallelTargetExtractors(
 	model := &schema.OntologyModel{Domain: "economic_analysis", Version: "0.3.0", EntityTypes: map[string]schema.EntityTypeDef{
 		"indicator-fact": {}, "industry-performance": {}, "analysis-claim": {}, "evidence": {},
 	}}
-	svc := NewIngestService(StaticSnapshot{Model: model}, tasks, nil, "")
+	svc := NewIngestService(foundrysnapshot.Static{Model: model}, tasks, nil, "")
 	definition, err := svc.GetPipelineDefinition(ctx, task.ID)
 	if err != nil {
 		t.Fatal(err)
@@ -197,7 +197,7 @@ func TestIngestPipelineDefinition_DocumentProfileBuildsParallelTargetExtractors(
 
 func TestIngestPipelineDefinition_UsesMatchingSolutionRuntimeTemplate(t *testing.T) {
 	ctx := context.Background()
-	root := filepath.Clean(filepath.Join("..", "cognitive-solutions", "solutions", "futian-economic-analysis"))
+	root := filepath.Clean(filepath.Join("..", "..", "cognitive-solutions", "solutions", "futian-economic-analysis"))
 	loaded, err := loader.LoadSolution(root)
 	if err != nil {
 		t.Fatal(err)
@@ -215,7 +215,7 @@ func TestIngestPipelineDefinition_UsesMatchingSolutionRuntimeTemplate(t *testing
 	if err := tasks.Create(ctx, task); err != nil {
 		t.Fatal(err)
 	}
-	svc := NewIngestService(StaticSnapshot{Model: loaded.Model}, tasks, nil, "").WithPipelineDefinitionTemplates(templates)
+	svc := NewIngestService(foundrysnapshot.Static{Model: loaded.Model}, tasks, nil, "").WithPipelineDefinitionTemplates(templates)
 	definition, err := svc.GetPipelineDefinition(ctx, task.ID)
 	if err != nil {
 		t.Fatal(err)
@@ -233,7 +233,7 @@ func TestIngestPipelineDefinition_UsesMatchingSolutionRuntimeTemplate(t *testing
 }
 
 func TestPipelineReviewCandidateUsesCandidateTargetWithinMultiTargetVersion(t *testing.T) {
-	version := &PipelineVersion{Definition: pipeline.Definition{Spec: pipeline.DefinitionSpec{
+	version := &pipeline.PipelineVersion{Definition: pipeline.Definition{Spec: pipeline.DefinitionSpec{
 		Target:  pipeline.OntologyTarget{Kind: "entity", Ref: "indicator-fact"},
 		Targets: []pipeline.OntologyTarget{{Kind: "entity", Ref: "indicator-fact"}, {Kind: "entity", Ref: "analysis-claim"}},
 	}}}
@@ -241,7 +241,7 @@ func TestPipelineReviewCandidateUsesCandidateTargetWithinMultiTargetVersion(t *t
 		"_candidate_kind": "entity", "_target_ref": "analysis-claim", "_source_path": "/evidence/report.pdf", "_chunk_id": "chunk-7",
 		"claim_id": "claim-1", "statement": "需求回落。",
 	}
-	candidate := factingestion.ProjectPipelineReviewCandidate(row, version, "")
+	candidate := projectPipelineReviewCandidate(row, version, "")
 	if candidate.TargetKind != "entity" || candidate.TargetRef != "analysis-claim" || !strings.HasPrefix(candidate.ID, "candidate-") {
 		t.Fatalf("review candidate lost row target: %#v", candidate)
 	}
@@ -263,8 +263,8 @@ func TestIngestPipelineDefinition_InjectedRegistryIsUsedAndLockedOnPublish(t *te
 	if err != nil {
 		t.Fatal(err)
 	}
-	sampleStore := NewMemPipelineSampleRunStore()
-	svc := NewIngestService(StaticSnapshot{Model: &schema.OntologyModel{Version: "0.2.0", EntityTypes: map[string]schema.EntityTypeDef{"Organization": {}}}}, tasks, nil, "").
+	sampleStore := pipeline.NewMemPipelineSampleRunStore()
+	svc := NewIngestService(foundrysnapshot.Static{Model: &schema.OntologyModel{Version: "0.2.0", EntityTypes: map[string]schema.EntityTypeDef{"Organization": {}}}}, tasks, nil, "").
 		WithPipelineOperatorRegistry(registry).
 		WithPipelineSampleRunStore(sampleStore)
 	if _, ok := findPipelineOperator(svc.ListPipelineOperators(), extension.Ref); !ok {
@@ -285,7 +285,7 @@ func TestIngestPipelineDefinition_InjectedRegistryIsUsedAndLockedOnPublish(t *te
 	if err != nil || !saved.Validation.Valid {
 		t.Fatalf("save extension definition: result=%#v err=%v", saved, err)
 	}
-	if err := sampleStore.CreateSampleRun(ctx, PipelineSampleRun{ID: "sample-extension", TaskID: task.ID, Revision: 2, Result: pipeline.SampleRunResult{Status: "success", Revision: 2}}); err != nil {
+	if err := sampleStore.CreateSampleRun(ctx, pipeline.PipelineSampleRun{ID: "sample-extension", TaskID: task.ID, Revision: 2, Result: pipeline.SampleRunResult{Status: "success", Revision: 2}}); err != nil {
 		t.Fatal(err)
 	}
 	published, err := svc.PublishPipelineDefinition(ctx, task.ID, 2, "fde")
@@ -312,7 +312,7 @@ func TestIngestPipelineDefinition_DeleteNodePersistsAsDraft(t *testing.T) {
 	if err := tasks.Create(ctx, task); err != nil {
 		t.Fatal(err)
 	}
-	svc := NewIngestService(StaticSnapshot{Model: &schema.OntologyModel{Version: "0.2.0", Relations: []schema.RelationDef{{Type: "responsible_for"}}}}, tasks, nil, "")
+	svc := NewIngestService(foundrysnapshot.Static{Model: &schema.OntologyModel{Version: "0.2.0", Relations: []schema.RelationDef{{Type: "responsible_for"}}}}, tasks, nil, "")
 	definition, err := svc.GetPipelineDefinition(ctx, task.ID)
 	if err != nil {
 		t.Fatal(err)
@@ -360,8 +360,8 @@ func TestIngestPipelineProductionRun_UsesPublishedVersionWriteGrantAndResume(t *
 	}
 	calls := map[string]int{}
 	registry := pipeline.BuiltinOperatorRegistry()
-	sampleStore := NewMemPipelineSampleRunStore()
-	svc := NewIngestService(StaticSnapshot{Model: &schema.OntologyModel{Version: "0.2.0", EntityTypes: map[string]schema.EntityTypeDef{"Organization": {}}}}, tasks, nil, "").
+	sampleStore := pipeline.NewMemPipelineSampleRunStore()
+	svc := NewIngestService(foundrysnapshot.Static{Model: &schema.OntologyModel{Version: "0.2.0", EntityTypes: map[string]schema.EntityTypeDef{"Organization": {}}}}, tasks, nil, "").
 		WithPipelineRuntimeAdapters(productionRuntimeAdapters(registry, calls)).
 		WithPipelineSampleRunStore(sampleStore)
 	definition, err := svc.GetPipelineDefinition(ctx, task.ID)
@@ -377,7 +377,7 @@ func TestIngestPipelineProductionRun_UsesPublishedVersionWriteGrantAndResume(t *
 	if err != nil || !saved.Validation.Valid {
 		t.Fatalf("save: result=%#v err=%v", saved, err)
 	}
-	if err := sampleStore.CreateSampleRun(ctx, PipelineSampleRun{ID: "sample-production", TaskID: task.ID, Revision: 2, Result: pipeline.SampleRunResult{Status: "success", Revision: 2}}); err != nil {
+	if err := sampleStore.CreateSampleRun(ctx, pipeline.PipelineSampleRun{ID: "sample-production", TaskID: task.ID, Revision: 2, Result: pipeline.SampleRunResult{Status: "success", Revision: 2}}); err != nil {
 		t.Fatal(err)
 	}
 	published, err := svc.PublishPipelineDefinition(ctx, task.ID, 2, "fde")
@@ -385,7 +385,7 @@ func TestIngestPipelineProductionRun_UsesPublishedVersionWriteGrantAndResume(t *
 		t.Fatalf("publish: result=%#v err=%v", published, err)
 	}
 
-	started, err := svc.StartPipelineProductionRun(ctx, task.ID, StartPipelineProductionRunRequest{Revision: 2}, "fde", "org-1")
+	started, err := svc.StartPipelineProductionRun(ctx, task.ID, pipeline.StartPipelineProductionRunRequest{Revision: 2}, "fde", "org-1")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -393,7 +393,7 @@ func TestIngestPipelineProductionRun_UsesPublishedVersionWriteGrantAndResume(t *
 	if len(blocked.Result.Checkpoint.CompletedNodes) != 4 || calls["source"] != 1 || calls["quarantine"] != 1 || !strings.Contains(blocked.Result.Issues[0], "write grant") {
 		t.Fatalf("unexpected blocked run: run=%#v calls=%#v", blocked, calls)
 	}
-	if _, err := svc.ResumePipelineProductionRun(ctx, task.ID, started.ID, ResumePipelineProductionRunRequest{ApproveWrite: true}, "fde", "org-1"); err != nil {
+	if _, err := svc.ResumePipelineProductionRun(ctx, task.ID, started.ID, pipeline.ResumePipelineProductionRunRequest{ApproveWrite: true}, "fde", "org-1"); err != nil {
 		t.Fatal(err)
 	}
 	completed := waitForProductionRun(t, svc, started.ID, pipeline.ProductionRunSucceeded)
@@ -414,9 +414,9 @@ func TestRecoverPipelineProductionRuns_ResumesFromPersistedCheckpoint(t *testing
 	}
 	calls := map[string]int{}
 	registry := pipeline.BuiltinOperatorRegistry()
-	sampleStore := NewMemPipelineSampleRunStore()
-	runStore := NewMemPipelineProductionRunStore()
-	svc := NewIngestService(StaticSnapshot{Model: &schema.OntologyModel{Version: "0.2.0", EntityTypes: map[string]schema.EntityTypeDef{"Organization": {}}}}, tasks, nil, "").
+	sampleStore := pipeline.NewMemPipelineSampleRunStore()
+	runStore := pipeline.NewMemPipelineProductionRunStore()
+	svc := NewIngestService(foundrysnapshot.Static{Model: &schema.OntologyModel{Version: "0.2.0", EntityTypes: map[string]schema.EntityTypeDef{"Organization": {}}}}, tasks, nil, "").
 		WithPipelineRuntimeAdapters(productionRuntimeAdapters(registry, calls)).
 		WithPipelineSampleRunStore(sampleStore).
 		WithPipelineProductionRunStore(runStore)
@@ -433,7 +433,7 @@ func TestRecoverPipelineProductionRuns_ResumesFromPersistedCheckpoint(t *testing
 	if err != nil || !saved.Validation.Valid {
 		t.Fatalf("save recovery definition: result=%#v err=%v", saved, err)
 	}
-	if err := sampleStore.CreateSampleRun(ctx, PipelineSampleRun{ID: "sample-recovery", TaskID: task.ID, Revision: 2, Result: pipeline.SampleRunResult{Status: "success", Revision: 2}}); err != nil {
+	if err := sampleStore.CreateSampleRun(ctx, pipeline.PipelineSampleRun{ID: "sample-recovery", TaskID: task.ID, Revision: 2, Result: pipeline.SampleRunResult{Status: "success", Revision: 2}}); err != nil {
 		t.Fatal(err)
 	}
 	published, err := svc.PublishPipelineDefinition(ctx, task.ID, 2, "fde-recovery")
@@ -441,12 +441,12 @@ func TestRecoverPipelineProductionRuns_ResumesFromPersistedCheckpoint(t *testing
 		t.Fatalf("publish recovery definition: result=%#v err=%v", published, err)
 	}
 	now := time.Now().UTC()
-	grant, err := factingestion.NewPipelineWriteGrant("fde-recovery", published.Version.Digest, now)
+	grant, err := newPipelineWriteGrant("fde-recovery", published.Version.Digest, now)
 	if err != nil {
 		t.Fatal(err)
 	}
 	const interruptedRunID = "run-recovery-1"
-	interrupted := PipelineProductionRun{
+	interrupted := pipeline.PipelineProductionRun{
 		ID: interruptedRunID, TaskID: task.ID, TenantID: task.TenantID, VersionID: published.Version.ID,
 		Revision: 2, VersionDigest: published.Version.Digest, TriggeredBy: "fde-recovery", Attempts: 1,
 		Status: pipeline.ProductionRunRunning, WriteGrant: grant,
@@ -512,7 +512,7 @@ func productionRuntimeAdapters(registry pipeline.OperatorRegistry, calls map[str
 	return pipeline.NewStaticRuntimeAdapterRegistry(adapters)
 }
 
-func waitForProductionRun(t *testing.T, svc *IngestService, runID, status string) *PipelineProductionRun {
+func waitForProductionRun(t *testing.T, svc *IngestService, runID, status string) *pipeline.PipelineProductionRun {
 	t.Helper()
 	deadline := time.Now().Add(2 * time.Second)
 	for time.Now().Before(deadline) {

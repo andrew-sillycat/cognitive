@@ -1,16 +1,17 @@
-package cognitive
+package factingestion
 
 import (
 	"archive/zip"
 	"bytes"
 	"context"
-	"fmt"
 	"os"
 	"path/filepath"
 	"strings"
 	"testing"
 
+	foundrygateway "dintal.io/harvest/foundry/gateway"
 	"dintal.io/harvest/foundry/pipeline"
+	foundrysnapshot "dintal.io/harvest/foundry/snapshot"
 	"dintal.io/ontology/schema"
 )
 
@@ -34,26 +35,26 @@ func TestDocumentPipelineRuntime_DOCXSampleArtifactsGrantAndOntologyWrite(t *tes
 			},
 		},
 	}
-	snapshot := NewLiveSnapshot(model)
+	snapshot := foundrysnapshot.NewLive(model)
 	tasks := NewMemIngestTaskStore()
 	task := &IngestTask{ID: "ingest-doc-runtime", TenantID: "tenant-doc", Name: "月度分析文档", SourcePath: sourcePath, TargetTypes: []string{"AnalysisFinding"}}
 	if err := tasks.Create(ctx, task); err != nil {
 		t.Fatal(err)
 	}
-	artifactStore, err := NewFilePipelineRowArtifactStore(filepath.Join(dir, "artifacts"))
+	artifactStore, err := pipeline.NewFilePipelineRowArtifactStore(filepath.Join(dir, "artifacts"))
 	if err != nil {
 		t.Fatal(err)
 	}
 	gatewayStore := newPipelineRuntimeGatewayStore()
-	gateway := NewObjectGateway(snapshot, gatewayStore)
+	gateway := foundrygateway.NewObjectGateway(snapshot, gatewayStore)
 	provenanceStore := &pipelineRuntimeProvenanceStore{}
 	gateway.SetProvenanceRecorder(provenanceStore)
-	structured, _ := NewStructuredPipelineRuntimeAdapters(artifactStore, tasks, snapshot, gateway, 100)
+	structured, _ := pipeline.NewStructuredPipelineRuntimeAdapters(artifactStore, PipelineSourceTaskStore(tasks), snapshot, gateway, 100)
 	extractor := fixedPipelineDocumentExtractor{}
-	document, _ := NewDocumentPipelineRuntimeAdapters(artifactStore, tasks, nil, nil, extractor, 4*1024*1024)
+	document, _ := pipeline.NewDocumentPipelineRuntimeAdapters(artifactStore, PipelineSourceTaskStore(tasks), nil, nil, extractor, 4*1024*1024)
 	svc := NewIngestService(snapshot, tasks, nil, "").
 		WithPipelineRuntimeAdapters(pipeline.ChainRuntimeAdapterRegistries(structured, document)).
-		WithPipelineSampleExecutors(NewDocumentPipelineSampleExecutors(nil, nil, extractor)).
+		WithPipelineSampleExecutors(pipeline.NewDocumentPipelineSampleExecutors(nil, nil, extractor)).
 		WithPipelineArtifactStore(artifactStore)
 
 	definition, err := svc.GetPipelineDefinition(ctx, task.ID)
@@ -72,7 +73,7 @@ func TestDocumentPipelineRuntime_DOCXSampleArtifactsGrantAndOntologyWrite(t *tes
 		t.Fatalf("publish document pipeline: result=%#v err=%v", published, err)
 	}
 
-	started, err := svc.StartPipelineProductionRun(ctx, task.ID, StartPipelineProductionRunRequest{Revision: 1}, "fde", "tenant-doc")
+	started, err := svc.StartPipelineProductionRun(ctx, task.ID, pipeline.StartPipelineProductionRunRequest{Revision: 1}, "fde", "tenant-doc")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -105,11 +106,11 @@ func TestDocumentPipelineRuntime_DOCXSampleArtifactsGrantAndOntologyWrite(t *tes
 	if err != nil || !review.RequiresReview || review.Pending != 1 || review.ReadyForWrite || len(review.Items) != 1 {
 		t.Fatalf("document run review projection mismatch: review=%#v err=%v", review, err)
 	}
-	if _, err := svc.ResumePipelineProductionRun(ctx, task.ID, started.ID, ResumePipelineProductionRunRequest{ApproveWrite: true}, "fde", "tenant-doc"); err == nil {
+	if _, err := svc.ResumePipelineProductionRun(ctx, task.ID, started.ID, pipeline.ResumePipelineProductionRunRequest{ApproveWrite: true}, "fde", "tenant-doc"); err == nil {
 		t.Fatal("document run must not bypass pending candidate review")
 	}
 	candidateID := review.Items[0].ID
-	if _, err := svc.DecidePipelineRunCandidates(ctx, task.ID, started.ID, "tenant-doc", "reviewer-doc", DecidePipelineCandidatesRequest{Decisions: []PipelineCandidateDecisionInput{
+	if _, err := svc.DecidePipelineRunCandidates(ctx, task.ID, started.ID, "tenant-doc", "reviewer-doc", pipeline.DecidePipelineCandidatesRequest{Decisions: []pipeline.PipelineCandidateDecisionInput{
 		{CandidateID: candidateID, Verdict: "confirmed"},
 		{CandidateID: "candidate-missing", Verdict: "rejected"},
 	}}); err == nil {
@@ -119,15 +120,15 @@ func TestDocumentPipelineRuntime_DOCXSampleArtifactsGrantAndOntologyWrite(t *tes
 	if err != nil || unchanged.Pending != 1 || unchanged.Confirmed != 0 {
 		t.Fatalf("invalid bulk review partially mutated the run: review=%#v err=%v", unchanged, err)
 	}
-	review, err = svc.DecidePipelineRunCandidate(ctx, task.ID, started.ID, candidateID, "tenant-doc", "reviewer-doc", DecidePipelineCandidateRequest{Verdict: "rejected", Reason: "先核对原文"})
+	review, err = svc.DecidePipelineRunCandidate(ctx, task.ID, started.ID, candidateID, "tenant-doc", "reviewer-doc", pipeline.DecidePipelineCandidateRequest{Verdict: "rejected", Reason: "先核对原文"})
 	if err != nil || len(review.Items[0].History) != 1 || review.Items[0].Decision == nil || review.Items[0].Decision.EventID == "" {
 		t.Fatalf("candidate rejection history was not persisted: review=%#v err=%v", review, err)
 	}
-	review, err = svc.DecidePipelineRunCandidate(ctx, task.ID, started.ID, candidateID, "tenant-doc", "reviewer-doc", DecidePipelineCandidateRequest{Verdict: "confirmed", Reason: "原文核对通过"})
+	review, err = svc.DecidePipelineRunCandidate(ctx, task.ID, started.ID, candidateID, "tenant-doc", "reviewer-doc", pipeline.DecidePipelineCandidateRequest{Verdict: "confirmed", Reason: "原文核对通过"})
 	if err != nil || !review.ReadyForWrite || review.Confirmed != 1 || review.Pending != 0 || len(review.Items[0].History) != 2 || review.Items[0].History[1].PreviousVerdict != "rejected" {
 		t.Fatalf("candidate confirmation was not persisted: review=%#v err=%v", review, err)
 	}
-	if _, err := svc.ResumePipelineProductionRun(ctx, task.ID, started.ID, ResumePipelineProductionRunRequest{ApproveWrite: true}, "fde", "tenant-doc"); err != nil {
+	if _, err := svc.ResumePipelineProductionRun(ctx, task.ID, started.ID, pipeline.ResumePipelineProductionRunRequest{ApproveWrite: true}, "fde", "tenant-doc"); err != nil {
 		t.Fatal(err)
 	}
 	completed := waitForProductionRun(t, svc, started.ID, pipeline.ProductionRunSucceeded)
@@ -150,7 +151,7 @@ func TestDocumentPipelineRuntime_DOCXSampleArtifactsGrantAndOntologyWrite(t *tes
 		t.Fatalf("successful review did not expose graph write receipt: review=%#v err=%v", afterConfirmedWrite, err)
 	}
 
-	second, err := svc.StartPipelineProductionRun(ctx, task.ID, StartPipelineProductionRunRequest{Revision: 1}, "fde", "tenant-doc")
+	second, err := svc.StartPipelineProductionRun(ctx, task.ID, pipeline.StartPipelineProductionRunRequest{Revision: 1}, "fde", "tenant-doc")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -159,11 +160,11 @@ func TestDocumentPipelineRuntime_DOCXSampleArtifactsGrantAndOntologyWrite(t *tes
 	if err != nil || len(secondReview.Items) != 1 {
 		t.Fatalf("second document review: review=%#v err=%v", secondReview, err)
 	}
-	secondReview, err = svc.DecidePipelineRunCandidate(ctx, task.ID, second.ID, secondReview.Items[0].ID, "tenant-doc", "reviewer-doc", DecidePipelineCandidateRequest{Verdict: "rejected", Reason: "证据不足"})
+	secondReview, err = svc.DecidePipelineRunCandidate(ctx, task.ID, second.ID, secondReview.Items[0].ID, "tenant-doc", "reviewer-doc", pipeline.DecidePipelineCandidateRequest{Verdict: "rejected", Reason: "证据不足"})
 	if err != nil || !secondReview.ReadyForWrite || secondReview.Rejected != 1 {
 		t.Fatalf("candidate rejection was not persisted: review=%#v err=%v", secondReview, err)
 	}
-	if _, err := svc.ResumePipelineProductionRun(ctx, task.ID, second.ID, ResumePipelineProductionRunRequest{ApproveWrite: true}, "fde", "tenant-doc"); err != nil {
+	if _, err := svc.ResumePipelineProductionRun(ctx, task.ID, second.ID, pipeline.ResumePipelineProductionRunRequest{ApproveWrite: true}, "fde", "tenant-doc"); err != nil {
 		t.Fatal(err)
 	}
 	rejectedRun := waitForProductionRun(t, svc, second.ID, pipeline.ProductionRunSucceeded)
@@ -189,7 +190,7 @@ func TestDocumentPipelineSample_FailsClosedForPDFWithoutParser(t *testing.T) {
 	if err := tasks.Create(ctx, task); err != nil {
 		t.Fatal(err)
 	}
-	svc := NewIngestService(StaticSnapshot{Model: model}, tasks, nil, "").WithPipelineSampleExecutors(NewDocumentPipelineSampleExecutors(nil, nil, fixedPipelineDocumentExtractor{}))
+	svc := NewIngestService(foundrysnapshot.Static{Model: model}, tasks, nil, "").WithPipelineSampleExecutors(pipeline.NewDocumentPipelineSampleExecutors(nil, nil, fixedPipelineDocumentExtractor{}))
 	definition, _ := svc.GetPipelineDefinition(ctx, task.ID)
 	response, err := svc.RunPipelineSample(ctx, task.ID, definition.Metadata.Revision, 10)
 	if err != nil || response.Run == nil || response.Run.Result.Status != "failed" || !strings.Contains(response.Run.Result.Issues[0], "parser for \"pdf\" is not configured") {
@@ -200,15 +201,15 @@ func TestDocumentPipelineSample_FailsClosedForPDFWithoutParser(t *testing.T) {
 func TestPipelineOperatorAvailability_SeparatesPublishedContractFromRuntime(t *testing.T) {
 	dir := t.TempDir()
 	model := &schema.OntologyModel{Version: "0.2.0", EntityTypes: map[string]schema.EntityTypeDef{"Finding": {IdentityFields: []string{"code"}, Properties: map[string]schema.PropertyDef{"code": {Type: "string"}}}}}
-	snapshot := StaticSnapshot{Model: model}
+	snapshot := foundrysnapshot.Static{Model: model}
 	tasks := NewMemIngestTaskStore()
-	store, _ := NewFilePipelineArtifactStore(filepath.Join(dir, "artifacts"))
-	gateway := NewObjectGateway(snapshot, newPipelineRuntimeGatewayStore())
-	structured, _ := NewStructuredPipelineRuntimeAdapters(store, tasks, snapshot, gateway, 10)
-	document, _ := NewDocumentPipelineRuntimeAdapters(store, tasks, nil, nil, nil, 1024)
+	store, _ := pipeline.NewFilePipelineArtifactStore(filepath.Join(dir, "artifacts"))
+	gateway := foundrygateway.NewObjectGateway(snapshot, newPipelineRuntimeGatewayStore())
+	structured, _ := pipeline.NewStructuredPipelineRuntimeAdapters(store, PipelineSourceTaskStore(tasks), snapshot, gateway, 10)
+	document, _ := pipeline.NewDocumentPipelineRuntimeAdapters(store, PipelineSourceTaskStore(tasks), nil, nil, nil, 1024)
 	svc := NewIngestService(snapshot, tasks, nil, "").
 		WithPipelineRuntimeAdapters(pipeline.ChainRuntimeAdapterRegistries(structured, document)).
-		WithPipelineSampleExecutors(NewDocumentPipelineSampleExecutors(nil, nil, nil))
+		WithPipelineSampleExecutors(pipeline.NewDocumentPipelineSampleExecutors(nil, nil, nil))
 	availability := svc.PipelineOperatorAvailabilities()
 	if availability["knowledge.entity-map@1"].State != "ready" {
 		t.Fatalf("built-in mapping runtime should be ready: %#v", availability["knowledge.entity-map@1"])
@@ -224,66 +225,9 @@ func TestPipelineOperatorAvailability_SeparatesPublishedContractFromRuntime(t *t
 	}
 }
 
-func TestSchemaBoundChatDocumentExtractor_BindsCandidateToKnownChunkEvidence(t *testing.T) {
-	model := &schema.OntologyModel{
-		Version: "0.2.0",
-		EntityTypes: map[string]schema.EntityTypeDef{"Finding": {
-			IdentityFields: []string{"code"},
-			Properties:     map[string]schema.PropertyDef{"code": {Type: "string", Required: true}, "name": {Type: "string"}},
-		}},
-	}
-	chat := &recordingPipelineDocumentChat{response: "```json\n{\"candidates\":[{\"chunk_id\":\"chunk-001\",\"confidence\":0.91,\"properties\":{\"code\":\"F-01\",\"name\":\"增长结论\"}}]}\n```"}
-	extractor := NewSchemaBoundChatDocumentExtractor(chat, StaticSnapshot{Model: model})
-	rows, err := extractor.ExtractDocumentCandidates(context.Background(), PipelineDocumentExtractRequest{
-		Target: pipeline.OntologyTarget{Kind: "entity", Ref: "Finding", ModelVersion: "0.2.0"},
-		Config: map[string]any{"min_confidence": 0.65},
-		Chunks: []pipeline.Row{{"_chunk_id": "chunk-001", "_source_path": "/evidence/report.docx", "_source_page": 2, "_source_row": 8, "_source_block_start": 8, "_source_block_end": 9, "text": "指标保持增长。"}},
-	})
-	if err != nil || len(rows) != 1 {
-		t.Fatalf("extract candidate: rows=%#v err=%v", rows, err)
-	}
-	if rows[0]["code"] != "F-01" || rows[0]["_source_path"] != "/evidence/report.docx" || rows[0]["_chunk_id"] != "chunk-001" || !strings.Contains(chat.prompt, "identity_fields") {
-		t.Fatalf("schema or evidence binding was lost: row=%#v prompt=%s", rows[0], chat.prompt)
-	}
-}
-
-func TestChunkPipelineDocument_EnforcesTokenBudgetAndEvidenceSpans(t *testing.T) {
-	text := strings.Repeat("知识工程", 80)
-	blocks := []pipeline.Row{{
-		"block_kind": "paragraph", "text": text, "_document_digest": "sha256:doc",
-		"_source_path": "/evidence/a.md", "_source_page": 1, "_source_row": 1, "_source_block": 1,
-		"_char_start": 0, "_char_end": len([]rune(text)), "heading_path": "测试",
-	}}
-	chunks := pipeline.ChunkPipelineDocument(blocks, "section-aware", 64)
-	if len(chunks) < 2 {
-		t.Fatalf("oversized block was not split: %#v", chunks)
-	}
-	for _, chunk := range chunks {
-		if pipeline.PipelineAnyInt(chunk["_token_estimate"], 0) > 64 || !pipeline.PipelineValuePresent(chunk["_evidence_ref"]) {
-			t.Fatalf("chunk exceeded budget or lost evidence: %#v", chunk)
-		}
-	}
-}
-
-func TestNormalizePipelineDocumentLayout_PreservesTableRowsAndCells(t *testing.T) {
-	text := "行业\t增速\n金融业（占41.1%）\t19.8"
-	blocks := []pipeline.Row{{
-		"block_kind": "table_row", "text": text, "_document_digest": "sha256:doc",
-		"_source_path": "/evidence/a.pdf", "_source_page": 2, "_source_row": 4, "_source_block": 4,
-	}}
-	normalized := pipeline.NormalizePipelineDocumentLayout(blocks, "table-first")
-	if len(normalized) != 1 || normalized[0]["text"] != text {
-		t.Fatalf("layout destroyed table structure: %#v", normalized)
-	}
-	chunks := pipeline.ChunkPipelineDocument(normalized, "section-aware", 800)
-	if len(chunks) != 1 || !strings.Contains(fmt.Sprint(chunks[0]["text"]), "金融业（占41.1%）\t19.8") {
-		t.Fatalf("chunking destroyed table structure: %#v", chunks)
-	}
-}
-
 type fixedPipelineDocumentExtractor struct{}
 
-func (fixedPipelineDocumentExtractor) ExtractDocumentCandidates(_ context.Context, request PipelineDocumentExtractRequest) ([]pipeline.Row, error) {
+func (fixedPipelineDocumentExtractor) ExtractDocumentCandidates(_ context.Context, request pipeline.DocumentExtractRequest) ([]pipeline.Row, error) {
 	if len(request.Chunks) == 0 {
 		return nil, nil
 	}
@@ -295,16 +239,6 @@ func (fixedPipelineDocumentExtractor) ExtractDocumentCandidates(_ context.Contex
 	}
 	pipeline.CopyPipelineDocumentEvidence(candidate, chunk)
 	return []pipeline.Row{candidate}, nil
-}
-
-type recordingPipelineDocumentChat struct {
-	response string
-	prompt   string
-}
-
-func (c *recordingPipelineDocumentChat) Chat(_ context.Context, prompt string) (string, error) {
-	c.prompt = prompt
-	return c.response, nil
 }
 
 func testPipelineDOCX(t *testing.T) []byte {

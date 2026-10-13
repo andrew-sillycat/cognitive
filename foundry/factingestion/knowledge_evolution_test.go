@@ -1,17 +1,17 @@
-package cognitive
+package factingestion
 
 import (
 	"context"
 	"fmt"
 	"testing"
 
-	"dintal.io/harvest/foundry/factingestion"
+	"dintal.io/harvest/foundry/pipeline"
 )
 
 type knowledgeEvolutionSourceStub struct {
 	tasks     map[string][]*IngestTask
-	runs      map[string][]PipelineProductionRun
-	reviews   map[string]*PipelineRunReview
+	runs      map[string][]pipeline.PipelineProductionRun
+	reviews   map[string]*pipeline.PipelineRunReview
 	decisions int
 }
 
@@ -19,11 +19,11 @@ func (s *knowledgeEvolutionSourceStub) ListTasks(_ context.Context, tenantID str
 	return s.tasks[tenantID], nil
 }
 
-func (s *knowledgeEvolutionSourceStub) ListPipelineProductionRuns(_ context.Context, taskID string) ([]PipelineProductionRun, error) {
+func (s *knowledgeEvolutionSourceStub) ListPipelineProductionRuns(_ context.Context, taskID string) ([]pipeline.PipelineProductionRun, error) {
 	return s.runs[taskID], nil
 }
 
-func (s *knowledgeEvolutionSourceStub) GetPipelineRunReview(_ context.Context, taskID, runID, tenantID string) (*PipelineRunReview, error) {
+func (s *knowledgeEvolutionSourceStub) GetPipelineRunReview(_ context.Context, taskID, runID, tenantID string) (*pipeline.PipelineRunReview, error) {
 	review := s.reviews[runID]
 	if review == nil || review.TaskID != taskID || tenantID != "tenant-a" {
 		return nil, fmt.Errorf("review not found")
@@ -31,7 +31,7 @@ func (s *knowledgeEvolutionSourceStub) GetPipelineRunReview(_ context.Context, t
 	return review, nil
 }
 
-func (s *knowledgeEvolutionSourceStub) DecidePipelineRunCandidate(_ context.Context, taskID, runID, candidateID, tenantID, actor string, request DecidePipelineCandidateRequest) (*PipelineRunReview, error) {
+func (s *knowledgeEvolutionSourceStub) DecidePipelineRunCandidate(_ context.Context, taskID, runID, candidateID, tenantID, actor string, request pipeline.DecidePipelineCandidateRequest) (*pipeline.PipelineRunReview, error) {
 	review, err := s.GetPipelineRunReview(context.Background(), taskID, runID, tenantID)
 	if err != nil || actor == "" {
 		return nil, fmt.Errorf("decision denied")
@@ -40,7 +40,7 @@ func (s *knowledgeEvolutionSourceStub) DecidePipelineRunCandidate(_ context.Cont
 		if review.Items[index].ID != candidateID {
 			continue
 		}
-		review.Items[index].Decision = &PipelineCandidateDecision{Verdict: request.Verdict, Reason: request.Reason, DecidedBy: actor, DecidedAt: "2026-07-19T08:00:00Z"}
+		review.Items[index].Decision = &pipeline.PipelineCandidateDecision{Verdict: request.Verdict, Reason: request.Reason, DecidedBy: actor, DecidedAt: "2026-07-19T08:00:00Z"}
 		review.Pending--
 		if request.Verdict == "confirmed" {
 			review.Confirmed++
@@ -55,13 +55,13 @@ func (s *knowledgeEvolutionSourceStub) DecidePipelineRunCandidate(_ context.Cont
 }
 
 func newKnowledgeEvolutionSourceStub() *knowledgeEvolutionSourceStub {
-	confirmed := &PipelineCandidateDecision{Verdict: "confirmed", DecidedBy: "reviewer", DecidedAt: "2026-07-19T07:00:00Z"}
+	confirmed := &pipeline.PipelineCandidateDecision{Verdict: "confirmed", DecidedBy: "reviewer", DecidedAt: "2026-07-19T07:00:00Z"}
 	return &knowledgeEvolutionSourceStub{
 		tasks: map[string][]*IngestTask{"tenant-a": {{ID: "task-1", TenantID: "tenant-a"}}},
-		runs:  map[string][]PipelineProductionRun{"task-1": {{ID: "run-1", TaskID: "task-1", TenantID: "tenant-a", Status: "awaiting_write_grant"}}},
-		reviews: map[string]*PipelineRunReview{"run-1": {
+		runs:  map[string][]pipeline.PipelineProductionRun{"task-1": {{ID: "run-1", TaskID: "task-1", TenantID: "tenant-a", Status: "awaiting_write_grant"}}},
+		reviews: map[string]*pipeline.PipelineRunReview{"run-1": {
 			RunID: "run-1", TaskID: "task-1", RequiresReview: true, Pending: 1, Confirmed: 1, QualityIssues: 1,
-			Items: []PipelineReviewCandidate{
+			Items: []pipeline.PipelineReviewCandidate{
 				{ID: "candidate-entity", TargetKind: "entity", TargetRef: "Finding", Properties: map[string]any{"code": "F-01", "name": "增长结论"}, Confidence: .88, SourceRef: "/report.docx#chunk=1", EvidenceSpan: "指标保持增长"},
 				{ID: "candidate-relation", TargetKind: "relation", TargetRef: "supports", FromEntityID: "finding-1", ToEntityID: "indicator-1", Confidence: .93, SourceRef: "/report.docx#chunk=2", Decision: confirmed},
 				{ID: "candidate-issue", TargetKind: "entity", TargetRef: "Finding", Properties: map[string]any{"name": "无编码"}, SourceRef: "/report.docx#chunk=3", QualityIssue: "identity field code is required"},
@@ -103,7 +103,7 @@ func TestKnowledgeEvolutionProjectsPersistedPipelineReviews(t *testing.T) {
 func TestKnowledgeEvolutionDecisionWritesBackToPipelineRun(t *testing.T) {
 	source := newKnowledgeEvolutionSourceStub()
 	service := NewKnowledgeEvolutionService(source)
-	id := factingestion.EvolutionCandidateID("run-1", "candidate-entity")
+	id := evolutionCandidateID("run-1", "candidate-entity")
 	candidate, err := service.Decide(context.Background(), "tenant-a", "reviewer-a", id, IntoGraphDecideRequest{Verdict: "confirmed", Reason: "证据充分"})
 	if err != nil || candidate.Verdict == nil || *candidate.Verdict != "confirmed" || source.decisions != 1 {
 		t.Fatalf("pipeline-backed decision failed: candidate=%#v decisions=%d err=%v", candidate, source.decisions, err)
@@ -115,7 +115,7 @@ func TestKnowledgeEvolutionDecisionWritesBackToPipelineRun(t *testing.T) {
 	if _, err := service.Decide(context.Background(), "tenant-a", "reviewer-a", "missing", IntoGraphDecideRequest{Verdict: "confirmed"}); err == nil {
 		t.Fatal("unknown candidate must fail")
 	}
-	issueID := factingestion.EvolutionCandidateID("run-1", "candidate-issue")
+	issueID := evolutionCandidateID("run-1", "candidate-issue")
 	if _, err := service.Decide(context.Background(), "tenant-a", "reviewer-a", issueID, IntoGraphDecideRequest{Verdict: "confirmed"}); err == nil {
 		t.Fatal("quality-isolated candidate must not be manually confirmed")
 	}
