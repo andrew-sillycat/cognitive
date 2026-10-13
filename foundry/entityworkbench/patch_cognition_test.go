@@ -1,9 +1,10 @@
-package cognitive
+package entityworkbench
 
 import (
 	"context"
 	"testing"
 
+	"dintal.io/harvest/foundry/snapshot"
 	"dintal.io/ontology/schema"
 )
 
@@ -28,7 +29,7 @@ func governanceTestModel() *schema.OntologyModel {
 
 // TestPatchCognitionAliasSynonyms 验证 PATCH 写 alias/synonyms 到 overlay（本体补充层），不触本体模型。
 func TestPatchCognitionAliasSynonyms(t *testing.T) {
-	snap := &mockLogicSnapshot{model: governanceTestModel()}
+	snap := snapshot.Static{Model: governanceTestModel()}
 	store := newMemStore()
 	overlays := NewMemOverlayStore()
 	svc := NewEntityWorkbenchService(snap, nil, store, overlays, nil)
@@ -116,7 +117,7 @@ func TestPatchCognitionAliasSynonyms(t *testing.T) {
 
 // TestPatchCognitionUnknownProperty 校验未知属性返回错误。
 func TestPatchCognitionUnknownProperty(t *testing.T) {
-	snap := &mockLogicSnapshot{model: governanceTestModel()}
+	snap := snapshot.Static{Model: governanceTestModel()}
 	svc := NewEntityWorkbenchService(snap, nil, newMemStore(), NewMemOverlayStore(), nil)
 
 	_, err := svc.PatchCognition(context.Background(), "CheckRecord", "NO_SUCH_FIELD", PatchCognitionRequest{})
@@ -126,7 +127,7 @@ func TestPatchCognitionUnknownProperty(t *testing.T) {
 }
 
 func TestPatchEntityTypeSynonymsAffectHeader(t *testing.T) {
-	snap := &mockLogicSnapshot{model: governanceTestModel()}
+	snap := snapshot.Static{Model: governanceTestModel()}
 	svc := NewEntityWorkbenchService(snap, nil, newMemStore(), NewMemOverlayStore(), nil)
 
 	resp, err := svc.PatchEntityType(context.Background(), "CheckRecord", PatchEntityTypeRequest{
@@ -152,7 +153,7 @@ func TestPatchEntityTypeSynonymsAffectHeader(t *testing.T) {
 }
 
 func TestSuggestMetadata(t *testing.T) {
-	svc := NewEntityWorkbenchService(&mockLogicSnapshot{model: governanceTestModel()}, nil, newMemStore(), NewMemOverlayStore(), nil)
+	svc := NewEntityWorkbenchService(snapshot.Static{Model: governanceTestModel()}, nil, newMemStore(), NewMemOverlayStore(), nil)
 
 	resp, err := svc.SuggestMetadata(context.Background(), SuggestMetadataRequest{
 		SourceID:  "crm",

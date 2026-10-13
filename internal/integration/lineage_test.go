@@ -1,11 +1,21 @@
-package cognitive
+package integration
 
 import (
 	"context"
 	"strings"
 	"testing"
 
+	"dintal.io/harvest/aip/trace"
+	"dintal.io/harvest/foundry/lineage"
+
 	"dintal.io/ontology/schema"
+)
+
+// 保留旧 cognitive/lineage_prefixes_compat.go 的契约值，不扩大生产 API。
+const (
+	knowledgeObjectPrefix   = "obj:"
+	knowledgeRelationPrefix = "rel:"
+	knowledgeLogicPrefix    = "logic:"
 )
 
 // lineageTestModel 与 foundry/businessmap/card_service_test.go 中的副本同源，改动需同步。
@@ -38,8 +48,8 @@ func lineageTestModel() *schema.OntologyModel {
 }
 
 func TestKnowledgeListAssetsCoversThreeTypes(t *testing.T) {
-	svc := NewKnowledgeLineageService(staticSnapshot{model: lineageTestModel()}, nil)
-	list, err := svc.ListAssets(context.Background(), ListKnowledgeAssetsParams{})
+	svc := lineage.NewKnowledgeLineageService(staticSnapshot{model: lineageTestModel()}, nil)
+	list, err := svc.ListAssets(context.Background(), lineage.ListKnowledgeAssetsParams{})
 	if err != nil {
 		t.Fatalf("list assets: %v", err)
 	}
@@ -58,8 +68,8 @@ func TestKnowledgeListAssetsCoversThreeTypes(t *testing.T) {
 }
 
 func TestKnowledgeListAssetsTypeFilter(t *testing.T) {
-	svc := NewKnowledgeLineageService(staticSnapshot{model: lineageTestModel()}, nil)
-	list, err := svc.ListAssets(context.Background(), ListKnowledgeAssetsParams{Type: "logic"})
+	svc := lineage.NewKnowledgeLineageService(staticSnapshot{model: lineageTestModel()}, nil)
+	list, err := svc.ListAssets(context.Background(), lineage.ListKnowledgeAssetsParams{Type: "logic"})
 	if err != nil {
 		t.Fatalf("list assets: %v", err)
 	}
@@ -72,7 +82,7 @@ func TestKnowledgeListAssetsTypeFilter(t *testing.T) {
 }
 
 func TestKnowledgeLogicAssetMultiSource(t *testing.T) {
-	svc := NewKnowledgeLineageService(staticSnapshot{model: lineageTestModel()}, nil)
+	svc := lineage.NewKnowledgeLineageService(staticSnapshot{model: lineageTestModel()}, nil)
 	detail, err := svc.GetAsset(context.Background(), knowledgeLogicPrefix+"rule_responsibility_match")
 	if err != nil {
 		t.Fatalf("get logic asset: %v", err)
@@ -93,7 +103,7 @@ func TestKnowledgeLogicAssetMultiSource(t *testing.T) {
 }
 
 func TestKnowledgeObjectFieldProvenance(t *testing.T) {
-	svc := NewKnowledgeLineageService(staticSnapshot{model: lineageTestModel()}, nil)
+	svc := lineage.NewKnowledgeLineageService(staticSnapshot{model: lineageTestModel()}, nil)
 	detail, err := svc.GetAsset(context.Background(), knowledgeObjectPrefix+"Unit")
 	if err != nil {
 		t.Fatalf("get object asset: %v", err)
@@ -107,14 +117,14 @@ func TestKnowledgeObjectFieldProvenance(t *testing.T) {
 }
 
 func TestKnowledgeUnknownAsset(t *testing.T) {
-	svc := NewKnowledgeLineageService(staticSnapshot{model: lineageTestModel()}, nil)
+	svc := lineage.NewKnowledgeLineageService(staticSnapshot{model: lineageTestModel()}, nil)
 	if _, err := svc.GetAsset(context.Background(), "bogus:xxx"); err == nil {
 		t.Fatal("expected error for unknown asset id")
 	}
 }
 
 func TestReasoningListAndDetail(t *testing.T) {
-	svc := NewReasoningLineageService(NewMemReasoningTraceStore())
+	svc := trace.NewReasoningLineageService(trace.NewMemReasoningTraceStore())
 	list, err := svc.ListTraces(context.Background())
 	if err != nil {
 		t.Fatalf("list traces: %v", err)
@@ -137,7 +147,7 @@ func TestReasoningListAndDetail(t *testing.T) {
 }
 
 func TestReasoningTraceNotFound(t *testing.T) {
-	svc := NewReasoningLineageService(NewMemReasoningTraceStore())
+	svc := trace.NewReasoningLineageService(trace.NewMemReasoningTraceStore())
 	if _, err := svc.GetTrace(context.Background(), "nope"); err == nil {
 		t.Fatal("expected not-found error")
 	}
@@ -145,8 +155,8 @@ func TestReasoningTraceNotFound(t *testing.T) {
 
 // TestLineageBidirectionalCrosslink 验证红线 R4：知识 → 推理与推理 → 知识 id 对齐。
 func TestLineageBidirectionalCrosslink(t *testing.T) {
-	reasoning := NewReasoningLineageService(NewMemReasoningTraceStore())
-	knowledge := NewKnowledgeLineageService(staticSnapshot{model: lineageTestModel()}, nil)
+	reasoning := trace.NewReasoningLineageService(trace.NewMemReasoningTraceStore())
+	knowledge := lineage.NewKnowledgeLineageService(staticSnapshot{model: lineageTestModel()}, nil)
 	knowledge.SetReasoningLookup(reasoning)
 
 	// 推理 → 知识：trace 读取了 logic asset

@@ -4,7 +4,7 @@ import "dintal.io/ontology/schema"
 
 // 与 foundry/businessmap/skeleton_test.go 的测试 fixture 同源，迁自 cognitive/skeleton_test.go。
 // 仅为包内测试保留/复制；模型、快照和 OAG 行为的改动需同步，不扩大生产 API。
-// 剩余消费者：lineage_test.go、lineage_view_test.go、ingest_service_test.go（staticSnapshot），
+// 剩余消费者：ingest_service_test.go（staticSnapshot），
 // platform_capability_test.go（staticSnapshot、newTestModel）；无剩余 fakeOAG 消费者，故不保留。
 // 测试用 ontology — 三个 EntityType 各占一个 cognitive_domain，
 // 一条关系，一条规则，足以覆盖 list / detail / overview 三条路径。

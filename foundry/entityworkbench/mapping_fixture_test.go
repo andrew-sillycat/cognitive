@@ -1,4 +1,4 @@
-package cognitive
+package entityworkbench
 
 import (
 	"context"
@@ -6,9 +6,9 @@ import (
 	"dintal.io/ontology/schema"
 )
 
-// memMappingStore 保留给尚未迁移的 patch_cognition_test.go。
-// 从原 cognitive/mapping_test.go 复制最小 fixture；与现 foundry/datasupply/mapping_test.go、
-// foundry/governance/governance_projection_test.go 中的副本同源，方法语义保持一致，改动需同步。
+// memMappingStore 供迁移后的 patch_cognition_test.go 使用，保留完整 CRUD/audit 行为。
+// 原 cognitive/mapping_test.go 的同源 fixture；legacy 副本已随最后消费者迁出而回收。
+// 与 foundry/datasupply/mapping_test.go、foundry/governance/governance_projection_test.go 同源，CRUD/audit 语义改动需同步。
 type memMappingStore struct {
 	data   map[string]map[string]*schema.SourceMappingDef // entityType -> key -> binding
 	audits []string

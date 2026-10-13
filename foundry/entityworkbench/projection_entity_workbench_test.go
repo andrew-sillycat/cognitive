@@ -1,9 +1,10 @@
-package cognitive
+package entityworkbench
 
 import (
 	"context"
 	"testing"
 
+	"dintal.io/harvest/foundry/snapshot"
 	"dintal.io/ontology/schema"
 )
 
@@ -46,7 +47,7 @@ func TestEntityWorkbenchProjectionExposesFederatedFeatureContract(t *testing.T) 
 		Actions: []schema.ActionDef{{ID: "device.inspect", Name: "检查设备", TargetEntity: "Device", Status: "active"}},
 	}
 
-	service := NewEntityWorkbenchService(StaticSnapshot{Model: model}, nil, nil, nil, nil)
+	service := NewEntityWorkbenchService(snapshot.Static{Model: model}, nil, nil, nil, nil)
 	projection, err := service.GetEntityWorkbenchProjection(context.Background(), "Device")
 	if err != nil {
 		t.Fatalf("GetEntityWorkbenchProjection: %v", err)
@@ -108,7 +109,7 @@ func TestEntityWorkbenchProjectionKeepsCompositeIdentityAsOneContract(t *testing
 		},
 	}
 
-	service := NewEntityWorkbenchService(StaticSnapshot{Model: model}, nil, nil, nil, nil)
+	service := NewEntityWorkbenchService(snapshot.Static{Model: model}, nil, nil, nil, nil)
 	projection, err := service.GetEntityWorkbenchProjection(context.Background(), "Device")
 	if err != nil {
 		t.Fatalf("GetEntityWorkbenchProjection: %v", err)
@@ -143,7 +144,7 @@ func TestEntityWorkbenchProjectionMergesCanonicalAndOverlayAliases(t *testing.T)
 			},
 		},
 	}
-	service := NewEntityWorkbenchService(StaticSnapshot{Model: model}, nil, nil, nil, nil)
+	service := NewEntityWorkbenchService(snapshot.Static{Model: model}, nil, nil, nil, nil)
 	if _, err := service.PatchEntityType(context.Background(), "Device", PatchEntityTypeRequest{
 		Synonyms: []string{"资产设备", "设备", " 生产设备 ", "资产设备"},
 	}); err != nil {

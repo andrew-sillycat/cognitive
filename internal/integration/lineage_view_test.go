@@ -1,21 +1,24 @@
-package cognitive
+package integration
 
 import (
 	"context"
 	"strings"
 	"testing"
+
+	"dintal.io/harvest/aip/trace"
+	"dintal.io/harvest/foundry/lineage"
 )
 
-func newLineageView() *LineageViewService {
-	reasoning := NewReasoningLineageService(NewMemReasoningTraceStore())
-	knowledge := NewKnowledgeLineageService(staticSnapshot{model: lineageTestModel()}, nil)
+func newLineageView() *lineage.LineageViewService {
+	reasoning := trace.NewReasoningLineageService(trace.NewMemReasoningTraceStore())
+	knowledge := lineage.NewKnowledgeLineageService(staticSnapshot{model: lineageTestModel()}, nil)
 	knowledge.SetReasoningLookup(reasoning)
-	return NewLineageViewService(knowledge, reasoning, staticSnapshot{model: lineageTestModel()})
+	return lineage.NewLineageViewService(knowledge, reasoning, staticSnapshot{model: lineageTestModel()})
 }
 
 func TestFactAssetsFlattened(t *testing.T) {
 	view := newLineageView()
-	assets, err := view.FactAssets(context.Background(), ListKnowledgeAssetsParams{})
+	assets, err := view.FactAssets(context.Background(), lineage.ListKnowledgeAssetsParams{})
 	if err != nil {
 		t.Fatalf("fact assets: %v", err)
 	}
@@ -83,7 +86,7 @@ func TestReasoningTracesReshape(t *testing.T) {
 	if err != nil {
 		t.Fatalf("reasoning traces: %v", err)
 	}
-	var industry *ReasoningTraceView
+	var industry *lineage.ReasoningTraceView
 	for i := range traces {
 		if traces[i].ID == "trace_industry_route" {
 			industry = &traces[i]
@@ -112,7 +115,7 @@ func TestReasoningTracesReshape(t *testing.T) {
 // TestReasoningFactCrossRefToFactAsset 前端约束 #1：facts[].assetId 必须对得上 fact-asset id。
 func TestReasoningFactCrossRefToFactAsset(t *testing.T) {
 	view := newLineageView()
-	facts, err := view.FactAssets(context.Background(), ListKnowledgeAssetsParams{})
+	facts, err := view.FactAssets(context.Background(), lineage.ListKnowledgeAssetsParams{})
 	if err != nil {
 		t.Fatalf("fact assets: %v", err)
 	}

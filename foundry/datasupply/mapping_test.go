@@ -9,7 +9,7 @@ import (
 )
 
 // memMappingStore 内存实现，验证 MappingService 的校验门 + CRUD 编排，不碰 DB。
-// 与 cognitive/mapping_fixture_test.go、foundry/governance/governance_projection_test.go 中的副本同源，改动需同步。
+// 与 foundry/entityworkbench/mapping_fixture_test.go、foundry/governance/governance_projection_test.go 中的副本同源，改动需同步。
 type memMappingStore struct {
 	data   map[string]map[string]*schema.SourceMappingDef // entityType -> key -> binding
 	audits []string
