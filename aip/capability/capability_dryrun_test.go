@@ -1,10 +1,11 @@
-package cognitive
+package capability
 
 import (
 	"context"
 	"strings"
 	"testing"
 
+	"dintal.io/harvest/aip/logic"
 	"dintal.io/ontology/schema"
 )
 
@@ -71,7 +72,7 @@ func capDryRunModel() *schema.OntologyModel {
 func TestDryRunCapabilityHitsRuleSet(t *testing.T) {
 	svc := NewCapabilityDryRunService(
 		&mockLogicSnapshot{model: capDryRunModel()},
-		NewLogicDryRunService(&mockLogicSnapshot{model: capDryRunModel()}, nil),
+		logic.NewLogicDryRunService(&mockLogicSnapshot{model: capDryRunModel()}, nil),
 		nil,
 	)
 
@@ -150,7 +151,7 @@ func TestDryRunCapabilityHitsRuleSet(t *testing.T) {
 func TestDryRunCapabilityRecordsUnmatched(t *testing.T) {
 	svc := NewCapabilityDryRunService(
 		&mockLogicSnapshot{model: capDryRunModel()},
-		NewLogicDryRunService(&mockLogicSnapshot{model: capDryRunModel()}, nil),
+		logic.NewLogicDryRunService(&mockLogicSnapshot{model: capDryRunModel()}, nil),
 		nil,
 	)
 
@@ -184,7 +185,7 @@ func TestDryRunCapabilityRecordsUnmatched(t *testing.T) {
 func TestDryRunCapabilityNotFound(t *testing.T) {
 	svc := NewCapabilityDryRunService(
 		&mockLogicSnapshot{model: capDryRunModel()},
-		NewLogicDryRunService(&mockLogicSnapshot{model: capDryRunModel()}, nil),
+		logic.NewLogicDryRunService(&mockLogicSnapshot{model: capDryRunModel()}, nil),
 		nil,
 	)
 

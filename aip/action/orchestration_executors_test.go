@@ -1,10 +1,11 @@
-package cognitive
+package action
 
 import (
 	"context"
 	"errors"
 	"testing"
 
+	"dintal.io/harvest/aip/recall"
 	"dintal.io/ontology/schema"
 )
 
@@ -27,7 +28,7 @@ func TestDeterministicExecutorRegisteredHandler(t *testing.T) {
 	if len(cols) != 2 || cols[0] != "name" || cols[1] != "age" {
 		t.Errorf("columns = %v, want [name age]", cols)
 	}
-	if out.ResolvedBy != RecallResolvedLexical {
+	if out.ResolvedBy != recall.RecallResolvedLexical {
 		t.Errorf("ResolvedBy = %q", out.ResolvedBy)
 	}
 }

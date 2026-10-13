@@ -1,9 +1,11 @@
-package cognitive
+package capability
 
 import (
 	"context"
 	"testing"
 
+	"dintal.io/harvest/aip/logic"
+	"dintal.io/harvest/aip/trace"
 	"dintal.io/ontology/schema"
 )
 
@@ -45,13 +47,13 @@ func runtimeEvent() CapabilityEvent {
 	}
 }
 
-func newRuntime(model *schema.OntologyModel) (*CapabilityRuntime, *MemRuleTraceStore, *MemActionLogStore, *MemCapabilityRunStore) {
+func newRuntime(model *schema.OntologyModel) (*CapabilityRuntime, *trace.MemRuleTraceStore, *trace.MemActionLogStore, *MemCapabilityRunStore) {
 	snap := &mockLogicSnapshot{model: model}
 	runs := NewMemCapabilityRunStore()
-	traces := NewMemRuleTraceStore()
-	logs := NewMemActionLogStore()
+	traces := trace.NewMemRuleTraceStore()
+	logs := trace.NewMemActionLogStore()
 	capEngine := NewCapabilityEngine(snap, nil, runs)
-	logicEngine := NewLogicEngine(snap, NewLogicDryRunService(snap, nil), traces)
+	logicEngine := logic.NewLogicEngine(snap, logic.NewLogicDryRunService(snap, nil), traces)
 	executor := NewActionExecutor(snap, capEngine, logs)
 	rt := NewCapabilityRuntime(capEngine, logicEngine, executor, runs, traces, logs)
 	return rt, traces, logs, runs
@@ -209,7 +211,7 @@ func TestActionExecutorSkipsUndeclared(t *testing.T) {
 	runs := NewMemCapabilityRunStore()
 	run := activeRun()
 	_ = runs.Create(context.Background(), run)
-	executor := NewActionExecutor(snap, NewCapabilityEngine(snap, nil, runs), NewMemActionLogStore())
+	executor := NewActionExecutor(snap, NewCapabilityEngine(snap, nil, runs), trace.NewMemActionLogStore())
 
 	res, err := executor.Execute(context.Background(), run, ActionExecuteInput{
 		ActionRefs: []string{"action_does_not_exist"},

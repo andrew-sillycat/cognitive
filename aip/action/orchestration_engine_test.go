@@ -1,10 +1,11 @@
-package cognitive
+package action
 
 import (
 	"context"
 	"errors"
 	"testing"
 
+	"dintal.io/harvest/foundry/snapshot"
 	"dintal.io/ontology/schema"
 )
 
@@ -48,7 +49,7 @@ func TestOrchestrationPipesOutputToNextInput(t *testing.T) {
 	llm := &recordingExecutor{resolvedBy: "llm", out: map[string]any{"entities": 3}}
 	val := &recordingExecutor{resolvedBy: "validate", out: map[string]any{"ok": true}}
 
-	eng := NewOrchestrationEngine(staticSnapshot{model: orchTestModel(schema.OrchestrationFailHalt)}, map[string]BlockExecutor{
+	eng := NewOrchestrationEngine(snapshot.Static{Model: orchTestModel(schema.OrchestrationFailHalt)}, map[string]BlockExecutor{
 		schema.ActionEvalDeterministic: det,
 		schema.ActionEvalLLM:           llm,
 		schema.ActionEvalValidate:      val,
@@ -86,7 +87,7 @@ func TestOrchestrationLLMContextIsolation(t *testing.T) {
 	llm := &recordingExecutor{resolvedBy: "llm", out: map[string]any{"entities": 1}}
 	val := &recordingExecutor{resolvedBy: "validate", out: map[string]any{}}
 
-	eng := NewOrchestrationEngine(staticSnapshot{model: orchTestModel(schema.OrchestrationFailHalt)}, map[string]BlockExecutor{
+	eng := NewOrchestrationEngine(snapshot.Static{Model: orchTestModel(schema.OrchestrationFailHalt)}, map[string]BlockExecutor{
 		schema.ActionEvalDeterministic: det,
 		schema.ActionEvalLLM:           llm,
 		schema.ActionEvalValidate:      val,
@@ -115,7 +116,7 @@ func TestOrchestrationEvalKindRouting(t *testing.T) {
 	llm := &spyExecutor{onExec: func(a schema.ActionDef) { llmCalledFor = append(llmCalledFor, a.ID) }, resolvedBy: "llm"}
 	val := &recordingExecutor{resolvedBy: "validate", out: map[string]any{}}
 
-	eng := NewOrchestrationEngine(staticSnapshot{model: orchTestModel(schema.OrchestrationFailHalt)}, map[string]BlockExecutor{
+	eng := NewOrchestrationEngine(snapshot.Static{Model: orchTestModel(schema.OrchestrationFailHalt)}, map[string]BlockExecutor{
 		schema.ActionEvalDeterministic: det,
 		schema.ActionEvalLLM:           llm,
 		schema.ActionEvalValidate:      val,
@@ -135,7 +136,7 @@ func TestOrchestrationHaltPreservesOutput(t *testing.T) {
 	llm := &recordingExecutor{resolvedBy: "llm", failWith: errors.New("llm timeout")}
 	val := &recordingExecutor{resolvedBy: "validate", out: map[string]any{}}
 
-	eng := NewOrchestrationEngine(staticSnapshot{model: orchTestModel(schema.OrchestrationFailHalt)}, map[string]BlockExecutor{
+	eng := NewOrchestrationEngine(snapshot.Static{Model: orchTestModel(schema.OrchestrationFailHalt)}, map[string]BlockExecutor{
 		schema.ActionEvalDeterministic: det,
 		schema.ActionEvalLLM:           llm,
 		schema.ActionEvalValidate:      val,
@@ -158,7 +159,7 @@ func TestOrchestrationHaltPreservesOutput(t *testing.T) {
 }
 
 func TestOrchestrationNotFound(t *testing.T) {
-	eng := NewOrchestrationEngine(staticSnapshot{model: &schema.OntologyModel{}}, map[string]BlockExecutor{})
+	eng := NewOrchestrationEngine(snapshot.Static{Model: &schema.OntologyModel{}}, map[string]BlockExecutor{})
 	if _, err := eng.Run(context.Background(), "nope", nil); err == nil {
 		t.Fatal("expected error for unknown orchestration")
 	}

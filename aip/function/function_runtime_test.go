@@ -1,4 +1,4 @@
-package cognitive
+package function
 
 import (
 	"context"
@@ -12,7 +12,7 @@ type functionRuntimeSnapshot struct{ model *schema.OntologyModel }
 func (s functionRuntimeSnapshot) CurrentModel() *schema.OntologyModel { return s.model }
 
 func TestFunctionRuntimeEvaluatesExprFunction(t *testing.T) {
-	runtime := NewFunctionRuntime(functionRuntimeSnapshot{model: &schema.OntologyModel{
+	runtime := NewRuntime(functionRuntimeSnapshot{model: &schema.OntologyModel{
 		Functions: []schema.FunctionSpec{{
 			DefinitionEnvelope: schema.DefinitionEnvelope{ID: "budget_rate"},
 			Inputs:             []schema.FunctionPort{{Name: "actual", Required: true}, {Name: "budget", Required: true}},
@@ -21,7 +21,7 @@ func TestFunctionRuntimeEvaluatesExprFunction(t *testing.T) {
 			Deterministic:      true,
 		}},
 	}})
-	got, err := runtime.Run(context.Background(), FunctionRunRequest{FunctionID: "budget_rate", Inputs: map[string]any{"actual": 25, "budget": 100}})
+	got, err := runtime.Run(context.Background(), RunRequest{FunctionID: "budget_rate", Inputs: map[string]any{"actual": 25, "budget": 100}})
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -1,4 +1,4 @@
-package cognitive
+package ask
 
 import (
 	"context"
@@ -37,7 +37,7 @@ func TestBuildQAIndexRecords_DedupTargets(t *testing.T) {
 		},
 	}
 	now := time.Date(2026, 5, 30, 0, 0, 0, 0, time.UTC)
-	records := buildQAIndexRecords(trace, "default", "u1", now)
+	records := BuildQAIndexRecords(trace, "default", "u1", now)
 	if got, want := len(records), 2; got != want {
 		t.Fatalf("records len = %d, want %d", got, want)
 	}

@@ -1,10 +1,10 @@
-package cognitive
+package km
 
 import (
 	"context"
 	"testing"
 
-	"dintal.io/harvest/aip/kmclient"
+	kmclient "dintal.io/harvest/aip/kmclient"
 	"dintal.io/ontology/registry"
 	"dintal.io/ontology/schema"
 )
@@ -41,7 +41,7 @@ func embeddingEntityType() schema.EntityTypeDef {
 }
 
 func TestSyncEntityUploadsEmbeddingAndWritesRagRefs(t *testing.T) {
-	mock := km.NewMockClient()
+	mock := kmclient.NewMockClient()
 	store := newFakeInstanceStore()
 	up := NewInstanceSemanticUploader(mock, store)
 
@@ -79,7 +79,7 @@ func TestSyncEntityUploadsEmbeddingAndWritesRagRefs(t *testing.T) {
 }
 
 func TestSyncEntitySkipsUnchangedContent(t *testing.T) {
-	mock := km.NewMockClient()
+	mock := kmclient.NewMockClient()
 	store := newFakeInstanceStore()
 	up := NewInstanceSemanticUploader(mock, store)
 
@@ -113,7 +113,7 @@ func TestSyncEntitySkipsUnchangedContent(t *testing.T) {
 }
 
 func TestSyncEntityReuploadsOnContentChange(t *testing.T) {
-	mock := km.NewMockClient()
+	mock := kmclient.NewMockClient()
 	store := newFakeInstanceStore()
 	up := NewInstanceSemanticUploader(mock, store)
 
@@ -144,7 +144,7 @@ func TestSyncEntityReuploadsOnContentChange(t *testing.T) {
 }
 
 func TestSyncEntityNoEmbeddingProps(t *testing.T) {
-	mock := km.NewMockClient()
+	mock := kmclient.NewMockClient()
 	store := newFakeInstanceStore()
 	up := NewInstanceSemanticUploader(mock, store)
 

@@ -1,11 +1,9 @@
-package cognitive
+package recommend
 
 import (
 	"context"
 	"errors"
 	"testing"
-
-	"dintal.io/harvest/aip/recommend"
 )
 
 // fakeRefinerChat 按预设回复模拟框架 LLM。
@@ -20,8 +18,8 @@ func (f *fakeRefinerChat) Chat(_ context.Context, query string) (string, error) 
 	return f.reply, f.err
 }
 
-func metricCand(name string, conf float64, resolvedBy string) recommend.Candidate {
-	return recommend.Candidate{
+func migrationMetricCand(name string, conf float64, resolvedBy string) Candidate {
+	return Candidate{
 		Kind:       "metric",
 		Payload:    map[string]any{"name": name},
 		Confidence: conf,
@@ -44,11 +42,11 @@ func TestMetricRefinerReordersAndAdjusts(t *testing.T) {
 	]`}
 	r := NewMetricRefiner(chat)
 
-	in := []recommend.Candidate{
-		metricCand("任务总数", 0.8, recommend.ResolvedByStructural),
-		metricCand("逾期任务数", 0.5, recommend.ResolvedByData),
+	in := []Candidate{
+		migrationMetricCand("任务总数", 0.8, ResolvedByStructural),
+		migrationMetricCand("逾期任务数", 0.5, ResolvedByData),
 	}
-	out, err := r.Refine(context.Background(), in, &recommend.RecommendContext{EntityIDs: []string{"SupervisionTask"}})
+	out, err := r.Refine(context.Background(), in, &RecommendContext{EntityIDs: []string{"SupervisionTask"}})
 	if err != nil {
 		t.Fatalf("Refine error = %v", err)
 	}
@@ -80,7 +78,7 @@ func TestMetricRefinerNeverFabricates(t *testing.T) {
 	]`}
 	r := NewMetricRefiner(chat)
 
-	in := []recommend.Candidate{metricCand("任务总数", 0.8, recommend.ResolvedByStructural)}
+	in := []Candidate{migrationMetricCand("任务总数", 0.8, ResolvedByStructural)}
 	out, err := r.Refine(context.Background(), in, nil)
 	if err != nil {
 		t.Fatalf("Refine error = %v", err)
@@ -101,9 +99,9 @@ func TestMetricRefinerLLMErrorDegrades(t *testing.T) {
 	chat := &fakeRefinerChat{err: errors.New("llm unavailable")}
 	r := NewMetricRefiner(chat)
 
-	in := []recommend.Candidate{
-		metricCand("任务总数", 0.8, recommend.ResolvedByStructural),
-		metricCand("逾期任务数", 0.5, recommend.ResolvedByData),
+	in := []Candidate{
+		migrationMetricCand("任务总数", 0.8, ResolvedByStructural),
+		migrationMetricCand("逾期任务数", 0.5, ResolvedByData),
 	}
 	out, err := r.Refine(context.Background(), in, nil)
 	if err != nil {
@@ -112,7 +110,7 @@ func TestMetricRefinerLLMErrorDegrades(t *testing.T) {
 	if len(out) != 2 || candidatePayloadName(out[0]) != "任务总数" {
 		t.Fatal("llm error should degrade to original deterministic candidates unchanged")
 	}
-	if out[0].ResolvedBy != recommend.ResolvedByStructural {
+	if out[0].ResolvedBy != ResolvedByStructural {
 		t.Errorf("degraded out[0].ResolvedBy = %q, want unchanged structural", out[0].ResolvedBy)
 	}
 }
@@ -122,7 +120,7 @@ func TestMetricRefinerGarbageResponseDegrades(t *testing.T) {
 	chat := &fakeRefinerChat{reply: "抱歉我无法处理这个请求"}
 	r := NewMetricRefiner(chat)
 
-	in := []recommend.Candidate{metricCand("任务总数", 0.8, recommend.ResolvedByStructural)}
+	in := []Candidate{migrationMetricCand("任务总数", 0.8, ResolvedByStructural)}
 	out, err := r.Refine(context.Background(), in, nil)
 	if err != nil {
 		t.Fatalf("Refine error = %v", err)
@@ -137,10 +135,10 @@ func TestMetricRefinerUnmentionedKept(t *testing.T) {
 	chat := &fakeRefinerChat{reply: `[{"name":"逾期任务数","confidence":0.9}]`}
 	r := NewMetricRefiner(chat)
 
-	in := []recommend.Candidate{
-		metricCand("任务总数", 0.8, recommend.ResolvedByStructural),
-		metricCand("逾期任务数", 0.5, recommend.ResolvedByData),
-		metricCand("完成率", 0.6, recommend.ResolvedByData),
+	in := []Candidate{
+		migrationMetricCand("任务总数", 0.8, ResolvedByStructural),
+		migrationMetricCand("逾期任务数", 0.5, ResolvedByData),
+		migrationMetricCand("完成率", 0.6, ResolvedByData),
 	}
 	out, err := r.Refine(context.Background(), in, nil)
 	if err != nil {

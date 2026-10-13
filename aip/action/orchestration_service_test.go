@@ -1,10 +1,12 @@
-package cognitive
+package action
 
 import (
 	"context"
 	"strings"
 	"testing"
 
+	"dintal.io/harvest/foundry/entityworkbench"
+	"dintal.io/harvest/foundry/snapshot"
 	"dintal.io/ontology/schema"
 )
 
@@ -28,14 +30,14 @@ func orchServiceModel() *schema.OntologyModel {
 
 func newOrchService(t *testing.T) *OrchestrationService {
 	t.Helper()
-	snap := staticSnapshot{model: orchServiceModel()}
+	snap := snapshot.Static{Model: orchServiceModel()}
 	det := NewDeterministicExecutor()
 	val := NewValidateExecutor()
 	eng := NewOrchestrationEngine(snap, map[string]BlockExecutor{
 		schema.ActionEvalDeterministic: det,
 		schema.ActionEvalValidate:      val,
 	})
-	return NewOrchestrationService(snap, eng, NewMemOrchestrationDraftStore(), NewMemOrchestrationRunStore(), NewMemProposalStore())
+	return NewOrchestrationService(snap, eng, NewMemOrchestrationDraftStore(), NewMemOrchestrationRunStore(), migrationProposalAdapter{store: entityworkbench.NewMemProposalStore()})
 }
 
 func TestOrchServiceListAndDetail(t *testing.T) {

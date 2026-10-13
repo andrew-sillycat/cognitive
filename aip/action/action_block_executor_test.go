@@ -1,9 +1,10 @@
-package cognitive
+package action
 
 import (
 	"context"
 	"testing"
 
+	"dintal.io/harvest/foundry/snapshot"
 	"dintal.io/ontology/schema"
 )
 
@@ -50,7 +51,7 @@ func blockModel() *schema.OntologyModel {
 
 func TestActionBlock_LLMBlockProducesStructuredOutput(t *testing.T) {
 	chat := &fakeBlockChat{}
-	x := NewActionBlockExecutor(StaticSnapshot{Model: blockModel()}, chat)
+	x := NewActionBlockExecutor(snapshot.Static{Model: blockModel()}, chat)
 	res, err := x.ExecuteBlock(context.Background(), "understand", map[string]any{"raw": "来文正文"})
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
@@ -69,7 +70,7 @@ func TestActionBlock_LLMBlockProducesStructuredOutput(t *testing.T) {
 func TestActionBlock_DeterministicRejectsLLM(t *testing.T) {
 	// deterministic 动作没注册处理器 → 报错，绝不用 LLM 兜底。
 	chat := &fakeBlockChat{}
-	x := NewActionBlockExecutor(StaticSnapshot{Model: blockModel()}, chat)
+	x := NewActionBlockExecutor(snapshot.Static{Model: blockModel()}, chat)
 	_, err := x.ExecuteBlock(context.Background(), "plan_route", map[string]any{})
 	if err == nil {
 		t.Fatal("deterministic block without handler should error")
@@ -80,7 +81,7 @@ func TestActionBlock_DeterministicRejectsLLM(t *testing.T) {
 }
 
 func TestActionBlock_DeterministicWithHandler(t *testing.T) {
-	x := NewActionBlockExecutor(StaticSnapshot{Model: blockModel()}, nil)
+	x := NewActionBlockExecutor(snapshot.Static{Model: blockModel()}, nil)
 	if err := x.RegisterDeterministic("plan_route", func(_ context.Context, in map[string]any) (map[string]any, error) {
 		return map[string]any{"route": "A->B", "from": in["title"]}, nil
 	}); err != nil {
@@ -98,7 +99,7 @@ func TestActionBlock_DeterministicWithHandler(t *testing.T) {
 func TestActionBlock_LegacyNormalizesToDeterministic(t *testing.T) {
 	// 无 IO 的动作按 deterministic 处理：无处理器即报错（不碰 LLM）。
 	chat := &fakeBlockChat{}
-	x := NewActionBlockExecutor(StaticSnapshot{Model: blockModel()}, chat)
+	x := NewActionBlockExecutor(snapshot.Static{Model: blockModel()}, chat)
 	_, err := x.ExecuteBlock(context.Background(), "legacy", map[string]any{})
 	if err == nil {
 		t.Fatal("legacy (no io) should be deterministic and error without handler")
@@ -110,7 +111,7 @@ func TestActionBlock_LegacyNormalizesToDeterministic(t *testing.T) {
 
 func TestActionBlock_ChainThreadsOutputToInput(t *testing.T) {
 	chat := &fakeBlockChat{reply: `{"title":"财政简报","unit":"财政局"}`}
-	x := NewActionBlockExecutor(StaticSnapshot{Model: blockModel()}, chat)
+	x := NewActionBlockExecutor(snapshot.Static{Model: blockModel()}, chat)
 	// plan_route 确定性处理器消费上一 block 的 output（title/unit）。
 	_ = x.RegisterDeterministic("plan_route", func(_ context.Context, in map[string]any) (map[string]any, error) {
 		return map[string]any{"route_for": in["unit"], "based_on": in["title"]}, nil
@@ -130,7 +131,7 @@ func TestActionBlock_ChainThreadsOutputToInput(t *testing.T) {
 
 func TestActionBlock_ChainStopsOnError(t *testing.T) {
 	chat := &fakeBlockChat{}
-	x := NewActionBlockExecutor(StaticSnapshot{Model: blockModel()}, chat)
+	x := NewActionBlockExecutor(snapshot.Static{Model: blockModel()}, chat)
 	// plan_route 无处理器 → 第二步失败，链在此停止。
 	chain := x.ExecuteChain(context.Background(), []string{"understand", "plan_route"}, nil)
 	if chain.Completed {

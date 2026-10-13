@@ -1,6 +1,7 @@
-package cognitive
+package logic_test
 
 import (
+	"dintal.io/harvest/aip/logic"
 	"math"
 	"testing"
 )
@@ -19,7 +20,7 @@ func TestEvalExpression_Arithmetic(t *testing.T) {
 		{"2 * -3", -6},
 	}
 	for _, c := range cases {
-		got, err := EvalExpression(c.expr, nil)
+		got, err := logic.EvalExpression(c.expr, nil)
 		if err != nil {
 			t.Fatalf("%q: unexpected error: %v", c.expr, err)
 		}
@@ -35,7 +36,7 @@ func TestEvalExpression_FieldRef(t *testing.T) {
 		"Equipment.rated_life": 10000,
 		"Equipment.used_hours": 3200.0,
 	}
-	got, err := EvalExpression("Equipment.rated_life - Equipment.used_hours", facts)
+	got, err := logic.EvalExpression("Equipment.rated_life - Equipment.used_hours", facts)
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
@@ -45,7 +46,7 @@ func TestEvalExpression_FieldRef(t *testing.T) {
 }
 
 func TestEvalExpression_MissingFieldIsError(t *testing.T) {
-	_, err := EvalExpression("nonexistent_field + 1", map[string]any{})
+	_, err := logic.EvalExpression("nonexistent_field + 1", map[string]any{})
 	if err == nil {
 		t.Fatal("expected error for missing field, got nil")
 	}
@@ -64,7 +65,7 @@ func TestEvalExpression_Comparison(t *testing.T) {
 		{"true == true", true},
 	}
 	for _, c := range cases {
-		got, err := EvalExpression(c.expr, nil)
+		got, err := logic.EvalExpression(c.expr, nil)
 		if err != nil {
 			t.Fatalf("%q: unexpected error: %v", c.expr, err)
 		}
@@ -86,7 +87,7 @@ func TestEvalExpression_Logical(t *testing.T) {
 		{"5 < 3 || 2 < 4", true},
 	}
 	for _, c := range cases {
-		got, err := EvalExpression(c.expr, nil)
+		got, err := logic.EvalExpression(c.expr, nil)
 		if err != nil {
 			t.Fatalf("%q: unexpected error: %v", c.expr, err)
 		}
@@ -110,7 +111,7 @@ func TestEvalExpression_WhitelistFns(t *testing.T) {
 		{"date_diff('2026-01-10', '2026-01-01')", 9},
 	}
 	for _, c := range cases {
-		got, err := EvalExpression(c.expr, nil)
+		got, err := logic.EvalExpression(c.expr, nil)
 		if err != nil {
 			t.Fatalf("%q: unexpected error: %v", c.expr, err)
 		}
@@ -121,7 +122,7 @@ func TestEvalExpression_WhitelistFns(t *testing.T) {
 }
 
 func TestEvalExpression_StringConcat(t *testing.T) {
-	got, err := EvalExpression("'a' + 'b' + 'c'", nil)
+	got, err := logic.EvalExpression("'a' + 'b' + 'c'", nil)
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
@@ -142,7 +143,7 @@ func TestEvalExpression_Rejects(t *testing.T) {
 		"@#$",            // 无法识别字符
 	}
 	for _, expr := range bad {
-		if _, err := EvalExpression(expr, map[string]any{}); err == nil {
+		if _, err := logic.EvalExpression(expr, map[string]any{}); err == nil {
 			t.Errorf("%q: expected error, got nil", expr)
 		}
 	}
@@ -157,7 +158,7 @@ func TestEvalExpression_CalcRepairCostScenario(t *testing.T) {
 		"Equipment.parts_premium": 1.2,
 	}
 	expr := "(Equipment.base_cost + Equipment.labor_hours * Equipment.hourly_rate) * Equipment.parts_premium"
-	got, err := EvalExpression(expr, facts)
+	got, err := logic.EvalExpression(expr, facts)
 	if err != nil {
 		t.Fatalf("unexpected error: %v", err)
 	}
