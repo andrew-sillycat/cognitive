@@ -1,4 +1,4 @@
-package cognitive
+package runtime
 
 import (
 	"context"
@@ -6,6 +6,8 @@ import (
 	"fmt"
 	"strings"
 	"testing"
+
+	"dintal.io/harvest/fde/factory"
 )
 
 type factoryTestBindingExecutor struct{ calls int }
@@ -20,11 +22,11 @@ func TestFactoryRuntimeRunPinsReleaseAndRecordsEvidence(t *testing.T) {
 	if err := workspaces.PutCognition(context.Background(), workspaceID, "solution", "draft", "primitive_draft", `{"goal":"合同评审","builder_invocation_id":"builder-invocation:test","revision":"rev-run","candidates":[{"id":"contract-review","title":"合同评审","kind":"Journey","source":"制度.md","state":"accepted"},{"id":"review-action","title":"提交人工复核","kind":"Action","source":"制度.md","state":"accepted"}]}`); err != nil {
 		t.Fatal(err)
 	}
-	released, err := releaseService.Release(context.Background(), workspaceID, FactoryReleaseRequest{Environment: "staging"})
+	released, err := releaseService.Release(context.Background(), workspaceID, factory.FactoryReleaseRequest{Environment: "staging"})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, err := releaseService.Deploy(context.Background(), workspaceID, FactoryDeploymentRequest{ReleaseID: released.ReleaseID, Environment: "staging", Actor: "tester"}); err != nil {
+	if _, err := releaseService.Deploy(context.Background(), workspaceID, factory.FactoryDeploymentRequest{ReleaseID: released.ReleaseID, Environment: "staging", Actor: "tester"}); err != nil {
 		t.Fatal(err)
 	}
 	runs := NewFactoryRuntimeRunService(workspaces)
@@ -78,7 +80,7 @@ func TestFactoryRuntimeRunPinsReleaseAndRecordsEvidence(t *testing.T) {
 	if err != nil || !strings.Contains(report, "C-001") || !strings.Contains(report, "运行报告") || !strings.Contains(report, "行动决策回执") {
 		t.Fatalf("runtime report = %d bytes err=%v", len(report), err)
 	}
-	artifacts, err := NewFactoryReleaseService(workspaces, nil).ListArtifacts(context.Background(), workspaceID)
+	artifacts, err := factory.NewFactoryReleaseService(workspaces, nil).ListArtifacts(context.Background(), workspaceID)
 	if err != nil || len(artifacts) != 1 || artifacts[0].Format != "html" || !strings.Contains(artifacts[0].URI, "/report.html") {
 		t.Fatalf("runtime report artifact = %+v err=%v", artifacts, err)
 	}
@@ -98,7 +100,7 @@ func TestFactoryRuntimeRunRequiresDeployment(t *testing.T) {
 	if err := workspaces.PutCognition(context.Background(), workspaceID, "solution", "draft", "primitive_draft", `{"goal":"人工验证","candidates":[{"id":"x","title":"对象","kind":"Object","source":"材料","state":"accepted"}]}`); err != nil {
 		t.Fatal(err)
 	}
-	released, err := releaseService.Release(context.Background(), workspaceID, FactoryReleaseRequest{Environment: "staging"})
+	released, err := releaseService.Release(context.Background(), workspaceID, factory.FactoryReleaseRequest{Environment: "staging"})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -114,11 +116,11 @@ func TestFactoryRuntimeActionAuthorizerRunsBeforeExternalExecutor(t *testing.T) 
 	if err := workspaces.PutCognition(ctx, workspaceID, "solution", "draft", "primitive_draft", `{"goal":"合同评审","candidates":[{"id":"review","title":"提交复核","kind":"action","source":"制度.md","state":"accepted"}]}`); err != nil {
 		t.Fatal(err)
 	}
-	release, err := releaseService.Release(ctx, workspaceID, FactoryReleaseRequest{Environment: "staging"})
+	release, err := releaseService.Release(ctx, workspaceID, factory.FactoryReleaseRequest{Environment: "staging"})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, err := releaseService.Deploy(ctx, workspaceID, FactoryDeploymentRequest{ReleaseID: release.ReleaseID, Environment: "staging"}); err != nil {
+	if _, err := releaseService.Deploy(ctx, workspaceID, factory.FactoryDeploymentRequest{ReleaseID: release.ReleaseID, Environment: "staging"}); err != nil {
 		t.Fatal(err)
 	}
 	executor := &factoryTestBindingExecutor{}

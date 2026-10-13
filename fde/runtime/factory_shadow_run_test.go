@@ -1,12 +1,14 @@
-package cognitive
+package runtime
 
 import (
 	"context"
 	"strings"
 	"testing"
+
+	"dintal.io/harvest/fde/factory"
 )
 
-func newFactoryShadowRunFixture(t *testing.T) (*FactoryRuntimeRunService, string, *FactoryReleaseResponse, *FactoryReleaseResponse) {
+func newFactoryShadowRunFixture(t *testing.T) (*FactoryRuntimeRunService, string, *factory.FactoryReleaseResponse, *factory.FactoryReleaseResponse) {
 	t.Helper()
 	releaseService, workspaces, workspaceID := newFactoryReleaseTestService(t)
 	ctx := context.Background()
@@ -17,12 +19,12 @@ func newFactoryShadowRunFixture(t *testing.T) (*FactoryRuntimeRunService, string
 		}
 	}
 	putDraft(`{"goal":"合同评审","revision":"baseline","candidates":[{"id":"contract-review","title":"合同评审","kind":"journey","source":"制度.md","state":"accepted"},{"id":"notify","title":"通知评审人","kind":"action","source":"制度.md","state":"accepted"}]}`)
-	baseline, err := releaseService.Release(ctx, workspaceID, FactoryReleaseRequest{Environment: "staging", Revision: "baseline"})
+	baseline, err := releaseService.Release(ctx, workspaceID, factory.FactoryReleaseRequest{Environment: "staging", Revision: "baseline"})
 	if err != nil {
 		t.Fatal(err)
 	}
 	putDraft(`{"goal":"合同评审","revision":"candidate","candidates":[{"id":"contract-review","title":"合同评审（增强）","kind":"journey","source":"制度-v2.md","state":"accepted"},{"id":"notify","title":"通知评审人","kind":"action","source":"制度-v2.md","state":"accepted"},{"id":"archive","title":"归档合同","kind":"action","source":"制度-v2.md","state":"accepted"}]}`)
-	candidate, err := releaseService.Release(ctx, workspaceID, FactoryReleaseRequest{Environment: "staging", Revision: "candidate"})
+	candidate, err := releaseService.Release(ctx, workspaceID, factory.FactoryReleaseRequest{Environment: "staging", Revision: "candidate"})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -39,12 +41,12 @@ func TestFactoryShadowRunComparesTwoImmutableReleasesReadOnly(t *testing.T) {
 		}
 	}
 	putDraft(`{"goal":"合同评审","revision":"baseline","candidates":[{"id":"contract-review","title":"合同评审","kind":"journey","source":"制度.md","state":"accepted"},{"id":"notify","title":"通知评审人","kind":"action","source":"制度.md","state":"accepted"}]}`)
-	baseline, err := service.Release(ctx, workspaceID, FactoryReleaseRequest{Environment: "staging", Revision: "baseline"})
+	baseline, err := service.Release(ctx, workspaceID, factory.FactoryReleaseRequest{Environment: "staging", Revision: "baseline"})
 	if err != nil {
 		t.Fatal(err)
 	}
 	putDraft(`{"goal":"合同评审","revision":"candidate","candidates":[{"id":"contract-review","title":"合同评审（增强）","kind":"journey","source":"制度-v2.md","state":"accepted"},{"id":"notify","title":"通知评审人","kind":"action","source":"制度-v2.md","state":"accepted"},{"id":"archive","title":"归档合同","kind":"action","source":"制度-v2.md","state":"accepted"}]}`)
-	candidate, err := service.Release(ctx, workspaceID, FactoryReleaseRequest{Environment: "staging", Revision: "candidate"})
+	candidate, err := service.Release(ctx, workspaceID, factory.FactoryReleaseRequest{Environment: "staging", Revision: "candidate"})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -85,8 +87,8 @@ func TestFactoryShadowRunComparesTwoImmutableReleasesReadOnly(t *testing.T) {
 }
 
 func TestFactoryShadowRunRequiresDifferentReleases(t *testing.T) {
-	service, _, workspaceID := newFactoryReleaseTestService(t)
-	runs := NewFactoryRuntimeRunService(service.workspace)
+	_, workspaces, workspaceID := newFactoryReleaseTestService(t)
+	runs := NewFactoryRuntimeRunService(workspaces)
 	_, err := runs.RunShadow(context.Background(), workspaceID, FactoryShadowRunRequest{BaselineReleaseID: "release:same", CandidateReleaseID: "release:same"})
 	if err == nil || !strings.Contains(err.Error(), "different releases") {
 		t.Fatalf("expected distinct release guard, got %v", err)
@@ -120,7 +122,7 @@ func TestFactoryShadowRunBatchPersistsSamplesAndChangedCount(t *testing.T) {
 func TestFactoryShadowBatchAssessmentCreatesFeedbackOnThresholdBreach(t *testing.T) {
 	ctx := context.Background()
 	runs, workspaceID, baseline, candidate := newFactoryShadowRunFixture(t)
-	feedback := NewFactoryFeedbackService(runs.workspace)
+	feedback := factory.NewFactoryFeedbackService(runs.workspace)
 	runs.WithFeedbackService(feedback)
 	batch, err := runs.RunShadowBatch(ctx, workspaceID, FactoryShadowRunBatchRequest{
 		BaselineReleaseID: baseline.ReleaseID, CandidateReleaseID: candidate.ReleaseID,

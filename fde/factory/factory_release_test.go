@@ -1,34 +1,11 @@
-package cognitive
+package factory
 
 import (
 	"context"
-	"database/sql"
 	"encoding/json"
 	"strings"
 	"testing"
-
-	"dintal.io/ontology/store/workspace"
-	_ "modernc.org/sqlite"
 )
-
-func newFactoryReleaseTestService(t *testing.T) (*FactoryReleaseService, *WorkspaceService, string) {
-	t.Helper()
-	db, err := sql.Open("sqlite", "file::memory:?cache=shared")
-	if err != nil {
-		t.Fatal(err)
-	}
-	t.Cleanup(func() { _ = db.Close() })
-	store := workspace.NewSQLiteStore(db)
-	if err := store.Migrate(context.Background()); err != nil {
-		t.Fatal(err)
-	}
-	workspaces := NewWorkspaceService(store)
-	ws, err := workspaces.Create(context.Background(), "测试工程", "Factory 发布测试")
-	if err != nil {
-		t.Fatal(err)
-	}
-	return NewFactoryReleaseService(workspaces, nil), workspaces, ws.ID
-}
 
 func TestFactoryReleasePersistsManifestAndBinding(t *testing.T) {
 	service, workspaces, workspaceID := newFactoryReleaseTestService(t)
