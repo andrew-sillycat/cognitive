@@ -2,7 +2,7 @@ GO ?= go
 IMAGE ?= cognitive:local
 ARGS ?=
 
-.PHONY: build test vet layout check run image
+.PHONY: build test vet layout layout-test check run image
 build:
 	mkdir -p bin
 	CGO_ENABLED=0 $(GO) build -trimpath -o bin/cognitive-server ./cmd/cognitive
@@ -16,7 +16,10 @@ vet:
 layout:
 	python3 scripts/check_layout.py
 
-check: layout vet test build
+layout-test:
+	python3 scripts/test_check_layout.py
+
+check: layout layout-test vet test build
 
 run: build
 	./bin/cognitive-server $(ARGS)
