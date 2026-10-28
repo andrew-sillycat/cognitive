@@ -1,0 +1,187 @@
+# 意图识别 — 系统元词 + 操作元词
+# 约定：operation_keys 的 key 为用户自然语言触发词，value 为操作类型
+# 操作类型枚举: lookup / list / compare / track / aggregate / traverse / filter / action / classify / route
+
+intent_hints:
+  min_confidence: 0.6
+
+  sys_meta_glossary:
+    - concept: EntityTypes
+      route: meta.schema.entity.list
+      aliases: ["实体", "实体类型", "业务实体", "业务对象", "对象", "概念", "对象类型"]
+
+    - concept: Relations
+      route: meta.schema.relation.list
+      aliases: ["关系", "关系类型", "关联", "连接", "边"]
+
+    - concept: Properties
+      route: meta.schema.property.list
+      aliases: ["属性", "字段", "特征", "认知属性"]
+
+    - concept: BoundSources
+      route: meta.schema.source.list
+      aliases: ["数据源", "来源系统", "接入系统", "源系统", "数据接入", "来源"]
+
+    - concept: Capabilities
+      route: meta.schema.capability.list
+      aliases: ["能力", "业务能力", "平台能力", "系统能力", "拟办能力"]
+
+    - concept: LogicDefs
+      route: meta.schema.logic.list
+      aliases: ["规则", "事理规则", "业务规则", "校验规则", "判断规则", "决策规则"]
+
+    - concept: Actions
+      route: meta.schema.action.list
+      aliases: ["行动", "操作", "执行步骤", "处理步骤", "Action"]
+
+    - concept: Orchestrations
+      route: meta.schema.orchestration.list
+      aliases: ["编排", "流水线", "管道", "链路", "流程"]
+
+  operation_keys:
+    # ── lookup ──
+    "查询": lookup
+    "查看": lookup
+    "是什么": lookup
+    "详情": lookup
+    "调出": lookup
+    "有没有": lookup
+    "有数据吗": lookup
+    "原因": lookup
+    "为什么": lookup
+    "说明": lookup
+    "定义": lookup
+
+    # ── list ──
+    "有哪些": list
+    "有什么": list
+    "列出": list
+    "清单": list
+    "明细": list
+    "所有": list
+    "全部": list
+    "所有来文": list
+    "来文列表": list
+
+    # ── compare ──
+    "对比": compare
+    "比较": compare
+    "差异": compare
+
+    # ── track ──
+    "进度": track
+    "进展": track
+    "状态": track
+    "到哪了": track
+    "到哪一步了": track
+    "办结了吗": track
+    "办结情况": track
+    "办理进度": track
+    "逾期了吗": track
+    "超期情况": track
+    "办理情况": track
+    "预警": track
+    "滞后": track
+    "推进慢": track
+    "有没有反馈": track
+    "反馈了吗": track
+
+    # ── aggregate ──
+    "多少个": aggregate
+    "总数": aggregate
+    "数量": aggregate
+    "汇总": aggregate
+    "占比": aggregate
+    "逾期率": aggregate
+    "办结率": aggregate
+    "统计": aggregate
+    "排名": aggregate
+    "风险": aggregate
+    "异常": aggregate
+    "通报情况": aggregate
+    "考核情况": aggregate
+
+    # ── traverse ──
+    "承办部门": traverse
+    "承办单位": traverse
+    "配合部门": traverse
+    "负责人": traverse
+    "分管领导": traverse
+    "谁负责": traverse
+    "归口": traverse
+    "承办处室": traverse
+    "关联": traverse
+    "卡在哪": traverse
+    "卡点": traverse
+    "责任人": traverse
+    "抄送谁": traverse
+    "谁来办": traverse
+
+    # ── filter ──
+    "筛选": filter
+    "未办结的": filter
+    "已办结的": filter
+    "已超期的": filter
+    "征求意见": filter
+    "普发阅知": filter
+    "全局性工作": filter
+    "特定业务": filter
+    "督查件": filter
+    "转办件": filter
+    "挂牌督办的": filter
+    "重点任务": filter
+    "重点事项": filter
+    "特急": filter
+    "急件": filter
+    "平件": filter
+    "本月新增的": filter
+    "近期": filter
+    "本周": filter
+    "本月": filter
+    "今年": filter
+    "年度": filter
+
+    # ── action ──
+    "拟办": action
+    "拟办意见": action
+    "生成意见": action
+    "生成拟办": action
+    "分派": action
+    "转办": action
+    "退回": action
+    "归档": action
+    "签收": action
+    "办结": action
+    "下发": action
+    "提醒": action
+    "催办": action
+    "发督办函": action
+    "销号": action
+    "校验": action
+    "复核": action
+    "回查": action
+
+    # ── classify ──
+    "分类": classify
+    "识别类型": classify
+    "来文类型": classify
+    "是什么类型": classify
+    "属于哪类": classify
+    "判断类型": classify
+
+    # ── route ──
+    "路由": route
+    "流转": route
+    "怎么走": route
+    "分给谁": route
+    "按什么顺序": route
+    "先给谁": route
+    "流转顺序": route
+
+  constraint_patterns:
+    - '(20[12]\d)\s*年'
+    - '(\d+)\s*月\s*(\d+)\s*日'
+    - '(\d+)\s*个工作日内'
+    - '提前(\d+)天'
+    - '(\d+)\s*天内'
+    - '(\d+)\s*号前'

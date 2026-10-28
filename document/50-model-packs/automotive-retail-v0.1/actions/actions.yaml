@@ -1,0 +1,28 @@
+actions:
+  send_test_drive_reminder:
+    alias: 发送试驾提醒
+    description: 客户预约试驾前 1 天发送到店提醒。
+    trigger_event: test_drive_scheduled
+    condition: "TestDrive.drive_date - 1d = TODAY"
+    action_type: notification
+    target_role: customer
+    template: "您好 {Customer.name}，明天 {TestDrive.drive_date} 您在 {Dealer.name} 预约了 {VehicleModel.name} 试驾，请准时到店。"
+
+  customer_churn_alert:
+    alias: 客户流失预警通知
+    description: 试驾后无跟进时通知销售顾问。
+    trigger_event: churn_risk_detected
+    condition: "rule:customer_churn_risk triggered"
+    action_type: notification
+    target_role: sales_advisor
+    template: "预警：{Customer.name} 于 {TestDrive.drive_date} 试驾 {VehicleModel.name} 后无跟进，请尽快联系。"
+
+  sync_inventory:
+    alias: 同步库存数据
+    description: 每日从 DMS 同步各门店库存快照。
+    trigger_event: scheduled_daily
+    condition: "time = 02:00"
+    action_type: data_sync
+    source: DMS.inventory
+    target: VehicleModel.inventory_count
+    aggregation: count_by_dealer

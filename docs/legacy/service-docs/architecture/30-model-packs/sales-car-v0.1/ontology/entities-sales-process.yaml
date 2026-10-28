@@ -1,0 +1,104 @@
+entities:
+  SalesProcessGroup:
+    alias: 销售流程组
+    cognitive_domain: management_architecture
+    natural_language_definition: |
+      面向门店汽车销售的一组端到端 SOP 流程集合，用于承载客户接待、需求分析、试乘试驾和转化推进等流程。
+    identity:
+      fields: [code]
+      match_strategy: exact
+    properties:
+      code: { type: string, semantic_kind: structural, storage: registry, validation: { required: true }, display: { label: 流程组编码 } }
+      name: { type: string, semantic_kind: structural, storage: registry, validation: { required: true }, display: { label: 流程组名称 } }
+      channel: { type: enum, semantic_kind: structural, values: [store, phone, online, mixed], storage: registry, display: { label: 销售渠道 } }
+      sort_order: { type: int, semantic_kind: structural, storage: registry, display: { label: 排序 } }
+
+  SalesProcess:
+    alias: 销售流程
+    cognitive_domain: management_architecture
+    natural_language_definition: |
+      面向客户购车旅程的一条销售作业流程，包含阶段、指标、规范动作、必做要求、参考话术和纠偏规则。
+    identity:
+      fields: [code, version]
+      match_strategy: exact
+    lifecycle:
+      quality_state: [draft, pending_review, approved, rejected]
+      business_state: [draft, active, deprecated]
+    properties:
+      code: { type: string, semantic_kind: structural, storage: registry, validation: { required: true }, display: { label: 流程编码 } }
+      name: { type: string, semantic_kind: structural, storage: registry, validation: { required: true }, display: { label: 流程名称 } }
+      version: { type: string, semantic_kind: structural, storage: registry, validation: { required: true }, display: { label: 版本 } }
+      process_type: { type: enum, semantic_kind: structural, values: [sales, service, support], storage: registry, display: { label: 流程类型 } }
+      trigger: { type: text, semantic_kind: structural, storage: ragflow, display: { label: 触发条件 } }
+      status: { type: enum, semantic_kind: stateful, values: [draft, active, deprecated], storage: registry, display: { label: 状态 } }
+    invariants:
+      - { name: 销售流程必须有版本, expression: "version IS NOT NULL", severity: error }
+
+  SalesStage:
+    alias: 销售阶段
+    cognitive_domain: management_architecture
+    natural_language_definition: |
+      销售 SOP 中按客户旅程划分的阶段，例如需求分析、留资开口、试乘试驾前、试乘试驾后。
+    identity:
+      fields: [process_code, code]
+      match_strategy: exact
+    properties:
+      process_code: { type: string, semantic_kind: relational, relates_to: SalesProcess, storage: registry, validation: { required: true }, display: { label: 所属流程 } }
+      code: { type: string, semantic_kind: structural, storage: registry, validation: { required: true }, display: { label: 阶段编码 } }
+      name: { type: string, semantic_kind: structural, storage: registry, validation: { required: true }, display: { label: 阶段名称 } }
+      weight_percent: { type: number, semantic_kind: structural, storage: registry, validation: { min: 0 }, display: { label: 阶段权重 } }
+      sequence: { type: int, semantic_kind: structural, storage: registry, validation: { min: 1 }, display: { label: 阶段顺序 } }
+    invariants:
+      - { name: 阶段序号必须为正数, expression: "sequence > 0", severity: error }
+
+  SalesSOPMetric:
+    alias: SOP 指标
+    cognitive_domain: management_architecture
+    natural_language_definition: |
+      销售阶段下用于衡量规范执行的指标节点，例如自我介绍、邀约试驾、主动留资、出发前准备、返回门店。
+    identity:
+      fields: [code]
+      match_strategy: exact
+    properties:
+      code: { type: string, semantic_kind: structural, storage: registry, validation: { required: true }, display: { label: 指标编码 } }
+      name: { type: string, semantic_kind: structural, storage: registry, validation: { required: true }, display: { label: 指标名称 } }
+      stage_code: { type: string, semantic_kind: relational, relates_to: SalesStage, storage: registry, validation: { required: true }, display: { label: 所属阶段 } }
+      is_required: { type: bool, semantic_kind: structural, storage: registry, display: { label: 是否必达 } }
+      sequence: { type: int, semantic_kind: structural, storage: registry, validation: { min: 1 }, display: { label: 指标顺序 } }
+
+  SalesActivity:
+    alias: 销售规范动作
+    cognitive_domain: business_operation
+    natural_language_definition: |
+      销售顾问在具体客户接待或试驾场景中需要执行的最小 SOP 动作，包含规范动作、参考话术、纠偏触发条件和语音提醒。
+    identity:
+      fields: [metric_code, sequence]
+      match_strategy: exact
+    properties:
+      metric_code: { type: string, semantic_kind: relational, relates_to: SalesSOPMetric, storage: registry, validation: { required: true }, display: { label: 所属指标 } }
+      name: { type: string, semantic_kind: structural, storage: registry, validation: { required: true }, display: { label: 动作名称 } }
+      sequence: { type: int, semantic_kind: structural, storage: registry, validation: { min: 1 }, display: { label: 动作顺序 } }
+      action_text: { type: text, semantic_kind: structural, storage: ragflow, validation: { required: true }, display: { label: 规范动作, visibility: public } }
+      is_must: { type: bool, semantic_kind: structural, storage: registry, display: { label: 是否必须执行 } }
+      reference_script: { type: text, semantic_kind: structural, storage: ragflow, display: { label: 参考话术, visibility: public } }
+      correction_condition: { type: text, semantic_kind: structural, storage: ragflow, display: { label: AI 纠偏触发条件, visibility: agent_only } }
+      voice_prompt: { type: string, semantic_kind: structural, storage: registry, validation: { max_length: 20 }, display: { label: 语音播报 } }
+      remark: { type: text, semantic_kind: structural, storage: ragflow, display: { label: 备注 } }
+    invariants:
+      - { name: 销售动作序号必须为正数, expression: "sequence > 0", severity: error }
+      - { name: 必做动作必须有纠偏触发条件, expression: "is_must = false OR correction_condition IS NOT NULL", severity: warning }
+      - { name: 必做动作必须有语音播报, expression: "is_must = false OR voice_prompt IS NOT NULL", severity: warning }
+
+  SalesEvent:
+    alias: 销售事件
+    cognitive_domain: business_operation
+    natural_language_definition: |
+      销售现场或录音识别中触发流程推进、纠偏或结束判断的业务事件。
+    identity:
+      fields: [code]
+      match_strategy: exact
+    properties:
+      code: { type: string, semantic_kind: structural, storage: registry, validation: { required: true }, display: { label: 事件编码 } }
+      name: { type: string, semantic_kind: structural, storage: registry, validation: { required: true }, display: { label: 事件名称 } }
+      event_type: { type: enum, semantic_kind: structural, values: [start, milestone, correction, end], storage: registry, display: { label: 事件类型 } }
+      trigger_condition: { type: text, semantic_kind: structural, storage: ragflow, display: { label: 触发条件 } }

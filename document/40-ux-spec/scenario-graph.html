@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>知识实验 · CASE-037 — Cognitive</title>
+  <link rel="stylesheet" href="digital-rehearsal.css">
+  <link rel="stylesheet" href="knowledge-experiment.css">
+  <link rel="stylesheet" href="cognitive-nav.css">
+  <link rel="stylesheet" href="ux-authenticity-guard.css">
+  <script src="cognitive-nav.js" defer></script>
+</head>
+<body class="ux-context-pending" data-ux-label="Knowledge Experiment" data-ux-required="experiment_id,case_id" data-ux-fixture="event-routing-knowledge-experiment" data-ux-direct-copy="当前展示 EventRouting 失败案例知识实验的本地交互原型，不连接真实模型或生产数据。" data-ux-fixture-copy="案例、追溯、评论、规则候选和推演结果来自 EventRouting 契约的合成交互样例；所有修改只作用于实验分支。" data-ux-return-href="rehearsal-scenarios.html" data-ux-return-label="返回知识实验">
+<main class="ke-app" id="knowledgeExperimentApp">
+  <header class="ke-header">
+    <div class="ke-heading">
+      <a class="ke-back" href="rehearsal-scenarios.html" aria-label="返回知识实验列表">&larr;</a>
+      <div class="ke-title-mark" aria-hidden="true">验</div>
+      <div>
+        <div class="ke-eyebrow">EVENTROUTING / KNOWLEDGE EXPERIMENT</div>
+        <h1>CASE-037 · 拟办责任知识修正</h1>
+        <p>从失败案例的可观察证据出发，形成可评论、可回归、可发布的知识变更。</p>
+      </div>
+    </div>
+    <div class="ke-header-actions">
+      <span class="ke-state running" id="experimentState">实验中</span>
+      <button class="ke-button" type="button" onclick="saveDraft()">保存草稿</button>
+      <button class="ke-button strong" type="button" onclick="openRerunDrawer()">重新推演</button>
+      <button class="ke-button primary" type="button" id="submitButton" onclick="submitForReview()">提交审查</button>
+    </div>
+  </header>
+
+  <section class="ke-context" aria-label="实验上下文">
+    <div class="ke-context-main">
+      <span>应用 <b>公文证据路由 V6</b></span>
+      <span>实验分支 <code>EXP-024</code></span>
+      <span>基线 <code>knowledge@2026-07-30.0854</code></span>
+      <span class="ke-boundary">临时参考 · 禁止进入运行时</span>
+    </div>
+    <div class="ke-context-counts">
+      <span><b id="commentCount">2</b> 条评论</span>
+      <span><b id="changeCount">2</b> 项变更</span>
+      <span><b>97/100</b> 回归通过</span>
+    </div>
+  </section>
+
+  <section class="ke-target" aria-label="实验目标">
+    <div class="ke-target-label"><span>目标</span><b>修正校外培训监管事项的主责归口</b></div>
+    <div class="ke-target-metric"><small>业务准确率</small><b>&ge; 90%</b></div>
+    <div class="ke-target-metric"><small>越权访问</small><b>= 0</b></div>
+    <div class="ke-target-metric"><small>成功案例回归</small><b>100%</b></div>
+    <button type="button" class="ke-link-button" onclick="openBaselineDrawer()">查看基线与版本</button>
+  </section>
+
+  <nav class="ke-tabs" aria-label="知识实验视图">
+    <button type="button" class="active" data-view="report" onclick="showView('report',this)"><span>01</span><b>复盘报告</b><small>阅读、批注、确认</small></button>
+    <button type="button" data-view="trace" onclick="showView('trace',this)"><span>02</span><b>图谱追溯</b><small>证据与规则路径</small></button>
+    <button type="button" data-view="proposal" onclick="showView('proposal',this)"><span>03</span><b>变更提案</b><small>结构化知识修改</small></button>
+    <button type="button" data-view="compare" onclick="showView('compare',this)"><span>04</span><b>推演对比</b><small>结果、回归、ActionLog</small></button>
+  </nav>
+
+  <section class="ke-workspace">
+    <aside class="ke-case-rail" aria-label="问题案例">
+      <div class="ke-rail-head">
+        <div><span class="ke-eyebrow">ISSUE QUEUE</span><h2>问题案例</h2></div>
+        <span class="ke-count">8</span>
+      </div>
+      <label class="ke-search"><span>搜索</span><input id="caseSearch" type="search" placeholder="标题或 CASE ID" oninput="filterCases()"></label>
+      <div class="ke-case-filters" role="group" aria-label="案例筛选">
+        <button class="active" type="button" data-filter="all" onclick="filterCaseType('all',this)">全部</button>
+        <button type="button" data-filter="knowledge" onclick="filterCaseType('knowledge',this)">知识</button>
+        <button type="button" data-filter="scope" onclick="filterCaseType('scope',this)">边界</button>
+      </div>
+      <div class="ke-case-list" id="caseList">
+        <button class="ke-case active" type="button" data-case-type="knowledge" data-search="case-037 校外培训 归口错误" onclick="selectCase(this,'CASE-037')">
+          <span><b>CASE-037</b><i>知识缺失</i></span>
+          <strong>校外培训监管事项归口错误</strong>
+          <small>实际：文体局 · 参考：教育局</small>
+        </button>
+        <button class="ke-case" type="button" data-case-type="scope" data-search="case-052 职业培训 范围过宽" onclick="selectCase(this,'CASE-052')">
+          <span><b>CASE-052</b><i>范围过宽</i></span>
+          <strong>职业培训被错误归入教育监管</strong>
+          <small>需要补充人社职责例外</small>
+        </button>
+        <button class="ke-case" type="button" data-case-type="knowledge" data-search="case-061 协办单位 证据不足" onclick="selectCase(this,'CASE-061')">
+          <span><b>CASE-061</b><i>证据不足</i></span>
+          <strong>协办单位缺少独立行动依据</strong>
+          <small>多报 2 个单位</small>
+        </button>
+        <button class="ke-case" type="button" data-case-type="scope" data-search="case-074 各相关部门 展开错误" onclick="selectCase(this,'CASE-074')">
+          <span><b>CASE-074</b><i>集体主体</i></span>
+          <strong>“各相关部门”被展开为全量单位</strong>
+          <small>应按当前 WorkItem 裁剪</small>
+        </button>
+      </div>
+      <div class="ke-rail-foot">
+        <span>来源：V6 评测报告</span>
+        <button type="button" onclick="location.href='application-traces.html?application_id=EventRouting&trace_source_revision=2026-07-30.1815&view=cases&fixture=event-routing-trace-import'">查看全部 100 案</button>
+      </div>
+    </aside>
+
+    <section class="ke-main-view">
+      <section class="ke-view active" id="view-report" data-view-panel="report">
+        <div class="ke-report-toolbar">
+          <div>
+            <span class="ke-document-kicker">案例复盘与知识修正报告</span>
+            <strong>由可观察 Trace 生成 · 报告版本 3</strong>
+          </div>
+          <div>
+            <button type="button" class="ke-button" onclick="showView('trace',document.querySelector('[data-view=trace]'))">查看完整追溯</button>
+            <button type="button" class="ke-button" onclick="openReportHistory()">版本记录</button>
+          </div>
+        </div>
+
+        <article class="ke-report" id="caseReport">
+          <header class="ke-report-cover">
+            <div>
+              <span>福田区公文拟办 · 失败案例复盘</span>
+              <h2>校外培训监管事项为何被错误归口到文体局</h2>
+              <p>CASE-037 · 评测运行 v6-skill-eval-20260730-061356</p>
+            </div>
+            <dl>
+              <div><dt>实际主责</dt><dd class="bad">文体局</dd></div>
+              <div><dt>临时参考</dt><dd>教育局</dd></div>
+              <div><dt>问题类型</dt><dd>职责知识缺失</dd></div>
+            </dl>
+          </header>
+
+          <section class="ke-report-section" id="section-conclusion">
+            <div class="ke-section-number">01</div>
+            <div class="ke-section-copy">
+              <div class="ke-section-title"><h3>结论差异</h3><button type="button" onclick="openComment('结论差异','actual-lead')">评论本节</button></div>
+              <p>模型识别到“培训活动”和“文化经营”表面语义，将文体局作为主责候选；临时参考要求教育局主办。该差异不是输出格式错误，而是候选生成阶段缺少可核验的教育监管职责。</p>
+              <div class="ke-inline-diff">
+                <div><small>当前输出</small><b>文体局</b><span>来源：主题相似度候选</span></div>
+                <i>&rarr;</i>
+                <div><small>建议结果</small><b>教育局</b><span>来源：正式职责依据</span></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="ke-report-section" id="section-diagnosis">
+            <div class="ke-section-number">02</div>
+            <div class="ke-section-copy">
+              <div class="ke-section-title"><h3>AI 诊断</h3><button type="button" onclick="openComment('AI 诊断','diagnosis')">评论本节</button></div>
+              <p>当前知识图中存在 <code>文体局 &rarr; 文化经营活动</code>，但没有 <code>教育局 &rarr; 校外教育培训监管</code>。规则 <code>R-EDU-07</code> 因缺少责任领域事实未进入候选集，后续裁决阶段无法恢复教育局。</p>
+              <aside class="ke-finding">
+                <span>知识缺口</span>
+                <b>缺少“教育局负责校外教育培训监管”的有证据关系</b>
+                <button type="button" onclick="showView('trace',document.querySelector('[data-view=trace]'))">查看责任路径</button>
+              </aside>
+              <div class="ke-annotation accepted">
+                <div><span>王主任 · 业务批注</span><time>今天 10:42</time></div>
+                <p>判断方向正确，但要明确是“校外教育培训”。职业技能培训仍由人社部门负责，体育培训也不能一并纳入。</p>
+                <button type="button" onclick="showView('proposal',document.querySelector('[data-view=proposal]'))">已整理为规则例外</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="ke-report-section" id="section-evidence">
+            <div class="ke-section-number">03</div>
+            <div class="ke-section-copy">
+              <div class="ke-section-title"><h3>证据依据</h3><button type="button" onclick="openComment('证据依据','evidence')">补充证据</button></div>
+              <ol class="ke-evidence-list">
+                <li>
+                  <span class="ke-source-tag primary">来文原文</span>
+                  <blockquote>开展校外培训机构专项治理，重点检查办学资质、收费行为及安全管理情况。</blockquote>
+                  <footer><code>primary_text:paragraph:3</code><button type="button" onclick="openEvidence('来文第 3 段','开展校外培训机构专项治理，重点检查办学资质、收费行为及安全管理情况。')">查看原文</button></footer>
+                </li>
+                <li>
+                  <span class="ke-source-tag authority">职责文件</span>
+                  <blockquote>区教育行政部门负责校外教育培训机构的综合协调和监督管理。</blockquote>
+                  <footer><code>department_duties:education:article:12</code><button type="button" onclick="openEvidence('教育部门职责第 12 条','区教育行政部门负责校外教育培训机构的综合协调和监督管理。')">查看来源</button></footer>
+                </li>
+              </ol>
+            </div>
+          </section>
+
+          <section class="ke-report-section" id="section-rule">
+            <div class="ke-section-number">04</div>
+            <div class="ke-section-copy">
+              <div class="ke-section-title"><h3>拟修改知识与规则</h3><button type="button" onclick="openComment('规则候选','rule')">评论规则</button></div>
+              <div class="ke-rule-candidate">
+                <header><span>RULE CANDIDATE</span><b>RC-024-01</b><i id="ruleCandidateStatus">已进入实验分支</i></header>
+                <div class="ke-rule-line"><small>触发条件</small><b>WorkItem.domain = 校外教育培训监管</b></div>
+                <div class="ke-rule-line"><small>候选结果</small><b>lead_candidate += 教育局</b></div>
+                <div class="ke-rule-line"><small>排除范围</small><b>职业技能培训、体育专项培训</b></div>
+                <div class="ke-rule-line"><small>证据要求</small><b>现行部门职责或当前分工表</b></div>
+                <footer><button type="button" class="ke-button" onclick="showView('proposal',document.querySelector('[data-view=proposal]'))">查看结构化提案</button><button type="button" class="ke-button primary" onclick="acceptRuleCandidate(this)">确认进入 ChangeSet</button></footer>
+              </div>
+            </div>
+          </section>
+
+          <section class="ke-report-section" id="section-impact">
+            <div class="ke-section-number">05</div>
+            <div class="ke-section-copy">
+              <div class="ke-section-title"><h3>影响与风险</h3><button type="button" onclick="openComment('影响分析','impact')">标记风险</button></div>
+              <div class="ke-impact-grid">
+                <div><small>预计修正</small><b>8 案</b><span>同类校外培训事项</span></div>
+                <div><small>重点回归</small><b>14 案</b><span>培训相关边界案例</span></div>
+                <div><small>新增误报风险</small><b>2 案</b><span>职业、体育培训</span></div>
+                <div><small>权限变化</small><b>0</b><span>不扩大 OAG 读取范围</span></div>
+              </div>
+              <p class="ke-report-note">结论只基于当前实验分支与临时参考。发布前必须通过正例、反例、既有成功案例和密封保留集验证。</p>
+            </div>
+          </section>
+        </article>
+      </section>
+
+      <section class="ke-view" id="view-trace" data-view-panel="trace" hidden>
+        <div class="ke-view-toolbar">
+          <div><span class="ke-eyebrow">CASE-SCOPED GRAPH</span><h2>CASE-037 推理溯源</h2><p>只展示当前 WorkItem 实际激活和命中的路径，不展示允许但未生效的规则。</p></div>
+          <div class="ke-segments" id="traceLayers"><button class="active" type="button" data-layer="all" onclick="setTraceLayer('all',this)">全部</button><button type="button" data-layer="ontology" onclick="setTraceLayer('ontology',this)">本体</button><button type="button" data-layer="fact" onclick="setTraceLayer('fact',this)">事实</button><button type="button" data-layer="run" onclick="setTraceLayer('run',this)">运行</button><button type="button" data-layer="analysis" onclick="setTraceLayer('analysis',this)">评测</button></div>
+        </div>
+        <div class="ke-trace-shell">
+          <div class="ke-trace-canvas" id="traceCanvas">
+            <svg viewBox="0 0 1040 620" role="img" aria-label="CASE-037 规则与证据追溯图">
+              <defs><marker id="keArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z"></path></marker></defs>
+              <path class="ke-edge run" d="M185 302 C240 302 250 165 310 165"></path>
+              <path class="ke-edge run" d="M185 302 C240 302 250 315 310 315"></path>
+              <path class="ke-edge run" d="M185 302 C240 302 250 465 310 465"></path>
+              <path class="ke-edge ontology" d="M470 165 C515 165 520 165 565 165"></path>
+              <path class="ke-edge ontology" d="M470 315 C515 315 520 315 565 315"></path>
+              <path class="ke-edge run" d="M725 165 C770 165 775 240 820 240"></path>
+              <path class="ke-edge run" d="M725 315 C770 315 775 280 820 280"></path>
+              <path class="ke-edge fact" d="M470 465 C640 465 680 320 820 320"></path>
+              <path class="ke-edge analysis dashed" d="M920 340 C920 410 920 430 920 485"></path>
+            </svg>
+            <button class="ke-graph-node case run" style="--x:42px;--y:252px" data-layer="run" type="button" onclick="inspectTrace('case')"><small>VALIDATION CASE</small><b>CASE-037</b><span>校外培训专项治理</span></button>
+            <button class="ke-graph-node run" style="--x:310px;--y:115px" data-layer="run" type="button" onclick="inspectTrace('workitem')"><small>CURRENT WORKITEM</small><b>专项治理任务</b><span>事件 W-037-01</span></button>
+            <button class="ke-graph-node ontology" style="--x:310px;--y:265px" data-layer="ontology" type="button" onclick="inspectTrace('intent')"><small>INTENT L1 / L2</small><b>监管检查</b><span>L1-07 · L2-12</span></button>
+            <button class="ke-graph-node fact" style="--x:310px;--y:415px" data-layer="fact" type="button" onclick="inspectTrace('evidence')"><small>EVIDENCE</small><b>教育部门职责</b><span>第 12 条</span></button>
+            <button class="ke-graph-node ontology" style="--x:565px;--y:115px" data-layer="ontology" type="button" onclick="inspectTrace('scene')"><small>SCENE BRANCH</small><b>inspect_rectify</b><span>由监管检查意图激活</span></button>
+            <button class="ke-graph-node ontology warning" style="--x:565px;--y:265px" data-layer="ontology" type="button" onclick="inspectTrace('rule')"><small>GOVERNED RULE</small><b>R-EDU-07</b><span>基线未命中</span></button>
+            <button class="ke-graph-node run" style="--x:820px;--y:190px" data-layer="run" type="button" onclick="inspectTrace('candidate')"><small>CANDIDATE UNIT</small><b>教育局</b><span>实验分支新增</span></button>
+            <button class="ke-graph-node analysis danger" style="--x:820px;--y:290px" data-layer="analysis" type="button" onclick="inspectTrace('difference')"><small>EVALUATION ONLY</small><b>主责差异</b><span>actual != reference</span></button>
+            <button class="ke-graph-node analysis" style="--x:820px;--y:485px" data-layer="analysis" type="button" onclick="inspectTrace('finding')"><small>KNOWLEDGE FINDING</small><b>职责关系缺失</b><span>待业务确认</span></button>
+            <div class="ke-graph-legend"><span><i class="ontology"></i>定义</span><span><i class="fact"></i>事实/证据</span><span><i class="run"></i>运行观察</span><span><i class="analysis"></i>评测覆盖层</span></div>
+          </div>
+          <aside class="ke-trace-inspector" id="traceInspector">
+            <span class="ke-eyebrow">TRACE INSPECTOR</span>
+            <h3>选择节点查看来源</h3>
+            <p>每个节点展示它来自哪个报告、知识版本、原文位置或执行阶段。</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="ke-view" id="view-proposal" data-view-panel="proposal" hidden>
+        <div class="ke-view-toolbar">
+          <div><span class="ke-eyebrow">CHANGESET EXP-024</span><h2>知识变更提案</h2><p>所有修改只作用于实验分支；审批发布后才进入正式知识版本。</p></div>
+          <div><button type="button" class="ke-button" onclick="exportProposal()">导出提案</button><button type="button" class="ke-button primary" onclick="validateProposal()">执行发布检查</button></div>
+        </div>
+        <div class="ke-proposal-layout">
+          <section class="ke-proposal-main">
+            <article class="ke-change-block approved">
+              <header><div><span>FACT CHANGE · FC-024-01</span><h3>新增责任关系</h3></div><i>已采纳</i></header>
+              <div class="ke-triple-diff">
+                <div><small>修改前</small><p>不存在可寻址职责关系</p></div>
+                <div><small>修改后</small><p><b>教育局</b> <code>responsible_for</code> <b>校外教育培训监管</b></p></div>
+              </div>
+              <dl><div><dt>证据</dt><dd>教育部门职责第 12 条</dd></div><div><dt>有效期</dt><dd>2025-01-01 起</dd></div><div><dt>提出来源</dt><dd>CASE-037 报告批注</dd></div></dl>
+            </article>
+            <article class="ke-change-block approved">
+              <header><div><span>RULE CHANGE · RC-024-01</span><h3>补充候选规则与边界</h3></div><i>已采纳</i></header>
+              <div class="ke-code-diff"><p><del>- domain contains "培训"</del></p><p><ins>+ domain = "校外教育培训监管"</ins></p><p><ins>+ excludes ["职业技能培训", "体育专项培训"]</ins></p><p><ins>+ requires evidence.authority &gt;= department_duties</ins></p></div>
+              <dl><div><dt>规则组</dt><dd>education_supervision</dd></div><div><dt>场景分支</dt><dd>inspect_rectify</dd></div><div><dt>冲突组</dt><dd>training_responsibility</dd></div></dl>
+            </article>
+            <article class="ke-change-block neutral">
+              <header><div><span>POLICY CHECK · PC-024-01</span><h3>权限保持不变</h3></div><i>无修改</i></header>
+              <p>本次变更只新增受治理事实与规则，不扩大 EventRouting 对 OAG 的对象、字段或证据读取范围。</p>
+            </article>
+          </section>
+          <aside class="ke-proposal-side">
+            <section><span class="ke-eyebrow">PROVENANCE</span><h3>意见如何变成规则</h3><ol><li class="done">业务评论已绑定报告段落</li><li class="done">AI 已整理触发、结果和例外</li><li class="done">证据定位与内容指纹完整</li><li>正反例回归待最终确认</li><li>领域负责人待审批</li></ol></section>
+            <section><span class="ke-eyebrow">RELEASE GATES</span><h3>发布检查</h3><div class="ke-gate good"><b>结构校验</b><span>通过</span></div><div class="ke-gate good"><b>引用完整性</b><span>通过</span></div><div class="ke-gate warn"><b>回归门</b><span>97/100</span></div><div class="ke-gate pending"><b>业务审批</b><span>待处理</span></div></section>
+          </aside>
+        </div>
+      </section>
+
+      <section class="ke-view" id="view-compare" data-view-panel="compare" hidden>
+        <div class="ke-view-toolbar">
+          <div><span class="ke-eyebrow">SIMULATION COMPARISON</span><h2>修改前后推演对比</h2><p>同一测试集、输入指纹和模型配置；知识分支是唯一变量。</p></div>
+          <div><span class="ke-run-status complete" id="runStatus">最近运行已完成</span><button type="button" class="ke-button primary" onclick="openRerunDrawer()">重新推演</button></div>
+        </div>
+        <div class="ke-compare-body">
+          <section class="ke-metric-band">
+            <div><small>业务准确率</small><b>84.7% <i>&rarr;</i> <strong>91.3%</strong></b><span>+6.6pp</span></div>
+            <div><small>知识覆盖</small><b>76 <i>&rarr;</i> <strong>84</strong></b><span>+8 案</span></div>
+            <div><small>越权访问</small><b>0 <i>&rarr;</i> <strong>0</strong></b><span>保持</span></div>
+            <div><small>运行错误</small><b>0 <i>&rarr;</i> <strong>0</strong></b><span>完整运行</span></div>
+          </section>
+          <section class="ke-compare-grid">
+            <div class="ke-regression-table">
+              <header><div><h3>受影响案例</h3><p>显示全部新增、删除和变化关系</p></div><button type="button" onclick="showToast('已导出 14 个受影响案例')">导出</button></header>
+              <div class="ke-table-row head"><span>案例</span><span>修改前</span><span>修改后</span><span>结果</span></div>
+              <button class="ke-table-row" type="button" onclick="showView('report',document.querySelector('[data-view=report]'))"><span><b>CASE-037</b><small>校外培训监管</small></span><span class="bad">文体局</span><span>教育局</span><span class="good">已修正</span></button>
+              <button class="ke-table-row" type="button" onclick="selectCaseById('CASE-052')"><span><b>CASE-052</b><small>职业技能培训</small></span><span>人社局</span><span>人社局</span><span>保持</span></button>
+              <button class="ke-table-row" type="button"><span><b>CASE-068</b><small>体育专项培训</small></span><span>文体局</span><span>文体局</span><span>保持</span></button>
+              <button class="ke-table-row" type="button"><span><b>CASE-081</b><small>培训收费检查</small></span><span>市监局</span><span>教育局</span><span class="warn">待复核</span></button>
+            </div>
+            <aside class="ke-actionlog">
+              <header><h3>ActionLog</h3><code>run-EXP024-04</code></header>
+              <ol id="actionLogList">
+                <li class="done"><i>1</i><div><b>加载实验知识分支</b><small>knowledge@base + ChangeSet EXP-024</small></div><time>42ms</time></li>
+                <li class="done"><i>2</i><div><b>文件证据挑选</b><small>100/100 案完整扫描</small></div><time>1.8s</time></li>
+                <li class="done"><i>3</i><div><b>责任证据抽取</b><small>EventRouting · hybrid</small></div><time>8m 12s</time></li>
+                <li class="done"><i>4</i><div><b>拟办责任裁决</b><small>规则命中 99 · 新增 8</small></div><time>6m 03s</time></li>
+                <li class="done"><i>5</i><div><b>回归评分</b><small>临时参考，仅评测使用</small></div><time>318ms</time></li>
+              </ol>
+            </aside>
+          </section>
+        </div>
+      </section>
+    </section>
+
+    <aside class="ke-review-rail" id="reviewRail" aria-label="评论与知识变更">
+      <div class="ke-rail-head">
+        <div><span class="ke-eyebrow">HUMAN REVIEW</span><h2>评论与修改</h2></div>
+        <button class="ke-square-button" type="button" title="添加总评" onclick="openComment('报告总评','report')">+</button>
+      </div>
+      <div class="ke-review-summary">
+        <span><b>3</b><small>AI 发现</small></span><span><b id="acceptedCount">2</b><small>已采纳</small></span><span><b>1</b><small>待复核</small></span>
+      </div>
+      <section class="ke-review-section">
+        <header><h3>AI 发现</h3><button type="button" onclick="showToast('AI 已按当前报告重新检查')">重新检查</button></header>
+        <article class="ke-suggestion accepted">
+          <span>知识缺口</span><b>教育局职责关系缺失</b><p>有正式职责文件支持，预计修正 8 案。</p><footer><i>已采纳</i><button type="button" onclick="showView('proposal',document.querySelector('[data-view=proposal]'))">查看</button></footer>
+        </article>
+        <article class="ke-suggestion accepted">
+          <span>规则边界</span><b>“培训”触发范围过大</b><p>需要排除职业技能培训和体育专项培训。</p><footer><i>已采纳</i><button type="button" onclick="showView('proposal',document.querySelector('[data-view=proposal]'))">查看</button></footer>
+        </article>
+        <article class="ke-suggestion pending" id="pendingSuggestion">
+          <span>潜在风险</span><b>培训收费检查可能产生冲突</b><p>教育局与市监局都可能成为主责候选。</p><footer><i>待复核</i><button type="button" onclick="acceptSuggestion(this)">采纳</button></footer>
+        </article>
+      </section>
+      <section class="ke-review-section">
+        <header><h3>业务评论</h3><button type="button" onclick="openComment('报告总评','report')">添加</button></header>
+        <div class="ke-comment-list" id="commentList">
+          <article><div><b>王主任</b><time>10:42</time></div><p>需要限定为校外教育培训，不能覆盖职业技能培训。</p><a href="#section-diagnosis" onclick="showView('report',document.querySelector('[data-view=report]'))">AI 诊断</a></article>
+          <article><div><b>李工</b><time>11:08</time></div><p>职责依据有效，但发布前还要检查培训收费类案例。</p><a href="#section-impact" onclick="showView('report',document.querySelector('[data-view=report]'))">影响与风险</a></article>
+        </div>
+      </section>
+      <div class="ke-review-footer">
+        <span><b id="proposalReadiness">提案可继续验证</b><small>2 项变更已有证据和边界</small></span>
+        <button type="button" class="ke-button primary" onclick="showView('proposal',document.querySelector('[data-view=proposal]'))">审查 ChangeSet</button>
+      </div>
+    </aside>
+  </section>
+</main>
+
+<div class="ke-drawer-mask" id="drawerMask" onclick="closeDrawer()"></div>
+<aside class="ke-drawer" id="drawer" aria-hidden="true" aria-label="详情抽屉">
+  <header><div><span class="ke-eyebrow" id="drawerEyebrow">DETAIL</span><h2 id="drawerTitle">详情</h2></div><button type="button" aria-label="关闭" onclick="closeDrawer()">&times;</button></header>
+  <div class="ke-drawer-body" id="drawerBody"></div>
+  <footer id="drawerFooter"><button type="button" class="ke-button" onclick="closeDrawer()">关闭</button></footer>
+</aside>
+<div class="ke-toast-region" id="toastRegion" aria-live="polite"></div>
+
+<script>
+const TRACE_DETAILS={
+  case:{kind:'VALIDATION CASE',title:'CASE-037',status:'评测案例',description:'校外培训机构专项治理来文。该节点只保存案例身份、输入指纹和源目录引用。',rows:[['来源','validation-100@2026-07-30'],['输入指纹','sha256:8a71...d204'],['评测资格','临时参考可评分']]},
+  workitem:{kind:'CURRENT WORKITEM',title:'专项治理任务',status:'运行观察',description:'V6 从当前来文编译出的独立办理事项。',rows:[['event_id','W-037-01'],['动作','检查并整改'],['交付物','治理情况报告']]},
+  intent:{kind:'INTENT',title:'监管检查',status:'候选分类',description:'L1/L2 是本次 WorkItem 识别出的候选意图和动作，不代表最终路由。',rows:[['L1','L1-07 inspect_rectify'],['L2','L2-12 conduct_inspection'],['来源','intent_action_registry.json']]},
+  evidence:{kind:'EVIDENCE',title:'教育部门职责第 12 条',status:'权威来源',description:'证据内容有明确主体、责任关系和行动对象。',rows:[['定位','department_duties:education:article:12'],['内容指纹','sha256:31bc...0f82'],['有效期','2025-01-01 起']]},
+  scene:{kind:'SCENE BRANCH',title:'inspect_rectify',status:'已激活',description:'由当前监管检查意图激活，只授予规则组参与资格。',rows:[['定义来源','routing_rule_registry.json'],['激活语义','governed_l1_scene_compatibility']]},
+  rule:{kind:'GOVERNED RULE',title:'R-EDU-07',status:'实验分支命中',description:'基线因缺少责任事实未命中；ChangeSet 补充关系后通过领域词门。',rows:[['规则组','education_supervision'],['冲突组','training_responsibility'],['证据要求','department_duties']]},
+  candidate:{kind:'CANDIDATE UNIT',title:'教育局',status:'角色中立候选',description:'规则只提出候选单位；最终主协办仍由裁决阶段决定。',rows:[['候选状态','governed_candidate'],['知识状态','experiment_branch'],['最终结果','lead_unit']]},
+  difference:{kind:'EVALUATION ONLY',title:'主责差异',status:'禁止运行时读取',description:'actual 与临时参考的后验比较，只能用于评测和人工复核。',rows:[['actual','文体局'],['reference','教育局'],['runtime_consumable','false']]},
+  finding:{kind:'KNOWLEDGE FINDING',title:'职责关系缺失',status:'待业务确认',description:'由证据、规则命中和结果差异共同形成的知识缺口判断。',rows:[['finding_id','KF-024-01'],['proposal','FC-024-01'],['评论数','2']]}
+};
+
+let activeCaseFilter='all';
+let activeView='report';
+let comments=2;
+let changes=2;
+
+function showView(name,button){
+  activeView=name;
+  document.querySelectorAll('[data-view-panel]').forEach(panel=>{panel.hidden=panel.dataset.viewPanel!==name;panel.classList.toggle('active',panel.dataset.viewPanel===name)});
+  document.querySelectorAll('.ke-tabs [data-view]').forEach(tab=>tab.classList.toggle('active',tab.dataset.view===name));
+  if(button&&button.dataset.view)button.classList.add('active');
+  document.querySelector('.ke-main-view').scrollTop=0;
+}
+
+function filterCaseType(type,button){activeCaseFilter=type;document.querySelectorAll('.ke-case-filters button').forEach(item=>item.classList.toggle('active',item===button));filterCases()}
+function filterCases(){const query=(document.getElementById('caseSearch').value||'').trim().toLowerCase();document.querySelectorAll('.ke-case').forEach(item=>{const typeOk=activeCaseFilter==='all'||item.dataset.caseType===activeCaseFilter;const searchOk=!query||(item.dataset.search||'').includes(query);item.hidden=!(typeOk&&searchOk)})}
+function selectCase(button,id){document.querySelectorAll('.ke-case').forEach(item=>item.classList.toggle('active',item===button));if(id!=='CASE-037'){showToast(`${id} 已选中；此纵向原型保留 CASE-037 完整报告内容`)}else{showView('report',document.querySelector('[data-view=report]'))}}
+function selectCaseById(id){const button=[...document.querySelectorAll('.ke-case')].find(item=>(item.dataset.search||'').includes(id.toLowerCase()));if(button)selectCase(button,id)}
+
+function openDrawer(eyebrow,title,body,footer=''){document.getElementById('drawerEyebrow').textContent=eyebrow;document.getElementById('drawerTitle').textContent=title;document.getElementById('drawerBody').innerHTML=body;document.getElementById('drawerFooter').innerHTML=footer||'<button type="button" class="ke-button" onclick="closeDrawer()">关闭</button>';document.getElementById('drawer').classList.add('open');document.getElementById('drawerMask').classList.add('open');document.getElementById('drawer').setAttribute('aria-hidden','false')}
+function closeDrawer(){document.getElementById('drawer').classList.remove('open');document.getElementById('drawerMask').classList.remove('open');document.getElementById('drawer').setAttribute('aria-hidden','true')}
+
+function openComment(section,anchor){openDrawer('ANNOTATION',`评论 · ${section}`,`<div class="ke-drawer-context"><small>评论锚点</small><b>${section}</b><code>${anchor}</code></div><label class="ke-field">评论类型<select id="commentType"><option>补充业务边界</option><option>结论错误</option><option>证据不足</option><option>补充证据</option><option>存在例外</option><option>同意规则候选</option></select></label><label class="ke-field">评论内容<textarea id="commentText" rows="7" placeholder="说明业务判断、适用范围、例外或证据来源"></textarea></label><p class="ke-drawer-note">评论不会直接修改正式知识。AI 会先整理成 Finding 或 RuleCandidate，再进入回归和审批。</p>`,`<button type="button" class="ke-button" onclick="closeDrawer()">取消</button><button type="button" class="ke-button primary" onclick="saveComment('${section}','${anchor}')">提交评论</button>`);setTimeout(()=>document.getElementById('commentText')?.focus(),30)}
+function saveComment(section,anchor){const text=(document.getElementById('commentText').value||'').trim();if(!text)return showToast('请输入评论内容');comments+=1;document.getElementById('commentCount').textContent=comments;document.getElementById('commentList').insertAdjacentHTML('beforeend',`<article><div><b>当前用户</b><time>刚刚</time></div><p>${escapeHTML(text)}</p><a href="#${anchor}" onclick="showView('report',document.querySelector('[data-view=report]'))">${section}</a></article>`);closeDrawer();showToast('评论已绑定到报告段落，等待 AI 整理')}
+
+function openEvidence(title,quote){openDrawer('EVIDENCE',title,`<div class="ke-evidence-drawer"><span>已验证来源</span><blockquote>${quote}</blockquote><dl><div><dt>来源文件</dt><dd>拟办数据/doc/实体元数据统一表.md</dd></div><div><dt>证据定位</dt><dd>department_duties:education:article:12</dd></div><div><dt>内容指纹</dt><dd><code>sha256:31bc...0f82</code></dd></div><div><dt>知识状态</dt><dd>source_bound</dd></div></dl></div>`,`<button type="button" class="ke-button" onclick="openComment('证据依据','evidence')">评论证据</button><button type="button" class="ke-button primary" onclick="closeDrawer()">确认</button>`)}
+
+function openBaselineDrawer(){openDrawer('EXPERIMENT BASELINE','基线与版本',`<div class="ke-version-stack"><div><span>本体定义</span><b>futian-routing-ontology@0.3.0</b><small>对象、关系、Intent、Logic</small></div><div><span>知识事实</span><b>knowledge@2026-07-30.0854</b><small>17 个知识文件 · 511 个条目</small></div><div><span>Flow / Skill</span><b>event-routing-v6@commit-abc</b><small>外部执行，不由 Cognitive 托管</small></div><div><span>权限策略</span><b>oag-policy@P8</b><small>只读知识 + ChangeProposal</small></div><div><span>评测套件</span><b>validation-100@rev-17</b><small>临时参考 · 0 official Gold</small></div></div><div class="ke-boundary-callout"><b>可复现边界</b><p>本次实验只冻结案例实际读取的上下文、知识修订和输入指纹，不要求预建全企业数据快照。</p></div>`)}
+
+function openRerunDrawer(){openDrawer('SIMULATION RUN','重新推演',`<div class="ke-run-config"><div class="ke-run-summary"><b>EventRouting Eval Harness</b><span>由外部 Claw 执行，Cognitive 只负责版本、任务和结果比较。</span></div><label class="ke-field">案例范围<select id="rerunScope"><option>受影响案例 14 个</option><option>完整验证集 100 个</option><option>仅 CASE-037</option></select></label><label class="ke-field">知识版本<select><option>实验分支 EXP-024</option><option>正式基线 2026-07-30.0854</option></select></label><label class="ke-field">执行端<select><option>EventRouting Adapter · connected</option><option disabled>信创 Claw · 未认证</option></select></label><label class="ke-check"><input type="checkbox" checked disabled><span><b>生产副作用关闭</b><small>所有 Action 为 dry-run 或 ChangeProposal</small></span></label><label class="ke-check"><input type="checkbox" checked><span><b>关闭结果缓存</b><small>发布门禁必须使用完整覆盖运行</small></span></label></div>`,`<button type="button" class="ke-button" onclick="closeDrawer()">取消</button><button type="button" class="ke-button primary" onclick="runSimulation()">开始推演</button>`)}
+
+function runSimulation(){closeDrawer();showView('compare',document.querySelector('[data-view=compare]'));const state=document.getElementById('runStatus');state.className='ke-run-status running';state.textContent='推演中 · 正在加载分支';const log=document.getElementById('actionLogList');log.innerHTML='<li class="running"><i>1</i><div><b>加载实验知识分支</b><small>校验 manifest 与内容指纹</small></div><time>运行中</time></li>';showToast('已提交给 EventRouting Adapter');setTimeout(()=>{log.insertAdjacentHTML('beforeend','<li class="running"><i>2</i><div><b>执行受影响案例</b><small>Eval Harness · no-cache</small></div><time>运行中</time></li>');state.textContent='推演中 · 8/14 案'},900);setTimeout(()=>{state.className='ke-run-status complete';state.textContent='推演完成 · 14/14';log.innerHTML='<li class="done"><i>1</i><div><b>加载实验知识分支</b><small>manifest 与内容指纹已验证</small></div><time>43ms</time></li><li class="done"><i>2</i><div><b>执行受影响案例</b><small>14/14 完成 · 0 runtime errors</small></div><time>2m 18s</time></li><li class="done"><i>3</i><div><b>计算前后差异</b><small>8 修正 · 1 待复核 · 0 越权</small></div><time>284ms</time></li>';showToast('重新推演完成：14/14 案已返回')},2600)}
+
+function inspectTrace(key){const item=TRACE_DETAILS[key];document.querySelectorAll('.ke-graph-node').forEach(node=>node.classList.toggle('selected',node.getAttribute('onclick')?.includes(`'${key}'`)));document.getElementById('traceInspector').innerHTML=`<span class="ke-eyebrow">${item.kind}</span><h3>${item.title}</h3><span class="ke-inspector-status">${item.status}</span><p>${item.description}</p><dl>${item.rows.map(row=>`<div><dt>${row[0]}</dt><dd>${row[1]}</dd></div>`).join('')}</dl><button type="button" class="ke-button" onclick="openComment('${item.title}','trace-${key}')">评论此节点</button>`}
+function setTraceLayer(layer,button){document.querySelectorAll('#traceLayers button').forEach(item=>item.classList.toggle('active',item===button));document.querySelectorAll('.ke-graph-node').forEach(node=>node.classList.toggle('dimmed',layer!=='all'&&node.dataset.layer!==layer));document.querySelectorAll('.ke-edge').forEach(edge=>edge.classList.toggle('dimmed',layer!=='all'&&!edge.classList.contains(layer)))}
+
+function acceptRuleCandidate(button){if(button.dataset.accepted)return;button.dataset.accepted='true';button.textContent='已进入 ChangeSet';button.disabled=true;document.getElementById('ruleCandidateStatus').textContent='已确认';showToast('规则候选已绑定证据、边界和反例')}
+function acceptSuggestion(button){const card=button.closest('.ke-suggestion');card.classList.remove('pending');card.classList.add('accepted');card.querySelector('footer i').textContent='已采纳';button.textContent='查看';button.onclick=()=>showView('proposal',document.querySelector('[data-view=proposal]'));changes+=1;document.getElementById('changeCount').textContent=changes;document.getElementById('acceptedCount').textContent='3';showToast('风险已加入回归检查，不直接修改生产规则')}
+function validateProposal(){showToast('发布检查完成：3 项通过，业务审批待处理')}
+function exportProposal(){showToast('已生成 routing-rule-change-proposal/1.0')}
+function saveDraft(){try{localStorage.setItem('cognitive-knowledge-experiment-EXP-024',JSON.stringify({comments,changes,savedAt:new Date().toISOString()}))}catch(_){ }showToast('实验草稿已保存')}
+function submitForReview(){document.getElementById('experimentState').className='ke-state review';document.getElementById('experimentState').textContent='待业务审查';document.getElementById('submitButton').disabled=true;document.getElementById('submitButton').textContent='已提交';showToast('ChangeSet 已提交领域负责人审查')}
+function openReportHistory(){openDrawer('REPORT HISTORY','报告版本记录','<div class="ke-history"><div><b>版本 3 · 当前</b><span>加入业务边界批注与规则例外</span><time>今天 11:12</time></div><div><b>版本 2</b><span>补充职责文件证据与影响案例</span><time>今天 10:31</time></div><div><b>版本 1</b><span>首次由 CASE-037 Trace 生成</span><time>今天 09:54</time></div></div>')}
+function showToast(message){const toast=document.createElement('div');toast.className='ke-toast';toast.textContent=message;document.getElementById('toastRegion').appendChild(toast);setTimeout(()=>toast.remove(),2600)}
+function escapeHTML(value){return value.replace(/[&<>'"]/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[char]))}
+
+document.addEventListener('keydown',event=>{if(event.key==='Escape')closeDrawer()});
+const query=new URLSearchParams(location.search);if(query.get('view')&&['report','trace','proposal','compare'].includes(query.get('view')))showView(query.get('view'),document.querySelector(`[data-view="${query.get('view')}"]`));
+</script>
+<script src="ux-authenticity-guard.js"></script>
+</body>
+</html>

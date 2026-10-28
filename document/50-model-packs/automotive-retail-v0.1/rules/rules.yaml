@@ -1,0 +1,31 @@
+rules:
+  inventory_stale_warning:
+    alias: 库存滞销预警
+    description: 当车型在某门店库存超过 90 天无动销，触发滞销预警。
+    trigger: "VehicleModel.inventory_days > 90 AND SalesOrder.count(last_90d) = 0"
+    severity: warning
+    action: notify_dealer_manager
+    entities: [VehicleModel, Dealer]
+
+  customer_churn_risk:
+    alias: 客户流失风险判定
+    description: 试驾后 7 天内未下单且无跟进记录，标记为流失风险。
+    trigger: "TestDrive.drive_date + 7d < NOW AND Customer.orders.count = 0 AND FollowUp.count = 0"
+    severity: warning
+    action: notify_advisor
+    entities: [Customer, TestDrive, SalesAdvisor]
+
+  test_drive_conversion:
+    alias: 试驾转化率计算
+    description: 按门店+车型+时间段计算试驾到下单的转化率。
+    trigger: periodic_daily
+    formula: "SalesOrder.count(signed_at=Dealer, contains=Model, period) / TestDrive.count(dealer=Dealer, model=Model, period)"
+    entities: [TestDrive, SalesOrder, Dealer, VehicleModel]
+
+  finance_plan_match:
+    alias: 金融方案匹配
+    description: 根据客户等级和订单金额推荐合适的金融方案。
+    trigger: "SalesOrder.status = confirmed AND Contract.count = 0"
+    severity: info
+    action: suggest_finance_plan
+    entities: [SalesOrder, Customer, Contract]

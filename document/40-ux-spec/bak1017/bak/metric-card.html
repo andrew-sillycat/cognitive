@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>指标卡片 · Metric Card — Cognitive</title>
+<style>
+:root{
+  --green:#B57A4E; --ink:#2E2E2E; --muted:#B57A4E; --faint:#8A847C;
+  --paper:#FFFFFF; --bg:#FAF9F6; --line:rgba(229,223,215,.1);
+  --gold:#A66A2E; --gold-soft:rgba(166,106,46,.12);
+  --blue:#B57A4E; --blue-soft:rgba(181,122,78,.1);
+  --purple:#a78bfa; --purple-soft:rgba(167,139,250,.1);
+  --red:#C76B5B; --shadow:0 8px 24px rgba(181,122,78,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:var(--bg);color:var(--ink);font-family:"Avenir Next",system-ui,sans-serif;padding:40px;display:grid;gap:40px;justify-content:center;align-content:start}
+
+.card{width:620px;background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+
+.c-head{display:flex;justify-content:space-between;gap:14px;padding:14px 18px 10px;border-bottom:1px solid var(--line)}
+.c-kicker{font-size:10px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:4px}
+.c-title{font-family:Georgia,serif;font-size:22px;color:var(--green);line-height:1.2}
+.c-badges{display:flex;gap:6px;align-items:flex-start;flex:none}
+.badge{font-size:10px;font-weight:900;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.badge.conf{background:rgba(181,122,78,.08);color:var(--green)}
+.badge.layer{background:var(--blue-soft);color:var(--blue)}
+.badge.layer.purple{background:var(--purple-soft);color:var(--purple)}
+.badge.layer.gold{background:var(--gold-soft);color:var(--gold)}
+
+.c-body{padding:10px 18px 14px;display:grid;gap:10px}
+.calculation{background:rgba(181,122,78,.04);border:1px solid rgba(181,122,78,.1);border-radius:10px;padding:10px 12px;font-size:13px;font-family:"SF Mono",Menlo,monospace;color:#B57A4E;line-height:1.6}
+.calculation .kw{color:var(--green);font-weight:900}
+
+.meta-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.meta-item{display:flex;gap:8px;align-items:baseline;font-size:12px;padding:6px 10px;border-radius:8px;background:rgba(255,255,255,.6)}
+.meta-k{color:var(--faint);font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.04em;flex:none}
+.meta-v{color:var(--ink);font-weight:700}
+
+.source-row{display:flex;gap:10px;align-items:baseline;font-size:12px;padding:8px 10px;border-radius:8px;background:rgba(181,122,78,.03)}
+.source-row .meta-k{min-width:28px}
+.src-table{font-weight:900;color:var(--green);font-family:"SF Mono",Menlo,monospace;font-size:11px}
+.src-cols{color:var(--muted);font-size:11px}
+.src-loc{color:var(--faint);font-size:10px;margin-left:auto}
+
+.dim-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.dim-label{font-size:10px;font-weight:900;color:var(--faint);text-transform:uppercase;letter-spacing:.04em}
+.dim-chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:11px;font-weight:800;color:var(--muted);cursor:pointer;background:#fff;transition:.12s}
+.dim-chip:hover{border-color:rgba(181,122,78,.25);color:var(--green)}
+.dim-chip .dim-path{font-size:9px;color:var(--faint);display:none}
+.dim-chip.open .dim-path{display:inline}
+.dim-arrow{font-size:9px;color:var(--faint)}
+
+.c-actions{display:flex;gap:8px;padding:12px 18px;border-top:1px solid var(--line);background:rgba(255,252,245,.6)}
+.btn{border:1px solid rgba(229,223,215,.13);border-radius:10px;background:#fff;color:#B57A4E;font-size:12px;font-weight:900;padding:8px 12px;cursor:pointer;font-family:inherit;transition:.12s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(181,122,78,.08)}
+.btn.primary{background:var(--green);border-color:var(--green);color:#FFFFFF}
+.btn.warn{background:var(--gold-soft);border-color:rgba(166,106,46,.22);color:#A66A2E}
+.btn.danger{background:rgba(199,107,91,.08);border-color:rgba(199,107,91,.24);color:var(--red)}
+
+/* States */
+.card.confirmed{opacity:.78}
+.card.confirmed .c-actions .btn{opacity:.5;pointer-events:none}
+.card.confirmed .c-head{background:rgba(181,122,78,.04)}
+.card.confirmed .badge.conf{background:rgba(181,122,78,.12);color:#B57A4E}
+
+.card.dismissed .c-body{display:none}
+.card.dismissed .c-actions{display:none}
+
+.card.editing .calculation{background:#fff;border-color:rgba(181,122,78,.25)}
+.card.editing input,.card.editing textarea{width:100%;border:1px solid rgba(181,122,78,.15);border-radius:6px;padding:6px 8px;font-size:12px;font-family:inherit;color:var(--ink);outline:none}
+.card.editing textarea{font-family:"SF Mono",Menlo,monospace;min-height:48px;resize:vertical}
+
+.card.error{opacity:.9}
+.card.error .c-head{border-left:4px solid var(--red)}
+
+.low-conf .badge.conf{background:rgba(166,106,46,.12);color:var(--gold)}
+
+.section-label{font-size:11px;font-weight:900;color:var(--faint);text-transform:uppercase;letter-spacing:.08em;margin-bottom:-28px}
+</style>
+<link rel="stylesheet" href="cognitive-nav.css">
+<script src="cognitive-nav.js" defer></script>
+<link rel="stylesheet" href="ux-authenticity-guard.css">
+</head>
+<body class="ux-context-pending" data-ux-label="Metric Definition Revision" data-ux-required="metric_ref,metric_revision" data-ux-fixture="metric-card-demo" data-ux-direct-copy="指标卡必须绑定 Metric Definition 与不可变 Revision。直接打开页面时不会预装指标值、趋势、口径、来源或评价结论。" data-ux-fixture-copy="指标值、趋势、口径、来源和评价结论均为合成交互样例；页面不查询真实指标库。" data-ux-return-href="object-view.html" data-ux-return-label="返回对象视图">
+
+<!-- State 1: Pending (default) -->
+<div class="section-label">Default · AI 口径发现结果 · 待确认</div>
+<article class="card" data-contract="metric" data-phase="1" data-state="pending">
+  <div class="c-head">
+    <div>
+      <div class="c-kicker">口径 · Metric Caliber</div>
+      <div class="c-title">逾期任务数</div>
+    </div>
+    <div class="c-badges">
+      <span class="badge conf">置信 0.89</span>
+      <span class="badge layer">聚合</span>
+    </div>
+  </div>
+  <div class="c-body">
+    <div class="calculation">
+      <span class="kw">COUNT</span>(Task <span class="kw">WHERE</span> is_overdue = <span class="kw">true</span>)
+    </div>
+    <div class="meta-row">
+      <div class="meta-item"><span class="meta-k">层</span><span class="meta-v">聚合</span></div>
+      <div class="meta-item"><span class="meta-k">scope</span><span class="meta-v">type</span></div>
+      <div class="meta-item"><span class="meta-k">主实体</span><span class="meta-v">Task</span></div>
+      <div class="meta-item"><span class="meta-k">置信</span><span class="meta-v">0.89</span></div>
+    </div>
+    <div class="source-row">
+      <span class="meta-k">来源</span>
+      <span class="src-table">sales.csv</span>
+      <span class="src-cols">columns: deadline, completed_at</span>
+      <span class="src-loc">L12-18</span>
+    </div>
+    <div class="dim-row">
+      <span class="dim-label">维度</span>
+      <span class="dim-chip" onclick="this.classList.toggle('open')">
+        责任单位 <span class="dim-arrow">▸</span>
+        <span class="dim-path">Task → responsible_unit → Unit</span>
+      </span>
+      <span class="dim-chip" onclick="this.classList.toggle('open')">
+        时间 <span class="dim-arrow">▸</span>
+        <span class="dim-path">Task.deadline</span>
+      </span>
+      <span class="dim-chip" onclick="this.classList.toggle('open')">
+        状态 <span class="dim-arrow">▸</span>
+        <span class="dim-path">Task.status</span>
+      </span>
+    </div>
+  </div>
+  <div class="c-actions">
+    <button class="btn primary" onclick="confirmCard(this)">确认写入本体</button>
+    <button class="btn" onclick="editCard(this)">修正口径</button>
+    <button class="btn danger" onclick="dismissCard(this)">排除</button>
+  </div>
+</article>
+
+<!-- State 2: Low confidence -->
+<div class="section-label">低置信度 · Confirm 按钮变 warn</div>
+<article class="card low-conf" data-contract="metric" data-phase="1" data-state="pending">
+  <div class="c-head">
+    <div>
+      <div class="c-kicker">口径 · Metric Caliber</div>
+      <div class="c-title">客户流失风险指数</div>
+    </div>
+    <div class="c-badges">
+      <span class="badge conf">置信 0.58</span>
+      <span class="badge layer purple">推断</span>
+    </div>
+  </div>
+  <div class="c-body">
+    <div class="calculation">
+      <span class="kw">PREDICT</span>(churn_risk) <span class="kw">OVER</span> Customer <span class="kw">MODEL</span> churn_v1
+    </div>
+    <div class="meta-row">
+      <div class="meta-item"><span class="meta-k">层</span><span class="meta-v">推断</span></div>
+      <div class="meta-item"><span class="meta-k">scope</span><span class="meta-v">type</span></div>
+      <div class="meta-item"><span class="meta-k">主实体</span><span class="meta-v">Customer</span></div>
+      <div class="meta-item"><span class="meta-k">置信</span><span class="meta-v">0.58</span></div>
+    </div>
+    <div class="source-row">
+      <span class="meta-k">来源</span>
+      <span class="src-table">churn_labeled.csv</span>
+      <span class="src-cols">columns: last_order, support_tickets, tenure</span>
+      <span class="src-loc">L45-98</span>
+    </div>
+    <div class="dim-row">
+      <span class="dim-label">维度</span>
+      <span class="dim-chip">区域 <span class="dim-arrow">▸</span></span>
+      <span class="dim-chip">客户等级 <span class="dim-arrow">▸</span></span>
+    </div>
+  </div>
+  <div class="c-actions">
+    <button class="btn warn" onclick="confirmCard(this)">确认写入本体</button>
+    <button class="btn" onclick="editCard(this)">修正口径</button>
+    <button class="btn danger" onclick="dismissCard(this)">排除</button>
+  </div>
+</article>
+
+<!-- State 3: Confirmed -->
+<div class="section-label">已确认 · 写入本体后</div>
+<article class="card confirmed" data-contract="metric" data-phase="1" data-state="confirmed">
+  <div class="c-head">
+    <div>
+      <div class="c-kicker">口径 · Metric Caliber</div>
+      <div class="c-title">逾期任务数</div>
+    </div>
+    <div class="c-badges">
+      <span class="badge conf">已写入本体</span>
+      <span class="badge layer">聚合</span>
+    </div>
+  </div>
+  <div class="c-body">
+    <div class="calculation">COUNT(Task WHERE is_overdue = true)</div>
+    <div class="meta-row">
+      <div class="meta-item"><span class="meta-k">层</span><span class="meta-v">聚合</span></div>
+      <div class="meta-item"><span class="meta-k">主实体</span><span class="meta-v">Task</span></div>
+    </div>
+    <div class="source-row">
+      <span class="meta-k">来源</span>
+      <span class="src-table">sales.csv</span>
+      <span class="src-loc">已写入本体 Property · Task.overdue_task_count</span>
+    </div>
+  </div>
+  <div class="c-actions">
+    <button class="btn" disabled>已确认写入本体</button>
+    <button class="btn" disabled>修正口径</button>
+    <button class="btn" disabled>排除</button>
+  </div>
+</article>
+
+<!-- State 4: Dismissed -->
+<div class="section-label">已排除 · 折叠态</div>
+<article class="card dismissed" data-contract="metric" data-phase="1" data-state="dismissed">
+  <div class="c-head">
+    <div>
+      <div class="c-kicker">口径 · Metric Caliber</div>
+      <div class="c-title">平均响应时长</div>
+    </div>
+    <div class="c-badges">
+      <span class="badge conf" style="background:rgba(199,107,91,.1);color:var(--red)">已排除</span>
+    </div>
+  </div>
+</article>
+
+<script>
+function confirmCard(btn){
+  const card = btn.closest('.card');
+  card.classList.add('confirmed');
+  const btns = card.querySelectorAll('.c-actions .btn');
+  btns.forEach(b => { b.disabled = true; });
+  card.querySelector('.badge.conf').textContent = '已写入本体';
+}
+function editCard(btn){
+  const card = btn.closest('.card');
+  card.classList.toggle('editing');
+}
+function dismissCard(btn){
+  const card = btn.closest('.card');
+  card.classList.add('dismissed');
+}
+</script>
+<script src="ux-authenticity-guard.js"></script>
+</body>
+</html>

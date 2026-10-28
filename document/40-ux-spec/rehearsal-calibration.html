@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>场景复盘 — 业务编排</title>
+  <link rel="stylesheet" href="digital-rehearsal.css">
+  <link rel="stylesheet" href="cognitive-nav.css">
+  <link rel="stylesheet" href="ux-authenticity-guard.css">
+  <script src="cognitive-nav.js" defer></script>
+</head>
+<body class="ux-context-pending" data-ux-label="Experiment Review" data-ux-required="experiment_id,actual_result_ref" data-ux-fixture="rehearsal-review-demo" data-ux-direct-copy="实验复盘必须绑定已完成实验和后来取得的实际结果。直接打开不会预装推演值、实际值或偏差结论。" data-ux-fixture-copy="实验、实际结果、偏差判断和改进建议均为合成交互样例；复盘只生成 Proposal，不会自动修改 Vertex 或 Logic。" data-ux-return-href="task-workspace.html" data-ux-return-label="返回推演实验">
+<main class="dr-app compact dr-review-page">
+  <header class="dr-header">
+    <div class="dr-title-wrap"><span class="dr-title-mark">复</span><div><div class="dr-eyebrow">Scene / Experiment Review</div><h1 class="dr-title">月度经济运行归因</h1><p class="dr-subtitle">当前是这个场景的复盘页：把已完成实验与后来实际放在一起，确认数据、参数、Logic 或关系边界的偏差。</p></div></div>
+    <div class="dr-actions"><button class="dr-btn" onclick="saveReview()">保存复盘</button><button class="dr-btn primary" onclick="openActualSource()">＋ 补充后来实际</button></div>
+  </header>
+  <nav class="dr-lifecycle-tabs" aria-label="场景生命周期">
+    <a href="scenario-graph.html?vertex_definition_id=vertex-economic-monthly&amp;vertex_revision=0.5.0&amp;view=overview"><i>01</i><span><b>概览</b><small>状态与使用情况</small></span></a>
+    <a href="scenario-graph.html?vertex_definition_id=vertex-economic-monthly&amp;vertex_revision=0.5.0&amp;view=design&amp;mode=edit"><i>02</i><span><b>设计</b><small>场景图与契约</small></span></a>
+    <a href="scenario-graph.html?vertex_definition_id=vertex-economic-monthly&amp;vertex_revision=0.5.0&amp;view=publish"><i>03</i><span><b>发布</b><small>版本与检查</small></span></a>
+    <a href="task-workspace.html?vertex_definition_id=vertex-economic-monthly&amp;vertex_revision=0.5.0"><i>04</i><span><b>推演</b><small>实验与结果</small></span></a>
+    <a class="active" href="rehearsal-calibration.html?vertex_definition_id=vertex-economic-monthly&amp;vertex_revision=0.5.0"><i>05</i><span><b>复盘</b><small>实际与偏差</small></span></a>
+  </nav>
+  <section class="dr-contextbar">
+    <div class="dr-breadcrumb"><a href="task-workspace.html?experiment_id=EXP-2026-071&amp;vertex_snapshot_id=snapshot-economic-2026-06">推演实验</a><span>/</span><b>EXP-2026-071</b><span>/</span><code class="dr-code">review-draft.1</code></div>
+    <div class="dr-statuses"><span class="dr-badge good" id="actualStatus">实际结果已匹配</span><span class="dr-badge warn">偏差待确认</span><span class="dr-badge info">不修改已发布版本</span></div>
+  </section>
+
+  <section class="dr-review-flow" aria-label="实验复盘步骤">
+    <span class="done"><i>1</i><b>选择实验</b><small>EXP-2026-071</small></span>
+    <span class="done"><i>2</i><b>补充实际</b><small>7月正式核算表</small></span>
+    <span class="active"><i>3</i><b>确认偏差</b><small>判断差异原因</small></span>
+    <span><i>4</i><b>提出改进</b><small>生成 Proposal</small></span>
+  </section>
+
+  <section class="dr-main flush">
+    <div class="dr-review-shell">
+      <aside class="dr-rail">
+        <div class="dr-rail-head"><h2>可复盘实验</h2><p>只有已完成且取得实际结果的实验才进入复盘。</p></div>
+        <div class="dr-review-list" data-select-scope>
+          <button class="dr-review-item active" onclick="selectReview(this,'EXP-2026-071')"><span><b>GDP 金融压力实验</b><small>EXP-2026-071 · 2026-06</small></span><i>待确认</i></button>
+          <button class="dr-review-item" onclick="selectReview(this,'EXP-2026-063')"><span><b>5 月经济运行归因</b><small>EXP-2026-063 · 2026-05</small></span><i class="done">已复盘</i></button>
+          <button class="dr-review-item" onclick="selectReview(this,'EXP-2026-052')"><span><b>一季度累计运行归因</b><small>EXP-2026-052 · 2026-Q1</small></span><i class="done">已复盘</i></button>
+        </div>
+        <div class="dr-rail-content"><div class="dr-callout info">实验复盘不是运行 Vertex 的必经步骤。只有后来实际结果可用时才需要。</div></div>
+      </aside>
+
+      <section class="dr-review-main">
+        <header class="dr-section-head"><div><div class="dr-section-title" id="reviewTitle">GDP 金融压力实验</div><div class="dr-section-note">VertexRevision 0.5.0 · 当时运行 2026-06-28 · 实际数据 2026-07-18</div></div><span class="dr-badge warn">偏差 0.09pp</span></header>
+
+        <div class="dr-review-summary">
+          <article class="predicted"><small>当时推演</small><b>GDP 受影响</b><strong>-0.15pp</strong><span>金融业增速预计下降 1.2%</span></article>
+          <i>→</i>
+          <article class="actual"><small>后来实际</small><b>GDP 实际影响</b><strong>-0.06pp</strong><span>金融业增速实际下降 0.5%</span></article>
+          <i>→</i>
+          <article class="gap"><small>偏差</small><b>影响被高估</b><strong>0.09pp</strong><span>方向一致，幅度偏大 150%</span></article>
+        </div>
+
+        <section class="dr-review-section">
+          <div class="dr-section-head"><div><div class="dr-section-title">逐项对照</div><div class="dr-section-note">保留当时使用的数据、参数和 Logic 版本。</div></div><button class="dr-btn" onclick="drToast('已展开当时运行 Trace')">查看当时依据</button></div>
+          <table class="dr-table dr-review-table"><thead><tr><th>观察项</th><th>当时推演</th><th>后来实际</th><th>偏差判断</th></tr></thead><tbody>
+            <tr><td><b>变化方向</b></td><td>向差</td><td>向差</td><td><span class="dr-score good">方向一致</span></td></tr>
+            <tr><td><b>金融业增速</b></td><td>-1.2%</td><td>-0.5%</td><td><span class="dr-score bad">幅度高估</span></td></tr>
+            <tr><td><b>GDP 影响</b></td><td>-0.15pp</td><td>-0.06pp</td><td><span class="dr-score bad">偏差 0.09pp</span></td></tr>
+            <tr><td><b>主要传播路径</b></td><td>证券交易额 → 金融业 → GDP</td><td>路径成立</td><td><span class="dr-score good">关系保留</span></td></tr>
+          </tbody></table>
+        </section>
+
+        <section class="dr-review-section">
+          <div class="dr-section-head"><div><div class="dr-section-title">复盘结论</div><div class="dr-section-note">先由业务人员确认，再生成改进建议。</div></div></div>
+          <div class="dr-review-conclusion"><span class="dr-candidate-mark knowledge">!</span><div><b>传播方向基本正确，但金融业弹性参数偏高</b><p>实际数据支持“证券市场变化影响金融业并传导至 GDP”的路径；当前 Logic 对影响幅度估计过大，不建议删除关系。</p></div></div>
+        </section>
+      </section>
+
+      <aside class="dr-review-side">
+        <div class="dr-panel-head"><div><div class="dr-panel-title">后来实际</div><div class="dr-panel-note">用户补充，不要求企业预建快照</div></div><button class="dr-icon-btn" title="更换实际数据" onclick="openActualSource()">↻</button></div>
+        <div class="dr-review-source"><span class="dr-candidate-mark ontology">XLS</span><div><b id="actualFile">2026年7月正式核算.xlsx</b><small>上传于 2026-07-18 · 4/4 字段已匹配</small></div><i>已冻结</i></div>
+        <div class="dr-detail-band"><h3>偏差原因</h3><label class="dr-review-check"><input type="checkbox" checked onchange="markReviewChanged()"><span><b>Logic 参数</b><small>金融业弹性系数偏高</small></span></label><label class="dr-review-check"><input type="checkbox" onchange="markReviewChanged()"><span><b>输入数据</b><small>当时数据覆盖不足</small></span></label><label class="dr-review-check"><input type="checkbox" onchange="markReviewChanged()"><span><b>关系边界</b><small>仅在部分市场状态成立</small></span></label><label class="dr-review-check"><input type="checkbox" onchange="markReviewChanged()"><span><b>外部因素</b><small>存在场景外影响因素</small></span></label></div>
+        <div class="dr-detail-band"><h3>建议改进</h3><div class="dr-prop-row"><span>对象</span><b>finance-growth-elasticity</b></div><div class="dr-prop-row"><span>当前值</span><b>0.80</b></div><div class="dr-prop-row"><span>建议值</span><b style="color:var(--dr-teal)">0.45</b></div><div class="dr-prop-row"><span>关系</span><b>保留</b></div></div>
+        <div class="dr-review-action"><p>提交后只生成改进 Proposal，由 Logic 或 Vertex 负责人审核。</p><button class="dr-btn primary" id="reviewProposalBtn" onclick="submitReviewProposal()">生成改进 Proposal</button></div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<div class="dr-drawer-mask" id="drDrawerMask" onclick="drCloseDrawer()"></div>
+<aside class="dr-drawer" id="drDrawer" aria-hidden="true"><header class="dr-drawer-head"><div><div class="dr-eyebrow">Experiment Review</div><h2 data-drawer-title>补充后来实际</h2></div><button class="dr-icon-btn" aria-label="关闭" onclick="drCloseDrawer()">×</button></header><div class="dr-drawer-body" data-drawer-body></div><footer class="dr-drawer-foot"><button class="dr-btn" onclick="drCloseDrawer()">关闭</button></footer></aside>
+<script src="digital-rehearsal.js"></script>
+<script>
+let reviewChanged=false;
+function selectReview(button,id){drSelectInGroup(button,'.dr-review-item');document.getElementById('reviewTitle').textContent=button.querySelector('b').textContent;drToast(`已打开 ${id} 的复盘记录`)}
+function openActualSource(){drOpenDrawer('补充后来实际',`<div class="dr-drawer-intro"><b>不要求预建历史快照。</b><p>选择后来取得的正式结果，并与实验保存的推演结果进行字段匹配。</p></div><div class="dr-source-actions"><button class="dr-source-action" onclick="attachActual('2026年7月正式核算.xlsx')"><b>上传 Excel</b><small>适合报表和正式核算文件</small></button><button class="dr-source-action" onclick="attachActual('经济运行正式数据集')"><b>选择数据集</b><small>复用已有数据资产</small></button><button class="dr-source-action" onclick="attachActual('一次性只读结果')"><b>一次性读取</b><small>从业务系统取必要字段</small></button></div>`)}
+function attachActual(name){document.getElementById('actualFile').textContent=name;document.getElementById('actualStatus').textContent='实际结果已匹配';reviewChanged=true;drCloseDrawer();drToast('后来实际已绑定并冻结到本次复盘')}
+function markReviewChanged(){reviewChanged=true;document.getElementById('reviewProposalBtn').textContent='生成改进 Proposal · 未保存'}
+function submitReviewProposal(){drOpenDrawer('生成改进 Proposal',`<div class="dr-prop-group"><h3>复盘结论</h3><div class="dr-prop-row"><span>实验</span><b>EXP-2026-071</b></div><div class="dr-prop-row"><span>偏差</span><b>影响幅度高估 0.09pp</b></div><div class="dr-prop-row"><span>主要原因</span><b>Logic 参数偏高</b></div></div><div class="dr-prop-group"><h3>候选变更</h3><div class="dr-prop-row"><span>Logic</span><b>finance-growth-elasticity</b></div><div class="dr-prop-row"><span>参数</span><b>0.80 → 0.45</b></div><div class="dr-prop-row"><span>正式关系</span><b>保持不变</b></div></div><div class="dr-callout info">Proposal 审核通过后形成新的 LogicVersion；历史实验和已发布 VertexRevision 保持不变。</div><button class="dr-btn primary dr-full-button" onclick="drToast('改进 Proposal 已提交审核')">提交审核</button>`)}
+function saveReview(){try{localStorage.setItem('cognitive-experiment-review','EXP-2026-071')}catch(_){ }reviewChanged=false;document.getElementById('reviewProposalBtn').textContent='生成改进 Proposal';drToast('复盘草稿已保存')}
+</script>
+<script src="ux-authenticity-guard.js"></script>
+</body>
+</html>

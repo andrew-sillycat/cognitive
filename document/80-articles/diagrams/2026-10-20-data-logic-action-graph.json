@@ -1,0 +1,275 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "本体把 Data、Logic、Action 连成业务图谱",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "viewBox": [
+      1120,
+      610
+    ],
+    "legend": {
+      "entries": {
+        "database": {
+          "label": "Data · 对象与证据"
+        },
+        "backend": {
+          "label": "Logic · 理解与计算"
+        },
+        "security": {
+          "label": "Logic · 规则与权限"
+        },
+        "frontend": {
+          "label": "Action · 受控业务动作"
+        }
+      }
+    }
+  },
+  "components": [
+    {
+      "id": "application-data",
+      "type": "database",
+      "label": "企业与开户申请",
+      "sublabel": "主体、人员角色、当前申请",
+      "pos": [
+        60,
+        90
+      ],
+      "size": [
+        240,
+        110
+      ]
+    },
+    {
+      "id": "document-data",
+      "type": "database",
+      "label": "营业执照与人员证件",
+      "sublabel": "原始材料、归属、识别依据",
+      "pos": [
+        60,
+        250
+      ],
+      "size": [
+        240,
+        110
+      ]
+    },
+    {
+      "id": "confirmed-data",
+      "type": "database",
+      "label": "确认事实与业务证据",
+      "sublabel": "采用的值、确认人、版本与回执",
+      "pos": [
+        60,
+        410
+      ],
+      "size": [
+        240,
+        110
+      ]
+    },
+    {
+      "id": "intent-logic",
+      "type": "backend",
+      "label": "理解意图与上下文",
+      "sublabel": "客户想做什么，针对哪个对象",
+      "pos": [
+        430,
+        90
+      ],
+      "size": [
+        240,
+        110
+      ]
+    },
+    {
+      "id": "extraction-logic",
+      "type": "backend",
+      "label": "提取候选与主体比对",
+      "sublabel": "提取信息，比较企业与人员归属",
+      "pos": [
+        430,
+        250
+      ],
+      "size": [
+        240,
+        110
+      ]
+    },
+    {
+      "id": "guard-logic",
+      "type": "security",
+      "label": "检查缺项、权限与条件",
+      "sublabel": "证据有效，当前动作才可执行",
+      "pos": [
+        430,
+        410
+      ],
+      "size": [
+        240,
+        110
+      ]
+    },
+    {
+      "id": "confirm-action",
+      "type": "frontend",
+      "label": "客户确认并保存信息",
+      "sublabel": "仅确认当前活动涉及的内容",
+      "pos": [
+        800,
+        90
+      ],
+      "size": [
+        240,
+        110
+      ]
+    },
+    {
+      "id": "archive-action",
+      "type": "frontend",
+      "label": "核对后归档有效材料",
+      "sublabel": "不匹配资料不进入有效清单",
+      "pos": [
+        800,
+        250
+      ],
+      "size": [
+        240,
+        110
+      ]
+    },
+    {
+      "id": "submit-action",
+      "type": "frontend",
+      "label": "提交申请并取得回执",
+      "sublabel": "区分平台接收与银行正式结果",
+      "pos": [
+        800,
+        410
+      ],
+      "size": [
+        240,
+        110
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Data｜业务对象与依据",
+      "wraps": [
+        "application-data",
+        "document-data",
+        "confirmed-data"
+      ],
+      "pad": 30
+    },
+    {
+      "kind": "region",
+      "label": "Logic｜理解、计算与约束",
+      "wraps": [
+        "intent-logic",
+        "extraction-logic",
+        "guard-logic"
+      ],
+      "pad": 30
+    },
+    {
+      "kind": "region",
+      "label": "Action｜让业务发生变化",
+      "wraps": [
+        "confirm-action",
+        "archive-action",
+        "submit-action"
+      ],
+      "pad": 30
+    }
+  ],
+  "connections": [
+    {
+      "id": "context-for-intent",
+      "from": "application-data",
+      "to": "intent-logic",
+      "label": "提供对象上下文"
+    },
+    {
+      "id": "material-for-extraction",
+      "from": "document-data",
+      "to": "extraction-logic",
+      "label": "提供识别依据"
+    },
+    {
+      "id": "facts-for-guard",
+      "from": "confirmed-data",
+      "to": "guard-logic",
+      "label": "提供当前事实"
+    },
+    {
+      "id": "belongs-to-company",
+      "from": "document-data",
+      "to": "application-data",
+      "label": "归属于"
+    },
+    {
+      "id": "intent-opens-confirmation",
+      "from": "intent-logic",
+      "to": "confirm-action",
+      "label": "生成待确认内容"
+    },
+    {
+      "id": "ownership-enables-archive",
+      "from": "extraction-logic",
+      "to": "archive-action",
+      "label": "校验通过后归档"
+    },
+    {
+      "id": "guards-enable-submit",
+      "from": "guard-logic",
+      "to": "submit-action",
+      "label": "条件满足才提交"
+    },
+    {
+      "id": "confirmation-writes-fact",
+      "from": "confirm-action",
+      "to": "confirmed-data",
+      "label": "确认后更新事实",
+      "variant": "dashed",
+      "fromSide": "top",
+      "toSide": "left",
+      "via": [
+        [
+          920,
+          20
+        ],
+        [
+          25,
+          20
+        ],
+        [
+          25,
+          465
+        ]
+      ]
+    },
+    {
+      "id": "submission-receipt",
+      "from": "submit-action",
+      "to": "confirmed-data",
+      "label": "回执成为新证据",
+      "variant": "emphasis",
+      "fromSide": "bottom",
+      "toSide": "bottom",
+      "via": [
+        [
+          920,
+          570
+        ],
+        [
+          180,
+          570
+        ]
+      ]
+    }
+  ]
+}

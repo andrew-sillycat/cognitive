@@ -1,0 +1,101 @@
+relations:
+  places:
+    alias: 下单
+    source_entity: Customer
+    target_entity: SalesOrder
+    cardinality: one_to_many
+    direction: outgoing
+    natural_language_definition: 客户下达销售订单。
+    discovery: { mode: explicit }
+
+  contains:
+    alias: 包含车型
+    source_entity: SalesOrder
+    target_entity: VehicleModel
+    cardinality: many_to_one
+    direction: outgoing
+    natural_language_definition: 销售订单包含的车型。
+    discovery: { mode: explicit }
+
+  test_drives:
+    alias: 试驾
+    source_entity: Customer
+    target_entity: TestDrive
+    cardinality: one_to_many
+    direction: outgoing
+    natural_language_definition: 客户参与的试驾记录。
+    discovery: { mode: explicit }
+
+  for_model:
+    alias: 试驾车型
+    source_entity: TestDrive
+    target_entity: VehicleModel
+    cardinality: many_to_one
+    direction: outgoing
+    natural_language_definition: 试驾对应的车型。
+    discovery: { mode: explicit }
+
+  assigned_to:
+    alias: 归属顾问
+    source_entity: Customer
+    target_entity: SalesAdvisor
+    cardinality: many_to_one
+    direction: outgoing
+    natural_language_definition: 客户分配的销售顾问。
+    discovery: { mode: explicit }
+
+  sells:
+    alias: 销售车型
+    source_entity: Dealer
+    target_entity: VehicleModel
+    cardinality: many_to_many
+    direction: outgoing
+    natural_language_definition: 门店销售的车型。
+    discovery: { mode: explicit }
+
+  for_vehicle:
+    alias: 服务车型
+    source_entity: ServiceOrder
+    target_entity: VehicleModel
+    cardinality: many_to_one
+    direction: outgoing
+    natural_language_definition: 售后工单对应的车型。
+    discovery: { mode: explicit }
+
+  uses:
+    alias: 使用配件
+    source_entity: ServiceOrder
+    target_entity: Part
+    cardinality: many_to_many
+    direction: outgoing
+    natural_language_definition: 售后工单使用的配件。
+    properties:
+      - { name: quantity, type: integer, description: 使用数量 }
+    discovery: { mode: explicit }
+
+  signed_at:
+    alias: 签约门店
+    source_entity: SalesOrder
+    target_entity: Dealer
+    cardinality: many_to_one
+    direction: outgoing
+    natural_language_definition: 订单签约所在门店。
+    discovery: { mode: explicit }
+
+  converts_to:
+    alias: 转化客户
+    source_entity: LeadClue
+    target_entity: Customer
+    cardinality: many_to_one
+    direction: outgoing
+    natural_language_definition: 线索转化为正式客户。
+    discovery: { mode: explicit }
+
+  belongs_to:
+    alias: 关联订单
+    source_entity: Contract
+    target_entity: SalesOrder
+    cardinality: many_to_one
+    direction: outgoing
+    natural_language_definition: 合同关联的销售订单。
+    discovery: { mode: explicit }

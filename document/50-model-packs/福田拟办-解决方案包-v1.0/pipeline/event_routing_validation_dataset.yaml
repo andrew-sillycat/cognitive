@@ -1,0 +1,52 @@
+id: event_routing_validation_dataset
+name: 真实拟办验证数据集生产管线
+version: 1.0.0
+input:
+  unit: evidence_bundle
+  identity: source_directory_uuid
+  formats: [ofd, pdf, doc, docx, xls, xlsx, wps, zip, dwg]
+stages:
+  - id: inventory
+    action: enumerate_and_hash
+    output: RawAsset
+  - id: deduplicate
+    action: sha256_exact_deduplication
+    rule: preserve_one_canonical_asset_and_all_source_paths
+  - id: classify_assets
+    action: classify_by_content_and_filename
+    roles: [input_document, attachment, gold_form, route_history, cc_history, transfer_record]
+  - id: extract
+    action: format_adapter_extract
+    adapters:
+      ofd: zip_xml_text_with_geometry
+      pdf: native_text_then_ocr_fallback
+      docx: ooxml
+      xlsx: workbook_cells
+      legacy_office: sandboxed_converter
+  - id: align
+    action: build_routing_case
+    joins: [bundle_id, document_number, title, timestamps]
+  - id: label
+    action: derive_expected_decision
+    policy: human_result_is_gold_model_inference_is_never_gold
+  - id: review
+    action: human_gold_review
+    transitions: [raw_to_silver, silver_to_gold, disputed_to_adjudicated]
+  - id: split
+    action: leakage_safe_group_split
+    group_by: [document_family_hash, source_event_id, title_normalized]
+    ratios: { test: 0.5, validation: 0.5 }
+  - id: publish
+    action: immutable_versioned_release
+    outputs: [cases.jsonl, assets.jsonl, dataset_manifest.json, quality_report.json]
+quality_gates:
+  - every_case_has_input_evidence
+  - every_expected_field_has_evidence_anchor_or_is_marked_unknown
+  - no_duplicate_family_crosses_splits
+  - pii_and_secrecy_policy_is_recorded
+  - gold_cases_are_human_confirmed
+red_lines:
+  - raw files are immutable
+  - duplicate exports are not independent samples
+  - approvals after the drafting moment are excluded from model input
+  - prediction and evaluation results never overwrite expected labels

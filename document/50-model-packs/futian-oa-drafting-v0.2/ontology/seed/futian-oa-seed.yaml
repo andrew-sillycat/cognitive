@@ -1,0 +1,322 @@
+seed_entities:
+  # ── Unit ──
+  - id: unit_futian_health_bureau
+    entity_type: Unit
+    lifecycle_state: active
+    props:
+      unit_id: unit_futian_health_bureau
+      name: 福田区卫生健康局
+      aliases: [区卫健局, 卫健局]
+      unit_type: 区直部门
+      status: 有效
+      total_responsibility: 负责卫生健康、医疗卫生服务、公共卫生、疾病防控、爱国卫生、计划生育等工作。
+
+  - id: unit_huaqiangbei_street
+    entity_type: Unit
+    lifecycle_state: active
+    props:
+      unit_id: unit_huaqiangbei_street
+      name: 华强北街道办事处
+      aliases: [华强北街道]
+      unit_type: 街道
+      status: 有效
+
+  # ── Department（区卫健局） ──
+  - id: dept_health_office
+    entity_type: Department
+    lifecycle_state: active
+    props:
+      department_id: dept_health_office
+      unit_id: unit_futian_health_bureau
+      name: 办公室（工委办公室）
+      department_type: 办公室
+      route_sequence: 1
+      responsible_person: 曾洁
+      supervising_leader: 李勇
+      business_domains: [综合事务, 信息宣传, 保密机要, 绩效考核]
+      keywords: [党政信息宣传, 保密机要, 绩效考核, 档案管理, 公文管理, 信访, 综治, 维稳, 人大建议, 政协提案, 督查督办, 舆情应对]
+      status: 有效
+
+  - id: dept_health_emergency
+    entity_type: Department
+    lifecycle_state: active
+    props:
+      department_id: dept_health_emergency
+      unit_id: unit_futian_health_bureau
+      name: 应急办
+      department_type: 科室
+      route_sequence: 2
+      responsible_person: 薛永超
+      supervising_leader: 付卫明
+      business_domains: [卫生应急]
+      keywords: [卫生应急, 突发公共卫生事件, 紧急医学救援, 应急预案, 监测预警, 安全生产]
+      status: 有效
+
+  - id: dept_health_disease_control
+    entity_type: Department
+    lifecycle_state: active
+    props:
+      department_id: dept_health_disease_control
+      unit_id: unit_futian_health_bureau
+      name: 疾控科
+      department_type: 科室
+      route_sequence: 3
+      responsible_person: 李利芬
+      supervising_leader: 付卫明
+      business_domains: [疾病防控]
+      keywords: [传染病防控, 疾病预防控制, 精神疾病, 公共卫生, 疾病监测, 疫情防控, 食品安全, 职业卫生]
+      status: 有效
+
+  - id: dept_health_regulation
+    entity_type: Department
+    lifecycle_state: active
+    props:
+      department_id: dept_health_regulation
+      unit_id: unit_futian_health_bureau
+      name: 规管科
+      department_type: 科室
+      route_sequence: 4
+      responsible_person: 张勇
+      supervising_leader: 尹志文
+      business_domains: [规划管理]
+      keywords: [公立医院改革, 医疗卫生体制改革, 卫生健康事业发展规划, 信息化建设, 统计工作]
+      status: 有效
+
+  - id: dept_health_family_planning
+    entity_type: Department
+    lifecycle_state: active
+    props:
+      department_id: dept_health_family_planning
+      unit_id: unit_futian_health_bureau
+      name: 流管办
+      department_type: 科室
+      route_sequence: 5
+      responsible_person: 陈剑平
+      supervising_leader: 雷泽秋
+      business_domains: [计划生育]
+      keywords: [母婴安全, 两癌筛查, 科学育儿, 托育机构管理, 失独家庭帮扶, 育儿补贴]
+      status: 有效
+
+  # ── Person（区卫健局领导） ──
+  - id: person_huang_shunyan
+    entity_type: Person
+    lifecycle_state: active
+    props:
+      person_id: person_huang_shunyan
+      unit_id: unit_futian_health_bureau
+      name: 黄舜艳
+      short_name: 舜艳
+      status: 在岗
+      route_sequence: 1
+      roles: [分管领导]
+
+  - id: person_li_yong
+    entity_type: Person
+    lifecycle_state: active
+    props:
+      person_id: person_li_yong
+      unit_id: unit_futian_health_bureau
+      name: 李勇
+      short_name: 李勇
+      status: 在岗
+      route_sequence: 2
+      roles: [分管领导]
+
+  - id: person_shi_lei
+    entity_type: Person
+    lifecycle_state: active
+    props:
+      person_id: person_shi_lei
+      unit_id: unit_futian_health_bureau
+      name: 史蕾
+      short_name: 史蕾
+      status: 在岗
+      route_sequence: 3
+      roles: [分管领导]
+
+  - id: person_zeng_jie
+    entity_type: Person
+    lifecycle_state: active
+    props:
+      person_id: person_zeng_jie
+      unit_id: unit_futian_health_bureau
+      department_id: dept_health_office
+      name: 曾洁
+      short_name: 曾洁
+      status: 在岗
+      route_sequence: 1
+      roles: [负责人]
+
+  - id: person_xue_yongchao
+    entity_type: Person
+    lifecycle_state: active
+    props:
+      person_id: person_xue_yongchao
+      unit_id: unit_futian_health_bureau
+      department_id: dept_health_emergency
+      name: 薛永超
+      short_name: 薛永超
+      status: 在岗
+      route_sequence: 2
+      roles: [负责人]
+
+  # ── Department（华强北街道） ──
+  - id: dept_hqb_party_office
+    entity_type: Department
+    lifecycle_state: active
+    props:
+      department_id: dept_hqb_party_office
+      unit_id: unit_huaqiangbei_street
+      name: 党政和人大办公室
+      department_type: 街道内设机构
+      route_sequence: 1
+      responsible_person: 黎日帆
+      supervising_leader: 杨起涛
+      business_domains: [综合事务, 人大联络]
+      keywords: [党务, 政务, 人大, 办公室, 文秘, 信息化]
+      status: 有效
+
+  - id: dept_hqb_emergency
+    entity_type: Department
+    lifecycle_state: active
+    props:
+      department_id: dept_hqb_emergency
+      unit_id: unit_huaqiangbei_street
+      name: 应急管理办公室
+      department_type: 街道内设机构
+      route_sequence: 3
+      responsible_person: 唐根华
+      supervising_leader: 陈泳彬
+      business_domains: [应急管理, 安全生产]
+      keywords: [应急, 安全生产, 消防, 防灾减灾, 三防]
+      status: 有效
+
+  # ── ResponsibilityItem ──
+  - id: resp_health_disease_prevention
+    entity_type: ResponsibilityItem
+    lifecycle_state: active
+    props:
+      responsibility_id: resp_health_disease_prevention
+      unit_id: unit_futian_health_bureau
+      department_id: dept_health_disease_control
+      label: 传染病防控
+      business_content: 负责辖区传染病防控、疾病监测、疫情防控和公共卫生应急处置。
+      keywords: [传染病, 疫情, 疾病监测, 公共卫生]
+      status: 有效
+
+  - id: resp_health_emergency_response
+    entity_type: ResponsibilityItem
+    lifecycle_state: active
+    props:
+      responsibility_id: resp_health_emergency_response
+      unit_id: unit_futian_health_bureau
+      department_id: dept_health_emergency
+      label: 卫生应急
+      business_content: 负责卫生应急、突发公共卫生事件处置、紧急医学救援和应急预案管理。
+      keywords: [卫生应急, 突发, 医学救援, 应急预案, 安全生产]
+      status: 有效
+
+  # ── 督查闭环种子 ──
+  - id: special_item_001
+    entity_type: SpecialItem
+    lifecycle_state: active
+    props:
+      special_item_id: special_item_001
+      name: 2026年区政府重点工作推进
+      category: 区政府重点工作
+      status: 进行中
+
+  - id: supervision_task_001
+    entity_type: SupervisionTask
+    lifecycle_state: active
+    props:
+      supervision_task_id: supervision_task_001
+      special_item_id: special_item_001
+      task_name: 优化政务服务"一网通办"平台
+      content: 推进政务服务事项全流程网办，实现企业和群众办事"最多跑一次"。
+      status: 进行中
+      send_date: "2026-01-15"
+      due_date: "2026-06-30"
+
+seed_relations:
+  - id: rel_unit_dept_health_office
+    relation_type: UNIT_HAS_DEPARTMENT
+    source: unit_futian_health_bureau
+    target: dept_health_office
+
+  - id: rel_unit_dept_health_emergency
+    relation_type: UNIT_HAS_DEPARTMENT
+    source: unit_futian_health_bureau
+    target: dept_health_emergency
+
+  - id: rel_unit_dept_health_disease_control
+    relation_type: UNIT_HAS_DEPARTMENT
+    source: unit_futian_health_bureau
+    target: dept_health_disease_control
+
+  - id: rel_unit_dept_health_regulation
+    relation_type: UNIT_HAS_DEPARTMENT
+    source: unit_futian_health_bureau
+    target: dept_health_regulation
+
+  - id: rel_unit_dept_health_family_planning
+    relation_type: UNIT_HAS_DEPARTMENT
+    source: unit_futian_health_bureau
+    target: dept_health_family_planning
+
+  - id: rel_unit_dept_hqb_party_office
+    relation_type: UNIT_HAS_DEPARTMENT
+    source: unit_huaqiangbei_street
+    target: dept_hqb_party_office
+
+  - id: rel_unit_dept_hqb_emergency
+    relation_type: UNIT_HAS_DEPARTMENT
+    source: unit_huaqiangbei_street
+    target: dept_hqb_emergency
+
+  - id: rel_dept_person_zengjie
+    relation_type: DEPARTMENT_HAS_PERSON
+    source: dept_health_office
+    target: person_zeng_jie
+
+  - id: rel_dept_person_xueyongchao
+    relation_type: DEPARTMENT_HAS_PERSON
+    source: dept_health_emergency
+    target: person_xue_yongchao
+
+  - id: rel_leader_huang_all
+    relation_type: LEADER_MANAGES_DEPARTMENT
+    source: person_huang_shunyan
+    target: dept_health_office
+    props:
+      role: 正职
+
+  - id: rel_dept_precedes_health_1_2
+    relation_type: DEPARTMENT_PRECEDES_DEPARTMENT
+    source: dept_health_office
+    target: dept_health_emergency
+
+  - id: rel_dept_precedes_health_2_3
+    relation_type: DEPARTMENT_PRECEDES_DEPARTMENT
+    source: dept_health_emergency
+    target: dept_health_disease_control
+
+  - id: rel_dept_precedes_health_3_4
+    relation_type: DEPARTMENT_PRECEDES_DEPARTMENT
+    source: dept_health_disease_control
+    target: dept_health_regulation
+
+  - id: rel_resp_owned_disease_control
+    relation_type: RESPONSIBILITY_OWNED_BY_DEPARTMENT
+    source: resp_health_disease_prevention
+    target: dept_health_disease_control
+
+  - id: rel_resp_owned_emergency
+    relation_type: RESPONSIBILITY_OWNED_BY_DEPARTMENT
+    source: resp_health_emergency_response
+    target: dept_health_emergency
+
+  - id: rel_special_item_task_001
+    relation_type: SPECIAL_ITEM_CONTAINS_TASK
+    source: special_item_001
+    target: supervision_task_001

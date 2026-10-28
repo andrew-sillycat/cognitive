@@ -1,0 +1,21 @@
+{
+  "date": "2026-10-20",
+  "article": "/Users/andredw/workspace/cognitive/document/80-articles/2026-10-20-从业务现场长出AI应用-场景FDE本体与AI-Native.md",
+  "method_steps": 6,
+  "chinese_characters": 3569,
+  "main_images": 3,
+  "local_links_checked": 46,
+  "missing_links": [],
+  "technical_appendix_preserved": {
+    "objects": 14,
+    "field_mappings": 97,
+    "cards": 18
+  },
+  "status": "passed",
+  "data_logic_action_graph": {
+    "nodes": 9,
+    "relationships": 9,
+    "validation": "9/9",
+    "visual_review": "passed"
+  }
+}

@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+export PYTHONPYCACHEPREFIX="${PYTHONPYCACHEPREFIX:-$ROOT/.cache/pycache-schema-extractor}"
+mkdir -p "$PYTHONPYCACHEPREFIX"
+exec python3 "$ROOT/schema-extractor/provider.py" "$@"

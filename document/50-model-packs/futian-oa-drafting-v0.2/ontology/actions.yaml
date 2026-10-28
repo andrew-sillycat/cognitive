@@ -1,0 +1,115 @@
+actions:
+  - id: action_understand_document
+    name: 来文理解
+    alias: 理解来文
+    description: 从来文中抽取标题、来文单位、正文要点、文件日期和任务列表。
+    owner_module: cognitive_planner
+    instruction: |
+      从来文正文中抽取：标题、来文单位、正文要点、文件日期、任务列表。
+      要点：日期必须是明确日历日期（不接受"近期/尽快"）；任务列表逐条编号；
+      抽取不到的字段标注"未提供"，不得臆造。
+    io:
+      input: { type: object, schema_ref: IncomingDocument }
+      output: { type: object, schema_ref: DocumentUnderstanding }
+      eval_kind: llm
+
+  - id: action_classify_document_type
+    name: 来文分类
+    alias: 分类来文
+    description: 判断来文属于普发阅知、全局性工作、特定业务或征求意见类型。
+    owner_module: cognitive_planner
+    instruction: |
+      判断来文类型，四选一：普发阅知 / 全局性工作 / 特定业务 / 征求意见。
+      依据正文要点与任务性质判断；给出分类理由（一句话）；低置信时标 review_flag。
+    io:
+      input: { type: object, schema_ref: DocumentUnderstanding }
+      output: { type: object, schema_ref: DocumentClassification }
+      eval_kind: llm
+
+  - id: action_match_responsibility
+    name: 职责匹配
+    alias: 匹配职责
+    description: 使用关键词和业务内容召回候选职责，保留命中证据。
+    owner_module: cognitive_planner
+    instruction: |
+      用任务关键词召回候选职责（ResponsibilityItem），保留命中证据 span。
+      词法命中优先于语义相似；多候选时给排序与置信度；纯语义命中不得单独定案，
+      须附词法证据或标 review_flag 待人工裁决（政务可审计红线）。
+    io:
+      input: { type: object, schema_ref: DocumentClassification }
+      output: { type: object, schema_ref: ResponsibilityCandidates }
+      eval_kind: llm
+
+  - id: action_plan_route
+    name: 路由规划
+    alias: 规划路由
+    description: 按 PRECEDES 和 route_sequence 生成部门链和人员链。
+    owner_module: cognitive_planner
+    io:
+      input: { type: object, schema_ref: ResponsibilityCandidates }
+      output: { type: object, schema_ref: RoutingPlan }
+      eval_kind: deterministic
+
+  - id: action_calculate_deadline
+    name: 时限计算
+    alias: 计算时限
+    description: 从来文中提取明确日历日期，提前半天/一天生成内部办理时限。
+    owner_module: cognitive_planner
+    io:
+      input: { type: object, schema_ref: RoutingPlan }
+      output: { type: object, schema_ref: RoutingPlanWithDeadline }
+      eval_kind: deterministic
+
+  - id: action_generate_opinion
+    name: 拟办意见生成
+    alias: 生成拟办
+    description: 根据路由计划和行动模板生成结构化拟办意见。
+    owner_module: cognitive_planner
+    instruction: |
+      根据路由计划与时限，生成结构化拟办意见：承办单位/处室、办理事项、办理时限、配合方。
+      用语规范、可直接进入签批流；每条结论挂证据来源；不得新增路由计划外的承办方。
+    io:
+      input: { type: object, schema_ref: RoutingPlanWithDeadline }
+      output: { type: object, schema_ref: DraftingOpinion }
+      eval_kind: llm
+
+  - id: action_validate_output
+    name: 输出校验
+    alias: 校验输出
+    description: 校验拟办意见格式、真实性、证据完整性和 review flags。
+    owner_module: cognitive_planner
+    io:
+      input: { type: object, schema_ref: DraftingOpinion }
+      output: { type: object, schema_ref: ValidatedOpinion }
+      eval_kind: validate
+
+  - id: action_route_to_all_departments
+    name: 全局路由
+    alias: 全局转发
+    description: 将全局性工作转发给单位所有科室负责人。
+    owner_module: cognitive_planner
+
+  - id: action_format_leader_names
+    name: 领导姓名格式化
+    alias: 格式化姓名
+    description: 按规则生成领导简称和完整姓名。
+    owner_module: cognitive_planner
+
+  - id: action_generate_evidence_spans
+    name: 证据片段生成
+    alias: 生成证据
+    description: 从来文原文中提取与任务相关的证据片段。
+    owner_module: cognitive_planner
+
+  - id: action_normalize_terms
+    name: 术语归一化
+    alias: 归一术语
+    description: 预处理来文，把报送/提交/填报等同义动词归一为"反馈"，并识别"X日前/下班前/截至X日"等明确日历日期，为分类和时限判断提供稳定输入。
+    owner_module: cognitive_planner
+
+  - id: action_recheck_consistency
+    name: 输出一致性回查
+    alias: 一致性回查
+    description: 拟办意见生成后执行三项闭环回查（时限一致性、全局范围一致性、普发阅知防误判），不符时回写 review flags 并触发重判。
+    owner_module: cognitive_planner
+

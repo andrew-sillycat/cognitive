@@ -1,0 +1,5468 @@
+{
+  "scope": {
+    "goal": "提取 Onto-Model 元模型，供 Cognitive 映射评审",
+    "abstraction_level": "metamodel",
+    "excluded": [
+      "合同/开票等业务实例",
+      "编辑器 Workspace/TreeNode/ValidationError",
+      "可执行引擎实现"
+    ],
+    "status": "draft; not imported into Cognitive runtime"
+  },
+  "sources": [
+    {
+      "id": "types",
+      "path_or_uri": "tools/onto-model/frontend/src/types/models.ts",
+      "version": "f53da8094359c0326b59eae6e8101ffb3a2ca9ab"
+    },
+    {
+      "id": "framework",
+      "path_or_uri": "tools/onto-model/sample/ontology_modeling_framework.md",
+      "version": "f53da8094359c0326b59eae6e8101ffb3a2ca9ab"
+    }
+  ],
+  "classes": [
+    {
+      "id": "Entity",
+      "label": "实体",
+      "definition": "上游 TypeScript 声明的实体结构；不表示运行时实现。",
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L1",
+          "excerpt": "export interface Entity"
+        }
+      ]
+    },
+    {
+      "id": "Attribute",
+      "label": "属性",
+      "definition": "上游 TypeScript 声明的属性结构；不表示运行时实现。",
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L12",
+          "excerpt": "export interface Attribute"
+        }
+      ]
+    },
+    {
+      "id": "Constraint",
+      "label": "约束",
+      "definition": "上游 TypeScript 声明的约束结构；不表示运行时实现。",
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L24",
+          "excerpt": "export interface Constraint"
+        }
+      ]
+    },
+    {
+      "id": "Behavior",
+      "label": "行为",
+      "definition": "上游 TypeScript 声明的行为结构；不表示运行时实现。",
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L32",
+          "excerpt": "export interface Behavior"
+        }
+      ]
+    },
+    {
+      "id": "Rule",
+      "label": "规则",
+      "definition": "上游 TypeScript 声明的规则结构；不表示运行时实现。",
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L46",
+          "excerpt": "export interface Rule"
+        }
+      ]
+    },
+    {
+      "id": "Event",
+      "label": "事件",
+      "definition": "上游 TypeScript 声明的事件结构；不表示运行时实现。",
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L59",
+          "excerpt": "export interface Event"
+        }
+      ]
+    },
+    {
+      "id": "UseCase",
+      "label": "场景用例",
+      "definition": "上游 TypeScript 声明的场景用例结构；不表示运行时实现。",
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L71",
+          "excerpt": "export interface UseCase"
+        }
+      ]
+    },
+    {
+      "id": "Actor",
+      "label": "主体",
+      "definition": "上游 TypeScript 声明的主体结构；不表示运行时实现。",
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L83",
+          "excerpt": "export interface Actor"
+        }
+      ]
+    },
+    {
+      "id": "Role",
+      "label": "角色",
+      "definition": "上游 TypeScript 声明的角色结构；不表示运行时实现。",
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L91",
+          "excerpt": "export interface Role"
+        }
+      ]
+    },
+    {
+      "id": "Permission",
+      "label": "权限",
+      "definition": "上游 TypeScript 声明的权限结构；不表示运行时实现。",
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L98",
+          "excerpt": "export interface Permission"
+        }
+      ]
+    },
+    {
+      "id": "AlternativeFlow",
+      "label": "备选流程",
+      "definition": "上游 TypeScript 声明的备选流程结构；不表示运行时实现。",
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L106",
+          "excerpt": "export interface AlternativeFlow"
+        }
+      ]
+    },
+    {
+      "id": "ExceptionFlow",
+      "label": "异常流程",
+      "definition": "上游 TypeScript 声明的异常流程结构；不表示运行时实现。",
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L114",
+          "excerpt": "export interface ExceptionFlow"
+        }
+      ]
+    },
+    {
+      "id": "FlowStep",
+      "label": "流程步骤",
+      "definition": "上游 TypeScript 声明的流程步骤结构；不表示运行时实现。",
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L122",
+          "excerpt": "export interface FlowStep"
+        }
+      ]
+    }
+  ],
+  "properties": [
+    {
+      "id": "Entity.id",
+      "label": "id",
+      "domain": "Entity",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": false,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L2",
+          "excerpt": "id: string;"
+        }
+      ]
+    },
+    {
+      "id": "Entity.name",
+      "label": "name",
+      "domain": "Entity",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": false,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L3",
+          "excerpt": "name: string;"
+        }
+      ]
+    },
+    {
+      "id": "Entity.alias",
+      "label": "alias",
+      "domain": "Entity",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": false,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L4",
+          "excerpt": "alias: string;"
+        }
+      ]
+    },
+    {
+      "id": "Entity.description",
+      "label": "description",
+      "domain": "Entity",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": false,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L5",
+          "excerpt": "description: string;"
+        }
+      ]
+    },
+    {
+      "id": "Entity.lifecycle",
+      "label": "lifecycle",
+      "domain": "Entity",
+      "range": "string[]",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": false,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L6",
+          "excerpt": "lifecycle: string[];"
+        }
+      ]
+    },
+    {
+      "id": "Entity.attributes",
+      "label": "attributes",
+      "domain": "Entity",
+      "range": "Attribute[]",
+      "kind": "object",
+      "qualifiers": {
+        "optional_in_typescript": false,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L7",
+          "excerpt": "attributes: Attribute[];"
+        }
+      ]
+    },
+    {
+      "id": "Entity.constraints",
+      "label": "constraints",
+      "domain": "Entity",
+      "range": "Constraint[]",
+      "kind": "object",
+      "qualifiers": {
+        "optional_in_typescript": true,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L8",
+          "excerpt": "constraints?: Constraint[];"
+        }
+      ]
+    },
+    {
+      "id": "Entity.tags",
+      "label": "tags",
+      "domain": "Entity",
+      "range": "string[]",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": true,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L9",
+          "excerpt": "tags?: string[];"
+        }
+      ]
+    },
+    {
+      "id": "Attribute.name",
+      "label": "name",
+      "domain": "Attribute",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": false,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L13",
+          "excerpt": "name: string;"
+        }
+      ]
+    },
+    {
+      "id": "Attribute.label",
+      "label": "label",
+      "domain": "Attribute",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": false,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L14",
+          "excerpt": "label: string;"
+        }
+      ]
+    },
+    {
+      "id": "Attribute.type",
+      "label": "type",
+      "domain": "Attribute",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": false,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L15",
+          "excerpt": "type: string;"
+        }
+      ]
+    },
+    {
+      "id": "Attribute.required",
+      "label": "required",
+      "domain": "Attribute",
+      "range": "boolean",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": false,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L16",
+          "excerpt": "required: boolean;"
+        }
+      ]
+    },
+    {
+      "id": "Attribute.unique",
+      "label": "unique",
+      "domain": "Attribute",
+      "range": "boolean",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": true,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L17",
+          "excerpt": "unique?: boolean;"
+        }
+      ]
+    },
+    {
+      "id": "Attribute.defaultValue",
+      "label": "defaultValue",
+      "domain": "Attribute",
+      "range": "any",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": true,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L18",
+          "excerpt": "defaultValue?: any;"
+        }
+      ]
+    },
+    {
+      "id": "Attribute.enumValues",
+      "label": "enumValues",
+      "domain": "Attribute",
+      "range": "string[]",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": true,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L19",
+          "excerpt": "enumValues?: string[];"
+        }
+      ]
+    },
+    {
+      "id": "Attribute.refEntity",
+      "label": "refEntity",
+      "domain": "Attribute",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": true,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L20",
+          "excerpt": "refEntity?: string;"
+        }
+      ]
+    },
+    {
+      "id": "Attribute.refCardinality",
+      "label": "refCardinality",
+      "domain": "Attribute",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": true,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L21",
+          "excerpt": "refCardinality?: string;"
+        }
+      ]
+    },
+    {
+      "id": "Constraint.constraintType",
+      "label": "constraintType",
+      "domain": "Constraint",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": false,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L25",
+          "excerpt": "constraintType: string;"
+        }
+      ]
+    },
+    {
+      "id": "Constraint.scope",
+      "label": "scope",
+      "domain": "Constraint",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": false,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L26",
+          "excerpt": "scope: string;"
+        }
+      ]
+    },
+    {
+      "id": "Constraint.expression",
+      "label": "expression",
+      "domain": "Constraint",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": false,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L27",
+          "excerpt": "expression: string;"
+        }
+      ]
+    },
+    {
+      "id": "Constraint.violationMessage",
+      "label": "violationMessage",
+      "domain": "Constraint",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": false,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L28",
+          "excerpt": "violationMessage: string;"
+        }
+      ]
+    },
+    {
+      "id": "Constraint.enforcedAt",
+      "label": "enforcedAt",
+      "domain": "Constraint",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": false,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L29",
+          "excerpt": "enforcedAt: string;"
+        }
+      ]
+    },
+    {
+      "id": "Behavior.id",
+      "label": "id",
+      "domain": "Behavior",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": false,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L33",
+          "excerpt": "id: string;"
+        }
+      ]
+    },
+    {
+      "id": "Behavior.name",
+      "label": "name",
+      "domain": "Behavior",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": false,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L34",
+          "excerpt": "name: string;"
+        }
+      ]
+    },
+    {
+      "id": "Behavior.ownerEntity",
+      "label": "ownerEntity",
+      "domain": "Behavior",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": false,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L35",
+          "excerpt": "ownerEntity: string;"
+        }
+      ]
+    },
+    {
+      "id": "Behavior.behaviorType",
+      "label": "behaviorType",
+      "domain": "Behavior",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": false,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L36",
+          "excerpt": "behaviorType: string;"
+        }
+      ]
+    },
+    {
+      "id": "Behavior.triggerType",
+      "label": "triggerType",
+      "domain": "Behavior",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": false,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L37",
+          "excerpt": "triggerType: string;"
+        }
+      ]
+    },
+    {
+      "id": "Behavior.description",
+      "label": "description",
+      "domain": "Behavior",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": true,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L38",
+          "excerpt": "description?: string;"
+        }
+      ]
+    },
+    {
+      "id": "Behavior.preconditions",
+      "label": "preconditions",
+      "domain": "Behavior",
+      "range": "string[]",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": true,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L39",
+          "excerpt": "preconditions?: string[];"
+        }
+      ]
+    },
+    {
+      "id": "Behavior.postconditions",
+      "label": "postconditions",
+      "domain": "Behavior",
+      "range": "any[]",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": true,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L40",
+          "excerpt": "postconditions?: any[];"
+        }
+      ]
+    },
+    {
+      "id": "Behavior.appliedRules",
+      "label": "appliedRules",
+      "domain": "Behavior",
+      "range": "string[]",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": true,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L41",
+          "excerpt": "appliedRules?: string[];"
+        }
+      ]
+    },
+    {
+      "id": "Behavior.requiredPermissions",
+      "label": "requiredPermissions",
+      "domain": "Behavior",
+      "range": "string[]",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": true,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L42",
+          "excerpt": "requiredPermissions?: string[];"
+        }
+      ]
+    },
+    {
+      "id": "Behavior.producedEvents",
+      "label": "producedEvents",
+      "domain": "Behavior",
+      "range": "Event[]",
+      "kind": "object",
+      "qualifiers": {
+        "optional_in_typescript": true,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L43",
+          "excerpt": "producedEvents?: Event[];"
+        }
+      ]
+    },
+    {
+      "id": "Rule.id",
+      "label": "id",
+      "domain": "Rule",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": false,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L47",
+          "excerpt": "id: string;"
+        }
+      ]
+    },
+    {
+      "id": "Rule.name",
+      "label": "name",
+      "domain": "Rule",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": false,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L48",
+          "excerpt": "name: string;"
+        }
+      ]
+    },
+    {
+      "id": "Rule.ruleType",
+      "label": "ruleType",
+      "domain": "Rule",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": false,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L49",
+          "excerpt": "ruleType: string;"
+        }
+      ]
+    },
+    {
+      "id": "Rule.description",
+      "label": "description",
+      "domain": "Rule",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": true,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L50",
+          "excerpt": "description?: string;"
+        }
+      ]
+    },
+    {
+      "id": "Rule.inputParams",
+      "label": "inputParams",
+      "domain": "Rule",
+      "range": "any[]",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": true,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L51",
+          "excerpt": "inputParams?: any[];"
+        }
+      ]
+    },
+    {
+      "id": "Rule.outputType",
+      "label": "outputType",
+      "domain": "Rule",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": true,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L52",
+          "excerpt": "outputType?: string;"
+        }
+      ]
+    },
+    {
+      "id": "Rule.expression",
+      "label": "expression",
+      "domain": "Rule",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": true,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L53",
+          "excerpt": "expression?: string;"
+        }
+      ]
+    },
+    {
+      "id": "Rule.version",
+      "label": "version",
+      "domain": "Rule",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": true,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L54",
+          "excerpt": "version?: string;"
+        }
+      ]
+    },
+    {
+      "id": "Rule.reusedBy",
+      "label": "reusedBy",
+      "domain": "Rule",
+      "range": "string[]",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": true,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L55",
+          "excerpt": "reusedBy?: string[];"
+        }
+      ]
+    },
+    {
+      "id": "Rule.violationMessage",
+      "label": "violationMessage",
+      "domain": "Rule",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": true,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L56",
+          "excerpt": "violationMessage?: string;"
+        }
+      ]
+    },
+    {
+      "id": "Event.eventId",
+      "label": "eventId",
+      "domain": "Event",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": false,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L60",
+          "excerpt": "eventId: string;"
+        }
+      ]
+    },
+    {
+      "id": "Event.eventName",
+      "label": "eventName",
+      "domain": "Event",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": false,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L61",
+          "excerpt": "eventName: string;"
+        }
+      ]
+    },
+    {
+      "id": "Event.description",
+      "label": "description",
+      "domain": "Event",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": true,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L62",
+          "excerpt": "description?: string;"
+        }
+      ]
+    },
+    {
+      "id": "Event.producerBehaviorRef",
+      "label": "producerBehaviorRef",
+      "domain": "Event",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": true,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L63",
+          "excerpt": "producerBehaviorRef?: string;"
+        }
+      ]
+    },
+    {
+      "id": "Event.producerEntityRef",
+      "label": "producerEntityRef",
+      "domain": "Event",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": true,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L64",
+          "excerpt": "producerEntityRef?: string;"
+        }
+      ]
+    },
+    {
+      "id": "Event.triggerCondition",
+      "label": "triggerCondition",
+      "domain": "Event",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": true,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L65",
+          "excerpt": "triggerCondition?: string;"
+        }
+      ]
+    },
+    {
+      "id": "Event.payload",
+      "label": "payload",
+      "domain": "Event",
+      "range": "any[]",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": true,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L66",
+          "excerpt": "payload?: any[];"
+        }
+      ]
+    },
+    {
+      "id": "Event.subscriberBehaviorRefs",
+      "label": "subscriberBehaviorRefs",
+      "domain": "Event",
+      "range": "string[]",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": true,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L67",
+          "excerpt": "subscriberBehaviorRefs?: string[];"
+        }
+      ]
+    },
+    {
+      "id": "Event.ordering",
+      "label": "ordering",
+      "domain": "Event",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": true,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L68",
+          "excerpt": "ordering?: string;"
+        }
+      ]
+    },
+    {
+      "id": "UseCase.id",
+      "label": "id",
+      "domain": "UseCase",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": false,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L72",
+          "excerpt": "id: string;"
+        }
+      ]
+    },
+    {
+      "id": "UseCase.name",
+      "label": "name",
+      "domain": "UseCase",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": false,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L73",
+          "excerpt": "name: string;"
+        }
+      ]
+    },
+    {
+      "id": "UseCase.description",
+      "label": "description",
+      "domain": "UseCase",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": true,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L74",
+          "excerpt": "description?: string;"
+        }
+      ]
+    },
+    {
+      "id": "UseCase.actors",
+      "label": "actors",
+      "domain": "UseCase",
+      "range": "string[]",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": true,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L75",
+          "excerpt": "actors?: string[];"
+        }
+      ]
+    },
+    {
+      "id": "UseCase.preconditions",
+      "label": "preconditions",
+      "domain": "UseCase",
+      "range": "string[]",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": true,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L76",
+          "excerpt": "preconditions?: string[];"
+        }
+      ]
+    },
+    {
+      "id": "UseCase.postconditions",
+      "label": "postconditions",
+      "domain": "UseCase",
+      "range": "string[]",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": true,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L77",
+          "excerpt": "postconditions?: string[];"
+        }
+      ]
+    },
+    {
+      "id": "UseCase.primaryFlow",
+      "label": "primaryFlow",
+      "domain": "UseCase",
+      "range": "FlowStep[]",
+      "kind": "object",
+      "qualifiers": {
+        "optional_in_typescript": true,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L78",
+          "excerpt": "primaryFlow?: FlowStep[];"
+        }
+      ]
+    },
+    {
+      "id": "UseCase.alternativeFlows",
+      "label": "alternativeFlows",
+      "domain": "UseCase",
+      "range": "AlternativeFlow[]",
+      "kind": "object",
+      "qualifiers": {
+        "optional_in_typescript": true,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L79",
+          "excerpt": "alternativeFlows?: AlternativeFlow[];"
+        }
+      ]
+    },
+    {
+      "id": "UseCase.exceptionFlows",
+      "label": "exceptionFlows",
+      "domain": "UseCase",
+      "range": "ExceptionFlow[]",
+      "kind": "object",
+      "qualifiers": {
+        "optional_in_typescript": true,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L80",
+          "excerpt": "exceptionFlows?: ExceptionFlow[];"
+        }
+      ]
+    },
+    {
+      "id": "Actor.actorId",
+      "label": "actorId",
+      "domain": "Actor",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": false,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L84",
+          "excerpt": "actorId: string;"
+        }
+      ]
+    },
+    {
+      "id": "Actor.name",
+      "label": "name",
+      "domain": "Actor",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": false,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L85",
+          "excerpt": "name: string;"
+        }
+      ]
+    },
+    {
+      "id": "Actor.actorType",
+      "label": "actorType",
+      "domain": "Actor",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": true,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L86",
+          "excerpt": "actorType?: string;"
+        }
+      ]
+    },
+    {
+      "id": "Actor.attributes",
+      "label": "attributes",
+      "domain": "Actor",
+      "range": "Record<string, any>",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": true,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L87",
+          "excerpt": "attributes?: Record<string, any>;"
+        }
+      ]
+    },
+    {
+      "id": "Actor.roles",
+      "label": "roles",
+      "domain": "Actor",
+      "range": "string[]",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": true,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L88",
+          "excerpt": "roles?: string[];"
+        }
+      ]
+    },
+    {
+      "id": "Role.roleId",
+      "label": "roleId",
+      "domain": "Role",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": false,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L92",
+          "excerpt": "roleId: string;"
+        }
+      ]
+    },
+    {
+      "id": "Role.name",
+      "label": "name",
+      "domain": "Role",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": false,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L93",
+          "excerpt": "name: string;"
+        }
+      ]
+    },
+    {
+      "id": "Role.inheritsFrom",
+      "label": "inheritsFrom",
+      "domain": "Role",
+      "range": "string[]",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": true,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L94",
+          "excerpt": "inheritsFrom?: string[];"
+        }
+      ]
+    },
+    {
+      "id": "Role.permissions",
+      "label": "permissions",
+      "domain": "Role",
+      "range": "string[]",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": true,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L95",
+          "excerpt": "permissions?: string[];"
+        }
+      ]
+    },
+    {
+      "id": "Permission.permissionId",
+      "label": "permissionId",
+      "domain": "Permission",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": false,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L99",
+          "excerpt": "permissionId: string;"
+        }
+      ]
+    },
+    {
+      "id": "Permission.targetType",
+      "label": "targetType",
+      "domain": "Permission",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": true,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L100",
+          "excerpt": "targetType?: string;"
+        }
+      ]
+    },
+    {
+      "id": "Permission.targetRef",
+      "label": "targetRef",
+      "domain": "Permission",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": true,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L101",
+          "excerpt": "targetRef?: string;"
+        }
+      ]
+    },
+    {
+      "id": "Permission.dataScope",
+      "label": "dataScope",
+      "domain": "Permission",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": true,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L102",
+          "excerpt": "dataScope?: string;"
+        }
+      ]
+    },
+    {
+      "id": "Permission.abacCondition",
+      "label": "abacCondition",
+      "domain": "Permission",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": true,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L103",
+          "excerpt": "abacCondition?: string;"
+        }
+      ]
+    },
+    {
+      "id": "AlternativeFlow.id",
+      "label": "id",
+      "domain": "AlternativeFlow",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": false,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L107",
+          "excerpt": "id: string;"
+        }
+      ]
+    },
+    {
+      "id": "AlternativeFlow.name",
+      "label": "name",
+      "domain": "AlternativeFlow",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": false,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L108",
+          "excerpt": "name: string;"
+        }
+      ]
+    },
+    {
+      "id": "AlternativeFlow.triggerAt",
+      "label": "triggerAt",
+      "domain": "AlternativeFlow",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": false,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L109",
+          "excerpt": "triggerAt: string;"
+        }
+      ]
+    },
+    {
+      "id": "AlternativeFlow.condition",
+      "label": "condition",
+      "domain": "AlternativeFlow",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": false,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L110",
+          "excerpt": "condition: string;"
+        }
+      ]
+    },
+    {
+      "id": "AlternativeFlow.steps",
+      "label": "steps",
+      "domain": "AlternativeFlow",
+      "range": "FlowStep[]",
+      "kind": "object",
+      "qualifiers": {
+        "optional_in_typescript": true,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L111",
+          "excerpt": "steps?: FlowStep[];"
+        }
+      ]
+    },
+    {
+      "id": "ExceptionFlow.id",
+      "label": "id",
+      "domain": "ExceptionFlow",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": false,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L115",
+          "excerpt": "id: string;"
+        }
+      ]
+    },
+    {
+      "id": "ExceptionFlow.name",
+      "label": "name",
+      "domain": "ExceptionFlow",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": false,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L116",
+          "excerpt": "name: string;"
+        }
+      ]
+    },
+    {
+      "id": "ExceptionFlow.triggerAt",
+      "label": "triggerAt",
+      "domain": "ExceptionFlow",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": false,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L117",
+          "excerpt": "triggerAt: string;"
+        }
+      ]
+    },
+    {
+      "id": "ExceptionFlow.condition",
+      "label": "condition",
+      "domain": "ExceptionFlow",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": false,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L118",
+          "excerpt": "condition: string;"
+        }
+      ]
+    },
+    {
+      "id": "ExceptionFlow.description",
+      "label": "description",
+      "domain": "ExceptionFlow",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": false,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L119",
+          "excerpt": "description: string;"
+        }
+      ]
+    },
+    {
+      "id": "FlowStep.stepId",
+      "label": "stepId",
+      "domain": "FlowStep",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": false,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L123",
+          "excerpt": "stepId: string;"
+        }
+      ]
+    },
+    {
+      "id": "FlowStep.stepType",
+      "label": "stepType",
+      "domain": "FlowStep",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": false,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L124",
+          "excerpt": "stepType: string;"
+        }
+      ]
+    },
+    {
+      "id": "FlowStep.behaviorRef",
+      "label": "behaviorRef",
+      "domain": "FlowStep",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": true,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L125",
+          "excerpt": "behaviorRef?: string;"
+        }
+      ]
+    },
+    {
+      "id": "FlowStep.description",
+      "label": "description",
+      "domain": "FlowStep",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": true,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L126",
+          "excerpt": "description?: string;"
+        }
+      ]
+    },
+    {
+      "id": "FlowStep.nextSteps",
+      "label": "nextSteps",
+      "domain": "FlowStep",
+      "range": "string[]",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": true,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L127",
+          "excerpt": "nextSteps?: string[];"
+        }
+      ]
+    },
+    {
+      "id": "FlowStep.waitForEvent",
+      "label": "waitForEvent",
+      "domain": "FlowStep",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": true,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L128",
+          "excerpt": "waitForEvent?: string;"
+        }
+      ]
+    },
+    {
+      "id": "FlowStep.timeout",
+      "label": "timeout",
+      "domain": "FlowStep",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": true,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L129",
+          "excerpt": "timeout?: string;"
+        }
+      ]
+    },
+    {
+      "id": "FlowStep.gatewayType",
+      "label": "gatewayType",
+      "domain": "FlowStep",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": true,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L130",
+          "excerpt": "gatewayType?: string;"
+        }
+      ]
+    },
+    {
+      "id": "FlowStep.condition",
+      "label": "condition",
+      "domain": "FlowStep",
+      "range": "string",
+      "kind": "datatype",
+      "qualifiers": {
+        "optional_in_typescript": true,
+        "runtime_requiredness": "unverified"
+      },
+      "basis": "source-explicit",
+      "review_status": "draft",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L131",
+          "excerpt": "condition?: string;"
+        }
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "id": "Entity.attributes",
+      "domain": "Entity",
+      "range": "Attribute",
+      "basis": "inferred",
+      "rationale": "按字段名与上游类型解释为元模型引用/包含关系；不是子类关系。",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L7",
+          "excerpt": "attributes: Attribute[];"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "Entity.constraints",
+      "domain": "Entity",
+      "range": "Constraint",
+      "basis": "inferred",
+      "rationale": "按字段名与上游类型解释为元模型引用/包含关系；不是子类关系。",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L8",
+          "excerpt": "constraints?: Constraint[];"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "Behavior.ownerEntity",
+      "domain": "Behavior",
+      "range": "Entity",
+      "basis": "inferred",
+      "rationale": "按字段名与上游类型解释为元模型引用/包含关系；不是子类关系。",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L35",
+          "excerpt": "ownerEntity: string;"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "Behavior.appliedRules",
+      "domain": "Behavior",
+      "range": "Rule",
+      "basis": "inferred",
+      "rationale": "按字段名与上游类型解释为元模型引用/包含关系；不是子类关系。",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L41",
+          "excerpt": "appliedRules?: string[];"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "Behavior.requiredPermissions",
+      "domain": "Behavior",
+      "range": "Permission",
+      "basis": "inferred",
+      "rationale": "按字段名与上游类型解释为元模型引用/包含关系；不是子类关系。",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L42",
+          "excerpt": "requiredPermissions?: string[];"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "Behavior.producedEvents",
+      "domain": "Behavior",
+      "range": "Event",
+      "basis": "inferred",
+      "rationale": "按字段名与上游类型解释为元模型引用/包含关系；不是子类关系。",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L43",
+          "excerpt": "producedEvents?: Event[];"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "Event.producerBehaviorRef",
+      "domain": "Event",
+      "range": "Behavior",
+      "basis": "inferred",
+      "rationale": "按字段名与上游类型解释为元模型引用/包含关系；不是子类关系。",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L63",
+          "excerpt": "producerBehaviorRef?: string;"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "Event.subscriberBehaviorRefs",
+      "domain": "Event",
+      "range": "Behavior",
+      "basis": "inferred",
+      "rationale": "按字段名与上游类型解释为元模型引用/包含关系；不是子类关系。",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L67",
+          "excerpt": "subscriberBehaviorRefs?: string[];"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "UseCase.actors",
+      "domain": "UseCase",
+      "range": "Actor",
+      "basis": "inferred",
+      "rationale": "按字段名与上游类型解释为元模型引用/包含关系；不是子类关系。",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L75",
+          "excerpt": "actors?: string[];"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "UseCase.primaryFlow",
+      "domain": "UseCase",
+      "range": "FlowStep",
+      "basis": "inferred",
+      "rationale": "按字段名与上游类型解释为元模型引用/包含关系；不是子类关系。",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L78",
+          "excerpt": "primaryFlow?: FlowStep[];"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "UseCase.alternativeFlows",
+      "domain": "UseCase",
+      "range": "AlternativeFlow",
+      "basis": "inferred",
+      "rationale": "按字段名与上游类型解释为元模型引用/包含关系；不是子类关系。",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L79",
+          "excerpt": "alternativeFlows?: AlternativeFlow[];"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "UseCase.exceptionFlows",
+      "domain": "UseCase",
+      "range": "ExceptionFlow",
+      "basis": "inferred",
+      "rationale": "按字段名与上游类型解释为元模型引用/包含关系；不是子类关系。",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L80",
+          "excerpt": "exceptionFlows?: ExceptionFlow[];"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "FlowStep.behaviorRef",
+      "domain": "FlowStep",
+      "range": "Behavior",
+      "basis": "inferred",
+      "rationale": "按字段名与上游类型解释为元模型引用/包含关系；不是子类关系。",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L125",
+          "excerpt": "behaviorRef?: string;"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "FlowStep.waitForEvent",
+      "domain": "FlowStep",
+      "range": "Event",
+      "basis": "inferred",
+      "rationale": "按字段名与上游类型解释为元模型引用/包含关系；不是子类关系。",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L128",
+          "excerpt": "waitForEvent?: string;"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "Actor.roles",
+      "domain": "Actor",
+      "range": "Role",
+      "basis": "inferred",
+      "rationale": "按字段名与上游类型解释为元模型引用/包含关系；不是子类关系。",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L88",
+          "excerpt": "roles?: string[];"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "Role.permissions",
+      "domain": "Role",
+      "range": "Permission",
+      "basis": "inferred",
+      "rationale": "按字段名与上游类型解释为元模型引用/包含关系；不是子类关系。",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L95",
+          "excerpt": "permissions?: string[];"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "Role.inheritsFrom",
+      "domain": "Role",
+      "range": "Role",
+      "basis": "inferred",
+      "rationale": "按字段名与上游类型解释为元模型引用/包含关系；不是子类关系。",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L94",
+          "excerpt": "inheritsFrom?: string[];"
+        }
+      ],
+      "review_status": "draft"
+    },
+    {
+      "id": "Attribute.refEntity",
+      "domain": "Attribute",
+      "range": "Entity",
+      "basis": "inferred",
+      "rationale": "按字段名与上游类型解释为元模型引用/包含关系；不是子类关系。",
+      "evidence": [
+        {
+          "source_id": "types",
+          "locator": "L20",
+          "excerpt": "refEntity?: string;"
+        }
+      ],
+      "review_status": "draft"
+    }
+  ],
+  "hierarchy": [],
+  "hierarchy_review": "六类视角是模型分类；聚合包含实体、主体持有角色、角色继承引用均不自动转为元类继承。",
+  "unresolved": [
+    "Behavior.producedEvents 声明 Event[]，示例实际为事件 ID 字符串数组",
+    "Entity 声明 id/alias/description 必填，聚合内实体示例主要用 alias",
+    "AlternativeFlow/ExceptionFlow 声明 id/triggerAt，示例用 flowId/compensationRef",
+    "Aggregate/rootEntity/internalEntities/masterEntities 存在于示例和文档，缺独立 TS Aggregate 接口",
+    "Rule 文档包含 EVENT_DRIVEN/externalEngine 等扩展，编辑器未完整实现",
+    "表达式是字符串，没有统一语法和执行语义"
+  ],
+  "document_tables": [
+    {
+      "section": "第一章  方案概述与设计哲学 / 1.2  八大本体模型元文件总览",
+      "source_id": "framework",
+      "line": 46,
+      "columns": [
+        "编号",
+        "模型名称",
+        "核心职责"
+      ],
+      "rows": [
+        {
+          "line": 48,
+          "cells": [
+            "**M1**",
+            "对象模型 Object Model",
+            "定义数据实体、实体属性、实体间的双向关联与参照完整性约束"
+          ]
+        },
+        {
+          "line": 49,
+          "cells": [
+            "**M2**",
+            "行为模型 Behavior Model",
+            "定义对象的原子行为方法、触发条件、前置后置约束"
+          ]
+        },
+        {
+          "line": 50,
+          "cells": [
+            "**M3**",
+            "规则模型 Rule Model",
+            "定义可复用的解耦业务规则，包括计算规则、验证规则、推导规则"
+          ]
+        },
+        {
+          "line": 51,
+          "cells": [
+            "**ME**",
+            "事件模型 Event Model",
+            "定义业务事件、事件生产者、事件订阅者及事件链路关系"
+          ]
+        },
+        {
+          "line": 52,
+          "cells": [
+            "**M4**",
+            "场景模型 Scenario Model",
+            "定义业务流程与用例场景，通过对象行为和事件链组装完整业务流"
+          ]
+        },
+        {
+          "line": 53,
+          "cells": [
+            "**M5**",
+            "主体模型 Actor Model",
+            "定义系统参与者、角色、权限边界及行为执行授权关系"
+          ]
+        },
+        {
+          "line": 54,
+          "cells": [
+            "**M6**",
+            "异常补偿模型 Compensation Model",
+            "定义行为失败的异常分类、补偿策略及Saga协调机制"
+          ]
+        },
+        {
+          "line": 55,
+          "cells": [
+            "**M7**",
+            "质量约束模型 Quality Model",
+            "定义非功能性约束，包括性能SLA、可靠性要求、并发策略"
+          ]
+        }
+      ],
+      "support": "document-declared; not proof of implementation"
+    },
+    {
+      "section": "第二章  M1 对象模型 / 2.2  领域对象分类体系",
+      "source_id": "framework",
+      "line": 95,
+      "columns": [
+        "对象类型",
+        "说明",
+        "标识特征",
+        "生命周期"
+      ],
+      "rows": [
+        {
+          "line": 97,
+          "cells": [
+            "**聚合根（Aggregate Root）**",
+            "业务完整性的边界，对外暴露的唯一入口，包含子实体和值对象",
+            "有全局唯一标识",
+            "有独立生命周期，可独立存在"
+          ]
+        },
+        {
+          "line": 98,
+          "cells": [
+            "**实体（Entity）**",
+            "聚合内部的子对象，有标识但不能脱离聚合根独立存在",
+            "有聚合内唯一标识",
+            "依赖聚合根生命周期，级联删除"
+          ]
+        },
+        {
+          "line": 99,
+          "cells": [
+            "**值对象（Value Object）**",
+            "无标识的不可变对象，通过属性值判断相等性，描述聚合的某个特征",
+            "无标识，通过值相等",
+            "依附于聚合根或实体，不可变"
+          ]
+        }
+      ],
+      "support": "document-declared; not proof of implementation"
+    },
+    {
+      "section": "第二章  M1 对象模型 / 2.2  领域对象分类体系 / 2.2.2  聚合识别指南",
+      "source_id": "framework",
+      "line": 114,
+      "columns": [
+        "判断维度",
+        "聚合内（同一聚合）",
+        "聚合间（独立聚合）"
+      ],
+      "rows": [
+        {
+          "line": 116,
+          "cells": [
+            "业务完整性",
+            "必须同时存在才有业务意义",
+            "可以独立存在"
+          ]
+        },
+        {
+          "line": 117,
+          "cells": [
+            "生命周期",
+            "同生共死，级联删除",
+            "独立生命周期"
+          ]
+        },
+        {
+          "line": 118,
+          "cells": [
+            "事务边界",
+            "必须在同一事务中修改",
+            "可以在不同事务中修改"
+          ]
+        },
+        {
+          "line": 119,
+          "cells": [
+            "访问路径",
+            "只能通过聚合根访问",
+            "可以直接访问"
+          ]
+        },
+        {
+          "line": 120,
+          "cells": [
+            "引用方式",
+            "对象引用（组合/聚合）",
+            "ID引用（关联）"
+          ]
+        }
+      ],
+      "support": "document-declared; not proof of implementation"
+    },
+    {
+      "section": "第二章  M1 对象模型 / 2.3  模型元素规范 / 2.3.1  聚合根（Aggregate Root）",
+      "source_id": "framework",
+      "line": 134,
+      "columns": [
+        "属性名",
+        "类型",
+        "说明"
+      ],
+      "rows": [
+        {
+          "line": 136,
+          "cells": [
+            "id",
+            "String / UUID",
+            "聚合根全局唯一标识，建议使用UUID v4"
+          ]
+        },
+        {
+          "line": 137,
+          "cells": [
+            "name",
+            "String",
+            "聚合根业务名称（中文，需唯一）"
+          ]
+        },
+        {
+          "line": 138,
+          "cells": [
+            "alias",
+            "String",
+            "英文标识符，用于代码映射"
+          ]
+        },
+        {
+          "line": 139,
+          "cells": [
+            "description",
+            "String",
+            "业务含义说明"
+          ]
+        },
+        {
+          "line": 140,
+          "cells": [
+            "aggregateType",
+            "Enum",
+            "AGGREGATE_ROOT（标识为聚合根）"
+          ]
+        },
+        {
+          "line": 141,
+          "cells": [
+            "lifecycle",
+            "Enum[]",
+            "聚合根生命周期状态列表，如 [草稿, 生效, 注销]"
+          ]
+        },
+        {
+          "line": 142,
+          "cells": [
+            "attributes",
+            "Attribute[]",
+            "聚合根自身属性集合"
+          ]
+        },
+        {
+          "line": 143,
+          "cells": [
+            "entities",
+            "Entity[]",
+            "聚合内子实体集合（组合关系）"
+          ]
+        },
+        {
+          "line": 144,
+          "cells": [
+            "valueObjects",
+            "ValueObject[]",
+            "聚合内值对象集合"
+          ]
+        },
+        {
+          "line": 145,
+          "cells": [
+            "invariants",
+            "Invariant[]",
+            "聚合不变性约束（业务规则）"
+          ]
+        },
+        {
+          "line": 146,
+          "cells": [
+            "tags",
+            "String[]",
+            "分类标签，如 [核心域, 支撑域]"
+          ]
+        }
+      ],
+      "support": "document-declared; not proof of implementation"
+    },
+    {
+      "section": "第二章  M1 对象模型 / 2.3  模型元素规范 / 2.3.2  子实体（Entity）",
+      "source_id": "framework",
+      "line": 150,
+      "columns": [
+        "属性名",
+        "类型",
+        "说明"
+      ],
+      "rows": [
+        {
+          "line": 152,
+          "cells": [
+            "name",
+            "String",
+            "子实体名称"
+          ]
+        },
+        {
+          "line": 153,
+          "cells": [
+            "alias",
+            "String",
+            "英文标识符"
+          ]
+        },
+        {
+          "line": 154,
+          "cells": [
+            "description",
+            "String",
+            "业务含义说明"
+          ]
+        },
+        {
+          "line": 155,
+          "cells": [
+            "localId",
+            "String",
+            "聚合内唯一标识字段名（如 itemId）"
+          ]
+        },
+        {
+          "line": 156,
+          "cells": [
+            "attributes",
+            "Attribute[]",
+            "子实体属性集合"
+          ]
+        },
+        {
+          "line": 157,
+          "cells": [
+            "cardinality",
+            "Enum",
+            "与聚合根的基数关系：ONE / ZERO_OR_ONE / ONE_OR_MORE / ZERO_OR_MORE"
+          ]
+        },
+        {
+          "line": 158,
+          "cells": [
+            "cascadeDelete",
+            "Boolean",
+            "是否级联删除（默认true）"
+          ]
+        }
+      ],
+      "support": "document-declared; not proof of implementation"
+    },
+    {
+      "section": "第二章  M1 对象模型 / 2.3  模型元素规范 / 2.3.3  值对象（Value Object）",
+      "source_id": "framework",
+      "line": 162,
+      "columns": [
+        "属性名",
+        "类型",
+        "说明"
+      ],
+      "rows": [
+        {
+          "line": 164,
+          "cells": [
+            "name",
+            "String",
+            "值对象名称"
+          ]
+        },
+        {
+          "line": 165,
+          "cells": [
+            "alias",
+            "String",
+            "英文标识符"
+          ]
+        },
+        {
+          "line": 166,
+          "cells": [
+            "description",
+            "String",
+            "业务含义说明"
+          ]
+        },
+        {
+          "line": 167,
+          "cells": [
+            "attributes",
+            "Attribute[]",
+            "值对象属性集合"
+          ]
+        },
+        {
+          "line": 168,
+          "cells": [
+            "immutable",
+            "Boolean",
+            "是否不可变（默认true）"
+          ]
+        },
+        {
+          "line": 169,
+          "cells": [
+            "equalityFields",
+            "String[]",
+            "用于判断相等性的字段列表"
+          ]
+        }
+      ],
+      "support": "document-declared; not proof of implementation"
+    },
+    {
+      "section": "第二章  M1 对象模型 / 2.3  模型元素规范 / 2.3.4  属性（Attribute）",
+      "source_id": "framework",
+      "line": 173,
+      "columns": [
+        "属性名",
+        "类型",
+        "说明"
+      ],
+      "rows": [
+        {
+          "line": 175,
+          "cells": [
+            "name",
+            "String",
+            "属性名（英文camelCase）"
+          ]
+        },
+        {
+          "line": 176,
+          "cells": [
+            "label",
+            "String",
+            "业务展示名（中文）"
+          ]
+        },
+        {
+          "line": 177,
+          "cells": [
+            "type",
+            "DataType",
+            "基础类型：String / Integer / Decimal / Date / DateTime / Boolean / Enum / Money / ValueObject"
+          ]
+        },
+        {
+          "line": 178,
+          "cells": [
+            "required",
+            "Boolean",
+            "是否必填"
+          ]
+        },
+        {
+          "line": 179,
+          "cells": [
+            "unique",
+            "Boolean",
+            "是否唯一（仅对聚合根属性有效）"
+          ]
+        },
+        {
+          "line": 180,
+          "cells": [
+            "defaultValue",
+            "Any",
+            "默认值"
+          ]
+        },
+        {
+          "line": 181,
+          "cells": [
+            "enumValues",
+            "String[]",
+            "当type=Enum时的枚举值列表"
+          ]
+        },
+        {
+          "line": 182,
+          "cells": [
+            "valueObjectRef",
+            "String",
+            "当type=ValueObject时引用的值对象名称"
+          ]
+        }
+      ],
+      "support": "document-declared; not proof of implementation"
+    },
+    {
+      "section": "第二章  M1 对象模型 / 2.3  模型元素规范 / 2.3.5  聚合不变性约束（Invariant）",
+      "source_id": "framework",
+      "line": 188,
+      "columns": [
+        "属性名",
+        "类型",
+        "说明"
+      ],
+      "rows": [
+        {
+          "line": 190,
+          "cells": [
+            "name",
+            "String",
+            "约束名称"
+          ]
+        },
+        {
+          "line": 191,
+          "cells": [
+            "expression",
+            "String",
+            "约束表达式，可跨聚合内的子实体和值对象"
+          ]
+        },
+        {
+          "line": 192,
+          "cells": [
+            "violationMessage",
+            "String",
+            "违反约束时的业务错误消息"
+          ]
+        },
+        {
+          "line": 193,
+          "cells": [
+            "enforcedAt",
+            "Enum",
+            "执行时机：ON_CREATE / ON_UPDATE / ON_DELETE / ALWAYS"
+          ]
+        }
+      ],
+      "support": "document-declared; not proof of implementation"
+    },
+    {
+      "section": "第二章  M1 对象模型 / 2.3  模型元素规范 / 2.3.6  聚合间关联（Aggregate Association）",
+      "source_id": "framework",
+      "line": 199,
+      "columns": [
+        "属性名",
+        "类型",
+        "说明"
+      ],
+      "rows": [
+        {
+          "line": 201,
+          "cells": [
+            "id",
+            "String",
+            "关联唯一标识"
+          ]
+        },
+        {
+          "line": 202,
+          "cells": [
+            "sourceAggregate",
+            "AggregateRef",
+            "来源聚合根"
+          ]
+        },
+        {
+          "line": 203,
+          "cells": [
+            "targetAggregate",
+            "AggregateRef",
+            "目标聚合根"
+          ]
+        },
+        {
+          "line": 204,
+          "cells": [
+            "associationType",
+            "Enum",
+            "REFERENCE（引用）/ DEPENDENCY（依赖）"
+          ]
+        },
+        {
+          "line": 205,
+          "cells": [
+            "sourceRole",
+            "String",
+            "来源端角色名"
+          ]
+        },
+        {
+          "line": 206,
+          "cells": [
+            "targetRole",
+            "String",
+            "目标端角色名"
+          ]
+        },
+        {
+          "line": 207,
+          "cells": [
+            "cardinality",
+            "Enum",
+            "基数关系：ONE_TO_ONE / ONE_TO_MANY / MANY_TO_MANY"
+          ]
+        },
+        {
+          "line": 208,
+          "cells": [
+            "referenceField",
+            "String",
+            "存储目标聚合根ID的字段名"
+          ]
+        }
+      ],
+      "support": "document-declared; not proof of implementation"
+    },
+    {
+      "section": "══════════════════════════════════════════════════════════ / 2.5  聚合建模最佳实践 / 2.5.2  聚合拆分时机",
+      "source_id": "framework",
+      "line": 475,
+      "columns": [
+        "拆分信号",
+        "处理方式"
+      ],
+      "rows": [
+        {
+          "line": 477,
+          "cells": [
+            "子实体有独立生命周期",
+            "提升为独立聚合根，通过ID引用"
+          ]
+        },
+        {
+          "line": 478,
+          "cells": [
+            "子实体被多个聚合引用",
+            "提升为独立聚合根"
+          ]
+        },
+        {
+          "line": 479,
+          "cells": [
+            "聚合内部分字段很少一起修改",
+            "拆分为多个聚合，通过事件保持一致性"
+          ]
+        },
+        {
+          "line": 480,
+          "cells": [
+            "并发冲突频繁",
+            "缩小聚合边界，减少锁竞争"
+          ]
+        }
+      ],
+      "support": "document-declared; not proof of implementation"
+    },
+    {
+      "section": "订单明细中冗余商品名称 / 2.5.4  聚合根ID设计",
+      "source_id": "framework",
+      "line": 501,
+      "columns": [
+        "ID类型",
+        "适用场景",
+        "示例"
+      ],
+      "rows": [
+        {
+          "line": 503,
+          "cells": [
+            "UUID",
+            "分布式系统，需要客户端生成ID",
+            "`550e8400-e29b-41d4-a716-446655440000`"
+          ]
+        },
+        {
+          "line": 504,
+          "cells": [
+            "业务编号",
+            "有业务规则的编号体系",
+            "`ORD-2026-03-0001`"
+          ]
+        },
+        {
+          "line": 505,
+          "cells": [
+            "雪花ID",
+            "高并发，需要趋势递增",
+            "`1234567890123456789`"
+          ]
+        }
+      ],
+      "support": "document-declared; not proof of implementation"
+    },
+    {
+      "section": "订单明细中冗余商品名称 / 2.6  与数据库实现的映射",
+      "source_id": "framework",
+      "line": 513,
+      "columns": [
+        "对象模型",
+        "数据库映射策略",
+        "说明"
+      ],
+      "rows": [
+        {
+          "line": 515,
+          "cells": [
+            "聚合根",
+            "主表",
+            "一个聚合根对应一个主表"
+          ]
+        },
+        {
+          "line": 516,
+          "cells": [
+            "子实体（集合）",
+            "从表",
+            "通过外键关联主表，一对多关系"
+          ]
+        },
+        {
+          "line": 517,
+          "cells": [
+            "子实体（单个）",
+            "主表字段",
+            "如果字段不多，可以平铺到主表"
+          ]
+        },
+        {
+          "line": 518,
+          "cells": [
+            "值对象",
+            "主表字段",
+            "通过字段前缀区分，如 `shipping_address_province`"
+          ]
+        },
+        {
+          "line": 519,
+          "cells": [
+            "值对象（复杂）",
+            "JSON字段",
+            "使用数据库的JSON类型存储"
+          ]
+        },
+        {
+          "line": 520,
+          "cells": [
+            "聚合间关联",
+            "外键字段",
+            "存储目标聚合根的ID"
+          ]
+        }
+      ],
+      "support": "document-declared; not proof of implementation"
+    },
+    {
+      "section": "第三章  M2 行为模型 / 3.2  模型元素规范 / 3.2.1  行为（Behavior）",
+      "source_id": "framework",
+      "line": 567,
+      "columns": [
+        "属性名",
+        "类型",
+        "说明"
+      ],
+      "rows": [
+        {
+          "line": 569,
+          "cells": [
+            "id",
+            "String",
+            "行为唯一标识，建议格式：{EntityAlias}_{ActionName}"
+          ]
+        },
+        {
+          "line": 570,
+          "cells": [
+            "name",
+            "String",
+            "行为业务名称（中文动宾短语）"
+          ]
+        },
+        {
+          "line": 571,
+          "cells": [
+            "ownerEntity",
+            "EntityRef",
+            "行为所属对象"
+          ]
+        },
+        {
+          "line": 572,
+          "cells": [
+            "behaviorType",
+            "Enum",
+            "COMMAND（指令，改变状态）/ QUERY（查询，只读）/ EVENT_HANDLER（事件响应处理器）"
+          ]
+        },
+        {
+          "line": 573,
+          "cells": [
+            "triggerType",
+            "Enum",
+            "USER_ACTION（用户触发）/ SYSTEM（系统定时）/ EVENT（事件订阅）/ EXTERNAL（外部接口调用）"
+          ]
+        },
+        {
+          "line": 574,
+          "cells": [
+            "preconditions",
+            "Condition[]",
+            "前置条件集合，全部满足才可执行"
+          ]
+        },
+        {
+          "line": 575,
+          "cells": [
+            "postconditions",
+            "StateChange[]",
+            "执行后的状态变更描述"
+          ]
+        },
+        {
+          "line": 576,
+          "cells": [
+            "appliedRules",
+            "RuleRef[]",
+            "调用的规则模型引用"
+          ]
+        },
+        {
+          "line": 577,
+          "cells": [
+            "requiredPermissions",
+            "PermissionRef[]",
+            "执行所需权限（引用M5主体模型）"
+          ]
+        },
+        {
+          "line": 578,
+          "cells": [
+            "producedEvents",
+            "Event[]",
+            "执行成功后产生的事件"
+          ]
+        },
+        {
+          "line": 579,
+          "cells": [
+            "qualityAnnotation",
+            "QoSRef",
+            "质量约束标注（引用M7）"
+          ]
+        },
+        {
+          "line": 580,
+          "cells": [
+            "compensationRef",
+            "CompensationRef",
+            "关联的补偿行为（引用M6）"
+          ]
+        }
+      ],
+      "support": "document-declared; not proof of implementation"
+    },
+    {
+      "section": "第三章  M2 行为模型 / 3.2  模型元素规范 / 3.2.3  事件（Event）— 传统内嵌方式（不推荐）",
+      "source_id": "framework",
+      "line": 603,
+      "columns": [
+        "属性名",
+        "类型",
+        "说明"
+      ],
+      "rows": [
+        {
+          "line": 605,
+          "cells": [
+            "eventId",
+            "String",
+            "事件唯一标识，建议格式：{Entity}.{State}_{Past}，如 Order.PaymentConfirmed"
+          ]
+        },
+        {
+          "line": 606,
+          "cells": [
+            "eventName",
+            "String",
+            "事件业务名称（中文）"
+          ]
+        },
+        {
+          "line": 607,
+          "cells": [
+            "triggerCondition",
+            "String",
+            "触发事件的条件表达式"
+          ]
+        },
+        {
+          "line": 608,
+          "cells": [
+            "payload",
+            "FieldRef[]",
+            "事件携带的对象字段引用"
+          ]
+        },
+        {
+          "line": 609,
+          "cells": [
+            "subscribers",
+            "BehaviorRef[]",
+            "已知订阅者（可选，用于文档化）"
+          ]
+        },
+        {
+          "line": 610,
+          "cells": [
+            "ordering",
+            "Enum",
+            "事件顺序语义：AT_LEAST_ONCE / EXACTLY_ONCE / BEST_EFFORT"
+          ]
+        }
+      ],
+      "support": "document-declared; not proof of implementation"
+    },
+    {
+      "section": "第四章  M3 规则模型 / 4.2  规则分类体系",
+      "source_id": "framework",
+      "line": 691,
+      "columns": [
+        "规则类型",
+        "说明",
+        "触发方式"
+      ],
+      "rows": [
+        {
+          "line": 693,
+          "cells": [
+            "验证规则（Validation Rule）",
+            "判断输入数据是否符合业务要求，返回 true/false，不改变状态",
+            "被行为调用"
+          ]
+        },
+        {
+          "line": 694,
+          "cells": [
+            "计算规则（Calculation Rule）",
+            "根据输入参数计算并返回结果值，如计算运费、折扣金额",
+            "被行为调用"
+          ]
+        },
+        {
+          "line": 695,
+          "cells": [
+            "推导规则（Derivation Rule）",
+            "基于已知属性推导出其他属性值，如根据级别推导权限范围",
+            "被行为调用"
+          ]
+        },
+        {
+          "line": 696,
+          "cells": [
+            "转换规则（Transformation Rule）",
+            "将一种数据格式转换为另一种，适用于外部系统集成场景",
+            "被行为调用"
+          ]
+        },
+        {
+          "line": 697,
+          "cells": [
+            "风控规则（Risk Rule）",
+            "评估业务风险，返回风险等级或通过/拒绝决策（可接入外部规则引擎）",
+            "被行为调用"
+          ]
+        },
+        {
+          "line": 698,
+          "cells": [
+            "**事件驱动规则（Event-Driven Rule）**",
+            "**订阅事件，执行条件判断，满足条件时触发新事件**",
+            "**事件触发**"
+          ]
+        }
+      ],
+      "support": "document-declared; not proof of implementation"
+    },
+    {
+      "section": "第四章  M3 规则模型 / 4.3  模型元素规范 / 4.3.1  通用规则属性",
+      "source_id": "framework",
+      "line": 720,
+      "columns": [
+        "属性名",
+        "类型",
+        "说明"
+      ],
+      "rows": [
+        {
+          "line": 722,
+          "cells": [
+            "id",
+            "String",
+            "规则唯一标识，建议格式：RULE-{Domain}-{Seq}"
+          ]
+        },
+        {
+          "line": 723,
+          "cells": [
+            "name",
+            "String",
+            "规则业务名称"
+          ]
+        },
+        {
+          "line": 724,
+          "cells": [
+            "ruleType",
+            "Enum",
+            "VALIDATION / CALCULATION / DERIVATION / TRANSFORMATION / RISK / EVENT_DRIVEN"
+          ]
+        },
+        {
+          "line": 725,
+          "cells": [
+            "description",
+            "String",
+            "规则的业务逻辑说明"
+          ]
+        },
+        {
+          "line": 726,
+          "cells": [
+            "inputParams",
+            "Param[]",
+            "输入参数定义（名称、类型、来源字段）"
+          ]
+        },
+        {
+          "line": 727,
+          "cells": [
+            "outputType",
+            "DataType",
+            "返回值类型（对于事件驱动规则，可以是 Boolean 或 Event）"
+          ]
+        },
+        {
+          "line": 728,
+          "cells": [
+            "expression",
+            "String",
+            "规则表达式（支持伪代码或DSL，不限定具体语言）"
+          ]
+        },
+        {
+          "line": 729,
+          "cells": [
+            "reusedBy",
+            "BehaviorRef[]",
+            "引用本规则的行为列表（反向追踪）"
+          ]
+        },
+        {
+          "line": 730,
+          "cells": [
+            "externalEngine",
+            "String",
+            "若委托外部规则引擎，填写引擎名称（如 Drools, OPA）"
+          ]
+        },
+        {
+          "line": 731,
+          "cells": [
+            "version",
+            "String",
+            "规则版本，支持规则的独立版本管理"
+          ]
+        }
+      ],
+      "support": "document-declared; not proof of implementation"
+    },
+    {
+      "section": "第四章  M3 规则模型 / 4.3  模型元素规范 / 4.3.2  事件驱动规则专属属性",
+      "source_id": "framework",
+      "line": 735,
+      "columns": [
+        "属性名",
+        "类型",
+        "说明"
+      ],
+      "rows": [
+        {
+          "line": 737,
+          "cells": [
+            "triggerType",
+            "Enum",
+            "EVENT（标识为事件触发型规则）"
+          ]
+        },
+        {
+          "line": 738,
+          "cells": [
+            "subscribedEvents",
+            "EventRef[]",
+            "订阅的事件ID列表，规则监听这些事件"
+          ]
+        },
+        {
+          "line": 739,
+          "cells": [
+            "conditionExpression",
+            "String",
+            "触发条件表达式，满足条件时才执行规则逻辑"
+          ]
+        },
+        {
+          "line": 740,
+          "cells": [
+            "producedEvents",
+            "EventRef[]",
+            "规则执行成功后可能产生的事件列表"
+          ]
+        },
+        {
+          "line": 741,
+          "cells": [
+            "eventTriggerCondition",
+            "String",
+            "触发事件的条件，如 \"result == true\" 或 \"riskLevel == 'HIGH'\""
+          ]
+        },
+        {
+          "line": 742,
+          "cells": [
+            "executionMode",
+            "Enum",
+            "SYNC（同步执行）/ ASYNC（异步执行）"
+          ]
+        },
+        {
+          "line": 743,
+          "cells": [
+            "timeout",
+            "Duration",
+            "规则执行超时时间（异步模式）"
+          ]
+        }
+      ],
+      "support": "document-declared; not proof of implementation"
+    },
+    {
+      "section": "第四章  M3 规则模型 / 4.3  模型元素规范 / 4.3.3  输入参数（Param）",
+      "source_id": "framework",
+      "line": 747,
+      "columns": [
+        "属性名",
+        "类型",
+        "说明"
+      ],
+      "rows": [
+        {
+          "line": 749,
+          "cells": [
+            "name",
+            "String",
+            "参数名称"
+          ]
+        },
+        {
+          "line": 750,
+          "cells": [
+            "type",
+            "DataType",
+            "参数类型"
+          ]
+        },
+        {
+          "line": 751,
+          "cells": [
+            "sourceField",
+            "String",
+            "来源字段路径，如 \"order.totalAmount\" 或 \"event.payload.contractId\""
+          ]
+        },
+        {
+          "line": 752,
+          "cells": [
+            "required",
+            "Boolean",
+            "是否必填"
+          ]
+        },
+        {
+          "line": 753,
+          "cells": [
+            "description",
+            "String",
+            "参数说明"
+          ]
+        }
+      ],
+      "support": "document-declared; not proof of implementation"
+    },
+    {
+      "section": "第五章  ME 事件模型 / 5.2  事件模型的核心关切",
+      "source_id": "framework",
+      "line": 1099,
+      "columns": [
+        "关切维度",
+        "说明"
+      ],
+      "rows": [
+        {
+          "line": 1101,
+          "cells": [
+            "事件定义",
+            "业务事件的唯一标识、名称、业务含义"
+          ]
+        },
+        {
+          "line": 1102,
+          "cells": [
+            "生产者",
+            "哪个行为或规则触发了该事件（单一生产者原则）"
+          ]
+        },
+        {
+          "line": 1103,
+          "cells": [
+            "订阅者",
+            "哪些行为或规则订阅了该事件（支持多个订阅者）"
+          ]
+        },
+        {
+          "line": 1104,
+          "cells": [
+            "事件载荷",
+            "事件携带的业务数据字段，供订阅者使用"
+          ]
+        },
+        {
+          "line": 1105,
+          "cells": [
+            "顺序语义",
+            "事件的投递保证级别（至少一次、恰好一次、尽力而为）"
+          ]
+        },
+        {
+          "line": 1106,
+          "cells": [
+            "事件链构建",
+            "通过生产者和订阅者引用，构建完整的事件驱动流程链路"
+          ]
+        }
+      ],
+      "support": "document-declared; not proof of implementation"
+    },
+    {
+      "section": "第五章  ME 事件模型 / 5.4  模型元素规范 / 5.4.1  事件（Event）",
+      "source_id": "framework",
+      "line": 1172,
+      "columns": [
+        "属性名",
+        "类型",
+        "说明"
+      ],
+      "rows": [
+        {
+          "line": 1174,
+          "cells": [
+            "eventId",
+            "String",
+            "事件唯一标识，建议格式：{Entity}.{State}_{Past}，如 Order.PaymentConfirmed"
+          ]
+        },
+        {
+          "line": 1175,
+          "cells": [
+            "eventName",
+            "String",
+            "事件业务名称（中文）"
+          ]
+        },
+        {
+          "line": 1176,
+          "cells": [
+            "description",
+            "String",
+            "事件的业务含义说明"
+          ]
+        },
+        {
+          "line": 1177,
+          "cells": [
+            "**producerType**",
+            "**Enum**",
+            "**生产者类型：BEHAVIOR（行为）/ RULE（规则）**"
+          ]
+        },
+        {
+          "line": 1178,
+          "cells": [
+            "**producerBehaviorRef**",
+            "**BehaviorRef**",
+            "**当producerType=BEHAVIOR时，生产该事件的行为引用**"
+          ]
+        },
+        {
+          "line": 1179,
+          "cells": [
+            "**producerRuleRef**",
+            "**RuleRef**",
+            "**当producerType=RULE时，生产该事件的规则引用**"
+          ]
+        },
+        {
+          "line": 1180,
+          "cells": [
+            "producerEntityRef",
+            "EntityRef",
+            "生产者所属的聚合根引用（用于可视化）"
+          ]
+        },
+        {
+          "line": 1181,
+          "cells": [
+            "triggerCondition",
+            "String",
+            "触发事件的条件表达式"
+          ]
+        },
+        {
+          "line": 1182,
+          "cells": [
+            "payload",
+            "PayloadField[]",
+            "事件携带的数据字段列表"
+          ]
+        },
+        {
+          "line": 1183,
+          "cells": [
+            "**subscribers**",
+            "**Subscriber[]**",
+            "**订阅者列表（行为或规则）**"
+          ]
+        },
+        {
+          "line": 1184,
+          "cells": [
+            "ordering",
+            "Enum",
+            "事件顺序语义：AT_LEAST_ONCE / EXACTLY_ONCE / BEST_EFFORT"
+          ]
+        },
+        {
+          "line": 1185,
+          "cells": [
+            "version",
+            "String",
+            "事件版本，支持事件schema的演进"
+          ]
+        }
+      ],
+      "support": "document-declared; not proof of implementation"
+    },
+    {
+      "section": "第五章  ME 事件模型 / 5.4  模型元素规范 / 5.4.2  订阅者（Subscriber）",
+      "source_id": "framework",
+      "line": 1189,
+      "columns": [
+        "属性名",
+        "类型",
+        "说明"
+      ],
+      "rows": [
+        {
+          "line": 1191,
+          "cells": [
+            "**subscriberType**",
+            "**Enum**",
+            "**订阅者类型：BEHAVIOR（行为）/ RULE（规则）**"
+          ]
+        },
+        {
+          "line": 1192,
+          "cells": [
+            "**subscriberBehaviorRef**",
+            "**BehaviorRef**",
+            "**当subscriberType=BEHAVIOR时，订阅该事件的行为引用**"
+          ]
+        },
+        {
+          "line": 1193,
+          "cells": [
+            "**subscriberRuleRef**",
+            "**RuleRef**",
+            "**当subscriberType=RULE时，订阅该事件的规则引用**"
+          ]
+        },
+        {
+          "line": 1194,
+          "cells": [
+            "subscriberEntityRef",
+            "EntityRef",
+            "订阅者所属的聚合根引用（仅行为订阅者有效）"
+          ]
+        },
+        {
+          "line": 1195,
+          "cells": [
+            "priority",
+            "Integer",
+            "订阅优先级，数字越小优先级越高（可选）"
+          ]
+        },
+        {
+          "line": 1196,
+          "cells": [
+            "filterCondition",
+            "String",
+            "订阅过滤条件，满足条件才触发（可选）"
+          ]
+        }
+      ],
+      "support": "document-declared; not proof of implementation"
+    },
+    {
+      "section": "第五章  ME 事件模型 / 5.4  模型元素规范 / 5.4.3  事件载荷字段（PayloadField）",
+      "source_id": "framework",
+      "line": 1200,
+      "columns": [
+        "属性名",
+        "类型",
+        "说明"
+      ],
+      "rows": [
+        {
+          "line": 1202,
+          "cells": [
+            "name",
+            "String",
+            "字段名称"
+          ]
+        },
+        {
+          "line": 1203,
+          "cells": [
+            "type",
+            "DataType",
+            "字段类型：String / Integer / Decimal / Date / DateTime / Boolean / Object"
+          ]
+        },
+        {
+          "line": 1204,
+          "cells": [
+            "required",
+            "Boolean",
+            "是否必填"
+          ]
+        },
+        {
+          "line": 1205,
+          "cells": [
+            "description",
+            "String",
+            "字段业务含义"
+          ]
+        },
+        {
+          "line": 1206,
+          "cells": [
+            "sourceField",
+            "String",
+            "来源字段路径，如 \"order.orderId\""
+          ]
+        }
+      ],
+      "support": "document-declared; not proof of implementation"
+    },
+    {
+      "section": "第五章  ME 事件模型 / 5.5  事件顺序语义说明",
+      "source_id": "framework",
+      "line": 1212,
+      "columns": [
+        "顺序语义",
+        "说明",
+        "适用场景"
+      ],
+      "rows": [
+        {
+          "line": 1214,
+          "cells": [
+            "AT_LEAST_ONCE",
+            "保证事件至少被投递一次，可能重复投递。订阅者需要实现幂等性。",
+            "大多数业务事件的默认选择，平衡可靠性和性能"
+          ]
+        },
+        {
+          "line": 1215,
+          "cells": [
+            "EXACTLY_ONCE",
+            "保证事件恰好被投递一次，无重复。需要分布式事务或幂等键支持。",
+            "金融交易、库存扣减等对精确性要求极高的场景"
+          ]
+        },
+        {
+          "line": 1216,
+          "cells": [
+            "BEST_EFFORT",
+            "尽力投递，不保证一定送达。性能最优，但可能丢失。",
+            "日志记录、统计分析等允许少量丢失的场景"
+          ]
+        }
+      ],
+      "support": "document-declared; not proof of implementation"
+    },
+    {
+      "section": "ME 事件模型中的订阅关系 / 5.10  事件模型与其他模型的关系",
+      "source_id": "framework",
+      "line": 1490,
+      "columns": [
+        "关系",
+        "说明"
+      ],
+      "rows": [
+        {
+          "line": 1492,
+          "cells": [
+            "ME → M2",
+            "事件引用行为模型中的生产者行为和订阅者行为"
+          ]
+        },
+        {
+          "line": 1493,
+          "cells": [
+            "M2 → ME",
+            "行为模型中的 `producedEvents` 字段引用事件模型中的事件ID"
+          ]
+        },
+        {
+          "line": 1494,
+          "cells": [
+            "M4 → ME",
+            "场景模型通过事件链编排业务流程，引用事件模型中的事件"
+          ]
+        },
+        {
+          "line": 1495,
+          "cells": [
+            "M6 → ME",
+            "异常补偿模型中，事件失败可能触发补偿流程"
+          ]
+        }
+      ],
+      "support": "document-declared; not proof of implementation"
+    },
+    {
+      "section": "第六章  M4 场景模型 / 5.1  双层场景体系",
+      "source_id": "framework",
+      "line": 1505,
+      "columns": [
+        "层次",
+        "说明"
+      ],
+      "rows": [
+        {
+          "line": 1507,
+          "cells": [
+            "业务流程（Business Process）",
+            "跨多个业务用例的大粒度流程，描述完整的业务价值链，如\"订单履约流程\"。由多个业务用例串联或并联组成。"
+          ]
+        },
+        {
+          "line": 1508,
+          "cells": [
+            "业务用例（Business Use Case）",
+            "单一业务场景，对应一次完整的用户意图达成，如\"客户下单\"。由对象行为调用序列和事件链组成。"
+          ]
+        }
+      ],
+      "support": "document-declared; not proof of implementation"
+    },
+    {
+      "section": "第六章  M4 场景模型 / 5.2  事件链编排语义",
+      "source_id": "framework",
+      "line": 1516,
+      "columns": [
+        "编排语义",
+        "说明"
+      ],
+      "rows": [
+        {
+          "line": 1518,
+          "cells": [
+            "顺序（Sequence）",
+            "A行为完成后执行B行为"
+          ]
+        },
+        {
+          "line": 1519,
+          "cells": [
+            "并行（Parallel / AND-Split）",
+            "同时触发多个行为，全部完成后继续"
+          ]
+        },
+        {
+          "line": 1520,
+          "cells": [
+            "聚合等待（AND-Join）",
+            "等待多个事件全部到达后触发下一步"
+          ]
+        },
+        {
+          "line": 1521,
+          "cells": [
+            "选择分支（XOR-Split）",
+            "根据条件选择一个分支执行"
+          ]
+        },
+        {
+          "line": 1522,
+          "cells": [
+            "事件等待（Event-Based Gateway）",
+            "等待特定事件到来再继续"
+          ]
+        },
+        {
+          "line": 1523,
+          "cells": [
+            "超时处理（Timer Event）",
+            "等待超时后触发补偿或替代路径"
+          ]
+        }
+      ],
+      "support": "document-declared; not proof of implementation"
+    },
+    {
+      "section": "第六章  M4 场景模型 / 5.3  模型元素规范 / 5.3.1  业务用例（UseCase）",
+      "source_id": "framework",
+      "line": 1531,
+      "columns": [
+        "属性名",
+        "类型",
+        "说明"
+      ],
+      "rows": [
+        {
+          "line": 1533,
+          "cells": [
+            "id",
+            "String",
+            "用例唯一标识"
+          ]
+        },
+        {
+          "line": 1534,
+          "cells": [
+            "name",
+            "String",
+            "用例名称（动宾短语，如\"客户确认支付\"）"
+          ]
+        },
+        {
+          "line": 1535,
+          "cells": [
+            "actors",
+            "ActorRef[]",
+            "参与的主体（引用M5）"
+          ]
+        },
+        {
+          "line": 1536,
+          "cells": [
+            "primaryFlow",
+            "FlowStep[]",
+            "主成功路径步骤列表"
+          ]
+        },
+        {
+          "line": 1537,
+          "cells": [
+            "alternativeFlows",
+            "AltFlow[]",
+            "替代路径（条件分支）"
+          ]
+        },
+        {
+          "line": 1538,
+          "cells": [
+            "exceptionFlows",
+            "ExcFlow[]",
+            "异常路径（引用M6）"
+          ]
+        },
+        {
+          "line": 1539,
+          "cells": [
+            "preconditions",
+            "String[]",
+            "用例启动前提条件"
+          ]
+        },
+        {
+          "line": 1540,
+          "cells": [
+            "postconditions",
+            "String[]",
+            "用例成功完成后的系统状态"
+          ]
+        },
+        {
+          "line": 1541,
+          "cells": [
+            "qualityAnnotation",
+            "QoSRef",
+            "端到端质量要求（引用M7）"
+          ]
+        }
+      ],
+      "support": "document-declared; not proof of implementation"
+    },
+    {
+      "section": "第六章  M4 场景模型 / 5.3  模型元素规范 / 5.3.2  流程步骤（FlowStep）",
+      "source_id": "framework",
+      "line": 1545,
+      "columns": [
+        "属性名",
+        "类型",
+        "说明"
+      ],
+      "rows": [
+        {
+          "line": 1547,
+          "cells": [
+            "stepId",
+            "String",
+            "步骤标识"
+          ]
+        },
+        {
+          "line": 1548,
+          "cells": [
+            "stepType",
+            "Enum",
+            "BEHAVIOR_CALL（行为调用）/ EVENT_EMIT（事件发布）/ EVENT_WAIT（事件等待）/ GATEWAY（网关）/ EXTERNAL_CALL（外部调用）"
+          ]
+        },
+        {
+          "line": 1549,
+          "cells": [
+            "behaviorRef",
+            "BehaviorRef",
+            "当stepType=BEHAVIOR_CALL时的行为引用"
+          ]
+        },
+        {
+          "line": 1550,
+          "cells": [
+            "gatewayType",
+            "Enum",
+            "当stepType=GATEWAY时：AND_SPLIT / AND_JOIN / XOR_SPLIT / EVENT_GATEWAY"
+          ]
+        },
+        {
+          "line": 1551,
+          "cells": [
+            "condition",
+            "String",
+            "XOR分支条件表达式"
+          ]
+        },
+        {
+          "line": 1552,
+          "cells": [
+            "timeout",
+            "Duration",
+            "步骤超时时间，超时后触发compensationRef"
+          ]
+        },
+        {
+          "line": 1553,
+          "cells": [
+            "nextSteps",
+            "StepRef[]",
+            "后继步骤（支持多个，用于并行和分支）"
+          ]
+        }
+      ],
+      "support": "document-declared; not proof of implementation"
+    },
+    {
+      "section": "第六章  M4 场景模型 / 5.3  模型元素规范 / 5.3.3  业务流程（Business Process）",
+      "source_id": "framework",
+      "line": 1557,
+      "columns": [
+        "属性名",
+        "类型",
+        "说明"
+      ],
+      "rows": [
+        {
+          "line": 1559,
+          "cells": [
+            "id",
+            "String",
+            "流程唯一标识"
+          ]
+        },
+        {
+          "line": 1560,
+          "cells": [
+            "name",
+            "String",
+            "流程名称"
+          ]
+        },
+        {
+          "line": 1561,
+          "cells": [
+            "useCases",
+            "UseCaseRef[]",
+            "组成该流程的用例列表"
+          ]
+        },
+        {
+          "line": 1562,
+          "cells": [
+            "orchestration",
+            "FlowStep[]",
+            "用例间的编排步骤（同FlowStep规范）"
+          ]
+        },
+        {
+          "line": 1563,
+          "cells": [
+            "sagaBoundary",
+            "SagaRef",
+            "该流程对应的Saga边界（引用M6）"
+          ]
+        }
+      ],
+      "support": "document-declared; not proof of implementation"
+    },
+    {
+      "section": "第七章  M5 主体模型 / 6.2  模型层次",
+      "source_id": "framework",
+      "line": 1657,
+      "columns": [
+        "层次",
+        "说明"
+      ],
+      "rows": [
+        {
+          "line": 1659,
+          "cells": [
+            "参与者（Actor）",
+            "与系统交互的主体，分为：人类用户（Human）、系统账户（System）、外部系统（External）"
+          ]
+        },
+        {
+          "line": 1660,
+          "cells": [
+            "角色（Role）",
+            "权限的集合单元，一个参与者可拥有多个角色，角色支持继承"
+          ]
+        },
+        {
+          "line": 1661,
+          "cells": [
+            "权限（Permission）",
+            "对特定对象或行为的操作授权，粒度到行为级别"
+          ]
+        },
+        {
+          "line": 1662,
+          "cells": [
+            "权限组（PermissionGroup）",
+            "权限的分组管理，便于批量授予"
+          ]
+        },
+        {
+          "line": 1663,
+          "cells": [
+            "外部实体（ExternalEntity）",
+            "外部系统的边界定义，包括接口契约、协议、数据契约"
+          ]
+        }
+      ],
+      "support": "document-declared; not proof of implementation"
+    },
+    {
+      "section": "第七章  M5 主体模型 / 6.3  模型元素规范 / 6.3.1  参与者（Actor）",
+      "source_id": "framework",
+      "line": 1671,
+      "columns": [
+        "属性名",
+        "类型",
+        "说明"
+      ],
+      "rows": [
+        {
+          "line": 1673,
+          "cells": [
+            "actorId",
+            "String",
+            "主体唯一标识"
+          ]
+        },
+        {
+          "line": 1674,
+          "cells": [
+            "actorType",
+            "Enum",
+            "HUMAN / SYSTEM / EXTERNAL"
+          ]
+        },
+        {
+          "line": 1675,
+          "cells": [
+            "roles",
+            "RoleRef[]",
+            "拥有的角色列表"
+          ]
+        },
+        {
+          "line": 1676,
+          "cells": [
+            "attributes",
+            "Map",
+            "主体属性（用于ABAC条件评估，如 department, level）"
+          ]
+        },
+        {
+          "line": 1677,
+          "cells": [
+            "externalContract",
+            "Contract",
+            "当actorType=EXTERNAL时的接口契约定义"
+          ]
+        },
+        {
+          "line": 1678,
+          "cells": [
+            "└─ protocol",
+            "Enum",
+            "接口协议：REST / SOAP / MQ / gRPC / SFTP"
+          ]
+        },
+        {
+          "line": 1679,
+          "cells": [
+            "└─ dataFormat",
+            "Enum",
+            "数据格式：JSON / XML / CSV / Binary"
+          ]
+        },
+        {
+          "line": 1680,
+          "cells": [
+            "└─ authMethod",
+            "Enum",
+            "认证方式：API_KEY / OAuth2 / mTLS / NONE"
+          ]
+        },
+        {
+          "line": 1681,
+          "cells": [
+            "└─ timeoutMs",
+            "Integer",
+            "调用超时限制（毫秒）"
+          ]
+        },
+        {
+          "line": 1682,
+          "cells": [
+            "└─ retryPolicy",
+            "RetryRef",
+            "重试策略引用（引用M6）"
+          ]
+        }
+      ],
+      "support": "document-declared; not proof of implementation"
+    },
+    {
+      "section": "第七章  M5 主体模型 / 6.3  模型元素规范 / 6.3.2  角色（Role）",
+      "source_id": "framework",
+      "line": 1686,
+      "columns": [
+        "属性名",
+        "类型",
+        "说明"
+      ],
+      "rows": [
+        {
+          "line": 1688,
+          "cells": [
+            "roleId",
+            "String",
+            "角色唯一标识"
+          ]
+        },
+        {
+          "line": 1689,
+          "cells": [
+            "name",
+            "String",
+            "角色名称"
+          ]
+        },
+        {
+          "line": 1690,
+          "cells": [
+            "inheritsFrom",
+            "RoleRef[]",
+            "继承的父角色（支持多继承）"
+          ]
+        },
+        {
+          "line": 1691,
+          "cells": [
+            "permissions",
+            "PermissionRef[]",
+            "直接授予的权限列表"
+          ]
+        },
+        {
+          "line": 1692,
+          "cells": [
+            "permissionGroups",
+            "GroupRef[]",
+            "授予的权限组"
+          ]
+        }
+      ],
+      "support": "document-declared; not proof of implementation"
+    },
+    {
+      "section": "第七章  M5 主体模型 / 6.3  模型元素规范 / 6.3.3  权限（Permission）",
+      "source_id": "framework",
+      "line": 1696,
+      "columns": [
+        "属性名",
+        "类型",
+        "说明"
+      ],
+      "rows": [
+        {
+          "line": 1698,
+          "cells": [
+            "permissionId",
+            "String",
+            "权限标识，建议格式：PERM-{Domain}-{Action}"
+          ]
+        },
+        {
+          "line": 1699,
+          "cells": [
+            "targetType",
+            "Enum",
+            "授权目标类型：BEHAVIOR（行为）/ ENTITY（实体数据）"
+          ]
+        },
+        {
+          "line": 1700,
+          "cells": [
+            "targetRef",
+            "Ref",
+            "授权目标引用"
+          ]
+        },
+        {
+          "line": 1701,
+          "cells": [
+            "dataScope",
+            "Enum",
+            "数据范围：ALL / OWN / DEPT / CUSTOM"
+          ]
+        },
+        {
+          "line": 1702,
+          "cells": [
+            "abacCondition",
+            "String",
+            "ABAC条件表达式，如 `actor.dept == resource.dept`"
+          ]
+        }
+      ],
+      "support": "document-declared; not proof of implementation"
+    },
+    {
+      "section": "第八章  M6 异常补偿模型 / 7.2  异常分类体系",
+      "source_id": "framework",
+      "line": 1771,
+      "columns": [
+        "异常类型",
+        "处理策略"
+      ],
+      "rows": [
+        {
+          "line": 1773,
+          "cells": [
+            "业务异常（BusinessException）",
+            "违反业务规则导致的可预期失败，如库存不足、余额不足。处理策略：直接终止并返回业务错误，通常不需要补偿。"
+          ]
+        },
+        {
+          "line": 1774,
+          "cells": [
+            "技术异常（TechnicalException）",
+            "系统层面的临时故障，如网络超时、数据库不可用。处理策略：重试 + 幂等保护。"
+          ]
+        },
+        {
+          "line": 1775,
+          "cells": [
+            "业务冲突（ConflictException）",
+            "并发操作导致的业务状态冲突，如超卖。处理策略：乐观锁冲突检测 + 重试或拒绝。"
+          ]
+        },
+        {
+          "line": 1776,
+          "cells": [
+            "补偿失败（CompensationFailure）",
+            "补偿操作本身失败，需人工介入。处理策略：触发人工处理流程 + 告警。"
+          ]
+        }
+      ],
+      "support": "document-declared; not proof of implementation"
+    },
+    {
+      "section": "第八章  M6 异常补偿模型 / 7.3  Saga 协调模型",
+      "source_id": "framework",
+      "line": 1784,
+      "columns": [
+        "概念",
+        "说明"
+      ],
+      "rows": [
+        {
+          "line": 1786,
+          "cells": [
+            "Saga定义",
+            "一组需要保持最终一致性的行为序列，每个步骤都有对应的补偿步骤"
+          ]
+        },
+        {
+          "line": 1787,
+          "cells": [
+            "编排模式（Orchestration）",
+            "由集中的Saga协调器（场景模型中定义）控制执行顺序和补偿触发"
+          ]
+        },
+        {
+          "line": 1788,
+          "cells": [
+            "补偿顺序",
+            "逆序执行补偿，即最后执行的步骤最先补偿（LIFO）"
+          ]
+        },
+        {
+          "line": 1789,
+          "cells": [
+            "幂等性要求",
+            "所有补偿行为必须声明幂等性，支持多次安全执行"
+          ]
+        }
+      ],
+      "support": "document-declared; not proof of implementation"
+    },
+    {
+      "section": "第八章  M6 异常补偿模型 / 7.4  模型元素规范",
+      "source_id": "framework",
+      "line": 1795,
+      "columns": [
+        "属性名",
+        "类型",
+        "说明"
+      ],
+      "rows": [
+        {
+          "line": 1797,
+          "cells": [
+            "compensationId",
+            "String",
+            "补偿定义唯一标识"
+          ]
+        },
+        {
+          "line": 1798,
+          "cells": [
+            "targetBehavior",
+            "BehaviorRef",
+            "被补偿的目标行为"
+          ]
+        },
+        {
+          "line": 1799,
+          "cells": [
+            "compensationBehavior",
+            "BehaviorRef",
+            "执行补偿的行为引用（也在M2中定义）"
+          ]
+        },
+        {
+          "line": 1800,
+          "cells": [
+            "exceptionTypes",
+            "Enum[]",
+            "触发此补偿的异常类型列表"
+          ]
+        },
+        {
+          "line": 1801,
+          "cells": [
+            "retryPolicy.maxRetries",
+            "Integer",
+            "最大重试次数（用于TechnicalException）"
+          ]
+        },
+        {
+          "line": 1802,
+          "cells": [
+            "retryPolicy.backoffType",
+            "Enum",
+            "退避策略：FIXED / EXPONENTIAL / JITTER"
+          ]
+        },
+        {
+          "line": 1803,
+          "cells": [
+            "retryPolicy.initialDelayMs",
+            "Integer",
+            "初始重试延迟（毫秒）"
+          ]
+        },
+        {
+          "line": 1804,
+          "cells": [
+            "fallback",
+            "Enum",
+            "重试耗尽后的兜底策略：MANUAL_PROCESS / DEAD_LETTER / REJECT"
+          ]
+        },
+        {
+          "line": 1805,
+          "cells": [
+            "idempotencyKey",
+            "String",
+            "幂等键构成字段表达式，确保补偿操作安全重复执行"
+          ]
+        },
+        {
+          "line": 1806,
+          "cells": [
+            "sagaRef",
+            "SagaRef",
+            "所属Saga范围引用"
+          ]
+        }
+      ],
+      "support": "document-declared; not proof of implementation"
+    },
+    {
+      "section": "第九章  M7 质量约束模型 / 8.2  质量维度框架",
+      "source_id": "framework",
+      "line": 1871,
+      "columns": [
+        "质量维度",
+        "关键指标"
+      ],
+      "rows": [
+        {
+          "line": 1873,
+          "cells": [
+            "性能（Performance）",
+            "响应时间SLA、吞吐量要求、最大并发数"
+          ]
+        },
+        {
+          "line": 1874,
+          "cells": [
+            "可靠性（Reliability）",
+            "可用性目标（SLA %）、故障恢复时间（RTO/RPO）"
+          ]
+        },
+        {
+          "line": 1875,
+          "cells": [
+            "一致性（Consistency）",
+            "数据一致性级别：强一致 / 最终一致 / 读自写一致"
+          ]
+        },
+        {
+          "line": 1876,
+          "cells": [
+            "并发安全（Concurrency）",
+            "并发冲突处理策略：乐观锁 / 悲观锁 / 无锁队列"
+          ]
+        },
+        {
+          "line": 1877,
+          "cells": [
+            "可审计（Auditability）",
+            "是否需要操作日志、变更历史追踪"
+          ]
+        },
+        {
+          "line": 1878,
+          "cells": [
+            "幂等性（Idempotency）",
+            "接口是否需要幂等保护及幂等键设计"
+          ]
+        }
+      ],
+      "support": "document-declared; not proof of implementation"
+    },
+    {
+      "section": "第九章  M7 质量约束模型 / 8.3  模型元素规范（QoS Annotation）",
+      "source_id": "framework",
+      "line": 1884,
+      "columns": [
+        "属性名",
+        "类型",
+        "说明"
+      ],
+      "rows": [
+        {
+          "line": 1886,
+          "cells": [
+            "qaId",
+            "String",
+            "质量约束标注唯一标识"
+          ]
+        },
+        {
+          "line": 1887,
+          "cells": [
+            "appliesTo",
+            "Ref[]",
+            "标注目标：行为引用或场景用例引用"
+          ]
+        },
+        {
+          "line": 1888,
+          "cells": [
+            "performance.maxResponseMs",
+            "Integer",
+            "最大响应时间（毫秒）"
+          ]
+        },
+        {
+          "line": 1889,
+          "cells": [
+            "performance.targetTps",
+            "Integer",
+            "目标吞吐量（每秒事务数）"
+          ]
+        },
+        {
+          "line": 1890,
+          "cells": [
+            "performance.maxConcurrency",
+            "Integer",
+            "最大并发执行数"
+          ]
+        },
+        {
+          "line": 1891,
+          "cells": [
+            "reliability.availabilityTarget",
+            "String",
+            "可用性目标，如 \"99.9%\""
+          ]
+        },
+        {
+          "line": 1892,
+          "cells": [
+            "reliability.rtoMinutes",
+            "Integer",
+            "恢复时间目标（分钟）"
+          ]
+        },
+        {
+          "line": 1893,
+          "cells": [
+            "reliability.rpoMinutes",
+            "Integer",
+            "恢复点目标（分钟）"
+          ]
+        },
+        {
+          "line": 1894,
+          "cells": [
+            "consistency.level",
+            "Enum",
+            "STRONG / EVENTUAL / READ_YOUR_WRITES"
+          ]
+        },
+        {
+          "line": 1895,
+          "cells": [
+            "concurrency.strategy",
+            "Enum",
+            "OPTIMISTIC_LOCK / PESSIMISTIC_LOCK / QUEUE_SERIALIZE"
+          ]
+        },
+        {
+          "line": 1896,
+          "cells": [
+            "auditRequired",
+            "Boolean",
+            "是否需要操作审计日志"
+          ]
+        },
+        {
+          "line": 1897,
+          "cells": [
+            "idempotencyRequired",
+            "Boolean",
+            "是否需要幂等性保护"
+          ]
+        }
+      ],
+      "support": "document-declared; not proof of implementation"
+    },
+    {
+      "section": "第十章  传统需求覆盖度分析 / 10.1  与传统需求工程的映射",
+      "source_id": "framework",
+      "line": 1948,
+      "columns": [
+        "传统需求维度",
+        "本框架覆盖",
+        "承载模型"
+      ],
+      "rows": [
+        {
+          "line": 1950,
+          "cells": [
+            "数据需求 / 概念模型",
+            "✅ 完整覆盖",
+            "M1 对象模型"
+          ]
+        },
+        {
+          "line": 1951,
+          "cells": [
+            "功能需求（细粒度）",
+            "✅ 完整覆盖",
+            "M2 行为模型"
+          ]
+        },
+        {
+          "line": 1952,
+          "cells": [
+            "业务规则",
+            "✅ 完整覆盖",
+            "M3 规则模型"
+          ]
+        },
+        {
+          "line": 1953,
+          "cells": [
+            "事件 / 消息需求",
+            "✅ 完整覆盖",
+            "ME 事件模型"
+          ]
+        },
+        {
+          "line": 1954,
+          "cells": [
+            "业务流程 / 用例",
+            "✅ 完整覆盖",
+            "M4 场景模型"
+          ]
+        },
+        {
+          "line": 1955,
+          "cells": [
+            "访问控制 / 权限",
+            "✅ 完整覆盖",
+            "M5 主体模型"
+          ]
+        },
+        {
+          "line": 1956,
+          "cells": [
+            "异常处理 / 补偿",
+            "✅ 完整覆盖",
+            "M6 异常补偿模型"
+          ]
+        },
+        {
+          "line": 1957,
+          "cells": [
+            "非功能性需求（NFR）",
+            "✅ 完整覆盖",
+            "M7 质量约束模型"
+          ]
+        },
+        {
+          "line": 1958,
+          "cells": [
+            "外部系统集成",
+            "✅ 完整覆盖",
+            "M5 ExternalEntity + M2 EXTERNAL_CALL"
+          ]
+        },
+        {
+          "line": 1959,
+          "cells": [
+            "事件驱动流程",
+            "✅ 完整覆盖",
+            "ME 事件模型 + M4 事件链编排"
+          ]
+        },
+        {
+          "line": 1960,
+          "cells": [
+            "参照完整性约束",
+            "✅ 完整覆盖",
+            "M1 ReferentialConstraint"
+          ]
+        },
+        {
+          "line": 1961,
+          "cells": [
+            "并发冲突处理",
+            "✅ 完整覆盖",
+            "M6 ConflictException + M7 并发策略"
+          ]
+        },
+        {
+          "line": 1962,
+          "cells": [
+            "异步处理需求",
+            "✅ 完整覆盖",
+            "ME 事件模型（事件订阅机制）"
+          ]
+        },
+        {
+          "line": 1963,
+          "cells": [
+            "消息顺序保证",
+            "✅ 完整覆盖",
+            "ME 事件模型（ordering字段）"
+          ]
+        },
+        {
+          "line": 1964,
+          "cells": [
+            "UI交互（明确排除）",
+            "⭕ 框架外",
+            "不在本方案范围内"
+          ]
+        }
+      ],
+      "support": "document-declared; not proof of implementation"
+    },
+    {
+      "section": "第十一章  实施指南与最佳实践 / 11.1  建模顺序推荐",
+      "source_id": "framework",
+      "line": 1999,
+      "columns": [
+        "阶段",
+        "建模对象",
+        "说明"
+      ],
+      "rows": [
+        {
+          "line": 2001,
+          "cells": [
+            "①",
+            "M1 对象模型",
+            "从业务词汇表开始，识别核心实体、属性和关联，先不考虑行为"
+          ]
+        },
+        {
+          "line": 2002,
+          "cells": [
+            "②",
+            "M5 主体模型（Actor部分）",
+            "识别系统参与者和角色，此时只定义角色，权限后续补充"
+          ]
+        },
+        {
+          "line": 2003,
+          "cells": [
+            "③",
+            "M3 规则模型",
+            "梳理独立于具体行为的业务规则，可以和业务专家协作完成"
+          ]
+        },
+        {
+          "line": 2004,
+          "cells": [
+            "④",
+            "M2 行为模型",
+            "为每个对象定义行为，引用规则，定义产生的事件ID引用"
+          ]
+        },
+        {
+          "line": 2005,
+          "cells": [
+            "⑤",
+            "ME 事件模型",
+            "定义事件的完整信息，包括生产者、订阅者、载荷，构建事件链"
+          ]
+        },
+        {
+          "line": 2006,
+          "cells": [
+            "⑥",
+            "M5 主体模型（权限部分）",
+            "为行为绑定权限，定义外部实体接口契约"
+          ]
+        },
+        {
+          "line": 2007,
+          "cells": [
+            "⑦",
+            "M6 异常补偿模型",
+            "为关键行为定义补偿策略，识别Saga边界"
+          ]
+        },
+        {
+          "line": 2008,
+          "cells": [
+            "⑧",
+            "M4 场景模型",
+            "组装业务用例和流程，包含正常路径和异常分支，引用事件链"
+          ]
+        },
+        {
+          "line": 2009,
+          "cells": [
+            "⑨",
+            "M7 质量约束模型",
+            "为关键行为和场景标注NFR，与架构团队对齐"
+          ]
+        }
+      ],
+      "support": "document-declared; not proof of implementation"
+    },
+    {
+      "section": "第十一章  实施指南与最佳实践 / 11.4  工具链建议",
+      "source_id": "framework",
+      "line": 2104,
+      "columns": [
+        "工具场景",
+        "建议方案"
+      ],
+      "rows": [
+        {
+          "line": 2106,
+          "cells": [
+            "模型编辑",
+            "VS Code + YAML插件 + 自定义JSON Schema校验，保证模型文件的结构合规性"
+          ]
+        },
+        {
+          "line": 2107,
+          "cells": [
+            "可视化",
+            "将YAML解析后生成PlantUML或Mermaid图表，可集成到CI/CD流水线自动生成文档。特别是事件链的可视化，可以清晰展示事件驱动流程"
+          ]
+        },
+        {
+          "line": 2108,
+          "cells": [
+            "一致性检查",
+            "编写校验脚本：检查行为模型中的entityRef是否都存在于对象模型中；检查事件模型中的producerBehaviorRef和subscriberBehaviorRefs是否都存在于行为模型中"
+          ]
+        },
+        {
+          "line": 2109,
+          "cells": [
+            "代码生成",
+            "基于模型元文件生成：实体类骨架、接口签名、事件常量、事件载荷DTO类、权限枚举等"
+          ]
+        },
+        {
+          "line": 2110,
+          "cells": [
+            "变更影响分析",
+            "当M1实体变更时，自动分析影响的M2行为、M3规则、ME事件、M4场景；当事件载荷变更时，分析影响的所有订阅者"
+          ]
+        },
+        {
+          "line": 2111,
+          "cells": [
+            "模型验证CI",
+            "每次PR合并前运行模型一致性检查，防止引用悬空（dangling reference）；特别检查事件链的完整性"
+          ]
+        },
+        {
+          "line": 2112,
+          "cells": [
+            "事件链追踪",
+            "开发工具支持从任意行为追踪其产生的事件链路，以及从任意事件追踪其生产者和所有订阅者"
+          ]
+        }
+      ],
+      "support": "document-declared; not proof of implementation"
+    },
+    {
+      "section": "第十一章  实施指南与最佳实践 / 11.5  与实现层的映射建议",
+      "source_id": "framework",
+      "line": 2120,
+      "columns": [
+        "本体模型元素",
+        "实现层对应"
+      ],
+      "rows": [
+        {
+          "line": 2122,
+          "cells": [
+            "M1 聚合根",
+            "DDD Aggregate Root / JPA Entity（主表） / Domain Model"
+          ]
+        },
+        {
+          "line": 2123,
+          "cells": [
+            "M1 子实体",
+            "JPA Entity（从表，外键关联） / Embedded Entity"
+          ]
+        },
+        {
+          "line": 2124,
+          "cells": [
+            "M1 值对象",
+            "Value Object / Embeddable / JSON字段"
+          ]
+        },
+        {
+          "line": 2125,
+          "cells": [
+            "M1 聚合不变性",
+            "Domain Service / Aggregate Method / Validation Logic"
+          ]
+        },
+        {
+          "line": 2126,
+          "cells": [
+            "M1 聚合间关联",
+            "外键字段（存储目标聚合根ID） / Repository查询"
+          ]
+        },
+        {
+          "line": 2127,
+          "cells": [
+            "M2 行为（COMMAND）",
+            "Application Service Method / Use Case Handler / Aggregate Method"
+          ]
+        },
+        {
+          "line": 2128,
+          "cells": [
+            "M2 行为（QUERY）",
+            "Query Service / Repository Query Method / CQRS Query Handler"
+          ]
+        },
+        {
+          "line": 2129,
+          "cells": [
+            "M2 行为（EVENT_HANDLER）",
+            "Event Listener / Message Consumer"
+          ]
+        },
+        {
+          "line": 2130,
+          "cells": [
+            "ME 事件",
+            "Domain Event Class / Message Topic / Event Schema"
+          ]
+        },
+        {
+          "line": 2131,
+          "cells": [
+            "ME 事件载荷",
+            "Event DTO / Message Payload Class"
+          ]
+        },
+        {
+          "line": 2132,
+          "cells": [
+            "ME 生产者行为",
+            "Event Publisher / Message Producer"
+          ]
+        },
+        {
+          "line": 2133,
+          "cells": [
+            "ME 订阅者行为",
+            "Event Subscriber / Message Consumer / Event Handler"
+          ]
+        },
+        {
+          "line": 2134,
+          "cells": [
+            "ME 事件链",
+            "Event-Driven Architecture / Message Queue / Event Bus"
+          ]
+        },
+        {
+          "line": 2135,
+          "cells": [
+            "M3 规则",
+            "Domain Service / Policy Object / Rule Engine Rule"
+          ]
+        },
+        {
+          "line": 2136,
+          "cells": [
+            "M4 场景（流程）",
+            "Saga Orchestrator / Process Manager / Workflow Engine"
+          ]
+        },
+        {
+          "line": 2137,
+          "cells": [
+            "M5 主体模型",
+            "Spring Security / Casbin / OPA Policy"
+          ]
+        },
+        {
+          "line": 2138,
+          "cells": [
+            "M6 异常补偿",
+            "Saga Compensating Transaction / Dead Letter Queue"
+          ]
+        },
+        {
+          "line": 2139,
+          "cells": [
+            "M7 质量标注",
+            "SLA监控指标 / 限流配置 / 锁策略配置"
+          ]
+        }
+      ],
+      "support": "document-declared; not proof of implementation"
+    },
+    {
+      "section": "附录  术语对照表",
+      "source_id": "framework",
+      "line": 2161,
+      "columns": [
+        "术语",
+        "定义"
+      ],
+      "rows": [
+        {
+          "line": 2163,
+          "cells": [
+            "本体（Ontology）",
+            "对某个领域中概念及其关系的形式化表达，借鉴自知识工程和OWL规范"
+          ]
+        },
+        {
+          "line": 2164,
+          "cells": [
+            "聚合（Aggregate）",
+            "DDD中的核心概念，是业务完整性的边界，由聚合根、子实体和值对象组成"
+          ]
+        },
+        {
+          "line": 2165,
+          "cells": [
+            "聚合根（Aggregate Root）",
+            "聚合的唯一入口，对外暴露的访问点，负责维护聚合内的业务不变性"
+          ]
+        },
+        {
+          "line": 2166,
+          "cells": [
+            "子实体（Entity）",
+            "聚合内部有标识的对象，依赖聚合根生命周期，不能独立存在"
+          ]
+        },
+        {
+          "line": 2167,
+          "cells": [
+            "值对象（Value Object）",
+            "无标识的不可变对象，通过属性值判断相等性，描述聚合的某个特征"
+          ]
+        },
+        {
+          "line": 2168,
+          "cells": [
+            "聚合不变性（Invariant）",
+            "聚合内必须始终满足的业务规则，由聚合根负责维护"
+          ]
+        },
+        {
+          "line": 2169,
+          "cells": [
+            "原子行为（Atomic Behavior）",
+            "不可再分的最小行为单元，只操作单一对象，产生确定性副作用"
+          ]
+        },
+        {
+          "line": 2170,
+          "cells": [
+            "事件（Event）",
+            "业务状态变更的通知消息，由生产者行为触发，被订阅者行为消费"
+          ]
+        },
+        {
+          "line": 2171,
+          "cells": [
+            "事件链（Event Chain）",
+            "由行为产生事件、事件触发新行为形成的异步处理链路"
+          ]
+        },
+        {
+          "line": 2172,
+          "cells": [
+            "生产者（Producer）",
+            "触发事件的行为，每个事件有且仅有一个生产者"
+          ]
+        },
+        {
+          "line": 2173,
+          "cells": [
+            "订阅者（Subscriber）",
+            "消费事件的行为，一个事件可以有多个订阅者"
+          ]
+        },
+        {
+          "line": 2174,
+          "cells": [
+            "事件载荷（Event Payload）",
+            "事件携带的业务数据字段，供订阅者使用"
+          ]
+        },
+        {
+          "line": 2175,
+          "cells": [
+            "事件顺序语义（Event Ordering）",
+            "事件投递的保证级别：至少一次、恰好一次、尽力而为"
+          ]
+        },
+        {
+          "line": 2176,
+          "cells": [
+            "EDA（Event-Driven Architecture）",
+            "事件驱动架构，通过消息事件实现组件间的松耦合"
+          ]
+        },
+        {
+          "line": 2177,
+          "cells": [
+            "Saga模式",
+            "分布式事务的补偿模式，将长事务分解为一系列本地事务，每步有对应补偿"
+          ]
+        },
+        {
+          "line": 2178,
+          "cells": [
+            "RBAC",
+            "基于角色的访问控制（Role-Based Access Control）"
+          ]
+        },
+        {
+          "line": 2179,
+          "cells": [
+            "ABAC",
+            "基于属性的访问控制（Attribute-Based Access Control），比RBAC更细粒度"
+          ]
+        },
+        {
+          "line": 2180,
+          "cells": [
+            "NFR（Non-Functional Requirement）",
+            "非功能性需求，包括性能、可靠性、安全性、可维护性等"
+          ]
+        },
+        {
+          "line": 2181,
+          "cells": [
+            "QoS Annotation",
+            "质量服务标注，将NFR以标注形式绑定到功能元素上"
+          ]
+        },
+        {
+          "line": 2182,
+          "cells": [
+            "幂等性（Idempotency）",
+            "操作执行一次与执行多次产生相同结果的特性，分布式系统的关键要求"
+          ]
+        },
+        {
+          "line": 2183,
+          "cells": [
+            "幂等键（Idempotency Key）",
+            "用于保证操作幂等性的唯一标识，通常由业务字段组合而成"
+          ]
+        },
+        {
+          "line": 2184,
+          "cells": [
+            "RTO（Recovery Time Objective）",
+            "恢复时间目标，系统故障后允许的最长恢复时间"
+          ]
+        },
+        {
+          "line": 2185,
+          "cells": [
+            "RPO（Recovery Point Objective）",
+            "恢复点目标，系统故障后允许的最大数据丢失时间窗口"
+          ]
+        },
+        {
+          "line": 2186,
+          "cells": [
+            "AND-Join",
+            "流程编排中等待多个并行分支全部完成的聚合节点"
+          ]
+        },
+        {
+          "line": 2187,
+          "cells": [
+            "XOR-Split",
+            "流程编排中根据条件选择唯一一个分支执行的网关节点"
+          ]
+        },
+        {
+          "line": 2188,
+          "cells": [
+            "Dead Letter",
+            "无法处理的消息被放入死信队列，等待人工干预或后续处理"
+          ]
+        },
+        {
+          "line": 2189,
+          "cells": [
+            "LIFO",
+            "后进先出（Last In First Out），Saga补偿的默认执行顺序"
+          ]
+        },
+        {
+          "line": 2190,
+          "cells": [
+            "Dangling Reference",
+            "悬空引用，模型中引用了不存在的目标，需通过CI校验防止"
+          ]
+        },
+        {
+          "line": 2191,
+          "cells": [
+            "OWL",
+            "网络本体语言（Web Ontology Language），W3C标准的语义本体描述语言"
+          ]
+        },
+        {
+          "line": 2192,
+          "cells": [
+            "消息中间件（Message Broker）",
+            "实现事件传递的基础设施，如Kafka、RabbitMQ、Pulsar"
+          ]
+        },
+        {
+          "line": 2193,
+          "cells": [
+            "事件总线（Event Bus）",
+            "应用内的事件分发机制，支持发布-订阅模式"
+          ]
+        },
+        {
+          "line": 2194,
+          "cells": [
+            "事件溯源（Event Sourcing）",
+            "将所有状态变更存储为事件序列，而非仅存储当前状态"
+          ]
+        },
+        {
+          "line": 2195,
+          "cells": [
+            "数据冗余（Data Redundancy）",
+            "在聚合内复制其他聚合的关键信息，避免跨聚合查询"
+          ]
+        },
+        {
+          "line": 2196,
+          "cells": [
+            "最终一致性（Eventual Consistency）",
+            "分布式系统中，数据在一段时间后达到一致状态"
+          ]
+        },
+        {
+          "line": 2197,
+          "cells": [
+            "事务边界（Transaction Boundary）",
+            "一个事务的范围，在DDD中通常是一个聚合根"
+          ]
+        }
+      ],
+      "support": "document-declared; not proof of implementation"
+    }
+  ],
+  "validation": {
+    "checks": [
+      "unique class/property IDs",
+      "relation endpoints resolve",
+      "evidence locators present"
+    ],
+    "not_checked": [
+      "runtime execution",
+      "expert approval",
+      "lossless conversion into Cognitive"
+    ]
+  }
+}

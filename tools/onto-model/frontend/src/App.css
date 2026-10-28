@@ -1,0 +1,21 @@
+.App {
+  text-align: center;
+}
+
+.ant-layout-header {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+}
+
+.ant-layout-sider {
+  border-right: 1px solid #f0f0f0;
+}
+
+.ant-tabs {
+  height: 100%;
+}
+
+.ant-tabs-content {
+  height: calc(100% - 46px);
+  overflow-y: auto;
+}

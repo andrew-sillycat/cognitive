@@ -1,0 +1,290 @@
+seed_entities:
+  - id: unit_medical_futian
+    entity_type: Unit
+    entity_type_contract_version: 0.1.0
+    lifecycle_state: verified
+    props:
+      unit_id: unit_medical_futian
+      name: 深圳市医疗保障局福田分局
+      aliases: [区医保局, 医保局, 医疗保障局, 深圳市医疗保障局福田分局]
+      status: 有效
+
+  - id: dept_medical_office
+    entity_type: Department
+    entity_type_contract_version: 0.1.0
+    lifecycle_state: verified
+    props:
+      department_id: dept_medical_office
+      unit_id: unit_medical_futian
+      name: 办公室
+      department_type: 办公室
+      route_sequence: 1
+      status: 有效
+
+  - id: dept_medical_supervision
+    entity_type: Department
+    entity_type_contract_version: 0.1.0
+    lifecycle_state: verified
+    props:
+      department_id: dept_medical_supervision
+      unit_id: unit_medical_futian
+      name: 医疗监督科
+      department_type: 科室
+      route_sequence: 2
+      status: 有效
+
+  - id: dept_medical_service_center
+    entity_type: Department
+    entity_type_contract_version: 0.1.0
+    lifecycle_state: verified
+    props:
+      department_id: dept_medical_service_center
+      unit_id: unit_medical_futian
+      name: 福田分中心
+      department_type: 中心
+      route_sequence: 3
+      status: 有效
+
+  - id: person_yue_zengpeng
+    entity_type: Person
+    entity_type_contract_version: 0.1.0
+    lifecycle_state: verified
+    props:
+      person_id: person_yue_zengpeng
+      unit_id: unit_medical_futian
+      department_id: dept_medical_office
+      name: 岳增鹏
+      short_name: 增鹏
+      status: 在岗
+      route_sequence: 1
+      roles: [分管领导, 阅示人]
+
+  - id: person_leng_xuelian
+    entity_type: Person
+    entity_type_contract_version: 0.1.0
+    lifecycle_state: verified
+    props:
+      person_id: person_leng_xuelian
+      unit_id: unit_medical_futian
+      department_id: dept_medical_service_center
+      name: 冷雪莲
+      short_name: 雪莲
+      status: 在岗
+      route_sequence: 2
+      roles: [分管领导, 阅示人]
+
+  - id: resp_medical_office_admin
+    entity_type: ResponsibilityItem
+    entity_type_contract_version: 0.1.0
+    lifecycle_state: verified
+    props:
+      responsibility_id: resp_medical_office_admin
+      unit_id: unit_medical_futian
+      department_id: dept_medical_office
+      label: 综合文秘、党务人事、财务管理
+      business_content: 负责综合文秘、党务人事、财务管理、后勤和内部管理类事项。
+      keywords: [办公室工作, 文秘, 党务, 人事, 财务, 后勤, 内部管理, 人员管理]
+      status: 有效
+
+  - id: resp_medical_supervision
+    entity_type: ResponsibilityItem
+    entity_type_contract_version: 0.1.0
+    lifecycle_state: verified
+    props:
+      responsibility_id: resp_medical_supervision
+      unit_id: unit_medical_futian
+      department_id: dept_medical_supervision
+      label: 医疗监督管理
+      business_content: 负责定点医药机构监督、医保协议管理、医保基金监管、违法违规查处和投诉举报处理。
+      keywords: [定点医药机构, 定点机构监督, 医保协议, 服务协议, 违法违规, 举报投诉, 查处, 执法检查, 医保基金监管, 药店监管, 医院监管, 长护定点机构, 用人单位监督, 参保人监督, 欺诈骗保]
+      status: 有效
+
+  - id: resp_medical_service
+    entity_type: ResponsibilityItem
+    entity_type_contract_version: 0.1.0
+    lifecycle_state: verified
+    props:
+      responsibility_id: resp_medical_service
+      unit_id: unit_medical_futian
+      department_id: dept_medical_service_center
+      label: 医保经办业务
+      business_content: 负责医保经办服务、待遇支付、参保登记、异地就医和医保业务办理。
+      keywords: [医保政策执行, 参保登记, 待遇支付, 医保报销, 异地就医, 医保卡, 医保业务办理, 参保缴费, 医保关系转移, 医保待遇核定, 医保经办服务]
+      status: 有效
+
+  - id: unit_canlian_futian
+    entity_type: Unit
+    entity_type_contract_version: 0.1.0
+    lifecycle_state: verified
+    props:
+      unit_id: unit_canlian_futian
+      name: 福田区残疾人联合会
+      aliases: [区残联, 残联, 福田区残疾人联合会]
+      status: 有效
+
+  - id: dept_canlian_quanbao
+    entity_type: Department
+    entity_type_contract_version: 0.1.0
+    lifecycle_state: verified
+    props:
+      department_id: dept_canlian_quanbao
+      unit_id: unit_canlian_futian
+      name: 权保部
+      department_type: 部室
+      route_sequence: 1
+      status: 有效
+
+  - id: dept_canlian_zuxuan
+    entity_type: Department
+    entity_type_contract_version: 0.1.0
+    lifecycle_state: verified
+    props:
+      department_id: dept_canlian_zuxuan
+      unit_id: unit_canlian_futian
+      name: 组宣部
+      department_type: 部室
+      route_sequence: 2
+      status: 有效
+
+  - id: dept_canlian_building_office
+    entity_type: Department
+    entity_type_contract_version: 0.1.0
+    lifecycle_state: verified
+    props:
+      department_id: dept_canlian_building_office
+      unit_id: unit_canlian_futian
+      name: 大楼管理办公室
+      department_type: 办公室
+      route_sequence: 3
+      status: 有效
+
+  - id: person_niu_yuan
+    entity_type: Person
+    entity_type_contract_version: 0.1.0
+    lifecycle_state: verified
+    props:
+      person_id: person_niu_yuan
+      unit_id: unit_canlian_futian
+      department_id: dept_canlian_quanbao
+      name: 牛原
+      short_name: 牛原
+      status: 在岗
+      route_sequence: 1
+      roles: [承办人]
+
+  - id: person_yang_yi
+    entity_type: Person
+    entity_type_contract_version: 0.1.0
+    lifecycle_state: verified
+    props:
+      person_id: person_yang_yi
+      unit_id: unit_canlian_futian
+      department_id: dept_canlian_quanbao
+      name: 杨毅
+      short_name: 杨毅
+      status: 在岗
+      route_sequence: 2
+      roles: [承办人]
+
+  - id: evidence_canlian_sheet_order
+    entity_type: Evidence
+    entity_type_contract_version: 0.1.0
+    lifecycle_state: verified
+    props:
+      evidence_id: evidence_canlian_sheet_order
+      source_type: xlsx
+      source_path: architecture/80-samples/福田拟办/职责清单a/各单位材料/残联/附件2：各单位职责清单.xlsx
+      source_span: 职责清单部门和人员顺序经入图 pipeline 转换为 PRECEDES 与 route_sequence。
+      confirmed_by: user_rule
+      confidence: confirmed
+      valid_from: "2026-06-15"
+
+seed_relations:
+  - id: rel_medical_unit_office
+    relation_type: UNIT_HAS_DEPARTMENT
+    source: unit_medical_futian
+    target: dept_medical_office
+
+  - id: rel_medical_unit_supervision
+    relation_type: UNIT_HAS_DEPARTMENT
+    source: unit_medical_futian
+    target: dept_medical_supervision
+
+  - id: rel_medical_unit_service_center
+    relation_type: UNIT_HAS_DEPARTMENT
+    source: unit_medical_futian
+    target: dept_medical_service_center
+
+  - id: rel_medical_office_yue
+    relation_type: DEPARTMENT_HAS_PERSON
+    source: dept_medical_office
+    target: person_yue_zengpeng
+
+  - id: rel_medical_service_leng
+    relation_type: DEPARTMENT_HAS_PERSON
+    source: dept_medical_service_center
+    target: person_leng_xuelian
+
+  - id: rel_medical_resp_office
+    relation_type: RESPONSIBILITY_OWNED_BY_DEPARTMENT
+    source: resp_medical_office_admin
+    target: dept_medical_office
+
+  - id: rel_medical_resp_supervision
+    relation_type: RESPONSIBILITY_OWNED_BY_DEPARTMENT
+    source: resp_medical_supervision
+    target: dept_medical_supervision
+
+  - id: rel_medical_resp_service
+    relation_type: RESPONSIBILITY_OWNED_BY_DEPARTMENT
+    source: resp_medical_service
+    target: dept_medical_service_center
+
+  - id: rel_canlian_unit_quanbao
+    relation_type: UNIT_HAS_DEPARTMENT
+    source: unit_canlian_futian
+    target: dept_canlian_quanbao
+
+  - id: rel_canlian_unit_zuxuan
+    relation_type: UNIT_HAS_DEPARTMENT
+    source: unit_canlian_futian
+    target: dept_canlian_zuxuan
+
+  - id: rel_canlian_unit_building
+    relation_type: UNIT_HAS_DEPARTMENT
+    source: unit_canlian_futian
+    target: dept_canlian_building_office
+
+  - id: rel_canlian_quanbao_precedes_zuxuan
+    relation_type: DEPARTMENT_PRECEDES_DEPARTMENT
+    source: dept_canlian_quanbao
+    target: dept_canlian_zuxuan
+    props:
+      evidence_id: evidence_canlian_sheet_order
+      route_sequence_basis: responsibility_sheet_source_binding
+
+  - id: rel_canlian_zuxuan_precedes_building
+    relation_type: DEPARTMENT_PRECEDES_DEPARTMENT
+    source: dept_canlian_zuxuan
+    target: dept_canlian_building_office
+    props:
+      evidence_id: evidence_canlian_sheet_order
+      route_sequence_basis: responsibility_sheet_source_binding
+
+  - id: rel_canlian_quanbao_niu
+    relation_type: DEPARTMENT_HAS_PERSON
+    source: dept_canlian_quanbao
+    target: person_niu_yuan
+
+  - id: rel_canlian_quanbao_yang
+    relation_type: DEPARTMENT_HAS_PERSON
+    source: dept_canlian_quanbao
+    target: person_yang_yi
+
+  - id: rel_canlian_niu_precedes_yang
+    relation_type: PERSON_PRECEDES_PERSON
+    source: person_niu_yuan
+    target: person_yang_yi
+    props:
+      evidence_id: evidence_canlian_sheet_order
+      route_sequence_basis: responsibility_sheet_source_binding

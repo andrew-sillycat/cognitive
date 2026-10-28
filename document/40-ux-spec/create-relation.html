@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>新建 Link Type — Cognitive</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f5f7fa;color:#334155;font:13px/1.6 -apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif}button,input,select,textarea{font:inherit}button,summary{cursor:pointer}a{color:#73839a;text-decoration:none}[hidden]{display:none!important}.ux-fixture-banner{display:none!important}main{padding:20px 28px 48px}.create-content{max-width:900px;margin:20px auto}.create-heading{margin-bottom:22px}.back{font-size:12px}.create-heading h1{font-size:23px;font-weight:650;letter-spacing:-.03em;margin:12px 0 4px;color:#26364d}.create-heading p{font-size:12px;color:#91a0b3;margin:0}.relation-form{background:#fff;border:1px solid #e8edf4;border-radius:9px;padding:26px 28px}.connection-canvas{display:grid;grid-template-columns:minmax(0,1fr) 130px minmax(0,1fr);gap:18px;align-items:center;background:#f9fbfe;border:1px solid #e7eef8;border-radius:8px;padding:24px;margin-bottom:26px}.endpoint{min-width:0}.field{display:flex;flex-direction:column;gap:7px;min-width:0}.field>span,.field>label,.endpoint>label{display:block;font-size:12px;color:#78899f;margin-bottom:0}.endpoint>label{margin-bottom:9px}.endpoint>label:before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:#5a8edc;margin-right:7px}.endpoint.target>label:before{background:#c99b46}input:not([type=checkbox]):not([type=file]),select,textarea{width:100%;padding:9px 11px;border:1px solid #dce4ef;border-radius:5px;background:#fff;color:#334155;font-size:13px}textarea{resize:vertical;min-height:76px}input:disabled{background:#f7f9fc;color:#9aa8bb}.connection-cardinality{display:grid;gap:8px;text-align:center;padding-top:27px}.connection-cardinality select{width:90px;justify-self:center;color:#376caf;background:#edf4ff;border-color:#d9e7fb;text-align:center;font:12px 'SFMono-Regular',Consolas,monospace}.connection-line{height:1px;background:#a9bfdc;position:relative}.connection-line:after{content:'';position:absolute;right:0;top:-3px;border-left:6px solid #a9bfdc;border-top:3px solid transparent;border-bottom:3px solid transparent}.connection-preview{grid-column:1/-1;text-align:center;min-height:18px;color:#8395ae;font-size:12px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 24px}.full{grid-column:1/-1}.field small{color:#96a3b5;font-size:11px}.mono{font-family:'SFMono-Regular',Consolas,monospace!important}.semantic-options{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:20px 0 22px}.semantic-options .field{flex:1;max-width:310px}.toggle{display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:12px;color:#6c7e96}.toggle input{appearance:none;width:30px;height:17px;border-radius:10px;background:#dce4ef;position:relative;cursor:pointer;flex-shrink:0;transition:background .12s}.toggle input:before{content:'';position:absolute;top:3px;left:3px;width:11px;height:11px;border-radius:50%;background:#fff;transition:transform .12s}.toggle input:checked{background:#3978db}.toggle input:checked:before{transform:translateX(13px)}.help{display:inline-grid;place-items:center;width:16px;height:16px;border:1px solid #dce3ed;border-radius:50%;font-size:10px;color:#94a3b8;cursor:help}.optional-section{border-top:1px solid #edf1f6;padding:15px 0}.optional-section>summary{list-style:none;display:flex;align-items:center;gap:9px;font-size:12px;color:#6e819a;min-height:24px}.optional-section>summary::-webkit-details-marker{display:none}.optional-section>summary:before{content:'+';font-size:16px;color:#8ea4c0;width:12px}.optional-section[open]>summary:before{content:'−'}.optional-section>summary small{margin-left:auto;font-size:10px;color:#a0adbf}.optional-body{padding:18px 0 4px}.mapping-fields{margin-top:18px}.subheading{font-size:12px;font-weight:550;color:#6a7c95;margin:0 0 12px}.mapping-note{font-size:11px;color:#96a3b5;margin:12px 0 0}.props-list{display:grid;gap:10px}.prop-row{display:grid;grid-template-columns:1fr 1fr 100px 1fr 30px;gap:8px}.prop-row input,.prop-row select{font-size:12px!important;padding:7px!important}.text-button{border:0;background:none;color:#5681be;padding:5px 0;font-size:12px}.remove-property{border:0;background:#f6f8fb;color:#92a1b4;border-radius:4px}.actions{display:flex;justify-content:flex-end;align-items:center;gap:10px;border-top:1px solid #edf1f6;margin-top:6px;padding-top:20px}.btn{border:1px solid #dce4ef;background:#fff;color:#75869b;padding:8px 16px;border-radius:5px;font-size:12px}.btn.primary{border-color:#2563eb;background:#2563eb;color:#fff}.btn:disabled{opacity:.5;cursor:wait}.form-error{margin:0 0 16px;color:#b34e49;font-size:12px}.form-error:empty{display:none}:where(button,input,select,textarea,summary,a):focus-visible{outline:2px solid #6a99ed;outline-offset:3px}@media(max-width:700px){main{padding:12px}.relation-form{padding:20px 16px}.connection-canvas{padding:16px 12px;gap:10px;grid-template-columns:minmax(0,1fr) 65px minmax(0,1fr)}.connection-cardinality select{width:65px;padding:9px 4px}.form-grid{grid-template-columns:1fr}.semantic-options{align-items:flex-start;flex-direction:column;gap:16px}.semantic-options .field{max-width:none;width:100%}.prop-row{grid-template-columns:1fr 1fr 30px}.prop-row .prop-enum{grid-column:1/3}.prop-row .remove-property{grid-column:3;grid-row:1/3}.connection-canvas select{font-size:11px}.create-heading h1{font-size:21px}}
+</style>
+<link rel="stylesheet" href="cognitive-nav.css"><script src="cognitive-nav.js?rev=20261020-consistency" defer></script><link rel="stylesheet" href="ux-authenticity-guard.css"></head>
+<body class="ux-context-pending" data-ux-label="Relation Definition Draft" data-ux-required="kos_workspace_id,relation_draft_id" data-ux-fixture="relation-editor-demo" data-ux-direct-copy="关系草稿在企业本体 工作区中创建；所属领域在本表单选择，不要求先进入独立领域建模页。" data-ux-fixture-copy="端点、基数、所属领域和结构来源均为合成交互样例；创建只保存本地草稿。" data-ux-return-href="business-map-relation.html" data-ux-return-label="返回关系目录">
+<main>
+<div class="create-content">
+<header class="create-heading"><a class="back" href="business-map-relation.html">← 返回 Link Types</a><h1>新建 Link Type</h1><p>选择两个对象，定义它们之间的业务联系。</p></header>
+<form class="relation-form" id="relationForm">
+<section class="connection-canvas" aria-label="建立对象联系">
+  <div class="endpoint"><label for="leftEntity">源对象 *</label><select id="leftEntity" required aria-label="源对象"><option value="">选择源对象</option></select></div>
+  <div class="connection-cardinality"><select id="cardinality" aria-label="关系基数"><option value="1:N">1:N</option><option value="N:1">N:1</option><option value="M:N">M:N</option><option value="1:1">1:1</option></select><span class="connection-line"></span></div>
+  <div class="endpoint target"><label for="rightEntity">目标对象 *</label><select id="rightEntity" required aria-label="目标对象"><option value="">选择目标对象</option></select></div>
+  <div class="connection-preview" id="connectionPreview">从业务对象之间的联系开始</div>
+</section>
+<div class="form-grid">
+  <label class="field"><span>关系名称 *</span><input id="relationType" class="mono" aria-label="关系名称" required pattern="[a-z][a-z0-9_]*" placeholder="例如 contains_task" autocomplete="off"><small>API 标识 · 小写字母、数字与下划线</small></label>
+  <label class="field"><span>中文名 *</span><input id="relationLabel" aria-label="中文名" required placeholder="例如 包含任务" autocomplete="off"></label>
+  <label class="field full"><span>业务描述 <small>可选</small></span><textarea id="relationDescription" aria-label="业务描述" placeholder="用一句话说明这两个对象如何关联"></textarea></label>
+</div>
+<div class="semantic-options"><label class="field"><span>所属领域</span><select id="relationDomain" aria-label="所属领域"><option>经济运行监测</option><option selected>督办管理</option><option>政务公文办理</option><option>组织治理</option></select></label><label class="toggle"><input id="timeline" type="checkbox" aria-label="保留关系历史">保留关系历史 <span class="help" title="开启后，允许同一对对象在不同时段有多条有效关系；此处只声明时间语义。">?</span></label></div>
+<details class="optional-section" id="physicalMapping"><summary>高级物理映射 <small>可选 · 稍后绑定</small></summary><div class="optional-body">
+  <label class="field"><span>数据连接方式</span><select id="mappingSource" aria-label="数据连接方式"><option value="unbound">稍后绑定数据来源</option><option value="fk">通过外键连接</option><option value="mn">通过中间实体连接</option><option value="mn_dataset">通过映射数据集连接</option></select></label>
+  <div id="fkConfig" class="form-grid mapping-fields" hidden><label class="field"><span id="primaryKeyLabel">源对象标识</span><input id="primaryKey" class="mono" disabled></label><label class="field"><span id="foreignKeyLabel">目标连接字段 *</span><select id="foreignKey" aria-label="连接字段"></select></label></div>
+  <div id="mnConfig" class="mapping-fields" hidden><label class="field"><span>中间实体 *</span><select id="bridgeEntity" aria-label="中间实体"><option value="">选择中间实体</option></select></label><div class="form-grid mapping-fields"><label class="field"><span>连接源对象的字段 *</span><select id="bridgeLeftFk" aria-label="中间实体源字段"></select></label><label class="field"><span>连接目标对象的字段 *</span><select id="bridgeRightFk" aria-label="中间实体目标字段"></select></label></div></div>
+  <div id="datasetConfig" class="mapping-fields" hidden><label class="field"><span>映射数据集 *</span><input id="datasetFile" type="file" accept=".csv,.json,.jsonl" aria-label="映射数据集"></label><div class="form-grid mapping-fields"><label class="field"><span>源对象 ID 列 *</span><input id="datasetLeftColumn" aria-label="源对象 ID 列" placeholder="source_id"></label><label class="field"><span>目标对象 ID 列 *</span><input id="datasetRightColumn" aria-label="目标对象 ID 列" placeholder="target_id"></label></div><p class="mapping-note">此处保存文件名与列映射；文件内容尚未上传，数据导入另行完成。</p></div>
+  <p class="mapping-note" id="mappingNote">先保存语义定义，绑定数据时再补充物理映射。</p>
+</div></details>
+<details class="optional-section" id="relationProperties"><summary>关系属性 <small id="propertyCount">0 个属性</small></summary><div class="optional-body"><div class="props-list" id="propsList"></div><button class="text-button" type="button" id="addProperty">+ 添加属性</button></div></details>
+<p class="form-error" id="formError" role="alert"></p>
+<footer class="actions"><button class="btn" type="button" id="cancelCreate">取消</button><button class="btn primary" id="createButton" type="submit">创建并继续</button></footer>
+</form></div></main>
+
+<script>
+const entityMeta={SpecialItem:{label:'专项',pk:'GUID0',fields:['GUID0','ITEM_NAME','OWNER_UNIT']},Task:{label:'任务',pk:'TASK_GUID',fields:['TASK_GUID','ITEM_GUID','UNIT_GUID']},Doctor:{label:'医生',pk:'doctor_id',fields:['doctor_id','doctor_name','dept_id']},Patient:{label:'患者',pk:'patient_id',fields:['patient_id','patient_name','doctor_id']}};
+const bridgeMeta={VisitRecord:{label:'就诊记录',fields:['visit_id','doctor_id','patient_id','visit_date']},Assignment:{label:'分派记录',fields:['assignment_id','task_id','unit_id','role']}};
+const el=id=>document.getElementById(id);
+let typeEdited=false,labelEdited=false,saving=false;
+function fillOptions(select,items,value=''){select.replaceChildren(...items.map(([key,label])=>new Option(label,key)));if(items.some(([key])=>key===value))select.value=value;}
+for(const id of ['leftEntity','rightEntity'])fillOptions(el(id),[['',id==='leftEntity'?'选择源对象':'选择目标对象'],...Object.entries(entityMeta).map(([key,m])=>[key,m.label+' · '+key])]);
+fillOptions(el('bridgeEntity'),[['','选择中间实体'],...Object.entries(bridgeMeta).map(([key,m])=>[key,m.label+' · '+key])]);
+function snake(text){return text.replace(/([a-z0-9])([A-Z])/g,'$1_$2').toLowerCase();}
+function updateConnection(){
+ const source=el('leftEntity').value,target=el('rightEntity').value,card=el('cardinality').value,ready=source&&target;
+ if(!typeEdited)el('relationType').value=ready?snake(source)+'_to_'+snake(target):'';
+ if(!labelEdited)el('relationLabel').value=ready?entityMeta[source].label+'关联'+entityMeta[target].label:'';
+ el('connectionPreview').textContent=ready?entityMeta[source].label+' → '+(el('relationLabel').value||'关联')+' → '+entityMeta[target].label:'从业务对象之间的联系开始';
+ const mode=el('mappingSource').value,allowed=card==='M:N'?['unbound','mn','mn_dataset']:['unbound','fk'];
+ fillOptions(el('mappingSource'),allowed.map(key=>[key,{unbound:'稍后绑定数据来源',fk:'通过外键连接',mn:'通过中间实体连接',mn_dataset:'通过映射数据集连接'}[key]]),allowed.includes(mode)?mode:'unbound');
+ updateMapping(true);
+}
+function updateMapping(reset=false){
+ const mode=el('mappingSource').value,source=el('leftEntity').value,target=el('rightEntity').value,reverse=el('cardinality').value==='N:1';
+ for(const [id,value] of [['fkConfig','fk'],['mnConfig','mn'],['datasetConfig','mn_dataset']])el(id).hidden=mode!==value;
+ if(mode==='fk'){
+  const pkEntity=reverse?target:source,fkEntity=reverse?source:target;
+  el('primaryKeyLabel').textContent=reverse?'目标对象标识':'源对象标识';el('foreignKeyLabel').textContent=reverse?'源对象连接字段 *':'目标连接字段 *';
+  el('primaryKey').value=entityMeta[pkEntity]?pkEntity+'.'+entityMeta[pkEntity].pk:'';
+  if(reset||!el('foreignKey').options.length){const current=el('foreignKey').value;fillOptions(el('foreignKey'),[['','选择已存在的连接字段'],...(entityMeta[fkEntity]?.fields||[]).map(key=>[fkEntity+'.'+key,fkEntity+'.'+key])],current);}
+ }
+ el('mappingNote').textContent=mode==='unbound'?'先保存语义定义，绑定数据时再补充物理映射。':el('cardinality').value==='1:1'?'1:1 是语义约束；绑定时还需校验连接字段的唯一性。':'映射只声明连接契约，不新增字段或写入关系实例。';
+}
+function fail(text,id){el('formError').textContent=text;if(id){if(el(id).closest('#physicalMapping'))el('physicalMapping').open=true;el(id).focus();}return false;}
+function createRelationDraft(){
+ if(saving||window.CognitiveWorkspace?.readOnly)return false;
+ el('formError').textContent='';
+ if(!el('relationForm').reportValidity())return false;
+ const source=el('leftEntity').value,target=el('rightEntity').value,type=el('relationType').value.trim(),label=el('relationLabel').value.trim(),mode=el('mappingSource').value,card=el('cardinality').value;
+ if(!/^[a-z][a-z0-9_]*$/.test(type))return fail('名称使用小写字母、数字与下划线。','relationType');
+ if(!label)return fail('请填写中文名。','relationLabel');
+ let structural={kind:'unbound'};
+ if(mode==='fk'){
+  if(!el('foreignKey').value)return fail('请选择连接字段。','foreignKey');
+  const reverse=card==='N:1';structural={kind:'fk',fk_location:reverse?'left':'right',left_key:reverse?el('foreignKey').value:el('primaryKey').value,right_key:reverse?el('primaryKey').value:el('foreignKey').value};
+ }
+ if(mode==='mn'){
+  if(!el('bridgeEntity').value||!el('bridgeLeftFk').value||!el('bridgeRightFk').value)return fail('请选择中间实体和两端连接字段。','bridgeEntity');
+  if(el('bridgeLeftFk').value===el('bridgeRightFk').value)return fail('两端连接字段不能相同。','bridgeRightFk');
+  structural={kind:'mn',bridge_entity:el('bridgeEntity').value,bridge_label:bridgeMeta[el('bridgeEntity').value].label,left_fk:el('bridgeLeftFk').value,right_fk:el('bridgeRightFk').value,bridge_props:[]};
+ }
+ if(mode==='mn_dataset'){
+  if(!el('datasetFile').files[0])return fail('请选择映射数据集。','datasetFile');
+  if(!el('datasetLeftColumn').value.trim()||!el('datasetRightColumn').value.trim())return fail('请填写两端 ID 列。','datasetLeftColumn');
+  if(el('datasetLeftColumn').value.trim()===el('datasetRightColumn').value.trim())return fail('两端 ID 列不能相同。','datasetRightColumn');
+  structural={kind:'mn_dataset',dataset_name:el('datasetFile').files[0].name,left_col:el('datasetLeftColumn').value.trim(),right_col:el('datasetRightColumn').value.trim()};
+ }
+ const properties=[];
+ for(const row of el('propsList').children){const inputs=row.querySelectorAll('input'),key=inputs[0].value.trim(),propLabel=inputs[1].value.trim();if(!/^[a-zA-Z][a-zA-Z0-9_]*$/.test(key)||!propLabel){el('relationProperties').open=true;return fail('请补全属性名和中文名。');}if(properties.some(p=>p.name===key))return fail('属性名不能重复。');properties.push({name:key,label:propLabel,type:row.querySelector('select').value,values:inputs[2].value.trim()});}
+ const draft={id:'relation-draft-'+crypto.randomUUID(),domain:el('relationDomain').value,type,label,description:el('relationDescription').value.trim(),source,sourceLabel:entityMeta[source].label,target,targetLabel:entityMeta[target].label,timeline:el('timeline').checked,mode:'declared',cardinality:card,structural,properties,instances:[],instance_count:0,state:'draft',scope:CognitiveWorkspace.scope,created_at:new Date().toISOString()};
+ const key='cognitive-kos-relation-drafts-v1';let previous,drafts;
+ try{previous=localStorage.getItem(key);drafts=JSON.parse(previous||'[]');if(!Array.isArray(drafts))throw new Error();localStorage.setItem(key,JSON.stringify([draft,...drafts]));}catch(_){return fail('浏览器未能保存草稿，请保留当前表单。');}
+ if(!CognitiveWorkspace.recordDraft('relation:'+draft.id,'关系契约','Relation',draft)){try{previous===null?localStorage.removeItem(key):localStorage.setItem(key,previous)}catch(_){}return false;}
+ saving=true;el('createButton').disabled=true;
+ location.href=CognitiveWorkspace.url('business-map-relation.html?fixture=government-kos-relation-catalog&draft_id='+encodeURIComponent(draft.id));return true;
+}
+el('relationForm').onsubmit=event=>{event.preventDefault();createRelationDraft();};
+el('cancelCreate').onclick=()=>{location.href=CognitiveWorkspace.url('business-map-relation.html',{demo:true});};
+el('leftEntity').onchange=el('rightEntity').onchange=el('cardinality').onchange=updateConnection;
+el('relationType').oninput=()=>{typeEdited=true;};el('relationLabel').oninput=()=>{labelEdited=true;el('connectionPreview').textContent=el('relationLabel').value;};
+el('mappingSource').onchange=()=>updateMapping(true);
+el('bridgeEntity').onchange=()=>{const entity=el('bridgeEntity').value,items=[['','选择连接字段'],...(bridgeMeta[entity]?.fields||[]).map(key=>[entity+'.'+key,entity+'.'+key])];fillOptions(el('bridgeLeftFk'),items);fillOptions(el('bridgeRightFk'),items);};
+el('addProperty').onclick=()=>{const row=document.createElement('div');row.className='prop-row';row.innerHTML='<input aria-label="属性名" placeholder="属性名"><input aria-label="属性中文名" placeholder="中文名"><select aria-label="属性类型"><option>string</option><option>number</option><option>boolean</option></select><input class="prop-enum" aria-label="枚举值" placeholder="枚举值，可选"><button type="button" class="remove-property" aria-label="删除属性">×</button>';row.querySelector('button').onclick=()=>{row.remove();el('propertyCount').textContent=el('propsList').children.length+' 个属性';};el('propsList').append(row);el('propertyCount').textContent=el('propsList').children.length+' 个属性';row.querySelector('input').focus();};
+const initialSource=new URLSearchParams(location.search).get('sourceEntity');if(entityMeta[initialSource])el('leftEntity').value=initialSource;updateConnection();
+
+</script><script src="ux-authenticity-guard.js"></script></body></html>

@@ -1,0 +1,10 @@
+{"citation": "2026-06-03-未来洞察归档分析.md:1-6", "evidence_chunk": "2026-06-03-future-insights-archive-analysis#L1", "relation": "PRODUCES", "source": "AI 工作台", "target": "行业包"}
+{"citation": "2026-06-03-未来洞察归档分析.md:211-236", "evidence_chunk": "2026-06-03-future-insights-archive-analysis#L211", "relation": "DRIVES", "source": "行业包", "target": "认知世界"}
+{"citation": "2026-06-03-未来洞察归档分析.md:79-115", "evidence_chunk": "2026-06-03-future-insights-archive-analysis#L79", "relation": "DEPLOYS_TO", "source": "行业包", "target": "知识图谱"}
+{"citation": "2026-06-03-未来洞察归档分析.md:7-32", "evidence_chunk": "2026-06-03-future-insights-archive-analysis#L7", "relation": "DEFINES", "source": "元模型", "target": "行业包"}
+{"citation": "2026-05-30-上下文湖对标收获当前架构.md:70-79", "evidence_chunk": "2026-05-30-context-lake-vs-harvest#L70", "relation": "CONTAINS", "source": "本体", "target": "事理"}
+{"citation": "2026-06-03-未来洞察归档分析.md:79-115", "evidence_chunk": "2026-06-03-future-insights-archive-analysis#L79", "relation": "TRIGGERS", "source": "事理", "target": "能力"}
+{"citation": "2026-06-09-二代工作空间元模型体系洞察.md:45-59", "evidence_chunk": "2026-06-09-workspace-metamodel-insight#L45", "relation": "SUPPORTS", "source": "证据", "target": "事理"}
+{"citation": null, "evidence_chunk": null, "relation": "GOVERNS", "source": "数据形态", "target": "RAG"}
+{"citation": "2026-06-03-未来洞察归档分析.md:239-257", "evidence_chunk": "2026-06-03-future-insights-archive-analysis#L239", "relation": "INSPIRES", "source": "Palantir", "target": "AI 工作台"}
+{"citation": "2026-06-03-未来洞察归档分析.md:1-6", "evidence_chunk": "2026-06-03-future-insights-archive-analysis#L1", "relation": "INSPIRES", "source": "Context Lake", "target": "数据形态"}

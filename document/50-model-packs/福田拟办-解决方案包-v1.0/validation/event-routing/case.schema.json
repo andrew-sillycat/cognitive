@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "event-routing-case/1.0",
+  "title": "Event Routing Validation Case",
+  "type": "object",
+  "required": ["schema_version", "case_id", "source", "input", "expected", "assets", "quality", "split"],
+  "properties": {
+    "schema_version": { "const": "event-routing-case/1.0" },
+    "case_id": { "type": "string", "minLength": 1 },
+    "source": {
+      "type": "object",
+      "required": ["dataset", "bundle_id"],
+      "properties": {
+        "dataset": { "type": "string" },
+        "bundle_id": { "type": "string" },
+        "source_event_id": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "input": {
+      "type": "object",
+      "required": ["evidence_asset_ids"],
+      "properties": {
+        "sender": { "type": ["string", "null"] },
+        "title": { "type": ["string", "null"] },
+        "urgency": { "type": ["string", "null"] },
+        "document_type": { "type": ["string", "null"] },
+        "received_at": { "type": ["string", "null"] },
+        "body": { "type": ["string", "null"] },
+        "evidence_asset_ids": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+      },
+      "additionalProperties": true
+    },
+    "expected": {
+      "type": "object",
+      "required": ["drafting_opinion", "gold_source_asset_id"],
+      "properties": {
+        "task_type": { "type": ["string", "null"] },
+        "drafting_opinion": { "type": ["string", "null"] },
+        "primary_department": { "type": ["string", "null"] },
+        "co_departments": { "type": "array", "items": { "type": "string" } },
+        "assignees": { "type": "array", "items": { "type": "string" } },
+        "approvers": { "type": "array", "items": { "type": "string" } },
+        "handling_deadline": { "type": ["string", "null"] },
+        "route_steps": { "type": "array", "items": { "$ref": "#/$defs/routeStep" } },
+        "gold_source_asset_id": { "type": "string" },
+        "evidence_anchors": { "type": "array", "items": { "$ref": "#/$defs/evidenceAnchor" } },
+        "full_form_text": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "assets": { "type": "array", "items": { "$ref": "#/$defs/asset" }, "minItems": 1 },
+    "quality": {
+      "type": "object",
+      "required": ["gold_status", "issues"],
+      "properties": {
+        "gold_status": { "enum": ["raw", "silver", "gold", "disputed", "adjudicated", "needs_review"] },
+        "reviewer_ids": { "type": "array", "items": { "type": "string" } },
+        "issues": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "split": { "enum": ["test", "validation", "holdout", null] }
+  },
+  "$defs": {
+    "asset": {
+      "type": "object",
+      "required": ["asset_id", "name", "relative_path", "media_type", "role", "duplicate_of"],
+      "properties": {
+        "asset_id": { "type": "string", "pattern": "^sha256:" },
+        "name": { "type": "string" },
+        "relative_path": { "type": "string" },
+        "media_type": { "type": "string" },
+        "role": { "enum": ["input_evidence", "input_document", "attachment", "gold_form", "route_history", "cc_history", "transfer_record"] },
+        "duplicate_of": { "type": ["string", "null"] }
+      }
+    },
+    "routeStep": {
+      "type": "object",
+      "required": ["sequence", "actor", "action"],
+      "properties": {
+        "sequence": { "type": "integer", "minimum": 1 },
+        "actor": { "type": "string" },
+        "department": { "type": ["string", "null"] },
+        "action": { "type": "string" },
+        "opinion": { "type": ["string", "null"] },
+        "acted_at": { "type": ["string", "null"] }
+      }
+    },
+    "evidenceAnchor": {
+      "type": "object",
+      "required": ["field", "asset_id", "quote"],
+      "properties": {
+        "field": { "type": "string" },
+        "asset_id": { "type": "string" },
+        "page": { "type": ["integer", "null"] },
+        "quote": { "type": "string" }
+      }
+    }
+  }
+}

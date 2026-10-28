@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Cognitive 五层工程架构 · 目标设计",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "viewBox": [
+      1390,
+      670
+    ]
+  },
+  "components": [
+    {
+      "id": "design",
+      "type": "frontend",
+      "label": "⑤a 设计入口 · FDE",
+      "sublabel": "项目材料 · 候选 · Diff · 评审 · 发布",
+      "pos": [
+        360,
+        20
+      ],
+      "size": [
+        440,
+        80
+      ]
+    },
+    {
+      "id": "compute",
+      "type": "backend",
+      "label": "④ 能力层 · AIP",
+      "sublabel": "查询 / 召回 · Logic / Function · 推理 · 动作提案",
+      "pos": [
+        360,
+        155
+      ],
+      "size": [
+        440,
+        80
+      ]
+    },
+    {
+      "id": "ontology",
+      "type": "database",
+      "label": "③ 本体层 · Foundry + ontology",
+      "sublabel": "定义发布 · 事实准入 · 溯源 · 时态 · 派生投影",
+      "pos": [
+        360,
+        290
+      ],
+      "size": [
+        440,
+        80
+      ]
+    },
+    {
+      "id": "ingest",
+      "type": "backend",
+      "label": "② 接入层",
+      "sublabel": "采集 · 映射 · 文档 / OCR · 候选交接",
+      "pos": [
+        360,
+        425
+      ],
+      "size": [
+        440,
+        80
+      ]
+    },
+    {
+      "id": "source",
+      "type": "external",
+      "label": "① 外部系统",
+      "sublabel": "CRM · ERP · 核心系统 · 文档 · 影像 · API",
+      "pos": [
+        360,
+        560
+      ],
+      "size": [
+        440,
+        80
+      ]
+    },
+    {
+      "id": "harness",
+      "type": "external",
+      "label": "⑤b 运行入口 · Harness",
+      "sublabel": "固定 Release · 动作执行 · 回执补传",
+      "pos": [
+        1020,
+        20
+      ],
+      "size": [
+        360,
+        80
+      ]
+    },
+    {
+      "id": "guard",
+      "type": "security",
+      "label": "执行前授权与 Guard",
+      "sublabel": "主体 / 对象 / 参数 / 时效 / 幂等",
+      "pos": [
+        1020,
+        290
+      ],
+      "size": [
+        360,
+        80
+      ]
+    },
+    {
+      "id": "security",
+      "type": "security",
+      "label": "横切治理与安全",
+      "sublabel": "租户 · 项目 · 权限 · 凭证 · 审计",
+      "pos": [
+        20,
+        290
+      ],
+      "size": [
+        280,
+        80
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "source",
+      "to": "ingest",
+      "label": "读取"
+    },
+    {
+      "from": "ingest",
+      "to": "ontology",
+      "label": "候选与证据"
+    },
+    {
+      "from": "ontology",
+      "to": "compute",
+      "label": "发布快照"
+    },
+    {
+      "from": "design",
+      "to": "compute",
+      "label": "查询与评测",
+      "labelAt": [
+        580,
+        127
+      ]
+    },
+    {
+      "from": "compute",
+      "to": "harness",
+      "label": "动作提案"
+    },
+    {
+      "from": "harness",
+      "to": "guard",
+      "label": "执行请求",
+      "labelAt": [
+        1200,
+        195
+      ]
+    },
+    {
+      "from": "guard",
+      "to": "source",
+      "label": "授权后写入"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "设计与发布",
+      "items": [
+        "ChangeSet → 校验 → 评审 → 不可变 Release",
+        "项目固定依赖版本，模拟不触发生产写入"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "事实与反馈",
+      "items": [
+        "执行回执 → 本体事实准入接口",
+        "原始记录持久保存，投影可重建"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "隔离与授权",
+      "items": [
+        "所有层检查租户、项目和数据范围",
+        "目标设计，尚未整体验收"
+      ]
+    }
+  ]
+}

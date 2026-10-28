@@ -1,0 +1,70 @@
+[
+  {
+    "from": "/Users/andredw/workspace/cognitive/cognitive-backend",
+    "to": "/Users/andredw/workspace/cognitive/backend"
+  },
+  {
+    "from": "/Users/andredw/workspace/cognitive/cognitive-ontology",
+    "to": "/Users/andredw/workspace/cognitive/ontology"
+  },
+  {
+    "from": "/Users/andredw/workspace/cognitive/backend/model_packs",
+    "to": "/Users/andredw/workspace/cognitive/model_packs"
+  },
+  {
+    "from": "/Users/andredw/workspace/cognitive/backend/Dockerfile",
+    "to": "/Users/andredw/workspace/cognitive-old/migration-2026-09-21/backend/Dockerfile"
+  },
+  {
+    "from": "/Users/andredw/workspace/cognitive/backend/cognitive-server",
+    "to": "/Users/andredw/workspace/cognitive-old/migration-2026-09-21/backend/cognitive-server"
+  },
+  {
+    "from": "/Users/andredw/workspace/cognitive/backend/bin",
+    "to": "/Users/andredw/workspace/cognitive-old/migration-2026-09-21/backend/bin"
+  },
+  {
+    "from": "/Users/andredw/workspace/cognitive/backend/engine-verify",
+    "to": "/Users/andredw/workspace/cognitive-old/migration-2026-09-21/backend/engine-verify"
+  },
+  {
+    "from": "/Users/andredw/workspace/cognitive/backend/harvest-cli",
+    "to": "/Users/andredw/workspace/cognitive-old/migration-2026-09-21/backend/harvest-cli"
+  },
+  {
+    "from": "/Users/andredw/workspace/cognitive/backend/harvest-e2e",
+    "to": "/Users/andredw/workspace/cognitive-old/migration-2026-09-21/backend/harvest-e2e"
+  },
+  {
+    "from": "/Users/andredw/workspace/cognitive/backend/harvest-trace",
+    "to": "/Users/andredw/workspace/cognitive-old/migration-2026-09-21/backend/harvest-trace"
+  },
+  {
+    "from": "/Users/andredw/workspace/cognitive/backend/intent-test",
+    "to": "/Users/andredw/workspace/cognitive-old/migration-2026-09-21/backend/intent-test"
+  },
+  {
+    "from": "/Users/andredw/workspace/cognitive/backend/review-server",
+    "to": "/Users/andredw/workspace/cognitive-old/migration-2026-09-21/backend/review-server"
+  },
+  {
+    "from": "/Users/andredw/workspace/cognitive/backend/schema-plan-demo",
+    "to": "/Users/andredw/workspace/cognitive-old/migration-2026-09-21/backend/schema-plan-demo"
+  },
+  {
+    "from": "/Users/andredw/workspace/cognitive/backend/schema-plan-web",
+    "to": "/Users/andredw/workspace/cognitive-old/migration-2026-09-21/backend/schema-plan-web"
+  },
+  {
+    "from": "/Users/andredw/workspace/cognitive/backend/sync-ducha",
+    "to": "/Users/andredw/workspace/cognitive-old/migration-2026-09-21/backend/sync-ducha"
+  },
+  {
+    "from": "/Users/andredw/workspace/cognitive/backend/.gocache",
+    "to": "/Users/andredw/workspace/cognitive-old/migration-2026-09-21/backend/.gocache"
+  },
+  {
+    "from": "/Users/andredw/workspace/cognitive/ontology/ontology-viewer",
+    "to": "/Users/andredw/workspace/cognitive-old/migration-2026-09-21/ontology/ontology-viewer"
+  }
+]

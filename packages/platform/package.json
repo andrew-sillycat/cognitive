@@ -1,0 +1,27 @@
+{
+  "name": "@dintal/platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Platform abstraction layer for Web/Capacitor/Electron",
+  "main": "src/index.ts",
+  "scripts": {
+    "build": "tsc --build",
+    "rebuild": "rm -rf dist *.tsbuildinfo && tsc --build",
+    "type-check": "tsc --noEmit",
+    "clean": "rm -rf dist *.tsbuildinfo"
+  },
+  "dependencies": {
+    "@capacitor/core": "^8.0.0",
+    "@capacitor/filesystem": "^8.0.0",
+    "@capacitor/preferences": "^8.0.0",
+    "@capacitor/share": "^8.0.0",
+    "@dintal/common": "workspace:*",
+    "axios": "^1.7.9",
+    "file-saver": "^2.0.5",
+    "localforage": "^1.10.0"
+  },
+  "devDependencies": {
+    "@types/file-saver": "^2.0.7",
+    "typescript": "^5.7.2"
+  }
+}

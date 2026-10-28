@@ -1,0 +1,130 @@
+write_admission_samples:
+  - id: sample-valid-sales-activity
+    name: 合法销售规范动作候选
+    description: |
+      验证 SalesActivity 必填字段完整、must 动作包含纠偏条件和语音播报时，可以通过写入准入校验。
+    candidate:
+      candidate_id: c-sales-activity-valid-001
+      entity_type: SalesActivity
+      entity_type_contract_version: "01.001"
+      props:
+        metric_code: B1
+        name: 邀请客户上车体验
+        sequence: 101
+        action_text: 引导客户进车内体验，亲眼看、亲手摸、亲自操作。
+        is_must: true
+        reference_script: 您可以坐进去体验一下，感受一下腿部空间和头部空间。
+        correction_condition: 开始讲车超过5分钟，未出现坐进去、上车、进车里感受等动作邀请词汇。
+        voice_prompt: 邀请客户上车体验。
+    expected:
+      admitted: true
+      routing:
+        next: trust_gate
+        owner: fact_ingestion
+      violations: []
+
+  - id: sample-invalid-sales-activity-sequence
+    name: 销售动作序号非法候选
+    description: |
+      验证 SalesActivity.sequence 必须为正数的不变式。
+    candidate:
+      candidate_id: c-sales-activity-invalid-seq-001
+      entity_type: SalesActivity
+      entity_type_contract_version: "01.001"
+      props:
+        metric_code: B1
+        name: 错误销售动作
+        sequence: 0
+        action_text: 错误动作。
+        is_must: true
+        correction_condition: 测试条件。
+        voice_prompt: 测试提醒。
+    expected:
+      admitted: false
+      violations:
+        - rule: 销售动作序号必须为正数
+          field: sequence
+          reason: invariant_failed
+          severity: error
+      routing:
+        next: reject_or_review
+        owner: fact_ingestion
+        action_ref: ACT-SALES-BLOCK-WITH-REASON
+
+  - id: sample-must-action-missing-correction
+    name: 必做动作缺少纠偏条件候选
+    description: |
+      验证 must 销售动作缺少 correction_condition 时，应进入审核确认。
+    candidate:
+      candidate_id: c-sales-activity-missing-correction-001
+      entity_type: SalesActivity
+      entity_type_contract_version: "01.001"
+      props:
+        metric_code: D1
+        name: 主动留资
+        sequence: 102
+        action_text: 询问客户手机号。
+        is_must: true
+        reference_script: 可以留下联系方式吗？
+        voice_prompt: 请争取留下电话。
+    expected:
+      admitted: false
+      violations:
+        - rule_id: RULE-SALES-MUST-ACTION-HAS-CORRECTION
+          field: correction_condition
+          reason: missing_required_correction_condition
+          severity: warning
+      routing:
+        next: needs_review
+        owner: fact_ingestion
+        action_ref: ACT-SALES-REQUIRE-REVIEW
+
+  - id: sample-invalid-voice-prompt-length
+    name: 语音播报过长候选
+    description: |
+      验证现场语音播报必须简短，超过长度限制时阻断写入。
+    candidate:
+      candidate_id: c-sales-voice-prompt-long-001
+      entity_type: SalesActivity
+      entity_type_contract_version: "01.001"
+      props:
+        metric_code: E1
+        name: 试驾前路线说明
+        sequence: 103
+        action_text: 介绍试驾路线。
+        is_must: true
+        correction_condition: 准备试驾后未提及路线。
+        voice_prompt: 请现在立刻完整详细地向客户说明试驾路线和所有安全注意事项。
+    expected:
+      admitted: false
+      violations:
+        - rule_id: RULE-SALES-VOICE-PROMPT-LENGTH
+          field: voice_prompt
+          reason: max_length_exceeded
+          severity: error
+      routing:
+        next: reject
+        owner: fact_ingestion
+        action_ref: ACT-SALES-BLOCK-WITH-REASON
+
+  - id: sample-unknown-sales-relation-type
+    name: 未定义销售关系类型候选
+    description: |
+      验证关系写入必须命中 ontology/relations.yaml 中定义的 RelationDef。
+    candidate:
+      candidate_id: c-sales-unknown-relation-001
+      relation_type: sells_to_customer
+      source: sc-role-sales
+      target: sc-role-customer
+      props:
+        scenario: 门店接待
+    expected:
+      admitted: false
+      violations:
+        - field: relation_type
+          reason: unknown_relation_type
+          severity: error
+      routing:
+        next: reject
+        owner: fact_ingestion
+        action_ref: ACT-SALES-BLOCK-WITH-REASON

@@ -1,0 +1,1713 @@
+---
+seed_entities:
+- id: sc-pg-01
+  entity_type: SalesProcessGroup
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    code: PG-CAR-SALES
+    name: 汽车门店销售流程组
+    channel: store
+    sort_order: 1
+- id: sc-p-01
+  entity_type: SalesProcess
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    code: P-CAR-SALES-SOP
+    name: 汽车门店销售接待与试驾转化流程
+    version: v0.1
+    process_type: sales
+    trigger: 客户进店、电话邀约到店或自然到访
+    status: active
+- id: sc-role-sales
+  entity_type: SalesRole
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    name: 销售顾问
+    role_type: executor
+    role_scope: internal
+    domain: 汽车销售
+- id: sc-role-customer
+  entity_type: SalesRole
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    name: 客户
+    role_type: customer
+    role_scope: external
+    domain: 汽车销售
+- id: sc-role-supervisor
+  entity_type: SalesRole
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    name: 销售主管
+    role_type: reviewer
+    role_scope: internal
+    domain: 汽车销售
+- id: sc-role-testdrive
+  entity_type: SalesRole
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    name: 试驾专员
+    role_type: executor
+    role_scope: internal
+    domain: 汽车销售
+- id: sc-app-crm
+  entity_type: SalesApplication
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    name: 门店 CRM
+    app_type: crm
+    owner: 销售运营
+    vendor: 示例供应商
+    version: v0.1
+- id: sc-app-wecom
+  entity_type: SalesApplication
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    name: 企业微信
+    app_type: wecom
+    owner: 销售运营
+    vendor: 示例供应商
+    version: v0.1
+- id: sc-app-mg
+  entity_type: SalesApplication
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    name: 车辆手机 App
+    app_type: vehicle_app
+    owner: 销售运营
+    vendor: 示例供应商
+    version: v0.1
+- id: sc-app-voice
+  entity_type: SalesApplication
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    name: 销售语音纠偏系统
+    app_type: voice_assistant
+    owner: 销售运营
+    vendor: 示例供应商
+    version: v0.1
+- id: sc-tool-route
+  entity_type: SalesTool
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    name: 试驾路线模板
+    tool_type: template
+- id: sc-tool-qr
+  entity_type: SalesTool
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    name: 试驾协议二维码
+    tool_type: qr_code
+- id: sc-tool-mobile
+  entity_type: SalesTool
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    name: 手机近场移车演示
+    tool_type: mobile_app
+- id: sc-tool-audio
+  entity_type: SalesTool
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    name: 语音播报设备
+    tool_type: audio_device
+- id: sc-bi-appointment
+  entity_type: SalesBusinessItem
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    code: BI-APPOINTMENT
+    name: 预约信息
+    bi_type: record
+    bi_category: 预约
+    status_flow:
+    - created
+    - confirmed
+    - reviewed
+    - archived
+- id: sc-bi-intent-car
+  entity_type: SalesBusinessItem
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    code: BI-INTENT-CAR
+    name: 意向车型
+    bi_type: preference
+    bi_category: 客户需求
+    status_flow:
+    - created
+    - confirmed
+    - reviewed
+    - archived
+- id: sc-bi-contact
+  entity_type: SalesBusinessItem
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    code: BI-CUSTOMER-CONTACT
+    name: 客户联系方式
+    bi_type: contact
+    bi_category: 留资
+    status_flow:
+    - created
+    - confirmed
+    - reviewed
+    - archived
+- id: sc-bi-testdrive-agreement
+  entity_type: SalesBusinessItem
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    code: BI-TESTDRIVE-AGREEMENT
+    name: 试驾协议
+    bi_type: consent
+    bi_category: 试驾
+    status_flow:
+    - created
+    - confirmed
+    - reviewed
+    - archived
+- id: sc-bi-testdrive-feedback
+  entity_type: SalesBusinessItem
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    code: BI-TESTDRIVE-FEEDBACK
+    name: 试驾反馈
+    bi_type: feedback
+    bi_category: 试驾
+    status_flow:
+    - created
+    - confirmed
+    - reviewed
+    - archived
+- id: sc-bi-speech-transcript
+  entity_type: SalesBusinessItem
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    code: BI-SPEECH-TRANSCRIPT
+    name: 销售录音转写
+    bi_type: record
+    bi_category: 语音证据
+    status_flow:
+    - created
+    - confirmed
+    - reviewed
+    - archived
+- id: sc-df-phone
+  entity_type: SalesDataField
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    name: 手机号
+    data_type: string
+    belong_to: BI-CUSTOMER-CONTACT
+    is_required: true
+    extraction_hint: 从客户留资话术中抽取手机号或联系方式
+- id: sc-df-wechat
+  entity_type: SalesDataField
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    name: 微信
+    data_type: string
+    belong_to: BI-CUSTOMER-CONTACT
+    is_required: false
+    extraction_hint: 识别添加微信、扫码等表达
+- id: sc-df-car-model
+  entity_type: SalesDataField
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    name: 意向车型
+    data_type: string
+    belong_to: BI-INTENT-CAR
+    is_required: true
+    extraction_hint: 识别客户想看的车型
+- id: sc-df-route
+  entity_type: SalesDataField
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    name: 试驾路线
+    data_type: string
+    belong_to: BI-TESTDRIVE-AGREEMENT
+    is_required: false
+    extraction_hint: 识别路线、路况、大概多久
+- id: sc-df-feedback
+  entity_type: SalesDataField
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    name: 客户试驾感受
+    data_type: text
+    belong_to: BI-TESTDRIVE-FEEDBACK
+    is_required: false
+    extraction_hint: 识别感觉怎么样、动力响应、智能驾驶反馈
+- id: sc-df-transcript
+  entity_type: SalesDataField
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    name: 转写文本
+    data_type: text
+    belong_to: BI-SPEECH-TRANSCRIPT
+    is_required: true
+    extraction_hint: 录音转写全文
+- id: sc-stage-01
+  entity_type: SalesStage
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    process_code: P-CAR-SALES-SOP
+    code: ST-01
+    name: 未分组
+    weight_percent: 
+    sequence: 1
+- id: sc-stage-02
+  entity_type: SalesStage
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    process_code: P-CAR-SALES-SOP
+    code: ST-02
+    name: 需求分析
+    weight_percent: 20.0
+    sequence: 2
+- id: sc-stage-03
+  entity_type: SalesStage
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    process_code: P-CAR-SALES-SOP
+    code: ST-03
+    name: 留资开口
+    weight_percent: 5.0
+    sequence: 3
+- id: sc-stage-04
+  entity_type: SalesStage
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    process_code: P-CAR-SALES-SOP
+    code: ST-04
+    name: 试乘试驾前
+    weight_percent: 15.0
+    sequence: 4
+- id: sc-stage-05
+  entity_type: SalesStage
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    process_code: P-CAR-SALES-SOP
+    code: ST-05
+    name: 试乘试驾后
+    weight_percent: 15.0
+    sequence: 5
+- id: sc-metric-a2
+  entity_type: SalesSOPMetric
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    code: A2
+    name: 进店初步接触
+    stage_code: 未分组
+    is_required: true
+    sequence: 1
+- id: sc-act-01
+  entity_type: SalesActivity
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    metric_code: A2
+    name: 主站上前迎接
+    sequence: 1
+    action_text: 主站上前迎接，询问客户是否预约了试驾/是否有被电话邀约过；递上瓶装水；
+    is_must: true
+    reference_script: 先生/女士，您好！需要为您介绍一下吗？之前有销售跟您联系过吗？您记得联系您的销售姓名吗？
+    correction_condition: 识别到开场白（“你好/欢迎”）后，双方对话超过 4个轮次 或录音时长过 1分钟，转写文本中未提取到“预约/专属销售/联系”等探寻意图。
+    voice_prompt: 请确认有无预约。
+    remark: ''
+- id: sc-rule-01
+  entity_type: SpeechCorrectionRule
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    code: RULE-SALES-SOP-01
+    name: 主站上前迎接纠偏规则
+    rule_type: must_action
+    content: 识别到开场白（“你好/欢迎”）后，双方对话超过 4个轮次 或录音时长过 1分钟，转写文本中未提取到“预约/专属销售/联系”等探寻意图。
+    condition_expr: 识别到开场白（“你好/欢迎”）后，双方对话超过 4个轮次 或录音时长过 1分钟，转写文本中未提取到“预约/专属销售/联系”等探寻意图。
+    voice_prompt: 请确认有无预约。
+    priority: 11
+    status: active
+- id: sc-act-02
+  entity_type: SalesActivity
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    metric_code: A2
+    name: 如客户有预约
+    sequence: 2
+    action_text: |-
+      如客户有预约，确认预约的销售的姓名，引导客户入座洽谈桌等待，协助联系店内同事进行接待；
+      如客户无预约，确认意向车型
+    is_must: true
+    reference_script: 我们在售车型为***、***、***，请问您主要想了解哪款车呢？
+    correction_condition: 识别到开场白（“你好/欢迎”）后，对话超过 4个轮次 或 1分钟，转写文本中未提取到“预约/专属销售”或“看哪款车”的探寻意图。
+    voice_prompt: 请确认预约或意向车。
+    remark: ''
+- id: sc-rule-02
+  entity_type: SpeechCorrectionRule
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    code: RULE-SALES-SOP-02
+    name: 如客户有预约纠偏规则
+    rule_type: must_action
+    content: 识别到开场白（“你好/欢迎”）后，对话超过 4个轮次 或 1分钟，转写文本中未提取到“预约/专属销售”或“看哪款车”的探寻意图。
+    condition_expr: 识别到开场白（“你好/欢迎”）后，对话超过 4个轮次 或 1分钟，转写文本中未提取到“预约/专属销售”或“看哪款车”的探寻意图。
+    voice_prompt: 请确认预约或意向车。
+    priority: 12
+    status: active
+- id: sc-metric-b1
+  entity_type: SalesSOPMetric
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    code: B1
+    name: 自我介绍
+    stage_code: 需求分析
+    is_required: true
+    sequence: 2
+- id: sc-act-03
+  entity_type: SalesActivity
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    metric_code: B1
+    name: 销售上前接待
+    sequence: 3
+    action_text: 销售上前接待，并做自我介绍；到车前方做详细介绍；
+    is_must: true
+    reference_script: 先生/女士，您好！我是销售顾问XXX，我来为您介绍，请问您有比较感兴趣的点吗！
+    correction_condition: 导购开始连续输出产品外观或参数相关的词汇，但在之前的录音全文中，未提取到“我是/叫我/销售顾问”等表明身份的话术实体。
+    voice_prompt: 记得自我介绍。
+    remark: ''
+- id: sc-rule-03
+  entity_type: SpeechCorrectionRule
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    code: RULE-SALES-SOP-03
+    name: 销售上前接待纠偏规则
+    rule_type: must_action
+    content: 导购开始连续输出产品外观或参数相关的词汇，但在之前的录音全文中，未提取到“我是/叫我/销售顾问”等表明身份的话术实体。
+    condition_expr: 导购开始连续输出产品外观或参数相关的词汇，但在之前的录音全文中，未提取到“我是/叫我/销售顾问”等表明身份的话术实体。
+    voice_prompt: 记得自我介绍。
+    priority: 13
+    status: active
+- id: sc-act-04
+  entity_type: SalesActivity
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    metric_code: B1
+    name: 引导客户进车内体验
+    sequence: 4
+    action_text: 引导客户进车内体验，“亲眼看”、“亲手摸”、“亲自操作”，帮客户打开车门，客户进入主驾后，销售人员进入车内介绍，若车内没位置，在车外俯身交流，身体不可倚靠在车上。
+    is_must: true
+    reference_script: 您可以坐进去体验一下，感受一下腿部空间和头部空间，也可以摸一摸内饰的材质，看看是不是符合您的喜好。
+    correction_condition: 从开始讲车起，对话持续超过5分钟，且后续语音流中始终未出现“坐进去/上车/进车里感受”等动作邀请词汇。
+    voice_prompt: 邀请客户上车体验。
+    remark: ''
+- id: sc-rule-04
+  entity_type: SpeechCorrectionRule
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    code: RULE-SALES-SOP-04
+    name: 引导客户进车内体验纠偏规则
+    rule_type: must_action
+    content: 从开始讲车起，对话持续超过5分钟，且后续语音流中始终未出现“坐进去/上车/进车里感受”等动作邀请词汇。
+    condition_expr: 从开始讲车起，对话持续超过5分钟，且后续语音流中始终未出现“坐进去/上车/进车里感受”等动作邀请词汇。
+    voice_prompt: 邀请客户上车体验。
+    priority: 14
+    status: active
+- id: sc-act-05
+  entity_type: SalesActivity
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    metric_code: B1
+    name: 询问客户是否了解过***汽车
+    sequence: 5
+    action_text: 询问客户是否了解过***汽车，以及对新能源接受度，了解客户关注点和需求点
+    is_must: true
+    reference_script: 是否了解或体验过其他电车？您可以上车感受/体验一下我们的车机系统和中控的操作。
+    correction_condition: 导购连续输出产品卖点对话超过 2分钟，但系统未检测到“之前开什么车/对比过什么/对电车怎么看”等探寻式问句。
+    voice_prompt: 探寻一下用车经验。
+    remark: ''
+- id: sc-rule-05
+  entity_type: SpeechCorrectionRule
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    code: RULE-SALES-SOP-05
+    name: 询问客户是否了解过***汽车纠偏规则
+    rule_type: must_action
+    content: 导购连续输出产品卖点对话超过 2分钟，但系统未检测到“之前开什么车/对比过什么/对电车怎么看”等探寻式问句。
+    condition_expr: 导购连续输出产品卖点对话超过 2分钟，但系统未检测到“之前开什么车/对比过什么/对电车怎么看”等探寻式问句。
+    voice_prompt: 探寻一下用车经验。
+    priority: 15
+    status: active
+- id: sc-act-06
+  entity_type: SalesActivity
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    metric_code: B1
+    name: 在介绍过程中主动铺垫试驾体验
+    sequence: 6
+    action_text: 在介绍过程中主动铺垫试驾体验，发起排程邀约（优先上排程，如客户强烈要求可作为自然进店客户）
+    is_must: true
+    reference_script: |-
+      您听我讲解和自己开起来感觉还是不一样的，您看XX时候是否有时间亲自来试驾一下？
+      先生/女士，咱们刚才聊天十分愉快，您看是周中方便还是周末方便来试驾体验一下？
+    correction_condition: 客户语音抛出高意向问题（如问动力/底盘/价格）后，导购在接下来的 1个完整对话轮次 内解答完毕，但话语中未夹带“试驾/开起来试试”等词汇。
+    voice_prompt: 顺势铺垫试驾。
+    remark: ''
+- id: sc-rule-06
+  entity_type: SpeechCorrectionRule
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    code: RULE-SALES-SOP-06
+    name: 在介绍过程中主动铺垫试驾体验纠偏规则
+    rule_type: must_action
+    content: 客户语音抛出高意向问题（如问动力/底盘/价格）后，导购在接下来的 1个完整对话轮次 内解答完毕，但话语中未夹带“试驾/开起来试试”等词汇。
+    condition_expr: 客户语音抛出高意向问题（如问动力/底盘/价格）后，导购在接下来的 1个完整对话轮次 内解答完毕，但话语中未夹带“试驾/开起来试试”等词汇。
+    voice_prompt: 顺势铺垫试驾。
+    priority: 16
+    status: active
+- id: sc-metric-c2
+  entity_type: SalesSOPMetric
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    code: C2
+    name: 邀约试驾
+    stage_code: 需求分析
+    is_required: true
+    sequence: 3
+- id: sc-act-07
+  entity_type: SalesActivity
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    metric_code: C2
+    name: 主动邀约客户参加试驾
+    sequence: 7
+    action_text: 主动邀约客户参加试驾，主动询问客户感兴趣的试乘试驾体验项目，识别客户关注重点(若客户未明确表示试驾，则销售顾问应至少两次以上激发客户试乘试驾体验意向)
+    is_must: true
+    reference_script: 先生/女士，光听介绍可能不够直观，这款车在动力和智能配置上的优势，只有亲自开起来才能感受到。您看我们现在就去试驾一下？我带您体验一下它的加速和操控，您也可以自己操作一下智能驾驶功能，感受一下科技带来的便利。
+    correction_condition: 导购在语音中提出结束看车（如“去那边坐坐/算个价格”），但全文未提及试驾；或曾邀约被拒，后续对话中未发起第二次邀约。
+    voice_prompt: 别忘了邀约试驾。
+    remark: C1中已进行过该步骤，只要提及“试驾试乘”则可以算作这两个must项达成
+- id: sc-rule-07
+  entity_type: SpeechCorrectionRule
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    code: RULE-SALES-SOP-07
+    name: 主动邀约客户参加试驾纠偏规则
+    rule_type: must_action
+    content: 导购在语音中提出结束看车（如“去那边坐坐/算个价格”），但全文未提及试驾；或曾邀约被拒，后续对话中未发起第二次邀约。
+    condition_expr: 导购在语音中提出结束看车（如“去那边坐坐/算个价格”），但全文未提及试驾；或曾邀约被拒，后续对话中未发起第二次邀约。
+    voice_prompt: 别忘了邀约试驾。
+    priority: 17
+    status: active
+- id: sc-metric-d1
+  entity_type: SalesSOPMetric
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    code: D1
+    name: 主动留资
+    stage_code: 留资开口
+    is_required: true
+    sequence: 4
+- id: sc-act-08
+  entity_type: SalesActivity
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    metric_code: D1
+    name: 100%留资开口
+    sequence: 8
+    action_text: 100%留资开口，询问客户手机号
+    is_must: true
+    reference_script: 我看到我们的车辆挺感兴趣的，可以留下联系方式/加个微信，方便有信息及咨询。您的电话是13...？
+    correction_condition: 客户在语音中明确表达离开意图（如“先走了/下次来”），导购在回复送客话术（“慢走/再见”）的同一句话中，未提出“留个电话/手机号”。
+    voice_prompt: 请争取留下电话。
+    remark: ''
+- id: sc-rule-08
+  entity_type: SpeechCorrectionRule
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    code: RULE-SALES-SOP-08
+    name: 100%留资开口纠偏规则
+    rule_type: must_action
+    content: 客户在语音中明确表达离开意图（如“先走了/下次来”），导购在回复送客话术（“慢走/再见”）的同一句话中，未提出“留个电话/手机号”。
+    condition_expr: 客户在语音中明确表达离开意图（如“先走了/下次来”），导购在回复送客话术（“慢走/再见”）的同一句话中，未提出“留个电话/手机号”。
+    voice_prompt: 请争取留下电话。
+    priority: 18
+    status: active
+- id: sc-act-09
+  entity_type: SalesActivity
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    metric_code: D1
+    name: 如客户拒绝
+    sequence: 9
+    action_text: 如客户拒绝，可先添加微信，送客户离店
+    is_must: true
+    reference_script: 您刚刚提到的几个问题，我这里有比较详细的介绍和视频，我们可以加个微信，我发给您，您后续有任何问题都可以问我。（打开二维码邀请客户扫码）
+    correction_condition: 导购索要电话，客户明确语音拒绝（如“不用了”），导购在承接回复的话术中（如“好的/没事”），未顺势提及“加个微信”。
+    voice_prompt: 试着加个微信。
+    remark: ''
+- id: sc-rule-09
+  entity_type: SpeechCorrectionRule
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    code: RULE-SALES-SOP-09
+    name: 如客户拒绝纠偏规则
+    rule_type: must_action
+    content: 导购索要电话，客户明确语音拒绝（如“不用了”），导购在承接回复的话术中（如“好的/没事”），未顺势提及“加个微信”。
+    condition_expr: 导购索要电话，客户明确语音拒绝（如“不用了”），导购在承接回复的话术中（如“好的/没事”），未顺势提及“加个微信”。
+    voice_prompt: 试着加个微信。
+    priority: 19
+    status: active
+- id: sc-metric-e1
+  entity_type: SalesSOPMetric
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    code: E1
+    name: 出发前
+    stage_code: 试乘试驾前
+    is_required: true
+    sequence: 5
+- id: sc-act-10
+  entity_type: SalesActivity
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    metric_code: E1
+    name: 试驾路线选择
+    sequence: 10
+    action_text: 试驾路线选择：介绍试驾路线，结合客户需求主动引导客户选择合适的试驾路线；
+    is_must: true
+    reference_script: 我们今天可以走城市快速路+一段高架，大概15分钟左右，您看可以吗？
+    correction_condition: 对话识别到准备去试驾（“去开一圈/去拿钥匙”），但在随后的 1-2分钟过渡对话 中，导购未提及“路线/路况/大概多久”。
+    voice_prompt: 简单说明试驾路线。
+    remark: ''
+- id: sc-rule-10
+  entity_type: SpeechCorrectionRule
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    code: RULE-SALES-SOP-10
+    name: 试驾路线选择纠偏规则
+    rule_type: must_action
+    content: 对话识别到准备去试驾（“去开一圈/去拿钥匙”），但在随后的 1-2分钟过渡对话 中，导购未提及“路线/路况/大概多久”。
+    condition_expr: 对话识别到准备去试驾（“去开一圈/去拿钥匙”），但在随后的 1-2分钟过渡对话 中，导购未提及“路线/路况/大概多久”。
+    voice_prompt: 简单说明试驾路线。
+    priority: 20
+    status: active
+- id: sc-act-11
+  entity_type: SalesActivity
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    metric_code: E1
+    name: 签署协议
+    sequence: 11
+    action_text: 签署协议：确认客户试驾资格，通过企业微信签署试乘/试驾协议；
+    is_must: true
+    reference_script: 为了确保您的试驾安全，需要您签署一下试驾协议，麻烦您用手机扫一下这个二维码，电子协议马上就能签好。
+    correction_condition: 导购发出驾驶起步相关指令（“系好安全带/启动吧”），但在试驾前置的所有录音片段中，未提取到“签协议/扫个码”的记录。
+    voice_prompt: 务必签试驾协议！
+    remark: ''
+- id: sc-rule-11
+  entity_type: SpeechCorrectionRule
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    code: RULE-SALES-SOP-11
+    name: 签署协议纠偏规则
+    rule_type: must_action
+    content: 导购发出驾驶起步相关指令（“系好安全带/启动吧”），但在试驾前置的所有录音片段中，未提取到“签协议/扫个码”的记录。
+    condition_expr: 导购发出驾驶起步相关指令（“系好安全带/启动吧”），但在试驾前置的所有录音片段中，未提取到“签协议/扫个码”的记录。
+    voice_prompt: 务必签试驾协议！
+    priority: 21
+    status: active
+- id: sc-act-12
+  entity_type: SalesActivity
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    metric_code: E1
+    name: 试驾车准备
+    sequence: 12
+    action_text: 试驾车准备：在展厅使用手机演示小布语音一键备车，引导客户至试驾车旁通过MGAPP演示手机近场移车功能将车辆从车位移出，靠近车辆后展示无感进入功能，邀请用户上车并提醒用户先试乘后试驾，帮用户开门演示座椅调节并提醒用户系好安全带。
+    is_must: true
+    reference_script: 您看，靠近车辆时车门会自动解锁，上车后我们先调整好座椅和后视镜，系好安全带，车窗我帮您按一下一键下降。
+    correction_condition: 识别到向外移动的意图（“车在外面/我们出去”）后，随后的 2分钟对话中 未提取到“手机APP/移车/解锁”等演示词汇，且登车前未提取到“安全带”提醒。
+    voice_prompt: 演示手机备车和安全带。
+    remark: ''
+- id: sc-rule-12
+  entity_type: SpeechCorrectionRule
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    code: RULE-SALES-SOP-12
+    name: 试驾车准备纠偏规则
+    rule_type: must_action
+    content: 识别到向外移动的意图（“车在外面/我们出去”）后，随后的 2分钟对话中 未提取到“手机APP/移车/解锁”等演示词汇，且登车前未提取到“安全带”提醒。
+    condition_expr: 识别到向外移动的意图（“车在外面/我们出去”）后，随后的 2分钟对话中 未提取到“手机APP/移车/解锁”等演示词汇，且登车前未提取到“安全带”提醒。
+    voice_prompt: 演示手机备车和安全带。
+    priority: 22
+    status: active
+- id: sc-act-13
+  entity_type: SalesActivity
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    metric_code: E1
+    name: 手车互联
+    sequence: 13
+    action_text: 手车互联：通过车机查看手机微信、通过方向盘控制抖音上一条、下一条，通过车机观看 Bilibili 视频，手机搜索美食饭店（摇一摇导航上车）等。
+    is_must: true
+    reference_script: 您看，手机APP可以随时查看车辆状态和充电进度，还能远程启动空调，夏天提前降温冬天提前预热都很方便。
+    correction_condition: 试乘起步指令发出后的 前2分钟内，导购在介绍车内环境时，未提及“微信/抖音/B站/手机导航/APP”等互联投屏的引导词。
+    voice_prompt: 演示手机互联投屏。
+    remark: |-
+      无法监测项：录音无法准确判断是否打开了bilibili等应用，只能通过是否提及来判定
+      客户同意仅通过语音判定
+- id: sc-rule-13
+  entity_type: SpeechCorrectionRule
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    code: RULE-SALES-SOP-13
+    name: 手车互联纠偏规则
+    rule_type: must_action
+    content: 试乘起步指令发出后的 前2分钟内，导购在介绍车内环境时，未提及“微信/抖音/B站/手机导航/APP”等互联投屏的引导词。
+    condition_expr: 试乘起步指令发出后的 前2分钟内，导购在介绍车内环境时，未提及“微信/抖音/B站/手机导航/APP”等互联投屏的引导词。
+    voice_prompt: 演示手机互联投屏。
+    priority: 23
+    status: active
+- id: sc-act-14
+  entity_type: SalesActivity
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    metric_code: E1
+    name: 客户交接
+    sequence: 14
+    action_text: 客户交接：协助客户坐到驾驶位，调整座椅、方向盘、后视镜，再次提醒安全规范，确认客户准备就绪后，指导客户启动车辆。
+    is_must: true
+    reference_script: 您先调整好座椅和后视镜，方向盘上下前后调到最舒服的位置，确认安全带已系好，我们准备继续试驾。
+    correction_condition: 录音中识别出换人驾驶的沟通（“您来试试/换您开”），随后导购发出起步指令（“挂挡走吧”）前，未在语音中提示“调座椅/后视镜”。
+    voice_prompt: 提醒调座椅后视镜。
+    remark: ''
+- id: sc-rule-14
+  entity_type: SpeechCorrectionRule
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    code: RULE-SALES-SOP-14
+    name: 客户交接纠偏规则
+    rule_type: must_action
+    content: 录音中识别出换人驾驶的沟通（“您来试试/换您开”），随后导购发出起步指令（“挂挡走吧”）前，未在语音中提示“调座椅/后视镜”。
+    condition_expr: 录音中识别出换人驾驶的沟通（“您来试试/换您开”），随后导购发出起步指令（“挂挡走吧”）前，未在语音中提示“调座椅/后视镜”。
+    voice_prompt: 提醒调座椅后视镜。
+    priority: 24
+    status: active
+- id: sc-metric-f3
+  entity_type: SalesSOPMetric
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    code: F3
+    name: 试驾环节
+    stage_code: 试乘试驾前
+    is_required: true
+    sequence: 6
+- id: sc-act-15
+  entity_type: SalesActivity
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    metric_code: F3
+    name: 用车讲解以及动能回收调节
+    sequence: 15
+    action_text: 用车讲解以及动能回收调节：结合用户的实际用车场景需求进行相对应的产品亮点功能介绍，客户场景带入，为客户调节不同的动能回收模式体验。
+    is_must: true
+    reference_script: 刚才您体验了加速和转弯，这款车的底盘调校偏舒适，但过弯支撑性很好。您关注的智能驾驶功能，我给您演示一下自适应巡航和车道保持。
+    correction_condition: 客户接手方向盘开始试驾后的 前3分钟对话内，导购话术未出现“动能回收/拖拽感”等词汇，或未与前期记录的生活场景词产生关联。
+    voice_prompt: 结合场景讲动能回收。
+    remark: ''
+- id: sc-rule-15
+  entity_type: SpeechCorrectionRule
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    code: RULE-SALES-SOP-15
+    name: 用车讲解以及动能回收调节纠偏规则
+    rule_type: must_action
+    content: 客户接手方向盘开始试驾后的 前3分钟对话内，导购话术未出现“动能回收/拖拽感”等词汇，或未与前期记录的生活场景词产生关联。
+    condition_expr: 客户接手方向盘开始试驾后的 前3分钟对话内，导购话术未出现“动能回收/拖拽感”等词汇，或未与前期记录的生活场景词产生关联。
+    voice_prompt: 结合场景讲动能回收。
+    priority: 25
+    status: active
+- id: sc-act-16
+  entity_type: SalesActivity
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    metric_code: F3
+    name: 客户试驾体验
+    sequence: 16
+    action_text: 客户试驾体验：确保安全的前提下邀请用户体验车辆加速性能以及制动性能，邀请用户通过语音助手调节不同的驾驶模式以及相关功能等。
+    is_must: true
+    reference_script: 现在请您亲自感受一下加速性能，轻踩电门就能感受到推背感。您也可以试着用语音助手说‘切换运动模式’，或者调节一下驾驶模式，体验不同模式下的动力响应和底盘变化。
+    correction_condition: 在客户亲自驾驶的整段录音期内，未提取到导购鼓励客户操作的指令（如：“您踩电门感受下/试着喊语音助手”），或出现持续2分钟纯静默。
+    voice_prompt: 引导客户体验加速。
+    remark: ''
+- id: sc-rule-16
+  entity_type: SpeechCorrectionRule
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    code: RULE-SALES-SOP-16
+    name: 客户试驾体验纠偏规则
+    rule_type: must_action
+    content: 在客户亲自驾驶的整段录音期内，未提取到导购鼓励客户操作的指令（如：“您踩电门感受下/试着喊语音助手”），或出现持续2分钟纯静默。
+    condition_expr: 在客户亲自驾驶的整段录音期内，未提取到导购鼓励客户操作的指令（如：“您踩电门感受下/试着喊语音助手”），或出现持续2分钟纯静默。
+    voice_prompt: 引导客户体验加速。
+    priority: 26
+    status: active
+- id: sc-act-17
+  entity_type: SalesActivity
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    metric_code: F3
+    name: 客户反馈收集
+    sequence: 17
+    action_text: 客户反馈收集：试驾过程中，适时询问客户感受，记录客户关注点与疑问，为后续洽谈做准备。
+    is_must: true
+    reference_script: 刚才转弯的时候感觉怎么样？动力响应还满意吗？您对智能驾驶这块还有什么想了解的？
+    correction_condition: 试驾阶段录音出现连续 2分钟的纯静默；或在长达 5分钟 的试驾对话中，导购未主动抛出“感觉怎么样/好开吗”的问句。
+    voice_prompt: 问问客户驾驶感受。
+    remark: ''
+- id: sc-rule-17
+  entity_type: SpeechCorrectionRule
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    code: RULE-SALES-SOP-17
+    name: 客户反馈收集纠偏规则
+    rule_type: must_action
+    content: 试驾阶段录音出现连续 2分钟的纯静默；或在长达 5分钟 的试驾对话中，导购未主动抛出“感觉怎么样/好开吗”的问句。
+    condition_expr: 试驾阶段录音出现连续 2分钟的纯静默；或在长达 5分钟 的试驾对话中，导购未主动抛出“感觉怎么样/好开吗”的问句。
+    voice_prompt: 问问客户驾驶感受。
+    priority: 27
+    status: active
+- id: sc-metric-g1
+  entity_type: SalesSOPMetric
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    code: G1
+    name: 返回门店
+    stage_code: 试乘试驾后
+    is_required: true
+    sequence: 7
+- id: sc-act-18
+  entity_type: SalesActivity
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    metric_code: G1
+    name: 全场景自动泊车（如有辅助驾驶版本）
+    sequence: 18
+    action_text: 全场景自动泊车（如有辅助驾驶版本）：到达门店前停车位，邀请用户体验智能泊车以及离车泊入功能。
+    is_must: true
+    reference_script: 到达门店前停车位了，我邀请您体验一下智能泊车功能。您只需在中控屏选择泊车模式，车辆会自动识别车位并精准泊入，离车泊入也非常方便，您在车外也能通过手机查看进度，非常省心。
+    correction_condition: 试驾录音临近尾声，识别到“快到店了/准备停车/回来了”等返程边界意图后，未提取到“体验一下自动泊车”的邀约话术。
+    voice_prompt: 邀请体验自动泊车。
+    remark: ''
+- id: sc-rule-18
+  entity_type: SpeechCorrectionRule
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    code: RULE-SALES-SOP-18
+    name: 全场景自动泊车（如有辅助驾驶版本）纠偏规则
+    rule_type: must_action
+    content: 试驾录音临近尾声，识别到“快到店了/准备停车/回来了”等返程边界意图后，未提取到“体验一下自动泊车”的邀约话术。
+    condition_expr: 试驾录音临近尾声，识别到“快到店了/准备停车/回来了”等返程边界意图后，未提取到“体验一下自动泊车”的邀约话术。
+    voice_prompt: 邀请体验自动泊车。
+    priority: 28
+    status: active
+- id: sc-act-19
+  entity_type: SalesActivity
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    metric_code: G1
+    name: 功能回顾
+    sequence: 19
+    action_text: 功能回顾：停车后，简要回顾客户关注的功能，解答剩余疑问。
+    is_must: true
+    reference_script: "“今天您体验了加速、NOA、语音控制，还有什么想再了解的吗？”"
+    correction_condition: 试驾录音出现停车意图（“到了/下车吧”）后，在随后的 2分钟对话 中，导购未主动用语音总结体验亮点或解答疑问。
+    voice_prompt: 快速总结试驾体验。
+    remark: ''
+- id: sc-rule-19
+  entity_type: SpeechCorrectionRule
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    code: RULE-SALES-SOP-19
+    name: 功能回顾纠偏规则
+    rule_type: must_action
+    content: 试驾录音出现停车意图（“到了/下车吧”）后，在随后的 2分钟对话 中，导购未主动用语音总结体验亮点或解答疑问。
+    condition_expr: 试驾录音出现停车意图（“到了/下车吧”）后，在随后的 2分钟对话 中，导购未主动用语音总结体验亮点或解答疑问。
+    voice_prompt: 快速总结试驾体验。
+    priority: 29
+    status: active
+- id: sc-act-20
+  entity_type: SalesActivity
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    metric_code: G1
+    name: 邀请进店
+    sequence: 20
+    action_text: 邀请进店：引导客户进店，提供饮品，根据试驾反馈推荐车型配置，推进后续洽谈。
+    is_must: true
+    reference_script: 今天试驾下来，您对车辆的整体表现感觉如何？我们店内有现车，配置也很丰富，我可以根据您的试驾反馈，为您推荐最适合的配置方案。现在进店喝杯饮品，我们详细聊聊后续的购车方案和优惠政策吧。
+    correction_condition: 试驾结束后的对话中，客户提出离去意图（“那我先回去了”），导购接话时，未在语音中抛出“进店坐坐/算算账/喝口水”的挽留话术。
+    voice_prompt: 务必邀请客户进店。
+    remark: ''
+- id: sc-rule-20
+  entity_type: SpeechCorrectionRule
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    code: RULE-SALES-SOP-20
+    name: 邀请进店纠偏规则
+    rule_type: must_action
+    content: 试驾结束后的对话中，客户提出离去意图（“那我先回去了”），导购接话时，未在语音中抛出“进店坐坐/算算账/喝口水”的挽留话术。
+    condition_expr: 试驾结束后的对话中，客户提出离去意图（“那我先回去了”），导购接话时，未在语音中抛出“进店坐坐/算算账/喝口水”的挽留话术。
+    voice_prompt: 务必邀请客户进店。
+    priority: 30
+    status: active
+- id: sc-event-start
+  entity_type: SalesEvent
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    code: E-CUSTOMER-ARRIVAL
+    name: 客户进店
+    event_type: start
+    trigger_condition: 客户自然到访或预约到店
+- id: sc-event-high-intent
+  entity_type: SalesEvent
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    code: E-HIGH-INTENT-QUESTION
+    name: 客户高意向提问
+    event_type: milestone
+    trigger_condition: 客户询问动力、底盘或价格等高意向问题
+- id: sc-event-leave
+  entity_type: SalesEvent
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    code: E-CUSTOMER-LEAVE-INTENT
+    name: 客户离店意图
+    event_type: correction
+    trigger_condition: 客户表达先走了、下次来等离店意图
+- id: sc-event-drive-start
+  entity_type: SalesEvent
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    code: E-TESTDRIVE-START
+    name: 试驾准备开始
+    event_type: milestone
+    trigger_condition: 客户同意试驾并准备出发
+- id: sc-event-drive-end
+  entity_type: SalesEvent
+  entity_type_contract_version: '01.001'
+  quality_state: approved
+  props:
+    code: E-TESTDRIVE-END
+    name: 试驾返回门店
+    event_type: end
+    trigger_condition: 试驾录音临近尾声或回到门店
+seed_relations:
+- id: r-001
+  relation_type: contains_process
+  source: sc-pg-01
+  target: sc-p-01
+- id: r-002
+  relation_type: composed_of
+  source: sc-bi-contact
+  target: sc-df-phone
+- id: r-003
+  relation_type: composed_of
+  source: sc-bi-contact
+  target: sc-df-wechat
+- id: r-004
+  relation_type: composed_of
+  source: sc-bi-intent-car
+  target: sc-df-car-model
+- id: r-005
+  relation_type: composed_of
+  source: sc-bi-testdrive-agreement
+  target: sc-df-route
+- id: r-006
+  relation_type: composed_of
+  source: sc-bi-testdrive-feedback
+  target: sc-df-feedback
+- id: r-007
+  relation_type: composed_of
+  source: sc-bi-speech-transcript
+  target: sc-df-transcript
+- id: r-008
+  relation_type: hosted_in
+  source: sc-bi-contact
+  target: sc-app-crm
+  props:
+    is_master: true
+- id: r-009
+  relation_type: hosted_in
+  source: sc-bi-testdrive-agreement
+  target: sc-app-wecom
+  props:
+    is_master: true
+- id: r-010
+  relation_type: hosted_in
+  source: sc-bi-speech-transcript
+  target: sc-app-voice
+  props:
+    is_master: true
+- id: r-011
+  relation_type: contains_stage
+  source: sc-p-01
+  target: sc-stage-01
+- id: r-012
+  relation_type: contains_stage
+  source: sc-p-01
+  target: sc-stage-02
+- id: r-013
+  relation_type: next_stage
+  source: sc-stage-01
+  target: sc-stage-02
+  props:
+    condition: 阶段完成
+    flow_type: sequential
+- id: r-014
+  relation_type: contains_stage
+  source: sc-p-01
+  target: sc-stage-03
+- id: r-015
+  relation_type: next_stage
+  source: sc-stage-02
+  target: sc-stage-03
+  props:
+    condition: 阶段完成
+    flow_type: sequential
+- id: r-016
+  relation_type: contains_stage
+  source: sc-p-01
+  target: sc-stage-04
+- id: r-017
+  relation_type: next_stage
+  source: sc-stage-03
+  target: sc-stage-04
+  props:
+    condition: 阶段完成
+    flow_type: sequential
+- id: r-018
+  relation_type: contains_stage
+  source: sc-p-01
+  target: sc-stage-05
+- id: r-019
+  relation_type: next_stage
+  source: sc-stage-04
+  target: sc-stage-05
+  props:
+    condition: 阶段完成
+    flow_type: sequential
+- id: r-020
+  relation_type: contains_metric
+  source: sc-stage-01
+  target: sc-metric-a2
+- id: r-021
+  relation_type: contains_activity
+  source: sc-metric-a2
+  target: sc-act-01
+- id: r-022
+  relation_type: executed_by
+  source: sc-act-01
+  target: sc-role-sales
+  props:
+    role_type: executor
+- id: r-023
+  relation_type: requires_knowledge
+  source: sc-act-01
+  target: sc-rule-01
+- id: r-024
+  relation_type: derived_from
+  source: sc-rule-01
+  target: sc-act-01
+- id: r-025
+  relation_type: contains_activity
+  source: sc-metric-a2
+  target: sc-act-02
+- id: r-026
+  relation_type: executed_by
+  source: sc-act-02
+  target: sc-role-sales
+  props:
+    role_type: executor
+- id: r-027
+  relation_type: next_activity
+  source: sc-act-01
+  target: sc-act-02
+  props:
+    condition: 上一动作完成或场景进入
+    flow_type: sequential
+- id: r-028
+  relation_type: requires_knowledge
+  source: sc-act-02
+  target: sc-rule-02
+- id: r-029
+  relation_type: derived_from
+  source: sc-rule-02
+  target: sc-act-02
+- id: r-030
+  relation_type: contains_metric
+  source: sc-stage-02
+  target: sc-metric-b1
+- id: r-031
+  relation_type: contains_activity
+  source: sc-metric-b1
+  target: sc-act-03
+- id: r-032
+  relation_type: executed_by
+  source: sc-act-03
+  target: sc-role-sales
+  props:
+    role_type: executor
+- id: r-033
+  relation_type: next_activity
+  source: sc-act-02
+  target: sc-act-03
+  props:
+    condition: 上一动作完成或场景进入
+    flow_type: sequential
+- id: r-034
+  relation_type: requires_knowledge
+  source: sc-act-03
+  target: sc-rule-03
+- id: r-035
+  relation_type: derived_from
+  source: sc-rule-03
+  target: sc-act-03
+- id: r-036
+  relation_type: contains_activity
+  source: sc-metric-b1
+  target: sc-act-04
+- id: r-037
+  relation_type: executed_by
+  source: sc-act-04
+  target: sc-role-sales
+  props:
+    role_type: executor
+- id: r-038
+  relation_type: next_activity
+  source: sc-act-03
+  target: sc-act-04
+  props:
+    condition: 上一动作完成或场景进入
+    flow_type: sequential
+- id: r-039
+  relation_type: requires_knowledge
+  source: sc-act-04
+  target: sc-rule-04
+- id: r-040
+  relation_type: derived_from
+  source: sc-rule-04
+  target: sc-act-04
+- id: r-041
+  relation_type: contains_activity
+  source: sc-metric-b1
+  target: sc-act-05
+- id: r-042
+  relation_type: executed_by
+  source: sc-act-05
+  target: sc-role-sales
+  props:
+    role_type: executor
+- id: r-043
+  relation_type: next_activity
+  source: sc-act-04
+  target: sc-act-05
+  props:
+    condition: 上一动作完成或场景进入
+    flow_type: sequential
+- id: r-044
+  relation_type: requires_knowledge
+  source: sc-act-05
+  target: sc-rule-05
+- id: r-045
+  relation_type: derived_from
+  source: sc-rule-05
+  target: sc-act-05
+- id: r-046
+  relation_type: contains_activity
+  source: sc-metric-b1
+  target: sc-act-06
+- id: r-047
+  relation_type: executed_by
+  source: sc-act-06
+  target: sc-role-sales
+  props:
+    role_type: executor
+- id: r-048
+  relation_type: next_activity
+  source: sc-act-05
+  target: sc-act-06
+  props:
+    condition: 上一动作完成或场景进入
+    flow_type: sequential
+- id: r-049
+  relation_type: requires_knowledge
+  source: sc-act-06
+  target: sc-rule-06
+- id: r-050
+  relation_type: derived_from
+  source: sc-rule-06
+  target: sc-act-06
+- id: r-051
+  relation_type: contains_metric
+  source: sc-stage-02
+  target: sc-metric-c2
+- id: r-052
+  relation_type: contains_activity
+  source: sc-metric-c2
+  target: sc-act-07
+- id: r-053
+  relation_type: executed_by
+  source: sc-act-07
+  target: sc-role-sales
+  props:
+    role_type: executor
+- id: r-054
+  relation_type: next_activity
+  source: sc-act-06
+  target: sc-act-07
+  props:
+    condition: 上一动作完成或场景进入
+    flow_type: sequential
+- id: r-055
+  relation_type: requires_knowledge
+  source: sc-act-07
+  target: sc-rule-07
+- id: r-056
+  relation_type: derived_from
+  source: sc-rule-07
+  target: sc-act-07
+- id: r-057
+  relation_type: contains_metric
+  source: sc-stage-03
+  target: sc-metric-d1
+- id: r-058
+  relation_type: contains_activity
+  source: sc-metric-d1
+  target: sc-act-08
+- id: r-059
+  relation_type: executed_by
+  source: sc-act-08
+  target: sc-role-sales
+  props:
+    role_type: executor
+- id: r-060
+  relation_type: next_activity
+  source: sc-act-07
+  target: sc-act-08
+  props:
+    condition: 上一动作完成或场景进入
+    flow_type: sequential
+- id: r-061
+  relation_type: requires_knowledge
+  source: sc-act-08
+  target: sc-rule-08
+- id: r-062
+  relation_type: derived_from
+  source: sc-rule-08
+  target: sc-act-08
+- id: r-063
+  relation_type: contains_activity
+  source: sc-metric-d1
+  target: sc-act-09
+- id: r-064
+  relation_type: executed_by
+  source: sc-act-09
+  target: sc-role-sales
+  props:
+    role_type: executor
+- id: r-065
+  relation_type: next_activity
+  source: sc-act-08
+  target: sc-act-09
+  props:
+    condition: 上一动作完成或场景进入
+    flow_type: sequential
+- id: r-066
+  relation_type: requires_knowledge
+  source: sc-act-09
+  target: sc-rule-09
+- id: r-067
+  relation_type: derived_from
+  source: sc-rule-09
+  target: sc-act-09
+- id: r-068
+  relation_type: contains_metric
+  source: sc-stage-04
+  target: sc-metric-e1
+- id: r-069
+  relation_type: contains_activity
+  source: sc-metric-e1
+  target: sc-act-10
+- id: r-070
+  relation_type: executed_by
+  source: sc-act-10
+  target: sc-role-sales
+  props:
+    role_type: executor
+- id: r-071
+  relation_type: next_activity
+  source: sc-act-09
+  target: sc-act-10
+  props:
+    condition: 上一动作完成或场景进入
+    flow_type: sequential
+- id: r-072
+  relation_type: requires_knowledge
+  source: sc-act-10
+  target: sc-rule-10
+- id: r-073
+  relation_type: derived_from
+  source: sc-rule-10
+  target: sc-act-10
+- id: r-074
+  relation_type: contains_activity
+  source: sc-metric-e1
+  target: sc-act-11
+- id: r-075
+  relation_type: executed_by
+  source: sc-act-11
+  target: sc-role-sales
+  props:
+    role_type: executor
+- id: r-076
+  relation_type: next_activity
+  source: sc-act-10
+  target: sc-act-11
+  props:
+    condition: 上一动作完成或场景进入
+    flow_type: sequential
+- id: r-077
+  relation_type: requires_knowledge
+  source: sc-act-11
+  target: sc-rule-11
+- id: r-078
+  relation_type: derived_from
+  source: sc-rule-11
+  target: sc-act-11
+- id: r-079
+  relation_type: contains_activity
+  source: sc-metric-e1
+  target: sc-act-12
+- id: r-080
+  relation_type: executed_by
+  source: sc-act-12
+  target: sc-role-sales
+  props:
+    role_type: executor
+- id: r-081
+  relation_type: next_activity
+  source: sc-act-11
+  target: sc-act-12
+  props:
+    condition: 上一动作完成或场景进入
+    flow_type: sequential
+- id: r-082
+  relation_type: requires_knowledge
+  source: sc-act-12
+  target: sc-rule-12
+- id: r-083
+  relation_type: derived_from
+  source: sc-rule-12
+  target: sc-act-12
+- id: r-084
+  relation_type: contains_activity
+  source: sc-metric-e1
+  target: sc-act-13
+- id: r-085
+  relation_type: executed_by
+  source: sc-act-13
+  target: sc-role-sales
+  props:
+    role_type: executor
+- id: r-086
+  relation_type: next_activity
+  source: sc-act-12
+  target: sc-act-13
+  props:
+    condition: 上一动作完成或场景进入
+    flow_type: sequential
+- id: r-087
+  relation_type: requires_knowledge
+  source: sc-act-13
+  target: sc-rule-13
+- id: r-088
+  relation_type: derived_from
+  source: sc-rule-13
+  target: sc-act-13
+- id: r-089
+  relation_type: contains_activity
+  source: sc-metric-e1
+  target: sc-act-14
+- id: r-090
+  relation_type: executed_by
+  source: sc-act-14
+  target: sc-role-sales
+  props:
+    role_type: executor
+- id: r-091
+  relation_type: next_activity
+  source: sc-act-13
+  target: sc-act-14
+  props:
+    condition: 上一动作完成或场景进入
+    flow_type: sequential
+- id: r-092
+  relation_type: requires_knowledge
+  source: sc-act-14
+  target: sc-rule-14
+- id: r-093
+  relation_type: derived_from
+  source: sc-rule-14
+  target: sc-act-14
+- id: r-094
+  relation_type: contains_metric
+  source: sc-stage-04
+  target: sc-metric-f3
+- id: r-095
+  relation_type: contains_activity
+  source: sc-metric-f3
+  target: sc-act-15
+- id: r-096
+  relation_type: executed_by
+  source: sc-act-15
+  target: sc-role-sales
+  props:
+    role_type: executor
+- id: r-097
+  relation_type: next_activity
+  source: sc-act-14
+  target: sc-act-15
+  props:
+    condition: 上一动作完成或场景进入
+    flow_type: sequential
+- id: r-098
+  relation_type: requires_knowledge
+  source: sc-act-15
+  target: sc-rule-15
+- id: r-099
+  relation_type: derived_from
+  source: sc-rule-15
+  target: sc-act-15
+- id: r-100
+  relation_type: contains_activity
+  source: sc-metric-f3
+  target: sc-act-16
+- id: r-101
+  relation_type: executed_by
+  source: sc-act-16
+  target: sc-role-sales
+  props:
+    role_type: executor
+- id: r-102
+  relation_type: next_activity
+  source: sc-act-15
+  target: sc-act-16
+  props:
+    condition: 上一动作完成或场景进入
+    flow_type: sequential
+- id: r-103
+  relation_type: requires_knowledge
+  source: sc-act-16
+  target: sc-rule-16
+- id: r-104
+  relation_type: derived_from
+  source: sc-rule-16
+  target: sc-act-16
+- id: r-105
+  relation_type: contains_activity
+  source: sc-metric-f3
+  target: sc-act-17
+- id: r-106
+  relation_type: executed_by
+  source: sc-act-17
+  target: sc-role-sales
+  props:
+    role_type: executor
+- id: r-107
+  relation_type: next_activity
+  source: sc-act-16
+  target: sc-act-17
+  props:
+    condition: 上一动作完成或场景进入
+    flow_type: sequential
+- id: r-108
+  relation_type: requires_knowledge
+  source: sc-act-17
+  target: sc-rule-17
+- id: r-109
+  relation_type: derived_from
+  source: sc-rule-17
+  target: sc-act-17
+- id: r-110
+  relation_type: contains_metric
+  source: sc-stage-05
+  target: sc-metric-g1
+- id: r-111
+  relation_type: contains_activity
+  source: sc-metric-g1
+  target: sc-act-18
+- id: r-112
+  relation_type: executed_by
+  source: sc-act-18
+  target: sc-role-sales
+  props:
+    role_type: executor
+- id: r-113
+  relation_type: next_activity
+  source: sc-act-17
+  target: sc-act-18
+  props:
+    condition: 上一动作完成或场景进入
+    flow_type: sequential
+- id: r-114
+  relation_type: requires_knowledge
+  source: sc-act-18
+  target: sc-rule-18
+- id: r-115
+  relation_type: derived_from
+  source: sc-rule-18
+  target: sc-act-18
+- id: r-116
+  relation_type: contains_activity
+  source: sc-metric-g1
+  target: sc-act-19
+- id: r-117
+  relation_type: executed_by
+  source: sc-act-19
+  target: sc-role-sales
+  props:
+    role_type: executor
+- id: r-118
+  relation_type: next_activity
+  source: sc-act-18
+  target: sc-act-19
+  props:
+    condition: 上一动作完成或场景进入
+    flow_type: sequential
+- id: r-119
+  relation_type: requires_knowledge
+  source: sc-act-19
+  target: sc-rule-19
+- id: r-120
+  relation_type: derived_from
+  source: sc-rule-19
+  target: sc-act-19
+- id: r-121
+  relation_type: contains_activity
+  source: sc-metric-g1
+  target: sc-act-20
+- id: r-122
+  relation_type: executed_by
+  source: sc-act-20
+  target: sc-role-sales
+  props:
+    role_type: executor
+- id: r-123
+  relation_type: next_activity
+  source: sc-act-19
+  target: sc-act-20
+  props:
+    condition: 上一动作完成或场景进入
+    flow_type: sequential
+- id: r-124
+  relation_type: requires_knowledge
+  source: sc-act-20
+  target: sc-rule-20
+- id: r-125
+  relation_type: derived_from
+  source: sc-rule-20
+  target: sc-act-20
+- id: r-126
+  relation_type: processes
+  source: sc-act-01
+  target: sc-bi-appointment
+  props:
+    io_type: output
+    data_state: confirmed
+- id: r-127
+  relation_type: processes
+  source: sc-act-02
+  target: sc-bi-intent-car
+  props:
+    io_type: output
+    data_state: confirmed
+- id: r-128
+  relation_type: processes
+  source: sc-act-08
+  target: sc-bi-contact
+  props:
+    io_type: output
+    data_state: confirmed
+- id: r-129
+  relation_type: processes
+  source: sc-act-10
+  target: sc-bi-testdrive-agreement
+  props:
+    io_type: output
+    data_state: confirmed
+- id: r-130
+  relation_type: processes
+  source: sc-act-11
+  target: sc-bi-testdrive-agreement
+  props:
+    io_type: output
+    data_state: confirmed
+- id: r-131
+  relation_type: processes
+  source: sc-act-17
+  target: sc-bi-testdrive-feedback
+  props:
+    io_type: output
+    data_state: confirmed
+- id: r-132
+  relation_type: uses
+  source: sc-act-01
+  target: sc-tool-audio
+  props:
+    action_in_tool: 触发或接收语音纠偏提醒
+- id: r-133
+  relation_type: uses
+  source: sc-act-03
+  target: sc-tool-audio
+  props:
+    action_in_tool: 触发或接收语音纠偏提醒
+- id: r-134
+  relation_type: uses
+  source: sc-act-07
+  target: sc-tool-audio
+  props:
+    action_in_tool: 触发或接收语音纠偏提醒
+- id: r-135
+  relation_type: uses
+  source: sc-act-08
+  target: sc-tool-audio
+  props:
+    action_in_tool: 触发或接收语音纠偏提醒
+- id: r-136
+  relation_type: uses
+  source: sc-act-10
+  target: sc-tool-audio
+  props:
+    action_in_tool: 触发或接收语音纠偏提醒
+- id: r-137
+  relation_type: uses
+  source: sc-act-17
+  target: sc-tool-audio
+  props:
+    action_in_tool: 触发或接收语音纠偏提醒
+- id: r-138
+  relation_type: uses
+  source: sc-act-10
+  target: sc-tool-route
+- id: r-139
+  relation_type: uses
+  source: sc-act-11
+  target: sc-tool-qr
+- id: r-140
+  relation_type: triggers
+  source: sc-event-start
+  target: sc-act-01
+  props:
+    trigger_scope: activity_start
+- id: r-141
+  relation_type: triggers
+  source: sc-event-high-intent
+  target: sc-act-07
+  props:
+    trigger_scope: activity_start
+- id: r-142
+  relation_type: triggers
+  source: sc-event-leave
+  target: sc-act-08
+  props:
+    trigger_scope: correction
+- id: r-143
+  relation_type: triggers
+  source: sc-event-drive-start
+  target: sc-act-10
+  props:
+    trigger_scope: activity_start
+- id: r-144
+  relation_type: triggers
+  source: sc-event-drive-end
+  target: sc-act-18
+  props:
+    trigger_scope: activity_start

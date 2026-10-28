@@ -1,0 +1,1032 @@
+{
+  "date": "2026-10-17",
+  "scope": "document/40-ux-spec",
+  "summary": {
+    "original_files": 118,
+    "archived_originals": 43,
+    "retained_originals": 34,
+    "adapted_originals": 41,
+    "baseline_snapshots": 8,
+    "reference_prototypes": 54,
+    "current_experience_prototypes": 0
+  },
+  "baseline_checks": {
+    "verify-ux-authenticity.mjs": "FAIL: data-context.html 的接入任务入口与添加资源确认动作两条历史断言失败",
+    "verify-logic-intent-contract.mjs": "FAIL: intentRevision is not defined",
+    "verify-logic-negative-bounds.mjs": "PASS",
+    "html_local_links": "PASS before changes"
+  },
+  "files": [
+    {
+      "original_path": "INDEX.md",
+      "current_path": "INDEX.md",
+      "decision": "adapted",
+      "reason": "保留可复用专项规范或更新索引与当前基线。",
+      "original_sha256": "4b195761f79fc871c62feb6a0654e4c4a2e2e9f70918196607f1a9d94a150faf",
+      "current_sha256": "15ac1d7948091fc62e358097a56dad0df3c9dc1025ecdce175f2f4bd0ddb83ca"
+    },
+    {
+      "original_path": "PRODUCT-UX-MAP-V2.md",
+      "current_path": "bak1017/PRODUCT-UX-MAP-V2.md",
+      "decision": "archived",
+      "reason": "V2 整体快照归档；其版本与治理红线由 V3 继承，原地址保留迁移说明。",
+      "original_sha256": "8573bf0612ac2e194a7b279e97cb3662c0864e59b35d2ef3c97ea391ba4d53f2",
+      "current_sha256": "8573bf0612ac2e194a7b279e97cb3662c0864e59b35d2ef3c97ea391ba4d53f2"
+    },
+    {
+      "original_path": "PRODUCT-UX-MAP.md",
+      "current_path": "bak1017/PRODUCT-UX-MAP.md",
+      "decision": "archived",
+      "reason": "V1 三中心与六工作台导航已退役；保留历史决策，不再指导建设。",
+      "original_sha256": "7894984554607774f8ce06b16cd4cb62d7e75c819501a1519929f7c1c996ed89",
+      "current_sha256": "7894984554607774f8ce06b16cd4cb62d7e75c819501a1519929f7c1c996ed89"
+    },
+    {
+      "original_path": "ability-library.html",
+      "current_path": "bak1017/ability-library.html",
+      "decision": "archived",
+      "reason": "重复技术资源目录，混有静态连接状态与 Capability 假设；复用统一资源目录。",
+      "original_sha256": "9ae026ad5efe5aea64fcfd3783d7234dabddf279f92c77ec9656fac2a4668a65",
+      "current_sha256": "9ae026ad5efe5aea64fcfd3783d7234dabddf279f92c77ec9656fac2a4668a65"
+    },
+    {
+      "original_path": "ai-exhibition-hall.html",
+      "current_path": "bak1017/ai-exhibition-hall.html",
+      "decision": "archived",
+      "reason": "旧独立洞察入口与专门对话构建重复；上下文与证据交互由 AI 设计及来源页承接。",
+      "original_sha256": "3c78d24199b8f9369f81de5ca4127f14fe6d65160c0e481a956243378b58a5f8",
+      "current_sha256": "3c78d24199b8f9369f81de5ca4127f14fe6d65160c0e481a956243378b58a5f8"
+    },
+    {
+      "original_path": "ai-foundation.html",
+      "current_path": "ai-foundation.html",
+      "decision": "adapted",
+      "reason": "按资源组织目录、连接、运行和质量，配置与事实确认分开。",
+      "original_sha256": "582e69f219c8c244b6862e8c9c5d38625d4dd40d6c5d743470b5840c47923ade",
+      "current_sha256": "60846ad781ffabf4e74d2aff426af8bc11055ee3be14669ac5449cf70e4d8bc4"
+    },
+    {
+      "original_path": "ai-workbench.html",
+      "current_path": "ai-workbench.html",
+      "decision": "retained",
+      "reason": "借鉴材料引用、候选预览、证据和批量审查；所有保存/发布语义按新规范校正。",
+      "original_sha256": "e7ea412ba6ecdbf94e2de88b4b3245dcfb951224354c798771a9f27dcf4041dd",
+      "current_sha256": "e7ea412ba6ecdbf94e2de88b4b3245dcfb951224354c798771a9f27dcf4041dd"
+    },
+    {
+      "original_path": "application-traces.css",
+      "current_path": "application-traces.css",
+      "decision": "retained",
+      "reason": "复用参考原型样式、真实性提示或仍有效的 Logic 检查。",
+      "original_sha256": "caa66af601d20f401ea6f7e64f3d87cdcec07a45995fb2af3bc0df93525c580e",
+      "current_sha256": "caa66af601d20f401ea6f7e64f3d87cdcec07a45995fb2af3bc0df93525c580e"
+    },
+    {
+      "original_path": "application-traces.html",
+      "current_path": "application-traces.html",
+      "decision": "retained",
+      "reason": "借鉴输入版本、对照、来源、失败案例；原型按钮不代表已接通推演内核。",
+      "original_sha256": "b59b6ed42c2e699b5ef4cd662569f9d746ace0c52abb1617ed079bc265be8009",
+      "current_sha256": "b59b6ed42c2e699b5ef4cd662569f9d746ace0c52abb1617ed079bc265be8009"
+    },
+    {
+      "original_path": "assembly-canvas.html",
+      "current_path": "assembly-canvas.html",
+      "decision": "adapted",
+      "reason": "借鉴材料引用、候选预览、证据和批量审查；所有保存/发布语义按新规范校正。",
+      "original_sha256": "3353fbd00cb6223a61a01146084cacde275e3859119735923a9daa5676b53772",
+      "current_sha256": "c37eedc7403ea12f837b64367163e6842ffce523cf3fba9aa793c6b7581290a2"
+    },
+    {
+      "original_path": "attribution-results.html",
+      "current_path": "attribution-results.html",
+      "decision": "retained",
+      "reason": "仅借鉴局部交互；客户名、数量、规则、实验字段不构成通用平台默认值。",
+      "original_sha256": "ee0987dc7aa286c128ff86af7227b1a39a1c3b95fe63c1879eaadedfff606e34",
+      "current_sha256": "ee0987dc7aa286c128ff86af7227b1a39a1c3b95fe63c1879eaadedfff606e34"
+    },
+    {
+      "original_path": "bak/fix-body.py",
+      "current_path": "bak1017/bak/fix-body.py",
+      "decision": "archived",
+      "reason": "既有历史备份统一归入 bak1017，保持原内容。",
+      "original_sha256": "5054a4835fcd4fdb62e1738f5e7c8e0da8cf5178ae7be6c2de0b792a11a40f2a",
+      "current_sha256": "5054a4835fcd4fdb62e1738f5e7c8e0da8cf5178ae7be6c2de0b792a11a40f2a"
+    },
+    {
+      "original_path": "bak/fix-pointer.py",
+      "current_path": "bak1017/bak/fix-pointer.py",
+      "decision": "archived",
+      "reason": "既有历史备份统一归入 bak1017，保持原内容。",
+      "original_sha256": "12ac7df5c4214fb1538a909c7ed0ae2a9e00c171d36293691851d2742237ac49",
+      "current_sha256": "12ac7df5c4214fb1538a909c7ed0ae2a9e00c171d36293691851d2742237ac49"
+    },
+    {
+      "original_path": "bak/fix-topo.py",
+      "current_path": "bak1017/bak/fix-topo.py",
+      "decision": "archived",
+      "reason": "既有历史备份统一归入 bak1017，保持原内容。",
+      "original_sha256": "c962b880dab2cfa85899cf08e45793b8a205f3fcde29108db1a834fc740684a6",
+      "current_sha256": "c962b880dab2cfa85899cf08e45793b8a205f3fcde29108db1a834fc740684a6"
+    },
+    {
+      "original_path": "bak/knowledge-modeling-collab.html",
+      "current_path": "bak1017/bak/knowledge-modeling-collab.html",
+      "decision": "archived",
+      "reason": "既有历史备份统一归入 bak1017，保持原内容。",
+      "original_sha256": "432a24afcbda014e9f837bc09b7059903f41c3c2d0dba7966981ba80fbd01ffd",
+      "current_sha256": "432a24afcbda014e9f837bc09b7059903f41c3c2d0dba7966981ba80fbd01ffd"
+    },
+    {
+      "original_path": "bak/metric-card.html",
+      "current_path": "bak1017/bak/metric-card.html",
+      "decision": "archived",
+      "reason": "既有历史备份统一归入 bak1017，保持原内容。",
+      "original_sha256": "36cacbb38894cc136a9f7cf01a65e0da5884ef3c82fac01af2e0f23f759ea586",
+      "current_sha256": "36cacbb38894cc136a9f7cf01a65e0da5884ef3c82fac01af2e0f23f759ea586"
+    },
+    {
+      "original_path": "bak/upgrade-canvas.py",
+      "current_path": "bak1017/bak/upgrade-canvas.py",
+      "decision": "archived",
+      "reason": "既有历史备份统一归入 bak1017，保持原内容。",
+      "original_sha256": "f0d3dbf5c5a2ad8a829286392ade273aa77fbed69ba5366d189b1419750ea721",
+      "current_sha256": "f0d3dbf5c5a2ad8a829286392ade273aa77fbed69ba5366d189b1419750ea721"
+    },
+    {
+      "original_path": "bak/认知中心-页面功能-superseded.md",
+      "current_path": "bak1017/bak/认知中心-页面功能-superseded.md",
+      "decision": "archived",
+      "reason": "既有历史备份统一归入 bak1017，保持原内容。",
+      "original_sha256": "489902b3a39129ba50c713876b519ceb2d661cd2cc5bdb0443f1919909d2dc7b",
+      "current_sha256": "489902b3a39129ba50c713876b519ceb2d661cd2cc5bdb0443f1919909d2dc7b"
+    },
+    {
+      "original_path": "business-logic-builder.html",
+      "current_path": "business-logic-builder.html",
+      "decision": "retained",
+      "reason": "保留类型编辑与确定性操作；函数补充规格，属性在对象内编辑。",
+      "original_sha256": "09501f6058904f8901b5479ad97bc68ef30fcf3857c6996f777a36934ea074cd",
+      "current_sha256": "63d3f5d77646465eb8fa3a2fabba97c781c647cf7129b055d0b743501969fd70"
+    },
+    {
+      "original_path": "business-logic.html",
+      "current_path": "business-logic.html",
+      "decision": "retained",
+      "reason": "保留类型编辑与确定性操作；函数补充规格，属性在对象内编辑。",
+      "original_sha256": "de64cec8ebdae2d345e6bf8bb6038f8031cc667bea31ded1daa591d9e87dde09",
+      "current_sha256": "de64cec8ebdae2d345e6bf8bb6038f8031cc667bea31ded1daa591d9e87dde09"
+    },
+    {
+      "original_path": "business-map-action.html",
+      "current_path": "business-map-action.html",
+      "decision": "adapted",
+      "reason": "保留类型编辑与确定性操作；函数补充规格，属性在对象内编辑。",
+      "original_sha256": "e36fcae4d8e3f7a604cf3636745a095b34687339a58226b54118e6964aa87588",
+      "current_sha256": "366688ec21389083212212fa5ada283f12580af5340c1e4a4f1481e6b7de0d47"
+    },
+    {
+      "original_path": "business-map-capability.html",
+      "current_path": "bak1017/business-map-capability.html",
+      "decision": "archived",
+      "reason": "继续引入 Capability 装配层，当前无须增加此通用抽象。",
+      "original_sha256": "bb61df45eb97f0ff8e367984052c17b36e2cb7b4f454eb1869c073abaf3ede29",
+      "current_sha256": "bb61df45eb97f0ff8e367984052c17b36e2cb7b4f454eb1869c073abaf3ede29"
+    },
+    {
+      "original_path": "business-map-category.html",
+      "current_path": "business-map-category.html",
+      "decision": "adapted",
+      "reason": "保留类型编辑与确定性操作；函数补充规格，属性在对象内编辑。",
+      "original_sha256": "a27cb6f0278930d740a269f92e297e6b1fbe6639f332196f49bacf3183ba1435",
+      "current_sha256": "72b4e971d826fa105fdb5bc40d5c9ad86973844ab9fa134e727980d530a9f964"
+    },
+    {
+      "original_path": "business-map-data-standard.html",
+      "current_path": "business-map-data-standard.html",
+      "decision": "adapted",
+      "reason": "保留类型编辑与确定性操作；函数补充规格，属性在对象内编辑。",
+      "original_sha256": "90aa83476ea08ca0aa1910ac69f641d17051b418ab580385ff8fdb5425f523ea",
+      "current_sha256": "7e44363c22ee5b8ea577220642831ceec08632613327dcca8bc10623d3452152"
+    },
+    {
+      "original_path": "business-map-entity.html",
+      "current_path": "business-map-entity.html",
+      "decision": "adapted",
+      "reason": "保留类型编辑与确定性操作；函数补充规格，属性在对象内编辑。",
+      "original_sha256": "d8d4f56bac6d8bc7d4ebf4a8bc810064c43bad16277f35afe96069d7f9551b85",
+      "current_sha256": "4a1aea799d526b2480f1c576cc342f901ff1cd45f58753afc316f96b0d0d4fc4"
+    },
+    {
+      "original_path": "business-map-logic.html",
+      "current_path": "business-map-logic.html",
+      "decision": "adapted",
+      "reason": "保留类型编辑与确定性操作；函数补充规格，属性在对象内编辑。",
+      "original_sha256": "0f9f10923d939a00032b2b25b44f1e3fecc6e4fbee127f60d30663d3774f96a2",
+      "current_sha256": "9fd39dc67d1cd1dc87a10d113670525d6d0a0e6f3a22f9a60acfc5d7a83a135e"
+    },
+    {
+      "original_path": "business-map-relation.html",
+      "current_path": "business-map-relation.html",
+      "decision": "adapted",
+      "reason": "保留类型编辑与确定性操作；函数补充规格，属性在对象内编辑。",
+      "original_sha256": "60dc97fe50a572dc0a0d70205c139e728272e9f58ce513602db317648753c43d",
+      "current_sha256": "9c26da4a18d8c468b69ef859609cefcc3e1fdad6585355a896961e6255bbc4cf"
+    },
+    {
+      "original_path": "business-resource-capability-spec.md",
+      "current_path": "business-resource-capability-spec.md",
+      "decision": "adapted",
+      "reason": "保留可复用专项规范或更新索引与当前基线。",
+      "original_sha256": "e939d36b0b8892dbde2dc4edbb142d8c7c2134a6b94c990bed0cd2340693453c",
+      "current_sha256": "9e790810acc01559769000bd11eabbd16861676b74c42d04aaf06206dec052e5"
+    },
+    {
+      "original_path": "business-resource-futian-oa.html",
+      "current_path": "business-resource-futian-oa.html",
+      "decision": "retained",
+      "reason": "仅借鉴局部交互；客户名、数量、规则、实验字段不构成通用平台默认值。",
+      "original_sha256": "3bf5a372b36dabd92f512aaadc6d330d6067de5275b184575caf7d9b717b4cf8",
+      "current_sha256": "3bf5a372b36dabd92f512aaadc6d330d6067de5275b184575caf7d9b717b4cf8"
+    },
+    {
+      "original_path": "business-resource-futian-thinktank.html",
+      "current_path": "business-resource-futian-thinktank.html",
+      "decision": "retained",
+      "reason": "仅借鉴局部交互；客户名、数量、规则、实验字段不构成通用平台默认值。",
+      "original_sha256": "9a5be2cd5750765a3205c2e82d741586298385ac6904597e11603988762aa80e",
+      "current_sha256": "9a5be2cd5750765a3205c2e82d741586298385ac6904597e11603988762aa80e"
+    },
+    {
+      "original_path": "business-resource-knowledge-source.html",
+      "current_path": "business-resource-knowledge-source.html",
+      "decision": "retained",
+      "reason": "按资源组织目录、连接、运行和质量，配置与事实确认分开。",
+      "original_sha256": "f04852ac22d7884db8c0e12c8c0bdf9b4e1ca502d8119009efc7425a415a3b86",
+      "current_sha256": "f04852ac22d7884db8c0e12c8c0bdf9b4e1ca502d8119009efc7425a415a3b86"
+    },
+    {
+      "original_path": "business-resource-lifecycle-spec.md",
+      "current_path": "business-resource-lifecycle-spec.md",
+      "decision": "adapted",
+      "reason": "保留可复用专项规范或更新索引与当前基线。",
+      "original_sha256": "012659075a16ebb9f926d46f523368b43414f29ce735fe77bc7e7d859add118f",
+      "current_sha256": "352a6820ed015c4768a85d09c4f28fc3343487e97a9144cfce4ced0c018cf734"
+    },
+    {
+      "original_path": "business-resource-object-viewer.html",
+      "current_path": "business-resource-object-viewer.html",
+      "decision": "retained",
+      "reason": "仅借鉴局部交互；客户名、数量、规则、实验字段不构成通用平台默认值。",
+      "original_sha256": "1d4cb456c614842e99032fa557651d98d8263c87aad90650c9fb742bc9dc9821",
+      "current_sha256": "1d4cb456c614842e99032fa557651d98d8263c87aad90650c9fb742bc9dc9821"
+    },
+    {
+      "original_path": "business-scenarios.html",
+      "current_path": "bak1017/business-scenarios.html",
+      "decision": "archived",
+      "reason": "客户场景重复目录含固定覆盖率与提问量，不能用作真实工作首页。",
+      "original_sha256": "bcb3eeec133fe5ef878a00b422abc908dcd21179dd4f863111566c502f77207c",
+      "current_sha256": "bcb3eeec133fe5ef878a00b422abc908dcd21179dd4f863111566c502f77207c"
+    },
+    {
+      "original_path": "capability-evaluation.html",
+      "current_path": "capability-evaluation.html",
+      "decision": "retained",
+      "reason": "借鉴输入版本、对照、来源、失败案例；原型按钮不代表已接通推演内核。",
+      "original_sha256": "203705e5e9d018d005dd336cbb24a86b7ce3376a7a03e4153c7b8c23a4e3306e",
+      "current_sha256": "203705e5e9d018d005dd336cbb24a86b7ce3376a7a03e4153c7b8c23a4e3306e"
+    },
+    {
+      "original_path": "capability-orchestration-builder.html",
+      "current_path": "bak1017/capability-orchestration-builder.html",
+      "decision": "archived",
+      "reason": "人工任务、等待事件和执行编排依赖未确定运行时底座；仅保留历史参考。",
+      "original_sha256": "27a9e29734ddb10a57b17e165a666269b59441112e012eb9ccff4d9c6365b4de",
+      "current_sha256": "27a9e29734ddb10a57b17e165a666269b59441112e012eb9ccff4d9c6365b4de"
+    },
+    {
+      "original_path": "capability-orchestration.html",
+      "current_path": "bak1017/capability-orchestration.html",
+      "decision": "archived",
+      "reason": "已暂缓的业务编排，存在 Phase 1/2 混杂，不作为当前设计态入口。",
+      "original_sha256": "19c0c0ee880bf22eb3712c326d610e36a746290cf70ce94ab96bbabb4ef0194d",
+      "current_sha256": "19c0c0ee880bf22eb3712c326d610e36a746290cf70ce94ab96bbabb4ef0194d"
+    },
+    {
+      "original_path": "cognitive-nav.css",
+      "current_path": "cognitive-nav.css",
+      "decision": "adapted",
+      "reason": "保留原建模功能，应用白灰蓝色板与紧凑工作区。",
+      "original_sha256": "6d1e61972e7ea9661dfb51d2b9e65016fe99f231b755220357096c25e2878471",
+      "current_sha256": "5397089a35d7e35cd62a8e4488a98272f2bf4cbf0ba6f62b22c3fbd6ce77bc8c"
+    },
+    {
+      "original_path": "cognitive-nav.js",
+      "current_path": "cognitive-nav.js",
+      "decision": "adapted",
+      "reason": "复用参考原型样式、真实性提示或仍有效的 Logic 检查。",
+      "original_sha256": "6c9557805a260e81e938652c7fa96eb049129e4570e19bb8c902b2fb644b39ac",
+      "current_sha256": "c97071cf60c29fff3af86bf6b82cbe4496ef2335e423ac3f078e9c0f0e4d6d1b"
+    },
+    {
+      "original_path": "cognitive.html",
+      "current_path": "bak1017/cognitive.html",
+      "decision": "archived",
+      "reason": "旧孪生首页混合元模型、业务定义与客户场景，不适合作为默认首页。",
+      "original_sha256": "90edf082c118fea19957b0c1da1f767138d7823f49db784761f26a07e0915593",
+      "current_sha256": "90edf082c118fea19957b0c1da1f767138d7823f49db784761f26a07e0915593"
+    },
+    {
+      "original_path": "confirm-logic.html",
+      "current_path": "confirm-logic.html",
+      "decision": "retained",
+      "reason": "借鉴材料引用、候选预览、证据和批量审查；所有保存/发布语义按新规范校正。",
+      "original_sha256": "733fad52e5f62262085b52a42fb77eafc8293824d4086c76d19bf702259e518d",
+      "current_sha256": "733fad52e5f62262085b52a42fb77eafc8293824d4086c76d19bf702259e518d"
+    },
+    {
+      "original_path": "conflict-center.html",
+      "current_path": "conflict-center.html",
+      "decision": "adapted",
+      "reason": "借鉴材料引用、候选预览、证据和批量审查；所有保存/发布语义按新规范校正。",
+      "original_sha256": "e51dcfc9c37c50a75c6785fb7908fdac9ee14f4f0cbdbee9e0cd22cc2680a215",
+      "current_sha256": "9ec8449b1c50b812fad2c427af92fbfd74a6e2c35d27098182b93ee9df64f457"
+    },
+    {
+      "original_path": "conversation-shell.html",
+      "current_path": "bak1017/conversation-shell.html",
+      "decision": "archived",
+      "reason": "单一对话外壳原型与双入口决策冲突；卡片、侧板交互在新规范中复用。",
+      "original_sha256": "5a55ad63fa1483d156371227af359aad21a7341d325e917a24e9f01649b5a37b",
+      "current_sha256": "5a55ad63fa1483d156371227af359aad21a7341d325e917a24e9f01649b5a37b"
+    },
+    {
+      "original_path": "create-entity.html",
+      "current_path": "create-entity.html",
+      "decision": "adapted",
+      "reason": "保留原建模功能，应用白灰蓝色板与紧凑工作区。",
+      "original_sha256": "45abbcd06b2016ea9700b815f7e29e155d9b600bf3ef3bc3044ea212cc55c48a",
+      "current_sha256": "48a865166a32ebc51cc25f9e35c9cbbaaf44860c711aae65fd342f97e2388d56"
+    },
+    {
+      "original_path": "create-logic-simple.html",
+      "current_path": "create-logic-simple.html",
+      "decision": "adapted",
+      "reason": "保留原建模功能，应用白灰蓝色板与紧凑工作区。",
+      "original_sha256": "6465c1b26ae2d435597816d62f5387bd8b637f21b57ba77d7c9da8eb0ec8817f",
+      "current_sha256": "1dc7d834dafad5a9039a0c7f057cddb3a253eafec0a1c10a5467eb8c7f24bdeb"
+    },
+    {
+      "original_path": "create-logic.html",
+      "current_path": "create-logic.html",
+      "decision": "adapted",
+      "reason": "保留原建模功能，应用白灰蓝色板与紧凑工作区。",
+      "original_sha256": "5f84ac0e14f92ee988d887a5f8ce86eef8d361025ed18be8fa01e58b17c17f40",
+      "current_sha256": "776e49c751f9be5e21d11bc73f50b1b3a4688251bed6f48fca4838e9e4f96bf2"
+    },
+    {
+      "original_path": "create-relation.html",
+      "current_path": "create-relation.html",
+      "decision": "adapted",
+      "reason": "保留原建模功能，应用白灰蓝色板与紧凑工作区。",
+      "original_sha256": "27c020d455c4cfaac590ed7bc9d486e7505ba3ad46833cbf99e1a87bc405a8b3",
+      "current_sha256": "01fb04a131d41821dee135c75508f1f3f3db63d63c9a29e35fe5b25619af16e2"
+    },
+    {
+      "original_path": "data-catalog.html",
+      "current_path": "bak1017/data-catalog.html",
+      "decision": "archived",
+      "reason": "仅有目录兼容跳转，元数据能力保留在 metadata-catalog.html。",
+      "original_sha256": "9a9449a5662eea1c93ab569ce5cc944c7397db48298e5f18c7d22502b48e6ab9",
+      "current_sha256": "9a9449a5662eea1c93ab569ce5cc944c7397db48298e5f18c7d22502b48e6ab9"
+    },
+    {
+      "original_path": "data-context.html",
+      "current_path": "data-context.html",
+      "decision": "adapted",
+      "reason": "按资源组织目录、连接、运行和质量，配置与事实确认分开。",
+      "original_sha256": "66a446fc46d1281297a648737ac7e6f71d47cf11e76108ae1dd6a399e9239f7a",
+      "current_sha256": "e13fff0214fe497299f8ea4c2a57b72e11bb3b0dfb99e94c5bba52ac03f868bf"
+    },
+    {
+      "original_path": "digital-rehearsal.css",
+      "current_path": "digital-rehearsal.css",
+      "decision": "retained",
+      "reason": "复用参考原型样式、真实性提示或仍有效的 Logic 检查。",
+      "original_sha256": "eaf413140846ae52dc365b522eaf29389cc395d90a2b9a771c2bf6abee878c39",
+      "current_sha256": "eaf413140846ae52dc365b522eaf29389cc395d90a2b9a771c2bf6abee878c39"
+    },
+    {
+      "original_path": "digital-rehearsal.js",
+      "current_path": "digital-rehearsal.js",
+      "decision": "retained",
+      "reason": "复用参考原型样式、真实性提示或仍有效的 Logic 检查。",
+      "original_sha256": "9e7b4b0cc1d7471402dc4fb48c5dfce97d411eadef69c51867038efed57e7e99",
+      "current_sha256": "9e7b4b0cc1d7471402dc4fb48c5dfce97d411eadef69c51867038efed57e7e99"
+    },
+    {
+      "original_path": "domain-modeling-spec.md",
+      "current_path": "domain-modeling-spec.md",
+      "decision": "adapted",
+      "reason": "保留可复用专项规范或更新索引与当前基线。",
+      "original_sha256": "eb3dc25262ef6a845bc9b1ba24b826d1732865dc3af5179693fd6a532ad28545",
+      "current_sha256": "b9f3ace81d796fc16f8ba06068f642ccb358b94505879907745e795213f34509"
+    },
+    {
+      "original_path": "domain-modeling.html",
+      "current_path": "bak1017/domain-modeling.html",
+      "decision": "archived",
+      "reason": "仅有兼容跳转，无独立交互价值；领域约束保留在 domain-modeling-spec.md。",
+      "original_sha256": "c80f3e5b0516b6e2d085b06e391e26f806a4dc1a00be81bbd1ab49ae858ca6f6",
+      "current_sha256": "c80f3e5b0516b6e2d085b06e391e26f806a4dc1a00be81bbd1ab49ae858ca6f6"
+    },
+    {
+      "original_path": "entity-workbench-old.html",
+      "current_path": "bak1017/entity-workbench-old.html",
+      "decision": "archived",
+      "reason": "对象编辑器旧版重复；完整能力以 entity-workbench.html 与对象联邦规格为参考。",
+      "original_sha256": "8f118f1c021ab960cfeed88d4da97eb91bbad59c3df41736db40d4551ba0f303",
+      "current_sha256": "8f118f1c021ab960cfeed88d4da97eb91bbad59c3df41736db40d4551ba0f303"
+    },
+    {
+      "original_path": "entity-workbench.html",
+      "current_path": "entity-workbench.html",
+      "decision": "adapted",
+      "reason": "保留原建模功能，应用白灰蓝色板与紧凑工作区。",
+      "original_sha256": "e274bc45309421ffe169dc3e85d0ea572969befae54e40487a0b849ec9fc9fa0",
+      "current_sha256": "2fd140edc09ff4192517a5b617675f72caa64bba2380a51b491f7cfe6a43debc"
+    },
+    {
+      "original_path": "eventrouting-trace-contract.md",
+      "current_path": "eventrouting-trace-contract.md",
+      "decision": "adapted",
+      "reason": "保留可复用专项规范或更新索引与当前基线。",
+      "original_sha256": "a6555fb861238ac798fa0e812aeaf773d3570cfa0d992a96ce887a9ef7eb348d",
+      "current_sha256": "bb884d829b7ecd8f885ed4a02957384df863f00f9cefd8e2fed33432146aaa0d"
+    },
+    {
+      "original_path": "experience-center.html",
+      "current_path": "experience-center.html",
+      "decision": "adapted",
+      "reason": "借鉴浏览、来源、引用、版本与权限；已发布资产创建变更进入草稿。",
+      "original_sha256": "4acfbf8dbd1e7da8c4f9f835540362bf032ad01ac81df330b441982a747c3040",
+      "current_sha256": "05a3a1767808b93473563557f656beadc719deb75e1fbfe20ac02b38a0b40453"
+    },
+    {
+      "original_path": "file-directory-collector.html",
+      "current_path": "file-directory-collector.html",
+      "decision": "retained",
+      "reason": "仅借鉴局部交互；客户名、数量、规则、实验字段不构成通用平台默认值。",
+      "original_sha256": "2b0cab468d58f2e228bb3b8f34b7bc8e744b37d2212f43d74add51745d6e8c0f",
+      "current_sha256": "2b0cab468d58f2e228bb3b8f34b7bc8e744b37d2212f43d74add51745d6e8c0f"
+    },
+    {
+      "original_path": "glossary.html",
+      "current_path": "glossary.html",
+      "decision": "adapted",
+      "reason": "保留类型编辑与确定性操作；函数补充规格，属性在对象内编辑。",
+      "original_sha256": "a98acd340b55bded081560a8699cfbd7a7b6432cfc65833fb23a4fe5a648f606",
+      "current_sha256": "4a76ee7e97936ade78831bddd161d485baa050a71cc5269ae5c44f7ffefb5e84"
+    },
+    {
+      "original_path": "gpt-goals.md",
+      "current_path": "bak1017/gpt-goals.md",
+      "decision": "archived",
+      "reason": "单一行业任务提示含固定数量和旧页面目标，不能作为全平台 UX 规则。",
+      "original_sha256": "d8661ebbb688ca64e999591b08f25fe20130a1b14b0ac5feaca71596707f05d6",
+      "current_sha256": "d8661ebbb688ca64e999591b08f25fe20130a1b14b0ac5feaca71596707f05d6"
+    },
+    {
+      "original_path": "harvest-schedule.html",
+      "current_path": "harvest-schedule.html",
+      "decision": "retained",
+      "reason": "按资源组织目录、连接、运行和质量，配置与事实确认分开。",
+      "original_sha256": "a9d1b9aee662b6d5a61ef9870b5cf36daf812ab76d1d231164485506849a6ff2",
+      "current_sha256": "a9d1b9aee662b6d5a61ef9870b5cf36daf812ab76d1d231164485506849a6ff2"
+    },
+    {
+      "original_path": "index.html",
+      "current_path": "index.html",
+      "decision": "adapted",
+      "reason": "保留可复用专项规范或更新索引与当前基线。",
+      "original_sha256": "a84d487dda6fb2bedcfba0b8c5bc761efe0ce6fa1730a650b749e98f4ff3c136",
+      "current_sha256": "4a7b7027f272d7963ca2b62e213f38e7a91af75f1bb93758ab7ac2750f3a6665"
+    },
+    {
+      "original_path": "inference-center.html",
+      "current_path": "inference-center.html",
+      "decision": "adapted",
+      "reason": "借鉴输入版本、对照、来源、失败案例；原型按钮不代表已接通推演内核。",
+      "original_sha256": "deec4600218f825ae3033c47ca053f73b829416bd97e9f64e8b9db21f9257bb2",
+      "current_sha256": "45559cd332a99027d72d4c4381b7d2347567b4c55ce4b24c02cac1c7c2e7631b"
+    },
+    {
+      "original_path": "instance-graph.html",
+      "current_path": "instance-graph.html",
+      "decision": "adapted",
+      "reason": "借鉴浏览、来源、引用、版本与权限；已发布资产创建变更进入草稿。",
+      "original_sha256": "c6566308ec706692963377b874f3cacae294a82e487209998f3560d1c99ea375",
+      "current_sha256": "359dc1a245cacd734588a02c8d674d748617190a79b98a64ef1be50460ae4838"
+    },
+    {
+      "original_path": "knowledge-center.html",
+      "current_path": "knowledge-center.html",
+      "decision": "retained",
+      "reason": "借鉴浏览、来源、引用、版本与权限；已发布资产创建变更进入草稿。",
+      "original_sha256": "00851e588df4e400b9bb43217a8b2599cc0a04e0617d21de19414c961fe18777",
+      "current_sha256": "00851e588df4e400b9bb43217a8b2599cc0a04e0617d21de19414c961fe18777"
+    },
+    {
+      "original_path": "knowledge-experiment.css",
+      "current_path": "knowledge-experiment.css",
+      "decision": "retained",
+      "reason": "复用参考原型样式、真实性提示或仍有效的 Logic 检查。",
+      "original_sha256": "8b83e60b1e54a45278b0a12024d786fc0c1f4a288030017ee78ab2c85717497f",
+      "current_sha256": "8b83e60b1e54a45278b0a12024d786fc0c1f4a288030017ee78ab2c85717497f"
+    },
+    {
+      "original_path": "knowledge-experiments.css",
+      "current_path": "knowledge-experiments.css",
+      "decision": "retained",
+      "reason": "复用参考原型样式、真实性提示或仍有效的 Logic 检查。",
+      "original_sha256": "a69e60c766a2581a5fbf5cf42fbfdfb907b33599e81fea9092303d45aca9fa88",
+      "current_sha256": "a69e60c766a2581a5fbf5cf42fbfdfb907b33599e81fea9092303d45aca9fa88"
+    },
+    {
+      "original_path": "knowledge-governance.html",
+      "current_path": "bak1017/knowledge-governance.html",
+      "decision": "archived",
+      "reason": "仅有旧审查入口跳转，审查能力由独立变更审查规范与现有候选页承接。",
+      "original_sha256": "df28b5526cf7c95d99dc4d328d43b78796931e378b713040f00536fbd46fdd1a",
+      "current_sha256": "df28b5526cf7c95d99dc4d328d43b78796931e378b713040f00536fbd46fdd1a"
+    },
+    {
+      "original_path": "knowledge-graph-design-doc.html",
+      "current_path": "knowledge-graph-design-doc.html",
+      "decision": "retained",
+      "reason": "借鉴材料引用、候选预览、证据和批量审查；所有保存/发布语义按新规范校正。",
+      "original_sha256": "53e0931cf1119d15bb364c061c9659ff6b886a0d24ee26273d1ed382f4c2e294",
+      "current_sha256": "53e0931cf1119d15bb364c061c9659ff6b886a0d24ee26273d1ed382f4c2e294"
+    },
+    {
+      "original_path": "knowledge-graph-detail-doc.html",
+      "current_path": "knowledge-graph-detail-doc.html",
+      "decision": "adapted",
+      "reason": "借鉴材料引用、候选预览、证据和批量审查；所有保存/发布语义按新规范校正。",
+      "original_sha256": "6feeaa8ab57bc7a9dfe34ab1bd4bc8bfdf591902a1eb6af2876a3c6ad388647f",
+      "current_sha256": "37c8844130fa519b35fa83bc25602fabc44429fdd322dbb6be364782869b0d6d"
+    },
+    {
+      "original_path": "knowledge-graph-detail-struct.html",
+      "current_path": "knowledge-graph-detail-struct.html",
+      "decision": "retained",
+      "reason": "借鉴材料引用、候选预览、证据和批量审查；所有保存/发布语义按新规范校正。",
+      "original_sha256": "047e162193e58408cfcfcbff8f5e08a68b571e30a4994338c849528944ff6f60",
+      "current_sha256": "047e162193e58408cfcfcbff8f5e08a68b571e30a4994338c849528944ff6f60"
+    },
+    {
+      "original_path": "knowledge-into-graph.html",
+      "current_path": "knowledge-into-graph.html",
+      "decision": "retained",
+      "reason": "借鉴材料引用、候选预览、证据和批量审查；所有保存/发布语义按新规范校正。",
+      "original_sha256": "3cab6d35e3e2df0e2d96ec02cb0d6628c5242f9f89129d332e4243d52711b1b9",
+      "current_sha256": "3cab6d35e3e2df0e2d96ec02cb0d6628c5242f9f89129d332e4243d52711b1b9"
+    },
+    {
+      "original_path": "knowledge-lineage.html",
+      "current_path": "knowledge-lineage.html",
+      "decision": "adapted",
+      "reason": "借鉴浏览、来源、引用、版本与权限；已发布资产创建变更进入草稿。",
+      "original_sha256": "7c3d6476bb4ab2e189fb93872b37fbe50b3b3fce89973ccc2abfee031c60138b",
+      "current_sha256": "3c8dfdd085668a6c05db7c3b81d074135ea3f78782002985ecb6a8fa0f3a7a3e"
+    },
+    {
+      "original_path": "knowledge-modeling.html",
+      "current_path": "bak1017/knowledge-modeling.html",
+      "decision": "archived",
+      "reason": "混合元模型、实例和治理助手，范围过载；定义库与事实图谱分别保留。",
+      "original_sha256": "a6ad037edfb90890db70e31a139802ca9e597cfe2ed3e23f45b940c981f0671e",
+      "current_sha256": "a6ad037edfb90890db70e31a139802ca9e597cfe2ed3e23f45b940c981f0671e"
+    },
+    {
+      "original_path": "knowledge-pack.html",
+      "current_path": "bak1017/knowledge-pack.html",
+      "decision": "archived",
+      "reason": "个人草稿与组织发布混排，且包含旧 Capability 包装；以分层资产和晋升机制替代。",
+      "original_sha256": "eafdead122ca5060ca9db02ccd0c96c6f29118c266862b208c617f7f6dffd7c9",
+      "current_sha256": "eafdead122ca5060ca9db02ccd0c96c6f29118c266862b208c617f7f6dffd7c9"
+    },
+    {
+      "original_path": "knowledge-pipeline.html",
+      "current_path": "knowledge-pipeline.html",
+      "decision": "adapted",
+      "reason": "借鉴材料引用、候选预览、证据和批量审查；所有保存/发布语义按新规范校正。",
+      "original_sha256": "fab7d0b4240b968e4aa1bfaf811ac1ac3c8ac9c539f873fc546c1001b33426f6",
+      "current_sha256": "b0ed5e0d71ad96d11e64b5cb8b6483526d9654bbac8f7f12fad5f0410dbd7cfd"
+    },
+    {
+      "original_path": "knowledge-validation-space.html",
+      "current_path": "knowledge-validation-space.html",
+      "decision": "retained",
+      "reason": "借鉴输入版本、对照、来源、失败案例；原型按钮不代表已接通推演内核。",
+      "original_sha256": "933b3698481fc044a695777d3a38468a334f9fc84c724600df2a5034f56426e8",
+      "current_sha256": "933b3698481fc044a695777d3a38468a334f9fc84c724600df2a5034f56426e8"
+    },
+    {
+      "original_path": "metadata-base.html",
+      "current_path": "metadata-base.html",
+      "decision": "adapted",
+      "reason": "按资源组织目录、连接、运行和质量，配置与事实确认分开。",
+      "original_sha256": "6a4b84230e6a031f599b1866f163f1c7eadf62ddd483aab75f930e74e74fd890",
+      "current_sha256": "cf7d0c461c7894f5e8b914023326c1f41fb4e60179482f1047dd876e0eb3239c"
+    },
+    {
+      "original_path": "metadata-catalog.html",
+      "current_path": "metadata-catalog.html",
+      "decision": "adapted",
+      "reason": "按资源组织目录、连接、运行和质量，配置与事实确认分开。",
+      "original_sha256": "eedae9b636e02cbe11b0bfd730d1c97aa527000fe0db6e4d0f83cc46a8c2355c",
+      "current_sha256": "8f616f4cec76e3b572ce4280afb9289e6ecc1b7ac29e5bf413b31afb04f0d5a4"
+    },
+    {
+      "original_path": "model-pack-loading.html",
+      "current_path": "model-pack-loading.html",
+      "decision": "retained",
+      "reason": "借鉴浏览、来源、引用、版本与权限；已发布资产创建变更进入草稿。",
+      "original_sha256": "d14d55282cff35a009f14726ddb6e1df9362d0a9c6ffa3538fa7ee43fab97124",
+      "current_sha256": "d14d55282cff35a009f14726ddb6e1df9362d0a9c6ffa3538fa7ee43fab97124"
+    },
+    {
+      "original_path": "object-view.html",
+      "current_path": "object-view.html",
+      "decision": "retained",
+      "reason": "借鉴浏览、来源、引用、版本与权限；已发布资产创建变更进入草稿。",
+      "original_sha256": "72aeb67a414aea9911b7748c70d8501d04b57ed6ce3739b4215dcf470c97feb3",
+      "current_sha256": "72aeb67a414aea9911b7748c70d8501d04b57ed6ce3739b4215dcf470c97feb3"
+    },
+    {
+      "original_path": "ontology-ai-design.html",
+      "current_path": "ontology-ai-design.html",
+      "decision": "adapted",
+      "reason": "借鉴材料引用、候选预览、证据和批量审查；所有保存/发布语义按新规范校正。",
+      "original_sha256": "8fd90d15ce8b3de7bdbac8040be88fc5343a18259df87724f58855cbc697687a",
+      "current_sha256": "a2c9a5c715a0e61451351ee872d2415ac6f8da96d90441694f4a27fb050be6dc"
+    },
+    {
+      "original_path": "ontology-definition-library.html",
+      "current_path": "ontology-definition-library.html",
+      "decision": "adapted",
+      "reason": "保留类型编辑与确定性操作；函数补充规格，属性在对象内编辑。",
+      "original_sha256": "fc8d0046caee601f40c982ece16dae4de3351a722b1aca5163cc7ffdb01afd5c",
+      "current_sha256": "3343d5e16fff49e7bc54ef7776017a6d0e8fbb9f7f5a84c404c6279b663522bd"
+    },
+    {
+      "original_path": "ontology-three-centers-onepager.html",
+      "current_path": "bak1017/ontology-three-centers-onepager.html",
+      "decision": "archived",
+      "reason": "三中心旧架构示意已被替代。",
+      "original_sha256": "ec82600cc4161fbfd091f58cdcde47a1c2b9c264b03a06849de3e736715fa444",
+      "current_sha256": "ec82600cc4161fbfd091f58cdcde47a1c2b9c264b03a06849de3e736715fa444"
+    },
+    {
+      "original_path": "permission-governance.html",
+      "current_path": "permission-governance.html",
+      "decision": "retained",
+      "reason": "按资源组织目录、连接、运行和质量，配置与事实确认分开。",
+      "original_sha256": "969dbd3ed19ad8d2e4f6744461f1bf35bc1df0d563b778cddcf585d0e629e46a",
+      "current_sha256": "969dbd3ed19ad8d2e4f6744461f1bf35bc1df0d563b778cddcf585d0e629e46a"
+    },
+    {
+      "original_path": "prd.md",
+      "current_path": "bak1017/prd.md",
+      "decision": "archived",
+      "reason": "大而全旧 PRD 混合三中心、生产运行、Keycloak 与过期实现状态；有效机制分拆复用。",
+      "original_sha256": "942e0e307385cecaf44e1fbf26363f54b4b8897023e7a0b8ed9fc5915c7f65d1",
+      "current_sha256": "942e0e307385cecaf44e1fbf26363f54b4b8897023e7a0b8ed9fc5915c7f65d1"
+    },
+    {
+      "original_path": "reasoning-trace.html",
+      "current_path": "reasoning-trace.html",
+      "decision": "adapted",
+      "reason": "借鉴输入版本、对照、来源、失败案例；原型按钮不代表已接通推演内核。",
+      "original_sha256": "2f5a5eaac52eff9e7d7370647b008af835bc5e1537e386ee13666d4b39b95f6c",
+      "current_sha256": "ab717e0c49d985be9323a999d54d76b717649e005d56b6e3eb209f1ea01d8b26"
+    },
+    {
+      "original_path": "rehearsal-calibration.html",
+      "current_path": "rehearsal-calibration.html",
+      "decision": "retained",
+      "reason": "仅借鉴局部交互；客户名、数量、规则、实验字段不构成通用平台默认值。",
+      "original_sha256": "b62d1b76df23b54d62d2cf73ee765ae108d8d453b286d200260b99816b331dc6",
+      "current_sha256": "b62d1b76df23b54d62d2cf73ee765ae108d8d453b286d200260b99816b331dc6"
+    },
+    {
+      "original_path": "rehearsal-scenarios.html",
+      "current_path": "rehearsal-scenarios.html",
+      "decision": "retained",
+      "reason": "仅借鉴局部交互；客户名、数量、规则、实验字段不构成通用平台默认值。",
+      "original_sha256": "e5ce06e2531096c87f723e632b3be0476fdba3f1fa6f3c37203b8073791f3e11",
+      "current_sha256": "e5ce06e2531096c87f723e632b3be0476fdba3f1fa6f3c37203b8073791f3e11"
+    },
+    {
+      "original_path": "rule-center.html",
+      "current_path": "rule-center.html",
+      "decision": "retained",
+      "reason": "借鉴浏览、来源、引用、版本与权限；已发布资产创建变更进入草稿。",
+      "original_sha256": "1d7e9066d70f61e63df238ab00ce76eee0faf7b6a6edd435a51c501efb4a40fe",
+      "current_sha256": "1d7e9066d70f61e63df238ab00ce76eee0faf7b6a6edd435a51c501efb4a40fe"
+    },
+    {
+      "original_path": "scenario-graph.html",
+      "current_path": "scenario-graph.html",
+      "decision": "retained",
+      "reason": "仅借鉴局部交互；客户名、数量、规则、实验字段不构成通用平台默认值。",
+      "original_sha256": "24dab8d2c588447ff71f41d9f5bbb033d441472a135046088afa01ca56c76a94",
+      "current_sha256": "24dab8d2c588447ff71f41d9f5bbb033d441472a135046088afa01ca56c76a94"
+    },
+    {
+      "original_path": "scenario-publish.html",
+      "current_path": "bak1017/scenario-publish.html",
+      "decision": "archived",
+      "reason": "场景、共享晋升、方案安装与发布混合；改由 ChangeSet/Release/晋升分别承接。",
+      "original_sha256": "b036a1cc59b54b38a44e89911536477dc5870c4917a668fd8af6bdb9680ebaef",
+      "current_sha256": "b036a1cc59b54b38a44e89911536477dc5870c4917a668fd8af6bdb9680ebaef"
+    },
+    {
+      "original_path": "spec/conversation-first/01-shell-and-ia.md",
+      "current_path": "bak1017/spec/conversation-first/01-shell-and-ia.md",
+      "decision": "archived",
+      "reason": "整套单一对话外壳设计归档，避免旧入口规则继续生效；02、04–08 的可复用机制已适配到 spec/shared-mechanisms/。",
+      "original_sha256": "a6af3b2794f05bc3b1bc6e249bbbe40a6270e5d68cf9feda64d5ac5ecfaa2d30",
+      "current_sha256": "a6af3b2794f05bc3b1bc6e249bbbe40a6270e5d68cf9feda64d5ac5ecfaa2d30"
+    },
+    {
+      "original_path": "spec/conversation-first/02-cards.md",
+      "current_path": "bak1017/spec/conversation-first/02-cards.md",
+      "decision": "archived",
+      "reason": "整套单一对话外壳设计归档，避免旧入口规则继续生效；02、04–08 的可复用机制已适配到 spec/shared-mechanisms/。",
+      "original_sha256": "2d38109a7fb3ccc56af88ca80e8d7a0c02cfbce37d2b46b17ba02794469a47a4",
+      "current_sha256": "2d38109a7fb3ccc56af88ca80e8d7a0c02cfbce37d2b46b17ba02794469a47a4"
+    },
+    {
+      "original_path": "spec/conversation-first/03-capabilities-and-embedded-views.md",
+      "current_path": "bak1017/spec/conversation-first/03-capabilities-and-embedded-views.md",
+      "decision": "archived",
+      "reason": "整套单一对话外壳设计归档，避免旧入口规则继续生效；02、04–08 的可复用机制已适配到 spec/shared-mechanisms/。",
+      "original_sha256": "030a24b2e46120506513f3ccbaa65291540e6a8ea17017528898544f929c1d33",
+      "current_sha256": "030a24b2e46120506513f3ccbaa65291540e6a8ea17017528898544f929c1d33"
+    },
+    {
+      "original_path": "spec/conversation-first/04-submission-and-acceptance.md",
+      "current_path": "bak1017/spec/conversation-first/04-submission-and-acceptance.md",
+      "decision": "archived",
+      "reason": "整套单一对话外壳设计归档，避免旧入口规则继续生效；02、04–08 的可复用机制已适配到 spec/shared-mechanisms/。",
+      "original_sha256": "2fd7642b3f537943d14a5542a8c022f99914de5dea68ad6e2a25251e73003207",
+      "current_sha256": "2fd7642b3f537943d14a5542a8c022f99914de5dea68ad6e2a25251e73003207"
+    },
+    {
+      "original_path": "spec/conversation-first/05-data-and-facts.md",
+      "current_path": "bak1017/spec/conversation-first/05-data-and-facts.md",
+      "decision": "archived",
+      "reason": "整套单一对话外壳设计归档，避免旧入口规则继续生效；02、04–08 的可复用机制已适配到 spec/shared-mechanisms/。",
+      "original_sha256": "db5ab7a884376a0f1c72508a0e8243e3050bd9620cb0243dec4035621da75dbd",
+      "current_sha256": "db5ab7a884376a0f1c72508a0e8243e3050bd9620cb0243dec4035621da75dbd"
+    },
+    {
+      "original_path": "spec/conversation-first/06-whatif-and-replay.md",
+      "current_path": "bak1017/spec/conversation-first/06-whatif-and-replay.md",
+      "decision": "archived",
+      "reason": "整套单一对话外壳设计归档，避免旧入口规则继续生效；02、04–08 的可复用机制已适配到 spec/shared-mechanisms/。",
+      "original_sha256": "749f34fc634abe2a350f5f1e40f942ce27328f84fceb5020698058748a98d2a1",
+      "current_sha256": "749f34fc634abe2a350f5f1e40f942ce27328f84fceb5020698058748a98d2a1"
+    },
+    {
+      "original_path": "spec/conversation-first/07-delivery-and-runtime.md",
+      "current_path": "bak1017/spec/conversation-first/07-delivery-and-runtime.md",
+      "decision": "archived",
+      "reason": "整套单一对话外壳设计归档，避免旧入口规则继续生效；02、04–08 的可复用机制已适配到 spec/shared-mechanisms/。",
+      "original_sha256": "2b480ac3fb16a9a41b8b09d473eb8c0139065770ef7be415b3e0d44958db0dae",
+      "current_sha256": "2b480ac3fb16a9a41b8b09d473eb8c0139065770ef7be415b3e0d44958db0dae"
+    },
+    {
+      "original_path": "spec/conversation-first/08-governance.md",
+      "current_path": "bak1017/spec/conversation-first/08-governance.md",
+      "decision": "archived",
+      "reason": "整套单一对话外壳设计归档，避免旧入口规则继续生效；02、04–08 的可复用机制已适配到 spec/shared-mechanisms/。",
+      "original_sha256": "09183d82b2fb49e0f2c1135019c28b3e70aaa7417e00060a2842b85cbb76740b",
+      "current_sha256": "09183d82b2fb49e0f2c1135019c28b3e70aaa7417e00060a2842b85cbb76740b"
+    },
+    {
+      "original_path": "spec/conversation-first/09-roles-and-journeys.md",
+      "current_path": "bak1017/spec/conversation-first/09-roles-and-journeys.md",
+      "decision": "archived",
+      "reason": "整套单一对话外壳设计归档，避免旧入口规则继续生效；02、04–08 的可复用机制已适配到 spec/shared-mechanisms/。",
+      "original_sha256": "308ddd47e6f58d3f753034e62979f05ef6272459729f9fc0e936f5f77e6a8346",
+      "current_sha256": "308ddd47e6f58d3f753034e62979f05ef6272459729f9fc0e936f5f77e6a8346"
+    },
+    {
+      "original_path": "spec/conversation-first/10-gaps-and-phasing.md",
+      "current_path": "bak1017/spec/conversation-first/10-gaps-and-phasing.md",
+      "decision": "archived",
+      "reason": "整套单一对话外壳设计归档，避免旧入口规则继续生效；02、04–08 的可复用机制已适配到 spec/shared-mechanisms/。",
+      "original_sha256": "3e396777a65fb070682d32c20e757f90f7d48f2982103fe98553522cfda71219",
+      "current_sha256": "3e396777a65fb070682d32c20e757f90f7d48f2982103fe98553522cfda71219"
+    },
+    {
+      "original_path": "spec/conversation-first/README.md",
+      "current_path": "bak1017/spec/conversation-first/README.md",
+      "decision": "archived",
+      "reason": "整套单一对话外壳设计归档，避免旧入口规则继续生效；02、04–08 的可复用机制已适配到 spec/shared-mechanisms/。",
+      "original_sha256": "860f763a09531fb2d23b96965880b8dd3065313bdf2d2300ff71b9d8affdbd63",
+      "current_sha256": "860f763a09531fb2d23b96965880b8dd3065313bdf2d2300ff71b9d8affdbd63"
+    },
+    {
+      "original_path": "spec/five-layer-overall-ux-spec.md",
+      "current_path": "spec/five-layer-overall-ux-spec.md",
+      "decision": "adapted",
+      "reason": "保留专项机制，入口与修改语义按 V3 适配；历史实现位置需复核。",
+      "original_sha256": "d3c6d5d99e44193b3b6e89d7ae47a83bba1360cbe3b78fb161f9824f3e606c4c",
+      "current_sha256": "be678e090c5153e5889e2b26401e395bccdbf6e682eef8773e6ca1cea7aadf00"
+    },
+    {
+      "original_path": "spec/metamodel-and-graph-visualization-spec.md",
+      "current_path": "spec/metamodel-and-graph-visualization-spec.md",
+      "decision": "adapted",
+      "reason": "保留专项机制，入口与修改语义按 V3 适配；历史实现位置需复核。",
+      "original_sha256": "698f619f4c9363d898fb8498f5ef651d32b72ada680886d1e80761be36fa1a67",
+      "current_sha256": "2fe89ee57ece62fa9fa2073501360b8ca35af25349d89bce91fbd4362ea23a73"
+    },
+    {
+      "original_path": "spec/object-federation-ux-refactor-spec.md",
+      "current_path": "spec/object-federation-ux-refactor-spec.md",
+      "decision": "adapted",
+      "reason": "保留专项机制，入口与修改语义按 V3 适配；历史实现位置需复核。",
+      "original_sha256": "54dcc7330e3a4a9229c602d65694ff2f1f27d86cd01693a32e16f7ac4da4d48a",
+      "current_sha256": "4870f2b0980f435dcc15667b119db3420816e8c5a546f863e1b2668cd23a31f0"
+    },
+    {
+      "original_path": "spec/user-journey-driven-ux-spec.md",
+      "current_path": "spec/user-journey-driven-ux-spec.md",
+      "decision": "adapted",
+      "reason": "保留专项机制，入口与修改语义按 V3 适配；历史实现位置需复核。",
+      "original_sha256": "65bde698c9ec5c48099c48ddbe76fc5f516e49e4c8243ef6a79888ac54b00e4e",
+      "current_sha256": "7831d29a9787f84850b5d79bde49ab17502c9075e1b8a293b1e4d5946b5e8ca8"
+    },
+    {
+      "original_path": "spec/业务编排-PRD-20260724.md",
+      "current_path": "bak1017/spec/业务编排-PRD-20260724.md",
+      "decision": "archived",
+      "reason": "对应暂缓的编排运行能力，不纳入本轮资产设计入口。",
+      "original_sha256": "a4df27f360b8b9c318ee14cca4673900b6eb54a623c8dae6519c4000b0929911",
+      "current_sha256": "a4df27f360b8b9c318ee14cca4673900b6eb54a623c8dae6519c4000b0929911"
+    },
+    {
+      "original_path": "spec/业务资源-PRD-20260724.md",
+      "current_path": "bak1017/spec/业务资源-PRD-20260724.md",
+      "decision": "archived",
+      "reason": "供给/取用双入口与较新的按资源组织方案冲突；保留统一资源能力和生命周期规格。",
+      "original_sha256": "c246da756363b82967c9b0f8631c3a7a453d17bacee2af43d6acb87f111f79fd",
+      "current_sha256": "c246da756363b82967c9b0f8631c3a7a453d17bacee2af43d6acb87f111f79fd"
+    },
+    {
+      "original_path": "spec/企业本体-PRD-20260724.md",
+      "current_path": "bak1017/spec/企业本体-PRD-20260724.md",
+      "decision": "archived",
+      "reason": "历史实现状态与认证假设过时；对象、关系、确定性编辑器由现行专门规格继承。",
+      "original_sha256": "9cf55283d68b4b992dd192824717d30acbbabd2769b0e51a11a81c92111daf9f",
+      "current_sha256": "9cf55283d68b4b992dd192824717d30acbbabd2769b0e51a11a81c92111daf9f"
+    },
+    {
+      "original_path": "task-workspace.html",
+      "current_path": "task-workspace.html",
+      "decision": "retained",
+      "reason": "仅借鉴局部交互；客户名、数量、规则、实验字段不构成通用平台默认值。",
+      "original_sha256": "c9cf863337eec2a293453c2a1656918c91285fde9c666460f1b9af988cd7897f",
+      "current_sha256": "c9cf863337eec2a293453c2a1656918c91285fde9c666460f1b9af988cd7897f"
+    },
+    {
+      "original_path": "twin-simulation.html",
+      "current_path": "twin-simulation.html",
+      "decision": "adapted",
+      "reason": "借鉴输入版本、对照、来源、失败案例；原型按钮不代表已接通推演内核。",
+      "original_sha256": "d1ddc0128aabc19d1c37a7c9806fa01771644b25eea97ec218dff8a3bf3ea2ed",
+      "current_sha256": "f9560bcbd5975bf59e5b998c1870fb2ad483e8f4ee1848fc019fc227484f9e73"
+    },
+    {
+      "original_path": "ux-authenticity-guard.css",
+      "current_path": "ux-authenticity-guard.css",
+      "decision": "retained",
+      "reason": "复用参考原型样式、真实性提示或仍有效的 Logic 检查。",
+      "original_sha256": "b9e0a0ed3c824af58fecfde9b4c850cda51257a8e7a010f0bbf9fcf5d36fb241",
+      "current_sha256": "b9e0a0ed3c824af58fecfde9b4c850cda51257a8e7a010f0bbf9fcf5d36fb241"
+    },
+    {
+      "original_path": "ux-authenticity-guard.js",
+      "current_path": "ux-authenticity-guard.js",
+      "decision": "retained",
+      "reason": "复用参考原型样式、真实性提示或仍有效的 Logic 检查。",
+      "original_sha256": "a126ea7c14ce58061e5345e270fd1823d7ea95a72a7882c21707c54ff179632b",
+      "current_sha256": "a126ea7c14ce58061e5345e270fd1823d7ea95a72a7882c21707c54ff179632b"
+    },
+    {
+      "original_path": "ux-design-principles.md",
+      "current_path": "ux-design-principles.md",
+      "decision": "adapted",
+      "reason": "保留可复用专项规范或更新索引与当前基线。",
+      "original_sha256": "34bb0fa3df01b32fe330e5e3921dc78f518a9c8f82ddbb6106796ff5b72ef702",
+      "current_sha256": "3d4537b2cae773699ea58aa308b83df1c5e217cfa96093ec5314d6986917dbb7"
+    },
+    {
+      "original_path": "verify-logic-intent-contract.mjs",
+      "current_path": "bak1017/verify-logic-intent-contract.mjs",
+      "decision": "archived",
+      "reason": "与现有评测页不匹配，基线报 intentRevision is not defined；留档为后续恢复有意义测试的线索。",
+      "original_sha256": "c8564c809e6a708558d6a4a1db92b7284be3513e7490d67e4e3012f95486bb31",
+      "current_sha256": "c8564c809e6a708558d6a4a1db92b7284be3513e7490d67e4e3012f95486bb31"
+    },
+    {
+      "original_path": "verify-logic-negative-bounds.mjs",
+      "current_path": "verify-logic-negative-bounds.mjs",
+      "decision": "retained",
+      "reason": "复用参考原型样式、真实性提示或仍有效的 Logic 检查。",
+      "original_sha256": "eeea7f9388cdd63b9a2fec43743e524245e1a20ea94bc789cf01f3d517e6a657",
+      "current_sha256": "c52c93fd890d92442e298b9e847df220dbccf3f0e703632cc5179188e16eae38"
+    },
+    {
+      "original_path": "verify-ux-authenticity.mjs",
+      "current_path": "bak1017/verify-ux-authenticity.mjs",
+      "decision": "archived",
+      "reason": "历史检查器强绑定退役导航且要求移除上下文门禁；原始脚本及基线失败完整留档，新检查验证整理后的文件与链接。",
+      "original_sha256": "e175a3a3c71057aaf1a069d9d440287485467e2fdb889d2491d3ebdbd7a15508",
+      "current_sha256": "e175a3a3c71057aaf1a069d9d440287485467e2fdb889d2491d3ebdbd7a15508"
+    }
+  ],
+  "new_files": [
+    "PRODUCT-UX-MAP-V3.md",
+    "RECONCILIATION-2026-10-17.md",
+    "ontology-modeling-contracts.js",
+    "ontology-workbench.html",
+    "spec/changeset-review-and-promotion-spec.md",
+    "spec/existing-capability-reuse-map.md",
+    "spec/governance-software-and-ux-spec.md",
+    "spec/hybrid-asset-building-spec.md",
+    "spec/metamodel-skeleton-and-facilities-spec.md",
+    "spec/ontology-master-data-and-scope-governance-spec.md",
+    "spec/ontology-metamodel-overview.html",
+    "spec/ontology-modeling-pages-and-style-spec.md",
+    "spec/ontology-workbench-walkthrough.md",
+    "spec/platform-home-and-collaboration-spec.md",
+    "spec/roles-workbenches-and-page-ownership-spec.md",
+    "spec/shared-mechanisms/02-cards.md",
+    "spec/shared-mechanisms/04-submission-and-acceptance.md",
+    "spec/shared-mechanisms/05-data-and-facts.md",
+    "spec/shared-mechanisms/06-whatif-and-replay.md",
+    "spec/shared-mechanisms/07-delivery-and-runtime.md",
+    "spec/shared-mechanisms/08-governance.md",
+    "spec/shared-mechanisms/README.md",
+    "verify-ux-spec.mjs",
+    "bak1017/retired-workbench-20261019/ontology-workbench.js",
+    "bak1017/retired-workbench-20261019/ontology-workbench.html",
+    "bak1017/retired-workbench-20261019/README.md",
+    "bak1017/retired-workbench-20261019/ontology-workbench.css",
+    "bak1017/retired-workbench-20261019/verify-ontology-workbench.mjs",
+    "bak1017/retired-workbench-20261019/ontology-workbench-walkthrough.md",
+    "verify-original-html-workbench.mjs",
+    "object-type-groups.js",
+    "spec/object-type-groups-spec.md",
+    "verify-object-type-groups.mjs",
+    "data-standards.css",
+    "verify-value-types.mjs",
+    "spec/value-types-and-ontology-naming-spec.md",
+    "terminology.css",
+    "verify-terminology.mjs",
+    "asset-groups.js",
+    "asset-groups.css",
+    "groups.html",
+    "ontology-schema-graph.js",
+    "ontology-schema-overview.js",
+    "schema-graph-fixture.js",
+    "verify-schema-graph.mjs",
+    "spec/schema-graph-overview-spec.md",
+    "verify-relation-drawer.mjs",
+    "verify-create-relation.mjs",
+    "functions.html",
+    "function-workbench.js",
+    "function-workbench.css",
+    "verify-functions.mjs",
+    "spec/functions-workbench-spec.md"
+  ],
+  "replacement_files": [
+    {
+      "path": "PRODUCT-UX-MAP-V2.md",
+      "purpose": "Compatibility pointer to V3; archived original is recorded separately"
+    }
+  ],
+  "current_experience": {
+    "implementation": "existing-html-engineering-project",
+    "entry": "ontology-definition-library.html",
+    "retired_standalone": "bak1017/retired-workbench-20261019",
+    "note": "Original HTML project retained; Groups shared across three catalogs; overview now uses circular Schema Graph with drag forces. Vue uses SQL Groups and Snapshot schema API."
+  }
+}

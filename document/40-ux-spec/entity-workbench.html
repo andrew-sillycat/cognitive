@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Object Type · Task — Cognitive</title>
+<style>
+:root{
+  --canvas:#F5F7FA;
+  --surface:#FFFFFF;
+  --surface-soft:#F7F9F8;
+  --ink:#17211F;
+  --muted:#5F6D69;
+  --faint:#82908C;
+  --line:#DCE4E1;
+  --line-strong:#C9D5D1;
+  --primary:#2563EB;
+  --primary-soft:#EFF5FF;
+  --blue:#245EA8;
+  --blue-soft:#EAF1FA;
+  --amber:#A15C07;
+  --amber-soft:#FFF4E4;
+  --red:#A63A32;
+  --red-soft:#FCECEA;
+  --shadow:0 14px 36px rgba(27,48,43,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--canvas);overflow-x:hidden}
+body{min-height:100vh;background:var(--canvas);color:var(--ink);font-family:"IBM Plex Sans","Noto Sans SC","PingFang SC",sans-serif;letter-spacing:0;overflow-x:hidden}
+button,input,select,textarea{font:inherit;letter-spacing:0}
+button,a{touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid rgba(36,94,168,.22);outline-offset:2px}
+a{color:inherit}
+
+/* Fallback navigation. cognitive-nav.js replaces this shell at runtime. */
+.g-sidebar{position:fixed;inset:0 auto 0 0;z-index:50;width:180px;display:flex;flex-direction:column;background:#F8FAF9;border-right:1px solid var(--line)}
+.brand{height:56px;display:flex;align-items:center;gap:10px;padding:0 16px;border-bottom:1px solid var(--line);font-weight:800}
+.brand-mark{width:24px;height:24px;display:grid;place-items:center;border-radius:6px;background:var(--primary);color:#FFF;font-size:12px}
+.brand small{display:block;color:var(--faint);font-size:9px;font-weight:600}
+.g-sidebar nav{padding:12px 0}
+.g-label{padding:8px 18px 5px;color:var(--faint);font-size:10px;font-weight:800}
+.g-item{display:flex;align-items:center;gap:9px;min-height:36px;padding:8px 18px;border-left:2px solid transparent;color:var(--muted);font-size:12px;font-weight:650;text-decoration:none}
+.g-item.active{border-left-color:var(--primary);background:#FFF;color:var(--primary)}
+
+.entity-context-gate{display:none;position:fixed;inset:0;z-index:1000;place-items:center;padding:24px;background:var(--canvas)}
+.entity-context-pending .entity-context-gate{display:grid}
+.entity-context-pending>.g-sidebar,.entity-context-pending>.main,.entity-context-pending>.drawer-mask{display:none!important}
+.entity-context-card{width:min(620px,100%);padding:30px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);box-shadow:var(--shadow)}
+.entity-context-card small{display:block;color:var(--primary);font-size:10px;font-weight:900}
+.entity-context-card h1{margin:9px 0 8px;font-family:"Source Han Serif SC","Songti SC",serif;font-size:25px}
+.entity-context-card p{color:var(--muted);font-size:12px;line-height:1.75}
+.entity-context-contract{display:grid;grid-template-columns:132px 1fr;margin:20px 0;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.entity-context-contract span,.entity-context-contract code{padding:9px 11px;border-top:1px solid var(--line);font-size:10px}
+.entity-context-contract span:nth-child(1),.entity-context-contract code:nth-child(2){border-top:0}
+.entity-context-contract span{background:var(--surface-soft);color:var(--faint)}
+.entity-context-contract code{background:#FFF;color:var(--ink);overflow-wrap:anywhere}
+.entity-context-actions{display:flex;gap:8px}
+
+.main{min-height:100vh;margin-left:180px;padding:22px 28px 64px}
+.fixture-banner{display:flex;align-items:center;gap:9px;margin-bottom:12px;padding:8px 11px;border:1px solid #E4C48F;border-radius:7px;background:var(--amber-soft);color:#75440A;font-size:10px;font-weight:750}
+.fixture-banner[hidden]{display:none}
+.fixture-banner b{font-size:9px;letter-spacing:.08em}
+.fixture-banner code{margin-left:auto;color:#685A49;font-size:9px}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.back-link{color:var(--muted);font-size:12px;text-decoration:none}
+.back-link:hover{color:var(--primary)}
+.top-actions{display:flex;align-items:center;gap:8px}
+.btn{min-height:34px;padding:7px 11px;border:1px solid var(--line-strong);border-radius:6px;background:#FFF;color:var(--muted);font-size:11px;font-weight:800;cursor:pointer;transition:background .12s,border-color .12s,color .12s,transform .12s}
+.btn:hover{border-color:#9DB5AF;color:var(--ink);transform:translateY(-1px)}
+.btn.primary{border-color:var(--primary);background:var(--primary);color:#FFF}
+.btn.primary:hover{background:#0B5B53}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--primary)}
+.btn.warn{border-color:#E5B878;background:var(--amber-soft);color:#7F4807}
+.btn[disabled],.btn[aria-disabled="true"]{cursor:not-allowed;opacity:.48;transform:none}
+.btn.small{min-height:28px;padding:5px 8px;font-size:10px}
+
+.object-header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;padding:4px 0 18px}
+.eyebrow{margin-bottom:7px;color:var(--primary);font-size:9px;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+.object-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.object-title h1{font-family:"Source Han Serif SC","Songti SC",serif;font-size:31px;line-height:1.16;font-weight:700}
+.revision-pill{padding:4px 7px;border:1px solid #B6CDC8;border-radius:5px;background:var(--primary-soft);color:var(--primary);font-size:9px;font-weight:850}
+.object-desc{max-width:760px;margin-top:7px;color:var(--muted);font-size:12px;line-height:1.65}
+.readiness{min-width:172px;padding-left:18px;border-left:1px solid var(--line)}
+.readiness-label{display:flex;justify-content:space-between;gap:12px;margin-bottom:7px;color:var(--muted);font-size:9px;font-weight:800}
+.readiness-label b{color:var(--ink);font-size:11px}
+.progress-track{height:5px;overflow:hidden;border-radius:3px;background:#DCE5E2}
+.progress-track i{display:block;width:86%;height:100%;background:var(--primary)}
+.readiness small{display:block;margin-top:7px;color:var(--amber);font-size:9px}
+.object-meta{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.meta-item{min-width:0;padding:11px 14px;border-left:1px solid var(--line)}
+.meta-item:first-child{border-left:0;padding-left:0}
+.meta-item span{display:block;margin-bottom:3px;color:var(--faint);font-size:9px;font-weight:750}
+.meta-item b,.meta-item code{display:block;overflow:hidden;color:var(--ink);font-size:11px;font-weight:750;text-overflow:ellipsis;white-space:nowrap}
+.status-live{color:var(--primary)!important}
+
+.definition-shell{display:grid;grid-template-columns:188px minmax(0,1fr);gap:22px;align-items:start;margin-top:20px}
+.section-rail{position:sticky;top:14px;padding:9px;border:1px solid var(--line);border-radius:8px;background:#F8FAFC}
+.rail-label{padding:3px 8px 9px;color:var(--faint);font-size:9px;font-weight:900;letter-spacing:.08em}
+.section-link{width:100%;min-height:42px;display:grid;grid-template-columns:22px minmax(0,1fr) 12px;align-items:center;gap:7px;padding:6px 8px;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--muted);font-size:11px;font-weight:750;text-align:left;cursor:pointer}
+.section-link:hover{background:rgba(255,255,255,.66);color:var(--ink)}
+.section-link.active{border-color:#C3D5D1;background:#FFF;color:var(--primary);box-shadow:0 4px 12px rgba(34,70,62,.06)}
+.section-index{width:20px;height:20px;display:grid;place-items:center;border-radius:5px;background:#E8EDF4;color:#536762;font-size:9px;font-weight:850}
+.section-link.active .section-index{background:var(--primary);color:#FFF}
+.section-state{width:7px;height:7px;border-radius:50%;background:#6BA99F}
+.section-state.warn{background:#D58A27}
+.mobile-stage{display:none;width:100%;margin-top:18px;padding:10px 12px;border:1px solid var(--line-strong);border-radius:6px;background:#FFF;color:var(--ink);font-size:12px;font-weight:750}
+
+.workbench{min-width:0;border:1px solid var(--line);border-radius:8px;background:var(--surface);box-shadow:0 10px 28px rgba(30,55,49,.045)}
+.stage-head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;padding:18px 20px;border-bottom:1px solid var(--line)}
+.stage-kicker{margin-bottom:5px;color:var(--primary);font-size:9px;font-weight:900}
+.stage-head h2{font-size:17px;line-height:1.25}
+.stage-head p{max-width:720px;margin-top:5px;color:var(--muted);font-size:11px;line-height:1.6}
+.stage-actions{display:flex;gap:7px;flex-shrink:0}
+.pane{display:none}
+.pane.active{display:block;animation:pane-in .18s ease-out}
+@keyframes pane-in{from{opacity:.45;transform:translateY(3px)}to{opacity:1;transform:none}}
+.section-block{padding:18px 20px;border-bottom:1px solid var(--line)}
+.section-block:last-child{border-bottom:0}
+.section-title{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px}
+.section-title h3{font-size:12px}
+.section-title p{margin-top:3px;color:var(--faint);font-size:10px;line-height:1.55}
+.inline-note{color:var(--faint);font-size:9px}
+.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
+.field{display:grid;gap:6px;min-width:0}
+.field.full{grid-column:1/-1}
+.field label{color:var(--muted);font-size:10px;font-weight:800}
+.field small{color:var(--faint);font-size:9px;line-height:1.5}
+.field input,.field select,.field textarea{width:100%;min-height:36px;padding:8px 10px;border:1px solid var(--line-strong);border-radius:6px;background:#FFF;color:var(--ink);font-size:11px}
+.field textarea{min-height:70px;resize:vertical;line-height:1.6}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#83A9A2}
+.autonomy-list{border-top:1px solid var(--line)}
+.autonomy-row{display:grid;grid-template-columns:minmax(0,1fr) 160px;gap:16px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.autonomy-row:last-child{border-bottom:0}
+.autonomy-copy b{display:block;margin-bottom:3px;font-size:11px}
+.autonomy-copy small{display:block;color:var(--faint);font-size:9px;line-height:1.5}
+.choice{display:flex;justify-content:flex-end;gap:5px}
+.choice label{min-width:58px;padding:6px 7px;border:1px solid var(--line);border-radius:5px;background:var(--surface-soft);color:var(--muted);font-size:9px;font-weight:800;text-align:center;cursor:pointer}
+.choice label:has(input:checked){border-color:#8EB3AC;background:var(--primary-soft);color:var(--primary)}
+.choice input{position:absolute;opacity:0;pointer-events:none}
+.decision{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:9px;align-items:start;padding:11px 12px;border-left:3px solid var(--primary);background:var(--primary-soft);color:#315C55;font-size:10px;line-height:1.6}
+.decision b{color:var(--primary)}
+.decision-mark{width:20px;height:20px;display:grid;place-items:center;border-radius:50%;background:var(--primary);color:#FFF;font-size:10px;font-weight:900}
+.split-table,.contract-table,.feature-table{width:100%;border-collapse:collapse}
+.split-table th,.contract-table th,.feature-table th{padding:8px 9px;border-bottom:1px solid var(--line-strong);background:var(--surface-soft);color:var(--faint);font-size:9px;font-weight:850;text-align:left;white-space:nowrap}
+.split-table td,.contract-table td,.feature-table td{padding:10px 9px;border-bottom:1px solid var(--line);color:var(--muted);font-size:10px;line-height:1.5;vertical-align:top}
+.split-table tr:last-child td,.contract-table tr:last-child td,.feature-table tr:last-child td{border-bottom:0}
+.split-table strong,.contract-table strong,.feature-table strong{color:var(--ink)}
+code,.mono{font-family:"SFMono-Regular",Consolas,monospace;letter-spacing:0}
+.tag{display:inline-flex;align-items:center;min-height:20px;padding:2px 6px;border-radius:4px;background:#EDF1F0;color:#55635F;font-size:8px;font-weight:850;white-space:nowrap}
+.tag.primary{background:var(--primary-soft);color:var(--primary)}
+.tag.blue{background:var(--blue-soft);color:var(--blue)}
+.tag.amber{background:var(--amber-soft);color:var(--amber)}
+.tag.red{background:var(--red-soft);color:var(--red)}
+.tag + .tag{margin-left:3px}
+.identity-key{display:flex;align-items:center;gap:7px}
+.identity-key code{color:var(--primary);font-size:9px}
+.identity-policy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.policy-item{padding:11px 12px;border-left:1px solid var(--line)}
+.policy-item:first-child{border-left:0}
+.policy-item span{display:block;margin-bottom:5px;color:var(--faint);font-size:9px;font-weight:800}
+.policy-item b{font-size:10px;line-height:1.45}
+
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;border-bottom:1px solid var(--line);background:var(--surface-soft)}
+.toolbar-left,.toolbar-right{display:flex;align-items:center;gap:7px}
+.search{width:min(250px,32vw);min-height:32px;padding:6px 10px;border:1px solid var(--line-strong);border-radius:6px;background:#FFF;color:var(--ink);font-size:10px}
+.segments{display:flex;padding:2px;border:1px solid var(--line);border-radius:6px;background:#EEF2F1}
+.segment{min-height:27px;padding:5px 8px;border:0;border-radius:4px;background:transparent;color:var(--muted);font-size:9px;font-weight:800;cursor:pointer}
+.segment.active{background:#FFF;color:var(--primary);box-shadow:0 1px 4px rgba(20,50,44,.08)}
+.table-scroll{overflow-x:auto}
+.feature-table{min-width:900px}
+.feature-table tbody tr{cursor:pointer;transition:background .1s}
+.feature-table tbody tr:hover{background:#F8FAF9}
+.feature-name{display:grid;gap:2px}
+.feature-name b{font-size:10px}
+.feature-name code{color:var(--faint);font-size:8px}
+.feature-meta{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px}
+.binding-ref{display:block;margin-top:3px;color:var(--blue);font-size:8px}
+.row-action{width:26px;height:26px;border:1px solid transparent;border-radius:5px;background:transparent;color:var(--faint);font-size:15px;cursor:pointer}
+.row-action:hover{border-color:var(--line);background:#FFF;color:var(--ink)}
+.empty-filter{display:none;padding:42px 20px;color:var(--faint);font-size:11px;text-align:center}
+.legend{display:flex;gap:14px;flex-wrap:wrap;padding:10px 20px;border-top:1px solid var(--line);color:var(--faint);font-size:9px}
+.legend b{color:var(--ink)}
+
+.binding-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,.75fr);min-height:420px}
+.binding-list{border-right:1px solid var(--line)}
+.binding-row{width:100%;display:grid;grid-template-columns:minmax(150px,1.1fr) minmax(110px,.8fr) 88px 72px;gap:8px;align-items:center;padding:12px 16px;border:0;border-bottom:1px solid var(--line);background:#FFF;color:var(--muted);font-size:9px;text-align:left;cursor:pointer}
+.binding-row:hover{background:#F8FAF9}
+.binding-row.active{box-shadow:inset 3px 0 0 var(--primary);background:var(--primary-soft)}
+.binding-row strong{display:block;margin-bottom:2px;color:var(--ink);font-size:10px}
+.binding-row code{color:var(--blue);font-size:8px}
+.binding-inspector{padding:18px;background:#FBFCFC}
+.binding-inspector h3{font-size:12px}
+.binding-inspector>p{margin:5px 0 15px;color:var(--faint);font-size:9px;line-height:1.55}
+.inspector-list{display:grid;gap:0;border-top:1px solid var(--line)}
+.inspector-item{display:grid;grid-template-columns:92px minmax(0,1fr);gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:9px}
+.inspector-item span{color:var(--faint)}
+.inspector-item b,.inspector-item code{color:var(--ink);overflow-wrap:anywhere}
+.cap-list{display:flex;flex-wrap:wrap;gap:4px}
+.query-rehearsal{padding:16px 20px;border-top:1px solid var(--line);background:#F9FBFA}
+.query-question{padding:10px 12px;border-left:3px solid var(--blue);background:var(--blue-soft);color:#264E7F;font-size:10px;line-height:1.6}
+.plan-flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:12px;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.plan-step{min-height:86px;padding:10px;border-left:1px solid var(--line);background:#FFF}
+.plan-step:first-child{border-left:0}
+.plan-step span{display:block;margin-bottom:5px;color:var(--primary);font-size:8px;font-weight:900}
+.plan-step b{display:block;margin-bottom:4px;font-size:9px}
+.plan-step small{display:block;color:var(--faint);font-size:8px;line-height:1.45}
+
+.view-list{display:grid;gap:0;border-top:1px solid var(--line)}
+.view-row{display:grid;grid-template-columns:minmax(140px,.8fr) minmax(150px,.8fr) minmax(260px,1.5fr) 120px 70px;gap:10px;align-items:center;padding:11px 9px;border-bottom:1px solid var(--line);color:var(--muted);font-size:9px}
+.view-row.header{padding-top:7px;padding-bottom:7px;background:var(--surface-soft);color:var(--faint);font-weight:850}
+.view-row strong{display:block;color:var(--ink);font-size:10px}
+.feature-chips{display:flex;gap:4px;flex-wrap:wrap}
+.feature-chip{padding:2px 5px;border-radius:4px;background:#EEF2F1;color:#52615D;font-size:8px}
+.view-principle{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.principle-item{padding:12px;border-left:1px solid var(--line)}
+.principle-item:first-child{border-left:0}
+.principle-item b{display:block;margin-bottom:4px;font-size:10px}
+.principle-item small{display:block;color:var(--faint);font-size:9px;line-height:1.5}
+
+.projection-matrix{display:grid;grid-template-columns:150px repeat(5,minmax(92px,1fr));border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.projection-cell{min-height:54px;padding:9px;border-left:1px solid var(--line);border-top:1px solid var(--line);font-size:9px;line-height:1.45}
+.projection-cell:nth-child(-n+6){border-top:0;background:var(--surface-soft);color:var(--faint);font-weight:850}
+.projection-cell:nth-child(6n+1){border-left:0;background:var(--surface-soft);color:var(--ink);font-weight:800}
+.projection-cell.on{background:var(--primary-soft);color:#315D56}
+.projection-cell.off{color:#A2ACA9}
+.projection-cell.warn{background:var(--amber-soft);color:#794709}
+.graph-policy{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);gap:18px;align-items:start}
+.policy-rules{display:grid;gap:8px}
+.policy-rule{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;color:var(--muted);font-size:10px;line-height:1.55}
+.rule-mark{width:17px;height:17px;display:grid;place-items:center;border-radius:50%;background:var(--primary-soft);color:var(--primary);font-size:8px;font-weight:900}
+.rule-mark.no{background:var(--red-soft);color:var(--red)}
+.graph-sample{padding:13px;border:1px solid var(--line);border-radius:7px;background:#F9FBFA}
+.graph-sample span{display:block;margin-bottom:8px;color:var(--faint);font-size:8px;font-weight:850}
+.graph-sample code{display:block;color:var(--ink);font-size:9px;line-height:1.75;white-space:pre-wrap}
+
+.readiness-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.65fr);gap:0}
+.check-list{border-right:1px solid var(--line)}
+.check-row{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:9px;align-items:start;padding:12px 16px;border-bottom:1px solid var(--line)}
+.check-row:last-child{border-bottom:0}
+.check-icon{width:19px;height:19px;display:grid;place-items:center;border-radius:50%;background:var(--primary-soft);color:var(--primary);font-size:9px;font-weight:900}
+.check-icon.warn{background:var(--amber-soft);color:var(--amber)}
+.check-copy b{display:block;margin-bottom:2px;font-size:10px}
+.check-copy small{display:block;color:var(--faint);font-size:9px;line-height:1.5}
+.release-summary{padding:18px;background:#FBFCFC}
+.score{display:flex;align-items:flex-end;gap:7px;margin-bottom:4px}
+.score b{font-family:"Source Han Serif SC","Songti SC",serif;font-size:34px;line-height:1;color:var(--primary)}
+.score span{padding-bottom:4px;color:var(--faint);font-size:10px}
+.release-summary>p{color:var(--muted);font-size:9px;line-height:1.6}
+.release-facts{margin:15px 0;border-top:1px solid var(--line)}
+.release-fact{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:9px}
+.release-fact span{color:var(--faint)}
+.release-fact b{color:var(--ink)}
+.dependency-links{display:flex;flex-wrap:wrap;gap:7px}
+.dependency-link{display:inline-flex;align-items:center;gap:5px;padding:6px 8px;border:1px solid var(--line);border-radius:5px;background:#FFF;color:var(--blue);font-size:9px;font-weight:750;text-decoration:none}
+.dependency-link:hover{border-color:#A9BED8}
+
+.drawer-mask{display:none;position:fixed;inset:0;z-index:200;background:rgba(18,31,28,.34)}
+.drawer-mask.open{display:block}
+.drawer{position:absolute;inset:0 0 0 auto;width:min(620px,94vw);display:flex;flex-direction:column;background:#FFF;box-shadow:-18px 0 48px rgba(14,32,28,.18);animation:drawer-in .2s ease-out}
+@keyframes drawer-in{from{transform:translateX(20px);opacity:.55}to{transform:none;opacity:1}}
+.drawer-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:18px 20px;border-bottom:1px solid var(--line)}
+.drawer-head small{display:block;margin-bottom:4px;color:var(--primary);font-size:8px;font-weight:900}
+.drawer-head h2{font-size:17px}
+.drawer-head p{margin-top:4px;color:var(--faint);font-size:9px}
+.icon-btn{width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--line);border-radius:6px;background:#FFF;color:var(--muted);font-size:17px;cursor:pointer}
+.drawer-body{flex:1;overflow:auto}
+.drawer-section{padding:16px 20px;border-bottom:1px solid var(--line)}
+.drawer-section h3{margin-bottom:11px;font-size:11px}
+.projection-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.projection-option{display:flex;align-items:center;gap:6px;min-height:34px;padding:6px 8px;border:1px solid var(--line);border-radius:5px;color:var(--muted);font-size:9px;font-weight:750}
+.projection-option:has(input:checked){border-color:#9DBEB8;background:var(--primary-soft);color:var(--primary)}
+.projection-option input{accent-color:var(--primary)}
+.drawer-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px;border-top:1px solid var(--line);background:#F9FBFA}
+.drawer-foot small{color:var(--faint);font-size:8px}
+.drawer-actions{display:flex;gap:7px}
+.form-error{display:none;margin-top:9px;padding:8px 10px;border-left:3px solid var(--red);background:var(--red-soft);color:var(--red);font-size:9px;line-height:1.5}
+.form-error.show{display:block}
+
+.notice-region{position:fixed;right:18px;bottom:18px;z-index:400;display:grid;gap:8px;pointer-events:none}
+.local-notice{min-width:240px;max-width:360px;padding:10px 12px;border:1px solid #A6C5BF;border-radius:7px;background:#F0F8F6;color:#245F56;box-shadow:var(--shadow);font-size:10px;font-weight:750;animation:notice-in .18s ease-out}
+@keyframes notice-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+
+@media(max-width:1100px){
+  .object-meta{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .meta-item:nth-child(4){border-left:0;padding-left:0}
+  .meta-item:nth-child(n+4){border-top:1px solid var(--line)}
+  .plan-flow{grid-template-columns:1fr 1fr}
+  .plan-step{border-top:1px solid var(--line)}
+  .plan-step:nth-child(-n+2){border-top:0}
+  .projection-matrix{grid-template-columns:130px repeat(5,minmax(90px,1fr));overflow-x:auto}
+}
+@media(max-width:900px){
+  .g-sidebar{display:none}
+  .main{margin-left:0;padding:16px 14px 48px}
+  .definition-shell{grid-template-columns:1fr;margin-top:0}
+  .section-rail{display:none}
+  .mobile-stage{display:block}
+  .object-header{grid-template-columns:1fr}
+  .readiness{padding:0;border-left:0}
+  .binding-layout,.readiness-grid,.graph-policy{grid-template-columns:1fr}
+  .binding-list,.check-list{border-right:0;border-bottom:1px solid var(--line)}
+  .view-row{grid-template-columns:1fr 1fr}
+  .view-row>*:nth-child(3){grid-column:1/-1}
+  .view-row.header{display:none}
+  .view-principle,.identity-policy{grid-template-columns:1fr}
+  .principle-item,.policy-item{border-left:0;border-top:1px solid var(--line)}
+  .principle-item:first-child,.policy-item:first-child{border-top:0}
+}
+@media(max-width:620px){
+  body.dintal-nav-ready>.main,body.dintal-nav-ready>main,.main{width:calc(100vw - 54px)!important;max-width:calc(100vw - 54px)!important;min-width:0!important;overflow-x:hidden}
+  .topline,.stage-head,.section-title,.drawer-foot{align-items:flex-start;flex-direction:column}
+  .top-actions,.stage-actions{width:100%;max-width:100%;min-width:0;flex-direction:column;align-items:stretch;flex-wrap:nowrap}
+  .top-actions .btn,.stage-actions .btn{width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere;padding-left:6px;padding-right:6px;font-size:10px}
+  .object-title h1{font-size:26px}
+  .object-desc{max-width:100%;overflow-wrap:anywhere;word-break:break-all}
+  .stage-head p,.fixture-banner span{overflow-wrap:anywhere;word-break:break-all}
+  .object-meta{grid-template-columns:1fr 1fr}
+  .meta-item,.meta-item:nth-child(4){padding:9px 10px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+  .meta-item:nth-child(odd){padding-left:0;border-left:0}
+  .meta-item:nth-child(-n+2){border-top:0}
+  .field-grid{grid-template-columns:1fr}
+  .field.full{grid-column:auto}
+  .autonomy-row{grid-template-columns:1fr}
+  .choice{justify-content:flex-start}
+  .toolbar{align-items:stretch;flex-direction:column}
+  .toolbar-left,.toolbar-right{width:100%}
+  .search{width:100%}
+  .segments{overflow-x:auto}
+  .toolbar-right .btn{width:100%}
+  .binding-row{grid-template-columns:1fr 1fr}
+  .plan-flow{grid-template-columns:1fr}
+  .plan-step,.plan-step:nth-child(-n+2){border-top:1px solid var(--line);border-left:0}
+  .plan-step:first-child{border-top:0}
+  .projection-options{grid-template-columns:1fr 1fr}
+  .fixture-banner{align-items:flex-start;flex-wrap:wrap}
+  .fixture-banner code{width:100%;margin-left:0;overflow-wrap:anywhere}
+  .drawer{width:100vw}
+}
+</style>
+<link rel="stylesheet" href="cognitive-nav.css">
+<link rel="stylesheet" href="object-capabilities.css?rev=20261020-consistency">
+<script src="object-capabilities.js?rev=20261020-consistency" defer></script>
+<script src="cognitive-nav.js?rev=20261020-consistency" defer></script>
+</head>
+<body class="entity-context-pending">
+
+<section class="entity-context-gate" id="entityContextGate" aria-live="polite">
+  <div class="entity-context-card">
+    <small>ENTITY TYPE WORKBENCH</small>
+    <h1 id="entityContextTitle">缺少对象类型上下文</h1>
+    <p id="entityContextMessage">对象工作台必须由 KOS 中的对象类型版本进入。直接打开页面时不会预装 Task、属性、关系、实例统计或血缘运行记录。</p>
+    <div class="entity-context-contract">
+      <span>对象类型引用</span><code id="entityTypeRefValue">entity_type_ref 未提供</code>
+      <span>Schema 修订</span><code id="entitySchemaRevisionValue">schema_revision 未提供</code>
+    </div>
+    <div class="entity-context-actions"><a class="btn" href="business-map-entity.html">返回 Object Types</a></div>
+  </div>
+</section>
+
+<aside class="g-sidebar">
+  <div class="brand"><span class="brand-mark">C</span><span>Cognitive<small>知识工作台</small></span></div>
+  <nav>
+    <div class="g-label">企业本体</div>
+    <a class="g-item" href="glossary.html">Terminology</a>
+    <a class="g-item" href="business-map-data-standard.html">Value Types</a>
+    <a class="g-item active" href="business-map-entity.html">Object Types</a>
+    <a class="g-item" href="business-map-relation.html">Link Types</a>
+    <a class="g-item" href="business-map-logic.html">Logic</a>
+    <a class="g-item" href="business-map-action.html">Action Types</a>
+    <a class="g-item" href="object-view.html">对象浏览</a>
+    <a class="g-item" href="instance-graph.html">事实图谱</a>
+    <a class="g-item" href="permission-governance.html">权限治理</a>
+  </nav>
+</aside>
+
+<main class="main">
+  <div class="fixture-banner" id="entityFixtureBanner" hidden><b>UX FIXTURE</b><span>Task 对象契约、属性、绑定、视图和投影均为可编辑样例；保存写入浏览器内按范围隔离的草稿，不修改共享批准版本。</span><code>fixture://task-entity-workbench</code></div>
+
+  <div class="topline">
+    <a class="back-link" href="business-map-entity.html">← 返回 Object Types</a>
+    <div class="top-actions">
+      <button class="btn" type="button" onclick="saveDraft()">保存草稿</button>
+      <a class="btn" id="browseEntityInstances" href="object-view.html?type=Task">浏览对象实例 ↗</a>
+      <button class="btn primary" type="button" onclick="switchSection('release')">发布检查</button>
+    </div>
+  </div>
+
+  <header class="object-header">
+    <div>
+      <div class="eyebrow">Object contract · 对象定义</div>
+      <div class="object-title"><h1>Task · 督办任务</h1><span class="revision-pill">task@8-draft</span></div>
+      <p class="object-desc" data-contract="EntityTypeDef.NLDefinition">一次可独立交办、跟踪和销号的督办任务。对象统一身份、语义与访问契约，不要求结构化事实、事件流和证据材料存放在同一数据库。</p>
+    </div>
+    <div class="readiness" aria-label="对象定义完整度">
+      <div class="readiness-label"><span>定义完整度</span><b id="readinessValue">6 / 7</b></div>
+      <div class="progress-track"><i id="readinessBar"></i></div>
+      <small id="readinessHint">证据审阅视图待权限复核</small>
+    </div>
+  </header>
+
+  <div class="object-meta">
+    <div class="meta-item"><span>对象引用</span><code>object://Task</code></div>
+    <div class="meta-item"><span>所属领域</span><b>督办管理</b></div>
+    <div class="meta-item"><span>语义 Owner</span><b>区督查室</b></div>
+    <div class="meta-item"><span>生命周期</span><b class="status-live">Active</b></div>
+    <div class="meta-item"><span>线上修订</span><code>task@7</code></div>
+  </div>
+
+  <div id="objectCapabilities"></div>
+  <div id="objectSchemaPanel" role="tabpanel" aria-labelledby="oc-tab-schema">
+  <select class="mobile-stage" id="mobileStage" aria-label="对象定义工作区" onchange="switchSection(this.value)">
+    <option value="boundary">01 对象边界</option>
+    <option value="identity">02 身份契约</option>
+    <option value="features">03 Properties</option>
+    <option value="relations">Link Types</option>
+    <option value="bindings">04 联邦绑定</option>
+    <option value="views">05 对象视图</option>
+    <option value="projections">06 消费投影</option>
+    <option value="release">07 发布检查</option>
+  </select>
+
+  <div class="definition-shell">
+    <nav class="section-rail" aria-label="对象定义工作区">
+      <div class="rail-label">定义顺序</div>
+      <button class="section-link active" type="button" data-section="boundary" onclick="switchSection('boundary',this)"><span class="section-index">01</span><span>对象边界</span><i class="section-state"></i></button>
+      <button class="section-link" type="button" data-section="identity" onclick="switchSection('identity',this)"><span class="section-index">02</span><span>身份契约</span><i class="section-state"></i></button>
+      <button class="section-link" type="button" data-section="features" onclick="switchSection('features',this)"><span class="section-index">03</span><span>Properties</span><i class="section-state"></i></button>
+      <button class="section-link" type="button" data-section="relations" onclick="switchSection('relations')"><span>↗</span><span>Link Types</span></button>
+      <button class="section-link" type="button" data-section="bindings" onclick="switchSection('bindings',this)"><span class="section-index">04</span><span>联邦绑定</span><i class="section-state"></i></button>
+      <button class="section-link" type="button" data-section="views" onclick="switchSection('views',this)"><span class="section-index">05</span><span>对象视图</span><i class="section-state warn"></i></button>
+      <button class="section-link" type="button" data-section="projections" onclick="switchSection('projections',this)"><span class="section-index">06</span><span>消费投影</span><i class="section-state"></i></button>
+      <button class="section-link" type="button" data-section="release" onclick="switchSection('release',this)"><span class="section-index">07</span><span>发布检查</span><i class="section-state warn"></i></button>
+    </nav>
+
+    <section class="workbench">
+      <div class="pane" id="pane-relations"><header class="stage-head"><div><div class="stage-kicker">SCHEMA / LINKS</div><h2>Link Types</h2></div><a class="btn" href="business-map-relation.html">打开关系列表 ↗</a></header><div id="objectRelations"></div></div>
+      <div class="pane active" id="pane-boundary">
+        <header class="stage-head">
+          <div><div class="stage-kicker">01 · BUSINESS BOUNDARY</div><h2>对象边界</h2><p>先确认 Task 是一个需要独立治理的业务对象，再决定哪些内容属于它的属性，哪些内容应成为独立对象。</p></div>
+          <div class="stage-actions"><button class="btn" type="button" onclick="saveSection('对象边界')">保存边界</button><button class="btn primary" type="button" onclick="switchSection('identity')">下一步</button></div>
+        </header>
+        <div class="section-block">
+          <div class="section-title"><div><h3>业务定义</h3><p>稳定说明对象代表什么、由谁治理，以及何时开始和结束。</p></div><span class="tag primary">EntityTypeDef</span></div>
+          <div class="field-grid">
+            <div class="field full"><label>业务边界 *</label><textarea>一次可独立交办、跟踪和销号的督办任务</textarea></div>
+            <div class="field"><label>语义 Owner *</label><select><option selected>区督查室</option><option>政务服务中心</option><option>数据治理委员会</option></select></div>
+            <div class="field"><label>生命周期 *</label><select><option>Experimental</option><option selected>Active</option><option>Deprecated</option></select></div>
+            <div class="field full"><label>公开契约</label><input value="任务标识、名称、状态、责任主体"><small>跨领域消费者只依赖公开契约，不复制整个对象定义。</small></div>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="section-title"><div><h3>业务自治判断</h3><p>独立身份、生命周期、权限与行动决定是否建成对象；存储位置和数据量不参与判断。</p></div><span class="tag blue">4 / 4 成立</span></div>
+          <div class="autonomy-list">
+            <div class="autonomy-row"><div class="autonomy-copy"><b>有独立业务身份</b><small>督办任务有稳定任务号，可被跨系统引用。</small></div><div class="choice"><label><input type="radio" name="autonomy-identity" checked>是</label><label><input type="radio" name="autonomy-identity">否</label></div></div>
+            <div class="autonomy-row"><div class="autonomy-copy"><b>有独立生命周期</b><small>创建、交办、办理、销号可独立发生。</small></div><div class="choice"><label><input type="radio" name="autonomy-life" checked>是</label><label><input type="radio" name="autonomy-life">否</label></div></div>
+            <div class="autonomy-row"><div class="autonomy-copy"><b>需要独立权限与审计</b><small>不同责任单位只能读取授权范围内的任务与证据。</small></div><div class="choice"><label><input type="radio" name="autonomy-permission" checked>是</label><label><input type="radio" name="autonomy-permission">否</label></div></div>
+            <div class="autonomy-row"><div class="autonomy-copy"><b>会独立参与关系或行动</b><small>任务可分配责任单位，并可触发催办、退回和销号。</small></div><div class="choice"><label><input type="radio" name="autonomy-action" checked>是</label><label><input type="radio" name="autonomy-action">否</label></div></div>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="section-title"><div><h3>拆分判断</h3><p>按业务自治拆分，不按数据库、文件类型或数据量拆分。</p></div></div>
+          <div class="table-scroll"><table class="split-table"><thead><tr><th>候选内容</th><th>建模结论</th><th>判断依据</th><th>后续归属</th></tr></thead><tbody>
+            <tr><td><strong>督办任务</strong></td><td><span class="tag primary">独立对象</span></td><td>有身份、生命周期、权限和行动</td><td><code>object://Task</code></td></tr>
+            <tr><td><strong>进度事件流</strong></td><td><span class="tag blue">流式属性</span></td><td>无独立业务身份，只描述 Task 随时间变化</td><td><code>progress_events</code></td></tr>
+            <tr><td><strong>反馈记录</strong></td><td><span class="tag primary">独立对象</span></td><td>可独立提交、退回、审阅并保留审计</td><td>前往“关系定义”连接 Task 与 Feedback</td></tr>
+            <tr><td><strong>批示扫描件</strong></td><td><span class="tag blue">图片属性</span></td><td>只作为 Task 证据被引用，没有独立业务生命周期</td><td><code>instruction_images</code></td></tr>
+          </tbody></table></div>
+        </div>
+        <div class="section-block"><div class="decision"><span class="decision-mark">✓</span><span><b>边界结论：</b>Task 保持一个完整业务对象；结构化事实、事件流和证据材料通过同一对象身份联邦取得，不按存储拆成技术子实体。</span><span class="tag primary">可继续</span></div></div>
+      </div>
+
+      <div class="pane" id="pane-identity">
+        <header class="stage-head">
+          <div><div class="stage-kicker">02 · IDENTITY CONTRACT</div><h2>身份契约</h2><p>主身份负责稳定引用，来源身份负责跨系统归并；错误合并必须可追溯、可撤销。</p></div>
+          <div class="stage-actions"><button class="btn" type="button" onclick="openIdentityDraft()">＋ 来源身份</button><button class="btn primary" type="button" onclick="switchSection('features')">下一步</button></div>
+        </header>
+        <div class="section-block" data-contract="EntityTypeDef.identity_fields[]">
+          <div class="section-title"><div><h3>身份字段集合</h3><p>身份字段同时也是属性，但必须为单值、对象内保存，并具有稳定时间语义。</p></div><span class="tag primary">2 个身份契约</span></div>
+          <div class="table-scroll"><table class="contract-table"><thead><tr><th>身份</th><th>字段组合</th><th>作用域</th><th>解析方式</th><th>稳定性</th><th>状态</th></tr></thead><tbody>
+            <tr><td><div class="identity-key"><strong>平台主身份</strong><span class="tag primary">Primary</span></div></td><td><code>task_id</code></td><td>全局</td><td>精确唯一</td><td>不可变</td><td><span class="tag primary">有效</span></td></tr>
+            <tr><td><strong>督查系统身份</strong></td><td><code>source_system + source_task_id</code></td><td>来源内</td><td>规范化后精确匹配</td><td>可回溯</td><td><span class="tag primary">有效</span></td></tr>
+          </tbody></table></div>
+        </div>
+        <div class="section-block">
+          <div class="section-title"><div><h3>实体解析策略</h3><p>低置信度记录保持未合并，人工裁决不会覆盖原始来源标识。</p></div></div>
+          <div class="identity-policy">
+            <div class="policy-item"><span>默认冲突策略</span><b>人工复核 <code>human_review</code></b></div>
+            <div class="policy-item"><span>自动合并阈值</span><b>精确身份一致且来源可信</b></div>
+            <div class="policy-item"><span>消歧记录</span><b>依据、置信度、操作者、时间</b></div>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="section-title"><div><h3>身份门禁</h3><p>发布前验证主身份在所有对象视图、关系端点与外部绑定中保持一致。</p></div></div>
+          <div class="decision"><span class="decision-mark">✓</span><span><b>通过：</b><code>task_id</code> 为 <code>inline + one + static</code>；两个外部绑定均声明 <code>object_id_field</code>，没有使用名称或媒体地址代替身份。</span><span class="tag primary">已校验</span></div>
+        </div>
+      </div>
+
+      <div class="pane" id="pane-features">
+        <header class="stage-head">
+          <div><div class="stage-kicker">03 · FEATURE DEFINITIONS</div><h2>Properties</h2><p>界面沿用“属性”称呼；发布契约按 FeatureDef 表达类型与模态、基数、时态、承载、供给和消费用途。</p></div>
+          <div class="stage-actions"><button class="btn primary" type="button" onclick="openFeatureDrawer()">＋ 新增属性</button></div>
+        </header>
+        <div class="toolbar">
+          <div class="toolbar-left"><input class="search" id="featureSearch" placeholder="搜索属性名称或 key" oninput="filterFeatures()"><div class="segments" role="group" aria-label="属性筛选"><button class="segment active" type="button" data-filter="all" onclick="setFeatureFilter('all',this)">全部</button><button class="segment" type="button" data-filter="core" onclick="setFeatureFilter('core',this)">核心</button><button class="segment" type="button" data-filter="external" onclick="setFeatureFilter('external',this)">外部取得</button><button class="segment" type="button" data-filter="derived" onclick="setFeatureFilter('derived',this)">派生</button></div></div>
+          <div class="toolbar-right"><span class="inline-note"><b id="featureCount">8</b> 项属性</span></div>
+        </div>
+        <div class="table-scroll">
+          <table class="feature-table" id="featureTable"><thead><tr><th>属性</th><th>类型与模态</th><th>基数与时态</th><th>承载与绑定</th><th>用途</th><th>供给</th><th></th></tr></thead><tbody>
+            <tr data-kind="core" data-search="任务标识 task_id"><td><div class="feature-name"><b>任务标识</b><code>task_id</code></div></td><td><span class="tag">string</span><span class="tag blue">结构化</span></td><td>单值 · 静态</td><td><span class="tag primary">对象内保存</span></td><td>身份 · 图谱</td><td>来源</td><td><button class="row-action" type="button" title="查看属性" onclick="openFeatureDetail(event,'task_id')">›</button></td></tr>
+            <tr data-kind="core" data-search="任务名称 task_name"><td><div class="feature-name"><b>任务名称</b><code>task_name</code></div></td><td><span class="tag">string</span><span class="tag blue">文本</span></td><td>单值 · 当前值</td><td><span class="tag primary">对象内保存</span></td><td>展示 · 搜索</td><td>来源</td><td><button class="row-action" type="button" title="查看属性" onclick="openFeatureDetail(event,'task_name')">›</button></td></tr>
+            <tr data-kind="core" data-search="任务状态 task_status"><td><div class="feature-name"><b>任务状态</b><code>task_status</code></div></td><td><span class="tag">enum</span><span class="tag blue">结构化</span></td><td>单值 · 当前值</td><td><span class="tag primary">对象内保存</span></td><td>图谱摘要 · 行动</td><td>来源</td><td><button class="row-action" type="button" title="查看属性" onclick="openFeatureDetail(event,'task_status')">›</button></td></tr>
+            <tr data-kind="external" data-search="进度事件流 progress_events"><td><div class="feature-name"><b>进度事件流</b><code>progress_events</code></div></td><td><span class="tag">number</span><span class="tag blue">时序</span></td><td>多值 · 事件流</td><td><span class="tag blue">按查询取得</span><code class="binding-ref">binding.task.progress</code></td><td>趋势 · 窗口聚合</td><td>来源</td><td><button class="row-action" type="button" title="查看属性" onclick="openFeatureDetail(event,'progress_events')">›</button></td></tr>
+            <tr data-kind="external" data-search="任务文档 task_documents"><td><div class="feature-name"><b>任务文档</b><code>task_documents</code></div></td><td><span class="tag">asset_set</span><span class="tag blue">文本</span></td><td>多值 · 有效期</td><td><span class="tag blue">外部引用</span><code class="binding-ref">binding.task.documents</code></td><td>证据 · 语义检索</td><td>来源</td><td><button class="row-action" type="button" title="查看属性" onclick="openFeatureDetail(event,'task_documents')">›</button></td></tr>
+            <tr data-kind="external" data-search="批示扫描件 instruction_images"><td><div class="feature-name"><b>批示扫描件</b><code>instruction_images</code></div></td><td><span class="tag">asset_set</span><span class="tag blue">图片</span></td><td>多值 · 有效期</td><td><span class="tag blue">外部引用</span><code class="binding-ref">binding.task.images</code></td><td>证据 · OCR</td><td>来源</td><td><button class="row-action" type="button" title="查看属性" onclick="openFeatureDetail(event,'instruction_images')">›</button></td></tr>
+            <tr data-kind="derived" data-search="风险摘要 risk_summary"><td><div class="feature-name"><b>风险摘要</b><code>risk_summary</code></div></td><td><span class="tag">string</span><span class="tag blue">文本</span></td><td>可选 · 当前值</td><td><span class="tag primary">对象内保存</span></td><td>图谱摘要 · 展示</td><td><span class="tag amber">派生</span></td><td><button class="row-action" type="button" title="查看属性" onclick="openFeatureDetail(event,'risk_summary')">›</button></td></tr>
+            <tr data-kind="derived" data-search="反馈率 feedback_rate"><td><div class="feature-name"><b>反馈率</b><code>feedback_rate</code></div></td><td><span class="tag">number</span><span class="tag blue">结构化</span></td><td>可选 · 当前值</td><td><span class="tag primary">对象内保存</span></td><td>分析 · 排序</td><td><span class="tag amber">派生</span></td><td><button class="row-action" type="button" title="查看属性" onclick="openFeatureDetail(event,'feedback_rate')">›</button></td></tr>
+          </tbody></table>
+          <div class="empty-filter" id="featureEmpty">没有匹配的属性</div>
+        </div>
+        <div class="legend"><span><b>属性 ≠ 字段：</b>属性定义语义和取得契约</span><span><b>绑定 ≠ 地址：</b>只引用逻辑连接</span><span><b>投影 ≠ 权威源：</b>可按定义重建</span></div>
+      </div>
+
+      <div class="pane" id="pane-bindings">
+        <header class="stage-head">
+          <div><div class="stage-kicker">04 · FEDERATED BINDINGS</div><h2>联邦绑定</h2><p>绑定回答“去哪里、怎样取”；真实地址和密钥由运行环境解析，不写进对象 Schema。</p></div>
+          <div class="stage-actions"><button class="btn" type="button" onclick="notice('已创建空白 StorageBindingDef 草稿')">＋ 新增绑定</button><button class="btn primary" type="button" onclick="switchSection('views')">下一步</button></div>
+        </header>
+        <div class="binding-layout">
+          <div class="binding-list" id="bindingList">
+            <button class="binding-row active" type="button" data-binding="task-progress" onclick="selectBinding(this)"><span><strong>进度事件流</strong><code>task-progress</code></span><span><code>connector.timeseries</code></span><span>5m · 快照</span><span><span class="tag primary">可用</span></span></button>
+            <button class="binding-row" type="button" data-binding="task-documents" onclick="selectBinding(this)"><span><strong>任务文档</strong><code>task-documents</code></span><span><code>connector.documents</code></span><span>最终一致</span><span><span class="tag primary">可用</span></span></button>
+            <button class="binding-row" type="button" data-binding="task-images" onclick="selectBinding(this)"><span><strong>批示扫描件</strong><code>task-images</code></span><span><code>connector.evidence</code></span><span>最终一致</span><span><span class="tag primary">可用</span></span></button>
+          </div>
+          <aside class="binding-inspector" aria-label="联邦绑定详情">
+            <h3 id="bindingTitle">进度事件流</h3><p id="bindingDescription">按对象身份查询进度、风险和状态变化，窗口计算下推到时序平台。</p>
+            <div class="inspector-list">
+              <div class="inspector-item"><span>Binding Ref</span><code id="bindingRef">task-progress</code></div>
+              <div class="inspector-item"><span>Connector Ref</span><code id="connectorRef">connector.timeseries</code></div>
+              <div class="inspector-item"><span>逻辑定位</span><code id="bindingLocator">measurement: task_progress<br>object_id_field: task_id</code></div>
+              <div class="inspector-item"><span>时效与一致性</span><b id="bindingFreshness">5m · snapshot</b></div>
+              <div class="inspector-item"><span>查询能力</span><div class="cap-list" id="bindingCapabilities"><span class="tag blue">filter</span><span class="tag blue">range</span><span class="tag blue">aggregate</span></div></div>
+              <div class="inspector-item"><span>凭据</span><b>由运行环境解析 · 不进入 Schema</b></div>
+            </div>
+          </aside>
+        </div>
+        <div class="query-rehearsal">
+          <div class="section-title"><div><h3>查询计划演练</h3><p>对象定义只提供规划所需的身份、绑定、时间、权限和能力声明。</p></div><button class="btn small" type="button" onclick="notice('联邦查询计划已按当前绑定重新生成')">重新生成计划</button></div>
+          <div class="query-question">查找过去 30 分钟进度停滞、当前风险为高的督办任务，并返回相关任务文档。</div>
+          <div class="plan-flow">
+            <div class="plan-step"><span>01</span><b>权限裁剪</b><small>按角色、领域与属性分级确定可访问范围</small></div>
+            <div class="plan-step"><span>02</span><b>对象注册表</b><small>取得 task_id、当前风险与 Schema Revision</small></div>
+            <div class="plan-step"><span>03</span><b>源端过滤</b><small>在时序源执行 30 分钟窗口和停滞判断</small></div>
+            <div class="plan-step"><span>04</span><b>身份求交</b><small>只为命中 task_id 解析文档引用</small></div>
+            <div class="plan-step"><span>05</span><b>合并返回</b><small>附来源、更新时间与完整性状态</small></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pane" id="pane-views">
+        <header class="stage-head">
+          <div><div class="stage-kicker">05 · OBJECT VIEWS</div><h2>对象视图</h2><p>同一对象按角色和任务选择不同属性，但共享同一身份、时间语义和来源规则。</p></div>
+          <div class="stage-actions"><button class="btn" type="button" onclick="notice('已创建空白 ObjectViewDef 草稿')">＋ 新增视图</button><button class="btn primary" type="button" onclick="switchSection('projections')">下一步</button></div>
+        </header>
+        <div class="section-block" data-contract="EntityTypeDef.object_views[]">
+          <div class="view-list">
+            <div class="view-row header"><span>视图</span><span>角色与任务</span><span>属性集合</span><span>完整性</span><span>状态</span></div>
+            <div class="view-row"><span><strong>任务摘要</strong><code>overview</code></span><span>领导 · 态势浏览</span><div class="feature-chips"><span class="feature-chip">task_id</span><span class="feature-chip">task_name</span><span class="feature-chip">task_status</span><span class="feature-chip">risk_summary</span></div><span>允许部分返回</span><span class="tag primary">有效</span></div>
+            <div class="view-row"><span><strong>办理跟踪</strong><code>tracking</code></span><span>经办人 · 跟踪办理</span><div class="feature-chips"><span class="feature-chip">task_id</span><span class="feature-chip">task_status</span><span class="feature-chip">progress_events</span><span class="feature-chip">feedback_rate</span></div><span>当前状态必须完整</span><span class="tag primary">有效</span></div>
+            <div class="view-row"><span><strong>证据审阅</strong><code>evidence_review</code></span><span>审核员 · 证据核验</span><div class="feature-chips"><span class="feature-chip">task_id</span><span class="feature-chip">task_documents</span><span class="feature-chip">instruction_images</span></div><span>证据引用必须完整</span><span class="tag amber">待授权</span></div>
+          </div>
+        </div>
+        <div class="section-block">
+          <div class="section-title"><div><h3>视图契约原则</h3><p>完整不是所有字段都返回，而是当前任务要求的属性可达、可解释、可授权。</p></div></div>
+          <div class="view-principle">
+            <div class="principle-item"><b>同一身份</b><small>所有视图必须包含或继承 <code>task_id</code>。</small></div>
+            <div class="principle-item"><b>任务完整性</b><small>明确允许部分返回，或指定必须完整的属性。</small></div>
+            <div class="principle-item"><b>权限先行</b><small>属性授权在联邦取数前进入查询计划。</small></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pane" id="pane-projections">
+        <header class="stage-head">
+          <div><div class="stage-kicker">06 · CONSUMER PROJECTIONS</div><h2>消费投影</h2><p>图、搜索、对象存储、时序和向量索引都是用途副本，可以从对象契约与权威来源重建。</p></div>
+          <div class="stage-actions"><button class="btn" type="button" onclick="checkGraphAdmission()">检查图谱准入</button><button class="btn primary" type="button" onclick="switchSection('release')">下一步</button></div>
+        </header>
+        <div class="section-block" data-contract="EntityTypeDef.projections[]">
+          <div class="section-title"><div><h3>属性 × 消费目标</h3><p>每项投影声明模式和字段；空白表示该消费者不持有此属性副本。</p></div><span class="tag primary" id="graphGateStatus">图谱门禁通过</span></div>
+          <div class="table-scroll"><div class="projection-matrix">
+            <div class="projection-cell">属性</div><div class="projection-cell">图谱</div><div class="projection-cell">搜索</div><div class="projection-cell">对象存储</div><div class="projection-cell">时序</div><div class="projection-cell">向量</div>
+            <div class="projection-cell">task_id</div><div class="projection-cell on">identity</div><div class="projection-cell on">keyword</div><div class="projection-cell off">—</div><div class="projection-cell on">tag</div><div class="projection-cell off">—</div>
+            <div class="projection-cell">task_name</div><div class="projection-cell on">summary</div><div class="projection-cell on">keyword</div><div class="projection-cell off">—</div><div class="projection-cell off">—</div><div class="projection-cell off">—</div>
+            <div class="projection-cell">progress_events</div><div class="projection-cell off">—</div><div class="projection-cell off">—</div><div class="projection-cell off">—</div><div class="projection-cell on">full_fact</div><div class="projection-cell off">—</div>
+            <div class="projection-cell">task_documents</div><div class="projection-cell off">—</div><div class="projection-cell on">summary</div><div class="projection-cell on">full_fact</div><div class="projection-cell off">—</div><div class="projection-cell on">derived</div>
+            <div class="projection-cell">risk_summary</div><div class="projection-cell on">summary</div><div class="projection-cell on">summary</div><div class="projection-cell off">—</div><div class="projection-cell off">—</div><div class="projection-cell off">—</div>
+          </div></div>
+        </div>
+        <div class="section-block">
+          <div class="section-title"><div><h3>图谱准入策略</h3><p>只有值得遍历、语义稳定且可复用推理的内容进入图谱。</p></div></div>
+          <div class="graph-policy">
+            <div class="policy-rules">
+              <div class="policy-rule"><span class="rule-mark">✓</span><span><b>允许：</b>稳定对象身份、已定义关系、当前摘要、经确认的物化事实。</span></div>
+              <div class="policy-rule"><span class="rule-mark">✓</span><span><b>要求：</b>摘要保留事实时间、来源和证据引用。</span></div>
+              <div class="policy-rule"><span class="rule-mark no">×</span><span><b>禁止：</b>原始事件点、文档正文、图片音视频和高维向量直接复制进图。</span></div>
+            </div>
+            <div class="graph-sample"><span>本修订的图谱投影</span><code>Task {
+  task_id,
+  task_name,
+  task_status,
+  risk_summary,
+  source_ref,
+  observed_at
+}</code></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pane" id="pane-release">
+        <header class="stage-head">
+          <div><div class="stage-kicker">07 · RELEASE GATE</div><h2>发布检查</h2><p>发布时冻结对象边界、身份、属性、绑定、视图、投影及兼容性结果，形成不可变 Schema Revision。</p></div>
+          <div class="stage-actions"><button class="btn" type="button" onclick="runReleaseChecks()">重新检查</button><button class="btn primary" id="publishButton" type="button" aria-disabled="true" onclick="submitRelease()">提交审核</button></div>
+        </header>
+        <div class="readiness-grid">
+          <div class="check-list" id="releaseChecks">
+            <div class="check-row"><span class="check-icon">✓</span><div class="check-copy"><b>对象边界完整</b><small>自治判断成立，未按存储拆分技术实体。</small></div><span class="tag primary">通过</span></div>
+            <div class="check-row"><span class="check-icon">✓</span><div class="check-copy"><b>主身份稳定</b><small><code>task_id</code> 为对象内单值属性，来源身份可回溯。</small></div><span class="tag primary">通过</span></div>
+            <div class="check-row"><span class="check-icon">✓</span><div class="check-copy"><b>外部属性已绑定</b><small>3 项 ref/query 属性均引用有效 StorageBindingDef。</small></div><span class="tag primary">通过</span></div>
+            <div class="check-row"><span class="check-icon">✓</span><div class="check-copy"><b>查询能力可满足</b><small>时序窗口过滤与聚合可下推；文档支持内容、元数据和版本读取。</small></div><span class="tag primary">通过</span></div>
+            <div class="check-row"><span class="check-icon">✓</span><div class="check-copy"><b>图谱投影合规</b><small>外部原始属性未进入图谱，只投影身份与当前摘要。</small></div><span class="tag primary">通过</span></div>
+            <div class="check-row"><span class="check-icon warn">!</span><div class="check-copy"><b>证据审阅视图待授权</b><small><code>instruction_images</code> 尚未绑定“审核员”属性级读取策略。</small></div><a class="dependency-link" href="permission-governance.html">前往权限治理 ↗</a></div>
+          </div>
+          <aside class="release-summary">
+            <div class="score"><b>86</b><span>/ 100</span></div>
+            <p>当前修订可保存和评审，但需要先闭合 1 项授权门禁才能发布。</p>
+            <div class="release-facts">
+              <div class="release-fact"><span>当前草稿</span><b>task@8-draft</b></div>
+              <div class="release-fact"><span>线上版本</span><b>task@7</b></div>
+              <div class="release-fact"><span>兼容性</span><b>向后兼容</b></div>
+              <div class="release-fact"><span>变更</span><b>7 项</b></div>
+              <div class="release-fact"><span>阻断项</span><b style="color:var(--amber)">1 项</b></div>
+              <div class="release-fact"><span>检查时间</span><b id="checkTime">2026-07-21 16:30</b></div>
+            </div>
+            <button class="btn" style="width:100%" type="button" onclick="saveDraft()">保存当前修订</button>
+          </aside>
+        </div>
+        <div class="section-block">
+          <div class="section-title"><div><h3>变更与影响</h3><p>关系、Logic 与 Action 在各自定义功能中维护；这里仅展示对当前对象修订的引用影响。</p></div><span class="tag blue">只读依赖</span></div>
+          <div class="table-scroll"><table class="contract-table"><thead><tr><th>本次变更</th><th>兼容性</th><th>影响消费者</th><th>状态</th></tr></thead><tbody>
+            <tr><td><code>progress_events</code> 增加事件流语义</td><td>兼容</td><td>办理跟踪、趋势分析</td><td><span class="tag primary">已校验</span></td></tr>
+            <tr><td><code>task_documents</code> 改为外部引用</td><td>需重建投影</td><td>证据审阅、语义搜索</td><td><span class="tag primary">已校验</span></td></tr>
+            <tr><td>新增 <code>evidence_review</code> 视图</td><td>兼容</td><td>审核角色</td><td><span class="tag amber">待授权</span></td></tr>
+          </tbody></table></div>
+        </div>
+        <div class="section-block">
+          <div class="section-title"><div><h3>外部定义引用</h3><p>对象工作台不重复编辑这些资产，发布检查只锁定其不可变引用。</p></div></div>
+          <div class="dependency-links">
+            <a class="dependency-link" href="business-map-relation.html">Link Types · 5 个引用 ↗</a>
+            <a class="dependency-link" href="business-map-logic.html">Logic · 3 个引用 ↗</a>
+            <a class="dependency-link" href="business-map-action.html">Action Types · 2 个引用 ↗</a>
+            <a class="dependency-link" href="permission-governance.html">权限治理 · 1 项待办 ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  </div>
+</main>
+
+<div class="drawer-mask" id="featureDrawer" role="dialog" aria-modal="true" aria-labelledby="featureDrawerTitle" onclick="if(event.target===this)closeFeatureDrawer()">
+  <form class="drawer" onsubmit="saveFeature(event)">
+    <header class="drawer-head">
+      <div><small>FEATURE DEFINITION</small><h2 id="featureDrawerTitle">新增 Property</h2><p>业务界面称“属性”，保存时形成 FeatureDef 草稿。</p></div>
+      <button class="icon-btn" type="button" title="关闭" aria-label="关闭" onclick="closeFeatureDrawer()">×</button>
+    </header>
+    <div class="drawer-body">
+      <section class="drawer-section">
+        <h3>基本语义</h3>
+        <div class="field-grid">
+          <div class="field"><label>属性名称 *</label><input id="newFeatureName" placeholder="如 办理温度"></div>
+          <div class="field"><label>属性 key *</label><input id="newFeatureKey" placeholder="如 handling_temperature"></div>
+          <div class="field full"><label>业务定义 *</label><textarea id="newFeatureDescription" placeholder="说明它表达的事实及业务口径"></textarea></div>
+          <div class="field"><label>值类型 *</label><select id="newFeatureType"><option>string</option><option>number</option><option>integer</option><option>boolean</option><option>datetime</option><option>asset_set</option></select></div>
+          <div class="field"><label>模态 *</label><select id="newFeatureModality"><option value="structured">结构化</option><option value="text">文本</option><option value="image">图片</option><option value="audio">音频</option><option value="video">视频</option><option value="timeseries">时序</option><option value="vector">向量</option></select></div>
+        </div>
+      </section>
+      <section class="drawer-section">
+        <h3>形态与取得</h3>
+        <div class="field-grid">
+          <div class="field"><label>基数 *</label><select id="newFeatureCardinality"><option value="one">单值</option><option value="optional">可选</option><option value="many">多值</option></select></div>
+          <div class="field"><label>时态 *</label><select id="newFeatureTemporality"><option value="static">静态</option><option value="current" selected>当前值</option><option value="valid_time">有效期</option><option value="bitemporal">双时态</option><option value="event_stream">事件流</option></select></div>
+          <div class="field"><label>承载方式 *</label><select id="newFeatureCarrier" onchange="syncBindingFields()"><option value="inline">对象内保存</option><option value="ref">外部引用</option><option value="query">按查询取得</option></select></div>
+          <div class="field"><label>供给方式 *</label><select id="newFeatureSupply"><option value="source">来源数据</option><option value="derived">系统派生</option><option value="declared">人工声明</option></select></div>
+        </div>
+      </section>
+      <section class="drawer-section" id="bindingFields" hidden>
+        <h3>联邦绑定</h3>
+        <div class="field-grid">
+          <div class="field full"><label>Binding Ref *</label><select id="newFeatureBinding"><option value="">选择逻辑绑定</option><option value="task-progress">task-progress · 时序查询</option><option value="task-documents">task-documents · 文档引用</option><option value="task-images">task-images · 图片引用</option></select><small>连接地址与密钥不进入对象定义。</small></div>
+          <div class="field"><label>缺失策略</label><select><option>允许部分返回</option><option>查询必须完整</option></select></div>
+          <div class="field"><label>默认取得</label><select><option>按需</option><option>视图加载时</option><option>批量预取</option></select></div>
+        </div>
+      </section>
+      <section class="drawer-section">
+        <h3>消费用途</h3>
+        <div class="projection-options">
+          <label class="projection-option"><input type="checkbox" name="projection" value="graph">图谱</label>
+          <label class="projection-option"><input type="checkbox" name="projection" value="search">搜索</label>
+          <label class="projection-option"><input type="checkbox" name="projection" value="object">对象存储</label>
+          <label class="projection-option"><input type="checkbox" name="projection" value="timeseries">时序</label>
+          <label class="projection-option"><input type="checkbox" name="projection" value="vector">向量</label>
+          <label class="projection-option"><input type="checkbox" name="projection" value="display">对象视图</label>
+        </div>
+        <div class="form-error" id="featureError"></div>
+      </section>
+    </div>
+    <footer class="drawer-foot"><small>保存后进入当前 Schema Revision 草稿，不直接发布。</small><div class="drawer-actions"><button class="btn" type="button" onclick="closeFeatureDrawer()">取消</button><button class="btn primary" type="submit">保存属性</button></div></footer>
+  </form>
+</div>
+
+<div class="notice-region" id="noticeRegion" aria-live="polite"></div>
+
+<script>
+const entityContextQuery=new URLSearchParams(location.search);
+const entityFixture=entityContextQuery.get('fixture');
+const entityTypeRef=entityContextQuery.get('entity_type_ref');
+const entitySchemaRevision=entityContextQuery.get('schema_revision');
+const entityTypeKey=(entityTypeRef||'object://Task').replace(/^object:\/\//,'');
+const browseEntityUrl=new URL('object-view.html',location.href);
+browseEntityUrl.search='';
+browseEntityUrl.searchParams.set('type',entityTypeKey);
+if(entityContextQuery.get('uiScale'))browseEntityUrl.searchParams.set('uiScale',entityContextQuery.get('uiScale'));
+if(!entityFixture){
+  browseEntityUrl.searchParams.set('source','entity-workbench');
+  if(entitySchemaRevision)browseEntityUrl.searchParams.set('schema_revision',entitySchemaRevision);
+}
+document.getElementById('browseEntityInstances').href=browseEntityUrl.href;
+document.getElementById('entityTypeRefValue').textContent=entityTypeRef||'entity_type_ref 未提供';
+document.getElementById('entitySchemaRevisionValue').textContent=entitySchemaRevision||'schema_revision 未提供';
+
+if(entityFixture==='task-entity-workbench'){
+  document.body.classList.remove('entity-context-pending');
+  document.getElementById('entityFixtureBanner').hidden=false;
+  document.title='[UX 样例] Task · Object Type — Cognitive';
+}else if(entityFixture){
+  document.getElementById('entityContextTitle').textContent='无法识别对象工作台样例';
+  document.getElementById('entityContextMessage').textContent=`fixture=${entityFixture} 未注册。页面不会回退到 Task 样例。`;
+}else if(entityTypeRef&&entitySchemaRevision){
+  document.getElementById('entityContextTitle').textContent='等待对象类型 Repository';
+  document.getElementById('entityContextMessage').textContent='已收到对象类型引用与 Schema Revision，但静态 UX 页面无法解析 Repository 记录，因此不会用 Task 数据替代真实对象类型。';
+}else if(entityTypeRef||entitySchemaRevision){
+  document.getElementById('entityContextTitle').textContent='对象类型上下文不完整';
+  document.getElementById('entityContextMessage').textContent='必须同时提供 entity_type_ref 与 schema_revision，避免把不同修订的属性、绑定、视图和投影混在一起。';
+}
+
+const allowedSections=['boundary','identity','features','relations','bindings','views','projections','release'];
+function switchSection(id){
+  document.getElementById('objectSchemaPanel').hidden=false;
+  document.querySelector('[data-oc-tab="schema"]')?.click();
+  if(!allowedSections.includes(id))id='boundary';
+  document.querySelectorAll('.pane').forEach(pane=>pane.classList.toggle('active',pane.id===`pane-${id}`));
+  document.querySelectorAll('.section-link').forEach(link=>link.classList.toggle('active',link.dataset.section===id));
+  document.getElementById('mobileStage').value=id;
+  const url=new URL(location.href);url.searchParams.set('section',id);history.replaceState(null,'',url.href);
+  document.querySelector('.workbench').scrollIntoView({block:'start',behavior:'smooth'});
+}
+
+function notice(message){
+  if(window.cognitiveNotice){window.cognitiveNotice(message,{tone:'good'});return}
+  const region=document.getElementById('noticeRegion');
+  const item=document.createElement('div');item.className='local-notice';item.textContent=message;region.append(item);
+  setTimeout(()=>item.remove(),2600);
+}
+function entityDraftStorageKey(){return 'cognitive-original-entity-draft-v2:'+ (window.CognitiveWorkspace?.scope||'project')+':'+(entityContextQuery.get('draft_id')||'Task')}
+function entityFormFields(){return [...document.querySelectorAll('.pane input,.pane textarea,.pane select')]}
+function entityDefinition(){
+ const boundary=document.querySelector('#pane-boundary textarea'),owner=document.querySelector('#pane-boundary select');
+ return {entity_type_ref:entityTypeRef||'object://Task',business_definition:boundary?.value,owner:owner?.value,properties:[...document.querySelectorAll('#featureTable tbody tr')].map(row=>({key:row.querySelector('.feature-name code')?.textContent,name:row.querySelector('.feature-name b')?.textContent,type:row.cells[1]?.textContent,cardinality_temporality:row.cells[2]?.textContent,carrier:row.cells[3]?.textContent,purposes:row.cells[4]?.textContent}))};
+}
+let entityBaseline;
+function collectEntityDraft(){return {definition:entityDefinition(),fields:entityFormFields().map(el=>({value:el.value,checked:el.checked})),features:document.querySelector('#featureTable tbody').innerHTML,saved_at:new Date().toISOString()}}
+function saveSection(name){saveDraft(name)}
+function saveDraft(section='对象完整契约'){
+  const saved=collectEntityDraft();
+  if(window.CognitiveWorkspace&&!CognitiveWorkspace.recordDraft('object:'+saved.definition.entity_type_ref,section,'Object',saved.definition,entityBaseline))return;
+  try{localStorage.setItem(entityDraftStorageKey(),JSON.stringify(saved))}catch(_){notice('浏览器未能保存草稿');return}
+  notice('已保存到当前范围的本地草稿；共享批准版本保持固定');
+}
+function restoreEntityDraft(){
+  entityBaseline=entityDefinition();
+  if(window.CognitiveWorkspace?.readOnly){document.querySelector('.revision-pill').textContent='task@7 · 已发布';return}
+  let saved;try{saved=JSON.parse(localStorage.getItem(entityDraftStorageKey())||'null')}catch(_){}
+  if(!saved||window.CognitiveWorkspace?.readOnly)return;
+  const fields=entityFormFields();saved.fields?.forEach((value,index)=>{const el=fields[index];if(el){el.value=value.value;if(el.type==='checkbox'||el.type==='radio')el.checked=value.checked}});
+  if(saved.features)document.querySelector('#featureTable tbody').innerHTML=saved.features;
+  document.querySelectorAll('#featureTable tbody tr').forEach(row=>{const key=row.querySelector('.feature-name code')?.textContent;const button=row.querySelector('.row-action');if(button)button.onclick=event=>openFeatureDetail(event,key)});
+  filterFeatures();
+}
+document.addEventListener('DOMContentLoaded',restoreEntityDraft);
+
+function openIdentityDraft(){notice('来源身份草稿已创建，等待填写字段组合与作用域')}
+
+let activeFeatureFilter='all';
+function setFeatureFilter(filter,button){
+  activeFeatureFilter=filter;
+  document.querySelectorAll('.segment').forEach(item=>item.classList.toggle('active',item===button));
+  filterFeatures();
+}
+function filterFeatures(){
+  const query=document.getElementById('featureSearch').value.trim().toLowerCase();
+  let visible=0;
+  document.querySelectorAll('#featureTable tbody tr').forEach(row=>{
+    const filterMatch=activeFeatureFilter==='all'||row.dataset.kind===activeFeatureFilter;
+    const searchMatch=!query||(row.dataset.search||'').toLowerCase().includes(query);
+    const show=filterMatch&&searchMatch;row.hidden=!show;if(show)visible++;
+  });
+  document.getElementById('featureCount').textContent=String(visible);
+  document.getElementById('featureEmpty').style.display=visible?'none':'block';
+}
+function openFeatureDetail(event,key){event.stopPropagation();notice(`已选择属性 ${key}；正式实现将打开该 FeatureDef 修订`) }
+
+function openFeatureDrawer(){
+  document.getElementById('featureDrawer').classList.add('open');
+  document.body.style.overflow='hidden';
+  setTimeout(()=>document.getElementById('newFeatureName').focus(),40);
+}
+function closeFeatureDrawer(){
+  document.getElementById('featureDrawer').classList.remove('open');
+  document.body.style.overflow='';
+  document.getElementById('featureError').classList.remove('show');
+}
+function syncBindingFields(){
+  const external=document.getElementById('newFeatureCarrier').value!=='inline';
+  document.getElementById('bindingFields').hidden=!external;
+}
+function saveFeature(event){
+  event.preventDefault();
+  const name=document.getElementById('newFeatureName').value.trim();
+  const key=document.getElementById('newFeatureKey').value.trim();
+  const carrier=document.getElementById('newFeatureCarrier').value;
+  const binding=document.getElementById('newFeatureBinding').value;
+  const error=document.getElementById('featureError');
+  if(!name||!/^[a-z][a-z0-9_]*$/.test(key)){
+    error.textContent='请填写属性名称，并使用 snake_case 属性 key。';error.classList.add('show');return;
+  }
+  if(carrier!=='inline'&&!binding){
+    error.textContent='外部引用或按查询取得的属性必须选择 Binding Ref。';error.classList.add('show');return;
+  }
+  if([...document.querySelectorAll('#featureTable tbody .feature-name code')].some(code=>code.textContent===key)){
+    error.textContent=`属性 key ${key} 已存在。`;error.classList.add('show');return;
+  }
+  const modality=document.getElementById('newFeatureModality');
+  const cardinality=document.getElementById('newFeatureCardinality');
+  const temporality=document.getElementById('newFeatureTemporality');
+  const type=document.getElementById('newFeatureType').value;
+  const supply=document.getElementById('newFeatureSupply').value;
+  const projectionValues=[...document.querySelectorAll('input[name="projection"]:checked')].map(input=>input.value);
+  const row=document.createElement('tr');
+  row.dataset.kind=supply==='derived'?'derived':carrier==='inline'?'core':'external';
+  row.dataset.search=`${name} ${key}`;
+  const carrierLabel={inline:'对象内保存',ref:'外部引用',query:'按查询取得'}[carrier];
+  row.innerHTML=`<td><div class="feature-name"><b>${escapeHtml(name)}</b><code>${escapeHtml(key)}</code></div></td><td><span class="tag">${escapeHtml(type)}</span><span class="tag blue">${escapeHtml(modality.options[modality.selectedIndex].text)}</span></td><td>${escapeHtml(cardinality.options[cardinality.selectedIndex].text)} · ${escapeHtml(temporality.options[temporality.selectedIndex].text)}</td><td><span class="tag ${carrier==='inline'?'primary':'blue'}">${carrierLabel}</span>${binding?`<code class="binding-ref">${escapeHtml(binding)}</code>`:''}</td><td>${projectionValues.length?projectionValues.join(' · '):'未选择'}</td><td>${supply==='derived'?'<span class="tag amber">派生</span>':'来源'}</td><td><button class="row-action" type="button" title="查看属性">›</button></td>`;
+  row.querySelector('.row-action').onclick=event=>openFeatureDetail(event,key);
+  document.querySelector('#featureTable tbody').append(row);
+  closeFeatureDrawer();event.currentTarget.reset();syncBindingFields();activeFeatureFilter='all';
+  document.querySelectorAll('.segment').forEach(item=>item.classList.toggle('active',item.dataset.filter==='all'));
+  filterFeatures();notice(`属性 ${name} 已加入 task@8-draft`);
+}
+function escapeHtml(value){return String(value).replace(/[&<>"]/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[char]))}
+
+const bindingDetails={
+  'task-progress':{title:'进度事件流',description:'按对象身份查询进度、风险和状态变化，窗口计算下推到时序平台。',connector:'connector.timeseries',locator:'measurement: task_progress<br>object_id_field: task_id',freshness:'5m · snapshot',capabilities:['filter','range','aggregate']},
+  'task-documents':{title:'任务文档',description:'解析任务文档的内容、元数据和版本；对象只保存稳定引用。',connector:'connector.documents',locator:'collection: task_documents<br>object_id_field: task_id',freshness:'eventual',capabilities:['content','metadata','version']},
+  'task-images':{title:'批示扫描件',description:'按任务身份读取批示扫描件及 OCR 派生结果，原图不进入图谱。',connector:'connector.evidence',locator:'collection: task_evidence<br>prefix: instructions/{object_id}/',freshness:'eventual',capabilities:['content','metadata','version']}
+};
+function selectBinding(button){
+  document.querySelectorAll('.binding-row').forEach(row=>row.classList.toggle('active',row===button));
+  const item=bindingDetails[button.dataset.binding];
+  document.getElementById('bindingTitle').textContent=item.title;
+  document.getElementById('bindingDescription').textContent=item.description;
+  document.getElementById('bindingRef').textContent=button.dataset.binding;
+  document.getElementById('connectorRef').textContent=item.connector;
+  document.getElementById('bindingLocator').innerHTML=item.locator;
+  document.getElementById('bindingFreshness').textContent=item.freshness;
+  document.getElementById('bindingCapabilities').innerHTML=item.capabilities.map(cap=>`<span class="tag blue">${cap}</span>`).join('');
+}
+function checkGraphAdmission(){
+  const status=document.getElementById('graphGateStatus');status.textContent='图谱门禁通过 · 刚刚';
+  notice('图谱投影未包含外部原始属性');
+}
+function runReleaseChecks(){
+  document.getElementById('checkTime').textContent=new Intl.DateTimeFormat('zh-CN',{hour12:false,month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).format(new Date());
+  notice('发布检查完成：5 项通过，1 项待处理');
+}
+function submitRelease(){notice('证据审阅视图仍缺少属性级授权，暂不能提交审核')}
+
+document.addEventListener('keydown',event=>{if(event.key==='Escape')closeFeatureDrawer()});
+const initialSection=entityContextQuery.get('section');
+if(allowedSections.includes(initialSection))switchSection(initialSection);
+</script>
+
+
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+ const q=new URLSearchParams(location.search),scope=q.get('ux_scope')||'project',workspace=q.get('workspace_id')||'demo-supervision';
+ const schema=document.getElementById('objectSchemaPanel');
+ window.CognitiveObjectCapabilities.mount(document.getElementById('objectCapabilities'),{
+  objectType:entityTypeKey,ontologyVersion:entitySchemaRevision||'',demo:entityFixture==='task-entity-workbench',scope:{scope,...(scope==='enterprise'?{}:{workspace_id:workspace})},initialTab:q.get('tab')||'schema',
+  onTab(tab){schema.hidden=tab!=='schema'},
+  onTabChange(tab){const u=new URL(location.href);u.searchParams.set('tab',tab);history.replaceState(null,'',u)},
+  onData(data){
+   if(entityFixture==='task-entity-workbench'){document.getElementById('objectRelations').innerHTML=window.CognitiveObjectCapabilities.relations(data.relations);return}
+   const e=escapeHtml,info=data.schema;
+   document.body.classList.remove('entity-context-pending');document.title=entityTypeKey+' · Object Type';
+   document.querySelector('.object-title h1').textContent=entityTypeKey+' · '+(info.name||'');
+   document.querySelector('.revision-pill').textContent=data.ontology_version+' · 当前本体快照';
+   const desc=document.querySelector('.object-desc,.object-header .dn-help p');if(desc)desc.textContent=info.description||'';const help=document.querySelector('.object-header .dn-help summary');if(help)help.title=info.description||'';
+   document.querySelector('.readiness').hidden=true;
+   document.querySelector('.object-meta').innerHTML='<div class="meta-item"><span>对象引用</span><code>'+e(entityTypeKey)+'</code></div><div class="meta-item"><span>所属领域</span><b>'+e(info.domain||'未声明')+'</b></div><div class="meta-item"><span>主身份</span><code>'+e((info.identity_fields||[]).join(', ')||'未声明')+'</code></div>';
+   document.querySelectorAll('.top-actions button').forEach(b=>b.hidden=true);
+   schema.innerHTML='<div class="oc-panel"><header><div><small>SCHEMA / '+e(entityTypeKey)+'</small><h2>Properties</h2><p>当前本体快照的只读定义。</p></div></header><div class="oc-table-scroll"><table><thead><tr><th>Property</th><th>类型</th><th>业务定义</th></tr></thead><tbody>'+Object.entries(info.properties||{}).sort().map(([id,p])=>'<tr><td><code>'+e(id)+'</code></td><td>'+e(p.type)+'</td><td>'+e(p.description)+'</td></tr>').join('')+'</tbody></table></div></div><div class="oc-panel"><header><h2>Link Types</h2></header>'+window.CognitiveObjectCapabilities.relations(data.relations)+'</div>';
+  },
+  onNavigate(tab,item){const pages={actions:'business-map-action.html',queries:'functions.html',logics:'business-map-logic.html'},u=new URL(pages[tab],location.href);for(const key of ['ux_workbench','ux_scope','ux_mode','workspace_id','ux_demo'])if(q.has(key))u.searchParams.set(key,q.get(key));u.searchParams.set('object_type',entityTypeKey);if(tab==='actions'&&entityFixture)u.searchParams.set('fixture','government-kos-action-catalog');if(item&&tab==='queries'){u.searchParams.set('function_id',item.id);u.searchParams.set('version',item.version)}location.href=u.href}
+ });
+});
+</script>
+
+</body>
+</html>

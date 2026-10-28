@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>对话外壳 · 交互原型</title>
+<style>
+:root{
+  --bg:#F3F4F6;--surface:#FFFFFF;--text:#111827;--muted:#6B7280;--accent:#2563EB;--line:#E5E7EB;
+  --diff-add:#16A34A;--diff-modify:#2563EB;--diff-delete:#DC2626;--diff-pending:#CA8A04;
+  --fs-page-title:16px;--fs-section:13px;--fs-body:12.5px;--fs-meta:11px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:500 var(--fs-body)/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--text);background:var(--bg);display:flex;flex-direction:column}
+button{font:inherit;cursor:pointer}
+.banner{background:#FEF9C3;border-bottom:1px solid #FDE68A;padding:4px 14px;font-size:var(--fs-meta);color:#713F12;display:flex;gap:10px;align-items:center}
+.banner b{font-weight:700}
+/* 顶栏 */
+.topbar{height:44px;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;padding:0 14px;flex-shrink:0}
+.ctx{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:var(--fs-meta);flex:1;min-width:0;white-space:nowrap;overflow:hidden}
+.ctx b{color:var(--text);font-weight:650;font-size:var(--fs-section)}
+.ctx .sep{color:#D1D5DB}
+.mode{border:1px solid var(--line);border-radius:3px;padding:0 6px;color:var(--text)}
+.capbtn{border:none;background:none;color:var(--accent);padding:0;font-size:var(--fs-meta)}
+.nav{display:flex;gap:4px;align-items:center}
+.nav button{border:none;background:none;padding:6px 8px;border-radius:4px;color:var(--text)}
+.nav button.on{background:#EFF6FF;color:var(--accent);font-weight:650}
+.count{display:inline-block;min-width:16px;padding:0 4px;border-radius:8px;background:var(--text);color:#fff;font-size:10px;text-align:center;margin-left:3px}
+.who{font-size:var(--fs-meta);color:var(--muted);display:flex;align-items:center;gap:4px;margin-left:6px}
+.who select{font:inherit;border:1px solid var(--line);border-radius:4px;padding:2px 4px;background:var(--surface)}
+.cappop{position:absolute;top:44px;left:14px;width:420px;background:var(--surface);border:1px solid var(--line);border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.08);padding:10px 12px;z-index:20;display:none}
+.cappop.show{display:block}
+.cappop h4{margin:0 0 6px;font-size:var(--fs-section);font-weight:650}
+.cappop table{width:100%;border-collapse:collapse}
+.cappop td{padding:3px 4px;border-top:1px solid var(--line);font-size:var(--fs-meta)}
+.cappop .no{color:var(--muted)}
+/* 主体 */
+.main{flex:1;display:flex;min-height:0}
+.threads{width:200px;background:var(--surface);border-right:1px solid var(--line);padding:10px 8px;overflow:auto;flex-shrink:0}
+.threads .new{width:100%;border:1px dashed var(--line);background:none;border-radius:4px;padding:5px;color:var(--muted);margin-bottom:8px}
+.threads h5{margin:10px 6px 4px;font-size:var(--fs-meta);color:var(--muted);font-weight:650}
+.tl{display:flex;justify-content:space-between;align-items:center;padding:5px 8px;border-radius:4px;cursor:pointer}
+.tl:hover{background:var(--bg)}
+.tl.on{background:#EFF6FF;color:var(--accent);font-weight:650}
+.center{flex:1;display:flex;flex-direction:column;min-width:0}
+.conv{flex:1;overflow:auto;padding:16px 22px}
+.msg{margin:0 0 10px;max-width:760px}
+.msg .who2{font-size:var(--fs-meta);color:var(--muted);margin-bottom:2px}
+.msg.user .body{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:7px 10px;display:inline-block}
+.sup{color:var(--accent);cursor:pointer;font-size:10px;vertical-align:super;margin-left:1px}
+.tag{font-size:10px;border:1px solid var(--line);border-radius:3px;padding:0 4px;color:var(--muted);margin-left:4px}
+.cap{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;color:#374151;margin:0 0 6px;max-width:760px;display:flex;gap:8px;align-items:baseline}
+.cap .k{width:14px;flex-shrink:0;text-align:center}
+.cap .nm{min-width:96px;font-weight:650}
+.cap .cl{min-width:42px;color:var(--muted)}
+.cap .res{color:var(--muted)}
+.cap.denied{color:var(--diff-delete)}
+.cap.blocked .nm{text-decoration:line-through}
+.sys{font-size:var(--fs-meta);color:var(--muted);margin:4px 0 10px;max-width:760px}
+.sys button{border:none;background:none;color:var(--accent);padding:0;font-size:var(--fs-meta)}
+/* 卡片 */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;margin:0 0 12px;max-width:760px}
+.card.flash{box-shadow:0 0 0 2px #BFDBFE}
+.card .hd{display:flex;justify-content:space-between;align-items:center;padding:7px 12px;border-bottom:1px solid var(--line)}
+.card .hd .t{font-weight:650;font-size:var(--fs-section)}
+.card .hd .ty{color:var(--muted);font-weight:500;margin-right:6px}
+.st{font-size:var(--fs-meta);border:1px solid var(--line);border-radius:3px;padding:0 6px;color:var(--muted)}
+.st.pending{color:var(--text);border-color:#9CA3AF}
+.st.done{color:var(--muted)}
+.st.stale{color:var(--muted);text-decoration:line-through}
+.card .bd{padding:8px 12px}
+.card .sum{margin-bottom:4px}
+.card .ln{color:#374151;font-size:12px;white-space:pre-wrap}
+.card .meta{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:var(--fs-meta);margin-top:6px}
+.card .meta button{border:none;background:none;color:var(--accent);padding:0;font-size:var(--fs-meta)}
+.card .need{font-size:var(--fs-meta);margin-top:4px}
+.card .need .no{color:var(--diff-delete)}
+.card .acts{display:flex;gap:6px;align-items:center;padding:0 12px 9px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:4px;padding:3px 10px;color:var(--text)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.link{border:none;background:none;color:var(--accent);padding:3px 4px;margin-left:auto}
+.reason{display:flex;gap:6px;padding:0 12px 9px}
+.reason input{flex:1;border:1px solid var(--line);border-radius:4px;padding:3px 6px;font:inherit}
+.reason .err{color:var(--diff-delete);font-size:var(--fs-meta);align-self:center}
+.card .rec{border-top:1px solid var(--line);padding:5px 12px;font-size:var(--fs-meta);color:var(--muted)}
+/* 输入 */
+.composer{border-top:1px solid var(--line);background:var(--surface);padding:8px 22px 10px}
+.chips{display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:1px 9px;font-size:var(--fs-meta);color:var(--text)}
+.chip:disabled{opacity:.45;cursor:not-allowed}
+.inrow{display:flex;gap:8px}
+.inrow textarea{flex:1;resize:none;height:38px;border:1px solid var(--line);border-radius:6px;padding:7px 9px;font:inherit}
+/* 页面：需要我 / 资产 / 设置 */
+.page{flex:1;overflow:auto;padding:16px 22px}
+.page h2{margin:0 0 4px;font-size:var(--fs-page-title);font-weight:700}
+.page .sub{color:var(--muted);font-size:var(--fs-meta);margin-bottom:12px}
+.row{display:flex;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 12px;margin-bottom:6px;max-width:900px}
+.row .ty{width:72px;color:var(--muted)}
+.row .ti{flex:1;font-weight:650}
+.row .mt{color:var(--muted);font-size:var(--fs-meta)}
+.empty{color:var(--muted);padding:24px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;max-width:900px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 12px;cursor:pointer}
+.tile b{display:block;font-weight:650;margin-bottom:2px}
+.tile span{color:var(--muted);font-size:var(--fs-meta)}
+/* 侧板 */
+.panel{width:0;background:var(--surface);border-left:1px solid var(--line);overflow:auto;flex-shrink:0;transition:width .15s}
+.panel.show{width:440px}
+.panel.wide{width:62%}
+.ph{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--surface)}
+.ph b{font-size:var(--fs-section);font-weight:650}
+.ph .ctxl{font-size:var(--fs-meta);color:var(--muted);margin-top:1px}
+.ph button{border:none;background:none;color:var(--accent);padding:2px 4px;font-size:var(--fs-meta)}
+.pb{padding:10px 12px}
+.pb h4{margin:12px 0 6px;font-size:var(--fs-section);font-weight:650}
+.pb h4:first-child{margin-top:0}
+.pb table{width:100%;border-collapse:collapse;font-size:12px}
+.pb th,.pb td{text-align:left;padding:4px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.pb th{color:var(--muted);font-weight:500}
+.pb .note{color:var(--muted);font-size:var(--fs-meta)}
+.d-add{color:var(--diff-add)}.d-mod{color:var(--diff-modify)}.d-del{color:var(--diff-delete)}.d-pen{color:var(--diff-pending)}
+.badges span{display:inline-block;border:1px solid var(--line);border-radius:3px;padding:0 6px;margin-right:4px;font-size:var(--fs-meta)}
+.badges span.off{color:#9CA3AF;border-style:dashed}
+.src div{padding:4px 0;border-bottom:1px dashed var(--line)}
+.src .lb{color:var(--muted);font-size:var(--fs-meta)}
+.notice{background:#EFF6FF;border:1px solid #BFDBFE;border-radius:4px;padding:6px 8px;font-size:var(--fs-meta);margin-top:8px}
+.notice button{border:none;background:none;color:var(--accent);padding:0;font-size:var(--fs-meta)}
+</style>
+</head>
+<body>
+<div class="banner"><b>UX 样例</b><span>合成数据，不代表任何真实仓库、组织或业务记录；页面中的操作只改变本页状态，不连接模型或后端。规格见 spec/conversation-first/。</span></div>
+
+<header class="topbar">
+  <div class="ctx" id="ctxBar"></div>
+  <nav class="nav">
+    <button id="navChat" type="button">对话</button>
+    <button id="navInbox" type="button">需要我<span class="count" id="inboxCount">0</span></button>
+    <button id="navAssets" type="button">资产</button>
+    <button id="navSettings" type="button">设置</button>
+  </nav>
+  <label class="who">身份
+    <select id="whoSel" title="切换身份，用于演示权责与职责分离"></select>
+  </label>
+</header>
+<div class="cappop" id="capPop"></div>
+
+<div class="main">
+  <aside class="threads" id="threadList"></aside>
+  <section class="center" id="center"></section>
+  <aside class="panel" id="panel"></aside>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- 合成数据 ---------- */
+const ROLES={designer:'设计者',reviewer:'评审人',publisher:'发布人',owner:'业务负责人',data:'数据确认人'};
+const PEOPLE={
+  a:{name:'设计者甲',roles:['designer','reviewer','publisher']},
+  b:{name:'评审人乙',roles:['reviewer']},
+  c:{name:'业务负责人丙',roles:['owner']},
+  d:{name:'数据确认人丁',roles:['data']}
+};
+const CAPS={
+  browse:[['问答（带溯源）','读',''],['查子图','读',''],['查对象与事实','读',''],['溯源','读',''],['生成候选','写草稿','不在本范围：浏览范围不写草稿'],['提交','过门','不在本范围'],['推演','推演','不在本范围：请在推演线程中进行'],['外部写','外部写','本产品永不执行']],
+  project:[['问答（带溯源）','读',''],['查子图','读',''],['查定义','读',''],['溯源','读',''],['运行校验','算',''],['语义 Diff','算',''],['影响分析','算','尚未接通'],['生成候选','写草稿',''],['提交','过门',''],['推演','推演','新开推演线程进行'],['外部写','外部写','本产品永不执行']],
+  sim:[['查定义','读',''],['查对象与事实','读',''],['运行推演','推演',''],['回放','推演',''],['生成候选','写草稿','不在本范围：用"转为修改提议"'],['提交','过门','不在本范围'],['外部写','外部写','模拟中一律拦截']]
+};
+const THREADS=[
+  {id:'t1',group:'项目',title:'规则修订',scope:'项目 · 采购审批规则修订',caps:'project',mode:'设计',version:'基线 proc-2.3.0',asof:'事实 最新',draftRev:7,changes:0},
+  {id:'t4',group:'项目',title:'合同系统接入',scope:'项目 · 合同系统接入',caps:'project',mode:'设计',version:'基线 proc-2.3.0',asof:'事实 最新',draftRev:3,changes:0},
+  {id:'t2',group:'推演',title:'阈值下调影响',scope:'推演 · 阈值下调影响',caps:'sim',mode:'模拟·无副作用',version:'检查点 proc-2.3.0',asof:'事实 截至 2025-12-31',hyp:1},
+  {id:'t3',group:'浏览',title:'合同对象',scope:'浏览',caps:'browse',mode:'只读',version:'proc-2.3.0',asof:'事实 最新'}
+];
+const state={me:'a',thread:'t1',page:'chat',panel:null,wide:false,items:{},cards:{},seq:0,flash:null,reasonFor:null,reasonErr:''};
+
+function now(){const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function th(id){return THREADS.find(t=>t.id===id);}
+function push(tid,item){(state.items[tid]=state.items[tid]||[]).push(item);}
+function addCard(tid,card){card.thread=tid;card.decisions=card.decisions||[];state.cards[card.id]=card;push(tid,{kind:'card',id:card.id});return card;}
+function nid(p){state.seq+=1;return p+state.seq;}
+
+/* ---------- 卡片定义 ---------- */
+const STATUS_TEXT={pending:'待处理',done:'已确认',rejected:'已驳回',stale:'已过期'};
+function authority(card){
+  if(!card.need)return{ok:true,text:''};
+  const me=PEOPLE[state.me];
+  const roleName=ROLES[card.need.role];
+  if(!me.roles.includes(card.need.role))return{ok:false,text:'需要 '+roleName+' '+card.need.verb+' · 你缺少 '+roleName+' 权责'};
+  if(card.sod&&card.sod.who===state.me)return{ok:false,text:'需要 '+roleName+' '+card.need.verb+' · '+card.sod.reason};
+  return{ok:true,text:'需要 '+roleName+' '+card.need.verb+' · 你有此权限'};
+}
+function decide(card,what,reason){
+  card.decisions.push({who:PEOPLE[state.me].name,what:what,at:now(),reason:reason||''});
+}
+
+function seed(){
+  /* t1 项目：差异裁决 */
+  push('t1',{kind:'user',who:'设计者甲',text:'制度去年把二级审批阈值改成 30 万了，现在的规则还是 50 万。帮我把规则改对。'});
+  push('t1',{kind:'cap',k:'⚙',nm:'查询定义',cl:'读',scope:'proc-2.3.0',res:'规则 approval.level2：阈值 50 万'});
+  push('t1',{kind:'cap',k:'⚙',nm:'溯源',cl:'读',scope:'proc-2.3.0',res:'3 个来源：架构模型 v3、现行制度、审批记录'});
+  push('t1',{kind:'assistant',html:'三个来源的说法不一致<span class="sup" data-src="1">[1]</span>。阈值属于业务规则，需要有权的业务负责人裁决；裁决之前，我不会把新阈值写进候选。'});
+  addCard('t1',{id:'adj1',type:'差异裁决',title:'采购合同二级审批阈值',status:'pending',pendingText:'待裁决',doneText:'已裁决',
+    summary:'三个来源说法不一致，需要有权者裁决。',
+    lines:['架构模型 v3（2023）    50 万元以上二级审批','现行制度（2025 修订）  30 万元以上二级审批','审批记录（近 12 个月） 30–50 万元的合同多数只有一级审批'],
+    sources:3,subject:'规则 approval.level2 @ r7 · 7be1…',need:{role:'owner',verb:'裁决'},view:'adj',
+    actions:[{id:'policy',label:'以制度为准',primary:true},{id:'exception',label:'认定为例外…',needsReason:true},{id:'more',label:'补充依据'}],
+    on:function(act,card){
+      if(act==='policy'){
+        decide(card,'裁决：以制度为准');card.status='done';
+        push('t1',{kind:'sys',text:'业务负责人已裁决：以现行制度为准。'});
+        push('t1',{kind:'cap',k:'⚙',nm:'生成候选',cl:'写草稿',scope:'草稿 r7',res:'1 条候选定义'});
+        addCard('t1',candidateCard('cand1','规则 approval.level2：阈值 50 万 → 30 万','依据：现行制度 §3；裁决：业务负责人丙'));
+      }else if(act==='exception'){decide(card,'认定为例外',state.reasonText);card.status='done';push('t1',{kind:'sys',text:'业务负责人认定为例外，理由已记录。'});}
+      else{push('t1',{kind:'sys',text:'已向发起人请求补充依据；卡片保持待裁决。'});}
+    }});
+
+  /* t2 推演 */
+  push('t2',{kind:'sys',text:'推演线程由 项目·规则修订 发起。模式：模拟·无副作用。'});
+  push('t2',{kind:'user',who:'设计者甲',text:'如果去年下半年就按 30 万执行，会多拦多少单？涉及哪些部门？'});
+  push('t2',{kind:'cap',k:'⚙',nm:'建检查点',cl:'推演',scope:'proc-2.3.0 @ 2025-12-31 · 采购合同',res:'摘要校验通过'});
+  addCard('t2',{id:'wf1',type:'推演设定',title:'阈值下调到 30 万的影响',status:'pending',pendingText:'待运行',doneText:'已运行',
+    summary:'在历史检查点上施加 1 条定义假设，并与基线对照。',
+    lines:['检查点  定义 proc-2.3.0 · 事实 截至 2025-12-31 · 范围 采购合同 · 摘要校验 通过','假设    定义  规则 approval.level2：阈值 50 万 → 30 万（理由：制度已修订）','        对象  （无）','对照    同一计划在无假设的基线上再跑一遍（固定，不能关闭）','预算    约 6,000 次确定性求值；不调用模型'],
+    sources:2,subject:'检查点 ck_1231 · 假设摘要 a41c…',need:{role:'designer',verb:'运行'},view:null,
+    actions:[{id:'run',label:'运行',primary:true},{id:'edit',label:'修改假设'}],
+    on:function(act,card){
+      if(act!=='run'){push('t2',{kind:'sys',text:'原型未展开假设编辑。'});return;}
+      decide(card,'运行推演');card.status='done';
+      push('t2',{kind:'cap',k:'⚙',nm:'运行推演',cl:'推演',scope:'基线 + 1 条假设',res:'完成'});
+      push('t2',{kind:'cap',k:'⊘',nm:'发送审批通知',cl:'外部写',scope:'模拟中已拦截',res:'记为"会发生" 37 次',blocked:true});
+      addCard('t2',{id:'dr1',type:'推演结果',title:'阈值下调到 30 万的影响',status:'pending',pendingText:'待处理',doneText:'已处理',
+        summary:'与基线对照：差异 37 项，全部由假设 H1（阈值 30 万）引起。',
+        lines:['新增需二级审批  37 份合同 · 涉及 4 个部门','会发生的动作    发送二级审批通知 37 次（已拦截）','可重放性        确定性可重放','对象假设        无。对象假设不能转为事实，本卡没有此类操作。'],
+        sources:3,subject:'推演记录 sim_19',need:{role:'designer',verb:'处理'},view:'whatif',
+        actions:[{id:'propose',label:'转为修改提议',primary:true},{id:'save',label:'保存推演记录'},{id:'drop',label:'丢弃'}],
+        on:function(a2,c2){
+          if(a2==='propose'){decide(c2,'定义假设转为修改提议');c2.status='done';
+            addCard('t1',candidateCard('cand2','规则 approval.level2：阈值 50 万 → 30 万（来自推演 sim_19）','依据：推演 sim_19 对照结果'));
+            push('t1',{kind:'sys',text:'来自 推演·阈值下调影响：定义假设已转为候选卡。'});
+            push('t2',{kind:'sys',text:'定义假设已转为 项目·规则修订 中的候选卡。',go:'t1'});}
+          else if(a2==='save'){decide(c2,'保存推演记录');c2.status='done';push('t2',{kind:'sys',text:'推演记录 sim_19 已保存，可按记录标识重新加载。'});}
+          else{decide(c2,'丢弃');c2.status='done';push('t2',{kind:'sys',text:'推演已丢弃，记录保留"已丢弃"。'});}
+        }});
+    }});
+
+  /* t4 事实车道 */
+  push('t4',{kind:'cap',k:'⚙',nm:'运行采集',cl:'读',scope:'合同系统 · 映射 r3',res:'第 41 次完成'});
+  addCard('t4',{id:'ing1',type:'采集结果',title:'合同系统 第 41 次',status:'info',infoText:'已完成',
+    summary:'读取 1,204 条 → 已采信 1,151 · 已拒绝 15 · 待人工 38',
+    lines:['拒绝原因  缺少签订日期 9 · 金额格式错误 6','待人工    身份不确定 21 · 与已有值冲突 17 → 已生成事实确认卡与冲突卡'],
+    sources:1,subject:'运行 run_41 · 映射 r3',need:null,view:null,actions:[]});
+  addCard('t4',{id:'fr1',type:'事实确认',title:'身份不确定 · 合同系统 第 41 次',status:'pending',pendingText:'待确认',doneText:'已确认',
+    summary:'21 条供应商记录无法确定对应哪个已有供应商。规则：统一社会信用代码缺失。',
+    lines:['抽样 5 条可查看；异常 2 条单列（名称相同、地址不同），不随整批处理'],
+    sources:21,subject:'运行 run_41 · 分组 g2',need:{role:'data',verb:'确认'},view:null,
+    actions:[{id:'one',label:'逐条处理'},{id:'new',label:'整批作为新供应商',primary:true},{id:'rej',label:'整批拒绝',needsReason:true}],
+    on:function(act,card){
+      if(act==='one'){push('t4',{kind:'sys',text:'原型未展开逐条处理。'});return;}
+      decide(card,act==='new'?'整批作为新供应商（异常 2 条除外）':'整批拒绝',state.reasonText);card.status=act==='new'?'done':'rejected';
+      push('t4',{kind:'sys',text:act==='new'?'19 条已采信为新供应商；2 条异常仍待逐条处理。':'21 条已拒绝，理由已记录。'});
+    }});
+  addCard('t4',{id:'cf1',type:'事实冲突',title:'供应商 S-7 的注册地址',status:'pending',pendingText:'待裁决',doneText:'已裁决',
+    summary:'两个来源的值不同。字段规则：注册地址以工商查询为准。',
+    lines:['来源 A  工商查询       某市某区某路 1 号     读取于 10-12 09:31','来源 B  供应商主数据    某市某区某路 18 号    更新于 2026-03-02'],
+    sources:2,subject:'供应商 S-7.注册地址',need:{role:'data',verb:'裁决'},view:null,
+    actions:[{id:'a',label:'采信来源 A',primary:true},{id:'b',label:'采信来源 B',needsReason:true},{id:'none',label:'都不采信，补证'}],
+    on:function(act,card){
+      if(act==='none'){push('t4',{kind:'sys',text:'已请求补证；卡片保持待裁决。'});return;}
+      decide(card,act==='a'?'采信来源 A':'采信来源 B（未按字段规则）',state.reasonText);card.status='done';
+      push('t4',{kind:'sys',text:'已采信。未被采信的值保留为"已被替代"，可在来源抽屉的修订链中查到。'});
+    }});
+
+  /* t3 浏览 */
+  push('t3',{kind:'user',who:'设计者甲',text:'合同 C-102 的金额是多少？'});
+  push('t3',{kind:'cap',k:'⚙',nm:'查对象与事实',cl:'读',scope:'proc-2.3.0 · 事实 最新',res:'合同 C-102'});
+  push('t3',{kind:'assistant',html:'合同 C-102 的金额是 80 万元<span class="sup" data-src="2">[1]</span>，事实时点为最新，来自合同系统。'});
+  push('t3',{kind:'cap',k:'✕',nm:'读取供应商明细',cl:'读',scope:'',res:'无权限：缺少 supplier.read',denied:true});
+}
+
+function candidateCard(id,title,basis){
+  return{id:id,type:'候选定义',title:title,status:'pending',pendingText:'待确认',doneText:'已放入草稿',
+    summary:'确认的是"含义是否正确、放入项目草稿"，不是写入企业本体。',
+    lines:[basis,'影响（预估）  2 条规则、1 个 Journey；影响分析尚未接通的部分记为"未知"'],
+    sources:2,subject:'草稿 r'+th('t1').draftRev+' · 候选 '+id,need:{role:'designer',verb:'确认'},view:'diff',
+    actions:[{id:'ok',label:'确认放入草稿',primary:true},{id:'edit',label:'修改'}],
+    on:function(act,card){
+      if(act!=='ok'){push(card.thread,{kind:'sys',text:'原型未展开候选编辑。'});return;}
+      decide(card,'放入草稿');card.status='done';
+      const t=th('t1');t.draftRev+=1;t.changes+=1;markStale('t1',card.id);
+      push('t1',{kind:'sys',text:'草稿更新为 r'+t.draftRev+'。可以用 /提交 生成提交卡。'});
+    }};
+}
+
+/* 草稿变化时，绑定旧草稿的待评审卡过期 */
+function markStale(tid,exceptId){
+  Object.values(state.cards).forEach(c=>{
+    if(c.thread===tid&&c.id!==exceptId&&c.bindsDraft&&c.status==='pending'){c.status='stale';c.staleNote='草稿已更新，本卡针对的内容已不是当前内容，原决定不再有效。';}
+  });
+}
+
+function submissionCard(){
+  const t=th('t1');const rev=t.draftRev;
+  return{id:nid('sub'),type:'提交',title:'采购审批规则修订 · 草稿 r'+rev,status:'pending',pendingText:'待接纳',doneText:'已送评审',bindsDraft:true,
+    summary:'Checkpoint ckpt-'+rev+' · 预期基线 proc-2.3.0（当前仍是 proc-2.3.0）',
+    lines:['内容  定义 '+t.changes+' · 工具/Skill 1 · 数据集 1','映射  完整 '+t.changes+' · 有损 1 · 无法表达 1 · 语义变化 1','接纳方式  修改共享定义 '+t.changes+' · 独立保存 2','影响  2 条规则、1 个 Journey；1 项未知'],
+    sources:6,subject:'ckpt-'+rev+' · 3a9c…',need:{role:'designer',verb:'确认接纳方式后送评审'},view:'report',
+    actions:[{id:'send',label:'送评审',primary:true},{id:'adjust',label:'调整接纳方式'}],
+    on:function(act,card){
+      if(act!=='send'){push('t1',{kind:'sys',text:'原型未展开接纳方式调整。'});return;}
+      decide(card,'送评审');card.status='done';
+      const submitter=state.me;
+      addCard('t1',{id:nid('rev'),type:'评审',title:'采购审批规则修订 r'+rev,status:'pending',pendingText:'待评审',doneText:'已通过',bindsDraft:true,
+        summary:'修改 '+t.changes+' 条规则定义；影响 2 条规则、1 个 Journey，1 项未知。',
+        lines:['校验 通过 · 评测 12/12 · 推演 已对照基线（sim_19）'],
+        sources:5,subject:'草稿 r'+rev+' · 3a9c…',need:{role:'reviewer',verb:'评审'},
+        sod:{who:submitter,reason:'你是提交者，不能评审'},view:'diff',
+        actions:[{id:'pass',label:'通过',primary:true},{id:'reject',label:'驳回',needsReason:true}],
+        on:function(a2,c2){
+          if(a2==='reject'){decide(c2,'驳回',state.reasonText);c2.status='rejected';push('t1',{kind:'sys',text:'评审已驳回，理由已记录。'});return;}
+          decide(c2,'通过');c2.status='done';
+          addCard('t1',{id:nid('rel'),type:'发布',title:'proc-2.4.0',status:'pending',pendingText:'待发布',doneText:'已发布',
+            summary:'引用已批准且未过期的评审 '+c2.id+'。',
+            lines:['版本链  ckpt-'+rev+' → 接纳 #12 → 包 proc 2.4.0 → Release proc-2.4.0','发布失败不改变当前有效版本。'],
+            sources:1,subject:'评审 '+c2.id+' · 3a9c…',need:{role:'publisher',verb:'发布'},view:null,
+            actions:[{id:'pub',label:'发布',primary:true}],
+            on:function(a3,c3){decide(c3,'发布');c3.status='done';
+              push('t1',{kind:'sys',text:'已发布 proc-2.4.0（合成）。项目基线不会自动跟随；升级基线需要单独的卡片。'});}});
+        }});
+    }};
+}
+
+/* ---------- 渲染 ---------- */
+function canAct(card){return card.status==='pending'&&authority(card).ok;}
+function inboxCards(){
+  return Object.values(state.cards).filter(c=>c.need&&canAct(c));
+}
+function statusLabel(c){
+  if(c.status==='info')return c.infoText;
+  if(c.status==='pending')return c.pendingText||'待处理';
+  if(c.status==='done')return c.doneText||'已确认';
+  return STATUS_TEXT[c.status];
+}
+function renderCard(c){
+  const au=authority(c);
+  const disabled=!canAct(c);
+  let acts='';
+  if(c.actions.length&&c.status!=='stale'){
+    acts='<div class="acts">'+c.actions.map(a=>'<button type="button" class="btn'+(a.primary?' primary':'')+'" data-card="'+c.id+'" data-act="'+a.id+'"'+(disabled?' disabled':'')+'>'+esc(a.label)+'</button>').join('')+
+      (c.view?'<button type="button" class="btn link" data-view="'+c.view+'" data-card="'+c.id+'">展开</button>':'')+'</div>';
+  }else if(c.view){acts='<div class="acts"><button type="button" class="btn link" data-view="'+c.view+'" data-card="'+c.id+'">展开</button></div>';}
+  let reason='';
+  if(state.reasonFor&&state.reasonFor.card===c.id){
+    reason='<div class="reason"><input id="reasonInput" placeholder="理由（必填）" value=""><button type="button" class="btn" data-reason-ok="1">确定</button><button type="button" class="btn" data-reason-cancel="1">取消</button>'+(state.reasonErr?'<span class="err">'+esc(state.reasonErr)+'</span>':'')+'</div>';
+  }
+  const rec=c.decisions.length?'<div class="rec">'+c.decisions.map(d=>esc(d.who)+' '+esc(d.what)+(d.reason?'（理由：'+esc(d.reason)+'）':'')+' · '+d.at).join('<br>')+'</div>':'';
+  const stale=c.status==='stale'?'<div class="ln">'+esc(c.staleNote)+'</div>':'';
+  return '<div class="card'+(state.flash===c.id?' flash':'')+'" id="card-'+c.id+'">'+
+    '<div class="hd"><div class="t"><span class="ty">'+esc(c.type)+'</span>'+esc(c.title)+'</div><span class="st '+c.status+'">'+esc(statusLabel(c))+'</span></div>'+
+    '<div class="bd"><div class="sum">'+esc(c.summary)+'</div>'+c.lines.map(l=>'<div class="ln">'+esc(l)+'</div>').join('')+stale+
+    '<div class="meta"><span>依据 '+c.sources+' 处 <button type="button" data-src="'+c.id+'">查看</button></span><span>绑定 '+esc(c.subject)+'</span></div>'+
+    (c.need&&c.status==='pending'?'<div class="need">'+(au.ok?esc(au.text):'<span class="no">'+esc(au.text)+'</span>')+'</div>':'')+
+    '</div>'+acts+reason+rec+'</div>';
+}
+function renderItem(it){
+  if(it.kind==='user')return '<div class="msg user"><div class="who2">'+esc(it.who)+'</div><div class="body">'+esc(it.text)+'</div></div>';
+  if(it.kind==='assistant')return '<div class="msg"><div class="who2">助手</div><div class="body">'+it.html+'</div></div>';
+  if(it.kind==='note')return '<div class="msg"><div class="who2">助手</div><div class="body">'+esc(it.text)+'</div></div>';
+  if(it.kind==='cap')return '<div class="cap'+(it.denied?' denied':'')+(it.blocked?' blocked':'')+'"><span class="k">'+it.k+'</span><span class="nm">'+esc(it.nm)+'</span><span class="cl">'+esc(it.cl)+'</span><span>'+esc(it.scope)+'</span><span class="res">→ '+esc(it.res)+'</span></div>';
+  if(it.kind==='sys')return '<div class="sys">'+esc(it.text)+(it.go?' <button type="button" data-go="'+it.go+'">前往</button>':'')+'</div>';
+  if(it.kind==='card')return renderCard(state.cards[it.id]);
+  return '';
+}
+function renderCtx(){
+  const bar=document.getElementById('ctxBar');
+  if(state.page!=='chat'){bar.innerHTML='<b>'+({inbox:'需要我',assets:'资产',settings:'设置'})[state.page]+'</b>';return;}
+  const t=th(state.thread);
+  const caps=CAPS[t.caps];const avail=caps.filter(c=>!c[2]).length;
+  const parts=['<b>'+esc(t.scope)+'</b>',esc(t.version)];
+  if(t.draftRev)parts.push('草稿 r'+t.draftRev+' · '+t.changes+' 处变更');
+  if(t.hyp)parts.push('假设 '+t.hyp);
+  parts.push(esc(t.asof),'<span class="mode">'+esc(t.mode)+'</span>','<button type="button" class="capbtn" id="capBtn">能力 '+avail+' ▾</button>');
+  bar.innerHTML=parts.join('<span class="sep">·</span>');
+  document.getElementById('capBtn').onclick=toggleCaps;
+}
+function toggleCaps(){
+  const pop=document.getElementById('capPop');
+  if(pop.classList.contains('show')){pop.classList.remove('show');return;}
+  const t=th(state.thread);
+  pop.innerHTML='<h4>本线程可用的能力</h4><table>'+CAPS[t.caps].map(c=>'<tr'+(c[2]?' class="no"':'')+'><td>'+esc(c[0])+'</td><td>'+esc(c[1])+'</td><td>'+(c[2]?esc(c[2]):'可用')+'</td></tr>').join('')+'</table>';
+  pop.classList.add('show');
+}
+function renderThreads(){
+  const groups=['项目','推演','浏览'];
+  let h='<button type="button" class="new" id="newThread">＋ 新线程</button>';
+  groups.forEach(g=>{
+    h+='<h5>'+g+'</h5>';
+    THREADS.filter(t=>t.group===g).forEach(t=>{
+      const n=Object.values(state.cards).filter(c=>c.thread===t.id&&canAct(c)).length;
+      h+='<div class="tl'+(state.page==='chat'&&state.thread===t.id?' on':'')+'" data-thread="'+t.id+'"><span>'+esc(t.title)+'</span>'+(n?'<span class="count">'+n+'</span>':'')+'</div>';
+    });
+  });
+  document.getElementById('threadList').innerHTML=h;
+  document.getElementById('newThread').onclick=function(){
+    push(state.thread,{kind:'sys',text:'新建线程时先选范围：浏览、项目或推演；项目需固定一个基线 Release，并经意图回显卡确认。（原型未展开）'});render();
+  };
+}
+function renderCenter(){
+  const center=document.getElementById('center');
+  if(state.page==='inbox'){
+    const list=inboxCards();
+    const groups={'定义车道':['候选定义','提交','评审','发布'],'事实车道':['事实确认','事实冲突','事实纠正'],'裁决':['差异裁决'],'推演':['推演设定','推演结果']};
+    let h='<div class="page"><h2>需要我</h2><div class="sub">'+esc(PEOPLE[state.me].name)+' · 具备所需权责的待处理卡片，按门分组</div>';
+    if(!list.length)h+='<div class="empty">没有等你决定的事。</div>';
+    Object.keys(groups).forEach(g=>{
+      const rows=list.filter(c=>groups[g].includes(c.type));
+      if(!rows.length)return;
+      h+='<h4 style="font-size:13px;margin:12px 0 6px">'+g+' '+rows.length+'</h4>';
+      rows.forEach(c=>{
+        h+='<div class="row"><span class="ty">'+esc(c.type)+'</span><span class="ti">'+esc(c.title)+'</span><span class="mt">'+esc(th(c.thread).scope)+'</span><button type="button" class="btn" data-open="'+c.id+'">打开</button></div>';});
+    });
+    center.innerHTML=h+'</div>';return;
+  }
+  if(state.page==='assets'){
+    const tiles=[['defs','定义库','对象、关系、Logic、Action'],['objects','对象浏览','已发布对象与实例'],['map','语义地图','领域、对象、关系全景'],['glossary','术语','统一术语与数据标准'],['facts','事实图谱','事实网络'],['lineage','语义溯源','来源抽屉的全屏版本'],['resources','资源目录','数据、服务、能力、连接器'],['market','资产市场','外部包，只读浏览与导入']];
+    center.innerHTML='<div class="page"><h2>资产</h2><div class="sub">只读嵌入页目录 · 当前发布 proc-2.3.0 · 永不显示草稿</div><div class="grid">'+
+      tiles.map(t=>'<div class="tile" data-asset="'+t[0]+'"><b>'+t[1]+'</b><span>'+t[2]+'</span></div>').join('')+'</div></div>';return;
+  }
+  if(state.page==='settings'){
+    center.innerHTML='<div class="page"><h2>设置</h2><div class="sub">管理员配置与审计。本原型未展开设置内容。</div>'+
+      ['模型提供方','Harness 连接（状态来自真实探测）','仓库连接','权限：按能力 × 范围','审计日志：按门筛选','元模型只读参考','个人数据策略'].map(s=>'<div class="row"><span class="ti">'+s+'</span><span class="mt">原型未展开</span></div>').join('')+'</div>';return;
+  }
+  const t=th(state.thread);
+  const items=state.items[t.id]||[];
+  const caps=CAPS[t.caps];
+  const chips=t.caps==='project'?['/提交','/校验','/推演']:t.caps==='sim'?['/回放']:['/溯源'];
+  center.innerHTML='<div class="conv" id="conv">'+items.map(renderItem).join('')+'</div>'+
+    '<div class="composer"><div class="chips">'+chips.map(c=>'<button type="button" class="chip" data-chip="'+c+'">'+c+'</button>').join('')+
+    '<span class="note" style="font-size:11px;color:#6B7280;align-self:center">对话中的"好""确认"不产生确认记录，请在卡片上操作。</span></div>'+
+    '<div class="inrow"><textarea id="input" placeholder="文字 · @引用 · /能力（共 '+caps.filter(c=>!c[2]).length+' 项可用）"></textarea><button type="button" class="btn primary" id="send">发送</button></div></div>';
+  const conv=document.getElementById('conv');
+  if(state.flash){const el=document.getElementById('card-'+state.flash);if(el)el.scrollIntoView({block:'center'});}
+  else conv.scrollTop=conv.scrollHeight;
+  document.getElementById('send').onclick=send;
+  document.getElementById('input').onkeydown=function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send();}};
+}
+
+/* ---------- 侧板 ---------- */
+function panelHead(title,ctx){
+  return '<div class="ph"><div><b>'+esc(title)+'</b><div class="ctxl">'+esc(ctx)+'</div></div><div><button type="button" id="pWide">'+(state.wide?'收窄':'全屏')+'</button><button type="button" id="pClose">关闭</button></div></div>';
+}
+const VIEWS={
+  source:function(){return panelHead('来源 · 合同 C-102.金额 = 80 万','嵌入组件 · 来源抽屉')+'<div class="pb src">'+
+    '<div><span class="lb">可重放性</span><br>确定性可重放</div>'+
+    '<div><span class="lb">采信</span><br>准入：自动通过 · 替代了 60 万（2026-03 · 合同系统）</div>'+
+    '<div><span class="lb">证据</span><br>合同扫描件.pdf · 第 2 页 · 第 4 行（合成）</div>'+
+    '<div><span class="lb">来源</span><br>合同系统连接器 · 读取于 2026-10-12 09:31</div>'+
+    '<div><span class="lb">定义版本</span><br>采购合同.金额 @ proc-2.3.0</div>'+
+    '<div style="border:none;padding-top:8px"><button type="button" class="btn" data-propose="fact">提出修改</button> <span class="note">历史只追加，没有删除或改写入口。</span></div>'+
+    '<div id="proposeNote" style="border:none"></div></div>';},
+  adj:function(){return panelHead('三方对照 · 二级审批阈值','嵌入页 · proc-2.3.0 · 草稿 r'+th('t1').draftRev+' · 设计')+'<div class="pb"><table><tr><th>来源</th><th>说法</th><th>原文定位（合成）</th></tr>'+
+    '<tr><td>架构模型 v3</td><td>50 万元以上二级审批</td><td>流程模型 采购审批 · 节点 4</td></tr>'+
+    '<tr><td>现行制度</td><td>30 万元以上二级审批</td><td>采购管理制度 §3.2（2025 修订）</td></tr>'+
+    '<tr><td>审批记录</td><td>30–50 万元多数只有一级</td><td>审批系统 · 近 12 个月</td></tr></table>'+
+    '<p class="note">差异只是候选，不是违规清单；可能存在经批准的例外，由业务负责人裁决。</p></div>';},
+  diff:function(){return panelHead('语义 Diff','嵌入页 · 基线 proc-2.3.0 → 草稿 r'+th('t1').draftRev)+'<div class="pb"><table><tr><th>定义</th><th>变化</th></tr>'+
+    '<tr><td>Logic approval.level2</td><td class="d-mod">修改 阈值 500000 → 300000</td></tr>'+
+    '<tr><td>Logic approval.level2.exception</td><td class="d-pen">待确认 例外条件待业务裁决</td></tr></table>'+
+    '<h4>受影响</h4><p>规则 2 条、Journey 1 个；1 项未知（影响分析尚未接通）。</p><p class="note">diff 四色是唯一的彩色语义。</p></div>';},
+  report:function(){return panelHead('接纳报告','嵌入页 · ckpt-'+th('t1').draftRev+' · 预期基线 proc-2.3.0')+'<div class="pb">'+
+    '<h4>A 映射与保真</h4><table><tr><th>原资产</th><th>映射为</th><th>保真</th></tr>'+
+    '<tr><td>审批制度 §3</td><td>Logic approval.level2</td><td>完整</td></tr>'+
+    '<tr><td>例外条款"紧急采购"</td><td>Logic 条件</td><td class="d-pen">有损：审批权责未映射 → 待处理</td></tr>'+
+    '<tr><td>Skill notify_approver</td><td>Action 契约</td><td class="d-pen">无法表达：缺副作用声明 → 原样保存</td></tr>'+
+    '<tr><td>字段"金额（万元）"</td><td>Property amount</td><td class="d-pen">语义变化：单位 万元 → 元</td></tr></table>'+
+    '<h4>C 接纳方式</h4><table><tr><th>方式</th><th>条目</th><th>谁决定</th></tr>'+
+    '<tr><td>修改共享定义</td><td>approval.level2</td><td>业务方裁决（已裁决） + 评审人</td></tr>'+
+    '<tr><td>独立保存</td><td>notify_approver、数据集 eval-07</td><td>评审人</td></tr></table>'+
+    '<p class="note">四种方式是四个独立操作；名字相同不会被自动认定为同一身份。</p>'+
+    '<h4>D 状态</h4><div class="badges"><span>已存储</span><span class="off">已采信</span><span class="off">可运行</span></div>'+
+    '<h4>E 检查范围</h4><table><tr><td>修改共享定义</td><td>依赖影响、兼容性、案例退化、推演对照（sim_19）</td></tr><tr><td>未知</td><td>1 项：影响分析尚未接通，不能算作"无影响"</td></tr></table></div>';},
+  whatif:function(){return panelHead('推演报告 · sim_19','嵌入页 · 检查点 proc-2.3.0 @ 2025-12-31 · 模拟·无副作用')+'<div class="pb">'+
+    '<p class="note">重放键 (proc-2.3.0, as_of 2025-12-31, 采购合同, 假设 a41c…, engine e14)</p>'+
+    '<table><tr><th>合同（合成）</th><th>基线</th><th>推演</th><th>原因</th></tr>'+
+    ['H-0712','H-0745','H-0801','H-0833','H-0902'].map(id=>'<tr><td>'+id+'</td><td>一级</td><td class="d-mod">二级</td><td>H1</td></tr>').join('')+
+    '</table><p class="note">其余 32 项同类差异未展开。会发生的动作：发送二级审批通知 37 次，全部已拦截。</p></div>';},
+  defs:function(){return panelHead('定义库','嵌入页 · proc-2.3.0 · 只读')+'<div class="pb"><table><tr><th>定义</th><th>类型</th><th></th></tr>'+
+    '<tr><td>approval.level2</td><td>Logic</td><td><button type="button" class="btn" data-propose="def">提出修改</button></td></tr>'+
+    '<tr><td>采购合同</td><td>Object</td><td><button type="button" class="btn" data-propose="def">提出修改</button></td></tr></table>'+
+    '<p class="note">资产不显示草稿，也没有编辑按钮。</p><div id="proposeNote"></div></div>';},
+  objects:function(){return panelHead('对象浏览 · 合同 C-102','嵌入页 · proc-2.3.0 · 事实 最新 · 只读')+'<div class="pb"><table><tr><th>属性</th><th>值</th><th></th></tr>'+
+    '<tr><td>金额</td><td>80 万元 <span class="sup" data-src="2">[来源]</span></td><td><button type="button" class="btn" data-propose="fact">提出修改</button></td></tr>'+
+    '<tr><td>签订日期</td><td>2026-02-14</td><td></td></tr>'+
+    '<tr><td>供应商</td><td>S-7 <span class="tag">联邦·实时 · 读取于 10-12 09:31</span></td><td></td></tr></table><div id="proposeNote"></div></div>';},
+  placeholder:function(arg){return panelHead(arg,'嵌入页 · proc-2.3.0 · 只读')+'<div class="pb"><p class="note">本原型只演示嵌入页的上下文头和"提出修改"；该页面内容见现有实现。</p></div>';},
+  cardsrc:function(arg){const c=state.cards[arg];return panelHead('依据 · '+c.title,'绑定 '+c.subject)+'<div class="pb">'+
+    '<p>本卡依据 '+c.sources+' 处。合成样例未逐条展开。</p>'+
+    '<p class="note">真实实现中每一项都打开同一个来源抽屉：可重放性、推理记录、采信、证据、来源、定义版本。</p>'+
+    '<button type="button" class="btn" data-view="source">查看来源抽屉示例</button></div>';}
+};
+function openPanel(view,arg){state.panel={view:view,arg:arg};render();}
+function renderPanel(){
+  const p=document.getElementById('panel');
+  if(!state.panel){p.className='panel';p.innerHTML='';return;}
+  p.className='panel show'+(state.wide?' wide':'');
+  const fn=VIEWS[state.panel.view]||VIEWS.placeholder;
+  p.innerHTML=fn(state.panel.arg);
+  document.getElementById('pClose').onclick=function(){state.panel=null;state.wide=false;render();};
+  document.getElementById('pWide').onclick=function(){state.wide=!state.wide;render();};
+}
+
+/* ---------- 交互 ---------- */
+function send(){
+  const box=document.getElementById('input');const text=box.value.trim();if(!text)return;
+  const t=th(state.thread);box.value='';
+  push(t.id,{kind:'user',who:PEOPLE[state.me].name,text:text});
+  if(/^(好|对|可以|确认|同意|没问题)/.test(text)){
+    push(t.id,{kind:'note',text:'对话中的回应不构成确认、裁决或授权。需要你决定的事都在卡片上，请在卡片上操作。'});
+  }else if(text.startsWith('/')){runChip(text);return;}
+  else{push(t.id,{kind:'note',text:'（原型不连接模型）你的补充已记录在本线程。'});}
+  render();
+}
+function runChip(cmd){
+  const t=th(state.thread);
+  if(cmd==='/提交'&&t.id==='t1'){
+    if(!t.changes){push('t1',{kind:'cap',k:'✕',nm:'提交',cl:'过门',scope:'草稿 r'+t.draftRev,res:'没有可提交的变更',denied:true});}
+    else{push('t1',{kind:'cap',k:'◇',nm:'提交',cl:'过门',scope:'草稿 r'+t.draftRev,res:'已生成「提交」卡'});addCard('t1',submissionCard());}
+  }else if(cmd==='/推演'){
+    push(t.id,{kind:'sys',text:'推演在推演范围的线程中进行。',go:'t2'});
+  }else if(cmd==='/校验'){
+    push(t.id,{kind:'cap',k:'⚙',nm:'运行校验',cl:'算',scope:'草稿 r'+t.draftRev,res:'通过 · 0 项阻断'});
+  }else if(cmd==='/回放'){
+    push(t.id,{kind:'cap',k:'⚙',nm:'回放',cl:'推演',scope:'合同 H-0712 · 2025-12-02',res:'与原判定一致 · 确定性可重放'});
+  }else if(cmd==='/溯源'){
+    push(t.id,{kind:'cap',k:'⚙',nm:'溯源',cl:'读',scope:'proc-2.3.0',res:'合同 C-102.金额：1 条证据'});
+  }else{
+    push(t.id,{kind:'cap',k:'✕',nm:cmd.slice(1),cl:'—',scope:'',res:'本线程没有这个能力',denied:true});
+  }
+  render();
+}
+function propose(kind){
+  if(kind==='def'){
+    addCard('t1',candidateCard(nid('cand'),'从资产·定义库提出的修改：approval.level2','依据：待补充（候选需要来源后才能提交）'));
+    push('t1',{kind:'sys',text:'从资产·定义库提出修改。浏览范围的定义修改需要项目承接，已放入 项目·规则修订。'});
+  }else{
+    const id=nid('cor');
+    addCard('t3',{id:id,type:'事实纠正',title:'合同 C-102.金额',status:'pending',pendingText:'待确认',doneText:'已采信',
+      summary:'当前值 80 万（合同系统 · 10-12）→ 提议 60 万',
+      lines:['理由  合同补充协议已调减金额','证据  补充协议.pdf · 第 1 页（合成）；没有证据时不能提交'],
+      sources:1,subject:'合同 C-102.金额 @ 事实 最新',need:{role:'data',verb:'确认'},sod:{who:state.me,reason:'提出者不能确认自己的纠正'},view:null,
+      actions:[{id:'ok',label:'确认采信',primary:true},{id:'no',label:'驳回',needsReason:true}],
+      on:function(act,card){
+        if(act==='ok'){decide(card,'确认采信');card.status='done';push('t3',{kind:'sys',text:'已采信 60 万；原值 80 万保留为"已被替代"。由它推出的历史结论仍按当时的事实可重放。'});}
+        else{decide(card,'驳回',state.reasonText);card.status='rejected';push('t3',{kind:'sys',text:'纠正已驳回，理由已记录。'});}
+      }});
+    decide(state.cards[id],'提出纠正');
+  }
+  render();
+  const note=document.getElementById('proposeNote');
+  if(note)note.innerHTML='<div class="notice">已生成卡片，提出修改不直接改变任何东西。 <button type="button" data-go="'+(kind==='def'?'t1':'t3')+'">前往</button></div>';
+}
+function act(cardId,actId){
+  const c=state.cards[cardId];if(!c||!canAct(c))return;
+  const a=c.actions.find(x=>x.id===actId);
+  if(a&&a.needsReason){state.reasonFor={card:cardId,act:actId};state.reasonErr='';render();const i=document.getElementById('reasonInput');if(i)i.focus();return;}
+  state.reasonText='';c.on(actId,c);state.flash=null;render();
+}
+function updateInbox(){document.getElementById('inboxCount').textContent=inboxCards().length;}
+function render(){
+  ['Chat','Inbox','Assets','Settings'].forEach(n=>document.getElementById('nav'+n).classList.toggle('on',state.page===n.toLowerCase()));
+  renderCtx();renderThreads();renderCenter();renderPanel();updateInbox();
+}
+
+document.addEventListener('click',function(e){
+  const el=e.target.closest('[data-thread],[data-card][data-act],[data-view],[data-src],[data-go],[data-open],[data-asset],[data-propose],[data-chip],[data-reason-ok],[data-reason-cancel]');
+  const pop=document.getElementById('capPop');
+  if(pop.classList.contains('show')&&!e.target.closest('#capPop')&&e.target.id!=='capBtn')pop.classList.remove('show');
+  if(!el)return;
+  if(el.dataset.thread){state.page='chat';state.thread=el.dataset.thread;state.flash=null;render();}
+  else if(el.dataset.act){act(el.dataset.card,el.dataset.act);}
+  else if(el.dataset.view){openPanel(el.dataset.view);}
+  else if(el.dataset.src){const s=el.dataset.src;
+    if(state.cards[s])openPanel(state.cards[s].view==='adj'?'adj':'cardsrc',s);
+    else openPanel(s==='1'?'adj':'source');}
+  else if(el.dataset.go){state.page='chat';state.thread=el.dataset.go;state.flash=null;render();}
+  else if(el.dataset.open){const c=state.cards[el.dataset.open];state.page='chat';state.thread=c.thread;state.flash=c.id;state.panel=c.view?{view:c.view}:null;render();}
+  else if(el.dataset.asset){const names={map:'语义地图',glossary:'术语',facts:'事实图谱',lineage:'语义溯源',resources:'资源目录',market:'资产市场'};
+    const v=el.dataset.asset;openPanel(VIEWS[v]?v:'placeholder',names[v]);}
+  else if(el.dataset.propose){propose(el.dataset.propose);}
+  else if(el.dataset.chip){runChip(el.dataset.chip);}
+  else if(el.dataset.reasonOk){
+    const v=(document.getElementById('reasonInput').value||'').trim();
+    if(!v){state.reasonErr='理由必填';render();return;}
+    const r=state.reasonFor;state.reasonFor=null;state.reasonText=v;const c=state.cards[r.card];c.on(r.act,c);state.reasonText='';render();
+  }else if(el.dataset.reasonCancel){state.reasonFor=null;render();}
+});
+document.getElementById('navChat').onclick=function(){state.page='chat';render();};
+document.getElementById('navInbox').onclick=function(){state.page='inbox';render();};
+document.getElementById('navAssets').onclick=function(){state.page='assets';render();};
+document.getElementById('navSettings').onclick=function(){state.page='settings';render();};
+const sel=document.getElementById('whoSel');
+Object.keys(PEOPLE).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=PEOPLE[k].name+'（'+PEOPLE[k].roles.map(r=>ROLES[r]).join('、')+'）';sel.appendChild(o);});
+sel.onchange=function(){state.me=sel.value;state.reasonFor=null;render();};
+
+seed();render();
+})();
+</script>
+</body>
+</html>

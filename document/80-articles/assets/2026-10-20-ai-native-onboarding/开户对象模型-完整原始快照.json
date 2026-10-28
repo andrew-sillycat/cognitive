@@ -1,0 +1,4794 @@
+{
+  "version": "0.2.3-demo",
+  "status": "demo_runtime_bank_semantics_pending",
+  "date": "2026-10-15",
+  "scope": "Dintal demo 对象属性及卡片映射定义；不等同于银行已确认规则",
+  "counts": {
+    "on_site": 81,
+    "account_3_0": 48,
+    "account_3_0_visible": 25,
+    "account_3_0_hidden": 23,
+    "union": 84,
+    "supplemental_demo": 13,
+    "runtime_total": 97,
+    "cards": 18
+  },
+  "objects": [
+    {
+      "id": "application",
+      "name": "开户申请",
+      "cardinality": "一单一条",
+      "properties": [
+        "id",
+        "schema_version",
+        "process_profile",
+        "company_id",
+        "branch_id",
+        "stage",
+        "revision",
+        "confirmation_revision",
+        "account_request_id",
+        "service_request_id",
+        "customer_email",
+        "email_recipient_person_id",
+        "email_recipient_phone",
+        "recommender_id",
+        "reviewer_id",
+        "unresolved_country_region",
+        "unresolved_legal_person_type",
+        "created_by",
+        "created_at",
+        "updated_at"
+      ]
+    },
+    {
+      "id": "company",
+      "name": "企业",
+      "cardinality": "一单一主体；可关联一个上级单位对象",
+      "properties": [
+        "id",
+        "full_name",
+        "registered_address_id",
+        "registered_area_code",
+        "registered_currency",
+        "registered_capital_wan",
+        "industry_category",
+        "business_scope",
+        "phone",
+        "primary_certificate_id",
+        "registered_capital_text",
+        "established_on",
+        "top_shareholders"
+      ]
+    },
+    {
+      "id": "address",
+      "name": "地址",
+      "cardinality": "一单多条，按用途引用",
+      "properties": [
+        "id",
+        "purpose",
+        "province",
+        "city",
+        "district",
+        "detail",
+        "full_text",
+        "area_code",
+        "same_as_address_id",
+        "confirmed_revision"
+      ]
+    },
+    {
+      "id": "company_certificate",
+      "name": "企业证明文件",
+      "cardinality": "一企业多证件",
+      "properties": [
+        "id",
+        "company_id",
+        "category",
+        "certificate_type",
+        "number",
+        "valid_from",
+        "valid_to",
+        "validity_kind",
+        "issuing_authority",
+        "document_ids"
+      ]
+    },
+    {
+      "id": "person",
+      "name": "自然人",
+      "cardinality": "同一身份一对象；同名不自动合并",
+      "properties": [
+        "id",
+        "name",
+        "phone",
+        "identity_certificate_ids"
+      ]
+    },
+    {
+      "id": "person_certificate",
+      "name": "人员证件",
+      "cardinality": "一人可有多证件；每个角色绑定适用证件",
+      "properties": [
+        "id",
+        "person_id",
+        "type",
+        "number",
+        "valid_from",
+        "valid_to",
+        "validity_kind",
+        "document_ids"
+      ]
+    },
+    {
+      "id": "role_assignment",
+      "name": "人员角色关系",
+      "cardinality": "申请与人员多对多",
+      "properties": [
+        "id",
+        "application_id",
+        "company_id",
+        "person_id",
+        "certificate_id",
+        "role_code",
+        "bank_contact_type",
+        "authorization_document_ids",
+        "active",
+        "confirmed_revision"
+      ]
+    },
+    {
+      "id": "company_relationship",
+      "name": "企业关系",
+      "cardinality": "主体到上级单位的条件关联",
+      "properties": [
+        "id",
+        "child_company_id",
+        "parent_company_id",
+        "relation_type",
+        "applicable_status",
+        "parent_approval_number",
+        "evidence_ids"
+      ]
+    },
+    {
+      "id": "account_request",
+      "name": "账户需求",
+      "cardinality": "每申请一条",
+      "properties": [
+        "id",
+        "application_id",
+        "category",
+        "name",
+        "depositor_category",
+        "base_account_reference_type",
+        "base_account_reference_number",
+        "license_loss_status",
+        "fund_nature",
+        "temporary_type",
+        "temporary_valid_to",
+        "online_banking_requested"
+      ]
+    },
+    {
+      "id": "branch",
+      "name": "银行网点",
+      "cardinality": "申请引用网点配置快照",
+      "properties": [
+        "id",
+        "institution_number",
+        "bank_code",
+        "name",
+        "address_id",
+        "calendar_version",
+        "available_service_types"
+      ]
+    },
+    {
+      "id": "service_request",
+      "name": "办理与预约",
+      "cardinality": "每申请一条；变更保存历史",
+      "properties": [
+        "id",
+        "application_id",
+        "service_type",
+        "appointment_date",
+        "appointment_start",
+        "appointment_end",
+        "timezone",
+        "appointment_status",
+        "liaison_person_id",
+        "business_location_raw",
+        "service_address_id",
+        "location_latitude",
+        "location_longitude",
+        "location_accuracy",
+        "location_source",
+        "location_collected_by",
+        "location_collected_at"
+      ]
+    },
+    {
+      "id": "document",
+      "name": "资料文件",
+      "cardinality": "一申请多文件，可关联企业或人员证件",
+      "properties": [
+        "id",
+        "application_id",
+        "owner_object_type",
+        "owner_object_id",
+        "type",
+        "side",
+        "file_ref",
+        "version",
+        "upload_status",
+        "extraction_status",
+        "review_status",
+        "correction_reason",
+        "uploaded_by",
+        "uploaded_at"
+      ]
+    },
+    {
+      "id": "field_evidence",
+      "name": "字段来源与确认",
+      "cardinality": "一属性多候选；绑定对象实例与属性",
+      "properties": [
+        "id",
+        "application_id",
+        "object_type",
+        "object_id",
+        "property",
+        "raw_value",
+        "candidate_value",
+        "source_type",
+        "source_ref",
+        "transformation",
+        "confidence",
+        "applicability",
+        "validation_state",
+        "confirmation_state",
+        "confirmed_by",
+        "confirmed_at",
+        "value_revision",
+        "supersedes_id"
+      ]
+    },
+    {
+      "id": "card_instance",
+      "name": "卡片实例",
+      "cardinality": "一模板可生成多实例",
+      "properties": [
+        "id",
+        "application_id",
+        "template_id",
+        "template_version",
+        "bound_objects",
+        "bound_roles",
+        "field_refs",
+        "revision",
+        "status",
+        "submitted_revision",
+        "actor_id",
+        "updated_at"
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "id": "company_confirm",
+      "name": "确认开户企业",
+      "trigger": "主体企业候选确定后，或企业信息发生冲突时",
+      "objects": [
+        "company",
+        "address",
+        "company_certificate",
+        "field_evidence"
+      ],
+      "behavior": "核对企业名称及统一社会信用代码",
+      "field_ids": [
+        "company_name",
+        "certificate_number"
+      ],
+      "purpose": "仅确认本次开户主体",
+      "display_when": {
+        "task": "company_confirm"
+      },
+      "submit_when": {
+        "required_confirmed": true
+      },
+      "next_action": "evaluate_constraints",
+      "policy_ref": "flows/05-MVP卡片策略.json#cards/company_confirm",
+      "demo_required": [
+        "company_name",
+        "certificate_number"
+      ]
+    },
+    {
+      "id": "address_confirm",
+      "name": "地址确认",
+      "trigger": "经营/对账地址缺失，或用户要求修改地址时",
+      "objects": [
+        "address",
+        "company",
+        "service_request"
+      ],
+      "behavior": "选择同注册地址/同经营地址，或补充新地址；行政区候选需确认",
+      "field_ids": [
+        "business_address_matches_registration",
+        "billing_address_matches_business",
+        "business_address_province",
+        "business_address_city",
+        "business_address_district",
+        "business_address_detail",
+        "registered_address_province",
+        "registered_address_city",
+        "registered_address_district",
+        "registered_address_detail",
+        "billing_address_province",
+        "billing_address_city",
+        "billing_address_district",
+        "billing_address_detail"
+      ],
+      "purpose": "确认注册地址、经营地址和对账地址",
+      "display_when": {
+        "task": "address_confirm"
+      },
+      "submit_when": {
+        "required_confirmed": true
+      },
+      "next_action": "evaluate_constraints",
+      "policy_ref": "flows/05-MVP卡片策略.json#cards/address_confirm",
+      "demo_required": [
+        "business_address_matches_registration",
+        "billing_address_matches_business"
+      ]
+    },
+    {
+      "id": "document_collect",
+      "name": "证照资料",
+      "trigger": "按当前资料要求存在缺项、客户主动上传或需补正时",
+      "objects": [
+        "document",
+        "company_certificate",
+        "person_certificate",
+        "field_evidence"
+      ],
+      "behavior": "拍照/上传、提取候选、显示差异；不能由上传完成推定核验通过",
+      "field_ids": [
+        "registered_address_province",
+        "registered_address_city",
+        "registered_address_district",
+        "registered_address_detail",
+        "certificate_type",
+        "certificate_number",
+        "certificate_start_date",
+        "certificate_end_date",
+        "license_authority",
+        "legal_person_id_type",
+        "legal_person_id_number",
+        "legal_person_id_start_date",
+        "legal_person_id_end_date",
+        "seal_holder_id_type",
+        "seal_holder_id_number",
+        "seal_holder_id_start_date",
+        "seal_holder_id_end_date",
+        "parent_legal_person_id_type",
+        "parent_legal_person_id_number",
+        "parent_legal_person_id_start_date",
+        "parent_legal_person_id_end_date",
+        "account_contact_id_type",
+        "account_contact_id_number",
+        "account_contact_id_start_date",
+        "account_contact_id_end_date",
+        "authorizer_id_type",
+        "authorizer_id_number"
+      ],
+      "purpose": "收集开户证照和人员证件",
+      "display_when": {
+        "task": "document_collect"
+      },
+      "submit_when": {
+        "required_confirmed": true
+      },
+      "next_action": "evaluate_constraints",
+      "policy_ref": "flows/05-MVP卡片策略.json#cards/document_collect",
+      "demo_required": [
+        "certificate_number",
+        "legal_person_id_type",
+        "legal_person_id_number",
+        "legal_person_id_start_date",
+        "legal_person_id_end_date"
+      ]
+    },
+    {
+      "id": "role_legal_person",
+      "name": "法定代表人",
+      "trigger": "需要补充或修改法定代表人时",
+      "objects": [
+        "person",
+        "person_certificate",
+        "role_assignment"
+      ],
+      "behavior": "法定代表人姓名与电话；证件信息来自身份证识别资料",
+      "purpose": "法定代表人姓名与电话；证件信息来自身份证识别资料",
+      "field_ids": [
+        "legal_person_name",
+        "legal_person_phone"
+      ],
+      "display_when": {
+        "task": "role_legal_person"
+      },
+      "submit_when": {
+        "required_confirmed": true
+      },
+      "next_action": "evaluate_constraints",
+      "policy_ref": "flows/05-MVP卡片策略.json"
+    },
+    {
+      "id": "role_account_contact",
+      "name": "开户经办人",
+      "trigger": "需要补充或修改开户经办人时",
+      "objects": [
+        "person",
+        "person_certificate",
+        "role_assignment"
+      ],
+      "behavior": "开户经办人（账户联系人）姓名、手机号和角色；证件信息来自身份证识别资料",
+      "purpose": "开户经办人（账户联系人）姓名、手机号和角色；证件信息来自身份证识别资料",
+      "field_ids": [
+        "account_contact_name",
+        "account_contact_phone",
+        "account_contact_type"
+      ],
+      "display_when": {
+        "task": "role_account_contact"
+      },
+      "submit_when": {
+        "required_confirmed": true
+      },
+      "next_action": "evaluate_constraints",
+      "policy_ref": "flows/05-MVP卡片策略.json"
+    },
+    {
+      "id": "role_payment_contacts",
+      "name": "付款与对账联系人",
+      "trigger": "需要确认大额付款联系人、对账人数或预留印鉴人时",
+      "objects": [
+        "person",
+        "person_certificate",
+        "role_assignment"
+      ],
+      "behavior": "大额付款联系人至少两位；对账人数须一致；预留印鉴人证件来自身份证识别资料",
+      "purpose": "大额付款联系人至少两位；对账人数须一致；预留印鉴人证件来自身份证识别资料",
+      "field_ids": [
+        "customer_persons",
+        "billing_contacts_count",
+        "seal_holder_name",
+        "seal_holder_phone"
+      ],
+      "display_when": {
+        "task": "role_payment_contacts"
+      },
+      "submit_when": {
+        "required_confirmed": true
+      },
+      "next_action": "evaluate_constraints",
+      "policy_ref": "flows/05-MVP卡片策略.json"
+    },
+    {
+      "id": "role_authorizer",
+      "name": "授权办理人",
+      "trigger": "需要补充授权办理人或凭证购买人时",
+      "objects": [
+        "person",
+        "person_certificate",
+        "role_assignment"
+      ],
+      "behavior": "授权人姓名与手机号；无可跳过；证件信息来自身份证识别资料",
+      "purpose": "补充授权办理人（如有）",
+      "field_ids": [
+        "authorizer_name",
+        "authorizer_phone"
+      ],
+      "display_when": {
+        "task": "role_authorizer"
+      },
+      "submit_when": {
+        "required_confirmed": true
+      },
+      "next_action": "evaluate_constraints",
+      "policy_ref": "flows/05-MVP卡片策略.json"
+    },
+    {
+      "id": "parent_company",
+      "name": "上级单位",
+      "trigger": "上级单位适用性未判断或确认适用且缺信息时",
+      "objects": [
+        "company_relationship",
+        "company",
+        "company_certificate",
+        "role_assignment"
+      ],
+      "behavior": "先确认是否适用；父企业和父企业法人复用企业、人员对象",
+      "field_ids": [
+        "parent_company_name",
+        "parent_company_approval_number",
+        "parent_company_id_type",
+        "parent_company_id_number",
+        "parent_company_id_expiry_date",
+        "parent_legal_person_name",
+        "parent_legal_person_id_type",
+        "parent_legal_person_id_number",
+        "parent_legal_person_id_start_date",
+        "parent_legal_person_id_end_date",
+        "parent_legal_person_phone",
+        "has_parent_company"
+      ],
+      "purpose": "确认上级单位适用性和信息",
+      "display_when": {
+        "task": "parent_company"
+      },
+      "submit_when": {
+        "required_confirmed": true
+      },
+      "next_action": "evaluate_constraints",
+      "policy_ref": "flows/05-MVP卡片策略.json#cards/parent_company",
+      "demo_required": [
+        "has_parent_company"
+      ]
+    },
+    {
+      "id": "account_request",
+      "name": "账户需求",
+      "trigger": "账户意愿缺失、客户变更或专户/临时户条件触发时",
+      "objects": [
+        "account_request"
+      ],
+      "behavior": "分类、账户名称候选、相关编号；条件字段按业务模板展开",
+      "field_ids": [
+        "account_category",
+        "online_banking_required",
+        "account_name",
+        "account_license_lost"
+      ],
+      "purpose": "确认账户类型、网银和账户资料",
+      "display_when": {
+        "task": "account_request"
+      },
+      "submit_when": {
+        "required_confirmed": true
+      },
+      "next_action": "evaluate_constraints",
+      "policy_ref": "flows/05-MVP卡片策略.json#cards/account_request",
+      "demo_required": [
+        "account_category",
+        "online_banking_required"
+      ]
+    },
+    {
+      "id": "contact_delivery",
+      "name": "填单及接收信息",
+      "trigger": "填单人或资料接收联系方式缺失时",
+      "objects": [
+        "application",
+        "person",
+        "role_assignment"
+      ],
+      "behavior": "填单人、客户邮箱、邮件收件手机分别确认，不强行等同于法人",
+      "field_ids": [
+        "legal_person_email",
+        "email_recipient_phone",
+        "filler_name",
+        "filler_phone"
+      ],
+      "purpose": "确认填单人与资料接收信息",
+      "display_when": {
+        "task": "contact_delivery"
+      },
+      "submit_when": {
+        "required_confirmed": true
+      },
+      "next_action": "evaluate_constraints",
+      "policy_ref": "flows/05-MVP卡片策略.json#cards/contact_delivery",
+      "demo_required": [
+        "filler_name",
+        "filler_phone"
+      ]
+    },
+    {
+      "id": "service_appointment",
+      "name": "办理网点与预约",
+      "trigger": "客户表达预约/改约意图或办理信息缺失时",
+      "objects": [
+        "service_request",
+        "address",
+        "person",
+        "role_assignment"
+      ],
+      "behavior": "允许先记录预约意向；是否可正式预约由配置决定，不强制等全部资料上传",
+      "field_ids": [
+        "business_location",
+        "location_info",
+        "service_mode",
+        "appointment_date",
+        "appointment_time"
+      ],
+      "purpose": "按公司地址推荐网点，核对后登记预约意向",
+      "display_when": {
+        "task": "service_appointment"
+      },
+      "submit_when": {
+        "required_confirmed": true
+      },
+      "next_action": "evaluate_constraints",
+      "policy_ref": "flows/05-MVP卡片策略.json#cards/service_appointment",
+      "demo_required": [
+        "service_mode",
+        "appointment_date",
+        "appointment_time"
+      ]
+    },
+    {
+      "id": "bank_context",
+      "name": "银行信息",
+      "trigger": "预览时有系统配置缺项或银行人员需要处理时",
+      "objects": [
+        "branch",
+        "application",
+        "service_request"
+      ],
+      "behavior": "网点、推荐人、复核人及现场信息；客户不编辑内部标识",
+      "field_ids": [
+        "recommender_id",
+        "bank_branch_code",
+        "bank_code",
+        "bank_name",
+        "reviewer",
+        "depositor_category"
+      ],
+      "purpose": "补齐银行内部网点和复核信息",
+      "display_when": {
+        "actor": "staff"
+      },
+      "submit_when": {
+        "required_confirmed": true
+      },
+      "next_action": "application_review"
+    },
+    {
+      "id": "application_review",
+      "name": "申请汇总与输出",
+      "trigger": "客户请求查看进度，或当前演示提交条件满足时",
+      "objects": [
+        "application",
+        "field_evidence"
+      ],
+      "behavior": "随时可看部分数据；提交按钮按条件启用，展示完整字段及缺失/待确认/不适用状态",
+      "field_ids": [
+        "company_name",
+        "registered_address_province",
+        "registered_address_city",
+        "registered_address_district",
+        "registered_address_detail",
+        "registered_area_code",
+        "registered_currency",
+        "registered_capital",
+        "industry_category",
+        "business_scope",
+        "company_phone",
+        "country_region",
+        "recommender_id",
+        "business_location",
+        "certificate_type",
+        "certificate_number",
+        "certificate_start_date",
+        "certificate_end_date",
+        "license_authority",
+        "location_info",
+        "business_address_province",
+        "business_address_city",
+        "business_address_district",
+        "business_address_detail",
+        "tax_registration_number",
+        "tax_registration_issue_date",
+        "tax_registration_expiry_date",
+        "organization_code",
+        "organization_code_start_date",
+        "organization_code_end_date",
+        "legal_person_type",
+        "legal_person_name",
+        "legal_person_id_type",
+        "legal_person_id_number",
+        "legal_person_id_start_date",
+        "legal_person_id_end_date",
+        "legal_person_phone",
+        "legal_person_email",
+        "seal_holder_name",
+        "seal_holder_id_type",
+        "seal_holder_id_number",
+        "seal_holder_id_start_date",
+        "seal_holder_id_end_date",
+        "seal_holder_phone",
+        "parent_company_name",
+        "parent_company_approval_number",
+        "parent_company_id_type",
+        "parent_company_id_number",
+        "parent_company_id_expiry_date",
+        "parent_legal_person_name",
+        "parent_legal_person_id_type",
+        "parent_legal_person_id_number",
+        "parent_legal_person_id_start_date",
+        "parent_legal_person_id_end_date",
+        "parent_legal_person_phone",
+        "billing_address_province",
+        "billing_address_city",
+        "billing_address_district",
+        "billing_address_detail",
+        "account_contact_name",
+        "account_contact_id_type",
+        "account_contact_id_number",
+        "account_contact_id_start_date",
+        "account_contact_id_end_date",
+        "account_contact_phone",
+        "account_contact_type",
+        "email_recipient_phone",
+        "authorizer_name",
+        "authorizer_phone",
+        "authorizer_id_type",
+        "authorizer_id_number",
+        "account_category",
+        "account_license_number",
+        "depositor_category",
+        "fund_nature",
+        "temporary_account_expiry",
+        "temporary_account_type",
+        "bank_branch_code",
+        "bank_code",
+        "bank_name",
+        "account_name",
+        "reviewer",
+        "account_license_lost",
+        "filler_name",
+        "filler_phone",
+        "online_banking_required",
+        "service_mode",
+        "appointment_date",
+        "appointment_time",
+        "business_address_matches_registration",
+        "billing_address_matches_business",
+        "has_parent_company",
+        "customer_persons",
+        "billing_contacts_count",
+        "registered_capital_text",
+        "establishment_date",
+        "top_shareholders"
+      ],
+      "purpose": "汇总申请并提交审核",
+      "display_when": {
+        "task": "application_review"
+      },
+      "submit_when": {
+        "required_confirmed": true,
+        "no_missing_fields": true,
+        "no_pending_confirmation": true
+      },
+      "next_action": "evaluate_constraints",
+      "policy_ref": "flows/05-MVP卡片策略.json#cards/application_review",
+      "demo_required": []
+    },
+    {
+      "id": "company_contact",
+      "name": "补充地址与公司电话",
+      "trigger": "按客户意图、候选和约束选择活动",
+      "objects": [
+        "field_evidence"
+      ],
+      "behavior": "请补充地址与公司电话。营业执照可识别注册地址，手边没有资料也可先办理其他事项。",
+      "purpose": "请补充地址与公司电话。营业执照可识别注册地址，手边没有资料也可先办理其他事项。",
+      "field_ids": [
+        "company_phone",
+        "registered_address_province",
+        "registered_address_city",
+        "registered_address_district",
+        "registered_address_detail"
+      ],
+      "display_when": {
+        "task": "company_contact"
+      },
+      "submit_when": {
+        "required_confirmed": true
+      },
+      "next_action": "evaluate_constraints",
+      "policy_ref": "flows/05-MVP卡片策略.json#cards/company_contact",
+      "demo_required": [
+        "company_phone",
+        "registered_address_province",
+        "registered_address_city",
+        "registered_address_district",
+        "registered_address_detail"
+      ]
+    },
+    {
+      "id": "company_profile",
+      "name": "核对工商与证照信息",
+      "trigger": "按客户意图、候选和约束选择活动",
+      "objects": [
+        "field_evidence"
+      ],
+      "behavior": "以下信息来自企业查询或证照识别，请核对。本次仅确认已取得的信息，无需手工抄录整份企业档案。",
+      "purpose": "以下信息来自企业查询或证照识别，请核对。本次仅确认已取得的信息，无需手工抄录整份企业档案。",
+      "field_ids": [
+        "registered_capital",
+        "registered_capital_text",
+        "establishment_date",
+        "business_scope",
+        "top_shareholders",
+        "registered_area_code",
+        "registered_currency",
+        "industry_category",
+        "country_region",
+        "certificate_type",
+        "certificate_start_date",
+        "certificate_end_date",
+        "license_authority",
+        "tax_registration_number",
+        "tax_registration_issue_date",
+        "tax_registration_expiry_date",
+        "organization_code",
+        "organization_code_start_date",
+        "organization_code_end_date",
+        "legal_person_type"
+      ],
+      "display_when": {
+        "task": "company_profile"
+      },
+      "submit_when": {
+        "required_confirmed": true
+      },
+      "next_action": "evaluate_constraints",
+      "policy_ref": "flows/05-MVP卡片策略.json#cards/company_profile",
+      "demo_required": []
+    },
+    {
+      "id": "account_reference",
+      "name": "账户补充信息",
+      "trigger": "按客户意图、候选和约束选择活动",
+      "objects": [
+        "field_evidence"
+      ],
+      "behavior": "请补充本类账户需要的信息，也可上传对应资料识别后核对。",
+      "purpose": "请补充本类账户需要的信息，也可上传对应资料识别后核对。",
+      "field_ids": [
+        "account_license_number",
+        "fund_nature",
+        "temporary_account_type",
+        "temporary_account_expiry"
+      ],
+      "display_when": {
+        "task": "account_reference"
+      },
+      "submit_when": {
+        "required_confirmed": true
+      },
+      "next_action": "evaluate_constraints",
+      "policy_ref": "flows/05-MVP卡片策略.json#cards/account_reference",
+      "demo_required": []
+    },
+    {
+      "id": "service_intent",
+      "name": "办理意向",
+      "trigger": "按客户意图、候选和约束选择活动",
+      "objects": [
+        "field_evidence"
+      ],
+      "behavior": "请核对办理网点和时间意向，也可稍后补充；确认意向不会产生预约。",
+      "purpose": "记录网点和时间意向，尚未预约",
+      "field_ids": [
+        "service_mode",
+        "appointment_date",
+        "appointment_time",
+        "business_location"
+      ],
+      "display_when": {
+        "task": "service_intent"
+      },
+      "submit_when": {
+        "required_confirmed": true
+      },
+      "next_action": "evaluate_constraints",
+      "policy_ref": "flows/05-MVP卡片策略.json#cards/service_intent",
+      "demo_required": [
+        "service_mode"
+      ]
+    },
+    {
+      "id": "person_role",
+      "name": "人员与角色",
+      "trigger": "需要指定人员角色、补充手机号或修改人员时",
+      "objects": [
+        "person",
+        "person_certificate",
+        "role_assignment"
+      ],
+      "behavior": "一人一实例；角色可以多选，但语义和权限须明确；证件信息来自关联资料",
+      "field_ids": [
+        "legal_person_name",
+        "legal_person_id_type",
+        "legal_person_id_number",
+        "legal_person_id_start_date",
+        "legal_person_id_end_date",
+        "legal_person_phone",
+        "seal_holder_name",
+        "seal_holder_id_type",
+        "seal_holder_id_number",
+        "seal_holder_id_start_date",
+        "seal_holder_id_end_date",
+        "seal_holder_phone",
+        "parent_legal_person_name",
+        "parent_legal_person_id_type",
+        "parent_legal_person_id_number",
+        "parent_legal_person_id_start_date",
+        "parent_legal_person_id_end_date",
+        "parent_legal_person_phone",
+        "account_contact_name",
+        "account_contact_id_type",
+        "account_contact_id_number",
+        "account_contact_id_start_date",
+        "account_contact_id_end_date",
+        "account_contact_phone",
+        "account_contact_type",
+        "authorizer_name",
+        "authorizer_phone",
+        "authorizer_id_type",
+        "authorizer_id_number",
+        "customer_persons",
+        "billing_contacts_count"
+      ],
+      "purpose": "收集人员身份和开户角色",
+      "display_when": {
+        "task": "person_role"
+      },
+      "submit_when": {
+        "required_confirmed": true
+      },
+      "next_action": "evaluate_constraints",
+      "policy_ref": "flows/05-MVP卡片策略.json#cards/person_role",
+      "demo_required": [
+        "legal_person_name",
+        "legal_person_phone",
+        "account_contact_name",
+        "account_contact_phone",
+        "account_contact_type"
+      ],
+      "deprecated": true
+    }
+  ],
+  "fields": [
+    {
+      "id": "company_name",
+      "label": "单位名称",
+      "legacy_key": "company_name",
+      "type": "string",
+      "binding": "company.full_name",
+      "scope": "subject_company",
+      "source_types": [
+        "customer",
+        "business_query",
+        "document_extract"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "company_confirm",
+      "related_cards": [
+        "application_review"
+      ],
+      "applicability": "按流程配置；必填性待银行确认",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        }
+      },
+      "bank_output_key": null,
+      "validation": {
+        "type": "text",
+        "min_length": 2,
+        "max_length": 100,
+        "message": "请输入完整企业名称（2-100个字符）",
+        "error_code": "ONBD_NAME_INVALID"
+      },
+      "source_policy": "enterprise"
+    },
+    {
+      "id": "registered_address_province",
+      "label": "注册地址省",
+      "legacy_key": "registered_address_province",
+      "type": "string",
+      "binding": "address.province",
+      "scope": "registered_address",
+      "source_types": [
+        "business_query",
+        "document_extract"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "company_contact",
+      "related_cards": [
+        "application_review",
+        "address_confirm",
+        "document_collect"
+      ],
+      "applicability": "按流程配置；必填性待银行确认",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": false,
+          "bank_page_visibility": "not_listed"
+        }
+      },
+      "bank_output_key": null,
+      "validation": {
+        "type": "address_component",
+        "min_length": 1,
+        "max_length": 120,
+        "message": "地址信息不能为空且不能超过120个字符",
+        "error_code": "ONBD_ADDRESS_INVALID"
+      },
+      "source_policy": "enterprise"
+    },
+    {
+      "id": "registered_address_city",
+      "label": "注册地址市",
+      "legacy_key": "registered_address_city",
+      "type": "string",
+      "binding": "address.city",
+      "scope": "registered_address",
+      "source_types": [
+        "business_query",
+        "document_extract"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "company_contact",
+      "related_cards": [
+        "application_review",
+        "address_confirm",
+        "document_collect"
+      ],
+      "applicability": "按流程配置；必填性待银行确认",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": false,
+          "bank_page_visibility": "not_listed"
+        }
+      },
+      "bank_output_key": null,
+      "validation": {
+        "type": "address_component",
+        "min_length": 1,
+        "max_length": 120,
+        "message": "地址信息不能为空且不能超过120个字符",
+        "error_code": "ONBD_ADDRESS_INVALID"
+      },
+      "source_policy": "enterprise"
+    },
+    {
+      "id": "registered_address_district",
+      "label": "注册地址区",
+      "legacy_key": "registered_address_district",
+      "type": "string",
+      "binding": "address.district",
+      "scope": "registered_address",
+      "source_types": [
+        "business_query",
+        "document_extract"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "company_contact",
+      "related_cards": [
+        "application_review",
+        "address_confirm",
+        "document_collect"
+      ],
+      "applicability": "按流程配置；必填性待银行确认",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": false,
+          "bank_page_visibility": "not_listed"
+        }
+      },
+      "bank_output_key": null,
+      "validation": {
+        "type": "address_component",
+        "min_length": 1,
+        "max_length": 120,
+        "message": "地址信息不能为空且不能超过120个字符",
+        "error_code": "ONBD_ADDRESS_INVALID"
+      },
+      "source_policy": "enterprise"
+    },
+    {
+      "id": "registered_address_detail",
+      "label": "注册地址详细地址",
+      "legacy_key": "registered_address_detail",
+      "type": "string",
+      "binding": "address.detail",
+      "scope": "registered_address",
+      "source_types": [
+        "business_query",
+        "document_extract"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "company_contact",
+      "related_cards": [
+        "application_review",
+        "address_confirm",
+        "document_collect"
+      ],
+      "applicability": "按流程配置；必填性待银行确认",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": true,
+          "bank_page_visibility": "hidden"
+        }
+      },
+      "bank_output_key": null,
+      "validation": {
+        "type": "address_component",
+        "min_length": 1,
+        "max_length": 120,
+        "message": "地址信息不能为空且不能超过120个字符",
+        "error_code": "ONBD_ADDRESS_INVALID"
+      },
+      "source_policy": "enterprise"
+    },
+    {
+      "id": "registered_area_code",
+      "label": "注册地区代码",
+      "legacy_key": "registered_area_code",
+      "type": "string",
+      "binding": "company.registered_area_code",
+      "scope": "subject_company",
+      "source_types": [
+        "dictionary"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "company_profile",
+      "related_cards": [
+        "application_review"
+      ],
+      "applicability": "按流程配置；必填性待银行确认",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": false,
+          "bank_page_visibility": "not_listed"
+        }
+      },
+      "bank_output_key": null,
+      "source_policy": "enterprise"
+    },
+    {
+      "id": "registered_currency",
+      "label": "注册币种",
+      "legacy_key": "registered_currency",
+      "type": "string",
+      "binding": "company.registered_currency",
+      "scope": "subject_company",
+      "source_types": [
+        "business_query",
+        "document_extract"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "company_profile",
+      "related_cards": [
+        "application_review"
+      ],
+      "applicability": "按流程配置；必填性待银行确认",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": false,
+          "bank_page_visibility": "not_listed"
+        }
+      },
+      "bank_output_key": null,
+      "source_policy": "enterprise"
+    },
+    {
+      "id": "registered_capital",
+      "label": "注册资金（万）",
+      "legacy_key": "registered_capital",
+      "type": "decimal_string",
+      "binding": "company.registered_capital_wan",
+      "scope": "subject_company",
+      "source_types": [
+        "business_query",
+        "document_extract"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "company_profile",
+      "related_cards": [
+        "application_review"
+      ],
+      "applicability": "按流程配置；必填性待银行确认",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [
+        "原始金额、币种与换算记录须保留。"
+      ],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": true,
+          "bank_page_visibility": "hidden"
+        }
+      },
+      "bank_output_key": null,
+      "source_policy": "enterprise"
+    },
+    {
+      "id": "industry_category",
+      "label": "行业类别",
+      "legacy_key": "industry_category",
+      "type": "string",
+      "binding": "company.industry_category",
+      "scope": "subject_company",
+      "source_types": [
+        "business_query",
+        "dictionary",
+        "staff"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "company_profile",
+      "related_cards": [
+        "application_review"
+      ],
+      "applicability": "按流程配置；必填性待银行确认",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": false,
+          "bank_page_visibility": "not_listed"
+        }
+      },
+      "bank_output_key": null,
+      "source_policy": "enterprise"
+    },
+    {
+      "id": "business_scope",
+      "label": "经营范围",
+      "legacy_key": "business_scope",
+      "type": "string",
+      "binding": "company.business_scope",
+      "scope": "subject_company",
+      "source_types": [
+        "business_query",
+        "document_extract"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "company_profile",
+      "related_cards": [
+        "application_review"
+      ],
+      "applicability": "按流程配置；必填性待银行确认",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": true,
+          "bank_page_visibility": "hidden"
+        }
+      },
+      "bank_output_key": null,
+      "source_policy": "enterprise"
+    },
+    {
+      "id": "company_phone",
+      "label": "公司电话",
+      "legacy_key": "company_phone",
+      "type": "string",
+      "validation": {
+        "type": "phone",
+        "patterns": [
+          "^1[3-9]\\d{9}$",
+          "^0\\d{2,3}-?\\d{7,8}$"
+        ],
+        "message": "请输入11位手机号或有效的公司固定电话",
+        "error_code": "ONBD_PHONE_INVALID"
+      },
+      "binding": "company.phone",
+      "scope": "subject_company",
+      "source_types": [
+        "customer",
+        "confirmed_reuse",
+        "business_query"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "company_contact",
+      "related_cards": [
+        "application_review"
+      ],
+      "applicability": "按流程配置；必填性待银行确认",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [
+        "年报公司电话仅作待确认候选，保留来源年份；不替代个人或通知号码。"
+      ],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        }
+      },
+      "bank_output_key": null,
+      "source_policy": "enterprise"
+    },
+    {
+      "id": "country_region",
+      "label": "国家/地区",
+      "legacy_key": "country_region",
+      "type": "string",
+      "binding": "application.unresolved_country_region",
+      "scope": "application",
+      "source_types": [
+        "staff"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "bank",
+      "primary_card": "company_profile",
+      "related_cards": [
+        "application_review"
+      ],
+      "applicability": "字段语义待确认",
+      "required": null,
+      "semantic_status": "needs_bank_definition",
+      "notes": [],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": false,
+          "bank_page_visibility": "not_listed"
+        }
+      },
+      "bank_output_key": null
+    },
+    {
+      "id": "recommender_id",
+      "label": "推荐人工号",
+      "legacy_key": "recommender_id",
+      "type": "string",
+      "binding": "application.recommender_id",
+      "scope": "application",
+      "source_types": [
+        "platform",
+        "staff"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "bank",
+      "primary_card": "bank_context",
+      "related_cards": [
+        "application_review"
+      ],
+      "applicability": "按流程配置；必填性待银行确认",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": false,
+          "bank_page_visibility": "not_listed"
+        }
+      },
+      "bank_output_key": null
+    },
+    {
+      "id": "business_location",
+      "label": "业务地点",
+      "legacy_key": "business_location",
+      "type": "string",
+      "binding": "service_request.business_location_raw",
+      "scope": "application",
+      "source_types": [
+        "customer",
+        "staff"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer_and_staff",
+      "primary_card": "service_intent",
+      "related_cards": [
+        "application_review"
+      ],
+      "applicability": "按流程配置；必填性待银行确认",
+      "required": null,
+      "semantic_status": "needs_bank_definition",
+      "notes": [],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": false,
+          "bank_page_visibility": "not_listed"
+        }
+      },
+      "bank_output_key": null
+    },
+    {
+      "id": "certificate_type",
+      "label": "证明文件种类",
+      "legacy_key": "certificate_type",
+      "type": "string",
+      "binding": "company_certificate.certificate_type",
+      "scope": "primary_company_certificate",
+      "source_types": [
+        "document_extract",
+        "business_query"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "document_collect",
+      "related_cards": [
+        "application_review",
+        "document_collect"
+      ],
+      "applicability": "按流程配置；必填性待银行确认",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": true,
+          "bank_page_visibility": "hidden"
+        }
+      },
+      "bank_output_key": null
+    },
+    {
+      "id": "certificate_number",
+      "label": "证明文件编号",
+      "legacy_key": "certificate_number",
+      "type": "string",
+      "validation": {
+        "type": "credit_code",
+        "pattern": "^[159Y][1239]\\d{6}[0-9A-HJ-NPQRTUWXY]{10}$",
+        "message": "请输入18位有效统一社会信用代码",
+        "error_code": "ONBD_CREDIT_CODE_INVALID"
+      },
+      "binding": "company_certificate.number",
+      "scope": "primary_company_certificate",
+      "source_types": [
+        "document_extract",
+        "business_query"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "input_policy": "document_extract_only",
+      "primary_card": "company_confirm",
+      "related_cards": [
+        "application_review",
+        "document_collect"
+      ],
+      "applicability": "按流程配置；必填性待银行确认",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": true,
+          "bank_page_visibility": "hidden"
+        }
+      },
+      "bank_output_key": null,
+      "source_policy": "enterprise"
+    },
+    {
+      "id": "certificate_start_date",
+      "label": "证明文件起始日",
+      "legacy_key": "certificate_start_date",
+      "type": "date_or_null",
+      "binding": "company_certificate.valid_from",
+      "scope": "primary_company_certificate",
+      "source_types": [
+        "document_extract",
+        "business_query"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "document_collect",
+      "related_cards": [
+        "application_review",
+        "document_collect"
+      ],
+      "applicability": "按流程配置；必填性待银行确认",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [
+        "长期状态由 validity_kind 表示，输出日期编码待接口定义。"
+      ],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": true,
+          "bank_page_visibility": "hidden"
+        }
+      },
+      "bank_output_key": null,
+      "validation": {
+        "type": "iso_date",
+        "allow_null": true,
+        "message": "请输入有效日期（YYYY-MM-DD）",
+        "error_code": "ONBD_DATE_INVALID"
+      },
+      "source_policy": "enterprise"
+    },
+    {
+      "id": "certificate_end_date",
+      "label": "证明文件到期日",
+      "legacy_key": "certificate_end_date",
+      "type": "date_or_null",
+      "binding": "company_certificate.valid_to",
+      "scope": "primary_company_certificate",
+      "source_types": [
+        "document_extract",
+        "business_query"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "document_collect",
+      "related_cards": [
+        "application_review",
+        "document_collect"
+      ],
+      "applicability": "按流程配置；必填性待银行确认",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [
+        "长期状态由 validity_kind 表示，输出日期编码待接口定义。"
+      ],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": true,
+          "bank_page_visibility": "hidden"
+        }
+      },
+      "bank_output_key": null,
+      "validation": {
+        "type": "iso_date",
+        "allow_null": true,
+        "message": "请输入有效日期（YYYY-MM-DD）",
+        "error_code": "ONBD_DATE_INVALID"
+      },
+      "source_policy": "enterprise"
+    },
+    {
+      "id": "license_authority",
+      "label": "执照批准机关",
+      "legacy_key": "license_authority",
+      "type": "string",
+      "binding": "company_certificate.issuing_authority",
+      "scope": "primary_company_certificate",
+      "source_types": [
+        "document_extract",
+        "business_query"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "document_collect",
+      "related_cards": [
+        "application_review",
+        "document_collect"
+      ],
+      "applicability": "按流程配置；必填性待银行确认",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": false,
+          "bank_page_visibility": "not_listed"
+        }
+      },
+      "bank_output_key": null,
+      "source_policy": "enterprise"
+    },
+    {
+      "id": "location_info",
+      "label": "定位信息",
+      "legacy_key": "location_info",
+      "type": "object",
+      "binding": "service_request.{location_latitude,location_longitude,location_accuracy,location_source,location_collected_by,location_collected_at}",
+      "scope": "application",
+      "source_types": [
+        "device"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer_and_staff",
+      "primary_card": "service_appointment",
+      "related_cards": [
+        "application_review"
+      ],
+      "applicability": "按流程配置；必填性待银行确认",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [
+        "现场定位与地址地理编码分开，不可互相冒充。"
+      ],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": false,
+          "bank_page_visibility": "not_listed"
+        }
+      },
+      "bank_output_key": null
+    },
+    {
+      "id": "business_address_province",
+      "label": "经营地址省",
+      "legacy_key": "business_address_province",
+      "type": "string",
+      "binding": "address.province",
+      "scope": "business_address",
+      "source_types": [
+        "customer",
+        "confirmed_reuse"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "address_confirm",
+      "related_cards": [
+        "application_review"
+      ],
+      "applicability": "按流程配置；必填性待银行确认",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        }
+      },
+      "bank_output_key": null,
+      "validation": {
+        "type": "address_component",
+        "min_length": 1,
+        "max_length": 120,
+        "message": "地址信息不能为空且不能超过120个字符",
+        "error_code": "ONBD_ADDRESS_INVALID"
+      }
+    },
+    {
+      "id": "business_address_city",
+      "label": "经营地址市",
+      "legacy_key": "business_address_city",
+      "type": "string",
+      "binding": "address.city",
+      "scope": "business_address",
+      "source_types": [
+        "customer",
+        "confirmed_reuse"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "address_confirm",
+      "related_cards": [
+        "application_review"
+      ],
+      "applicability": "按流程配置；必填性待银行确认",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        }
+      },
+      "bank_output_key": null,
+      "validation": {
+        "type": "address_component",
+        "min_length": 1,
+        "max_length": 120,
+        "message": "地址信息不能为空且不能超过120个字符",
+        "error_code": "ONBD_ADDRESS_INVALID"
+      }
+    },
+    {
+      "id": "business_address_district",
+      "label": "经营地址区",
+      "legacy_key": "business_address_district",
+      "type": "string",
+      "binding": "address.district",
+      "scope": "business_address",
+      "source_types": [
+        "customer",
+        "confirmed_reuse"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "address_confirm",
+      "related_cards": [
+        "application_review"
+      ],
+      "applicability": "按流程配置；必填性待银行确认",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        }
+      },
+      "bank_output_key": null,
+      "validation": {
+        "type": "address_component",
+        "min_length": 1,
+        "max_length": 120,
+        "message": "地址信息不能为空且不能超过120个字符",
+        "error_code": "ONBD_ADDRESS_INVALID"
+      }
+    },
+    {
+      "id": "business_address_detail",
+      "label": "经营地址详细地址",
+      "legacy_key": "business_address_detail",
+      "type": "string",
+      "binding": "address.detail",
+      "scope": "business_address",
+      "source_types": [
+        "customer",
+        "confirmed_reuse"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "address_confirm",
+      "related_cards": [
+        "application_review"
+      ],
+      "applicability": "按流程配置；必填性待银行确认",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        }
+      },
+      "bank_output_key": null,
+      "validation": {
+        "type": "address_component",
+        "min_length": 1,
+        "max_length": 120,
+        "message": "地址信息不能为空且不能超过120个字符",
+        "error_code": "ONBD_ADDRESS_INVALID"
+      }
+    },
+    {
+      "id": "tax_registration_number",
+      "label": "税务登记证号",
+      "legacy_key": "tax_registration_number",
+      "type": "string",
+      "binding": "company_certificate.number",
+      "scope": "tax_certificate",
+      "source_types": [
+        "document_extract",
+        "bank_rule",
+        "staff"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "bank",
+      "primary_card": "company_profile",
+      "related_cards": [
+        "application_review"
+      ],
+      "applicability": "证照制度及银行字段映射确认后适用",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": false,
+          "bank_page_visibility": "not_listed"
+        }
+      },
+      "bank_output_key": null
+    },
+    {
+      "id": "tax_registration_issue_date",
+      "label": "税务登记证发证日",
+      "legacy_key": "tax_registration_issue_date",
+      "type": "date_or_null",
+      "binding": "company_certificate.valid_from",
+      "scope": "tax_certificate",
+      "source_types": [
+        "document_extract",
+        "bank_rule",
+        "staff"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "bank",
+      "primary_card": "company_profile",
+      "related_cards": [
+        "application_review"
+      ],
+      "applicability": "证照制度及银行字段映射确认后适用",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [
+        "长期状态由 validity_kind 表示，输出日期编码待接口定义。"
+      ],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": false,
+          "bank_page_visibility": "not_listed"
+        }
+      },
+      "bank_output_key": null,
+      "validation": {
+        "type": "iso_date",
+        "allow_null": true,
+        "message": "请输入有效日期（YYYY-MM-DD）",
+        "error_code": "ONBD_DATE_INVALID"
+      }
+    },
+    {
+      "id": "tax_registration_expiry_date",
+      "label": "税务登记证到期日",
+      "legacy_key": "tax_registration_expiry_date",
+      "type": "date_or_null",
+      "binding": "company_certificate.valid_to",
+      "scope": "tax_certificate",
+      "source_types": [
+        "document_extract",
+        "bank_rule",
+        "staff"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "bank",
+      "primary_card": "company_profile",
+      "related_cards": [
+        "application_review"
+      ],
+      "applicability": "证照制度及银行字段映射确认后适用",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [
+        "长期状态由 validity_kind 表示，输出日期编码待接口定义。"
+      ],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": false,
+          "bank_page_visibility": "not_listed"
+        }
+      },
+      "bank_output_key": null,
+      "validation": {
+        "type": "iso_date",
+        "allow_null": true,
+        "message": "请输入有效日期（YYYY-MM-DD）",
+        "error_code": "ONBD_DATE_INVALID"
+      }
+    },
+    {
+      "id": "organization_code",
+      "label": "组织机构代码",
+      "legacy_key": "organization_code",
+      "type": "string",
+      "binding": "company_certificate.number",
+      "scope": "organization_certificate",
+      "source_types": [
+        "document_extract",
+        "bank_rule",
+        "staff",
+        "business_query"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "bank",
+      "primary_card": "company_profile",
+      "related_cards": [
+        "application_review"
+      ],
+      "applicability": "证照制度及银行字段映射确认后适用",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [
+        "企业基本信息 org_code 可作候选；银行核验及旧证件日期不由查询推断。"
+      ],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": false,
+          "bank_page_visibility": "not_listed"
+        }
+      },
+      "bank_output_key": null,
+      "source_policy": "enterprise"
+    },
+    {
+      "id": "organization_code_start_date",
+      "label": "组织机构代码起始日",
+      "legacy_key": "organization_code_start_date",
+      "type": "date_or_null",
+      "binding": "company_certificate.valid_from",
+      "scope": "organization_certificate",
+      "source_types": [
+        "document_extract",
+        "bank_rule",
+        "staff"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "bank",
+      "primary_card": "company_profile",
+      "related_cards": [
+        "application_review"
+      ],
+      "applicability": "证照制度及银行字段映射确认后适用",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [
+        "长期状态由 validity_kind 表示，输出日期编码待接口定义。"
+      ],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": false,
+          "bank_page_visibility": "not_listed"
+        }
+      },
+      "bank_output_key": null,
+      "validation": {
+        "type": "iso_date",
+        "allow_null": true,
+        "message": "请输入有效日期（YYYY-MM-DD）",
+        "error_code": "ONBD_DATE_INVALID"
+      }
+    },
+    {
+      "id": "organization_code_end_date",
+      "label": "组织机构代码到期日",
+      "legacy_key": "organization_code_end_date",
+      "type": "date_or_null",
+      "binding": "company_certificate.valid_to",
+      "scope": "organization_certificate",
+      "source_types": [
+        "document_extract",
+        "bank_rule",
+        "staff"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "bank",
+      "primary_card": "company_profile",
+      "related_cards": [
+        "application_review"
+      ],
+      "applicability": "证照制度及银行字段映射确认后适用",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [
+        "长期状态由 validity_kind 表示，输出日期编码待接口定义。"
+      ],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": false,
+          "bank_page_visibility": "not_listed"
+        }
+      },
+      "bank_output_key": null,
+      "validation": {
+        "type": "iso_date",
+        "allow_null": true,
+        "message": "请输入有效日期（YYYY-MM-DD）",
+        "error_code": "ONBD_DATE_INVALID"
+      }
+    },
+    {
+      "id": "legal_person_type",
+      "label": "法人类型",
+      "legacy_key": "legal_person_type",
+      "type": "string",
+      "binding": "application.unresolved_legal_person_type",
+      "scope": "application",
+      "source_types": [
+        "staff"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "bank",
+      "primary_card": "company_profile",
+      "related_cards": [
+        "application_review"
+      ],
+      "applicability": "字段语义待确认",
+      "required": null,
+      "semantic_status": "needs_bank_definition",
+      "notes": [],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": false,
+          "bank_page_visibility": "not_listed"
+        }
+      },
+      "bank_output_key": null
+    },
+    {
+      "id": "legal_person_name",
+      "label": "法人姓名",
+      "legacy_key": "legal_person_name",
+      "type": "string",
+      "binding": "person.name",
+      "scope": "legal_representative",
+      "source_types": [
+        "business_query",
+        "document_extract",
+        "customer"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "role_legal_person",
+      "related_cards": [
+        "application_review"
+      ],
+      "applicability": "按角色是否适用；上级法人仅上级单位适用时收集",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        }
+      },
+      "bank_output_key": null,
+      "validation": {
+        "type": "person_name",
+        "min_length": 1,
+        "max_length": 10,
+        "pattern": "^[\\u4e00-\\u9fffA-Za-z·]{1,10}$",
+        "message": "请输入1-10个字符的姓名",
+        "error_code": "ONBD_NAME_INVALID"
+      },
+      "source_policy": "enterprise"
+    },
+    {
+      "id": "legal_person_id_type",
+      "label": "法人证件类型",
+      "legacy_key": "legal_person_id_type",
+      "type": "string",
+      "binding": "person_certificate.type",
+      "scope": "legal_representative",
+      "source_types": [
+        "document_extract",
+        "confirmed_reuse"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "document_collect",
+      "related_cards": [
+        "application_review",
+        "document_collect"
+      ],
+      "applicability": "按角色是否适用；上级法人仅上级单位适用时收集",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": true,
+          "bank_page_visibility": "hidden"
+        }
+      },
+      "bank_output_key": null
+    },
+    {
+      "id": "legal_person_id_number",
+      "label": "法人证件号",
+      "legacy_key": "legal_person_id_number",
+      "type": "string",
+      "binding": "person_certificate.number",
+      "scope": "legal_representative",
+      "source_types": [
+        "document_extract",
+        "confirmed_reuse"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "document_collect",
+      "related_cards": [
+        "application_review",
+        "document_collect"
+      ],
+      "applicability": "按角色是否适用；上级法人仅上级单位适用时收集",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": true,
+          "bank_page_visibility": "hidden"
+        }
+      },
+      "bank_output_key": null,
+      "validation": {
+        "type": "identity_number",
+        "message": "请输入有效的18位身份证号码",
+        "error_code": "ONBD_DOCUMENT_IDENTITY_NUMBER_INVALID"
+      }
+    },
+    {
+      "id": "legal_person_id_start_date",
+      "label": "法人证件起始日",
+      "legacy_key": "legal_person_id_start_date",
+      "type": "date_or_null",
+      "binding": "person_certificate.valid_from",
+      "scope": "legal_representative",
+      "source_types": [
+        "document_extract",
+        "confirmed_reuse"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "document_collect",
+      "related_cards": [
+        "application_review",
+        "document_collect"
+      ],
+      "applicability": "按角色是否适用；上级法人仅上级单位适用时收集",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [
+        "长期状态由 validity_kind 表示，输出日期编码待接口定义。"
+      ],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": true,
+          "bank_page_visibility": "hidden"
+        }
+      },
+      "bank_output_key": null,
+      "validation": {
+        "type": "iso_date",
+        "allow_null": true,
+        "message": "请输入有效日期（YYYY-MM-DD）",
+        "error_code": "ONBD_DATE_INVALID"
+      }
+    },
+    {
+      "id": "legal_person_id_end_date",
+      "label": "法人证件到期日",
+      "legacy_key": "legal_person_id_end_date",
+      "type": "date_or_null",
+      "binding": "person_certificate.valid_to",
+      "scope": "legal_representative",
+      "source_types": [
+        "document_extract",
+        "confirmed_reuse"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "document_collect",
+      "related_cards": [
+        "application_review",
+        "document_collect"
+      ],
+      "applicability": "按角色是否适用；上级法人仅上级单位适用时收集",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [
+        "长期状态由 validity_kind 表示，输出日期编码待接口定义。"
+      ],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": true,
+          "bank_page_visibility": "hidden"
+        }
+      },
+      "bank_output_key": null,
+      "validation": {
+        "type": "iso_date",
+        "allow_null": true,
+        "message": "请输入有效日期（YYYY-MM-DD）",
+        "error_code": "ONBD_DATE_INVALID"
+      }
+    },
+    {
+      "id": "legal_person_phone",
+      "label": "法人手机号码",
+      "legacy_key": "legal_person_phone",
+      "type": "string",
+      "validation": {
+        "type": "mobile",
+        "pattern": "^1[3-9]\\d{9}$",
+        "message": "请输入正确的11位手机号",
+        "error_code": "ONBD_PHONE_INVALID"
+      },
+      "binding": "person.phone",
+      "scope": "legal_representative",
+      "source_types": [
+        "customer",
+        "confirmed_reuse"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "role_legal_person",
+      "related_cards": [
+        "application_review"
+      ],
+      "applicability": "按角色是否适用；上级法人仅上级单位适用时收集",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        }
+      },
+      "bank_output_key": null
+    },
+    {
+      "id": "legal_person_email",
+      "label": "客户邮箱",
+      "legacy_key": "legal_person_email",
+      "type": "string",
+      "binding": "application.customer_email",
+      "scope": "application",
+      "source_types": [
+        "customer",
+        "confirmed_reuse"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "contact_delivery",
+      "related_cards": [
+        "application_review"
+      ],
+      "applicability": "按流程配置；必填性待银行确认",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [
+        "原代码 legal_person_email 错把客户邮箱归于法人；新模型归于申请。"
+      ],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": false,
+          "bank_page_visibility": "not_listed"
+        }
+      },
+      "bank_output_key": null,
+      "validation": {
+        "type": "email",
+        "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+        "message": "请输入有效邮箱地址",
+        "error_code": "ONBD_EMAIL_INVALID"
+      }
+    },
+    {
+      "id": "seal_holder_name",
+      "label": "预留印鉴人姓名",
+      "legacy_key": "seal_holder_name",
+      "type": "string",
+      "binding": "person.name",
+      "scope": "seal_holder",
+      "source_types": [
+        "customer",
+        "confirmed_reuse"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "role_payment_contacts",
+      "related_cards": [
+        "application_review"
+      ],
+      "applicability": "按角色是否适用；上级法人仅上级单位适用时收集",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        }
+      },
+      "bank_output_key": null,
+      "validation": {
+        "type": "person_name",
+        "min_length": 1,
+        "max_length": 10,
+        "pattern": "^[\\u4e00-\\u9fffA-Za-z·]{1,10}$",
+        "message": "请输入1-10个字符的姓名",
+        "error_code": "ONBD_NAME_INVALID"
+      }
+    },
+    {
+      "id": "seal_holder_id_type",
+      "label": "预留印鉴人证件类型",
+      "legacy_key": "seal_holder_id_type",
+      "type": "string",
+      "binding": "person_certificate.type",
+      "scope": "seal_holder",
+      "source_types": [
+        "document_extract",
+        "confirmed_reuse"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "document_collect",
+      "related_cards": [
+        "application_review",
+        "document_collect"
+      ],
+      "applicability": "按角色是否适用；上级法人仅上级单位适用时收集",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": true,
+          "bank_page_visibility": "hidden"
+        }
+      },
+      "bank_output_key": null
+    },
+    {
+      "id": "seal_holder_id_number",
+      "label": "预留印鉴人证件号",
+      "legacy_key": "seal_holder_id_number",
+      "type": "string",
+      "binding": "person_certificate.number",
+      "scope": "seal_holder",
+      "source_types": [
+        "document_extract",
+        "confirmed_reuse"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "document_collect",
+      "related_cards": [
+        "application_review",
+        "document_collect"
+      ],
+      "applicability": "按角色是否适用；上级法人仅上级单位适用时收集",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": true,
+          "bank_page_visibility": "hidden"
+        }
+      },
+      "bank_output_key": null,
+      "validation": {
+        "type": "identity_number",
+        "message": "请输入有效的18位身份证号码",
+        "error_code": "ONBD_DOCUMENT_IDENTITY_NUMBER_INVALID"
+      }
+    },
+    {
+      "id": "seal_holder_id_start_date",
+      "label": "预留印鉴人证件起始日",
+      "legacy_key": "seal_holder_id_start_date",
+      "type": "date_or_null",
+      "binding": "person_certificate.valid_from",
+      "scope": "seal_holder",
+      "source_types": [
+        "document_extract",
+        "confirmed_reuse"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "document_collect",
+      "related_cards": [
+        "application_review",
+        "document_collect"
+      ],
+      "applicability": "按角色是否适用；上级法人仅上级单位适用时收集",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [
+        "长期状态由 validity_kind 表示，输出日期编码待接口定义。"
+      ],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": true,
+          "bank_page_visibility": "hidden"
+        }
+      },
+      "bank_output_key": null,
+      "validation": {
+        "type": "iso_date",
+        "allow_null": true,
+        "message": "请输入有效日期（YYYY-MM-DD）",
+        "error_code": "ONBD_DATE_INVALID"
+      }
+    },
+    {
+      "id": "seal_holder_id_end_date",
+      "label": "预留印鉴人证件到期日",
+      "legacy_key": "seal_holder_id_end_date",
+      "type": "date_or_null",
+      "binding": "person_certificate.valid_to",
+      "scope": "seal_holder",
+      "source_types": [
+        "document_extract",
+        "confirmed_reuse"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "document_collect",
+      "related_cards": [
+        "application_review",
+        "document_collect"
+      ],
+      "applicability": "按角色是否适用；上级法人仅上级单位适用时收集",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [
+        "长期状态由 validity_kind 表示，输出日期编码待接口定义。"
+      ],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": true,
+          "bank_page_visibility": "hidden"
+        }
+      },
+      "bank_output_key": null,
+      "validation": {
+        "type": "iso_date",
+        "allow_null": true,
+        "message": "请输入有效日期（YYYY-MM-DD）",
+        "error_code": "ONBD_DATE_INVALID"
+      }
+    },
+    {
+      "id": "seal_holder_phone",
+      "label": "预留印鉴人手机号码",
+      "legacy_key": "seal_holder_phone",
+      "type": "string",
+      "validation": {
+        "type": "mobile",
+        "pattern": "^1[3-9]\\d{9}$",
+        "message": "请输入正确的11位手机号",
+        "error_code": "ONBD_PHONE_INVALID"
+      },
+      "binding": "person.phone",
+      "scope": "seal_holder",
+      "source_types": [
+        "customer",
+        "confirmed_reuse"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "role_payment_contacts",
+      "related_cards": [
+        "application_review"
+      ],
+      "applicability": "按角色是否适用；上级法人仅上级单位适用时收集",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        }
+      },
+      "bank_output_key": null
+    },
+    {
+      "id": "parent_company_name",
+      "label": "上级单位名称",
+      "legacy_key": "parent_company_name",
+      "type": "string",
+      "binding": "company.full_name",
+      "scope": "parent_company",
+      "source_types": [
+        "customer",
+        "business_query",
+        "document_extract",
+        "staff"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "parent_company",
+      "related_cards": [
+        "application_review"
+      ],
+      "applicability": "上级单位关系确认适用",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        }
+      },
+      "bank_output_key": null,
+      "source_policy": "enterprise"
+    },
+    {
+      "id": "parent_company_approval_number",
+      "label": "上级单位核准号",
+      "legacy_key": "parent_company_approval_number",
+      "type": "string",
+      "binding": "company_relationship.parent_approval_number",
+      "scope": "parent_company",
+      "source_types": [
+        "customer",
+        "business_query",
+        "document_extract",
+        "staff"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "parent_company",
+      "related_cards": [
+        "application_review"
+      ],
+      "applicability": "上级单位关系确认适用",
+      "required": null,
+      "semantic_status": "needs_bank_definition",
+      "notes": [],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        }
+      },
+      "bank_output_key": null
+    },
+    {
+      "id": "parent_company_id_type",
+      "label": "上级单位证件类型",
+      "legacy_key": "parent_company_id_type",
+      "type": "string",
+      "binding": "company_certificate.certificate_type",
+      "scope": "parent_company",
+      "source_types": [
+        "customer",
+        "business_query",
+        "document_extract",
+        "staff"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "parent_company",
+      "related_cards": [
+        "application_review"
+      ],
+      "applicability": "上级单位关系确认适用",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": false,
+          "bank_page_visibility": "not_listed"
+        }
+      },
+      "bank_output_key": null
+    },
+    {
+      "id": "parent_company_id_number",
+      "label": "上级单位证件号码",
+      "legacy_key": "parent_company_id_number",
+      "type": "string",
+      "binding": "company_certificate.number",
+      "scope": "parent_company",
+      "source_types": [
+        "customer",
+        "business_query",
+        "document_extract",
+        "staff"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "parent_company",
+      "related_cards": [
+        "application_review"
+      ],
+      "applicability": "上级单位关系确认适用",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": false,
+          "bank_page_visibility": "not_listed"
+        }
+      },
+      "bank_output_key": null,
+      "validation": {
+        "type": "identity_number",
+        "message": "请输入有效的18位身份证号码",
+        "error_code": "ONBD_DOCUMENT_IDENTITY_NUMBER_INVALID"
+      }
+    },
+    {
+      "id": "parent_company_id_expiry_date",
+      "label": "上级单位证件到期日",
+      "legacy_key": "parent_company_id_expiry_date",
+      "type": "date_or_null",
+      "binding": "company_certificate.valid_to",
+      "scope": "parent_company",
+      "source_types": [
+        "customer",
+        "business_query",
+        "document_extract",
+        "staff"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "parent_company",
+      "related_cards": [
+        "application_review"
+      ],
+      "applicability": "上级单位关系确认适用",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [
+        "长期状态由 validity_kind 表示，输出日期编码待接口定义。"
+      ],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": false,
+          "bank_page_visibility": "not_listed"
+        }
+      },
+      "bank_output_key": null,
+      "validation": {
+        "type": "iso_date",
+        "allow_null": true,
+        "message": "请输入有效日期（YYYY-MM-DD）",
+        "error_code": "ONBD_DATE_INVALID"
+      }
+    },
+    {
+      "id": "parent_legal_person_name",
+      "label": "上级法人姓名",
+      "legacy_key": "parent_legal_person_name",
+      "type": "string",
+      "binding": "person.name",
+      "scope": "parent_legal_representative",
+      "source_types": [
+        "business_query",
+        "document_extract",
+        "customer"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "parent_company",
+      "related_cards": [
+        "application_review",
+        "parent_company"
+      ],
+      "applicability": "按角色是否适用；上级法人仅上级单位适用时收集",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        }
+      },
+      "bank_output_key": null,
+      "validation": {
+        "type": "person_name",
+        "min_length": 1,
+        "max_length": 10,
+        "pattern": "^[\\u4e00-\\u9fffA-Za-z·]{1,10}$",
+        "message": "请输入1-10个字符的姓名",
+        "error_code": "ONBD_NAME_INVALID"
+      },
+      "source_policy": "enterprise"
+    },
+    {
+      "id": "parent_legal_person_id_type",
+      "label": "上级法人证件类型",
+      "legacy_key": "parent_legal_person_id_type",
+      "type": "string",
+      "binding": "person_certificate.type",
+      "scope": "parent_legal_representative",
+      "source_types": [
+        "document_extract",
+        "confirmed_reuse"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "parent_company",
+      "related_cards": [
+        "application_review",
+        "document_collect",
+        "parent_company"
+      ],
+      "applicability": "按角色是否适用；上级法人仅上级单位适用时收集",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": true,
+          "bank_page_visibility": "hidden"
+        }
+      },
+      "bank_output_key": null
+    },
+    {
+      "id": "parent_legal_person_id_number",
+      "label": "上级法人证件号",
+      "legacy_key": "parent_legal_person_id_number",
+      "type": "string",
+      "binding": "person_certificate.number",
+      "scope": "parent_legal_representative",
+      "source_types": [
+        "document_extract",
+        "confirmed_reuse"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "parent_company",
+      "related_cards": [
+        "application_review",
+        "document_collect",
+        "parent_company"
+      ],
+      "applicability": "按角色是否适用；上级法人仅上级单位适用时收集",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": true,
+          "bank_page_visibility": "hidden"
+        }
+      },
+      "bank_output_key": null,
+      "validation": {
+        "type": "identity_number",
+        "message": "请输入有效的18位身份证号码",
+        "error_code": "ONBD_DOCUMENT_IDENTITY_NUMBER_INVALID"
+      }
+    },
+    {
+      "id": "parent_legal_person_id_start_date",
+      "label": "上级法人证件起始日",
+      "legacy_key": "parent_legal_person_id_start_date",
+      "type": "date_or_null",
+      "binding": "person_certificate.valid_from",
+      "scope": "parent_legal_representative",
+      "source_types": [
+        "document_extract",
+        "confirmed_reuse"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "parent_company",
+      "related_cards": [
+        "application_review",
+        "document_collect",
+        "parent_company"
+      ],
+      "applicability": "按角色是否适用；上级法人仅上级单位适用时收集",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [
+        "长期状态由 validity_kind 表示，输出日期编码待接口定义。"
+      ],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": true,
+          "bank_page_visibility": "hidden"
+        }
+      },
+      "bank_output_key": null,
+      "validation": {
+        "type": "iso_date",
+        "allow_null": true,
+        "message": "请输入有效日期（YYYY-MM-DD）",
+        "error_code": "ONBD_DATE_INVALID"
+      }
+    },
+    {
+      "id": "parent_legal_person_id_end_date",
+      "label": "上级法人证件到期日",
+      "legacy_key": "parent_legal_person_id_end_date",
+      "type": "date_or_null",
+      "binding": "person_certificate.valid_to",
+      "scope": "parent_legal_representative",
+      "source_types": [
+        "document_extract",
+        "confirmed_reuse"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "parent_company",
+      "related_cards": [
+        "application_review",
+        "document_collect",
+        "parent_company"
+      ],
+      "applicability": "按角色是否适用；上级法人仅上级单位适用时收集",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [
+        "长期状态由 validity_kind 表示，输出日期编码待接口定义。"
+      ],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": true,
+          "bank_page_visibility": "hidden"
+        }
+      },
+      "bank_output_key": null,
+      "validation": {
+        "type": "iso_date",
+        "allow_null": true,
+        "message": "请输入有效日期（YYYY-MM-DD）",
+        "error_code": "ONBD_DATE_INVALID"
+      }
+    },
+    {
+      "id": "parent_legal_person_phone",
+      "label": "上级法人手机号码",
+      "legacy_key": "parent_legal_person_phone",
+      "type": "string",
+      "validation": {
+        "type": "mobile",
+        "pattern": "^1[3-9]\\d{9}$",
+        "message": "请输入正确的11位手机号",
+        "error_code": "ONBD_PHONE_INVALID"
+      },
+      "binding": "person.phone",
+      "scope": "parent_legal_representative",
+      "source_types": [
+        "customer",
+        "confirmed_reuse"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "parent_company",
+      "related_cards": [
+        "application_review",
+        "parent_company"
+      ],
+      "applicability": "按角色是否适用；上级法人仅上级单位适用时收集",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        }
+      },
+      "bank_output_key": null
+    },
+    {
+      "id": "billing_address_province",
+      "label": "对账地址省",
+      "legacy_key": "billing_address_province",
+      "type": "string",
+      "binding": "address.province",
+      "scope": "billing_address",
+      "source_types": [
+        "customer",
+        "confirmed_reuse"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "address_confirm",
+      "related_cards": [
+        "application_review"
+      ],
+      "applicability": "按流程配置；必填性待银行确认",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        }
+      },
+      "bank_output_key": null,
+      "source_profile_note": "3.0清单内该行原流程名称仍为上门开户，归属待用户/银行确认",
+      "validation": {
+        "type": "address_component",
+        "min_length": 1,
+        "max_length": 120,
+        "message": "地址信息不能为空且不能超过120个字符",
+        "error_code": "ONBD_ADDRESS_INVALID"
+      }
+    },
+    {
+      "id": "billing_address_city",
+      "label": "对账地址市",
+      "legacy_key": "billing_address_city",
+      "type": "string",
+      "binding": "address.city",
+      "scope": "billing_address",
+      "source_types": [
+        "customer",
+        "confirmed_reuse"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "address_confirm",
+      "related_cards": [
+        "application_review"
+      ],
+      "applicability": "按流程配置；必填性待银行确认",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        }
+      },
+      "bank_output_key": null,
+      "source_profile_note": "3.0清单内该行原流程名称仍为上门开户，归属待用户/银行确认",
+      "validation": {
+        "type": "address_component",
+        "min_length": 1,
+        "max_length": 120,
+        "message": "地址信息不能为空且不能超过120个字符",
+        "error_code": "ONBD_ADDRESS_INVALID"
+      }
+    },
+    {
+      "id": "billing_address_district",
+      "label": "对账地址区",
+      "legacy_key": "billing_address_district",
+      "type": "string",
+      "binding": "address.district",
+      "scope": "billing_address",
+      "source_types": [
+        "customer",
+        "confirmed_reuse"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "address_confirm",
+      "related_cards": [
+        "application_review"
+      ],
+      "applicability": "按流程配置；必填性待银行确认",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        }
+      },
+      "bank_output_key": null,
+      "source_profile_note": "3.0清单内该行原流程名称仍为上门开户，归属待用户/银行确认",
+      "validation": {
+        "type": "address_component",
+        "min_length": 1,
+        "max_length": 120,
+        "message": "地址信息不能为空且不能超过120个字符",
+        "error_code": "ONBD_ADDRESS_INVALID"
+      }
+    },
+    {
+      "id": "billing_address_detail",
+      "label": "对账地址详细地址",
+      "legacy_key": "billing_address_detail",
+      "type": "string",
+      "binding": "address.detail",
+      "scope": "billing_address",
+      "source_types": [
+        "customer",
+        "confirmed_reuse"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "address_confirm",
+      "related_cards": [
+        "application_review"
+      ],
+      "applicability": "按流程配置；必填性待银行确认",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        }
+      },
+      "bank_output_key": null,
+      "source_profile_note": "3.0清单内该行原流程名称仍为上门开户，归属待用户/银行确认",
+      "validation": {
+        "type": "address_component",
+        "min_length": 1,
+        "max_length": 120,
+        "message": "地址信息不能为空且不能超过120个字符",
+        "error_code": "ONBD_ADDRESS_INVALID"
+      }
+    },
+    {
+      "id": "account_contact_name",
+      "label": "账户联系人姓名",
+      "legacy_key": "account_contact_name",
+      "type": "string",
+      "binding": "person.name",
+      "scope": "account_contact",
+      "source_types": [
+        "customer",
+        "confirmed_reuse"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "role_account_contact",
+      "related_cards": [
+        "application_review"
+      ],
+      "applicability": "按角色是否适用；上级法人仅上级单位适用时收集",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        }
+      },
+      "bank_output_key": null,
+      "source_profile_note": "3.0清单内该行原流程名称仍为上门开户，归属待用户/银行确认",
+      "validation": {
+        "type": "person_name",
+        "min_length": 1,
+        "max_length": 10,
+        "pattern": "^[\\u4e00-\\u9fffA-Za-z·]{1,10}$",
+        "message": "请输入1-10个字符的姓名",
+        "error_code": "ONBD_NAME_INVALID"
+      }
+    },
+    {
+      "id": "account_contact_id_type",
+      "label": "账户联系人证件类型",
+      "legacy_key": "account_contact_id_type",
+      "type": "string",
+      "binding": "person_certificate.type",
+      "scope": "account_contact",
+      "source_types": [
+        "document_extract",
+        "confirmed_reuse"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "document_collect",
+      "related_cards": [
+        "application_review",
+        "document_collect"
+      ],
+      "applicability": "按角色是否适用；上级法人仅上级单位适用时收集",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": true,
+          "bank_page_visibility": "hidden"
+        }
+      },
+      "bank_output_key": null,
+      "source_profile_note": "3.0清单内该行原流程名称仍为上门开户，归属待用户/银行确认"
+    },
+    {
+      "id": "account_contact_id_number",
+      "label": "账户联系人证件号",
+      "legacy_key": "account_contact_id_number",
+      "type": "string",
+      "binding": "person_certificate.number",
+      "scope": "account_contact",
+      "source_types": [
+        "document_extract",
+        "confirmed_reuse"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "document_collect",
+      "related_cards": [
+        "application_review",
+        "document_collect"
+      ],
+      "applicability": "按角色是否适用；上级法人仅上级单位适用时收集",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": true,
+          "bank_page_visibility": "hidden"
+        }
+      },
+      "bank_output_key": null,
+      "source_profile_note": "3.0清单内该行原流程名称仍为上门开户，归属待用户/银行确认",
+      "validation": {
+        "type": "identity_number",
+        "message": "请输入有效的18位身份证号码",
+        "error_code": "ONBD_DOCUMENT_IDENTITY_NUMBER_INVALID"
+      }
+    },
+    {
+      "id": "account_contact_id_start_date",
+      "label": "账户联系人证件起始日",
+      "legacy_key": "account_contact_id_start_date",
+      "type": "date_or_null",
+      "binding": "person_certificate.valid_from",
+      "scope": "account_contact",
+      "source_types": [
+        "document_extract",
+        "confirmed_reuse"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "document_collect",
+      "related_cards": [
+        "application_review",
+        "document_collect"
+      ],
+      "applicability": "按角色是否适用；上级法人仅上级单位适用时收集",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [
+        "长期状态由 validity_kind 表示，输出日期编码待接口定义。"
+      ],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": true,
+          "bank_page_visibility": "hidden"
+        }
+      },
+      "bank_output_key": null,
+      "source_profile_note": "3.0清单内该行原流程名称仍为上门开户，归属待用户/银行确认",
+      "validation": {
+        "type": "iso_date",
+        "allow_null": true,
+        "message": "请输入有效日期（YYYY-MM-DD）",
+        "error_code": "ONBD_DATE_INVALID"
+      }
+    },
+    {
+      "id": "account_contact_id_end_date",
+      "label": "账户联系人证件到期日",
+      "legacy_key": "account_contact_id_end_date",
+      "type": "date_or_null",
+      "binding": "person_certificate.valid_to",
+      "scope": "account_contact",
+      "source_types": [
+        "document_extract",
+        "confirmed_reuse"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "document_collect",
+      "related_cards": [
+        "application_review",
+        "document_collect"
+      ],
+      "applicability": "按角色是否适用；上级法人仅上级单位适用时收集",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [
+        "长期状态由 validity_kind 表示，输出日期编码待接口定义。"
+      ],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": true,
+          "bank_page_visibility": "hidden"
+        }
+      },
+      "bank_output_key": null,
+      "source_profile_note": "3.0清单内该行原流程名称仍为上门开户，归属待用户/银行确认",
+      "validation": {
+        "type": "iso_date",
+        "allow_null": true,
+        "message": "请输入有效日期（YYYY-MM-DD）",
+        "error_code": "ONBD_DATE_INVALID"
+      }
+    },
+    {
+      "id": "account_contact_phone",
+      "label": "账户联系人手机号码",
+      "legacy_key": "account_contact_phone",
+      "type": "string",
+      "validation": {
+        "type": "mobile",
+        "pattern": "^1[3-9]\\d{9}$",
+        "message": "请输入正确的11位手机号",
+        "error_code": "ONBD_PHONE_INVALID"
+      },
+      "binding": "person.phone",
+      "scope": "account_contact",
+      "source_types": [
+        "customer",
+        "confirmed_reuse"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "role_account_contact",
+      "related_cards": [
+        "application_review"
+      ],
+      "applicability": "按角色是否适用；上级法人仅上级单位适用时收集",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        }
+      },
+      "bank_output_key": null,
+      "source_profile_note": "3.0清单内该行原流程名称仍为上门开户，归属待用户/银行确认"
+    },
+    {
+      "id": "account_contact_type",
+      "label": "账户联系人类型",
+      "legacy_key": "account_contact_type",
+      "type": "string",
+      "binding": "role_assignment.bank_contact_type",
+      "scope": "account_contact",
+      "source_types": [
+        "customer",
+        "dictionary"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "role_account_contact",
+      "related_cards": [
+        "application_review"
+      ],
+      "applicability": "按角色是否适用；上级法人仅上级单位适用时收集",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [
+        "该字段是银行角色映射；开户经办人卡默认由系统记录为“开户经办人”，客户无需猜填。"
+      ],
+      "default_by_card": {
+        "role_account_contact": "开户经办人",
+        "person_role": "开户经办人"
+      },
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        }
+      },
+      "bank_output_key": null,
+      "source_profile_note": "3.0清单内该行原流程名称仍为上门开户，归属待用户/银行确认"
+    },
+    {
+      "id": "email_recipient_phone",
+      "label": "邮件收件人手机号",
+      "legacy_key": "email_recipient_phone",
+      "type": "string",
+      "validation": {
+        "type": "mobile",
+        "pattern": "^1[3-9]\\d{9}$",
+        "message": "请输入正确的11位手机号",
+        "error_code": "ONBD_PHONE_INVALID"
+      },
+      "binding": "application.email_recipient_phone",
+      "scope": "application",
+      "source_types": [
+        "customer",
+        "confirmed_reuse"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "contact_delivery",
+      "related_cards": [
+        "application_review"
+      ],
+      "applicability": "按流程配置；必填性待银行确认",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": false,
+          "bank_page_visibility": "not_listed"
+        }
+      },
+      "bank_output_key": null
+    },
+    {
+      "id": "authorizer_name",
+      "label": "授权人姓名",
+      "legacy_key": "authorizer_name",
+      "type": "string",
+      "binding": "person.name",
+      "scope": "authorizer_unresolved",
+      "source_types": [
+        "customer",
+        "confirmed_reuse"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "role_authorizer",
+      "related_cards": [
+        "application_review"
+      ],
+      "applicability": "按角色是否适用；上级法人仅上级单位适用时收集",
+      "required": null,
+      "semantic_status": "needs_bank_definition",
+      "notes": [],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": false,
+          "bank_page_visibility": "not_listed"
+        }
+      },
+      "bank_output_key": null,
+      "validation": {
+        "type": "person_name",
+        "min_length": 1,
+        "max_length": 10,
+        "pattern": "^[\\u4e00-\\u9fffA-Za-z·]{1,10}$",
+        "message": "请输入1-10个字符的姓名",
+        "error_code": "ONBD_NAME_INVALID"
+      }
+    },
+    {
+      "id": "authorizer_phone",
+      "label": "授权人手机号码",
+      "legacy_key": "authorizer_phone",
+      "type": "string",
+      "validation": {
+        "type": "mobile",
+        "pattern": "^1[3-9]\\d{9}$",
+        "message": "请输入正确的11位手机号",
+        "error_code": "ONBD_PHONE_INVALID"
+      },
+      "binding": "person.phone",
+      "scope": "authorizer_unresolved",
+      "source_types": [
+        "customer",
+        "confirmed_reuse"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "role_authorizer",
+      "related_cards": [
+        "application_review"
+      ],
+      "applicability": "按角色是否适用；上级法人仅上级单位适用时收集",
+      "required": null,
+      "semantic_status": "needs_bank_definition",
+      "notes": [
+        "APP已采集的补充字段；银行语义与输出仍待定义"
+      ],
+      "profiles": {
+        "on_site": {
+          "included": false,
+          "bank_page_visibility": "not_listed"
+        },
+        "account_3_0": {
+          "included": false,
+          "bank_page_visibility": "not_listed"
+        }
+      },
+      "bank_output_key": null
+    },
+    {
+      "id": "authorizer_id_type",
+      "label": "授权人证件类型",
+      "legacy_key": "authorizer_id_type",
+      "type": "string",
+      "binding": "person_certificate.type",
+      "scope": "authorizer_unresolved",
+      "source_types": [
+        "document_extract",
+        "confirmed_reuse"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "document_collect",
+      "related_cards": [
+        "application_review",
+        "document_collect"
+      ],
+      "applicability": "按角色是否适用；上级法人仅上级单位适用时收集",
+      "required": null,
+      "semantic_status": "needs_bank_definition",
+      "notes": [],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": false,
+          "bank_page_visibility": "not_listed"
+        }
+      },
+      "bank_output_key": null
+    },
+    {
+      "id": "authorizer_id_number",
+      "label": "授权人身份证号",
+      "legacy_key": "authorizer_id_number",
+      "type": "string",
+      "binding": "person_certificate.number",
+      "scope": "authorizer_unresolved",
+      "source_types": [
+        "document_extract",
+        "confirmed_reuse"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "document_collect",
+      "related_cards": [
+        "application_review",
+        "document_collect"
+      ],
+      "applicability": "按角色是否适用；上级法人仅上级单位适用时收集",
+      "required": null,
+      "semantic_status": "needs_bank_definition",
+      "notes": [],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": false,
+          "bank_page_visibility": "not_listed"
+        }
+      },
+      "bank_output_key": null,
+      "validation": {
+        "type": "identity_number",
+        "message": "请输入有效的18位身份证号码",
+        "error_code": "ONBD_DOCUMENT_IDENTITY_NUMBER_INVALID"
+      }
+    },
+    {
+      "id": "account_category",
+      "label": "账户分类",
+      "legacy_key": "account_category",
+      "type": "enum",
+      "binding": "account_request.category",
+      "scope": "application",
+      "source_types": [
+        "customer",
+        "dictionary"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "account_request",
+      "related_cards": [
+        "application_review"
+      ],
+      "applicability": "按流程配置；必填性待银行确认",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        }
+      },
+      "bank_output_key": null,
+      "options": [
+        {
+          "value": "基本户",
+          "label": "基本户"
+        },
+        {
+          "value": "一般户",
+          "label": "一般户"
+        },
+        {
+          "value": "临时户",
+          "label": "临时户"
+        },
+        {
+          "value": "专户",
+          "label": "专户"
+        }
+      ],
+      "validation": {
+        "type": "enum",
+        "options": [
+          "basic",
+          "general",
+          "temporary",
+          "special",
+          "基本户",
+          "一般户",
+          "临时户",
+          "专户"
+        ],
+        "error_code": "ONBD_OPTION_INVALID"
+      }
+    },
+    {
+      "id": "account_license_number",
+      "label": "开户许可证/基本存款账户编号",
+      "legacy_key": "account_license_number",
+      "type": "string",
+      "binding": "account_request.base_account_reference_number",
+      "scope": "application",
+      "source_types": [
+        "document_extract",
+        "bank_query"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "account_reference",
+      "related_cards": [
+        "application_review"
+      ],
+      "applicability": "按流程配置；必填性待银行确认",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": false,
+          "bank_page_visibility": "not_listed"
+        }
+      },
+      "bank_output_key": null,
+      "validation": {
+        "type": "account_license_number",
+        "pattern": "^[A-Za-z0-9-]{6,32}$",
+        "message": "请输入6-32位开户许可证编号",
+        "error_code": "ONBD_ACCOUNT_LICENSE_INVALID"
+      }
+    },
+    {
+      "id": "depositor_category",
+      "label": "存款人类别",
+      "legacy_key": "depositor_category",
+      "type": "string",
+      "binding": "account_request.depositor_category",
+      "scope": "application",
+      "source_types": [
+        "business_query",
+        "dictionary",
+        "staff"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "bank",
+      "primary_card": "bank_context",
+      "related_cards": [
+        "application_review"
+      ],
+      "applicability": "按流程配置；必填性待银行确认",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": false,
+          "bank_page_visibility": "not_listed"
+        }
+      },
+      "bank_output_key": null
+    },
+    {
+      "id": "fund_nature",
+      "label": "资金性质（专户）",
+      "legacy_key": "fund_nature",
+      "type": "string",
+      "binding": "account_request.fund_nature",
+      "scope": "application",
+      "source_types": [
+        "customer",
+        "document_extract",
+        "dictionary",
+        "staff"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer_and_bank",
+      "primary_card": "account_reference",
+      "related_cards": [
+        "application_review"
+      ],
+      "applicability": "专户适用；具体材料要求待银行确认",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": false,
+          "bank_page_visibility": "not_listed"
+        }
+      },
+      "bank_output_key": null
+    },
+    {
+      "id": "temporary_account_expiry",
+      "label": "临时户有效期至",
+      "legacy_key": "temporary_account_expiry",
+      "type": "date_or_null",
+      "binding": "account_request.temporary_valid_to",
+      "scope": "application",
+      "source_types": [
+        "customer",
+        "dictionary"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer_and_bank",
+      "primary_card": "account_reference",
+      "related_cards": [
+        "application_review"
+      ],
+      "applicability": "临时户适用",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [
+        "长期状态由 validity_kind 表示，输出日期编码待接口定义。"
+      ],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": false,
+          "bank_page_visibility": "not_listed"
+        }
+      },
+      "bank_output_key": null,
+      "validation": {
+        "type": "iso_date",
+        "allow_null": true,
+        "message": "请输入有效日期（YYYY-MM-DD）",
+        "error_code": "ONBD_DATE_INVALID"
+      }
+    },
+    {
+      "id": "temporary_account_type",
+      "label": "临时户类型",
+      "legacy_key": "temporary_account_type",
+      "type": "string",
+      "binding": "account_request.temporary_type",
+      "scope": "application",
+      "source_types": [
+        "customer",
+        "dictionary"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer_and_bank",
+      "primary_card": "account_reference",
+      "related_cards": [
+        "application_review"
+      ],
+      "applicability": "临时户适用",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": false,
+          "bank_page_visibility": "not_listed"
+        }
+      },
+      "bank_output_key": null
+    },
+    {
+      "id": "bank_branch_code",
+      "label": "开户行行机构号",
+      "legacy_key": "bank_branch_code",
+      "type": "string",
+      "binding": "branch.institution_number",
+      "scope": "application",
+      "source_types": [
+        "platform"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "bank_config",
+      "primary_card": "bank_context",
+      "related_cards": [
+        "application_review"
+      ],
+      "applicability": "按流程配置；必填性待银行确认",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": false,
+          "bank_page_visibility": "not_listed"
+        }
+      },
+      "bank_output_key": null
+    },
+    {
+      "id": "bank_code",
+      "label": "开户行代码",
+      "legacy_key": "bank_code",
+      "type": "string",
+      "binding": "branch.bank_code",
+      "scope": "application",
+      "source_types": [
+        "platform"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "bank_config",
+      "primary_card": "bank_context",
+      "related_cards": [
+        "application_review"
+      ],
+      "applicability": "按流程配置；必填性待银行确认",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": false,
+          "bank_page_visibility": "not_listed"
+        }
+      },
+      "bank_output_key": null
+    },
+    {
+      "id": "bank_name",
+      "label": "开户行名称",
+      "legacy_key": "bank_name",
+      "type": "string",
+      "binding": "branch.name",
+      "scope": "application",
+      "source_types": [
+        "platform"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "bank_config",
+      "primary_card": "bank_context",
+      "related_cards": [
+        "application_review"
+      ],
+      "applicability": "按流程配置；必填性待银行确认",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": false,
+          "bank_page_visibility": "not_listed"
+        }
+      },
+      "bank_output_key": null
+    },
+    {
+      "id": "account_name",
+      "label": "账户名称",
+      "legacy_key": "account_name",
+      "type": "string",
+      "binding": "account_request.name",
+      "scope": "application",
+      "source_types": [
+        "business_query",
+        "bank_rule",
+        "customer"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "account_request",
+      "related_cards": [
+        "application_review"
+      ],
+      "applicability": "按流程配置；必填性待银行确认",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": false,
+          "bank_page_visibility": "not_listed"
+        }
+      },
+      "bank_output_key": null,
+      "validation": {
+        "type": "text",
+        "min_length": 2,
+        "max_length": 100,
+        "message": "请输入完整账户名称（2-100个字符）",
+        "error_code": "ONBD_NAME_INVALID"
+      }
+    },
+    {
+      "id": "reviewer",
+      "label": "复核人",
+      "legacy_key": "reviewer",
+      "type": "string",
+      "binding": "application.reviewer_id",
+      "scope": "application",
+      "source_types": [
+        "platform",
+        "staff"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "bank",
+      "primary_card": "bank_context",
+      "related_cards": [
+        "application_review"
+      ],
+      "applicability": "按流程配置；必填性待银行确认",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [],
+      "profiles": {
+        "on_site": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        },
+        "account_3_0": {
+          "included": false,
+          "bank_page_visibility": "not_listed"
+        }
+      },
+      "bank_output_key": null
+    },
+    {
+      "id": "account_license_lost",
+      "label": "开户许可证状态",
+      "legacy_key": "account_license_lost",
+      "type": "enum_pending_bank",
+      "binding": "account_request.license_loss_status",
+      "validation": {
+        "type": "enum",
+        "options": [
+          "not_lost",
+          "lost",
+          "not_applicable"
+        ],
+        "error_code": "ONBD_OPTION_INVALID"
+      },
+      "scope": "application",
+      "source_types": [
+        "customer",
+        "dictionary"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "account_request",
+      "related_cards": [
+        "application_review"
+      ],
+      "applicability": "3.0流程；保留未持有/不适用，银行枚举待确认",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [
+        "不可将未持有证件解释为遗失。"
+      ],
+      "profiles": {
+        "on_site": {
+          "included": false,
+          "bank_page_visibility": "not_listed"
+        },
+        "account_3_0": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        }
+      },
+      "bank_output_key": null
+    },
+    {
+      "id": "filler_name",
+      "label": "填单人姓名",
+      "legacy_key": "filler_name",
+      "type": "string",
+      "binding": "person.name",
+      "scope": "filler",
+      "source_types": [
+        "customer",
+        "confirmed_reuse"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "contact_delivery",
+      "related_cards": [
+        "application_review"
+      ],
+      "applicability": "按角色是否适用；上级法人仅上级单位适用时收集",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [],
+      "profiles": {
+        "on_site": {
+          "included": false,
+          "bank_page_visibility": "not_listed"
+        },
+        "account_3_0": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        }
+      },
+      "bank_output_key": null,
+      "validation": {
+        "type": "person_name",
+        "min_length": 1,
+        "max_length": 10,
+        "pattern": "^[\\u4e00-\\u9fffA-Za-z·]{1,10}$",
+        "message": "请输入1-10个字符的姓名",
+        "error_code": "ONBD_NAME_INVALID"
+      }
+    },
+    {
+      "id": "filler_phone",
+      "label": "填单人手机号",
+      "legacy_key": "filler_phone",
+      "type": "string",
+      "validation": {
+        "type": "mobile",
+        "pattern": "^1[3-9]\\d{9}$",
+        "message": "请输入正确的11位手机号",
+        "error_code": "ONBD_PHONE_INVALID"
+      },
+      "binding": "person.phone",
+      "scope": "filler",
+      "source_types": [
+        "customer",
+        "confirmed_reuse"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "contact_delivery",
+      "related_cards": [
+        "application_review"
+      ],
+      "applicability": "按角色是否适用；上级法人仅上级单位适用时收集",
+      "required": null,
+      "semantic_status": "proposed",
+      "notes": [],
+      "profiles": {
+        "on_site": {
+          "included": false,
+          "bank_page_visibility": "not_listed"
+        },
+        "account_3_0": {
+          "included": true,
+          "bank_page_visibility": "visible"
+        }
+      },
+      "bank_output_key": null
+    },
+    {
+      "id": "online_banking_required",
+      "label": "是否开通网银",
+      "legacy_key": "online_banking_required",
+      "type": "boolean",
+      "binding": "account_request.online_banking_requested",
+      "scope": "account_request",
+      "source_types": [
+        "customer"
+      ],
+      "ai_action": "记录客户选择；不推断是否需要",
+      "confirmation": "customer",
+      "primary_card": "account_request",
+      "related_cards": [
+        "application_review"
+      ],
+      "applicability": "账户申请时必填",
+      "required": true,
+      "semantic_status": "demo",
+      "notes": [],
+      "profiles": {},
+      "bank_output_key": null,
+      "validation": {
+        "type": "enum",
+        "options": [
+          true,
+          false
+        ],
+        "error_code": "ONBD_OPTION_INVALID"
+      }
+    },
+    {
+      "id": "service_mode",
+      "label": "办理方式",
+      "legacy_key": "service_mode",
+      "type": "enum",
+      "binding": "service_request.service_type",
+      "scope": "service_request",
+      "source_types": [
+        "customer"
+      ],
+      "ai_action": "记录临柜或上门意向；不推断网点能力",
+      "confirmation": "customer",
+      "primary_card": "service_intent",
+      "related_cards": [
+        "application_review"
+      ],
+      "applicability": "预约办理时必填",
+      "required": true,
+      "semantic_status": "demo",
+      "notes": [],
+      "options": [
+        {
+          "value": "counter",
+          "label": "临柜办理"
+        },
+        {
+          "value": "on_site",
+          "label": "上门办理"
+        }
+      ],
+      "profiles": {},
+      "bank_output_key": null,
+      "validation": {
+        "type": "enum",
+        "options": [
+          "counter",
+          "on_site",
+          "临柜",
+          "临柜办理",
+          "上门",
+          "上门办理"
+        ],
+        "error_code": "ONBD_OPTION_INVALID"
+      }
+    },
+    {
+      "id": "appointment_date",
+      "label": "预约日期",
+      "legacy_key": "appointment_date",
+      "type": "date",
+      "binding": "service_request.appointment_date",
+      "scope": "service_request",
+      "source_types": [
+        "customer",
+        "staff_input"
+      ],
+      "ai_action": "标准化客户说出的日期；不确认网点可用性",
+      "confirmation": "customer",
+      "primary_card": "service_intent",
+      "related_cards": [
+        "application_review"
+      ],
+      "applicability": "预约办理时必填",
+      "required": true,
+      "semantic_status": "demo",
+      "notes": [],
+      "profiles": {},
+      "bank_output_key": null,
+      "validation": {
+        "type": "iso_date",
+        "allow_null": true,
+        "message": "请输入有效日期（YYYY-MM-DD）",
+        "error_code": "ONBD_DATE_INVALID"
+      }
+    },
+    {
+      "id": "appointment_time",
+      "label": "预约时间段",
+      "legacy_key": "appointment_time",
+      "type": "string",
+      "binding": "service_request.{appointment_start,appointment_end}",
+      "scope": "service_request",
+      "source_types": [
+        "customer",
+        "staff_input"
+      ],
+      "ai_action": "标准化客户说出的时间段；不确认网点可用性",
+      "confirmation": "customer",
+      "primary_card": "service_intent",
+      "related_cards": [
+        "application_review"
+      ],
+      "applicability": "预约办理时必填",
+      "required": true,
+      "semantic_status": "demo",
+      "notes": [
+        "最终可预约时间以网点排班确认结果为准。"
+      ],
+      "profiles": {},
+      "bank_output_key": null,
+      "validation": {
+        "type": "time_intent",
+        "pattern": "^(上午|下午|\\d{2}:\\d{2})$",
+        "message": "请输入上午、下午或HH:MM时间",
+        "error_code": "ONBD_TIME_INVALID"
+      }
+    },
+    {
+      "id": "business_address_matches_registration",
+      "label": "经营地址同注册地址",
+      "type": "boolean",
+      "binding": "address.same_as_address_id",
+      "scope": "business_address_matches_registration",
+      "source_types": [
+        "customer"
+      ],
+      "confirmation": "customer",
+      "primary_card": "address_confirm",
+      "related_cards": [
+        "application_review"
+      ],
+      "required": true,
+      "semantic_status": "demo",
+      "profiles": {},
+      "bank_output_key": null,
+      "validation": {
+        "type": "enum",
+        "options": [
+          true,
+          false
+        ],
+        "error_code": "ONBD_OPTION_INVALID"
+      }
+    },
+    {
+      "id": "billing_address_matches_business",
+      "label": "对账地址同经营地址",
+      "type": "boolean",
+      "binding": "address.same_as_address_id",
+      "scope": "billing_address_matches_business",
+      "source_types": [
+        "customer"
+      ],
+      "confirmation": "customer",
+      "primary_card": "address_confirm",
+      "related_cards": [
+        "application_review"
+      ],
+      "required": true,
+      "semantic_status": "demo",
+      "profiles": {},
+      "bank_output_key": null,
+      "validation": {
+        "type": "enum",
+        "options": [
+          true,
+          false
+        ],
+        "error_code": "ONBD_OPTION_INVALID"
+      }
+    },
+    {
+      "id": "has_parent_company",
+      "label": "是否涉及上级单位",
+      "type": "boolean",
+      "binding": "company_relationship.applicable_status",
+      "scope": "has_parent_company",
+      "source_types": [
+        "customer",
+        "business_query"
+      ],
+      "confirmation": "customer",
+      "primary_card": "parent_company",
+      "related_cards": [
+        "application_review"
+      ],
+      "required": true,
+      "semantic_status": "demo",
+      "profiles": {},
+      "bank_output_key": null,
+      "validation": {
+        "type": "enum",
+        "options": [
+          true,
+          false
+        ],
+        "error_code": "ONBD_OPTION_INVALID"
+      },
+      "source_policy": "enterprise",
+      "notes": [
+        "仅明确分支主公司查询关系可作候选，仍需客户确认。"
+      ]
+    },
+    {
+      "id": "customer_persons",
+      "label": "业务角色人员",
+      "type": "person_roster",
+      "item_validation": {
+        "phone": {
+          "type": "mobile",
+          "pattern": "^1[3-9]\\d{9}$",
+          "message": "请输入正确的11位手机号",
+          "error_code": "ONBD_PHONE_INVALID"
+        }
+      },
+      "binding": "application.persons",
+      "scope": "subject_application",
+      "source_types": [
+        "customer",
+        "confirmed_reuse"
+      ],
+      "confirmation": "customer",
+      "primary_card": "role_payment_contacts",
+      "related_cards": [
+        "document_collect",
+        "application_review"
+      ],
+      "required": true,
+      "semantic_status": "source_grounded",
+      "roles": [
+        {
+          "value": "large_payment_contact",
+          "label": "大额付款联系人",
+          "min_people": 2
+        },
+        {
+          "value": "billing_contact",
+          "label": "对账单联系人",
+          "min_people": 1,
+          "count_field": "billing_contacts_count"
+        },
+        {
+          "value": "voucher_buyer",
+          "label": "凭证购买人",
+          "min_people": 1
+        }
+      ],
+      "reuse_scopes": [
+        "legal_representative",
+        "account_contact",
+        "seal_holder",
+        "filler"
+      ],
+      "notes": [
+        "来源：开户和签约自助办理智能体.docx 话术11–14及人员卡片规则；同名不自动合并。"
+      ],
+      "validation": {
+        "type": "person_roster",
+        "min_large_payment_contacts": 2,
+        "min_billing_contacts": 1,
+        "count_field": "billing_contacts_count",
+        "message": "大额付款联系人至少两位，对账联系人至少一位且人数一致",
+        "error_code": "ONBD_CONTACTS_INSUFFICIENT"
+      }
+    },
+    {
+      "id": "billing_contacts_count",
+      "label": "对账单联系人数量",
+      "type": "integer",
+      "binding": "account_request.billing_contacts_count",
+      "scope": "subject_account_request",
+      "source_types": [
+        "customer"
+      ],
+      "confirmation": "customer",
+      "primary_card": "role_payment_contacts",
+      "related_cards": [
+        "application_review"
+      ],
+      "required": true,
+      "semantic_status": "source_grounded",
+      "notes": [
+        "至少一位，人数与明确选择的人员一致。"
+      ],
+      "validation": {
+        "type": "integer",
+        "min_value": 1,
+        "max_value": 99,
+        "message": "请输入1-99之间的联系人数量",
+        "error_code": "ONBD_COUNT_INVALID"
+      }
+    },
+    {
+      "id": "registered_capital_text",
+      "label": "注册资本（工商原文）",
+      "legacy_key": "registered_capital_text",
+      "type": "string",
+      "binding": "company.registered_capital_text",
+      "scope": "subject_company",
+      "source_types": [
+        "business_query",
+        "document_extract"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "company_profile",
+      "related_cards": [
+        "application_review"
+      ],
+      "applicability": "按流程配置；必填性待银行确认",
+      "required": false,
+      "semantic_status": "proposed",
+      "notes": [],
+      "profiles": {},
+      "bank_output_key": null,
+      "description": "注册资本（工商原文）；来自工商查询，缺失不推测，待客户核对。",
+      "source_policy": "enterprise"
+    },
+    {
+      "id": "establishment_date",
+      "label": "成立日期",
+      "legacy_key": "establishment_date",
+      "type": "string",
+      "binding": "company.established_on",
+      "scope": "subject_company",
+      "source_types": [
+        "business_query",
+        "document_extract"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "company_profile",
+      "related_cards": [
+        "application_review"
+      ],
+      "applicability": "按流程配置；必填性待银行确认",
+      "required": false,
+      "semantic_status": "proposed",
+      "notes": [],
+      "profiles": {},
+      "bank_output_key": null,
+      "description": "成立日期；来自工商查询，缺失不推测，待客户核对。",
+      "validation": {
+        "type": "iso_date",
+        "allow_null": true,
+        "message": "请输入有效日期（YYYY-MM-DD）",
+        "error_code": "ONBD_DATE_INVALID"
+      },
+      "source_policy": "enterprise"
+    },
+    {
+      "id": "top_shareholders",
+      "label": "股东及出资比例",
+      "legacy_key": "top_shareholders",
+      "type": "string",
+      "binding": "company.top_shareholders",
+      "scope": "subject_company",
+      "source_types": [
+        "business_query",
+        "document_extract"
+      ],
+      "ai_action": "提取候选及格式标准化；不创造业务事实",
+      "confirmation": "customer",
+      "primary_card": "company_profile",
+      "related_cards": [
+        "application_review"
+      ],
+      "applicability": "按流程配置；必填性待银行确认",
+      "required": false,
+      "semantic_status": "proposed",
+      "notes": [],
+      "profiles": {},
+      "bank_output_key": null,
+      "description": "股东及出资比例；来自工商查询，缺失不推测，待客户核对。",
+      "source_policy": "enterprise"
+    }
+  ],
+  "source_types": [
+    "customer",
+    "business_query",
+    "bank_query",
+    "document_extract",
+    "dictionary",
+    "bank_rule",
+    "confirmed_reuse",
+    "platform",
+    "device",
+    "staff",
+    "demo_fixture"
+  ],
+  "source_routes": {
+    "customer": {
+      "source_class": "customer_input",
+      "label": "客户填写",
+      "network_scope": "customer",
+      "requires_confirmation": true
+    },
+    "business_query": {
+      "source_class": "enterprise_query",
+      "label": "外部企业数据查询",
+      "network_scope": "external_provider",
+      "requires_confirmation": true,
+      "note": "经平台网关调用企业信息 MCP；查询结果只能作为候选，不能直接视为客户确认事实。"
+    },
+    "bank_query": {
+      "source_class": "bank_internal_query",
+      "label": "银行内网查询",
+      "network_scope": "bank_internal",
+      "requires_confirmation": true
+    },
+    "document_extract": {
+      "source_class": "document_ocr",
+      "label": "证照 OCR/资料识别",
+      "network_scope": "bound_parser",
+      "requires_confirmation": true
+    },
+    "dictionary": {
+      "source_class": "dictionary_or_rule",
+      "label": "字典或规则映射",
+      "network_scope": "bank_config",
+      "requires_confirmation": false
+    },
+    "bank_rule": {
+      "source_class": "bank_rule",
+      "label": "银行规则或人员补录",
+      "network_scope": "bank_internal",
+      "requires_confirmation": true
+    },
+    "confirmed_reuse": {
+      "source_class": "confirmed_reuse",
+      "label": "已确认信息复用",
+      "network_scope": "application_history",
+      "requires_confirmation": true
+    },
+    "platform": {
+      "source_class": "platform_generated",
+      "label": "平台或银行系统生成",
+      "network_scope": "bank_internal",
+      "requires_confirmation": false
+    },
+    "device": {
+      "source_class": "device_capture",
+      "label": "设备采集",
+      "network_scope": "device",
+      "requires_confirmation": true
+    },
+    "staff": {
+      "source_class": "bank_staff",
+      "label": "银行人员补录",
+      "network_scope": "bank_internal",
+      "requires_confirmation": true
+    },
+    "demo_fixture": {
+      "source_class": "demo_fixture",
+      "label": "演示数据",
+      "network_scope": "demo",
+      "requires_confirmation": true
+    }
+  },
+  "rules": [
+    "AI作为提取/规范化过程记录，不作为无法溯源的业务事实来源。",
+    "同一 person_id 允许多个 role_assignment；姓名相同不自动合并。",
+    "外联行字段为对象投影，账户联系人保留数组；银行数组格式未确认，不截断第一人。",
+    "卡片展示由缺项/客户意图/条件/冲突触发；一轮最多主动展示一张，其他进入待办。",
+    "卡片提交带 application_id、card_instance_id、revision、字段路径及角色引用；防止旧卡覆盖新值。",
+    "字段语义或必填性未知时保留未确认，不默认 required=true。",
+    "模拟候选保留 demo_fixture，确认后不得改写来源为真实工商/OCR。",
+    "3.0混入上门开户标记的11行暂纳入3.0；保留原始流程标记问题。"
+  ],
+  "change_notes": [
+    "2026-10-16.2: person_role 拆分为 role_legal_person/role_account_contact/role_payment_contacts/role_authorizer；service_intent 不再持有字段。"
+  ],
+  "validation_profile": {
+    "version": "2026-10-18.1",
+    "runtime": "stage_context_shared",
+    "unknown_format": "manual_review",
+    "customer_input": "validate_before_write"
+  }
+}

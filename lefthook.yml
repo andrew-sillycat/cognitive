@@ -1,0 +1,22 @@
+# Lefthook Configuration
+# https://lefthook.dev/configuration/
+
+pre-commit:
+  parallel: true
+  commands:
+    lint:
+      glob: "*.{js,ts,vue,json,md}"
+      run: npx ultracite fix {staged_files}
+      stage_fixed: true
+
+commit-msg:
+  commands:
+    commit-lint:
+      run: |
+        if ! head -n 1 "{1}" | grep -qE "^(feat|fix|docs|style|refactor|test|chore|perf|ci|build|revert)(\(.+\))?: .{1,100}$"; then
+          echo "❌ Commit message does not follow Conventional Commits format!"
+          echo "Expected format: <type>(<scope>): <subject>"
+          echo "Types: feat, fix, docs, style, refactor, test, chore, perf, ci, build, revert"
+          echo "Example: feat(auth): add login functionality"
+          exit 1
+        fi

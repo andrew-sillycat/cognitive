@@ -1,0 +1,133 @@
+write_admission_samples:
+  - id: sample-valid-business-item
+    name: 合法报销凭单候选
+    description: |
+      验证 BusinessItem 基础字段完整、枚举值合法时，可以通过本体引擎写入准入校验，
+      后续由事实入库 TrustGate 或审核决策决定是否正式入库。
+    candidate:
+      candidate_id: c-valid-bi-001
+      entity_type: BusinessItem
+      entity_type_contract_version: "01.001"
+      props:
+        code: BI-REIMBURSEMENT-FORM-TEST
+        name: 测试报销凭单
+        bi_type: form
+        bi_category: 报销单
+        status_flow: [draft, submitted, approved, paid, archived]
+    expected:
+      admitted: true
+      routing:
+        next: trust_gate
+        owner: fact_ingestion
+      violations: []
+
+  - id: sample-invalid-activity-sequence
+    name: 活动序号非法候选
+    description: |
+      验证 Activity.sequence 必须为正数的不变式；本体引擎返回 error 级 violation，
+      事实入库据此拒绝或转入审核队列。
+    candidate:
+      candidate_id: c-invalid-activity-001
+      entity_type: Activity
+      entity_type_contract_version: "01.001"
+      props:
+        process_code: P-TRAVEL-REIMBURSEMENT
+        name: 错误活动
+        sequence: 0
+        activity_type: manual
+        completion_criteria: 不应通过校验
+        is_exception: false
+    expected:
+      admitted: false
+      violations:
+        - rule: 活动序号必须为正数
+          field: sequence
+          reason: invariant_failed
+          severity: error
+      routing:
+        next: reject_or_review
+        owner: fact_ingestion
+        action_ref: ACT-REJECT-OR-REVIEW
+
+  - id: sample-rule-missing-provenance
+    name: 规则缺少条款溯源候选
+    description: |
+      验证规范性规则写入时必须能通过 derived_from 回钻到条款；缺少溯源时，
+      本体引擎不直接裁决事实真伪，而是要求事实入库发起审核确认。
+    candidate:
+      candidate_id: c-rule-no-provenance-001
+      entity_type: Rule
+      entity_type_contract_version: "01.001"
+      props:
+        code: RULE-NO-PROVENANCE
+        name: 无溯源测试规则
+        rule_type: compliance
+        content: 测试规则内容。
+        condition_fields: [test_field]
+        condition_expr: test_field = true
+        conclusion: 测试结论。
+        priority: 99
+        conflict_strategy: first
+        status: active
+      relations: []
+    expected:
+      admitted: false
+      violations:
+        - rule_id: RULE-CLAUSE-PROVENANCE-REQUIRED
+          relation_type: derived_from
+          reason: missing_required_provenance
+          severity: warning
+      routing:
+        next: needs_review
+        owner: fact_ingestion
+        action_ref: ACT-REQUIRE-REVIEW
+
+  - id: sample-unknown-relation-type
+    name: 未定义关系类型候选
+    description: |
+      验证关系写入必须命中 ontology/relations.yaml 中定义的 RelationDef；未知关系类型应被阻断，
+      防止绕过本体契约向底层关系存储写入脏数据。
+    candidate:
+      candidate_id: c-unknown-relation-001
+      relation_type: approves_payment
+      source: i-A-08
+      target: i-A-09
+      props:
+        condition: 终审通过
+    expected:
+      admitted: false
+      violations:
+        - field: relation_type
+          reason: unknown_relation_type
+          severity: error
+      routing:
+        next: reject
+        owner: fact_ingestion
+        action_ref: ACT-BLOCK-WITH-REASON
+
+  - id: sample-relation-cardinality-conflict
+    name: 流程责任部门基数冲突候选
+    description: |
+      验证 process_owner 是 Process 到 Department 的 many_to_one 关系；同一流程若已有主责部门，
+      再写入另一个主责部门时应返回基数或业务唯一性冲突。
+    existing_relations:
+      - relation_type: process_owner
+        source: i-P-01
+        target: i-D-03
+        props: { ownership_type: 主责 }
+    candidate:
+      candidate_id: c-cardinality-conflict-001
+      relation_type: process_owner
+      source: i-P-01
+      target: i-D-01
+      props: { ownership_type: 主责 }
+    expected:
+      admitted: false
+      violations:
+        - relation_type: process_owner
+          reason: cardinality_or_uniqueness_conflict
+          severity: error
+      routing:
+        next: reject_or_review
+        owner: fact_ingestion
+        action_ref: ACT-REJECT-OR-REVIEW

@@ -1,0 +1,67 @@
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+const require=createRequire(import.meta.url);
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'/Users/andredw/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const browser=await chromium.launch({channel:'chrome',headless:true});
+const page=await browser.newPage({viewport:{width:1440,height:1000}});
+const base=process.env.UX_BASE_URL||new URL('./',import.meta.url).href;
+const errors=[];page.on('pageerror',error=>errors.push(error.message));
+page.on('dialog',dialog=>dialog.accept());
+let checks=0;
+function check(value,message){assert.ok(value,message);checks++;}
+async function visit(file,query='ux_workbench=project&ux_scope=project&workspace_id=nav-check&ux_demo=1'){
+ await page.goto(new URL(file+'?'+query,base).href);await page.waitForTimeout(250);
+}
+try{
+ await visit('entity-workbench.html','fixture=task-entity-workbench&ux_workbench=shared&ux_scope=domain&workspace_id=nav-check&ux_mode=change&ux_demo=1&tab=actions');
+ check(await page.locator('[data-nav-item="ontology"] .dn-sub-link').count()===8,'Eight modeling destinations remain');
+ check((await page.locator('.dn-sub-label').allTextContents()).join('|')==='结构与语义|规则与行为','Two quiet labels replace extra navigation depth');
+ check(await page.locator('.dn-sub-label a,.dn-sub-label button').count()===0,'Section labels are not extra destinations');
+ check(await page.locator('[data-nav-item="ontology"] .dn-sub-link.active').innerText()==='Object Types','Object360 keeps Object Types active');
+ const target=new URL(await page.locator('[data-nav-link="orchestration"]').getAttribute('href'));
+ check(target.searchParams.get('workspace_id')==='nav-check'&&target.searchParams.get('ux_scope')==='domain'&&target.searchParams.get('ux_mode')==='change','AI destination preserves scope, workspace and change mode');
+ await page.locator('[data-nav-link="orchestration"]').click();
+ check(await page.getByRole('heading',{name:'AI 编排',exact:true}).isVisible(),'AI entry opens an actual page');
+ check(await page.locator('.dn-nav-item.open .dn-sub-link:visible').count()===0,'Modeling submenu closes on AI page');
+ check(await page.getByRole('tab').count()===3,'AI uses three tabs instead of more sidebar menus');
+ await page.getByRole('tab',{name:'Agents',exact:true}).focus();await page.keyboard.press('ArrowRight');
+ check(await page.getByRole('tab',{name:'Harness',exact:true}).getAttribute('aria-selected')==='true','Tab keyboard navigation works');
+ await page.locator('[data-nav-link="ontology"]').click();
+ check(await page.locator('[data-nav-item="ontology"]').evaluate(el=>el.classList.contains('open')),'Modeling opens when returning from AI');
+ await page.locator('[data-nav-toggle="ontology"]').click();
+ check(!await page.locator('[data-nav-item="ontology"]').evaluate(el=>el.classList.contains('open')),'Active section closes in one click');
+ await visit('ai-orchestration.html');
+ await page.locator('[name="name"]').fill('督办助手');await page.locator('[name="goal"]').fill('汇总逾期任务，并由人工确认后催办');
+ await page.locator('[name="model"]').fill('enterprise-model');await page.locator('[name="tools"]').fill('function://overdue_days@1.0.0\naction://notify@1.0.0');
+ await page.getByRole('tab',{name:'Harness',exact:true}).click();await page.locator('[name="harnessRef"]').fill('supervision-harness@1.0.0');
+ await page.locator('[name="maxSteps"]').fill('8');await page.getByRole('button',{name:'保存本地草稿'}).click();await page.reload();
+ check(await page.locator('[name="maxSteps"]').inputValue()==='8','Harness configuration persists');
+ await page.getByRole('tab',{name:'Agents',exact:true}).click();
+ check(await page.locator('[name="name"]').inputValue()==='督办助手','Agent and Harness share the same local draft');
+ await page.getByRole('tab',{name:'测试与评估'}).click();await page.getByRole('button',{name:'检查当前配置'}).click();
+ check(await page.locator('.ao-checks .ao-ok').count()===5,'Local checks inspect actual configured values');
+ check((await page.locator('.ao-runtime').innerText()).includes('未连接'),'Local check never claims runtime execution');
+ await page.getByRole('tab',{name:'Agents',exact:true}).click();await page.locator('[name="tools"]').fill('function://unversioned');
+ await page.getByRole('tab',{name:'测试与评估'}).click();await page.getByRole('button',{name:'检查当前配置'}).click();
+ check(await page.locator('.ao-checks .ao-pending').count()===1,'Unversioned tool references fail local checks');
+ await visit('ai-orchestration.html','ux_workbench=project&ux_scope=project&workspace_id=other');
+ check(await page.locator('[name="name"]').inputValue()==='','Drafts are isolated by workspace');
+ await visit('ai-orchestration.html','ux_workbench=shared&ux_scope=domain&workspace_id=nav-check');
+ check(await page.locator('[name="name"]').isDisabled(),'Shared scope opens read-only');
+ check(await page.locator('[name="name"]').inputValue()==='','Project draft never leaks to domain');
+ await page.getByRole('button',{name:'提出变更',exact:true}).click();
+ check(!await page.locator('[name="name"]').isDisabled()&&new URL(page.url()).searchParams.get('ux_mode')==='change','Explicit shared change enables local draft editing');
+ await page.waitForTimeout(250);
+ await page.screenshot({path:'/tmp/cognitive-ai-orchestration-desktop.png',fullPage:true});
+ await visit('entity-workbench.html','fixture=task-entity-workbench&ux_workbench=shared&ux_scope=domain&workspace_id=nav-check&ux_mode=change&ux_demo=1&tab=actions');
+ await page.screenshot({path:'/tmp/cognitive-modeling-navigation-desktop.png',fullPage:true});
+ await page.setViewportSize({width:390,height:844});
+ await visit('ai-orchestration.html');
+ check(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'AI page fits a narrow viewport');
+ await page.screenshot({path:'/tmp/cognitive-ai-orchestration-mobile.png',fullPage:true});
+ await visit('business-map-entity.html','fixture=government-kos-object-catalog&ux_workbench=project&ux_scope=project&ux_demo=1');await page.locator('[data-nav-toggle="ontology"]').click();
+ check(await page.locator('.dn-sub-label').first().isVisible(),'Grouped navigation remains accessible on mobile');
+ check(await page.locator('.dn-sub-link:visible').count()===8,'Mobile flyout keeps direct access to all modeling pages');
+ check(errors.length===0,'No browser exceptions: '+errors.join('; '));
+ console.log(`Modeling navigation and AI configuration: OK (${checks} checks)`);
+}finally{await browser.close();}

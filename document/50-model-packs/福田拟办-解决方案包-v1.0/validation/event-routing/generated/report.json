@@ -1,0 +1,11 @@
+{
+  "schema_version": "event-routing-extraction-report/1.0",
+  "source_root": "/Users/andredw/workspace/EventRouting/验证数据集",
+  "discovered_case_count": 100,
+  "extracted_case_count": 10,
+  "gold_status_counts": {
+    "silver": 9,
+    "needs_review": 1
+  },
+  "generated_at": "2026-07-23T08:32:00Z"
+}

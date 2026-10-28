@@ -1,0 +1,26 @@
+review_rules:
+  VehicleRecall:
+    auto_verify:
+      - trust_level: official
+        min_confidence: 0.9
+    skill_tag: recall-domain
+    sla_hours: 2
+    priority: high
+
+  VehicleTrim:
+    auto_verify:
+      - trust_level: official
+        min_confidence: 0.9
+      - trust_level: industry
+        min_confidence: 0.95
+    skill_tag: price-domain
+    sla_hours: 24
+    priority: normal
+
+  SubsidyPolicy:
+    auto_verify:
+      - trust_level: official
+        min_confidence: 0.85
+    skill_tag: policy-domain
+    sla_hours: 8
+    priority: high

@@ -1,0 +1,110 @@
+logic:
+  - id: rule_sender_must_from_original_document
+    name: 来文单位真实性规则
+    description: 来文单位必须来自原始文件，不得误用转发单位或默认单位。
+    intent: 生成拟办意见时，判断 sender 是否能由原始来文证据支撑。
+    logic_type: validation
+    supply:
+      kind: expert
+      descriptor:
+        source_ref: feedback_case
+    resolution:
+      kind: hybrid
+    applies_to: IncomingDocument
+    trigger_on: generate_opinion
+    on_conflict: review_required
+
+  - id: rule_feedback_deadline_calendar_date
+    name: 明确日期反馈时限规则
+    description: 明确日历日期和反馈类动词同时存在时才生成 deadline。
+    intent: 判断来文是否具备生成办理时限的证据条件。
+    logic_type: calculation
+    supply:
+      kind: expert
+      descriptor:
+        source_ref: prompt_and_feedback
+    resolution:
+      kind: hybrid
+    applies_to: Task
+    trigger_on: calculate_deadline
+    action_ref: action_calculate_deadline
+
+  - id: rule_responsibility_matching
+    name: 职责匹配规则
+    description: 使用职责关键词和实际业务内容召回候选，但只依据来文 source_span 生成任务内容。
+    intent: 判断任务是否命中某个职责事项，并保留命中证据。
+    logic_type: inference
+    supply:
+      kind: expert
+      descriptor:
+        source_ref: responsibility_sheet
+    resolution:
+      kind: hybrid
+    applies_to: Task
+    trigger_on: match_responsibility
+    action_ref: action_match_responsibility
+
+  - id: rule_route_sequence
+    name: 业务路由顺序规则
+    description: 多部门或多人命中时，按图上的 PRECEDES 和 route_sequence 排序。
+    intent: 判断路由链应该如何排序，避免在业务层暴露 Excel 行列位置。
+    logic_type: inference
+    supply:
+      kind: expert
+      descriptor:
+        source_ref: responsibility_sheet_source_binding
+    resolution:
+      kind: deterministic
+    expression: order_by_precedes_then_route_sequence
+    applies_to: RoutingPlan
+    trigger_on: plan_route
+    action_ref: action_plan_route
+
+  - id: rule_person_status_logic
+    name: 人员状态 logic 规则
+    description: 应用 Person.status 的 logic；离职阻断并告警，调岗/休假/孕期/产假提醒或复核，临时代办可作为替代候选。
+    intent: 判断人员状态是否允许进入 persons 字段，以及是否产生 review_flags。
+    logic_type: risk
+    supply:
+      kind: expert
+      descriptor:
+        source_ref: person_status_source
+    resolution:
+      kind: deterministic
+    expression: apply_person_status_logic
+    applies_to: Person
+    trigger_on: plan_route
+    action_ref: action_validate_output
+    anomaly:
+      action: emit_review_flag
+
+  - id: rule_content_truthfulness
+    name: 内容真实性规则
+    description: 任务内容必须来自来文原文摘录或忠实概括；职责表只能用于分派，不能用于扩展原文任务。
+    intent: 判断拟办意见和任务列表是否出现无源扩写或幻觉。
+    logic_type: validation
+    supply:
+      kind: expert
+      descriptor:
+        source_ref: feedback_issue_59_truthfulness
+    resolution:
+      kind: hybrid
+    applies_to: DraftingOpinion
+    trigger_on: validate_output
+    action_ref: action_validate_output
+
+  - id: rule_flow_page_deadline_null
+    name: 流转人员页 deadline 规则
+    description: 输出给流转人员页面时 deadline 必须为 null。
+    intent: 判断输出通道为流转人员页面时是否错误暴露 deadline。
+    logic_type: validation
+    supply:
+      kind: expert
+      descriptor:
+        source_ref: feedback_issue_70_deadline_null
+    resolution:
+      kind: deterministic
+    expression: if_output_channel_flow_page_then_deadline_null
+    applies_to: DraftingOpinion
+    trigger_on: validate_output
+    action_ref: action_validate_output

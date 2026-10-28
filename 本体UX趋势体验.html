@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>本体平台 UX 趋势体验</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='3' y='3' width='18' height='18' rx='3' fill='%230b1524'/%3E%3Ccircle cx='9' cy='9' r='2.2' fill='%236fd0ff'/%3E%3Ccircle cx='16' cy='15' r='2.2' fill='%236fd0ff'/%3E%3Cpath d='M10.5 10.5 L14.5 13.5' stroke='%238ba3bd' stroke-width='1.4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#0b1524;--panel:#101f36;--panel2:#162740;--panel3:#1b3050;
+  --line:#24405f;--line-b:#2f5a82;
+  --text:#d7e3f0;--dim:#8ba3bd;--faint:#5f7a97;
+  --acc:#6fd0ff;--acc2:#3d8fe0;--amber:#f5b24b;--ok:#5bd6a0;--err:#ff8a7a;
+  --mono:"SF Mono",ui-monospace,Menlo,Consolas,monospace;
+  --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.55;
+  -webkit-font-smoothing:antialiased;min-height:100vh;
+  background:
+    radial-gradient(1100px 620px at 80% -8%, rgba(61,143,224,.10), transparent 60%),
+    radial-gradient(800px 500px at 6% 100%, rgba(111,208,255,.05), transparent 55%),
+    var(--bg);
+  padding:26px clamp(14px,4vw,44px) 60px;
+}
+.wrap{max-width:1180px;margin:0 auto}
+.top{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.top h1{font-size:21px;font-weight:700;letter-spacing:.2px}
+.top .en{font-size:11px;color:var(--faint);letter-spacing:1px;font-family:var(--mono)}
+.top .tag{font-size:11px;color:var(--acc);border:1px solid rgba(111,208,255,.35);border-radius:5px;padding:2px 8px;font-family:var(--mono)}
+.sub{font-size:13px;color:var(--dim);max-width:900px;margin-bottom:20px}
+
+/* tabs */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:16px;padding-bottom:10px}
+.tab{
+  display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:8px;cursor:pointer;
+  border:1px solid var(--line);background:var(--panel);color:var(--dim);font-size:13px;transition:.15s;
+}
+.tab:hover{border-color:var(--line-b);color:var(--text)}
+.tab.active{border-color:var(--acc);background:var(--acc-soft, rgba(111,208,255,.13));color:#fff;font-weight:600}
+.tab .n{font-family:var(--mono);font-size:10.5px;color:var(--acc)}
+.tab.active .n{color:var(--acc)}
+
+.exp{display:none}
+.exp.active{display:block;animation:in .2s ease}
+@keyframes in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+
+.exp-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.exp-head .t{font-size:16px;font-weight:700}
+.exp-head .tag2{font-size:11.5px;color:var(--dim);border:1px solid var(--line);border-radius:6px;padding:2px 9px;background:var(--panel)}
+.exp-head .tag2 b{color:var(--acc);font-weight:600}
+
+.panel{border:1px solid var(--line);border-radius:12px;background:rgba(16,31,54,.55);overflow:hidden}
+.panel-h{display:flex;align-items:center;gap:8px;padding:11px 14px;border-bottom:1px solid var(--line);font-size:13px}
+.panel-h .pname{font-weight:600}
+.panel-h .hint{margin-left:auto;font-size:11px;color:var(--faint)}
+.panel-b{padding:14px}
+
+/* controls */
+.ctrl-bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);margin-bottom:14px}
+.ctrl-bar label{font-size:12.5px;color:var(--dim)}
+.ctrl-bar output{font-family:var(--mono);color:var(--acc);font-size:13px}
+input[type=range]{accent-color:var(--acc2);width:200px}
+.btn{padding:7px 13px;border-radius:7px;font-size:12.5px;font-family:var(--sans);cursor:pointer;border:1px solid var(--line-b);background:var(--panel2);color:var(--text);transition:.15s}
+.btn:hover{border-color:var(--acc)}
+.btn.primary{background:var(--acc2);border-color:var(--acc2);color:#06121f;font-weight:600}
+.btn.primary:hover{background:var(--acc)}
+.btn.ghost{background:transparent}
+.btn.ok{border-color:rgba(91,214,160,.5);color:var(--ok)}
+.btn.err{border-color:rgba(255,138,122,.5);color:var(--err)}
+
+/* exp A */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pane{border:1px solid var(--line);border-radius:10px;background:var(--panel);overflow:hidden}
+.pane-t{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line);font-size:12.5px;font-weight:600}
+.pane-t .pill{margin-left:auto;font-size:10.5px;color:var(--acc);border:1px solid rgba(111,208,255,.3);border-radius:4px;padding:1px 7px;font-family:var(--mono)}
+.pane-b{padding:10px;min-height:280px}
+#graphBox svg{width:100%;height:270px;display:block}
+.node-c{stroke:#0b1524;stroke-width:1.5}
+.edge-c{stroke:rgba(139,163,189,.4);stroke-width:1}
+.tree-wrap{padding:6px 4px;font-size:13px}
+.tree-row{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:6px}
+.tree-row .g{color:var(--faint);font-family:var(--mono);font-size:11px;width:86px;flex:none}
+.tree-row .nm{color:var(--text)}
+.tree-row .fl{color:var(--faint);font-size:11px;margin-left:auto;font-family:var(--mono)}
+.tree-row.hl{background:var(--acc-soft, rgba(111,208,255,.1))}
+.meter{height:6px;border-radius:4px;background:var(--panel3);border:1px solid var(--line);overflow:hidden;margin-top:8px}
+.meter>i{display:block;height:100%;background:var(--acc2);transition:width .15s}
+.pane-note{font-size:11.5px;color:var(--dim);padding:8px 12px;border-top:1px solid var(--line)}
+.pane-note b{color:var(--amber);font-weight:600}
+
+/* exp B */
+.asset-list{list-style:none;display:flex;flex-direction:column;gap:6px}
+.asset-list li{
+  display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;cursor:pointer;
+  border:1px solid var(--line);background:var(--panel2);font-size:13px;transition:.15s;
+}
+.asset-list li .lv{margin-left:auto;font-size:11px;color:var(--faint);font-family:var(--mono)}
+.asset-list li:hover{border-color:var(--line-b)}
+.asset-list li.active{border-color:var(--acc);background:var(--acc-soft, rgba(111,208,255,.13))}
+.asset-list li.active .lv{color:var(--acc)}
+.trust-panel{border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.tp-h{padding:11px 14px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
+.tp-h .tt{font-size:14px;font-weight:700}
+.tp-h .lvl{font-size:10.5px;padding:2px 8px;border-radius:5px;font-family:var(--mono)}
+.tp-b{padding:12px 14px;font-size:12.5px}
+.tp-sec{font-size:11px;color:var(--faint);letter-spacing:.5px;margin:10px 0 6px}
+.tp-row{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dashed var(--line);font-size:12.5px}
+.tp-row:last-child{border-bottom:none}
+.tp-row .k{color:var(--dim)}
+.tp-row .v{color:var(--text);text-align:right}
+.ok-t{color:var(--ok)}.err-t{color:var(--err)}.warn-t{color:var(--amber)}
+
+/* exp C */
+.auto-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);margin-bottom:14px}
+.auto-bar .al{font-size:12.5px;color:var(--dim)}
+.auto-bar .av{font-size:12.5px;font-weight:600}
+.auto-bar .as{font-size:12px;color:var(--faint);margin-left:auto;max-width:520px}
+.cand{border:1px solid var(--line);border-radius:10px;background:var(--panel);margin-bottom:10px;overflow:hidden}
+.cand-h{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.cand-h .op{font-size:11px;padding:2px 8px;border-radius:5px;font-family:var(--mono)}
+.op-add{background:rgba(111,208,255,.14);color:var(--acc);border:1px solid rgba(111,208,255,.4)}
+.op-mod{background:rgba(245,178,75,.14);color:var(--amber);border:1px solid rgba(245,178,75,.45)}
+.op-del{background:rgba(255,138,122,.14);color:var(--err);border:1px solid rgba(255,138,122,.45)}
+.cand-h .nm{font-size:13.5px;font-weight:600}
+.cand-h .cf{margin-left:auto;font-size:11px;color:var(--dim);font-family:var(--mono)}
+.cand-b{padding:10px 14px;font-size:12.5px;color:var(--dim)}
+.cand-b .src{color:var(--faint);font-size:11.5px;margin-top:4px}
+.cand-f{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--line)}
+.cand-f .st{margin-left:auto;font-size:12px;font-weight:600}
+.st-approved{color:var(--ok)}.st-rejected{color:var(--err)}.st-pending{color:var(--amber)}
+.sum-bar{display:flex;gap:20px;flex-wrap:wrap;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);margin-top:14px;font-size:12.5px}
+.sum-bar b{font-family:var(--mono);font-size:15px}
+.sum-ok{color:var(--ok)}.sum-err{color:var(--err)}.sum-pend{color:var(--amber)}
+
+/* exp D */
+.q-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.q-chip{padding:6px 12px;border-radius:7px;border:1px solid var(--line);background:var(--panel2);color:var(--dim);font-size:12.5px;cursor:pointer;transition:.15s}
+.q-chip:hover{border-color:var(--acc);color:var(--text)}
+.q-input-row{display:flex;gap:8px;margin-bottom:14px}
+.q-input-row input{
+  flex:1;min-width:0;padding:10px 12px;border-radius:8px;border:1px solid var(--line-b);
+  background:var(--panel2);color:var(--text);font-size:14px;font-family:var(--sans);outline:none;
+}
+.q-input-row input:focus{border-color:var(--acc)}
+.steps{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:12px 14px;margin-bottom:14px;font-size:12.5px}
+.step{display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.step:last-child{border-bottom:none}
+.step .sn{flex:none;width:22px;height:22px;border-radius:50%;border:1px solid rgba(111,208,255,.5);color:var(--acc);font-family:var(--mono);font-size:11px;display:grid;place-items:center}
+.step .st{color:var(--dim)}
+.step .st b{color:var(--text)}
+.result-card{border:1px solid rgba(111,208,255,.4);border-radius:10px;background:rgba(23,59,82,.5);padding:14px}
+.result-card .rt{font-size:12px;color:var(--faint);letter-spacing:.5px;margin-bottom:8px}
+.result-card .rrow{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid rgba(111,208,255,.15);font-size:13px}
+.result-card .rrow:last-child{border-bottom:none}
+.result-card .rk{color:var(--dim)}
+.result-card .rv{color:#fff;font-weight:600}
+
+.foot{margin-top:22px;font-size:11.5px;color:var(--faint);border-top:1px solid var(--line);padding-top:12px}
+.foot b{color:var(--dim)}
+
+@media (max-width:760px){
+  .split{grid-template-columns:1fr}
+  input[type=range]{width:140px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>本体平台 UX 趋势体验</h1>
+    <span class="en">ONTOLOGY UX · TREND LAB</span>
+    <span class="tag">可交互原型 · 示意数据</span>
+  </div>
+  <div class="sub">把 4 条趋势做成可上手的界面体验：① 图谱 vs 分层目录（hairball）② 治理可见性 = 信任 ③ AI 候选变更与渐进自主 ④ 语义层"文本框即看板"。</div>
+
+  <nav class="tabs">
+    <div class="tab active" data-t="A"><span class="n">01</span>图谱 vs 目录</div>
+    <div class="tab" data-t="B"><span class="n">02</span>治理可见性</div>
+    <div class="tab" data-t="C"><span class="n">03</span>AI 候选 + 自主度</div>
+    <div class="tab" data-t="D"><span class="n">04</span>语义层文本框</div>
+  </nav>
+
+  <!-- ===== 体验 A：图谱 vs 分层目录（hairball） ===== -->
+  <section class="exp active" id="expA">
+    <div class="exp-head">
+      <span class="t">图谱视图 vs 分层目录</span>
+      <span class="tag2">趋势 1 · 图谱退出主界面 <b>→</b> 分层目录 / 工作台上位</span>
+    </div>
+    <div class="ctrl-bar">
+      <label>本体节点数</label>
+      <input type="range" id="nodeCount" min="8" max="52" step="2" value="14">
+      <output id="nodeVal">14</output>
+      <span style="font-size:12px;color:var(--faint)">拖动看图谱如何退化成"毛球"，而目录始终保持可读</span>
+    </div>
+    <div class="split">
+      <div class="pane">
+        <div class="pane-t">图谱视图 <span class="pill">审视 · inspect</span></div>
+        <div class="pane-b"><div id="graphBox"></div></div>
+        <div class="pane-note" id="graphNote">节点少时可读：适合<em>审视局部结构与关系</em></div>
+      </div>
+      <div class="pane">
+        <div class="pane-t">分层目录 <span class="pill">导航 · navigate</span></div>
+        <div class="pane-b"><div class="tree-wrap" id="treeBox"></div></div>
+        <div class="pane-note">目录随规模增长仍稳定：适合<em>定位与浏览</em>，配套工作台作为主界面</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 体验 B：治理可见性 ===== -->
+  <section class="exp" id="expB">
+    <div class="exp-head">
+      <span class="t">治理可见性 = 信任</span>
+      <span class="tag2">趋势 5 · 来源 / 权限 / 审计成为 UX 一等公民</span>
+    </div>
+    <div class="split">
+      <div>
+        <div class="panel-h"><span class="pname">资产清单</span><span class="hint">点击查看信任面板</span></div>
+        <ul class="asset-list" id="assetList">
+          <li data-k="customer">Customer <span class="lv">企业公共 · v3.2.0</span></li>
+          <li data-k="order">Order <span class="lv">领域 · 合同 @1.4.2</span></li>
+          <li data-k="finding">ReviewFinding <span class="lv">项目私有 · Draft</span></li>
+          <li data-k="risk">ClauseRiskScore <span class="lv">项目私有 · Draft</span></li>
+        </ul>
+      </div>
+      <div class="trust-panel" id="trustPanel"></div>
+    </div>
+  </section>
+
+
+  <!-- ===== 体验 C：AI 候选变更 + 渐进自主 ===== -->
+  <section class="exp" id="expC">
+    <div class="exp-head">
+      <span class="t">AI 候选变更 + 渐进自主</span>
+      <span class="tag2">趋势 2 · AI 只生成候选 <b>→</b> 先建立信任，再提高自主度</span>
+    </div>
+    <div class="auto-bar">
+      <span class="al">自主度</span>
+      <input type="range" id="autoRange" min="0" max="2" step="1" value="0">
+      <span class="av" id="autoLabel">低自主 · 全部需人工审批</span>
+      <span class="as" id="autoDesc">每一条候选变更都停下来等人确认，AI 不直接发布。</span>
+    </div>
+    <div id="candList"></div>
+    <div class="sum-bar">
+      <span>已批准 <b class="sum-ok" id="cOk">0</b></span>
+      <span>已驳回 <b class="sum-err" id="cNo">0</b></span>
+      <span>待定 <b class="sum-pend" id="cPend">3</b></span>
+      <span style="color:var(--faint)">状态：<span style="color:var(--amber)">仅候选 · 未发布</span> — 只有「提交审查」才会进入本体</span>
+    </div>
+  </section>
+
+  <!-- ===== 体验 D：语义层文本框即看板 ===== -->
+  <section class="exp" id="expD">
+    <div class="exp-head">
+      <span class="t">语义层 · 文本框即看板</span>
+      <span class="tag2">趋势 3 · 业务口径沉淀为语义层，业务用户无需懂建模</span>
+    </div>
+    <div class="q-chips">
+      <span class="q-chip" data-q="churn">高价值客户流失率</span>
+      <span class="q-chip" data-q="risk">本月合同违约风险 TOP5</span>
+      <span class="q-chip" data-q="review">待审的违约责任变更</span>
+    </div>
+    <div class="q-input-row">
+      <input id="qInput" placeholder="用一句话问业务问题，例如：高价值客户流失率">
+      <button class="btn primary" id="qBtn">解析</button>
+    </div>
+    <div class="steps" id="stepsBox"></div>
+    <div class="result-card" id="resultBox"></div>
+  </section>
+
+  <div class="foot">
+    <b>示意数据 · 非真实系统。</b> 四个体验对应上轮洞察的趋势 1 / 5 / 2 / 3；趋势 4（可视化用于建立心智模型与信任）已在你的 3D 协作首页体现。
+  </div>
+</div>
+
+<script>
+/* ===== tab 切换 ===== */
+document.querySelectorAll('.tab').forEach(function(t){
+  t.addEventListener('click', function(){
+    document.querySelectorAll('.tab').forEach(function(x){ x.classList.remove('active'); });
+    document.querySelectorAll('.exp').forEach(function(x){ x.classList.remove('active'); });
+    t.classList.add('active');
+    document.getElementById('exp' + t.getAttribute('data-t')).classList.add('active');
+    if(t.getAttribute('data-t') === 'A') drawGraph();
+  });
+});
+
+/* ===== 体验 A：图谱 vs 目录 ===== */
+var nInput = document.getElementById('nodeCount');
+var nVal = document.getElementById('nodeVal');
+var gBox = document.getElementById('graphBox');
+var gNote = document.getElementById('graphNote');
+var tBox = document.getElementById('treeBox');
+var DOMAINS = ['企业公共','合同领域','项目私有'];
+var TYPES = ['Customer','Order','Contract','Party','Product','Policy','Clause','ReviewFinding','ClauseRiskScore','Journey','Metric','Action'];
+
+function drawGraph(){
+  var n = parseInt(nInput.value,10);
+  nVal.textContent = n;
+  // --- graph SVG: circle layout + cross edges ---
+  var W=340,H=270,cx=170,cy=135;
+  var R = n<=20 ? 104 : (n<=34 ? 120 : 130);
+  var nodes=[],i;
+  for(i=0;i<n;i++){ var a=i/n*Math.PI*2 - Math.PI/2; nodes.push([cx+Math.cos(a)*R, cy+Math.sin(a)*R]); }
+  var edges=[];
+  for(i=1;i<n;i++) edges.push([i-1,i]);            // spanning
+  var extra = Math.min(n*2, 40);
+  for(i=0;i<extra;i++){ var x=Math.floor(Math.random()*n), y=Math.floor(Math.random()*n); if(x!==y) edges.push([x,y]); }
+  var svgNS='http://www.w3.org/2000/svg';
+  var svg=document.createElementNS(svgNS,'svg');
+  svg.setAttribute('viewBox','0 0 '+W+' '+H);
+  edges.forEach(function(e){
+    var l=document.createElementNS(svgNS,'line');
+    l.setAttribute('x1',nodes[e[0]][0]);l.setAttribute('y1',nodes[e[0]][1]);
+    l.setAttribute('x2',nodes[e[1]][0]);l.setAttribute('y2',nodes[e[1]][1]);
+    l.setAttribute('class','edge-c'); svg.appendChild(l);
+  });
+  nodes.forEach(function(p,idx){
+    var c=document.createElementNS(svgNS,'circle');
+    c.setAttribute('cx',p[0]);c.setAttribute('cy',p[1]);
+    c.setAttribute('r', n<=20?5:3.2);
+    c.setAttribute('fill', n<=20 ? '#6fd0ff' : '#3d8fe0');
+    c.setAttribute('class','node-c'); svg.appendChild(c);
+    if(n<=16){
+      var t=document.createElementNS(svgNS,'text');
+      t.setAttribute('x',p[0]+8);t.setAttribute('y',p[1]+3);
+      t.setAttribute('font-size','9');t.setAttribute('fill','#8ba3bd');
+      t.textContent = TYPES[idx % TYPES.length] + ' ' + (idx+1);
+      svg.appendChild(t);
+    }
+  });
+  gBox.innerHTML=''; gBox.appendChild(svg);
+  // note + meter
+  gNote.innerHTML = n<=18 ? '节点少时可读：适合<em>审视局部结构与关系</em>' : '节点增多后连线交叉，已退化成<b>毛球</b>：不适合作为主界面';
+  // --- tree: grouped directory ---
+  var html=''; var count={ '企业公共':Math.max(2,Math.ceil(n*0.3)), '合同领域':Math.max(2,Math.ceil(n*0.4)), '项目私有':Math.max(1,n-4) };
+  var used=0;
+  ['企业公共','合同领域','项目私有'].forEach(function(dom){
+    var k=count[dom]; var hi = dom==='项目私有';
+    for(var j=0;j<k && used<n;j++){ used++;
+      html += '<div class="tree-row'+(hi?' hl':'')+'"><span class="g">'+dom+'</span><span class="nm">'+TYPES[(used*7)%TYPES.length]+'</span><span class="fl">v'+(dom==='项目私有'?'draft':'1.4.2')+'</span></div>';
+    }
+  });
+  tBox.innerHTML = html;
+}
+nInput.addEventListener('input', drawGraph);
+
+/* ===== 体验 B：治理可见性 ===== */
+var TRUST = {
+  customer:{name:'Customer', lvl:'企业公共', ver:'v3.2.0', allow:['项目引用','领域包扩展属性'], deny:['项目直接修改'],
+    src:['客户主数据契约 v2','企业术语表','评审确认记录 #184'],
+    ref:['18 个项目引用','合同领域依赖'], audit:'2026-10-08 发布 · 审批人 R-0042'},
+  order:{name:'Order', lvl:'领域 · 合同', ver:'@1.4.2', allow:['项目引用','扩展属性'], deny:['直接修改'],
+    src:['合同领域语义包','订单系统口径 v3'], ref:['合同评审引用','销售领域引用'], audit:'2026-09-20 发布 · 领域评审通过'},
+  finding:{name:'ReviewFinding', lvl:'项目私有', ver:'Draft', allow:['项目内引用'], deny:['跨项目可见'],
+    src:['合同模板 p.4','访谈录音 02:18'], ref:['当前 Workspace 仅用'], audit:'候选未发布 · 来源已补齐'},
+  risk:{name:'ClauseRiskScore', lvl:'项目私有', ver:'Draft', allow:['项目内引用'], deny:['跨项目可见'],
+    src:['评审记录 #184','访谈 02:18'], ref:['当前 Workspace 仅用'], audit:'候选未发布 · 待评审'}
+};
+function renderTrust(k){
+  var d=TRUST[k];
+  var allow='', i;
+  d.allow.forEach(function(a){ allow+='<div class="tp-row"><span class="k">允许</span><span class="v ok-t">'+a+'</span></div>'; });
+  d.deny.forEach(function(a){ allow+='<div class="tp-row"><span class="k">禁止</span><span class="v err-t">'+a+'</span></div>'; });
+  var src=''; d.src.forEach(function(s){ src+='<div class="tp-row"><span class="k">来源</span><span class="v">'+s+'</span></div>'; });
+  document.getElementById('trustPanel').innerHTML =
+    '<div class="tp-h"><span class="tt">'+d.name+'</span><span class="lvl" style="color:var(--acc);border:1px solid rgba(111,208,255,.4)">'+d.lvl+'</span><span class="lvl" style="color:var(--dim);border:1px solid var(--line-b)">'+d.ver+'</span></div>'+
+    '<div class="tp-b">'+
+      '<div class="tp-sec">使用边界 · PERMISSIONS</div>'+allow+
+      '<div class="tp-sec">来源证据 · PROVENANCE</div>'+src+
+      '<div class="tp-sec">引用与审计</div>'+
+      '<div class="tp-row"><span class="k">被引用</span><span class="v">'+d.ref.join(' · ')+'</span></div>'+
+      '<div class="tp-row"><span class="k">审计</span><span class="v">'+d.audit+'</span></div>'+
+      '<div class="tp-sec">操作</div>'+
+      '<div style="display:flex;gap:8px;margin-top:6px"><button class="btn primary" data-trust-act="提出变更申请">提出变更</button><button class="btn ghost">查看版本</button></div>'+
+    '</div>';
+  document.querySelectorAll('#assetList li').forEach(function(li){ li.classList.toggle('active', li.getAttribute('data-k')===k); });
+}
+document.querySelectorAll('#assetList li').forEach(function(li){
+  li.addEventListener('click', function(){ renderTrust(li.getAttribute('data-k')); });
+});
+
+/* ===== 体验 C：候选 + 自主度 ===== */
+var CANDS=[
+  {op:'add', cls:'op-add', label:'+ Object ReviewFinding', cf:'高 0.92', src:'来源：合同模板 p.4 · 访谈 02:18', desc:'新增对象：承载合同评审发现的违约责任条款', st:'pending'},
+  {op:'mod', cls:'op-mod', label:'~ Logic ClauseRiskScore', cf:'中 0.78', src:'来源：访谈 02:18 · 评审记录 #184', desc:'修改阈值逻辑：由 3 改为 5，并补齐来源证据', st:'pending'},
+  {op:'add', cls:'op-add', label:'+ Relation Contract—Finding', cf:'高 0.88', src:'来源：合同模板 p.4', desc:'新增关系：Contract —(has)→ ReviewFinding', st:'pending'}
+];
+var AUTO=[[ '低自主 · 全部需人工审批','每一条候选变更都停下来等人确认，AI 不直接发布。' ],
+          [ '中自主 · 高置信自动通过','置信度 0.9 以上的候选自动通过，其余仍待人工审批，全程留审计。' ],
+          [ '高自主 · 批量自动通过','高置信候选自动通过并进入 ChangeSet，仅保留审计与回滚。' ]];
+function renderCand(){
+  var box=document.getElementById('candList'); var html='';
+  CANDS.forEach(function(c,i){
+    var stLbl = c.st==='approved' ? '<span class="st st-approved">已批准</span>' : (c.st==='rejected' ? '<span class="st st-rejected">已驳回</span>' : '<span class="st st-pending">待人工确认</span>');
+    var btns = c.st==='pending'
+      ? '<button class="btn ok" data-cact="'+i+'|approved">批准</button><button class="btn err" data-cact="'+i+'|rejected">驳回</button>'
+      : '<button class="btn ghost" data-cact="'+i+'|pending">重置</button>';
+    html += '<div class="cand"><div class="cand-h"><span class="op '+c.cls+'">'+c.op+'</span><span class="nm">'+c.label+'</span><span class="cf">'+c.cf+'</span></div>'+
+            '<div class="cand-b">'+c.desc+'<div class="src">'+c.src+'</div></div>'+
+            '<div class="cand-f">'+btns+'<span style="flex:1"></span>'+stLbl+'</div></div>';
+  });
+  box.innerHTML=html;
+  var ok=0,no=0,pend=0;
+  CANDS.forEach(function(c){ if(c.st==='approved')ok++; else if(c.st==='rejected')no++; else pend++; });
+  document.getElementById('cOk').textContent=ok;
+  document.getElementById('cNo').textContent=no;
+  document.getElementById('cPend').textContent=pend;
+}
+function cAct(i,st){ CANDS[i].st=st; renderCand(); }
+var autoRange=document.getElementById('autoRange');
+autoRange.addEventListener('input', function(){
+  var v=parseInt(autoRange.value,10);
+  document.getElementById('autoLabel').textContent=AUTO[v][0];
+  document.getElementById('autoDesc').textContent=AUTO[v][1];
+  if(v>=1){ CANDS.forEach(function(c,i){ if(c.st==='pending' && c.cf.indexOf('0.9')>=0) CANDS[i].st='approved'; }); }
+  if(v===0){ /* reset high-conf to pending only if they were auto-set */ }
+  renderCand();
+});
+
+document.addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('[data-cact]') : null;
+  if(b){ var pr=b.getAttribute('data-cact').split('|'); cAct(parseInt(pr[0],10), pr[1]); }
+  var t = e.target.closest ? e.target.closest('[data-trust-act]') : null;
+  if(t){ toastT(t.getAttribute('data-trust-act')); }
+});
+
+/* ===== 体验 D：语义查询 ===== */
+var QUERIES={
+  churn:{ steps:[['识别业务概念','把「高价值客户」解析为语义层对象 Customer，满足 价值分≥80'],['绑定口径','指标 = 流失率（近 90 天无下单 / 有效客户），口径来自企业公共语义包'],['权限校验','当前角色可读 Customer 指标字段，行级权限已应用'],['生成结果','调取本体对象 + 指标引擎，返回结构化结果']],
+    result:[['高价值客户','12,840'],['近 90 天流失','318'],['流失率','2.48%'],['口径','90 天无有效下单 / 高价值客户']]},
+  risk:{ steps:[['识别业务概念','解析「合同违约风险」为 ClauseRiskScore 评分逻辑'],['绑定口径','风险评分 = 违约条款命中 × 金额权重 × 时效因子（合同领域 Logic）'],['权限校验','跨项目不可见字段已过滤'],['生成结果','按评分倒序返回 TOP5 合同']],
+    result:[['#1 · 采购框架协议','风险 8.7 · 违约条款命中 3'],['#2 · 年度服务合同','风险 7.9 · 违约金上限待核实'],['#3 · 设备租赁','风险 6.4 · 付款节点超期'],['#4 · 分销协议','风险 5.8 · 条款歧义'],['#5 · 合作备忘录','风险 4.2 · 缺签署人']]},
+  review:{ steps:[['识别业务概念','解析「违约责任变更」为对 Contract—Finding 关系的候选变更'],['绑定口径','变更对象：ReviewFinding（项目私有）+ ClauseRiskScore（Logic）'],['权限校验','仅项目成员可见，未越过项目边界'],['生成结果','列出待审的候选变更及其来源']],
+    result:[['新增 Object ReviewFinding','候选 · 置信 0.92'],['新增 Relation Contract—Finding','候选 · 置信 0.88'],['修改 Logic ClauseRiskScore','候选 · 置信 0.78 · 待确认']]}
+};
+function runQ(q){
+  var d = QUERIES[q];
+  if(!d){ d = QUERIES.churn; }
+  var sh='';
+  d.steps.forEach(function(s,i){ sh+='<div class="step"><span class="sn">'+(i+1)+'</span><span class="st">'+s[0]+'<br><b>'+s[1]+'</b></span></div>'; });
+  var rh='<div class="rt">结构化结果 · STRUCTURED</div>';
+  d.result.forEach(function(r){ rh+='<div class="rrow"><span class="rk">'+r[0]+'</span><span class="rv">'+r[1]+'</span></div>'; });
+  document.getElementById('stepsBox').innerHTML = '<div class="tp-sec" style="margin:0 0 4px">解析链路 · SEMANTIC RESOLUTION</div>' + sh;
+  document.getElementById('resultBox').innerHTML = rh;
+}
+document.querySelectorAll('.q-chip').forEach(function(c){
+  c.addEventListener('click', function(){ runQ(c.getAttribute('data-q')); });
+});
+function toastT(m){
+  var t=document.createElement('div');
+  t.textContent=m; t.style.cssText='position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#1b3050;border:1px solid #6fd0ff;color:#d7e3f0;padding:9px 16px;border-radius:8px;font-size:13px;z-index:99';
+  document.body.appendChild(t);
+  setTimeout(function(){ t.remove(); },1600);
+}
+document.getElementById('qBtn').addEventListener('click', function(){
+  var v=document.getElementById('qInput').value.trim();
+  if(/违约|风险/.test(v)) runQ('risk'); else if(/变更|待审/.test(v)) runQ('review'); else runQ('churn');
+});
+document.getElementById('qInput').addEventListener('keydown', function(e){ if(e.key==='Enter') document.getElementById('qBtn').click(); });
+
+/* ===== init ===== */
+drawGraph();
+renderTrust('customer');
+renderCand();
+runQ('churn');
+</script>
+</body>
+</html>

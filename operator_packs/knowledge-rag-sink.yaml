@@ -1,0 +1,68 @@
+api_version: cognitive.operator/v1
+kind: OperatorDescriptor
+
+descriptor:
+  ref: sink.knowledge-rag@1
+  name: 证据入知识库
+  kind: sink
+  category: 质量与输出
+  description: 把 document.chunk@1 产出的证据块写入 cognitive-km 知识库（RAGFlow 后端），供后续证据检索使用。只写入可重建的检索投影，不写权威事实。
+  implementation: runtime://pipeline/knowledge-rag-sink@1
+  schema_ref: schema://pipeline/knowledge-rag-sink@1
+  profiles: [document]
+  inputs:
+    - { name: chunks, type: chunk_set, required: true }
+  outputs:
+    - { name: receipt, type: write_receipt, required: true }
+  config_fields:
+    - key: knowledge_base_id
+      label: 知识库 ID
+      type: text
+      required: true
+      placeholder: "kb:<tenant>:<workspace>:<slug>"
+      help: 稳定业务 ID；RAGFlow dataset 在内部按此映射，不对外暴露。
+    - key: knowledge_base_name
+      label: 知识库名称
+      type: text
+      required: true
+      placeholder: economic-analysis
+      help: RAGFlow 中显示的 dataset 名称。
+    - key: tenant_id
+      label: 租户 ID
+      type: text
+      required: true
+    - key: workspace_id
+      label: 工作区 ID
+      type: text
+      required: false
+    - key: document_id
+      label: 文档业务 ID
+      type: text
+      required: true
+      placeholder: "doc:<tenant>:<artifact_id>"
+    - key: artifact_id
+      label: 来源制品 ID
+      type: text
+      required: true
+      help: 用于来源定位，例如 report-2025-03。
+    - key: classification
+      label: 数据密级
+      type: select
+      default: internal
+      options: ["public", "internal", "confidential"]
+    - key: linked_object_refs
+      label: 关联对象引用
+      type: textarea
+      required: false
+      placeholder: "kos:economic-monitoring:industry:financial"
+      help: 每行一个 KG object_ref；仅作检索过滤键，不在 km 中建立正式图关系。
+    - key: assertion_level
+      label: 主张级别
+      type: select
+      default: document_asserted
+      options: ["document_asserted", "rule_derived", "model_hypothesis", "human_confirmed", "external_supported"]
+    - key: review_state
+      label: 审核状态
+      type: select
+      default: pending
+      options: ["pending", "confirmed", "rejected"]

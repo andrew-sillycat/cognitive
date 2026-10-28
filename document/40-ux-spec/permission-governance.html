@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>权限治理 — Cognitive</title>
+<style>
+:root{--ink:#2e2a26;--muted:#6f6962;--faint:#968f87;--bg:#faf8f4;--card:#fff;--line:#e6ded4;--brand:#b57a4e;--brand-soft:#f5e9dd;--green:#55745f;--green-soft:#e8f0ea;--amber:#a66a2e;--amber-soft:#f7ebd9;--red:#ad5f55;--red-soft:#f6e7e4;--shadow:0 14px 36px rgba(56,42,31,.08)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:radial-gradient(circle at 12% 8%,rgba(181,122,78,.08),transparent 28%),var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.main{margin-left:180px;min-height:100vh;padding:26px 32px 60px}
+.head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:18px}
+.eyebrow{margin-bottom:6px;color:var(--brand);font-size:9px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+h1{font-family:Georgia,"Songti SC",serif;font-size:30px;font-weight:650;color:var(--ink)}
+.sub{max-width:860px;margin-top:7px;color:var(--muted);font-size:12px;line-height:1.7}
+.scope{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:7px 10px;border:1px solid rgba(181,122,78,.18);border-radius:8px;background:rgba(181,122,78,.05);color:var(--muted);font-size:11px;line-height:1.5}
+.scope[hidden]{display:none}
+.scope b{color:var(--ink)}
+.head-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.btn{min-height:34px;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--muted);font-size:12px;font-weight:850;text-decoration:none}
+.btn:hover{border-color:var(--brand);color:var(--brand)}
+.btn.primary{border-color:var(--brand);background:var(--brand);color:#fff}
+.summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.metric{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.metric b{display:block;font-family:Georgia,serif;font-size:24px;color:var(--brand);line-height:1}
+.metric span{display:block;margin-top:4px;color:var(--faint);font-size:9px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px}.layout>*{min-width:0}
+.panel{min-width:0;margin-bottom:14px;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden;box-shadow:var(--shadow)}
+.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:13px 15px;border-bottom:1px solid var(--line)}
+.panel-title{font-size:12px;font-weight:900}
+.panel-note{margin-top:3px;color:var(--faint);font-size:9px;line-height:1.45}
+.panel-body{padding:14px 15px;overflow-x:auto}
+.matrix{width:100%;border-collapse:collapse;font-size:11px}
+.matrix th{text-align:left;padding:8px 8px 9px;color:var(--faint);font-size:8px;border-bottom:1px solid var(--line);text-transform:uppercase;letter-spacing:.06em}
+.matrix td{padding:10px 8px;border-bottom:1px solid #f1ebe3;vertical-align:top;font-size:11px;line-height:1.45}
+.matrix tr:last-child td{border-bottom:0}
+.matrix tr:hover td{background:rgba(181,122,78,.025)}
+.res-name b{display:block;font-size:12px}
+.res-name small{display:block;margin-top:4px;color:var(--faint);font-size:10px}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:5px 7px;border-radius:999px;font-size:10px;font-weight:900;white-space:nowrap}
+.badge:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.badge.allow{background:var(--green-soft);color:var(--green)}
+.badge.limit{background:var(--amber-soft);color:var(--amber)}
+.badge.block{background:var(--red-soft);color:var(--red)}
+.row-actions{display:flex;gap:6px;flex-wrap:wrap}
+.tiny{padding:5px 8px;border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--muted);font-size:10px;font-weight:850;text-decoration:none}
+.tiny:hover{border-color:var(--brand);color:var(--brand)}
+.policy-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.policy{padding:12px;border:1px solid var(--line);border-radius:12px;background:#fbfaf8}
+.policy-icon{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--brand-soft);color:var(--brand);font-size:13px}
+.policy b{display:block;margin-top:8px;font-size:11px}
+.policy p{margin-top:5px;color:var(--muted);font-size:9px;line-height:1.55}
+.policy em{display:inline-block;margin-top:8px;padding:3px 6px;border-radius:5px;background:var(--green-soft);color:var(--green);font-size:8px;font-style:normal;font-weight:800}
+.rule{display:flex;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:9px;line-height:1.5}
+.rule:last-child{border-bottom:0}
+.rule span:first-child{flex:0 0 64px;color:var(--faint)}
+.rule b{color:var(--ink)}
+.scope-card{margin-bottom:8px;padding:11px;border:1px solid var(--line);border-radius:11px;background:#fbfaf8}
+.scope-card b{font-size:10px}
+.scope-card p{margin-top:5px;color:var(--muted);font-size:9px;line-height:1.55}
+.scope-card.warn{border-color:#ecd5ba;background:var(--amber-soft)}
+.scope-card.danger{border-color:#e8c5c0;background:var(--red-soft)}
+.audit-list{display:grid;gap:8px}
+.audit-item{display:flex;align-items:flex-start;gap:8px;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.audit-item i{width:20px;height:20px;display:grid;place-items:center;border-radius:50%;background:var(--green-soft);color:var(--green);font-style:normal;font-size:10px;font-weight:900;flex:0 0 20px}
+.audit-item i.warn{background:var(--amber-soft);color:var(--amber)}
+.audit-item b{display:block;font-size:11px}
+.audit-item small{display:block;margin-top:3px;color:var(--faint);font-size:10px;line-height:1.45}
+@media(max-width:1080px){.summary,.policy-grid{grid-template-columns:1fr 1fr}.layout{grid-template-columns:1fr}}
+@media(max-width:760px){.main{margin-left:0;padding:20px}.head{min-width:0;flex-direction:column}.summary,.policy-grid{grid-template-columns:1fr}.matrix{min-width:720px}}
+</style>
+<link rel="stylesheet" href="cognitive-nav.css">
+<script src="cognitive-nav.js" defer></script>
+</head>
+<body>
+<main class="main">
+  <header class="head">
+    <div>
+      <div class="eyebrow">企业本体 · Authorization Governance</div>
+      <h1>权限治理</h1>
+      <p class="sub">冻结谁能看哪些对象、属性与事实行，以及谁能触发受控行动。查询由 Authorization Snapshot 与 Policy Revision 共同约束，前端不能绕过 OAG 权限投影。</p>
+      <div class="scope" id="assetScope" hidden><b>当前治理对象</b><span id="assetScopeText"></span></div>
+    </div>
+    <div class="head-actions">
+      <a class="btn" href="business-map-entity.html">返回对象定义</a>
+      <button class="btn primary" id="createPolicyButton" type="button" onclick="createPolicyRevision()">＋ 新建授权修订</button>
+    </div>
+  </header>
+
+  <section class="summary">
+    <div class="metric"><b>12</b><span>生效授权策略</span></div>
+    <div class="metric"><b>8</b><span>受控对象类型</span></div>
+    <div class="metric"><b>3</b><span>属性级限制</span></div>
+    <div class="metric"><b>2</b><span>待确认例外</span></div>
+  </section>
+
+  <div class="layout">
+    <div>
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title">本体授权矩阵</div>
+            <div class="panel-note">按角色声明对象、属性、事实行和行动范围；最终结果由 OAG 在查询时取交集</div>
+          </div>
+        </div>
+        <div class="panel-body">
+          <table class="matrix">
+            <thead>
+              <tr><th>角色 / 主体</th><th>对象范围</th><th>属性范围</th><th>事实行范围</th><th>行动权限</th><th>状态</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="res-name"><b>经济运行分析员</b><small>role://economic-analyst</small></td>
+                <td><span class="badge allow">指标观测、行业、报告</span></td>
+                <td><span class="badge limit">不含企业敏感明细</span></td>
+                <td><span class="badge allow">所属业务域</span></td>
+                <td><span class="badge block">只读</span></td>
+                <td><span class="badge allow">已生效</span></td>
+              </tr>
+              <tr>
+                <td class="res-name"><b>数据管家</b><small>role://data-steward</small></td>
+                <td><span class="badge allow">领域内全部对象</span></td>
+                <td><span class="badge allow">含溯源与质量字段</span></td>
+                <td><span class="badge allow">领域全量</span></td>
+                <td><span class="badge limit">候选提交需复核</span></td>
+                <td><span class="badge allow">已生效</span></td>
+              </tr>
+              <tr>
+                <td class="res-name"><b>数字推演服务</b><small>service://scenario-runtime</small></td>
+                <td><span class="badge allow">已发布对象</span></td>
+                <td><span class="badge limit">最小必要属性集</span></td>
+                <td><span class="badge limit">场景快照范围</span></td>
+                <td><span class="badge block">禁止生产副作用</span></td>
+                <td><span class="badge allow">已生效</span></td>
+              </tr>
+              <tr>
+                <td class="res-name"><b>外部审阅者</b><small>group://external-review</small></td>
+                <td><span class="badge limit">报告与公开分类</span></td>
+                <td><span class="badge block">隐藏身份与原始证据</span></td>
+                <td><span class="badge limit">显式授权实例</span></td>
+                <td><span class="badge block">禁止</span></td>
+                <td><span class="badge limit">待确认</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title">授权模型</div>
+            <div class="panel-note">身份、对象契约、属性投影、事实行与行动门禁分层处理</div>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="policy-grid">
+            <article class="policy"><span class="policy-icon">▣</span><b>身份范围</b><p>用户、组织、角色、项目与目的声明取交集，形成不可伪造的调用主体。</p><em>Identity Scope</em></article>
+            <article class="policy"><span class="policy-icon">▥</span><b>对象可见</b><p>按对象类型、生命周期和领域公开契约决定可发现、可查询的对象集合。</p><em>Object Scope</em></article>
+            <article class="policy"><span class="policy-icon">◧</span><b>属性与行</b><p>对 Feature 投影执行属性级隐藏、脱敏和事实行过滤，原始证据单独授权。</p><em>Feature / Row Scope</em></article>
+            <article class="policy"><span class="policy-icon">⌘</span><b>行动门禁</b><p>ActionDef 的生产副作用必须绑定 Policy、责任角色和人工确认，Logic 不能旁路。</p><em>Action Gate</em></article>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <aside>
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title">当前适用范围</div>
+            <div class="panel-note" id="policySetName">Authorization Snapshot · ontology-access@1.4</div>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="rule"><span>组织</span><b>当前组织</b></div>
+          <div class="rule"><span>业务域</span><b id="policyDomain">经济运行</b></div>
+          <div class="rule"><span>本体范围</span><b id="policyAsset">全部已发布对象</b></div>
+          <div class="rule"><span>授权快照</span><b id="authorizationSnapshot">auth-snapshot-2026-07</b></div>
+          <div class="rule"><span>策略修订</span><b id="policyRevision">policy-rev-1.4</b></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title">需要确认的例外</div>
+            <div class="panel-note">发布前必须处理</div>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="scope-card warn"><b>跨领域对象读取</b><p>外部领域只能读取公开对象契约与明确授权属性，不能继承整个对象定义。</p></div>
+          <div class="scope-card danger"><b>生产行动授权</b><p>任何 Agent 都不能凭对象读取权限获得 Action 执行权；副作用必须独立授权。</p></div>
+          <div class="scope-card"><b>敏感属性导出</b><p>身份字段、企业明细和证据原文不得进入公共投影或未授权 LLM 上下文。</p></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title">审计摘要</div>
+            <div class="panel-note">最近 24 小时</div>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="audit-list">
+            <div class="audit-item"><i>✓</i><div><b>指标观测查询通过授权投影</b><small>对象、属性和事实行均命中同一 Authorization Snapshot。</small></div></div>
+            <div class="audit-item"><i class="warn">!</i><div><b>外部审阅者申请敏感属性</b><small>身份字段与原始证据被拒绝，等待领域 Owner 裁决例外。</small></div></div>
+            <div class="audit-item"><i>✓</i><div><b>事实提交行动保持人工门禁</b><small>读取对象不授予写入权，正式提交仍要求 Reviewer 确认。</small></div></div>
+          </div>
+        </div>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<script>
+const permissionParams=new URL(location.href).searchParams;
+const assetName=permissionParams.get('object_name')||permissionParams.get('asset_name')||permissionParams.get('resource_name');
+const assetType=permissionParams.get('object_type')||permissionParams.get('asset_type')||permissionParams.get('resource_type');
+const assetRevision=permissionParams.get('schema_revision')||permissionParams.get('asset_revision')||permissionParams.get('resource_version');
+const domainRef=permissionParams.get('domain_ref');
+const authorizationSnapshot=permissionParams.get('authorization_snapshot_id');
+const policyRevision=permissionParams.get('policy_revision');
+if(assetName){
+  const scope=document.getElementById('assetScope');
+  scope.hidden=false;
+  document.getElementById('assetScopeText').textContent=`${assetName}${assetType?` · ${assetType}`:''}${assetRevision?` · ${assetRevision}`:''}`;
+  document.getElementById('policyAsset').textContent=assetName;
+  document.getElementById('policySetName').textContent=`Authorization Scope · ${assetType||'ontology-object'}`;
+}
+if(domainRef)document.getElementById('policyDomain').textContent=domainRef;
+if(authorizationSnapshot)document.getElementById('authorizationSnapshot').textContent=authorizationSnapshot;
+if(policyRevision)document.getElementById('policyRevision').textContent=policyRevision;
+function createPolicyRevision(){
+  const button=document.getElementById('createPolicyButton');
+  const draft=`policy-draft-${Date.now().toString(36)}`;
+  button.textContent='草稿已创建';
+  button.disabled=true;
+  document.getElementById('policyRevision').textContent=draft;
+  cognitiveNotice(`授权修订草稿已创建\n${draft}`,{tone:'good'});
+}
+</script>
+</body>
+</html>

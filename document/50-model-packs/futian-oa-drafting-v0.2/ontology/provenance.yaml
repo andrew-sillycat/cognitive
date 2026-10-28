@@ -1,0 +1,192 @@
+# 知识追溯台账（结构化）— futian-oa-drafting-v0.2
+#
+# 本文件是机器可读的来源台账，由 loader 加载进 OntologyModel.Provenance。
+# 每条 entry 通过 ref(PROV-<rule_id>) 与 logic.yaml 的 supply.descriptor.provenance_ref 关联。
+# 人读分析（单位特有候选/模板代际差异/姓名冲突）见同目录 PROVENANCE.md。
+#
+# 字段：
+#   ref          — PROV-<rule_id>，与 logic 的 provenance_ref 对应
+#   rule_id      — 关联的 logic id
+#   source_files — 印证文件（代表，非全 38 份精确清单）
+#   universality — 通用 / 单位特有
+#   variant_note — 变体/加强说明
+
+provenance:
+  # ── validation 类 ──
+  - ref: PROV-rule_sender_must_from_original_document
+    rule_id: rule_sender_must_from_original_document
+    source_files: [残联.txt, 财政局办公室.txt, 福田公安分局.txt]
+    universality: 通用
+    variant_note: 残联给出"区府办转来→仍以市残联为准"反例清单，最强
+
+  - ref: PROV-rule_leader_display_name_format
+    rule_id: rule_leader_display_name_format
+    source_files: [区卫健局办公室.txt, 华强北街道.txt, 统战部办公室.txt, 文联.txt]
+    universality: 通用
+    variant_note: 重大变体——多数"阅处全名/呈阅简称"；机关事务/区委党校要求呈阅也全名；文联=简称+职务；统战部/文广旅体=全员全名。具体格式必须建模为单位级参数
+
+  - ref: PROV-rule_department_order_fixed
+    rule_id: rule_department_order_fixed
+    source_files: [财政局办公室.txt, 梅林街道办公室.txt, 物业中心办公室.txt]
+    universality: 通用
+    variant_note: 梅林升级为 19 位领导严格序号排序、禁逆序；科工局一把手置末位
+
+  - ref: PROV-rule_output_json_format
+    rule_id: rule_output_json_format
+    source_files: [区卫健局办公室.txt, 政协办.txt, 信访.txt]
+    universality: 通用
+    variant_note: 新版强制双大括号 {{}}；信访用单大括号 + 【】标签，与其余冲突
+
+  - ref: PROV-rule_deadline_not_before_doc_date
+    rule_id: rule_deadline_not_before_doc_date
+    source_files: [区生态环境局福田管理局.txt, 物业中心办公室.txt, 住建局.txt, 企服中心.txt, 市规局.txt]
+    universality: 通用
+    variant_note: 时限提前后的下界保护
+
+  - ref: PROV-rule_persons_fullname_only
+    rule_id: rule_persons_fullname_only
+    source_files: [企服中心.txt, 区卫健局办公室.txt, 审计局办公室.txt, 市交通运输局福田管理局.txt]
+    universality: 通用
+    variant_note: persons 用全名、不含科室名
+
+  - ref: PROV-rule_consistency_recheck
+    rule_id: rule_consistency_recheck
+    source_files: [区生态环境局福田管理局.txt, 政协办.txt, 物业中心办公室.txt, 华富街道办公室.txt, 梅林街道办公室.txt, 建筑工务署.txt]
+    universality: 通用
+    variant_note: 输出后三项闭环回查（时限/全局范围/普发误判）
+
+  # ── calculation 类 ──
+  - ref: PROV-rule_feedback_deadline_calendar_date
+    rule_id: rule_feedback_deadline_calendar_date
+    source_files: [财政局办公室.txt, 福田公安分局.txt, 发展研究中心.txt]
+    universality: 通用
+    variant_note: 配套术语归一化前置
+
+  - ref: PROV-rule_deadline_advance_half_day
+    rule_id: rule_deadline_advance_half_day
+    source_files: [财政局办公室.txt, 残联.txt, 莲花街道.txt]
+    universality: 通用
+    variant_note: 含糊版（提前半天或一天），被 rule_deadline_calc_halfday_vs_fullday 确定化
+
+  - ref: PROV-rule_deadline_calc_halfday_vs_fullday
+    rule_id: rule_deadline_calc_halfday_vs_fullday
+    source_files: [区投资促进局.txt, 发展研究中心.txt, 建筑工务署.txt]
+    universality: 通用
+    variant_note: '"下班前"提前半天、"X日前"提前一天，把含糊提前量结晶成计算分支'
+
+  # ── inference 类 ──
+  - ref: PROV-rule_document_type_classification
+    rule_id: rule_document_type_classification
+    source_files: [区卫健局办公室.txt, 两办.txt, 住建局.txt]
+    universality: 通用
+    variant_note: 两办为六分类变体；住建为五类呈批表
+
+  - ref: PROV-rule_responsibility_matching
+    rule_id: rule_responsibility_matching
+    source_files: [区卫健局办公室.txt, 市规局.txt, 区应急局.txt]
+    universality: 通用
+    variant_note: 住建/水务科室最多，匹配表最细
+
+  - ref: PROV-rule_keyword_to_department
+    rule_id: rule_keyword_to_department
+    source_files: [区卫健局办公室.txt, 市规局.txt, 水务局.txt]
+    universality: 通用
+    variant_note: ""
+
+  - ref: PROV-rule_global_work_route_all_departments
+    rule_id: rule_global_work_route_all_departments
+    source_files: [财政局办公室.txt, 福田公安分局.txt, 统战部办公室.txt]
+    universality: 通用
+    variant_note: 莲花/残联早期版无此机制
+
+  - ref: PROV-rule_specific_business_to_department
+    rule_id: rule_specific_business_to_department
+    source_files: [区卫健局办公室.txt, 住建局.txt, 水务局.txt]
+    universality: 通用
+    variant_note: 住建/水务支持多科室 + 牵头角色
+
+  - ref: PROV-rule_consultation_no_task_split
+    rule_id: rule_consultation_no_task_split
+    source_files: [区卫健局办公室.txt, 区生态环境局福田管理局.txt, 水务局.txt]
+    universality: 通用
+    variant_note: ""
+
+  - ref: PROV-rule_term_normalization
+    rule_id: rule_term_normalization
+    source_files: [财政局办公室.txt, 福田公安分局.txt, 发展研究中心.txt, 区生态环境局福田管理局.txt, 政协办.txt]
+    universality: 通用
+    variant_note: 新版模板通用——报送/提交/填报→反馈；日历日期识别
+
+  - ref: PROV-rule_super_strong_relevance
+    rule_id: rule_super_strong_relevance
+    source_files: [区卫健局办公室.txt, 财政局办公室.txt, 福田公安分局.txt, 统战部办公室.txt, 团区委.txt]
+    universality: 通用
+    variant_note: 无显式关键词时的召回放宽（沙头街道缺此条）
+
+  - ref: PROV-rule_global_priority_over_specific
+    rule_id: rule_global_priority_over_specific
+    source_files: [区机关事务管理局.txt, 企服中心.txt, 区卫健局办公室.txt, 政协办.txt, 物业中心办公室.txt]
+    universality: 通用
+    variant_note: 全局判定优先于特定业务
+
+  - ref: PROV-rule_global_fallback_each_unit
+    rule_id: rule_global_fallback_each_unit
+    source_files: [政协办.txt, 团区委.txt, 物业中心办公室.txt, 华富街道办公室.txt, 梅林街道办公室.txt]
+    universality: 通用
+    variant_note: '"各单位+通用报送类"兜底转全局'
+
+  # ── constraint 类 ──
+  - ref: PROV-rule_no_deadline_without_calendar_date
+    rule_id: rule_no_deadline_without_calendar_date
+    source_files: [财政局办公室.txt, 福田公安分局.txt, 政协办.txt]
+    universality: 通用
+    variant_note: '"收到后X日内"无日历日期→不生成 deadline'
+
+  - ref: PROV-rule_evidence_source_span_required
+    rule_id: rule_evidence_source_span_required
+    source_files: [信访.txt, 区生态环境局福田管理局.txt, 发展研究中心.txt]
+    universality: 通用
+    variant_note: 信访最强（逐页扫描+多页整合+页码）；发研/工务署加"1.2.3.重编号"
+
+  - ref: PROV-rule_no_invented_task_content
+    rule_id: rule_no_invented_task_content
+    source_files: [残联.txt, 财政局办公室.txt, 政数局办公室.txt]
+    universality: 通用
+    variant_note: 残联用 ✅❌ 清单，最强
+
+  - ref: PROV-rule_exclude_vague_relevance
+    rule_id: rule_exclude_vague_relevance
+    source_files: [财政局办公室.txt, 福田公安分局.txt, 区生态环境局福田管理局.txt]
+    universality: 通用
+    variant_note: 三项排除原则
+
+  - ref: PROV-rule_leader_dedup_keep_order
+    rule_id: rule_leader_dedup_keep_order
+    source_files: [区卫健局办公室.txt, 审计局办公室.txt, 市交通运输局福田管理局.txt, 区机关事务管理局.txt, 物业中心办公室.txt]
+    universality: 通用
+    variant_note: 多科室分管领导去重且保持固定序
+
+  - ref: PROV-rule_report_time_not_as_task
+    rule_id: rule_report_time_not_as_task
+    source_files: [发展研究中心.txt, 建筑工务署.txt, 区投资促进局.txt]
+    universality: 通用
+    variant_note: 报送时间并入时限、不作独立任务（投资促进局附 ✅❌）
+
+  # ── trigger 类 ──
+  - ref: PROV-rule_route_sequence
+    rule_id: rule_route_sequence
+    source_files: [区卫健局办公室.txt, 华强北街道.txt]
+    universality: 通用
+    variant_note: 全部模板处理流程五步
+
+  - ref: PROV-rule_person_status_logic
+    rule_id: rule_person_status_logic
+    source_files: [团区委.txt, 政数局办公室.txt, 区委党校.txt, 社保局.txt]
+    universality: 通用
+    variant_note: 仅以"考核/休假签办公室"路由形式出现，无在职/调离判断
+
+  - ref: PROV-rule_content_truthfulness
+    rule_id: rule_content_truthfulness
+    source_files: [残联.txt, 财政局办公室.txt, 福田公安分局.txt, 政数局办公室.txt]
+    universality: 通用
+    variant_note: 残联为母版

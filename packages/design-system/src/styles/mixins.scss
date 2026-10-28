@@ -1,0 +1,373 @@
+// ====================================
+// SCSS Mixins 工具库
+// ====================================
+
+// ========== 响应式断点 ==========
+$breakpoint-mobile: 375px;
+$breakpoint-tablet: 768px;
+$breakpoint-desktop: 1024px;
+$breakpoint-wide: 1440px;
+$breakpoint-ultra-wide: 1920px;
+
+@mixin mobile {
+	@media (max-width: #{$breakpoint-tablet - 1px}) {
+		@content;
+	}
+}
+
+@mixin tablet {
+	@media (min-width: #{$breakpoint-tablet}) and (max-width: #{$breakpoint-desktop - 1px}) {
+		@content;
+	}
+}
+
+@mixin desktop {
+	@media (min-width: #{$breakpoint-desktop}) {
+		@content;
+	}
+}
+
+@mixin wide {
+	@media (min-width: #{$breakpoint-wide}) {
+		@content;
+	}
+}
+
+@mixin ultra-wide {
+	@media (min-width: #{$breakpoint-ultra-wide}) {
+		@content;
+	}
+}
+
+// 自定义断点
+@mixin breakpoint($min: null, $max: null) {
+	@if $min and $max {
+		@media (min-width: $min) and (max-width: $max) {
+			@content;
+		}
+	} @else if $min {
+		@media (min-width: $min) {
+			@content;
+		}
+	} @else if $max {
+		@media (max-width: $max) {
+			@content;
+		}
+	}
+}
+
+// ========== BEM 命名规范 ==========
+@mixin block($name) {
+	.#{$name} {
+		@content;
+	}
+}
+
+@mixin element($name) {
+	&__#{$name} {
+		@content;
+	}
+}
+
+@mixin modifier($name) {
+	&--#{$name} {
+		@content;
+	}
+}
+
+// 使用示例:
+// @include block('card') {
+//   padding: 1rem;
+//   @include element('header') {
+//     font-weight: bold;
+//   }
+//   @include modifier('featured') {
+//     border: 2px solid blue;
+//   }
+// }
+// 生成:
+// .card { padding: 1rem; }
+// .card__header { font-weight: bold; }
+// .card--featured { border: 2px solid blue; }
+
+// ========== 文本省略 ==========
+// 注意: 单行省略请使用 utilities.css 的 .truncate 工具类
+// 多行省略: 常用行数使用 .line-clamp-2/3/4/5 工具类,自定义行数使用下面的 mixin
+
+@mixin line-clamp($lines: 2) {
+	display: -webkit-box;
+	-webkit-line-clamp: $lines;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+	word-break: break-word;
+}
+
+// ========== Flex & Grid 布局 ==========
+// 注意: 简单的 Flex/Grid 布局请使用 UnoCSS 原子类
+// 例如: flex items-center justify-center, grid grid-cols-12 gap-4
+// 这里保留的是 UnoCSS shortcuts 中定义的语义化快捷类组合
+
+// ========== 阴影 ==========
+// 注意: 简单的阴影请使用 UnoCSS 原子类
+// 例如: shadow-md, shadow-lg, shadow-xl
+// 这里保留的是带动画效果的组合 mixin
+
+@mixin hover-shadow {
+	transition: box-shadow var(--duration-fast) var(--ease-out);
+
+	&:hover {
+		box-shadow: var(--shadow-lg);
+	}
+}
+
+@mixin focus-ring {
+	outline: 2px solid var(--color-primary);
+	outline-offset: 2px;
+}
+
+// ========== 移动端适配（rem 转换） ==========
+@function rem($px, $base: 16px) {
+	@return calc($px / $base) * 1rem;
+}
+
+// 使用示例:
+// padding: rem(16px);  // 输出: 1rem
+// margin: rem(24px);   // 输出: 1.5rem
+
+// ========== 移动端安全区域 ==========
+@mixin safe-area-top($padding: 0) {
+	padding-top: calc(var(--safe-area-inset-top, env(safe-area-inset-top)) + #{$padding});
+}
+
+@mixin safe-area-bottom($padding: 0) {
+	padding-bottom: calc(var(--safe-area-inset-bottom, env(safe-area-inset-bottom)) + #{$padding});
+}
+
+@mixin safe-area-left($padding: 0) {
+	padding-left: calc(var(--safe-area-inset-left, env(safe-area-inset-left)) + #{$padding});
+}
+
+@mixin safe-area-right($padding: 0) {
+	padding-right: calc(var(--safe-area-inset-right, env(safe-area-inset-right)) + #{$padding});
+}
+
+// 使用示例:
+// .header {
+//   @include safe-area-top(16px);  // 安全区域 + 16px
+// }
+
+// ========== 主题变量引用 ==========
+@mixin theme-color($property, $color-var) {
+	#{$property}: var(--color-#{$color-var});
+}
+
+// 使用示例:
+// @include theme-color(color, primary);
+// @include theme-color(background-color, bg-base);
+
+// ========== 渐变背景 ==========
+@mixin gradient-primary {
+	background: linear-gradient(
+		135deg,
+		var(--color-primary-gradient-start),
+		var(--color-primary-gradient-end)
+	);
+}
+
+@mixin gradient-overlay($direction: to bottom, $opacity: 0.5) {
+	background: linear-gradient($direction, rgba(0, 0, 0, $opacity), transparent);
+}
+
+// ========== 滚动条样式 ==========
+@mixin scrollbar(
+	$width: 8px,
+	$track-color: transparent,
+	$thumb-color: var(--color-border-default)
+) {
+	&::-webkit-scrollbar {
+		width: $width;
+		height: $width;
+	}
+
+	&::-webkit-scrollbar-track {
+		background: $track-color;
+	}
+
+	&::-webkit-scrollbar-thumb {
+		background: $thumb-color;
+		border-radius: var(--radius-full);
+	}
+
+	&::-webkit-scrollbar-thumb:hover {
+		background: var(--color-border-strong);
+	}
+}
+
+// ========== 居中定位 ==========
+// 注意: 简单的定位请使用 UnoCSS 原子类
+// 绝对居中: absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2
+// 铺满定位: absolute inset-0
+
+// ========== 宽高比容器 ==========
+@mixin aspect-ratio($width, $height) {
+	position: relative;
+	padding-bottom: calc(($height / $width) * 100%);
+
+	> * {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+	}
+}
+
+// 使用示例:
+// .video-container {
+//   @include aspect-ratio(16, 9);
+// }
+
+// ========== 隐藏文本（保留可访问性） ==========
+// 注意: 请使用 utilities.css 的 .sr-only 工具类
+
+// ========== 清除浮动 ==========
+@mixin clearfix {
+	&::after {
+		content: '';
+		display: table;
+		clear: both;
+	}
+}
+
+// ========== 动画 / 过渡 ==========
+@mixin transition($properties...) {
+	$transitions: ();
+	@each $property in $properties {
+		$transitions: append(
+			$transitions,
+			$property var(--duration-normal) var(--ease-in-out),
+			comma
+		);
+	}
+	transition: $transitions;
+}
+
+// 使用示例:
+// @include transition(opacity, transform);
+// 输出: transition: opacity 0.25s ease-in-out, transform 0.25s ease-in-out;
+
+@mixin fade-in($duration: var(--duration-normal)) {
+	animation: fade-in $duration var(--ease-out);
+}
+
+@keyframes fade-in {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+@mixin slide-up($duration: var(--duration-normal), $distance: 20px) {
+	animation: slide-up $duration var(--ease-out);
+}
+
+@keyframes slide-up {
+	from {
+		opacity: 0;
+		transform: translateY($distance);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+// ========== 文字样式 ==========
+@mixin font-heading($size: var(--font-size-24)) {
+	font-size: $size;
+	font-weight: var(--font-weight-semibold);
+	line-height: var(--line-height-tight);
+}
+
+@mixin font-body($size: var(--font-size-14)) {
+	font-size: $size;
+	font-weight: var(--font-weight-regular);
+	line-height: var(--line-height-normal);
+}
+
+// ========== 按钮重置 ==========
+@mixin button-reset {
+	appearance: none;
+	background: none;
+	border: none;
+	padding: 0;
+	margin: 0;
+	font: inherit;
+	color: inherit;
+	cursor: pointer;
+
+	&:focus {
+		outline: none;
+	}
+}
+
+// ========== 输入框重置 ==========
+@mixin input-reset {
+	appearance: none;
+	background: none;
+	border: none;
+	padding: 0;
+	margin: 0;
+	font: inherit;
+	color: inherit;
+
+	&:focus {
+		outline: none;
+	}
+}
+
+// ========== 悬浮效果 ==========
+@mixin hover-lift {
+	transition: transform var(--duration-fast) var(--ease-out);
+
+	&:hover {
+		transform: translateY(-2px);
+	}
+}
+
+@mixin hover-scale($scale: 1.05) {
+	transition: transform var(--duration-fast) var(--ease-out);
+
+	&:hover {
+		transform: scale($scale);
+	}
+}
+
+// ========== 禁用状态 ==========
+@mixin disabled {
+	opacity: 0.6;
+	cursor: not-allowed;
+	pointer-events: none;
+}
+
+// ========== 加载状态 ==========
+@mixin loading-spinner($size: 24px, $border-width: 3px) {
+	width: $size;
+	height: $size;
+	border: $border-width solid var(--color-border-default);
+	border-top-color: var(--color-primary);
+	border-radius: 50%;
+	animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+// ========== 骨架屏 ==========
+// 注意: 骨架屏请使用 utilities.css 的工具类
+// 使用方式: <div class="skeleton w-full h-20"></div>

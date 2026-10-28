@@ -1,0 +1,95 @@
+id: assess-task-overdue-risk
+version: "1.0"
+name: 任务超期风险评估
+description: 评估督办任务是否存在超期风险，输出风险等级+依据+建议
+
+triggers:
+  - "超期"
+  - "逾期"
+  - "到期"
+  - "风险"
+  - "来得及吗"
+
+input:
+  target:
+    entity_type: Task
+    required: true
+  context:
+    - relation: assigned_to
+    - relation: receives
+    - relation: reminded_by
+
+steps:
+  - id: fetch-task
+    type: oag_query
+    query:
+      type: object_lookup
+      entity_id: "$target.id"
+      select: [TASK_NAME, STATUS0, XIAOHAO_DATE, SEND_DATE, JJCD, BIANMA_NUMBER]
+
+  - id: fetch-feedback
+    type: oag_query
+    query:
+      type: neighborhood
+      entity_id: "$target.id"
+      relation: receives
+      select: [UNIT_NAME, JINDU_STATUS, CHECK_STATUS]
+
+  - id: fetch-reminders
+    type: oag_query
+    query:
+      type: neighborhood
+      entity_id: "$target.id"
+      relation: reminded_by
+      select: [REMIND_DATE]
+
+  - id: fetch-unit
+    type: oag_query
+    query:
+      type: neighborhood
+      entity_id: "$target.id"
+      relation: assigned_to
+      select: [UNIT_NAME, HOLDER_TYPE]
+
+  - id: eval-overdue-risk
+    type: llm_eval
+    prompt: |
+      你是政务督办系统的风险评估专家。请根据以下数据判断该任务的超期风险。
+
+      ## 任务信息
+      {{fetch-task}}
+
+      ## 反馈记录（责任单位提交的进度反馈）
+      {{fetch-feedback}}
+
+      ## 催办记录
+      {{fetch-reminders}}
+
+      ## 责任单位
+      {{fetch-unit}}
+
+      ## 评估规则
+      - 距销号日期 ≤3天 且最近10天无有效反馈 → high
+      - 距销号日期 ≤7天 或已催办2次以上无进展 → medium
+      - 其他 → low
+
+      请输出结构化 JSON 结果。
+    input_refs: [fetch-task, fetch-feedback, fetch-reminders, fetch-unit]
+
+output:
+  schema:
+    risk_level:
+      type: enum
+      values: [high, medium, low]
+    days_remaining:
+      type: number
+    basis:
+      type: array
+      items: string
+    proposal:
+      type: string
+
+evidence: required
+governance:
+  mode: propose_only
+  confirm_action: send-reminder

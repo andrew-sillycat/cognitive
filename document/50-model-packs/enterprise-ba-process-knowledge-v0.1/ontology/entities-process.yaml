@@ -1,0 +1,130 @@
+entities:
+  ProcessGroup:
+    alias: 流程组
+    cognitive_domain: management_architecture
+    natural_language_definition: |
+      对多条具有共同业务目标、责任主体或作业对象的流程进行归组，位于流程域之下、流程之上。
+      用于业务版图中组织端到端流程能力。
+    identity:
+      fields: [code]
+      match_strategy: exact
+    lifecycle:
+      sync_state: [pending, active, stale, expired]
+      quality_state: [draft, pending_review, approved, rejected]
+      business_state: [draft, active, deprecated]
+    properties:
+      code: { type: string, semantic_kind: structural, storage: registry, validation: { required: true }, display: { label: 流程组编码 } }
+      name: { type: string, semantic_kind: structural, storage: registry, validation: { required: true }, display: { label: 流程组名称 } }
+      domain: { type: string, semantic_kind: structural, storage: registry, display: { label: 所属流程域 } }
+      sort_order: { type: int, semantic_kind: structural, storage: registry, display: { label: 排序 } }
+    relations:
+      - { type: contains_process, target: Process, cardinality: one_to_many }
+
+  Process:
+    alias: 流程
+    cognitive_domain: management_architecture
+    natural_language_definition: |
+      在流程组内具有明确起点、终点、触发条件和责任部门的一条端到端业务流程。
+      流程由活动、网关和事件构成，是业务作业和知识挂载的主骨架。
+    identity:
+      fields: [code, version]
+      match_strategy: exact
+    lifecycle:
+      sync_state: [pending, active, stale, expired]
+      quality_state: [draft, pending_review, approved, rejected]
+      business_state: [draft, reviewing, active, deprecated]
+      transitions:
+        - { from: "business:draft", to: "business:reviewing", trigger: submit_review }
+        - { from: "business:reviewing", to: "business:active", trigger: approve }
+        - { from: "business:active", to: "business:deprecated", trigger: supersede }
+    invariants:
+      - { name: 流程必须有版本, expression: "version IS NOT NULL", severity: error }
+    properties:
+      code: { type: string, semantic_kind: structural, storage: registry, validation: { required: true }, display: { label: 流程编码 } }
+      name: { type: string, semantic_kind: structural, storage: registry, validation: { required: true }, display: { label: 流程名称 } }
+      version: { type: string, semantic_kind: structural, storage: registry, validation: { required: true }, display: { label: 流程版本 } }
+      process_type: { type: enum, semantic_kind: structural, values: [core, support, management], storage: registry, display: { label: 流程类型 } }
+      trigger: { type: text, semantic_kind: structural, storage: ragflow, display: { label: 触发条件 } }
+      sla_days: { type: int, semantic_kind: stateful, storage: registry, validation: { min: 0 }, display: { label: 端到端 SLA, unit: 天 } }
+      status: { type: enum, semantic_kind: stateful, values: [draft, reviewing, active, deprecated], storage: registry, display: { label: 状态 } }
+    relations:
+      - { type: belongs_to_group, target: ProcessGroup, cardinality: many_to_one }
+      - { type: contains_activity, target: Activity, cardinality: one_to_many }
+      - { type: process_owner, target: Department, cardinality: many_to_one }
+      - { type: governed_by, target: RegulationDoc, cardinality: many_to_many }
+      - { type: governed_by, target: LegalDoc, cardinality: many_to_many }
+
+  Activity:
+    alias: 活动
+    cognitive_domain: business_operation
+    natural_language_definition: |
+      流程中可独立操作、有明确输入输出、执行角色和完成标准的最小业务动作单元。
+      活动是规则、术语、经验、案例、业务对象和应用工具的主要挂载点。
+    identity:
+      fields: [process_code, sequence]
+      match_strategy: exact
+    lifecycle:
+      sync_state: [pending, active, stale, expired]
+      quality_state: [draft, pending_review, approved, rejected]
+      business_state: [draft, active, deprecated]
+    invariants:
+      - { name: 活动序号必须为正数, expression: "sequence > 0", severity: error }
+    properties:
+      process_code: { type: string, semantic_kind: relational, relates_to: Process, storage: registry, display: { label: 所属流程编码 } }
+      name: { type: string, semantic_kind: structural, storage: registry, validation: { required: true }, display: { label: 活动名称 } }
+      sequence: { type: int, semantic_kind: structural, storage: registry, validation: { min: 1, required: true }, display: { label: 执行顺序 } }
+      activity_type: { type: enum, semantic_kind: structural, values: [manual, system, hybrid], storage: registry, display: { label: 活动类型 } }
+      entry_condition: { type: text, semantic_kind: structural, storage: ragflow, display: { label: 准入条件 } }
+      completion_criteria: { type: text, semantic_kind: structural, storage: ragflow, display: { label: 完成标准 } }
+      sla_hours: { type: int, semantic_kind: stateful, storage: registry, validation: { min: 0 }, display: { label: 活动 SLA, unit: 小时 } }
+      is_exception: { type: bool, semantic_kind: structural, storage: registry, display: { label: 是否例外路径 } }
+    relations:
+      - { type: belongs_to_process, target: Process, cardinality: many_to_one }
+      - { type: next_activity, target: Activity, cardinality: many_to_many, properties: [condition, flow_type] }
+      - { type: on_exception, target: Activity, cardinality: many_to_many, properties: [exception_type] }
+      - { type: executed_by, target: Role, cardinality: many_to_many, properties: [role_type] }
+      - { type: requires_knowledge, target: Rule, cardinality: many_to_many }
+      - { type: requires_knowledge, target: Authority, cardinality: many_to_many }
+      - { type: requires_knowledge, target: DecisionTable, cardinality: many_to_many }
+      - { type: requires_knowledge, target: Concept, cardinality: many_to_many }
+      - { type: requires_knowledge, target: Experience, cardinality: many_to_many }
+      - { type: requires_knowledge, target: Case, cardinality: many_to_many }
+      - { type: processes, target: BusinessItem, cardinality: many_to_many, properties: [io_type, data_state] }
+      - { type: uses, target: Tool, cardinality: many_to_many }
+      - { type: uses, target: Application, cardinality: many_to_many }
+      - { type: defined_in, target: Clause, cardinality: many_to_many }
+
+  Gateway:
+    alias: 网关
+    cognitive_domain: business_operation
+    natural_language_definition: |
+      流程中控制分叉与合并的决策节点，不执行业务动作，只根据条件或并行逻辑决定后续路径。
+    identity:
+      fields: [process_code, sequence]
+      match_strategy: exact
+    properties:
+      process_code: { type: string, semantic_kind: relational, relates_to: Process, storage: registry, display: { label: 所属流程编码 } }
+      name: { type: string, semantic_kind: structural, storage: registry, validation: { required: true }, display: { label: 网关名称 } }
+      gateway_type: { type: enum, semantic_kind: structural, values: [xor, and, or, event], storage: registry, validation: { required: true }, display: { label: 网关类型 } }
+      sequence: { type: int, semantic_kind: structural, storage: registry, validation: { min: 1, required: true }, display: { label: 顺序 } }
+      default_branch_id: { type: string, semantic_kind: relational, relates_to: Activity, storage: registry, display: { label: 默认出口 } }
+    relations:
+      - { type: belongs_to_process, target: Process, cardinality: many_to_one }
+      - { type: branch_to, target: Activity, cardinality: one_to_many, properties: [condition, priority, is_default] }
+
+  Event:
+    alias: 事件
+    cognitive_domain: business_operation
+    natural_language_definition: |
+      触发流程启动、活动重新执行或流程终止的业务信号。
+    identity:
+      fields: [code]
+      match_strategy: exact
+    properties:
+      code: { type: string, semantic_kind: structural, storage: registry, validation: { required: true }, display: { label: 事件编码 } }
+      name: { type: string, semantic_kind: structural, storage: registry, validation: { required: true }, display: { label: 事件名称 } }
+      event_type: { type: enum, semantic_kind: structural, values: [start, intermediate, end, exception], storage: registry, display: { label: 事件类型 } }
+      trigger_condition: { type: text, semantic_kind: structural, storage: ragflow, display: { label: 触发条件 } }
+    relations:
+      - { type: triggers, target: Process, cardinality: many_to_many, properties: [trigger_scope] }
+      - { type: triggers, target: Activity, cardinality: many_to_many, properties: [trigger_scope] }

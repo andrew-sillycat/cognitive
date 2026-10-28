@@ -1,0 +1,592 @@
+{
+  "schema_version": 1,
+  "origin_head": "abfb944200c5626cb7e66d8790ec5cd3feb7295e",
+  "entries": [
+    {
+      "origpath": "fde/runtime/run.go",
+      "archivepath": "old_argue/fde/runtime/run.go",
+      "reason": "retired",
+      "scope": "full",
+      "entry": "dintal.io/harvest/fde/runtime",
+      "source_commit": "cdd5373ee91fa87e9cec4e9a6e64cf0dcb3b031d",
+      "source_sha256": "c996a8d9d73e3d40239efb182e365314efd79a30bc01cf3eac1d300e1032ee2f",
+      "archive_sha256": "c996a8d9d73e3d40239efb182e365314efd79a30bc01cf3eac1d300e1032ee2f",
+      "sections": []
+    },
+    {
+      "origpath": "fde/runtime/shadow.go",
+      "archivepath": "old_argue/fde/runtime/shadow.go",
+      "reason": "retired",
+      "scope": "full",
+      "entry": "dintal.io/harvest/fde/runtime",
+      "source_commit": "cdd5373ee91fa87e9cec4e9a6e64cf0dcb3b031d",
+      "source_sha256": "27faf7f79de21cf236c798e2eee57ccc56ecd8a1d88c6aa68f7c6c55987e75e7",
+      "archive_sha256": "27faf7f79de21cf236c798e2eee57ccc56ecd8a1d88c6aa68f7c6c55987e75e7",
+      "sections": []
+    },
+    {
+      "origpath": "fde/runtime/report.go",
+      "archivepath": "old_argue/fde/runtime/report.go",
+      "reason": "retired",
+      "scope": "full",
+      "entry": "dintal.io/harvest/fde/runtime",
+      "source_commit": "cdd5373ee91fa87e9cec4e9a6e64cf0dcb3b031d",
+      "source_sha256": "526ed0e4c8e14d7fd564373ef23ff11e451ae0ff9d8d3172215cc7e1b30ecec4",
+      "archive_sha256": "526ed0e4c8e14d7fd564373ef23ff11e451ae0ff9d8d3172215cc7e1b30ecec4",
+      "sections": []
+    },
+    {
+      "origpath": "fde/runtime/resource_binding.go",
+      "archivepath": "old_argue/fde/runtime/resource_binding.go",
+      "reason": "retired",
+      "scope": "full",
+      "entry": "dintal.io/harvest/fde/runtime",
+      "source_commit": "cdd5373ee91fa87e9cec4e9a6e64cf0dcb3b031d",
+      "source_sha256": "900ce69dde2f1e45e33e0be323766bc45a1fa39a2e74884b98b3ef618e676f33",
+      "archive_sha256": "900ce69dde2f1e45e33e0be323766bc45a1fa39a2e74884b98b3ef618e676f33",
+      "sections": []
+    },
+    {
+      "origpath": "fde/runtime/factory_runtime_run_test.go",
+      "archivepath": "old_argue/fde/runtime/factory_runtime_run_test.go",
+      "reason": "retired",
+      "scope": "full",
+      "entry": "dintal.io/harvest/fde/runtime",
+      "source_commit": "cdd5373ee91fa87e9cec4e9a6e64cf0dcb3b031d",
+      "source_sha256": "7ed22dfb35672f2e8d91204f0c0a5d66e60f266d660256685377ab2b220123ef",
+      "archive_sha256": "7ed22dfb35672f2e8d91204f0c0a5d66e60f266d660256685377ab2b220123ef",
+      "sections": []
+    },
+    {
+      "origpath": "fde/runtime/factory_shadow_run_test.go",
+      "archivepath": "old_argue/fde/runtime/factory_shadow_run_test.go",
+      "reason": "retired",
+      "scope": "full",
+      "entry": "dintal.io/harvest/fde/runtime",
+      "source_commit": "cdd5373ee91fa87e9cec4e9a6e64cf0dcb3b031d",
+      "source_sha256": "dacc56f5d4ad0902a4e6ba89302369dd99af6a3cde038ee0cbd4441c26845778",
+      "archive_sha256": "dacc56f5d4ad0902a4e6ba89302369dd99af6a3cde038ee0cbd4441c26845778",
+      "sections": []
+    },
+    {
+      "origpath": "fde/runtime/factory_resource_binding_test.go",
+      "archivepath": "old_argue/fde/runtime/factory_resource_binding_test.go",
+      "reason": "retired",
+      "scope": "full",
+      "entry": "dintal.io/harvest/fde/runtime",
+      "source_commit": "cdd5373ee91fa87e9cec4e9a6e64cf0dcb3b031d",
+      "source_sha256": "baafaf693abffefbaf2ecaef6d62604d8a9149ecac7d5234ff216fe86c6291c7",
+      "archive_sha256": "baafaf693abffefbaf2ecaef6d62604d8a9149ecac7d5234ff216fe86c6291c7",
+      "sections": []
+    },
+    {
+      "origpath": "fde/runtime/factory_migration_fixture_test.go",
+      "archivepath": "old_argue/fde/runtime/factory_migration_fixture_test.go",
+      "reason": "retired",
+      "scope": "full",
+      "entry": "dintal.io/harvest/fde/runtime",
+      "source_commit": "cdd5373ee91fa87e9cec4e9a6e64cf0dcb3b031d",
+      "source_sha256": "9030239595eefc4c2bbc2d86a9b2538cfced5a30db6509031e4180364753207e",
+      "archive_sha256": "9030239595eefc4c2bbc2d86a9b2538cfced5a30db6509031e4180364753207e",
+      "sections": []
+    },
+    {
+      "origpath": "platform/transport/factory_authorizer.go",
+      "archivepath": "old_argue/platform/transport/factory_authorizer.go",
+      "reason": "retired",
+      "scope": "full",
+      "entry": "dintal.io/harvest/platform/transport",
+      "source_commit": "cdd5373ee91fa87e9cec4e9a6e64cf0dcb3b031d",
+      "source_sha256": "c071f3c3f7d5afef9c91cbff55eb12dca02687933e1d63b155eff841bb96af1d",
+      "archive_sha256": "c071f3c3f7d5afef9c91cbff55eb12dca02687933e1d63b155eff841bb96af1d",
+      "sections": []
+    },
+    {
+      "origpath": "platform/transport/factory_authorizer_test.go",
+      "archivepath": "old_argue/platform/transport/factory_authorizer_test.go",
+      "reason": "retired",
+      "scope": "full",
+      "entry": "dintal.io/harvest/platform/transport",
+      "source_commit": "cdd5373ee91fa87e9cec4e9a6e64cf0dcb3b031d",
+      "source_sha256": "e66ba20cae1a3f4e5520c46e9c84b32e5fdda86352798e40829aa0328ac3f75c",
+      "archive_sha256": "e66ba20cae1a3f4e5520c46e9c84b32e5fdda86352798e40829aa0328ac3f75c",
+      "sections": []
+    },
+    {
+      "origpath": "fde/factory/factory_runtime_migration_fixture_test.go",
+      "archivepath": "old_argue/fde/factory/factory_runtime_migration_fixture_test.go",
+      "reason": "retired",
+      "scope": "snippet",
+      "entry": "dintal.io/harvest/fde/factory",
+      "source_commit": "cdd5373ee91fa87e9cec4e9a6e64cf0dcb3b031d",
+      "source_sha256": "194a22bef0f3b6388b255118d21154c7b42f2dba06dbbdb2b33f17e413d3213b",
+      "archive_sha256": "69d13a573e2221455c9918417f68879e0e4ddcaefd648f20b85977b84035dc8e",
+      "sections": [
+        {
+          "start": 9,
+          "end": 9,
+          "symbol": "import"
+        },
+        {
+          "start": 37,
+          "end": 42,
+          "symbol": "bindingExecutor"
+        }
+      ]
+    },
+    {
+      "origpath": "platform/transport/handler.go",
+      "archivepath": "old_argue/platform/transport/handler.go",
+      "reason": "retired",
+      "scope": "snippet",
+      "entry": "dintal.io/harvest/platform/transport",
+      "source_commit": "cdd5373ee91fa87e9cec4e9a6e64cf0dcb3b031d",
+      "source_sha256": "af89671a9fb2c8240a28499a74dbcbfee1ac1674388e1513cd4d87bb3e442fef",
+      "archive_sha256": "0ecdec83d2bea3411b97462f1981b4803d4e4f225ce4882fda0f5e40c3177fdf",
+      "sections": [
+        {
+          "start": 21,
+          "end": 21,
+          "symbol": "import"
+        },
+        {
+          "start": 85,
+          "end": 85,
+          "symbol": "FactoryRuntimeRunField"
+        },
+        {
+          "start": 116,
+          "end": 132,
+          "symbol": "FactoryRuntimeControl"
+        }
+      ]
+    },
+    {
+      "origpath": "platform/transport/handlers_workspace.go",
+      "archivepath": "old_argue/platform/transport/handlers_workspace.go",
+      "reason": "retired",
+      "scope": "snippet",
+      "entry": "dintal.io/harvest/platform/transport",
+      "source_commit": "cdd5373ee91fa87e9cec4e9a6e64cf0dcb3b031d",
+      "source_sha256": "9d254509a295f2df4de20e1c69f3ff834b833e73f3f2db7118d90f88f9b9adef",
+      "archive_sha256": "71d56d876d5dd2f3b30940a7b5806dd0207e9205062a32a7339134d991adc6e4",
+      "sections": [
+        {
+          "start": 10,
+          "end": 10,
+          "symbol": "import"
+        },
+        {
+          "start": 106,
+          "end": 131,
+          "symbol": "runsShadowRouting"
+        },
+        {
+          "start": 197,
+          "end": 309,
+          "symbol": "shadowHandlers"
+        },
+        {
+          "start": 526,
+          "end": 546,
+          "symbol": "runReportHandler"
+        },
+        {
+          "start": 633,
+          "end": 748,
+          "symbol": "runHandlers"
+        }
+      ]
+    },
+    {
+      "origpath": "platform/transport/handlers_workspace_test.go",
+      "archivepath": "old_argue/platform/transport/handlers_workspace_test.go",
+      "reason": "retired",
+      "scope": "snippet",
+      "entry": "dintal.io/harvest/platform/transport",
+      "source_commit": "cdd5373ee91fa87e9cec4e9a6e64cf0dcb3b031d",
+      "source_sha256": "cf0c9905b767016003f69e6a9877a21f775a71242062ca7a234e0b4ee111a699",
+      "archive_sha256": "bc816dd1a18217c10e98f85afb6c37170bd33c56caf9ac241e68215e19818e0e",
+      "sections": [
+        {
+          "start": 13,
+          "end": 13,
+          "symbol": "import"
+        },
+        {
+          "start": 286,
+          "end": 442,
+          "symbol": "runtimeShadowRouteTests"
+        }
+      ]
+    },
+    {
+      "origpath": "fde/factory/factory_agent_profile_test.go",
+      "archivepath": "old_argue/fde/factory/factory_agent_profile_test.go",
+      "reason": "retired",
+      "scope": "snippet",
+      "entry": "dintal.io/harvest/fde/factory",
+      "source_commit": "cdd5373ee91fa87e9cec4e9a6e64cf0dcb3b031d",
+      "source_sha256": "c3a2e05877a5fff353cf26e2c1195b00cbc39c6bdff47f3b0d8ab30506dc0196",
+      "archive_sha256": "ad73214a7815fca2013884d1e6a6deb0f8a30e9ce252352597adb73bc575eee6",
+      "sections": [
+        {
+          "start": 8,
+          "end": 8,
+          "symbol": "import"
+        },
+        {
+          "start": 34,
+          "end": 104,
+          "symbol": "runtimeConsumingTests"
+        }
+      ]
+    },
+    {
+      "origpath": "cmd/cognitive/main.go",
+      "archivepath": "old_argue/cmd/cognitive/main.go",
+      "reason": "retired",
+      "scope": "snippet",
+      "entry": "dintal.io/harvest/cmd/cognitive",
+      "source_commit": "cdd5373ee91fa87e9cec4e9a6e64cf0dcb3b031d",
+      "source_sha256": "0e849c7ce9e3f0faa6893f30dc5edb919b5130651e9cf4e24731d804207a9a69",
+      "archive_sha256": "29c7f47aa71a2cfb50c647ac2e22e850d050065e0b068416fe12d46f026bdae8",
+      "sections": [
+        {
+          "start": 40,
+          "end": 40,
+          "symbol": "import"
+        },
+        {
+          "start": 723,
+          "end": 726,
+          "symbol": "runtimeConstruction"
+        },
+        {
+          "start": 773,
+          "end": 773,
+          "symbol": "runtimeDepsField"
+        }
+      ]
+    },
+    {
+      "origpath": "web/src/fde/api/factoryWorkspace.api.ts",
+      "archivepath": "old_argue/web/src/fde/api/factoryWorkspace.api.ts",
+      "reason": "retired",
+      "scope": "snippet",
+      "entry": "web/src/fde/api/factoryWorkspace.api",
+      "source_commit": "cdd5373ee91fa87e9cec4e9a6e64cf0dcb3b031d",
+      "source_sha256": "4c3d98853cdabdc9c529daa1e7ddf81a611963bec0f92d56a2e49cd10498caea",
+      "archive_sha256": "98e033e5bba00e211410ba2de486017a0ce583147d5fb484b9749cbe8da00032",
+      "sections": [
+        {
+          "start": 370,
+          "end": 505,
+          "symbol": "runtimeShadowDTOs"
+        },
+        {
+          "start": 767,
+          "end": 769,
+          "symbol": "listFactoryWorkspaceRuns"
+        },
+        {
+          "start": 803,
+          "end": 851,
+          "symbol": "runtimeShadowAPIs"
+        }
+      ]
+    },
+    {
+      "origpath": "web/src/router/index.ts",
+      "archivepath": "old_argue/web/src/router/index.ts",
+      "reason": "retired",
+      "scope": "snippet",
+      "entry": "web/src/router",
+      "source_commit": "cdd5373ee91fa87e9cec4e9a6e64cf0dcb3b031d",
+      "source_sha256": "bae5082e2ac94788e02078bcd1c448bf96b58772a8a4ee0c5886b0d73497c980",
+      "archive_sha256": "ca080837f665f185d41f497e1920bb543a116a8f03aacaceb8cf4c842044f92d",
+      "sections": [
+        {
+          "start": 60,
+          "end": 64,
+          "symbol": "runtimeRoute"
+        }
+      ]
+    },
+    {
+      "origpath": "aip/action/block_executor.go",
+      "archivepath": "old_argue/closures/legacy-action/aip/action/block_executor.go",
+      "reason": "retired",
+      "scope": "full",
+      "entry": "dintal.io/harvest/aip/action",
+      "source_commit": "9b6f161bdf3c494279db5ebaaf6c4535870a5ffd",
+      "source_sha256": "46a64085c13c709bd7a6032e809ccbcc705b6c732da981747c4a7760f5903390",
+      "archive_sha256": "46a64085c13c709bd7a6032e809ccbcc705b6c732da981747c4a7760f5903390",
+      "sections": []
+    },
+    {
+      "origpath": "aip/action/orchestration_engine.go",
+      "archivepath": "old_argue/closures/legacy-action/aip/action/orchestration_engine.go",
+      "reason": "retired",
+      "scope": "full",
+      "entry": "dintal.io/harvest/aip/action",
+      "source_commit": "9b6f161bdf3c494279db5ebaaf6c4535870a5ffd",
+      "source_sha256": "af3101c87c6fb07b4b2f3cf2f43f406acd502b723c7ca8518ac816e59095a7cc",
+      "archive_sha256": "af3101c87c6fb07b4b2f3cf2f43f406acd502b723c7ca8518ac816e59095a7cc",
+      "sections": []
+    },
+    {
+      "origpath": "aip/action/orchestration_executors.go",
+      "archivepath": "old_argue/closures/legacy-action/aip/action/orchestration_executors.go",
+      "reason": "retired",
+      "scope": "full",
+      "entry": "dintal.io/harvest/aip/action",
+      "source_commit": "9b6f161bdf3c494279db5ebaaf6c4535870a5ffd",
+      "source_sha256": "fcba2bf0e3150298829b08d8e9615bb52ecb1286a52170b001ef853feeff6288",
+      "archive_sha256": "fcba2bf0e3150298829b08d8e9615bb52ecb1286a52170b001ef853feeff6288",
+      "sections": []
+    },
+    {
+      "origpath": "aip/action/orchestration_service.go",
+      "archivepath": "old_argue/closures/legacy-action/aip/action/orchestration_service.go",
+      "reason": "retired",
+      "scope": "full",
+      "entry": "dintal.io/harvest/aip/action",
+      "source_commit": "9b6f161bdf3c494279db5ebaaf6c4535870a5ffd",
+      "source_sha256": "86584d39283d17f233e48ae6237b5e3c8af13739a52bc597514812bd49b2cbae",
+      "archive_sha256": "86584d39283d17f233e48ae6237b5e3c8af13739a52bc597514812bd49b2cbae",
+      "sections": []
+    },
+    {
+      "origpath": "aip/action/orchestration_draft_store.go",
+      "archivepath": "old_argue/closures/legacy-action/aip/action/orchestration_draft_store.go",
+      "reason": "retired",
+      "scope": "full",
+      "entry": "dintal.io/harvest/aip/action",
+      "source_commit": "9b6f161bdf3c494279db5ebaaf6c4535870a5ffd",
+      "source_sha256": "8b74459b283618fd40e9f1d25adc07bf546aa78e0ef6c7d2e3758db5e0bc81dd",
+      "archive_sha256": "8b74459b283618fd40e9f1d25adc07bf546aa78e0ef6c7d2e3758db5e0bc81dd",
+      "sections": []
+    },
+    {
+      "origpath": "aip/action/dsl2skill.go",
+      "archivepath": "old_argue/closures/legacy-action/aip/action/dsl2skill.go",
+      "reason": "retired",
+      "scope": "full",
+      "entry": "dintal.io/harvest/aip/action",
+      "source_commit": "9b6f161bdf3c494279db5ebaaf6c4535870a5ffd",
+      "source_sha256": "62fc9e40234b5ab6b2ee6d4ceade894fefea0e1013b2e9ab5fa25bebaea1bcff",
+      "archive_sha256": "62fc9e40234b5ab6b2ee6d4ceade894fefea0e1013b2e9ab5fa25bebaea1bcff",
+      "sections": []
+    },
+    {
+      "origpath": "aip/action/action_block_executor_test.go",
+      "archivepath": "old_argue/closures/legacy-action/aip/action/action_block_executor_test.go",
+      "reason": "retired",
+      "scope": "full",
+      "entry": "dintal.io/harvest/aip/action",
+      "source_commit": "9b6f161bdf3c494279db5ebaaf6c4535870a5ffd",
+      "source_sha256": "425fe131678cb0a495c712b336e1d3fd6816ed7513ee5d3d399be96fe483dd3e",
+      "archive_sha256": "425fe131678cb0a495c712b336e1d3fd6816ed7513ee5d3d399be96fe483dd3e",
+      "sections": []
+    },
+    {
+      "origpath": "aip/action/dsl2skill_test.go",
+      "archivepath": "old_argue/closures/legacy-action/aip/action/dsl2skill_test.go",
+      "reason": "retired",
+      "scope": "full",
+      "entry": "dintal.io/harvest/aip/action",
+      "source_commit": "9b6f161bdf3c494279db5ebaaf6c4535870a5ffd",
+      "source_sha256": "089b3c67abec6e9b36285c49d3fe219f6ff52e18a7c2a988d60b7652fa408945",
+      "archive_sha256": "089b3c67abec6e9b36285c49d3fe219f6ff52e18a7c2a988d60b7652fa408945",
+      "sections": []
+    },
+    {
+      "origpath": "aip/action/orchestration_engine_test.go",
+      "archivepath": "old_argue/closures/legacy-action/aip/action/orchestration_engine_test.go",
+      "reason": "retired",
+      "scope": "full",
+      "entry": "dintal.io/harvest/aip/action",
+      "source_commit": "9b6f161bdf3c494279db5ebaaf6c4535870a5ffd",
+      "source_sha256": "cf7b7231f88ad00ee59b8c87be9b581bc816da14a34d6a866a2d065aa5946455",
+      "archive_sha256": "cf7b7231f88ad00ee59b8c87be9b581bc816da14a34d6a866a2d065aa5946455",
+      "sections": []
+    },
+    {
+      "origpath": "aip/action/orchestration_executors_test.go",
+      "archivepath": "old_argue/closures/legacy-action/aip/action/orchestration_executors_test.go",
+      "reason": "retired",
+      "scope": "full",
+      "entry": "dintal.io/harvest/aip/action",
+      "source_commit": "9b6f161bdf3c494279db5ebaaf6c4535870a5ffd",
+      "source_sha256": "8fc624e5f7f97cb5643afb4e82d797567036ad610975a2667f323aa5885eb4e7",
+      "archive_sha256": "8fc624e5f7f97cb5643afb4e82d797567036ad610975a2667f323aa5885eb4e7",
+      "sections": []
+    },
+    {
+      "origpath": "aip/action/orchestration_service_test.go",
+      "archivepath": "old_argue/closures/legacy-action/aip/action/orchestration_service_test.go",
+      "reason": "retired",
+      "scope": "full",
+      "entry": "dintal.io/harvest/aip/action",
+      "source_commit": "9b6f161bdf3c494279db5ebaaf6c4535870a5ffd",
+      "source_sha256": "7ff812e2958a4683f573aab21ebf9f11d30ee2b006631a9942ccdb7bed625a3e",
+      "archive_sha256": "7ff812e2958a4683f573aab21ebf9f11d30ee2b006631a9942ccdb7bed625a3e",
+      "sections": []
+    },
+    {
+      "origpath": "aip/action/migration_proposal_adapter_test.go",
+      "archivepath": "old_argue/closures/legacy-action/aip/action/migration_proposal_adapter_test.go",
+      "reason": "retired",
+      "scope": "full",
+      "entry": "dintal.io/harvest/aip/action",
+      "source_commit": "9b6f161bdf3c494279db5ebaaf6c4535870a5ffd",
+      "source_sha256": "f4a6beb6dfff75e5640282449a0829eeea058630ad140e49a08de09e12f79372",
+      "archive_sha256": "f4a6beb6dfff75e5640282449a0829eeea058630ad140e49a08de09e12f79372",
+      "sections": []
+    },
+    {
+      "origpath": "aip/action/README.md",
+      "archivepath": "old_argue/closures/legacy-action/aip/action/README.md",
+      "reason": "retired",
+      "scope": "full",
+      "entry": "dintal.io/harvest/aip/action",
+      "source_commit": "9b6f161bdf3c494279db5ebaaf6c4535870a5ffd",
+      "source_sha256": "3e272f481e0703337d6e79d850740021a7a3208f66651c5637f5e062c8165980",
+      "archive_sha256": "3e272f481e0703337d6e79d850740021a7a3208f66651c5637f5e062c8165980",
+      "sections": []
+    },
+    {
+      "origpath": "platform/transport/handlers_orchestration.go",
+      "archivepath": "old_argue/closures/legacy-action/platform/transport/handlers_orchestration.go",
+      "reason": "retired",
+      "scope": "full",
+      "entry": "dintal.io/harvest/platform/transport",
+      "source_commit": "9b6f161bdf3c494279db5ebaaf6c4535870a5ffd",
+      "source_sha256": "7da362f017e321d7fb9e327e34413f3b6f9757c0245affe2caea022077441588",
+      "archive_sha256": "7da362f017e321d7fb9e327e34413f3b6f9757c0245affe2caea022077441588",
+      "sections": []
+    },
+    {
+      "origpath": "cmd/cognitive/orchestration_adapter.go",
+      "archivepath": "old_argue/closures/legacy-action/cmd/cognitive/orchestration_adapter.go",
+      "reason": "retired",
+      "scope": "full",
+      "entry": "dintal.io/harvest/cmd/cognitive",
+      "source_commit": "9b6f161bdf3c494279db5ebaaf6c4535870a5ffd",
+      "source_sha256": "5b27bf968ee911050f303f8853dd51baa3f9cfc029a0336a4040ca5d30727ced",
+      "archive_sha256": "5b27bf968ee911050f303f8853dd51baa3f9cfc029a0336a4040ca5d30727ced",
+      "sections": []
+    },
+    {
+      "origpath": "web/src/fde/views/CapabilityOrchestrationView.vue",
+      "archivepath": "old_argue/closures/legacy-action/web/src/fde/views/CapabilityOrchestrationView.vue",
+      "reason": "retired",
+      "scope": "full",
+      "entry": "",
+      "source_commit": "9b6f161bdf3c494279db5ebaaf6c4535870a5ffd",
+      "source_sha256": "0a16e1b5749eb3e7eb03288a14e5ebaeae0d1d8f0cb0cf7ffb725c23d8053537",
+      "archive_sha256": "0a16e1b5749eb3e7eb03288a14e5ebaeae0d1d8f0cb0cf7ffb725c23d8053537",
+      "sections": []
+    },
+    {
+      "origpath": "web/src/fde/api/capabilityOrchestration.api.ts",
+      "archivepath": "old_argue/closures/legacy-action/web/src/fde/api/capabilityOrchestration.api.ts",
+      "reason": "retired",
+      "scope": "full",
+      "entry": "",
+      "source_commit": "9b6f161bdf3c494279db5ebaaf6c4535870a5ffd",
+      "source_sha256": "5a58eda8ede149fce369229cba2902bb51d39701ad4bcaa0b7032495dd509f5d",
+      "archive_sha256": "5a58eda8ede149fce369229cba2902bb51d39701ad4bcaa0b7032495dd509f5d",
+      "sections": []
+    },
+    {
+      "origpath": "platform/transport/handler.go",
+      "archivepath": "old_argue/closures/legacy-action/platform/transport/handler.go",
+      "reason": "retired",
+      "scope": "snippet",
+      "entry": "dintal.io/harvest/platform/transport",
+      "source_commit": "9b6f161bdf3c494279db5ebaaf6c4535870a5ffd",
+      "source_sha256": "7f47ed00fe541fbe97eaab504ca09b6af40c406566ec4fe21def17030d7ab6ce",
+      "archive_sha256": "266ea0463e486c3f5874996e8ae3fda4c85e7e826334552c02737a10eace456b",
+      "sections": [
+        {
+          "start": 15,
+          "end": 15,
+          "symbol": "import"
+        },
+        {
+          "start": 74,
+          "end": 74,
+          "symbol": "OrchestrationField"
+        },
+        {
+          "start": 165,
+          "end": 166,
+          "symbol": "orchestrationRoutes"
+        }
+      ]
+    },
+    {
+      "origpath": "cmd/cognitive/main.go",
+      "archivepath": "old_argue/closures/legacy-action/cmd/cognitive/main.go",
+      "reason": "retired",
+      "scope": "snippet",
+      "entry": "dintal.io/harvest/cmd/cognitive",
+      "source_commit": "9b6f161bdf3c494279db5ebaaf6c4535870a5ffd",
+      "source_sha256": "77539bf3e76cd5d93697475209388e2e6559ad10f8cf0fa39e260727e3ebac88",
+      "archive_sha256": "868f75bebbb9ba6e1dc4eddefface0a1fc4051092531f74d9ec9431f08a0f79f",
+      "sections": [
+        {
+          "start": 26,
+          "end": 26,
+          "symbol": "import"
+        },
+        {
+          "start": 421,
+          "end": 439,
+          "symbol": "orchestrationAssembly"
+        },
+        {
+          "start": 758,
+          "end": 758,
+          "symbol": "OrchestrationField"
+        }
+      ]
+    },
+    {
+      "origpath": "web/src/fde/types.ts",
+      "archivepath": "old_argue/closures/legacy-action/web/src/fde/types.ts",
+      "reason": "retired",
+      "scope": "snippet",
+      "entry": "",
+      "source_commit": "9b6f161bdf3c494279db5ebaaf6c4535870a5ffd",
+      "source_sha256": "88ee514e4cbc26ea5290164c24eb738a51f0c91d662df87c80a7b0f66d8e3a31",
+      "archive_sha256": "afcad134248ed819e064e5b7cdb5ce36a7f0eb8273520590ea7fc556871af963",
+      "sections": [
+        {
+          "start": 2381,
+          "end": 2525,
+          "symbol": "orchestrationTypes"
+        }
+      ]
+    },
+    {
+      "origpath": "web/src/router/index.ts",
+      "archivepath": "old_argue/closures/legacy-action/web/src/router/index.ts",
+      "reason": "retired",
+      "scope": "snippet",
+      "entry": "",
+      "source_commit": "9b6f161bdf3c494279db5ebaaf6c4535870a5ffd",
+      "source_sha256": "37927885a454cd713dbe845346d16746d6659ef4f9a2cf490325a3b7f8412c87",
+      "archive_sha256": "e99a78e041b7f2053a62e5ac05e08d47ed78aab8cf5c4cadcecca49c47b55ca1",
+      "sections": [
+        {
+          "start": 179,
+          "end": 184,
+          "symbol": "capabilityOrchestrationRedirect"
+        }
+      ]
+    }
+  ]
+}

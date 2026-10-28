@@ -1,0 +1,401 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Cognitive 企业认知工程架构",
+    "locale": "zh-CN",
+    "output": "cognitive-engineering-architecture.html",
+    "quality_profile": "showcase",
+    "views": [
+      {
+        "id": "engineering-loop",
+        "label": "工程闭环",
+        "focus": [
+          "sources",
+          "ingest",
+          "ontology",
+          "factory",
+          "eval",
+          "release",
+          "harness",
+          "factstore"
+        ],
+        "note": "从业务材料和系统数据开始，经本体建设、评测和版本发布，交给外部 Harness 消费。"
+      },
+      {
+        "id": "ontology-data-plane",
+        "label": "本体与事实",
+        "focus": [
+          "ontology",
+          "factstore",
+          "context",
+          "ingest",
+          "multimodal"
+        ],
+        "note": "Foundry 管理 TBox、ABox、事件、证据、时空和多模态事实切片。"
+      },
+      {
+        "id": "agent-consumption",
+        "label": "Agent 消费",
+        "focus": [
+          "release",
+          "context",
+          "aip",
+          "harness",
+          "systems"
+        ],
+        "note": "已发布语义通过 Context Engine 和 AIP 提供给外部 Agent Harness，Action 受策略和 Guard 约束。"
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "sources",
+      "type": "external",
+      "label": "业务数据与材料",
+      "sublabel": "ERP / CRM / BPM / 文档 / 音视频 / 人工判断",
+      "tag": "输入",
+      "pos": [
+        40,
+        700
+      ],
+      "size": [
+        220,
+        86
+      ]
+    },
+    {
+      "id": "ingest",
+      "type": "backend",
+      "label": "数据接入与事实入账",
+      "sublabel": "Connector · Pipeline · Fact Ingestion",
+      "tag": "Foundry",
+      "pos": [
+        310,
+        700
+      ],
+      "size": [
+        230,
+        86
+      ]
+    },
+    {
+      "id": "multimodal",
+      "type": "backend",
+      "label": "多模态理解与对齐",
+      "sublabel": "文本 · 图像 · 语音 · 视频 · 时间序列",
+      "tag": "候选生成",
+      "pos": [
+        590,
+        700
+      ],
+      "size": [
+        220,
+        86
+      ]
+    },
+    {
+      "id": "ontology",
+      "type": "backend",
+      "label": "企业本体与知识图谱",
+      "sublabel": "TBox：Object · Property · Relation · Event · Logic · Action · Journey",
+      "tag": "Foundry 语义层",
+      "pos": [
+        350,
+        390
+      ],
+      "size": [
+        360,
+        112
+      ]
+    },
+    {
+      "id": "factstore",
+      "type": "database",
+      "label": "事实、事件与证据存储",
+      "sublabel": "ABox · Event · Evidence · Lineage · 时空 / 多模态引用",
+      "tag": "Foundry 数据层",
+      "pos": [
+        770,
+        390
+      ],
+      "size": [
+        250,
+        112
+      ]
+    },
+    {
+      "id": "factory",
+      "type": "frontend",
+      "label": "CognitiveFactory",
+      "sublabel": "AI 建模 · 语义 Diff · 版本分支 · 评审 · 交付",
+      "tag": "FDE 设计态",
+      "pos": [
+        270,
+        100
+      ],
+      "size": [
+        260,
+        96
+      ]
+    },
+    {
+      "id": "eval",
+      "type": "backend",
+      "label": "验证、评测与推演",
+      "sublabel": "Dataset · Contract Test · Shadow Run · What-if",
+      "tag": "设计态门禁",
+      "pos": [
+        590,
+        100
+      ],
+      "size": [
+        230,
+        96
+      ]
+    },
+    {
+      "id": "release",
+      "type": "cloud",
+      "label": "语义 Release 与运行包",
+      "sublabel": "不可变快照 · 依赖摘要 · Harness Delivery Manifest",
+      "tag": "版本边界",
+      "pos": [
+        900,
+        100
+      ],
+      "size": [
+        250,
+        96
+      ]
+    },
+    {
+      "id": "context",
+      "type": "backend",
+      "label": "Context Engine",
+      "sublabel": "按目标、Journey 状态和权限组装最小上下文",
+      "tag": "语义消费",
+      "pos": [
+        1060,
+        350
+      ],
+      "size": [
+        250,
+        96
+      ]
+    },
+    {
+      "id": "aip",
+      "type": "backend",
+      "label": "AIP 判断与行动控制",
+      "sublabel": "Logic · Policy · Guard · ActionProposal · Trace",
+      "tag": "消费层",
+      "pos": [
+        1060,
+        570
+      ],
+      "size": [
+        250,
+        96
+      ]
+    },
+    {
+      "id": "harness",
+      "type": "external",
+      "label": "外部 Agent Harness",
+      "sublabel": "Claude Code / DeepSeek Harness / 其他 Agent 宿主",
+      "tag": "运行时",
+      "pos": [
+        1370,
+        570
+      ],
+      "size": [
+        230,
+        96
+      ]
+    },
+    {
+      "id": "systems",
+      "type": "external",
+      "label": "企业业务系统",
+      "sublabel": "CRM · BPM · ERP · OA · MCP Gateway · API",
+      "tag": "System of Record",
+      "pos": [
+        1370,
+        760
+      ],
+      "size": [
+        230,
+        86
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "数据工程与多模态输入",
+      "wraps": [
+        "sources",
+        "ingest",
+        "multimodal"
+      ],
+      "pad": 28
+    },
+    {
+      "kind": "region",
+      "label": "Foundry：企业本体、事实、证据与版本",
+      "wraps": [
+        "ontology",
+        "factstore"
+      ],
+      "pad": 30
+    },
+    {
+      "kind": "region",
+      "label": "CognitiveFactory：设计、验证与交付控制面",
+      "wraps": [
+        "factory",
+        "eval",
+        "release"
+      ],
+      "pad": 30
+    },
+    {
+      "kind": "region",
+      "label": "AIP：发布语义的上下文与行动控制",
+      "wraps": [
+        "context",
+        "aip"
+      ],
+      "pad": 30
+    },
+    {
+      "kind": "security-group",
+      "label": "外部运行与企业系统边界",
+      "wraps": [
+        "harness",
+        "systems"
+      ],
+      "pad": 26
+    }
+  ],
+  "connections": [
+    {
+      "id": "sources-to-ingest",
+      "from": "sources",
+      "to": "ingest",
+      "variant": "emphasis"
+    },
+    {
+      "id": "ingest-to-multimodal",
+      "from": "ingest",
+      "to": "multimodal",
+      "variant": "dashed"
+    },
+    {
+      "id": "multimodal-to-ontology",
+      "from": "multimodal",
+      "to": "ontology",
+      "variant": "dashed",
+      "fromSide": "top",
+      "toSide": "bottom",
+      "via": [
+        [
+          700,
+          560
+        ],
+        [
+          530,
+          560
+        ]
+      ]
+    },
+    {
+      "id": "factory-to-ontology",
+      "from": "factory",
+      "to": "ontology",
+      "variant": "emphasis",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "factory-to-eval",
+      "from": "factory",
+      "to": "eval",
+      "variant": "dashed"
+    },
+    {
+      "id": "eval-to-release",
+      "from": "eval",
+      "to": "release",
+      "variant": "emphasis"
+    },
+    {
+      "id": "release-to-context",
+      "from": "release",
+      "to": "context",
+      "variant": "emphasis",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "ontology-to-factstore",
+      "from": "ontology",
+      "to": "factstore",
+      "variant": "emphasis"
+    },
+    {
+      "id": "facts-to-context",
+      "from": "factstore",
+      "to": "context",
+      "variant": "emphasis"
+    },
+    {
+      "id": "context-to-aip",
+      "from": "context",
+      "to": "aip",
+      "variant": "emphasis"
+    },
+    {
+      "id": "aip-to-harness",
+      "from": "aip",
+      "to": "harness",
+      "variant": "emphasis"
+    },
+    {
+      "id": "harness-to-systems",
+      "from": "harness",
+      "to": "systems",
+      "variant": "security"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "rose",
+      "title": "三层工程边界",
+      "items": [
+        "Foundry 管企业是什么、发生了什么、凭什么相信",
+        "AIP 消费已发布语义，负责判断、Guard、Action 和 Trace",
+        "CognitiveFactory 负责设计态构建、评测、版本和交付"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "本体核心",
+      "items": [
+        "TBox：Object、Property、Relation、Event、Logic、Action、Journey",
+        "ABox：实例、事实、事件、证据和时空属性",
+        "事实与定义统一通过快照、切片和溯源被消费"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "可追溯闭环",
+      "items": [
+        "ActionProposal → GuardDecision → ActionReceipt → OutcomeEvent",
+        "Outcome 和 Evidence 回流事实层，支持回放、评测和持续建设",
+        "高风险 Action 最终保留人工决策权"
+      ]
+    }
+  ]
+}

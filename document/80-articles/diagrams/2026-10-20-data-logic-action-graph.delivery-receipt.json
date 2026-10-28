@@ -1,0 +1,48 @@
+{
+  "diagram_type": "architecture",
+  "output": "/Users/andredw/workspace/cognitive/document/80-articles/diagrams/2026-10-20-data-logic-action-graph.html",
+  "specification_sha256": "327ad20d03db50ae67e58dd1e5a76fcbc75e03ac5cdc3c49f4ba051554afe111",
+  "artifact_sha256": "c16260f3fbd62c1a37f62da8e2e646ccc8e3bc6dd4b88faf5786f91d94b12650",
+  "validation": {
+    "showcase_checks": "9/9",
+    "errors": 0,
+    "warnings": 0
+  },
+  "visual_review": "passed",
+  "visual_correction_rounds": 1,
+  "containment_viewports": [
+    "1440x900",
+    "1600x1000",
+    "1920x1080",
+    "2048x1320"
+  ],
+  "nodes": 9,
+  "relationships": 9,
+  "files": {
+    "json": {
+      "path": "/Users/andredw/workspace/cognitive/document/80-articles/diagrams/2026-10-20-data-logic-action-graph.json",
+      "bytes": 5519,
+      "sha256": "327ad20d03db50ae67e58dd1e5a76fcbc75e03ac5cdc3c49f4ba051554afe111"
+    },
+    "html": {
+      "path": "/Users/andredw/workspace/cognitive/document/80-articles/diagrams/2026-10-20-data-logic-action-graph.html",
+      "bytes": 716398,
+      "sha256": "c16260f3fbd62c1a37f62da8e2e646ccc8e3bc6dd4b88faf5786f91d94b12650"
+    },
+    "png": {
+      "path": "/Users/andredw/workspace/cognitive/document/80-articles/diagrams/2026-10-20-data-logic-action-graph.png",
+      "bytes": 627925,
+      "sha256": "d3fc2a7ceb0e41db195e1322e985e36cd277c294f6e236f7d34cfd159cd0b81e"
+    },
+    "svg": {
+      "path": "/Users/andredw/workspace/cognitive/document/80-articles/diagrams/2026-10-20-data-logic-action-graph.svg",
+      "bytes": 60643,
+      "sha256": "b9e682fdd776ae8c753c94d26ef6a9ee8bf2c674db8634ea7ee894b94349ddf1"
+    }
+  },
+  "article": "/Users/andredw/workspace/cognitive/document/80-articles/2026-10-20-从业务现场长出AI应用-场景FDE本体与AI-Native.md",
+  "png_dimensions": [
+    4480,
+    2440
+  ]
+}

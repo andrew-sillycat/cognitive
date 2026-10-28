@@ -1,0 +1,236 @@
+relations:
+  UNIT_HAS_DEPARTMENT:
+    alias: 单位包含部门
+    source_entity: Unit
+    target_entity: Department
+    cardinality: one_to_many
+    direction: outbound
+    discovery:
+      mode: explicit
+
+  DEPARTMENT_HAS_PERSON:
+    alias: 部门包含人员
+    source_entity: Department
+    target_entity: Person
+    cardinality: one_to_many
+    direction: outbound
+    discovery:
+      mode: explicit
+
+  LEADER_MANAGES_DEPARTMENT:
+    alias: 领导分管部门
+    source_entity: Person
+    target_entity: Department
+    cardinality: one_to_many
+    direction: outbound
+    discovery:
+      mode: explicit
+    properties:
+      - name: role
+        type: string
+        description: 分管角色（正职/副职/协管）。
+
+  RESPONSIBILITY_OWNED_BY_DEPARTMENT:
+    alias: 职责归属部门
+    source_entity: ResponsibilityItem
+    target_entity: Department
+    cardinality: many_to_one
+    direction: outbound
+    discovery:
+      mode: explicit
+
+  DOCUMENT_MENTIONS_RESPONSIBILITY:
+    alias: 来文命中职责
+    source_entity: IncomingDocument
+    target_entity: ResponsibilityItem
+    cardinality: many_to_many
+    direction: outbound
+    timeline: true
+    discovery:
+      mode: llm_inferred
+    properties:
+      - name: confidence
+        type: number
+      - name: source_span
+        type: string
+
+  DEPARTMENT_PRECEDES_DEPARTMENT:
+    alias: 部门路由顺序
+    description: 部门在拟办流转中的先后顺序，来自职责清单行号转化。
+    source_entity: Department
+    target_entity: Department
+    cardinality: one_to_one
+    direction: outbound
+    discovery:
+      mode: explicit
+
+  PERSON_PRECEDES_PERSON:
+    alias: 人员路由顺序
+    description: 人员在部门内的投递顺序。
+    source_entity: Person
+    target_entity: Person
+    cardinality: one_to_one
+    direction: outbound
+    discovery:
+      mode: explicit
+
+  RULE_REQUIRES_EVIDENCE:
+    alias: 规则要求证据
+    source_entity: Rule
+    target_entity: Evidence
+    cardinality: one_to_many
+    direction: outbound
+    discovery:
+      mode: explicit
+
+  ACTION_OUTPUT_HAS_EVIDENCE:
+    alias: 行动输出关联证据
+    source_entity: DraftingOpinion
+    target_entity: Evidence
+    cardinality: one_to_many
+    direction: outbound
+    discovery:
+      mode: explicit
+
+  # ── 督查闭环关系 ──
+
+  SPECIAL_ITEM_CONTAINS_TASK:
+    alias: 专项包含任务
+    source_entity: SpecialItem
+    target_entity: SupervisionTask
+    cardinality: one_to_many
+    direction: outbound
+    discovery:
+      mode: explicit
+
+  SUPERVISION_TASK_ASSIGNED_TO:
+    alias: 任务分配责任单位
+    source_entity: SupervisionTask
+    target_entity: UnitHolder
+    cardinality: one_to_many
+    direction: outbound
+    discovery:
+      mode: explicit
+
+  SUPERVISION_TASK_HAS_NODE:
+    alias: 任务包含反馈节点
+    source_entity: SupervisionTask
+    target_entity: FeedbackNode
+    cardinality: one_to_many
+    direction: outbound
+    discovery:
+      mode: explicit
+
+  SUPERVISION_TASK_RECEIVES_FEEDBACK:
+    alias: 任务接收反馈
+    source_entity: SupervisionTask
+    target_entity: Feedback
+    cardinality: one_to_many
+    direction: outbound
+    timeline: true
+    discovery:
+      mode: explicit
+
+  FEEDBACK_INCLUDES_MEASURE:
+    alias: 反馈包含措施
+    source_entity: Feedback
+    target_entity: Measure
+    cardinality: one_to_many
+    direction: outbound
+    discovery:
+      mode: explicit
+
+  FEEDBACK_INCLUDES_IMPLEMENTATION:
+    alias: 反馈包含落实
+    source_entity: Feedback
+    target_entity: Implementation
+    cardinality: one_to_many
+    direction: outbound
+    discovery:
+      mode: explicit
+
+  FEEDBACK_CHECKED_BY:
+    alias: 反馈经复核
+    source_entity: Feedback
+    target_entity: CheckRecord
+    cardinality: one_to_many
+    direction: outbound
+    discovery:
+      mode: explicit
+
+  SUPERVISION_TASK_REMINDED_BY:
+    alias: 任务被催办
+    source_entity: SupervisionTask
+    target_entity: Reminder
+    cardinality: one_to_many
+    direction: outbound
+    timeline: true
+    discovery:
+      mode: explicit
+
+  SUPERVISION_TASK_INSTRUCTED_BY:
+    alias: 任务收到批示
+    source_entity: SupervisionTask
+    target_entity: Instruction
+    cardinality: one_to_many
+    direction: outbound
+    discovery:
+      mode: explicit
+
+  SUPERVISION_TASK_HAS_ATTACHMENT:
+    alias: 任务关联附件
+    source_entity: SupervisionTask
+    target_entity: SupervisionAttachment
+    cardinality: one_to_many
+    direction: outbound
+    discovery:
+      mode: explicit
+
+  SUPERVISION_TASK_TRANSFERS_TO_DOCUMENT:
+    alias: 督办任务转为来文
+    description: 督查系统转办件进入公文流转后产生的来文关联。
+    source_entity: SupervisionTask
+    target_entity: IncomingDocument
+    cardinality: one_to_many
+    direction: outbound
+    timeline: true
+    discovery:
+      mode: llm_inferred
+
+  # ── 应用层关系 ──
+
+  WORK_EVENT_PRODUCES_ITEM:
+    alias: 事件产生事项
+    source_entity: WorkEvent
+    target_entity: WorkItem
+    cardinality: one_to_many
+    direction: outbound
+    discovery:
+      mode: explicit
+
+  WORK_ITEM_RESOLVED_BY_DECISION:
+    alias: 事项由决策解决
+    source_entity: WorkItem
+    target_entity: RoutingDecision
+    cardinality: one_to_one
+    direction: outbound
+    discovery:
+      mode: explicit
+
+  WORK_EVENT_FROM_DOCUMENT:
+    alias: 事件来自来文
+    source_entity: WorkEvent
+    target_entity: IncomingDocument
+    cardinality: one_to_one
+    direction: outbound
+    discovery:
+      mode: explicit
+
+  WORK_EVENT_FROM_SUPERVISION:
+    alias: 事件来自督办
+    source_entity: WorkEvent
+    target_entity: SupervisionTask
+    cardinality: one_to_one
+    direction: outbound
+    discovery:
+      mode: llm_inferred
